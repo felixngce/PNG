@@ -1,3 +1,5 @@
+//Set to be the entry point of the engine for now
+
 #include <GLFW/glfw3.h>
 
 int main() {
