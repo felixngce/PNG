@@ -2,8 +2,14 @@
 
 #include <GLFW/glfw3.h>
 
+//temp
+#include "Engine.h"
+
+using namespace png;
+
 int main() {
     GLFWwindow* window;
+    engine coreEngine{};
 
     /* Initialize the library */
     if (!glfwInit())
@@ -31,6 +37,9 @@ int main() {
 
         /* Poll for and process events */
         glfwPollEvents();
+
+        //temp
+        coreEngine.run();
     }
 
     glfwTerminate();

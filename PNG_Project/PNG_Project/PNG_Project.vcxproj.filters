@@ -1,42 +1,67 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
+    <Filter Include="Debug">
+      <UniqueIdentifier>{ecd39380-3d99-4f58-80b2-910d50f8cc52}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Events">
+      <UniqueIdentifier>{de728c03-5a26-4b49-891f-084c59b8987f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File">
+      <UniqueIdentifier>{c6e5570a-62af-47a3-8ed2-449d860fef82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Graphics">
+      <UniqueIdentifier>{f79c009e-e002-4d71-ad6a-6424427a942f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Maths">
+      <UniqueIdentifier>{baa3d11d-d5ad-43ca-a66f-b9f33e83aa23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Physics">
+      <UniqueIdentifier>{c762f5b8-05ee-41f4-8fd4-ea0c793c98d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Main">
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="Engine">
+      <UniqueIdentifier>{46ef58a1-21e0-488b-9b4a-9305b523e438}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Main\Main.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Main.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Physics.cpp">
+      <Filter>Physics</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Events\Events.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Physics.h">
+      <Filter>Physics</Filter>
     </ClInclude>
-    <ClInclude Include="File\File.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Maths.h">
+      <Filter>Maths</Filter>
     </ClInclude>
-    <ClInclude Include="Graphics\Graphic.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Graphic.h">
+      <Filter>Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="Maths\Maths.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="File.h">
+      <Filter>File</Filter>
     </ClInclude>
-    <ClInclude Include="Physics\Physics.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Events.h">
+      <Filter>Events</Filter>
     </ClInclude>
-    <ClInclude Include="DebugDianogstic\DebugDianogstic.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="DebugDianogstic.h">
+      <Filter>Debug</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="System.h">
+      <Filter>Engine</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -86,15 +86,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Main\Main.cpp" />
+    <ClCompile Include="Engine.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Physics.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="DebugDianogstic\DebugDianogstic.h" />
-    <ClInclude Include="Events\Events.h" />
-    <ClInclude Include="File\File.h" />
-    <ClInclude Include="Graphics\Graphic.h" />
-    <ClInclude Include="Maths\Maths.h" />
-    <ClInclude Include="Physics\Physics.h" />
+    <ClInclude Include="DebugDianogstic.h" />
+    <ClInclude Include="Engine.h" />
+    <ClInclude Include="Events.h" />
+    <ClInclude Include="File.h" />
+    <ClInclude Include="Graphic.h" />
+    <ClInclude Include="Maths.h" />
+    <ClInclude Include="Physics.h" />
+    <ClInclude Include="System.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
