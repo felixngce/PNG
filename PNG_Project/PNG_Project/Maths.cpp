@@ -3,7 +3,7 @@
 /*
 TODOS:
 
-MATRIX 2 3 4:
+MATRIX 3x3 4x4:
 constructor, 
 multiply assignment and operator, 
 identity matrix,
@@ -11,7 +11,7 @@ identity matrix,
 transpose
 inverse
 
-VECTOR 2 3 4:
+VECTOR 2D 3D:
 binary operator multiply divide
 normalise
 lengthofvector
