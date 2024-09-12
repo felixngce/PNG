@@ -7,3 +7,12 @@ namespace png {
 		std::cout << "phy sys update" << std::endl;
 	}
 }
+
+
+
+// shapes to shapes collision
+
+
+
+
+// input to object collision
