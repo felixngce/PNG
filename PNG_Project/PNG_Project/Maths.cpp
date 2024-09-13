@@ -3,6 +3,7 @@
 /*
 TODOS:
 
+@xiaoting
 MATRIX 3x3 4x4:
 constructor, 
 multiply assignment and operator, 
@@ -11,6 +12,7 @@ identity matrix,
 transpose
 inverse
 
+@sherrayne
 VECTOR 2D 3D:
 binary operator multiply divide
 normalise
@@ -27,7 +29,6 @@ cross product
 
 
 // rmb testing to output
-
 
 
 
