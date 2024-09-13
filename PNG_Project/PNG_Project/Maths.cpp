@@ -3,6 +3,8 @@
 /*
 TODOS:
 
+//refer to matrix and vector cpp files for the definition of math =
+
 @xiaoting
 MATRIX 3x3 4x4:
 constructor, 
