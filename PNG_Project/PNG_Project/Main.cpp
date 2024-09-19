@@ -47,13 +47,15 @@ int main() {
         glClear(GL_COLOR_BUFFER_BIT);
 
         /* Random ImGui code here -
-        To create a new window and output text */
+        To create a new window and output text 
+        //Will test out shifting this part to Debug
+        */
         ImGui_ImplOpenGL2_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
-        ImGui::Begin("ImGui window name");
-        ImGui::Text("Text in the ImGui Window");
+        ImGui::Begin("ImGui Debugging Window");
+        ImGui::Text("Any Debugging Output");
         ImGui::End();
 
         ImGui::Render();

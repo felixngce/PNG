@@ -5,6 +5,7 @@
 #include "Entity.h"
 #include <iostream>
 
+
 namespace png {
 	void engine::init() {
 		componentFactory.factoryInit();
@@ -45,6 +46,7 @@ namespace png {
 			std::cout << output2.abc[i] << ",";
 		}*/
 		std::cout << std::endl;
+		
 		//Test remove entity
 		std::cout << "After Remove entity: " << std::endl;
 		componentFactory.removeEntity(a);
