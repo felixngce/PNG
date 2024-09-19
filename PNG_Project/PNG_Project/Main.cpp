@@ -15,6 +15,8 @@ int main() {
     GLFWwindow* ImGuiWindow;
     engine coreEngine{};
 
+    coreEngine.init();
+
     /* Initialize the library */
     if (!glfwInit())
         return -1;
@@ -39,7 +41,7 @@ int main() {
     glfwMakeContextCurrent(window);
  
     /* Loop until the user closes the window */
-    while (!glfwWindowShouldClose(window))
+    while (!glfwWindowShouldClose(window) && coreEngine.engineRunning())
     {
         /* Render here */
         glClear(GL_COLOR_BUFFER_BIT);
