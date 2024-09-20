@@ -40,11 +40,11 @@ namespace png {
 		std::cout << "After Remove component: " << std::endl;
 		componentFactory.removeComponent<test2Type>(b);
 		output = componentFactory.getComponentData<test1Type>(b);
-		// output2 = componentFactory.getComponentData<test2Type>(b); //Access causing error (because of empty vector)
+		output2 = componentFactory.getComponentData<test2Type>(b); //Access causing error (because of empty vector)
 		std::cout << "b has data " << output.x << ", " << output.y << " and ";
-		/*for (std::size_t i{}; i < output2.abc.size(); ++i) {
+		for (std::size_t i{}; i < output2.abc.size(); ++i) {
 			std::cout << output2.abc[i] << ",";
-		}*/
+		}
 		std::cout << std::endl;
 		
 		//Test remove entity
