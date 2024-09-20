@@ -4,6 +4,7 @@
 
 //temp
 #include "Engine.h"
+#include "Debug.h"
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl2.h"
@@ -61,7 +62,9 @@ int main() {
         ImGui::Render();
         ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
         /* End of Random ImGui code chunk*/
-
+        /* Random Call debug code here;
+        */
+        pngDebug::testAssert();
 
         /* Swap front and back buffers */
         glfwSwapBuffers(window);
