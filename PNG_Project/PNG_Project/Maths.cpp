@@ -38,22 +38,22 @@ namespace png
 {
 // initialize
 
-class vec3 {
-public:
-	float x; // x axis
-	float y; // y axis
-	float z; // z axis
-
-	vec3(float uX, float uY, float uZ) {
-		// copy assignment
-		x = uX;
-		y = uY;
-		z = uZ;
-
-		//std::cout << "mathscpp is printing" << std::endl;
-
-	}
-};
+//class vec3 {
+//public:
+//	float x; // x axis
+//	float y; // y axis
+//	float z; // z axis
+//
+//	vec3(float uX, float uY, float uZ) {
+//		// copy assignment
+//		x = uX;
+//		y = uY;
+//		z = uZ;
+//
+//		//std::cout << "mathscpp is printing" << std::endl;
+//
+//	}
+//};
 
 
 

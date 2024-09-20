@@ -13,7 +13,10 @@ namespace png {
 	}
 	
 	void engine::run() {
-		//physicSys.update();
+
+		// update physics system
+		physicSys.update();
+
 		/////////////////Test////////////////////
 		entityType a{};
 		entityType b{};
