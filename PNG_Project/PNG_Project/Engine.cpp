@@ -4,7 +4,7 @@
 #include "Factory.h"
 #include "Entity.h"
 #include <iostream>
-
+//#include "ImGui/imgui.h"
 
 namespace png {
 	void engine::init() {
@@ -54,6 +54,19 @@ namespace png {
 		output = componentFactory.getComponentData<test1Type>(a);
 		std::cout << "a has data " << output.x << ", " << output.y << std::endl;
 		std::cout << "Component amount after delete:" << componentFactory.getEntityCount() << std::endl;
+
+		//ImGui::Begin("ImGui Debugging Window");
+		//ImGui::Text("After Remove entity: \n");
+		//ImGui::Text("a has data: \n");
+		//ImGui::Text((std::to_string(output.x)).c_str());
+		//ImGui::Text(",");
+		//ImGui::Text((std::to_string(output.y)).c_str());
+		//ImGui::Text("\nComponent amount after delete: ");
+		//ImGui::Text((std::to_string(componentFactory.getEntityCount())).c_str());
+		//ImGui::End();
+
+		//ImGui::Render();
+
 		////////////////////////////////////////////
 		quit();
 	}
