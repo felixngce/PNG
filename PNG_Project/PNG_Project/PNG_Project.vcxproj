@@ -99,6 +99,7 @@
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Maths.cpp" />
+    <ClCompile Include="Matrix3x3.cpp" />
     <ClCompile Include="Physics.cpp" />
     <ClCompile Include="Factory.cpp" />
   </ItemGroup>
@@ -120,6 +121,7 @@
     <ClInclude Include="ImGui\imstb_textedit.h" />
     <ClInclude Include="ImGui\imstb_truetype.h" />
     <ClInclude Include="Maths.h" />
+    <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="Physics.h" />
     <ClInclude Include="System.h" />
   </ItemGroup>
