@@ -4,16 +4,24 @@
 
 #include "Physics.h"
 
+//temp
+#include "Factory.h"
+
 namespace png {
 	class engine
 	{
 	public:
-		engine() : running{ true }, physicSys{} {};
+		engine() : physicSys{}, componentFactory{} {};
+		void init();
 		void run();
 		void quit();
+
+		bool engineRunning();
 	private:
 		bool running;
 		physicsSystem physicSys;
+		factoryType componentFactory;
+
 		//All the system that engine control
 	};
 
