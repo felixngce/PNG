@@ -16,7 +16,6 @@
     <ClCompile Include="Maths.cpp" />
     <ClCompile Include="Physics.cpp" />
     <ClCompile Include="Factory.cpp" />
-    <ClCompile Include="Vector2D.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Debug.h" />
@@ -39,5 +38,8 @@
     <ClInclude Include="Physics.h" />
     <ClInclude Include="System.h" />
     <ClInclude Include="Vector2D.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Vector2D.tpp" />
   </ItemGroup>
 </Project>
