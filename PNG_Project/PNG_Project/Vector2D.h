@@ -2,6 +2,8 @@
 #ifndef Vector2D_H
 #define Vector2D_H
 
+#include <math.h>
+
 template<typename T>
 class Vector2D {
 public:
@@ -18,7 +20,7 @@ public:
 
 
     ////////////////// OPERATORS //////////////////
-    // Addition
+        // Addition
     Vector2D operator+(const Vector2D& v) const;
 
     // Subtraction
@@ -34,7 +36,7 @@ public:
 
     ////////////////// CALCULATIONS //////////////////
 
-    // Magnitude (also known as the length of the vector)
+        // Magnitude (also known as the length of the vector)
     T magnitude() const;
 
     // Normalize the vector (Standard Unit Vector)
@@ -65,7 +67,7 @@ public:
 
 
     ////////////////// ANGLE //////////////////
-    // Calculate angle using Sine (3D)
+        // Calculate angle using Sine (3D)
     T angle_3D(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const;
 
     // Calculate angle using Cosine
@@ -81,10 +83,8 @@ public:
     T angle_DegtoRad(const T angleRad) const;
 
 
-
-
     ////////////////// DISTANCE //////////////////
-    // Compute distance between two point
+        // Compute distance between two point
     T distance_PointToPoint(const Vector2D& point1, const Vector2D& point2) const;
 
     // Compute distance between point and line
@@ -95,7 +95,7 @@ public:
 
 
     ////////////////// ORTHOGORNAL PROJECTIONS //////////////////
-    // Orthogonal project of point to line
+        // Orthogonal project of point to line
     Vector2D orthogonalProjection_PointToLine(const Vector2D& point, const Vector2D& lineStart, const Vector2D& lineEnd) const;
 
     // Orthogonal project of line segment about another line segment
@@ -103,21 +103,23 @@ public:
 
 
 
-
     ////////////////// REFLECTIONS //////////////////
-     // Orthogonal reflection of point to line
+
+        // Orthogonal reflection of point to line
     Vector2D reflection_PointToLine(const Vector2D& point, const Vector2D& lineStart, const Vector2D& lineEnd) const;
 
     // Reflection of a line segment about another line segment
-    ReflectedLineSegment reflection_Lines(const Vector2D& lineStart, const Vector2D& lineEnd,
-        const Vector2D& lineSegmentStart, const Vector2D& lineSegmentEnd) const;
+    //ReflectedLineSegment reflection_Lines(const Vector2D& lineStart, const Vector2D& lineEnd, 
+   //                                       const Vector2D& lineSegmentStart, const Vector2D& lineSegmentEnd) const;
     // Skew reflection of point to line
     Vector2D skewReflection_PointToLine(const Vector2D& point, const Vector2D& lineStart, const Vector2D& lineEnd) const;
 
     // Skew reflection of a line segment about another line segment
-    ReflectedLineSegment Vector2D<T>::skewReflection_LineToLine(const Vector2D& lineStart, const Vector2D& lineEnd,
-        const Vector2D& axisLineStart, const Vector2D& axisLineEnd) const
+    //ReflectedLineSegment Vector2D<T>::skewReflection_LineToLine(const Vector2D& lineStart, const Vector2D& lineEnd, 
+    //                                                            const Vector2D& axisLineStart, const Vector2D& axisLineEnd) const
 
-    
+    //
 };
+#include "Vector2D.tpp"
+
 #endif // VECTOR2D_H

@@ -1,7 +1,4 @@
-#include "Vector2D.h"
-#include <iostream>
-#include <math.h>
-#include <stdexcept>
+
 
 /// Constructor definition
 template<typename T>
@@ -51,7 +48,7 @@ Vector2D<T> Vector2D<T>::normalize() const {
     T mag = magnitude();
     if (mag == 0) {
         throw std::runtime_error("Cannot normalize a zero vector");
-    }
+    } 
     return Vector2D(x / mag, y / mag);
 }
 
@@ -79,7 +76,7 @@ Vector2D<T> Vector2D<T>::midPoint(const Vector2D& lineStart, const Vector2D& lin
 // Dot Product of two vectors
 template<typename T>
 T Vector2D<T>::dotProduct(const Vector2D& lineStart, const Vector2D& lineEnd) const {
-    return (lineStart.x * point2.x) + (lineStart.y * point2.y);
+    return (lineStart.x * lineEnd.x) + (lineStart.y * lineEnd.y);
 }
 
 // Gradient of the line 
@@ -99,8 +96,8 @@ T Vector2D<T>::gradientOfLine(const Vector2D& point1, const Vector2D& point2) co
 template<typename T>
 bool Vector2D<T>::areParallel(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const {
     // Calculate direction vectors for the lines
-    Vector2D<T> direction1 = formVector(line1Start, line1End);
-    Vector2D<T> direction2 = formVector(line2Start, line2End);
+    Vector2D<T> direction1 = formVector(line1Start,line1End);
+    Vector2D<T> direction2 = formVector(line2Start,line2End);
 
     // Check for zero-length direction vector
     if (direction1.magnitude() == 0 || direction2.magnitude() == 0) {
@@ -117,12 +114,12 @@ bool Vector2D<T>::areParallel(const Vector2D& line1Start, const Vector2D& line1E
 template<typename T>
 bool Vector2D<T>::arePerpendicular(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const {
     // Calculate direction vectors for the lines
-    Vector2D<T> direction1 = formVector(line1Start, line1End); // (dx1, dy1)
-    Vector2D<T> direction2 = formVector(line2Start, line2End); // (dx2, dy2)
+    Vector2D<T> direction1 = formVector(line1Start,line1End); // (dx1, dy1)
+    Vector2D<T> direction2 = formVector(line2Start,line2End); // (dx2, dy2)
 
     // Check if either line is a point (zero-length vector)
     if (direction1.magnitude() == 0 || direction2.magnitude() == 0) {
-
+        
         throw std::runtime_error("Either line is a point, they cannot be perpendicular.");
     }
 
@@ -139,27 +136,30 @@ T Vector2D<T>::angle_3D(const Vector2D& line1Start, const Vector2D& line1End, co
     Vector2D<T> direction1 = formVector(line1Start, line1End); // (dx1, dy1)
     Vector2D<T> direction2 = formVector(line2Start, line2End); // (dx2, dy2)
 
-    T sinTheta = (vector1.x * vector2.y - vector1.y * vector2.x) / (vector1.magnitude() * vector2.magnitude());
-    return std::asin(sinTheta); // returns angle in radians
+    // Cross product magnitude (2D z-component)
+    T sinTheta = (direction1.x * direction2.y - direction1.y * direction2.x) / 
+                 (direction1.magnitude() * direction2.magnitude());
+
+    return asin(sinTheta); // returns angle in radians, using math.h's asin
 }
 
 // Angle using Cosine
 template<typename T>
 T Vector2D<T>::angle_2D(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const {
-    Vector2D<T> direction1 = formVector(line1Start, line1End); // (dx1, dy1)
-    Vector2D<T> direction2 = formVector(line2Start, line2End); // (dx2, dy2)
+    Vector2D<T> direction1 = formVector(line1Start,line1End); // (dx1, dy1)
+    Vector2D<T> direction2 = formVector(line2Start,line2End); // (dx2, dy2)
 
-    T cosTheta = dotProduct(vector1, vector2) / (vector1.magnitude() * vector2.magnitude());
+    T cosTheta = dotProduct(direction1, direction2) / (direction1.magnitude() * direction2.magnitude());
     return std::acos(cosTheta); // returns angle in radians
 }
 
 // Angle between two lines
 template<typename T>
 T Vector2D<T>::angle_BetweenLines(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const {
-    Vector2D<T> direction1 = formVector(line1Start, line1End); // (dx1, dy1)
-    Vector2D<T> direction2 = formVector(line2Start, line2End); // (dx2, dy2)
+    Vector2D<T> direction1 = formVector(line1Start,line1End); // (dx1, dy1)
+    Vector2D<T> direction2 = formVector(line2Start,line2End); // (dx2, dy2)
 
-    T cosTheta = dotProduct(vector1, vector2) / (vector1.magnitude() * vector2.magnitude());
+    T cosTheta = dotProduct(direction1, direction2) / (direction1.magnitude() * direction2.magnitude());
     return std::acos(cosTheta); // Returns angle in radians
 }
 
@@ -189,12 +189,12 @@ template<typename T>
 T Vector2D<T>::distance_PointToLine(const Vector2D& point, const Vector2D& lineStart, const Vector2D& lineEnd) const {
     // Get the projected point of the point onto the line defined by lineStart and lineEnd
     Vector2D<T> projectedPoint = orthogonalProjection_PointToLine(point, lineStart, lineEnd);
-
+    
     // Check if the projected point is within the line segment
     if ((projectedPoint.x >= std::min(lineStart.x, lineEnd.x) && projectedPoint.x <= std::max(lineStart.x, lineEnd.x)) &&
         (projectedPoint.y >= std::min(lineStart.y, lineEnd.y) && projectedPoint.y <= std::max(lineStart.y, lineEnd.y))) {
         return distance_PointToPoint(point, projectedPoint); // Return distance to the projected point
-    }
+    } 
     else {
         // If the projected point is outside the line segment, return the distance to the closest endpoint
         return std::min(distance_PointToPoint(point, lineStart), distance_PointToPoint(point, lineEnd));
@@ -202,21 +202,21 @@ T Vector2D<T>::distance_PointToLine(const Vector2D& point, const Vector2D& lineS
 }
 
 template<typename T>
-T Vector2D<T>::distance_LineToLine(const Vector2D& line1Start, const Vector2D& line1End,
-    const Vector2D& line2Start, const Vector2D& line2End) const {
+T Vector2D<T>::distance_LineToLine(const Vector2D& line1Start, const Vector2D& line1End, 
+                                   const Vector2D& line2Start, const Vector2D& line2End) const {
     // Check if the two line segments intersect
     if (doLinesIntersect(line1Start, line1End, line2Start, line2End)) {
         return T(0);  // If they intersect, the distance is zero
     }
-
+    
     // Calculate the minimum distance between the line segments by checking endpoints
     T dist1 = distance_PointToLine(line1Start, line2Start, line2End);
     T dist2 = distance_PointToLine(line1End, line2Start, line2End);
     T dist3 = distance_PointToLine(line2Start, line1Start, line1End);
     T dist4 = distance_PointToLine(line2End, line1Start, line1End);
-
+    
     // Return the minimum distance
-    return std::min({ dist1, dist2, dist3, dist4 });
+    return std::min({dist1, dist2, dist3, dist4});
 }
 
 
@@ -229,9 +229,9 @@ Vector2D<T> Vector2D<T>::orthogonalProjection_PointToLine(const Vector2D& point,
     Vector2D<T> pointVector = formVector(lineStart, point); // Vector from line start to the point
 
     T lineLengthSquared = dotProduct(lineVector, lineVector);
-    if (lineLengthSquared == 0) {
+    if (lineLengthSquared == 0){
         throw std::runtime_error("Line is a point, no orthogonal projection.");
-    }
+    } 
 
     T t = dotProduct(pointVector, lineVector) / lineLengthSquared; // Projection factor
     if (t < 0 || t > 1) {
@@ -245,7 +245,7 @@ template<typename T>
 Vector2D<T> Vector2D<T>::orthogonalProjection_LineToLine(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const {
     Vector2D<T> projection1 = orthogonalProjection_PointToLine(line1Start, line2Start, line2End);
     Vector2D<T> projection2 = orthogonalProjection_PointToLine(line1End, line2Start, line2End);
-
+    
     // Determine the midpoint of the two projections as a way to represent the projection of the line segment
     return midPoint(projection1, projection2);
 }
@@ -265,8 +265,8 @@ Vector2D<T> Vector2D<T>::reflection_PointToLine(const Vector2D& point, const Vec
     return reflectedPoint;
 }
 
-template<typename T>
-typename Vector2D<T>::ReflectedLineSegment Vector2D<T>::reflection_Lines(
+//template<typename T>
+/*typename Vector2D<T>::ReflectedLineSegment Vector2D<T>::reflection_Lines(
     const Vector2D<T>& lineStart,
     const Vector2D<T>& lineEnd,
     const Vector2D<T>& lineSegmentStart,
@@ -289,33 +289,33 @@ typename Vector2D<T>::ReflectedLineSegment Vector2D<T>::reflection_Lines(
     );
 
     return reflected; // Return the reflected line segment
-}
+}*/
 
 template<typename T>
 Vector2D<T> Vector2D<T>::skewReflection_PointToLine(const Vector2D& point, const Vector2D& lineStart, const Vector2D& lineEnd) const {
     // Compute the projection of the point onto the line
     Vector2D<T> projection = orthogonalProjection_PointToLine(point, lineStart, lineEnd);
-
+    
     // Calculate the reflection using the projection point
     Vector2D<T> reflectedPoint = point + 2 * (projection - point);
-
+    
     return reflectedPoint;
 }
 
-template<typename T>
-typename Vector2D<T>::ReflectedLineSegment Vector2D<T>::skewReflection_LineToLine(const Vector2D& lineStart, const Vector2D& lineEnd,
-    const Vector2D& lineSegmentStart, const Vector2D& lineSegmentEnd) const {
+//template<typename T>
+/*typename Vector2D<T>::ReflectedLineSegment Vector2D<T>::skewReflection_LineToLine(const Vector2D& lineStart, const Vector2D& lineEnd, 
+                                                                                  const Vector2D& lineSegmentStart, const Vector2D& lineSegmentEnd) const {
     ReflectedLineSegment reflected;
-
+    
     // Reflect the start point of the line
     Vector2D<T> reflectedStart = skewReflection_PointToLine(lineStart, lineSegmentStart, lineSegmentEnd);
-
+    
     // Reflect the end point of the line
     Vector2D<T> reflectedEnd = skewReflection_PointToLine(lineEnd, lineSegmentStart, lineSegmentEnd);
 
     // Store the reflected points in the ReflectedLineSegment structure
     reflected.start = reflectedStart;
     reflected.end = reflectedEnd;
-
+    
     return reflected;
-}
+}*/
