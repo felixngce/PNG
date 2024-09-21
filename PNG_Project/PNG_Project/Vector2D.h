@@ -4,10 +4,19 @@
 
 #include <math.h>
 
+
 template<typename T>
-class Vector2D {
-public:
+class Vector2DType {
+private:
     T x, y;
+
+public:
+
+    struct ReflectedLineSegment {
+        Vector2D<T> start;
+        Vector2D<T> end;
+
+    };
 
     struct ReflectedLineSegment {
         Vector2D<T> start;
