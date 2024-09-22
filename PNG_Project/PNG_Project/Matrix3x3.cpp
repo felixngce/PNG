@@ -37,7 +37,7 @@ inverse
 
 namespace png
 {
-	Matrix3x3::Matrix3x3() : m{ 0.0f }, m2{ {0.0f} } {}
+    Matrix3x3::Matrix3x3() : m{ 0.0f }, m2{ {0.0f} } {}
 
     // Constructor from array
     Matrix3x3::Matrix3x3(const float* pArr) {
@@ -182,19 +182,14 @@ namespace png
         //Mtx33Identity(m0); // Initialize m0 as an identity matrix
 
         std::cout << "Matrix3x3 values: " << std::endl;
-       
+
 
         // Translate Matrix Test
-        
+
 
         std::cout << "---- matrix tests completed ----" << std::endl;
     }
 
 
-
-
 } // end namespace png
-
-
-
 

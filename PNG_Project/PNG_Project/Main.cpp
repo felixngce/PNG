@@ -4,6 +4,7 @@
 
 //temp
 #include "Engine.h"
+#include "Matrix3x3.h"
 #include "Debug.h"
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
@@ -75,6 +76,10 @@ int main() {
         //temp
         coreEngine.run();
     }
+
+    /* Create object for math matrix and testing */
+    Matrix3x3 matrix3x3;
+    matrix3x3.TestMyMath();
 
     /* Random ImGui code chunk 2 -
     To close the instance */

@@ -15,8 +15,8 @@
 
 namespace png {
 
-	class Matrix3x3 {
-	public:
+    class Matrix3x3 {
+    public:
         // Matrix data
         float m[9];     // 1D array representing 3x3 matrix
         float m2[3][3]; // Optional 2D array representation
@@ -48,7 +48,7 @@ namespace png {
     };
 
 
-	
+
 
 }
 
