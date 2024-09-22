@@ -12,6 +12,10 @@
 // for rad
 #define PIOVER180	0.0174532925199432f
 
+
+//void PrintMtx33(const Mtx33& pMtx);
+//float CompareMtx33(const Mtx33& pSrc, const Mtx33& pDst);
+
 /*
 TODOS:
 
@@ -33,288 +37,158 @@ inverse
 
 namespace png
 {
-	Matrix3x3::Matrix3x3() {
-		// Initialize the matrix elements here
-	}
+	Matrix3x3::Matrix3x3() : m{ 0.0f }, m2{ {0.0f} } {}
 
-	// initialize
-	/*class mat3x3 {
-	public:
+    // Constructor from array
+    Matrix3x3::Matrix3x3(const float* pArr) {
+        for (int i = 0; i < 9; ++i) {
+            m[i] = pArr[i];
+        }
+    }
 
-	};*/
-	
-	// printing function for testing my matrix3x3
-	void Matrix3x3::TestMyMath() {
-		std::cout << "try math printing for mat3x3" << std::endl;
-	}
+    // Constructor from individual values
+    Matrix3x3::Matrix3x3(float _00, float _01, float _02,
+        float _10, float _11, float _12,
+        float _20, float _21, float _22) {
+        m[0] = _00; m[1] = _01; m[2] = _02;
+        m[3] = _10; m[4] = _11; m[5] = _12;
+        m[6] = _20; m[7] = _21; m[8] = _22;
+    }
 
-	//// constructor for mat3x3 class to initialise the matrix from an array
-	//Matrix3x3::Matrix3x3(const float* pArr)
-	//{
-	//// iterate through all the elements in m, and
-	//// copy the element from pArr to m.
-	//	for (int i = 0; i < 9; ++i)
-	//	{
-	//		m[i] = pArr[i];
-	//	}
+    // Assignment operator
+    Matrix3x3& Matrix3x3::operator=(const Matrix3x3& rhs) {
+        if (this != &rhs) {
+            for (int i = 0; i < 9; ++i) {
+                m[i] = rhs.m[i];
+            }
+        }
+        return *this;
+    }
 
-	//}
+    // Multiplication assignment operator
+    Matrix3x3& Matrix3x3::operator*=(const Matrix3x3& rhs) {
+        Matrix3x3 tmp;
 
-	/**************************************************************************/
-	/*!
-		This function is a constructor for Matrix3x3 class that initialises
-		the matrix with individual values.
+        tmp.m[0] = m[0] * rhs.m[0] + m[1] * rhs.m[3] + m[2] * rhs.m[6];
+        tmp.m[1] = m[0] * rhs.m[1] + m[1] * rhs.m[4] + m[2] * rhs.m[7];
+        tmp.m[2] = m[0] * rhs.m[2] + m[1] * rhs.m[5] + m[2] * rhs.m[8];
 
-	*/
-	/**************************************************************************/
-	//Matrix3x3::Matrix3x3(float _00, float _01, float _02,
-	//	float _10, float _11, float _12,
-	//	float _20, float _21, float _22)
-	//{
-	//	// assign the values to each row and column respectively
-	//	m[0] = _00, m[1] = _01, m[2] = _02;
-	//	m[3] = _10, m[4] = _11, m[5] = _12;
-	//	m[6] = _20, m[7] = _21, m[8] = _22;
-	//}
+        tmp.m[3] = m[3] * rhs.m[0] + m[4] * rhs.m[3] + m[5] * rhs.m[6];
+        tmp.m[4] = m[3] * rhs.m[1] + m[4] * rhs.m[4] + m[5] * rhs.m[7];
+        tmp.m[5] = m[3] * rhs.m[2] + m[4] * rhs.m[5] + m[5] * rhs.m[8];
 
-	///**************************************************************************/
-	///*!
-	//	This function is an assignment operator for Matrix3x3 class
-	//*/
-	///**************************************************************************/
-	//Matrix3x3& Matrix3x3::operator=(const Matrix3x3& rhs)
-	//{
-	//	if (this != &rhs)
-	//	{
-	//		for (int i = 0; i < 9; ++i)
-	//		{
-	//			m[i] = rhs.m[i];
-	//		}
-	//	}
-	//	return *this;
-	//}
+        tmp.m[6] = m[6] * rhs.m[0] + m[7] * rhs.m[3] + m[8] * rhs.m[6];
+        tmp.m[7] = m[6] * rhs.m[1] + m[7] * rhs.m[4] + m[8] * rhs.m[7];
+        tmp.m[8] = m[6] * rhs.m[2] + m[7] * rhs.m[5] + m[8] * rhs.m[8];
 
-	///**************************************************************************/
-	///*!
-	//	This function is a multiplication assignment operator for Matrix3x3 class
-	// */
-	// /**************************************************************************/
-	//Matrix3x3& Matrix3x3::operator *= (const Matrix3x3& rhs)
-	//{
+        *this = tmp;
+        return *this;
+    }
 
-	//	Matrix3x3 tmp;
+    // Multiplication operator
+    Matrix3x3 operator*(const Matrix3x3& lhs, const Matrix3x3& rhs) {
+        Matrix3x3 result;
+        result.m[0] = lhs.m[0] * rhs.m[0] + lhs.m[1] * rhs.m[3] + lhs.m[2] * rhs.m[6];
+        result.m[1] = lhs.m[0] * rhs.m[1] + lhs.m[1] * rhs.m[4] + lhs.m[2] * rhs.m[7];
+        result.m[2] = lhs.m[0] * rhs.m[2] + lhs.m[1] * rhs.m[5] + lhs.m[2] * rhs.m[8];
 
-	//	tmp.m00 = m00 * rhs.m00 + m01 * rhs.m10 + m02 * rhs.m20;
-	//	tmp.m01 = m00 * rhs.m01 + m01 * rhs.m11 + m02 * rhs.m21;
-	//	tmp.m02 = m00 * rhs.m02 + m01 * rhs.m12 + m02 * rhs.m22;
+        result.m[3] = lhs.m[3] * rhs.m[0] + lhs.m[4] * rhs.m[3] + lhs.m[5] * rhs.m[6];
+        result.m[4] = lhs.m[3] * rhs.m[1] + lhs.m[4] * rhs.m[4] + lhs.m[5] * rhs.m[7];
+        result.m[5] = lhs.m[3] * rhs.m[2] + lhs.m[4] * rhs.m[5] + lhs.m[5] * rhs.m[8];
 
-	//	tmp.m10 = m10 * rhs.m00 + m11 * rhs.m10 + m12 * rhs.m20;
-	//	tmp.m11 = m10 * rhs.m01 + m11 * rhs.m11 + m12 * rhs.m21;
-	//	tmp.m12 = m10 * rhs.m02 + m11 * rhs.m12 + m12 * rhs.m22;
+        result.m[6] = lhs.m[6] * rhs.m[0] + lhs.m[7] * rhs.m[3] + lhs.m[8] * rhs.m[6];
+        result.m[7] = lhs.m[6] * rhs.m[1] + lhs.m[7] * rhs.m[4] + lhs.m[8] * rhs.m[7];
+        result.m[8] = lhs.m[6] * rhs.m[2] + lhs.m[7] * rhs.m[5] + lhs.m[8] * rhs.m[8];
 
-	//	tmp.m20 = m20 * rhs.m00 + m21 * rhs.m10 + m22 * rhs.m20;
-	//	tmp.m21 = m20 * rhs.m01 + m21 * rhs.m11 + m22 * rhs.m21;
-	//	tmp.m22 = m20 * rhs.m02 + m21 * rhs.m12 + m22 * rhs.m22;
+        return result;
+    }
 
-	//	*this = tmp;
-	//	return *this;
-	//}
+    // Set matrix to identity
+    void Matrix3x3::Mtx33Identity(Matrix3x3& pResult) {
+        pResult.m[0] = 1.0f; pResult.m[1] = 0.0f; pResult.m[2] = 0.0f;
+        pResult.m[3] = 0.0f; pResult.m[4] = 1.0f; pResult.m[5] = 0.0f;
+        pResult.m[6] = 0.0f; pResult.m[7] = 0.0f; pResult.m[8] = 1.0f;
+    }
 
-	///**************************************************************************/
-	///*!
-	//	This function is a multiplication operator for Matrix3x3 class
-	// */
-	// /**************************************************************************/
-	//Matrix3x3 operator * (const Matrix3x3& lhs, const Matrix3x3& rhs)
-	//{
-	//	Matrix3x3 final;
+    // Translation matrix
+    void Matrix3x3::Mtx33Translate(Matrix3x3& pResult, float x, float y) {
+        Mtx33Identity(pResult);
+        pResult.m[2] = x;
+        pResult.m[5] = y;
+    }
 
-	//	final.m00 = lhs.m00 * rhs.m00 + lhs.m01 * rhs.m10 + lhs.m02 * rhs.m20;
-	//	final.m01 = lhs.m00 * rhs.m01 + lhs.m01 * rhs.m11 + lhs.m02 * rhs.m21;
-	//	final.m02 = lhs.m00 * rhs.m02 + lhs.m01 * rhs.m12 + lhs.m02 * rhs.m22;
+    // Scaling matrix
+    void Matrix3x3::Mtx33Scale(Matrix3x3& pResult, float x, float y) {
+        Mtx33Identity(pResult);
+        pResult.m[0] = x;
+        pResult.m[4] = y;
+    }
 
-	//	final.m10 = lhs.m10 * rhs.m00 + lhs.m11 * rhs.m10 + lhs.m12 * rhs.m20;
-	//	final.m11 = lhs.m10 * rhs.m01 + lhs.m11 * rhs.m11 + lhs.m12 * rhs.m21;
-	//	final.m12 = lhs.m10 * rhs.m02 + lhs.m11 * rhs.m12 + lhs.m12 * rhs.m22;
+    // Rotation matrix in radians
+    void Matrix3x3::Mtx33RotRad(Matrix3x3& pResult, float angle) {
+        float cosA = cos(angle);
+        float sinA = sin(angle);
 
-	//	final.m20 = lhs.m20 * rhs.m00 + lhs.m21 * rhs.m10 + lhs.m22 * rhs.m20;
-	//	final.m21 = lhs.m20 * rhs.m01 + lhs.m21 * rhs.m11 + lhs.m22 * rhs.m21;
-	//	final.m22 = lhs.m20 * rhs.m02 + lhs.m21 * rhs.m12 + lhs.m22 * rhs.m22;
+        pResult.m[0] = cosA;  pResult.m[1] = -sinA; pResult.m[2] = 0.0f;
+        pResult.m[3] = sinA;  pResult.m[4] = cosA;  pResult.m[5] = 0.0f;
+        pResult.m[6] = 0.0f;  pResult.m[7] = 0.0f;  pResult.m[8] = 1.0f;
+    }
 
-	//	return final;
-	//}
+    // Rotation matrix in degrees
+    void Matrix3x3::Mtx33RotDeg(Matrix3x3& pResult, float angle) {
+        Mtx33RotRad(pResult, angle * 3.14159f / 180.0f);
+    }
 
-	///**************************************************************************/
-	///*!
-	//	This function multiplies the matrix pMtx with the vector rhs
-	//	and returns the result as a vector
-	// */
-	// /**************************************************************************/
-	//Vector2D operator * (const Matrix3x3& lhs, const Vector2D& rhs)
-	//{
-	//	Vector2D ans;
+    // Transpose of a matrix
+    void Matrix3x3::Mtx33Transpose(Matrix3x3& pResult, const Matrix3x3& pMtx) {
+        pResult.m[0] = pMtx.m[0]; pResult.m[1] = pMtx.m[3]; pResult.m[2] = pMtx.m[6];
+        pResult.m[3] = pMtx.m[1]; pResult.m[4] = pMtx.m[4]; pResult.m[5] = pMtx.m[7];
+        pResult.m[6] = pMtx.m[2]; pResult.m[7] = pMtx.m[5]; pResult.m[8] = pMtx.m[8];
+    }
 
-	//	ans.x = lhs.m00 * rhs.x + lhs.m01 * rhs.y + lhs.m02;
-	//	ans.y = lhs.m10 * rhs.x + lhs.m11 * rhs.y + lhs.m12;
+    // Inverse of a matrix (calculates determinant as well)
+    void Matrix3x3::Mtx33Inverse(Matrix3x3* pResult, float* determinant, const Matrix3x3& pMtx) {
+        // Compute determinant
+        *determinant = pMtx.m[0] * (pMtx.m[4] * pMtx.m[8] - pMtx.m[7] * pMtx.m[5]) -
+            pMtx.m[1] * (pMtx.m[3] * pMtx.m[8] - pMtx.m[6] * pMtx.m[5]) +
+            pMtx.m[2] * (pMtx.m[3] * pMtx.m[7] - pMtx.m[6] * pMtx.m[4]);
 
-	//	return ans;
-	//}
+        if (*determinant == 0.0f) {
+            std::cerr << "Matrix is not invertible\n";
+            return;
+        }
 
-	///**************************************************************************/
-	///*!
-	//	This function sets the matrix pResult to the identity matrix
-	// */
-	// /**************************************************************************/
-	//void Mtx33Identity(Matrix3x3& pResult)
-	//{
-	//	/*
-	//	1 0 0
-	//	0 1 0
-	//	0 0 1
-	//	*/
-	//	// set diagonal to 1.0f
+        float invDet = 1.0f / *determinant;
 
-	//	pResult.m00 = 1.0f; pResult.m01 = 0.0f; pResult.m02 = 0.0f;
-	//	pResult.m10 = 0.0f; pResult.m11 = 1.0f; pResult.m12 = 0.0f;
-	//	pResult.m20 = 0.0f; pResult.m21 = 0.0f; pResult.m22 = 1.0f;
-	//}
+        pResult->m[0] = invDet * (pMtx.m[4] * pMtx.m[8] - pMtx.m[7] * pMtx.m[5]);
+        pResult->m[1] = -invDet * (pMtx.m[1] * pMtx.m[8] - pMtx.m[7] * pMtx.m[2]);
+        pResult->m[2] = invDet * (pMtx.m[1] * pMtx.m[5] - pMtx.m[4] * pMtx.m[2]);
 
-	///**************************************************************************/
-	///*!
-	//	This function creates a translation matrix from x & y
-	//	and saves it in pResult
-	// */
-	// /**************************************************************************/
-	//void Mtx33Translate(Matrix3x3& pResult, float x, float y)
-	//{
-	//	// change m02 and m12 to x and y respectively
-	//	Mtx33Identity(pResult);
-	//	pResult.m02 = x;
-	//	pResult.m12 = y;
-	//}
+        pResult->m[3] = -invDet * (pMtx.m[3] * pMtx.m[8] - pMtx.m[6] * pMtx.m[5]);
+        pResult->m[4] = invDet * (pMtx.m[0] * pMtx.m[8] - pMtx.m[6] * pMtx.m[2]);
+        pResult->m[5] = -invDet * (pMtx.m[0] * pMtx.m[5] - pMtx.m[3] * pMtx.m[2]);
 
-	///**************************************************************************/
-	///*!
-	//	This function creates a scaling matrix from x & y
-	//	and saves it in pResult
-	// */
-	// /**************************************************************************/
-	//void Mtx33Scale(Matrix3x3& pResult, float x, float y)
-	//{
-	//	// change m00 and m11 to x and y respectively
-	//	Mtx33Identity(pResult);
-	//	pResult.m00 = x;
-	//	pResult.m11 = y;
-	//}
+        pResult->m[6] = invDet * (pMtx.m[3] * pMtx.m[7] - pMtx.m[6] * pMtx.m[4]);
+        pResult->m[7] = -invDet * (pMtx.m[0] * pMtx.m[7] - pMtx.m[6] * pMtx.m[1]);
+        pResult->m[8] = invDet * (pMtx.m[0] * pMtx.m[4] - pMtx.m[3] * pMtx.m[1]);
+    }
 
-	///**************************************************************************/
-	///*!
-	//	This matrix creates a rotation matrix from "angle" whose value
-	//	is in radian. Save the resultant matrix in pResult.
-	// */
-	// /**************************************************************************/
-	//void Mtx33RotRad(Matrix3x3& pResult, float angle)
-	//{
-	//	float cosA = std::cos(angle);
-	//	float sinA = std::sin(angle);
 
-	//	pResult.m00 = cosA; pResult.m01 = -sinA; pResult.m02 = 0.0f;
-	//	pResult.m10 = sinA; pResult.m11 = cosA;  pResult.m12 = 0.0f;
-	//	pResult.m20 = 0.0f; pResult.m21 = 0.0f;  pResult.m22 = 1.0f;
-	//}
+    // printing function for testing my matrix3x3
+    void Matrix3x3::TestMyMath() {
+        std::cout << "---- testings for mat3x3 ----" << std::endl;
 
-	///**************************************************************************/
-	///*!
-	//	This matrix creates a rotation matrix from "angle" whose value
-	//	is in degree. Save the resultant matrix in pResult.
-	// */
-	// /**************************************************************************/
-	//void Mtx33RotDeg(Matrix3x3& pResult, float angle)
-	//{
-	//	// convert angle from degree to radian
-	//	float rad = angle * PIOVER180;
-	//	Mtx33RotRad(pResult, rad);
-	//}
+        //Matrix3x3 m0; // Declare m0 as a Matrix3x3 object
+        //Mtx33Identity(m0); // Initialize m0 as an identity matrix
 
-	///**************************************************************************/
-	///*!
-	//	This functions calculated the transpose matrix of pMtx
-	//	and saves it in pResult
-	// */
-	// /**************************************************************************/
-	//void Mtx33Transpose(Matrix3x3& pResult, const Matrix3x3& pMtx)
-	//{
-	//	// swap the coordinates
-	//	pResult.m00 = pMtx.m00;
-	//	pResult.m01 = pMtx.m10;
-	//	pResult.m02 = pMtx.m20;
+        std::cout << "Matrix3x3 values: " << std::endl;
+       
 
-	//	pResult.m10 = pMtx.m01;
-	//	pResult.m11 = pMtx.m11;
-	//	pResult.m12 = pMtx.m21;
+        // Translate Matrix Test
+        
 
-	//	pResult.m20 = pMtx.m02;
-	//	pResult.m21 = pMtx.m12;
-	//	pResult.m22 = pMtx.m22;
-	//}
-
-	///**************************************************************************/
-	///*!
-	//	This function calculates the inverse matrix of pMtx and saves the
-	//	result in pResult. If the matrix inversion fails, pResult
-	//	would be set to NULL.
-	//*/
-	///**************************************************************************/
-	//void Mtx33Inverse(Matrix3x3* pResult, float* determinant, const Matrix3x3& pMtx)
-	//{
-	//	// matrix reference
-	//	/*
-	//	00 01 02
-	//	10 11 12
-	//	20 21 22
-	//	*/
-
-	//	// determinanant = diagonal - anti diagonal
-	//	*determinant = 0;
-
-	//	float sum_diagonal =
-	//		(pMtx.m00 * pMtx.m11 * pMtx.m22) +
-	//		(pMtx.m10 * pMtx.m21 * pMtx.m02) +
-	//		(pMtx.m01 * pMtx.m12 * pMtx.m20);
-
-	//	float sum_antidiagonal =
-	//		(pMtx.m02 * pMtx.m11 * pMtx.m20) +
-	//		(pMtx.m12 * pMtx.m21 * pMtx.m00) +
-	//		(pMtx.m22 * pMtx.m01 * pMtx.m10);
-
-	//	*determinant = sum_diagonal - sum_antidiagonal;
-
-	//	// if matrix inversion fails
-	//	if (*determinant == 0)
-	//	{
-	//		pResult = NULL;
-	//		return;
-	//	}
-
-	//	// if can inverse
-	//	// cofactor
-
-	//	Matrix3x3 mtx(0, 0, 0, 0, 0, 0, 0, 0, 0);
-
-	//	for (int i = 0; i < 3; ++i) {
-	//		for (int j = 0; j < 3; ++j)
-	//		{
-	//			mtx.m[i * 3 + j] =
-	//				((pMtx.m[((j + 1) % 3) * 3 + (i + 1) % 3] *      // i + 1 row, j + 1 col
-	//					pMtx.m[((j + 2) % 3) * 3 + (i + 2) % 3]) -     // i + 2 row, j + 2 col
-	//					(pMtx.m[((j + 1) % 3) * 3 + (i + 2) % 3] *      // i + 2 row, j + 1 col
-	//						pMtx.m[((j + 2) % 3) * 3 + (i + 1) % 3]))      // i + 1 row, j + 2 col
-	//				* 1 / *determinant;
-	//		}
-	//	}
-	//	*pResult = mtx;
-	//}
-
+        std::cout << "---- matrix tests completed ----" << std::endl;
+    }
 
 
 

@@ -4,7 +4,7 @@ namespace png {
 	
 
 	void physicsSystem::update() {
-		std::cout << "phy sys update" << std::endl;
+		std::cout << "---- phy sys update ----" << std::endl;
 	}
 }
 
