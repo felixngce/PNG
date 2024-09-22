@@ -4,7 +4,7 @@
 
 //temp
 #include "Engine.h"
-#include "Matrix3x3.h"
+#include "Debug.h"
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl2.h"
@@ -17,12 +17,6 @@ int main() {
     engine coreEngine{};
 
     coreEngine.init();
-
-
-    /* Create object for math matrix and testing */
-    Matrix3x3 matrix3x3;
-    matrix3x3.TestMyMath();
-
 
     /* Initialize the library */
     if (!glfwInit())
@@ -68,7 +62,9 @@ int main() {
         ImGui::Render();
         ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
         /* End of Random ImGui code chunk*/
-
+        /* Random Call debug code here;
+        */
+        pngDebug::testAssert();
 
         /* Swap front and back buffers */
         glfwSwapBuffers(window);
@@ -86,7 +82,6 @@ int main() {
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();
     /* End of Random ImGui code chunk 2 */
-
 
 
     glfwTerminate();

@@ -4,7 +4,7 @@
 #include "Factory.h"
 #include "Entity.h"
 #include <iostream>
-
+//#include "ImGui/imgui.h"
 
 namespace png {
 	void engine::init() {
@@ -43,11 +43,11 @@ namespace png {
 		std::cout << "After Remove component: " << std::endl;
 		componentFactory.removeComponent<test2Type>(b);
 		output = componentFactory.getComponentData<test1Type>(b);
-		// output2 = componentFactory.getComponentData<test2Type>(b); //Access causing error (because of empty vector)
+		output2 = componentFactory.getComponentData<test2Type>(b); //Access causing error (because of empty vector)
 		std::cout << "b has data " << output.x << ", " << output.y << " and ";
-		/*for (std::size_t i{}; i < output2.abc.size(); ++i) {
+		for (std::size_t i{}; i < output2.abc.size(); ++i) {
 			std::cout << output2.abc[i] << ",";
-		}*/
+		}
 		std::cout << std::endl;
 		
 		//Test remove entity
@@ -57,6 +57,19 @@ namespace png {
 		output = componentFactory.getComponentData<test1Type>(a);
 		std::cout << "a has data " << output.x << ", " << output.y << std::endl;
 		std::cout << "Component amount after delete:" << componentFactory.getEntityCount() << std::endl;
+
+		//ImGui::Begin("ImGui Debugging Window");
+		//ImGui::Text("After Remove entity: \n");
+		//ImGui::Text("a has data: \n");
+		//ImGui::Text((std::to_string(output.x)).c_str());
+		//ImGui::Text(",");
+		//ImGui::Text((std::to_string(output.y)).c_str());
+		//ImGui::Text("\nComponent amount after delete: ");
+		//ImGui::Text((std::to_string(componentFactory.getEntityCount())).c_str());
+		//ImGui::End();
+
+		//ImGui::Render();
+
 		////////////////////////////////////////////
 		quit();
 	}

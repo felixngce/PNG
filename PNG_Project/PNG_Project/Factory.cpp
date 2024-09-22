@@ -4,7 +4,7 @@
 
 namespace png {
 	void factoryType::factoryInit() {
-		createComponent <componentDataType<test1Type>>();
+		createComponent<componentDataType<test1Type>>();
 		createComponent<componentDataType<test2Type>>();
 		return;
 	}

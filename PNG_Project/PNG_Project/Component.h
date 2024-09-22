@@ -114,39 +114,32 @@ namespace png {
 		
 		template <typename T>
 		void setData(entityType entityID, T data) {
-			for (std::unique_ptr<componentDataBaseType>& component : componentArray) {
-				if (component->getType() == typeid(T)) {
-					componentDataType<T>* typedComponent = dynamic_cast<componentDataType<T>*>(component.get());
-					if (typedComponent == nullptr) {
-						std::cerr << "Fail d_casting for entity " << entityID  << ".Function: " << __FUNCSIG__ << std::endl;
-					}
-					else {
-						typedComponent->setData(entityID, data);
-					}
-					return;
-				}
+			componentIDType componentID = this->getID<T>();
+			std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
+			componentDataType<T>* typedComponent = dynamic_cast<componentDataType<T>*>(component.get());
+			if (typedComponent == nullptr) {
+				std::cerr << "Fail d_casting for entity " << entityID << ".Function: " << __FUNCSIG__ << std::endl;
 			}
-			std::cerr << "No component found" << ".Function: " << __FUNCSIG__ << std::endl;
+			else {
+				typedComponent->setData(entityID, data);
+			}
 			return;
 		}
+
 		template <typename T>
 		const T& getData(entityType entityID) {
-			for (std::unique_ptr<componentDataBaseType>& component : componentArray) {
-				if (component->getType() == typeid(T)) {
-					componentDataType<T>* typedComponent = dynamic_cast<componentDataType<T>*>(component.get());
-					if (typedComponent == nullptr) {
-						std::cerr << "Fail d_casting for entity " << entityID << ".Function: " << __FUNCSIG__ << std::endl;
-						break;
-					}
-					else {
-						if (typedComponent->validData(entityID)) {
-							return typedComponent->getData(entityID);
-						}
-						break;
-					}
+			componentIDType componentID = this->getID<T>();
+			std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
+			componentDataType<T>* typedComponent = dynamic_cast<componentDataType<T>*>(component.get());
+			if (typedComponent == nullptr) {
+				std::cerr << "Fail d_casting for entity " << entityID << ".Function: " << __FUNCSIG__ << std::endl;
+			}
+			else {
+				if (typedComponent->validData(entityID)) {
+					return typedComponent->getData(entityID);
 				}
 			}
-			std::cerr << "No component found" << ".Function: " << __FUNCSIG__ << std::endl;
+
 			const T& failValue{};
 			return failValue;
 		}

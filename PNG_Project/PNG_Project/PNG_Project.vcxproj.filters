@@ -1,49 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Debug">
-      <UniqueIdentifier>{ecd39380-3d99-4f58-80b2-910d50f8cc52}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Events">
-      <UniqueIdentifier>{de728c03-5a26-4b49-891f-084c59b8987f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="File">
-      <UniqueIdentifier>{c6e5570a-62af-47a3-8ed2-449d860fef82}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Graphics">
-      <UniqueIdentifier>{f79c009e-e002-4d71-ad6a-6424427a942f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Maths">
-      <UniqueIdentifier>{baa3d11d-d5ad-43ca-a66f-b9f33e83aa23}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Physics">
-      <UniqueIdentifier>{c762f5b8-05ee-41f4-8fd4-ea0c793c98d5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Main">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="Engine">
-      <UniqueIdentifier>{46ef58a1-21e0-488b-9b4a-9305b523e438}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ImGui">
-      <UniqueIdentifier>{d2ef53fd-3e31-4680-9a38-d28bb8c80498}</UniqueIdentifier>
-    </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="Main.cpp">
-      <Filter>Main</Filter>
+    <ClCompile Include="Component.cpp">
+      <Filter>Engine</Filter>
     </ClCompile>
     <ClCompile Include="Engine.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
-    <ClCompile Include="Physics.cpp">
-      <Filter>Physics</Filter>
-    </ClCompile>
     <ClCompile Include="Entity.cpp">
-      <Filter>Engine</Filter>
-    </ClCompile>
-    <ClCompile Include="Component.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
     <ClCompile Include="Factory.cpp">
@@ -52,88 +16,131 @@
     <ClCompile Include="Debug.cpp">
       <Filter>Debug</Filter>
     </ClCompile>
+    <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
+      <Filter>Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Physics.cpp">
+      <Filter>Physics</Filter>
+    </ClCompile>
     <ClCompile Include="ImGui\imgui.cpp">
-      <Filter>ImGui</Filter>
+      <Filter>Imgui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui_demo.cpp">
-      <Filter>ImGui</Filter>
+      <Filter>Imgui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui_draw.cpp">
-      <Filter>ImGui</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
-      <Filter>ImGui</Filter>
+      <Filter>Imgui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\backends\imgui_impl_opengl2.cpp">
-      <Filter>ImGui</Filter>
+      <Filter>Imgui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui_tables.cpp">
-      <Filter>ImGui</Filter>
+      <Filter>Imgui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui_widgets.cpp">
-      <Filter>ImGui</Filter>
+      <Filter>Imgui</Filter>
     </ClCompile>
     <ClCompile Include="Maths.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
-    <ClCompile Include="Matrix3x3.cpp">
-      <Filter>Maths</Filter>
+    <ClCompile Include="Main.cpp">
+      <Filter>Main</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Physics.h">
-      <Filter>Physics</Filter>
-    </ClInclude>
-    <ClInclude Include="Maths.h">
-      <Filter>Maths</Filter>
-    </ClInclude>
-    <ClInclude Include="Graphic.h">
-      <Filter>Graphics</Filter>
-    </ClInclude>
-    <ClInclude Include="File.h">
-      <Filter>File</Filter>
-    </ClInclude>
-    <ClInclude Include="Events.h">
-      <Filter>Events</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine.h">
+    <ClInclude Include="Component.h">
       <Filter>Engine</Filter>
     </ClInclude>
-    <ClInclude Include="System.h">
+    <ClInclude Include="Engine.h">
       <Filter>Engine</Filter>
     </ClInclude>
     <ClInclude Include="Entity.h">
       <Filter>Engine</Filter>
     </ClInclude>
-    <ClInclude Include="Component.h">
-      <Filter>Engine</Filter>
-    </ClInclude>
     <ClInclude Include="Factory.h">
       <Filter>Engine</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imstb_rectpack.h" />
-    <ClInclude Include="ImGui\imstb_textedit.h" />
-    <ClInclude Include="ImGui\imstb_truetype.h" />
+    <ClInclude Include="System.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
     <ClInclude Include="Debug.h">
       <Filter>Debug</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imconfig.h">
-      <Filter>ImGui</Filter>
+    <ClInclude Include="Events.h">
+      <Filter>Events</Filter>
+    </ClInclude>
+    <ClInclude Include="File.h">
+      <Filter>File</Filter>
+    </ClInclude>
+    <ClInclude Include="Physics.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Graphic.h">
+      <Filter>Graphics</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imgui.h">
-      <Filter>ImGui</Filter>
+      <Filter>Imgui</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\backends\imgui_impl_glfw.h">
-      <Filter>ImGui</Filter>
+      <Filter>Imgui</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\backends\imgui_impl_opengl2.h">
-      <Filter>ImGui</Filter>
+      <Filter>Imgui</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imgui_internal.h">
-      <Filter>ImGui</Filter>
+      <Filter>Imgui</Filter>
     </ClInclude>
-    <ClInclude Include="Matrix3x3.h">
+    <ClInclude Include="ImGui\imstb_rectpack.h">
+      <Filter>Imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_textedit.h">
+      <Filter>Imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_truetype.h">
+      <Filter>Imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imconfig.h">
+      <Filter>Imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Maths.h">
       <Filter>Maths</Filter>
     </ClInclude>
+    <ClInclude Include="Vector2D.h">
+      <Filter>Maths</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Engine">
+      <UniqueIdentifier>{f7d7bfe5-beb3-430b-a5af-80eaa3f6884e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Debug">
+      <UniqueIdentifier>{f174a95d-8231-4a94-93dc-f31b2ac59edd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Events">
+      <UniqueIdentifier>{2decbf37-202e-4438-973c-d3962154a49c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File">
+      <UniqueIdentifier>{27f67d4c-0b12-47db-ab7e-5aade7cc1d89}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Physics">
+      <UniqueIdentifier>{a54d10a7-9633-4d09-80ff-e4a21f15f5d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Graphics">
+      <UniqueIdentifier>{aebe76bf-2227-4409-9865-cf0aa937b433}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Imgui">
+      <UniqueIdentifier>{9fe2fba4-cc86-4077-ac13-e9df760b94fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Maths">
+      <UniqueIdentifier>{99579c52-b126-413d-a795-8f181ab20f94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Main">
+      <UniqueIdentifier>{a0b8f4ff-be20-4fab-9a6f-280e14474222}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Vector2D.tpp">
+      <Filter>Maths</Filter>
+    </None>
   </ItemGroup>
 </Project>
