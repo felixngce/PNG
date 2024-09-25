@@ -2,11 +2,13 @@
 #include "Engine.h"
 
 #include <iostream>
+#include <thread>
+#include <chrono>
 
 using namespace png;
 
 int main() {
-    engine coreEngine{};
+    engineType coreEngine{};
 
     if (!coreEngine.init()) {
         //Debug for fail init
@@ -16,7 +18,18 @@ int main() {
     /* Loop until the user closes the window */
     while (coreEngine.engineRunning())
     {
+        //Start time of game loop, Ensure always at the top
+        double startTime = glfwGetTime();
+        
         coreEngine.run();
+
+        //End Time of Game loop. Always at the bottom
+        double endTime = glfwGetTime();
+        double elapsedTime = endTime - startTime;
+        if (elapsedTime < coreEngine.targetFrameTime) {
+            double sleepTime = coreEngine.targetFrameTime - elapsedTime;
+            std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
+        }
     }
 
     coreEngine.unload();

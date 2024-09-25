@@ -27,6 +27,8 @@ namespace png {
 		void factoryInit();
 		//Find the avalible ID for new entity
 		entityType addEntity();
+		//Clone Entity from existing entity
+		entityType cloneEntity(entityType);
 		//Delete and free up entity
 		void removeEntity(entityType);
 		//Get the current entity count
@@ -34,7 +36,7 @@ namespace png {
 
 		//Set the data/ value for the specific entity, T is the type of component. in the testing, test1Type and test2Type = T
 		template<typename T>
-		void setComponent(entityType entityID, T&& data) {
+		void setComponent(entityType entityID, T data) {
 			if (entityManager.validEntity(entityID)) {
 				componentManager.setData<T>(entityID, std::move(data));
 				entityManager.setSignature(entityID, componentManager.getID<T>(), true);

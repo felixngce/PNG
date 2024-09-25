@@ -11,7 +11,7 @@
 
 
 namespace png {
-	engineStateType engine::init() {
+	engineStateType engineType::init() {
 		/*Window init*/
 		if (!glfwInit()) return kError;
 		window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL);
@@ -44,19 +44,21 @@ namespace png {
 		physicSys.update();
 
 		/////////////////Test////////////////////
-		//entityType a{};
+		entityType a{};
 		entityType b{};
 		//Test add entity
 		//a = componentFactory.addEntity();
-		//b = componentFactory.deserializeEntity();
-		b = componentFactory.addEntity();
+		b = componentFactory.deserializeEntity();
+		//b = componentFactory.addEntity();
 		std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
+		a = componentFactory.cloneEntity(b);
+		std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
 		//Test add and access component
 		//componentFactory.setComponent<test1Type>(a, { 10,20 });
-		componentFactory.setComponent<test1Type>(b, { 7,25 });
-		std::vector<int> testVec{ 3,4 };
+		//componentFactory.setComponent<test1Type>(b, { 7,25 });
+		/*std::vector<int> testVec{ 3,4 };
 		test2Type test{ testVec };
-		componentFactory.setComponent<test2Type>(b, std::move(test));
+		componentFactory.setComponent<test2Type>(b, test);*/
 		//test1Type output = componentFactory.getComponentData<test1Type>(a);
 		//std::cout << "a has data " << output.x << ", " << output.y << std::endl;
 		test1Type output = componentFactory.getComponentData<test1Type>(b);
@@ -65,12 +67,15 @@ namespace png {
 		for (std::size_t i{}; i < output2.abc.size(); ++i) {
 			std::cout << output2.abc[i] << ",";
 		}
-		//std::cout << std::endl;
-		//for (std::size_t i{}; i < componentFactory.getEntityCount(); ++i) {
+		output = componentFactory.getComponentData<test1Type>(a);
+		output2 = componentFactory.getComponentData<test2Type>(a);
+		std::cout << "a has data " << output.x << ", " << output.y << " and ";
+		for (std::size_t i{}; i < output2.abc.size(); ++i) {
+			std::cout << output2.abc[i] << ",";
+		}
 
-		//}
-		//componentFactory.serializeEntity(a);
-		componentFactory.serializeEntity(b);
+		componentFactory.serializeEntity(a);
+		//componentFactory.serializeEntity(b);
 
 		quit();
 
@@ -121,9 +126,11 @@ namespace png {
 		if (glfwWindowShouldClose(window)) {
 			quit();
 		}
+
+		return;
 	}
 
-	void engine::unload() {
+	void engineType::unload() {
 		/* Random ImGui code chunk 2 -
 		To close the instance */
 		ImGui_ImplOpenGL2_Shutdown();
@@ -135,11 +142,11 @@ namespace png {
 		glfwTerminate();
 	}
 
-	void engine::quit() {
+	void engineType::quit() {
 		running = false;
 	}
 
-	bool engine::engineRunning() {
+	bool engineType::engineRunning() {
 		return running;
 	}
 

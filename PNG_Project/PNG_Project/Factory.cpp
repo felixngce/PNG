@@ -14,6 +14,18 @@ namespace png {
 	entityType factoryType::addEntity() {
 		return entityManager.createEntity();
 	}
+
+	entityType factoryType::cloneEntity(entityType entityID) {
+		entityType newID(entityManager.createEntity());
+		for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
+			if (entityManager.checkSignature(entityID, i)) {
+				entityManager.setSignature(newID, i, true);
+				componentManager.cloneData(i, newID, entityID);
+			}
+		}
+
+		return newID;
+	}
 	
 	void factoryType::removeEntity(entityType entityID) {
 		entityManager.destroyEntity(entityID);

@@ -16,10 +16,12 @@ namespace png {
 		kOk
 	};
 	
-	class engine
+	class engineType
 	{
 	public:
-		engine() : window{}, physicSys {}, componentFactory{ fileManager }, fileManager{} {}
+		const double targetFrameTime{ 1 / 60.0 };
+		
+		engineType() : window{}, physicSys {}, componentFactory{ fileManager }, fileManager{} {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -28,6 +30,7 @@ namespace png {
 		bool engineRunning();
 	private:
 		bool running;
+		
 		GLFWwindow* window;
 		fileManagerType fileManager;
 		physicsSystem physicSys;

@@ -20,13 +20,23 @@ namespace png {
 		return;
 	}
 
+	void componentManagerType::cloneData(componentIDType componentID, entityType dstEntityID, entityType srcEntityID) {
+		std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
+		component->cloneData(dstEntityID, srcEntityID);
+		return;
+	}
+
 	void componentManagerType::serilaizeComponent(rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID, componentIDType componentID) {
 		std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
 		component->serializeComponent(document, allocator, entityID);
+		return;
 	}
 
 	void componentManagerType::deserializeComponent(rapidjson::Document& document, entityType entityID, componentIDType componentID) {
 		std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
 		component->deserializeComponent(document, entityID);
+		return;
 	}
+
+
 }
