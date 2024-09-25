@@ -37,6 +37,7 @@ namespace png {
 		virtual std::type_index getType() const = 0;
 		virtual void serializeComponent(rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType) = 0;
 		virtual void deserializeComponent(rapidjson::Document&, entityType) = 0;
+		virtual void cloneData(entityType, entityType) = 0;
 	private:
 		componentIDType componentID{};
 	};
@@ -78,10 +79,15 @@ namespace png {
 			serialization::serializeComponentData(dataArray[entityID], document, allocator);
 			return;
 		}
-		void deserializeComponent(rapidjson::Document& document, entityType entityID) {
+		void deserializeComponent(rapidjson::Document& document, entityType entityID) override{
 			T componentData{};
 			serialization::deserializeComponentData(componentData, document);
 			setData(entityID, std::move(componentData));
+			return;
+		}
+		void cloneData(entityType dstEntityID, entityType srcEntityID) {
+			T clonedData(getData(srcEntityID));
+			setData(dstEntityID, std::move(clonedData));
 			return;
 		}
 	private:
@@ -160,6 +166,8 @@ namespace png {
 			const T& failValue{};
 			return failValue;
 		}
+
+		void cloneData(componentIDType, entityType dstEntityID, entityType srcEntityID);
 
 		void serilaizeComponent(rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, componentIDType);
 		void deserializeComponent(rapidjson::Document&, entityType, componentIDType);
