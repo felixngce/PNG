@@ -11,7 +11,7 @@
 
 
 namespace png {
-	engineStateType engine::init() {
+	engineStateType engineType::init() {
 		/*Window init*/
 		if (!glfwInit()) return kError;
 		window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL);
@@ -38,7 +38,7 @@ namespace png {
 		return kOk;
 	}
 	
-	void engine::run() {
+	void engineType::run() {
 		//physicSys.update();
 		/////////////////Test////////////////////
 		entityType a{};
@@ -123,9 +123,11 @@ namespace png {
 		if (glfwWindowShouldClose(window)) {
 			quit();
 		}
+
+		return;
 	}
 
-	void engine::unload() {
+	void engineType::unload() {
 		/* Random ImGui code chunk 2 -
 		To close the instance */
 		ImGui_ImplOpenGL2_Shutdown();
@@ -137,11 +139,11 @@ namespace png {
 		glfwTerminate();
 	}
 
-	void engine::quit() {
+	void engineType::quit() {
 		running = false;
 	}
 
-	bool engine::engineRunning() {
+	bool engineType::engineRunning() {
 		return running;
 	}
 
