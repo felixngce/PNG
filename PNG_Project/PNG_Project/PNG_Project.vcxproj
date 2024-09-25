@@ -125,9 +125,11 @@
     <ClInclude Include="Physics.h" />
     <ClInclude Include="System.h" />
     <ClInclude Include="Vector2D.h" />
+    <ClInclude Include="Vector3D.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Vector2D.tpp" />
+    <None Include="Vector3D.tpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
