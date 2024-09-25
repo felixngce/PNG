@@ -5,7 +5,7 @@
 #include <vector>
 #include <bitset>
 
-//#include "Component.h"
+#include "Serialization.h"
 
 namespace png {
 	typedef std::size_t componentIDType;
@@ -21,6 +21,7 @@ namespace png {
 		entityManagerType();
 
 		std::size_t getMaxEntity();
+		std::size_t getMaxComponent();
 
 		entityType createEntity();
 		void destroyEntity(entityType);
@@ -30,6 +31,9 @@ namespace png {
 		bool checkSignature(entityType, componentIDType);
 
 		std::size_t getEntityCount();
+
+		void serializeEntity(rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType);
+		entityType deserializeEntity(rapidjson::Document&);
 	private:
 		static const std::size_t maxEntityNumber = 5000;
 		

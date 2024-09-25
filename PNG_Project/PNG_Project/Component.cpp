@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Component.h"
+#include "Entity.h"
 
 namespace png {
 	void componentDataBaseType::setID(componentIDType newComponentID) {
@@ -19,4 +20,13 @@ namespace png {
 		return;
 	}
 
+	void componentManagerType::serilaizeComponent(rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID, componentIDType componentID) {
+		std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
+		component->serializeComponent(document, allocator, entityID);
+	}
+
+	void componentManagerType::deserializeComponent(rapidjson::Document& document, entityType entityID, componentIDType componentID) {
+		std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
+		component->deserializeComponent(document, entityID);
+	}
 }
