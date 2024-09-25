@@ -2,6 +2,8 @@
 
 #include "memory"
 
+#include "File.h"
+
 namespace png {
 	void factoryType::factoryInit() {
 		createComponent<componentDataType<test1Type>>();
@@ -21,6 +23,35 @@ namespace png {
 
 	std::size_t factoryType::getEntityCount() {
 		return this->entityManager.getEntityCount();
+	}
+
+	void factoryType::serializeEntity(entityType entityID) {
+		if (entityManager.validEntity(entityID)) {
+			rapidjson::Document document;
+			document.SetObject();
+			rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+			entityManager.serializeEntity(document, allocator, entityID);
+			for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
+				if (entityManager.checkSignature(entityID, i)) {
+					componentManager.serilaizeComponent(document, allocator, entityID, i);
+				}
+			}
+			fileManager.writeJSON("./test.json", document);
+		}
+		return;
+	}
+	entityType factoryType::deserializeEntity() {
+		rapidjson::Document document;
+		if (fileManager.readJSON("./test.json", document)) {
+			entityType entityID(entityManager.deserializeEntity(document));
+			for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
+				if (entityManager.checkSignature(entityID, i)) {
+					componentManager.deserializeComponent(document, entityID, i);
+				}
+			}
+			return entityID;
+		}
+		return UINT_MAX;
 	}
 
 }

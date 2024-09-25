@@ -10,8 +10,12 @@
 #include "Component.h"
 
 namespace png {
+	class fileManagerType;
+
 	class factoryType {
 	public:
+		factoryType(fileManagerType& fileManagerRf) : fileManager{fileManagerRf}{}
+		
 		//Create new component and its manager
 		template <typename T>
 		void createComponent() {
@@ -30,9 +34,9 @@ namespace png {
 
 		//Set the data/ value for the specific entity, T is the type of component. in the testing, test1Type and test2Type = T
 		template<typename T>
-		void setComponent(entityType entityID, T data) {
+		void setComponent(entityType entityID, T&& data) {
 			if (entityManager.validEntity(entityID)) {
-				componentManager.setData<T>(entityID, data);
+				componentManager.setData<T>(entityID, std::move(data));
 				entityManager.setSignature(entityID, componentManager.getID<T>(), true);
 			}
 			return;
@@ -48,12 +52,16 @@ namespace png {
 		template<typename T>
 		const T& getComponentData(entityType entityID) {
 			return componentManager.getData<T>(entityID);
-			
 		}
+
+		void serializeEntity(entityType);
+		entityType deserializeEntity();
 	private:
 		//Entity Manager hold the id of the entity and their component signature
 		entityManagerType entityManager;
 		//Component Manager control all different types of component and their data
 		componentManagerType componentManager;
+		//Reference of fileManager. Used for serialization and deserialization
+		fileManagerType& fileManager;
 	};
 }

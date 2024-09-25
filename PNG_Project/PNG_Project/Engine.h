@@ -1,26 +1,38 @@
 #pragma once
 
 //Base class for the game engine, engine is used to control different system
+#include <GLFW/glfw3.h>
 
 #include "Physics.h"
-
-//temp
 #include "Factory.h"
+#include "File.h"
+#include "Serialization.h"
+
+
 
 namespace png {
+	enum engineStateType {
+		kError,
+		kOk
+	};
+	
 	class engine
 	{
 	public:
-		engine() : physicSys{}, componentFactory{} {};
-		void init();
+		engine() : window{}, physicSys {}, componentFactory{ fileManager }, fileManager{} {}
+		engineStateType init();
 		void run();
+		void unload();
 		void quit();
 
 		bool engineRunning();
 	private:
 		bool running;
+		GLFWwindow* window;
+		fileManagerType fileManager;
 		physicsSystem physicSys;
 		factoryType componentFactory;
+		
 
 		//All the system that engine control
 	};
