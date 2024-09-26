@@ -3,6 +3,7 @@
 #include "Factory.h"
 #include "Entity.h"
 #include "Debug.h"
+#include "HUDSystem.h"
 //temp
 #include <iostream>
 #include "ImGui/imgui.h"
@@ -14,7 +15,7 @@ namespace png {
 	engineStateType engineType::init() {
 		/*Window init*/
 		if (!glfwInit()) return kError;
-		window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL);
+		window = glfwCreateWindow(1640, 980, "Hello World", NULL, NULL);
 		if (!window)
 		{
 			glfwTerminate();
@@ -103,9 +104,14 @@ namespace png {
 		ImGui_ImplOpenGL2_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
+		//temp
+		volumeComponentType volume{ 0.5 };
+		HUDSystem* hudSys = new HUDSystem();
+		hudSys->RenderUI(volume);
 
 		ImGui::Begin("ImGui Debugging Window");
 		ImGui::Text("Any Debugging Output");
+
 		ImGui::End();
 
 		ImGui::Render();
