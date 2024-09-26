@@ -37,6 +37,7 @@ bool GLHelper::init(GLint width, GLint height, std::string title) {
 	}
 
 	glfwMakeContextCurrent(GLHelper::ptr_window);
+	glViewport(0, 0, GLHelper::width, GLHelper::height);
 
 
 }
