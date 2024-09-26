@@ -1,9 +1,10 @@
 //Set to be the entry point of the engine for now
-
-#include <GLFW/glfw3.h>
-
-//temp
 #include "Engine.h"
+
+#include <iostream>
+#include <thread>
+#include <chrono>
+
 #include "Matrix3x3.h"
 #include "Debug.h"
 #include "ImGui/imgui.h"
@@ -13,35 +14,57 @@
 using namespace png;
 
 int main() {
+    engineType coreEngine{};
     // Set error callback (optional but useful for debugging)
 
+    if (!coreEngine.init()) {
+        //Debug for fail init
+        std::cout << "init fail" << std::endl;
+    }
+ 
+    /* Loop until the user closes the window */
+    while (coreEngine.engineRunning())
+    {
+        //Start time of game loop, Ensure always at the top
+        double startTime = glfwGetTime();
+        
+        coreEngine.run();
+
+        //End Time of Game loop. Always at the bottom
+        double endTime = glfwGetTime();
+        double elapsedTime = endTime - startTime;
+        if (elapsedTime < coreEngine.targetFrameTime) {
+            double sleepTime = coreEngine.targetFrameTime - elapsedTime;
+            std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
+        }
+    }
 
     GLHelper::init(800, 600, "PNG");
 
     // Initialize GLHelper and other components
     //GLHelper::init(GLHelper::width, GLHelper::height, "PNG");
 
-    engine coreEngine{};
-    coreEngine.init();
+    //engineType coreEngine{};
+    //coreEngine.init();
 
     // Main loop
-    while (!glfwWindowShouldClose(GLHelper::ptr_window)) {
-        glClearColor(0.2f, 0.3f, 0.3f, 0.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
+    //while (!glfwWindowShouldClose(GLHelper::ptr_window)) {
+    //    glClearColor(0.2f, 0.3f, 0.3f, 0.0f);
+    //    glClear(GL_COLOR_BUFFER_BIT);
 
-        // Swap front and back buffers
-        glfwSwapBuffers(GLHelper::ptr_window);
+    //    // Swap front and back buffers
+    //    glfwSwapBuffers(GLHelper::ptr_window);
 
-        // Poll for and process events
-        glfwPollEvents();
-        coreEngine.run();
-    }
+    //    // Poll for and process events
+    //    glfwPollEvents();
+    //    coreEngine.run();
+    //}
 
-    // Cleanup
-    glfwDestroyWindow(GLHelper::ptr_window);
-    glfwTerminate();
-    return 0;
-}
+    //// Cleanup
+    //glfwDestroyWindow(GLHelper::ptr_window);
+    //glfwTerminate();
+    //return 0;
+//}
     ///* Initialize the library */
     //if (!glfwInit())
     //    return -1;
@@ -100,6 +123,7 @@ int main() {
     //    coreEngine.run();
     //}
 
+    coreEngine.unload();
     ///* Create object for math matrix and testing */
     //Matrix3x3 matrix3x3;
     //matrix3x3.TestMyMath();
@@ -112,6 +136,8 @@ int main() {
     ///* End of Random ImGui code chunk 2 */
 
 
+    return 0;
+}
     //glfwTerminate();
     //return 0;
 //}

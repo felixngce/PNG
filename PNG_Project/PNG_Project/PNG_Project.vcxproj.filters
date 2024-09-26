@@ -16,9 +16,6 @@
     <ClCompile Include="Debug.cpp">
       <Filter>Debug</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
-      <Filter>Physics</Filter>
-    </ClCompile>
     <ClCompile Include="Physics.cpp">
       <Filter>Physics</Filter>
     </ClCompile>
@@ -46,9 +43,20 @@
     <ClCompile Include="Main.cpp">
       <Filter>Main</Filter>
     </ClCompile>
+<<<<<<< HEAD
     <ClCompile Include="Matrix3x3.cpp" />
     <ClCompile Include="Window.cpp">
       <Filter>Engine</Filter>
+=======
+    <ClCompile Include="File.cpp">
+      <Filter>File</Filter>
+    </ClCompile>
+    <ClCompile Include="Serialization.cpp">
+      <Filter>File</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
+      <Filter>Imgui</Filter>
+>>>>>>> master
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -112,9 +120,14 @@
     <ClInclude Include="Vector2D.h">
       <Filter>Maths</Filter>
     </ClInclude>
+<<<<<<< HEAD
     <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="Window.h">
       <Filter>Engine</Filter>
+=======
+    <ClInclude Include="Serialization.h">
+      <Filter>File</Filter>
+>>>>>>> master
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
