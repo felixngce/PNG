@@ -46,6 +46,10 @@
     <ClCompile Include="Main.cpp">
       <Filter>Main</Filter>
     </ClCompile>
+    <ClCompile Include="Matrix3x3.cpp" />
+    <ClCompile Include="Window.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -107,6 +111,10 @@
     </ClInclude>
     <ClInclude Include="Vector2D.h">
       <Filter>Maths</Filter>
+    </ClInclude>
+    <ClInclude Include="Matrix3x3.h" />
+    <ClInclude Include="Window.h">
+      <Filter>Engine</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

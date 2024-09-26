@@ -9,6 +9,7 @@
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl2.h"
+#include "Window.h"
 
 using namespace png;
 

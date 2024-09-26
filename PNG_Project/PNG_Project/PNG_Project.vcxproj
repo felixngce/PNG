@@ -102,6 +102,7 @@
     <ClCompile Include="Matrix3x3.cpp" />
     <ClCompile Include="Physics.cpp" />
     <ClCompile Include="Factory.cpp" />
+    <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Debug.h" />
@@ -125,6 +126,7 @@
     <ClInclude Include="Physics.h" />
     <ClInclude Include="System.h" />
     <ClInclude Include="Vector2D.h" />
+    <ClInclude Include="Window.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Vector2D.tpp" />
