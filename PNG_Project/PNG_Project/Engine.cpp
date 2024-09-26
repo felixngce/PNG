@@ -38,7 +38,7 @@ namespace png {
 		return kOk;
 	}
 	
-	void engine::run() {
+	void engineType::run() {
 
 		// update physics system
 		physicSys.update();
@@ -48,7 +48,7 @@ namespace png {
 		entityType b{};
 		//Test add entity
 		//a = componentFactory.addEntity();
-		b = componentFactory.deserializeEntity();
+		//b = componentFactory.deserializeEntity();
 		//b = componentFactory.addEntity();
 		std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
 		a = componentFactory.cloneEntity(b);
@@ -77,7 +77,7 @@ namespace png {
 		componentFactory.serializeEntity(a);
 		//componentFactory.serializeEntity(b);
 
-		quit();
+		//quit();
 
 		//////////////////////////////////////////////////
 
