@@ -8,11 +8,14 @@ namespace png {
 
 	class engineSystemType {
 	public:
+		engineSystemType(factoryType factoryRf) : componentFactory{factoryRf}{}
+
 		virtual void init() = 0;
 		virtual void update() = 0;
 		virtual void terminate() = 0;
 	private:
 		factoryType& componentFactory;
+
 	};
 
 	class systemManagerType {

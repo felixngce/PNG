@@ -8,8 +8,6 @@
 #include "File.h"
 #include "Serialization.h"
 
-
-
 namespace png {
 	enum engineStateType {
 		kError,
@@ -35,9 +33,21 @@ namespace png {
 		fileManagerType fileManager;
 		factoryType componentFactory;
 		systemManagerType systemManager;
-		
+	};
 
-		//All the system that engine control
+	class FPSControlType {
+	public:
+		void start();
+		void end();
+		double getElapsedTime();
+		double getCurrentTime();
+		static FPSControlType& getInstance() { static FPSControlType instance; return instance; }
+	private:
+		FPSControlType() = default;
+		const double targetFrameTime{ 1 / 60.0 };
+		double startTime;
+		double endTime;
+		double elapsedTime;
 	};
 
 }

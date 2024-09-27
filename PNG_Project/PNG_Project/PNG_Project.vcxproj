@@ -86,6 +86,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Assets.cpp" />
     <ClCompile Include="Debug.cpp" />
     <ClCompile Include="File.cpp" />
     <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp" />
@@ -106,6 +107,7 @@
     <ClCompile Include="Serialization.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Assets.h" />
     <ClInclude Include="Debug.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="Engine.h" />

@@ -9,7 +9,7 @@
 //Graphic System (inherent from engineSystem)
 
 namespace png {
-	class graphicsSystem : public engineSystem {
+	class graphicsSystem : public engineSystemType {
 		void init() override;
 		void update() override;
 	};
