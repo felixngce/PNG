@@ -68,7 +68,7 @@ namespace png {
 		//ImGui::Render();
 
 		////////////////////////////////////////////
-		quit();
+		//quit();
 	}
 
 	void engine::quit() {

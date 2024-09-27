@@ -87,6 +87,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Debug.cpp" />
+    <ClCompile Include="GuiFile.cpp" />
     <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp" />
     <ClCompile Include="ImGui\backends\imgui_impl_opengl2.cpp" />
     <ClCompile Include="ImGui\imgui.cpp" />
