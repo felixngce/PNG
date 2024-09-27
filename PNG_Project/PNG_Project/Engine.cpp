@@ -8,16 +8,18 @@
 #include <iostream>
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
-//#include "ImGui/backends/imgui_impl_opengl2.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
 
 
 namespace png {
+
+	float bg[3];
+
 	engineStateType engineType::init() {
 		/*Window init*/
 
 		GLHelper::init(1640, 980, "try");
-		std::cout << glGetString(GL_VERSION);
+		//std::cout << glGetString(GL_VERSION);
 
 		
 		/*************/
@@ -29,6 +31,7 @@ namespace png {
 		ImGui::StyleColorsDark();
 		ImGuiIO& io = ImGui::GetIO();
 		io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+		io.FontGlobalScale = 2.0f;
 
 		std::cout << "ENGINE CPP : \n" << GLHelper::ptr_window << std::endl;
 		ImGui_ImplGlfw_InitForOpenGL(window->ptr_window, true);
@@ -45,10 +48,10 @@ namespace png {
 	}
 	
 	void engineType::run() {
-		glClearColor(0.7f, 0.7f, 0.f, 1.f);
+
+		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
-		//ImGui_ImplOpenGL2_NewFrame();
-		//ImGui_ImplOpenGL3_NewFrame();
+
 		ImGui_ImplOpenGL3_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
@@ -125,6 +128,13 @@ namespace png {
 
 		ImGui::Begin("ImGui Debugging Window");
 		ImGui::Text("Any Debugging Output");
+		ImGui::End();
+
+
+		ImGui::Begin("Test");
+
+		ImGui::ColorPicker3("Background Color", bg);
+
 		ImGui::End();
 
 
