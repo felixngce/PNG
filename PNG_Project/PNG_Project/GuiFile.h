@@ -1,13 +1,11 @@
 #pragma once
 
-#pragma once
-
 /* Include headers */
 
 //#include "Debug.h"
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
-#include "ImGui/backends/imgui_impl_opengl2.h"
+#include "ImGui/backends/imgui_impl_opengl3.h"
 #include <GLFW/glfw3.h>
 
 

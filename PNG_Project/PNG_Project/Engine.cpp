@@ -21,13 +21,13 @@ namespace png {
 		/*Window init*/
 		//throw('s');
 
-		if (!glfwInit()) return kError;
+		/*if (!glfwInit()) return kError;
 		window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL);
 		if (!window)
 		{
 			glfwTerminate();
 			return kError;
-		}
+		}*/
 		///*************/
 		///* ImGui Init */
 		//ImGui::CreateContext();
@@ -39,7 +39,7 @@ namespace png {
 		
 
 		GLHelper::init(1640, 980, "try");
-		std::cout << glGetString(GL_VERSION);
+		//std::cout << glGetString(GL_VERSION);
 
 		glfwMakeContextCurrent(window->ptr_window);
 		
@@ -48,19 +48,9 @@ namespace png {
 		/* ImGui Init */
 
 
-		gui::init(window);
+		gui::init(window->ptr_window);
 
-		IMGUI_CHECKVERSION();
-		ImGui::CreateContext();
-
-		ImGui::StyleColorsDark();
-		ImGuiIO& io = ImGui::GetIO();
-		io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-
-		std::cout << "ENGINE CPP : \n" << GLHelper::ptr_window << std::endl;
-		ImGui_ImplGlfw_InitForOpenGL(window->ptr_window, true);
-		//ImGui_ImplOpenGL2_Init();
-		ImGui_ImplOpenGL3_Init("#version 450");
+		
 		/*************/
 
 		componentFactory.factoryInit();
@@ -74,9 +64,11 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT);
 		//ImGui_ImplOpenGL2_NewFrame();
 		//ImGui_ImplOpenGL3_NewFrame();
-		ImGui_ImplOpenGL3_NewFrame();
+		/*ImGui_ImplOpenGL3_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
-		ImGui::NewFrame();
+		ImGui::NewFrame();*/
+		
+		gui::begin();
 		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
 
 		//temp
@@ -84,8 +76,7 @@ namespace png {
 		physicSys.update();
 
 		//////////////////////////////////////////////////
-		glClear(GL_COLOR_BUFFER_BIT);
-		gui::begin();
+		//glClear(GL_COLOR_BUFFER_BIT);
 
 		std::string str = "some debugging outputw348279ihsdfkjh";
 		/////////////////Test////////////////////
@@ -96,6 +87,8 @@ namespace png {
 		//b = componentFactory.deserializeEntity();
 		//b = componentFactory.addEntity();
 		pngDebug::output(str, r, g, blue);
+		gui::end();
+
 		/*
 		///Sample Code to use pngDebug::output();
 		std::string ssdf{ "Component amount after add:" };
@@ -158,14 +151,14 @@ namespace png {
 		
 
 
-		ImGui::Begin("ImGui Debugging Window");
+		/*ImGui::Begin("ImGui Debugging Window");
 		ImGui::Text("Any Debugging Output");
-		ImGui::End();
+		ImGui::End();*/
 
 
-		ImGui::Render();
+//		ImGui::Render();
 
-		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+		//ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of Random ImGui code chunk*/
 		/* Random Call debug code here;
 		*/
@@ -193,7 +186,7 @@ namespace png {
 
 
 		glfwDestroyWindow(window->ptr_window);
-		glfwTerminate();
+		//glfwTerminate();
 
 
 		ImGui_ImplGlfw_Shutdown();

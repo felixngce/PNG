@@ -19,12 +19,19 @@
 
 //namespace gui{
     void gui::init(GLFWwindow* window) {
-        /* ImGui Init */
-        ImGui::CreateContext();
+        
+
         IMGUI_CHECKVERSION();
+        ImGui::CreateContext();
+
         ImGui::StyleColorsDark();
-        ImGui_ImplOpenGL2_Init();
+        ImGuiIO& io = ImGui::GetIO();
+        io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+
+        std::cout << "ENGINE CPP : \n" << window << std::endl;
         ImGui_ImplGlfw_InitForOpenGL(window, true);
+        //ImGui_ImplOpenGL2_Init();
+        ImGui_ImplOpenGL3_Init("#version 450");
         /*************/
     }
     
@@ -36,7 +43,7 @@
         To create a new window and output text
         //Will test out shifting this part to Debug
         */
-        ImGui_ImplOpenGL2_NewFrame();
+        ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
@@ -59,11 +66,12 @@
         ImGui::Begin("ImGui Debugging Window");
         ImGui::Text("Any Debugging Output");*/
 
+        /* End of Random ImGui code chunk*/
+
         ImGui::End();
 
         ImGui::Render();
-        ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
-        /* End of Random ImGui code chunk*/
+        ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
     }
     //void showWelcomePopu(bool* p_open){
     //    //The window gets created here. Passing the bool to ImGui::Begin causes the "x" button to show in the top right of the window. Pressing the "x" button toggles the bool passed to it as "true" or "false"
