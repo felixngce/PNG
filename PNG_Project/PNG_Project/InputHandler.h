@@ -5,34 +5,80 @@
 
 #include <GLFW/glfw3.h>
 
+/*************************************************************************************************************
+ * @class InputHandler
+ * @brief Manages input events like keyboard, mouse buttons, scrolling, and cursor movement for a GLFW window.
+ *************************************************************************************************************/
 class InputHandler {
 public:
-    // Constructor to initialize the InputHandler with the GLFW window
+    /*********************************************************************************
+     * @brief Constructor to initialize the InputHandler with the GLFW window.
+     * @param window Pointer to the GLFW window.
+     *********************************************************************************/
     InputHandler(GLFWwindow* window);
 
-    // Function to update input state each frame
-    void update();
+     /*********************************************************************************
+     * @brief Static callback function to handle key events.
+     *
+     * @param window Pointer to the GLFW window where the event occurred.
+     * @param key The key code of the key that was pressed, released, or repeated.
+     * @param scancode Platform-specific scancode of the key.
+     * @param action The type of key action (GLFW_PRESS, GLFW_RELEASE, GLFW_REPEAT).
+     * @param mods Modifier keys that were held during the key press (Shift, Control, Alt).
+     *********************************************************************************/
+    static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
+    
+    /**********************************************************************************
+     * @brief Static callback function to handle mouse button events.
+     *
+     * @param window Pointer to the GLFW window where the event occurred.
+     * @param button The mouse button that was pressed or released (GLFW_MOUSE_BUTTON_LEFT, etc.).
+     * @param action The type of action (GLFW_PRESS or GLFW_RELEASE).
+     * @param mods Modifier keys that were held during the mouse button event.
+     *********************************************************************************/
+    static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
+    
+    /**********************************************************************************
+     * @brief Static callback function to handle scroll events.
+     *
+     * @param window Pointer to the GLFW window where the event occurred.
+     * @param xoffset The horizontal scroll offset.
+     * @param yoffset The vertical scroll offset.
+     *********************************************************************************/
+    static void scrollCallback(GLFWwindow* window, double xoffset, double yoffset);
+    
+    /*********************************************************************************
+     * @brief Static callback function to handle cursor position events (mouse movement).
+     *
+     * @param window Pointer to the GLFW window where the event occurred.
+     * @param xpos The new X position of the cursor in the window.
+     * @param ypos The new Y position of the cursor in the window.
+     *********************************************************************************/
+    static void cursorPositionCallback(GLFWwindow* window, double xpos, double ypos);
 
-    // Getter functions for keyboard and mouse inputs
-    bool isKeyPressed(int key);        // Held down
-    bool isKeyTriggered(int key);      // Pressed down this frame
-    bool isKeyReleased(int key);       // Released this frame
+    // Mouse-related getters
+    /**********************************************************************************
+     * @brief Gets the current mouse position.
+     *
+     * @param xpos Reference to a double where the X position of the cursor will be stored.
+     * @param ypos Reference to a double where the Y position of the cursor will be stored.
+     *********************************************************************************/
+    static void getMousePosition(double& xpos, double& ypos);
 
-    // Mouse button states
-    bool isMouseButtonPressed(int button);  // Held down
-    bool isMouseTriggered(int button);      // Clicked (pressed down in this frame)
-    bool isMouseReleased(int button);       // Let go (released in this frame)
-    void getMousePosition(double& x, double& y);
+    /**********************************************************************************
+     * @brief Gets the most recent scroll values.
+     *
+     * @param xoffset Reference to a double where the horizontal scroll offset will be stored.
+     * @param yoffset Reference to a double where the vertical scroll offset will be stored.
+     *********************************************************************************/
+    static void getMouseScroll(double& xoffset, double& yoffset);
+
 
 private:
     GLFWwindow* m_window;   // The GLFW window we're working with
-    double m_mouseX, m_mouseY;  // Mouse position
 
-    // Store current and previous states of mouse buttons and keys
-    bool m_currentMouseButtons[GLFW_MOUSE_BUTTON_LAST + 1];
-    bool m_previousMouseButtons[GLFW_MOUSE_BUTTON_LAST + 1];
-    bool m_currentKeys[GLFW_KEY_LAST + 1];
-    bool m_previousKeys[GLFW_KEY_LAST + 1];
+    static double m_mouseX, m_mouseY;   // The current X / Y position of the mouse cursor in the window.
+    static double m_scrollXOffset, m_scrollYOffset;   // The most recent horizontal / vertical scroll offset.
 };
 
 #endif // INPUT_HANDLER_HPP
