@@ -33,7 +33,7 @@ namespace png {
 		std::cout << "ENGINE CPP : \n" << GLHelper::ptr_window << std::endl;
 		ImGui_ImplGlfw_InitForOpenGL(window->ptr_window, true);
 		//ImGui_ImplOpenGL2_Init();
-		ImGui_ImplOpenGL3_Init(reinterpret_cast<const char*>(glGetString(GL_SHADING_LANGUAGE_VERSION)));
+		ImGui_ImplOpenGL3_Init("#version 450");
 
 
 		/*************/
@@ -45,14 +45,14 @@ namespace png {
 	}
 	
 	void engineType::run() {
-		//glClearColor(0.7f, 0.7f, 0.f, 1.f);
+		glClearColor(0.7f, 0.7f, 0.f, 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		//ImGui_ImplOpenGL2_NewFrame();
 		//ImGui_ImplOpenGL3_NewFrame();
 		ImGui_ImplOpenGL3_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
-		ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
+		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
 
 		//temp
 		// update physics system
@@ -130,7 +130,7 @@ namespace png {
 
 		ImGui::Render();
 
-		//ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
+		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of Random ImGui code chunk*/
 		/* Random Call debug code here;
 		*/
