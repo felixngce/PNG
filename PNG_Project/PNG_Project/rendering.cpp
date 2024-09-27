@@ -1,4 +1,3 @@
-// TODO(Dedrick): This functions are not final and are purely for quick visualization.
 
 //#include "pch.h"
 #include "rendering.h"
