@@ -121,8 +121,8 @@ namespace png {
 		//ImGui::Render
 
 		/******** Render here *******/
-		glClearColor(0.7f, 0.7f, 0.f, 1.f);
-		glClear(GL_COLOR_BUFFER_BIT);
+		//glClearColor(0.7f, 0.7f, 0.f, 1.f);
+		//glClear(GL_COLOR_BUFFER_BIT);
 
 		Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
 		Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
