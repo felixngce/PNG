@@ -5,14 +5,17 @@ namespace png {
 	
 
 	void physicsSystem::update() {
-		std::cout << "---- phy sys update ----" << std::endl;
+		//std::cout << "---- phy sys update ----" << std::endl;
 	}
 }
 
 
 
 // shapes to shapes collision
+// circle circle
+// AABB collision
 // point to line or rectangle
+// print if got collide or never
 
 // movement
 
@@ -23,7 +26,7 @@ namespace png {
 // input mouse to object collision
 
 // // Dn aabb. 
-// Do the snapping. Clamping??.
+// Do the snapping. Clamping hotspot
 
 
 // delta time
