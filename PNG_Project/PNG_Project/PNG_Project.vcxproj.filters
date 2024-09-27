@@ -53,6 +53,12 @@
       <Filter>Imgui</Filter>
     </ClCompile>
     <ClCompile Include="Matrix3x3.cpp" />
+    <ClCompile Include="Window.cpp" />
+    <ClCompile Include="HUDSystem.cpp" />
+    <ClCompile Include="Render.cpp" />
+    <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="..\Extern\glad\src\glad.c" />
+    <ClCompile Include="ImGui\backends\imgui_impl_opengl3.cpp" />
     <ClCompile Include="Assets.cpp">
       <Filter>File</Filter>
     </ClCompile>
@@ -122,6 +128,13 @@
       <Filter>File</Filter>
     </ClInclude>
     <ClInclude Include="Matrix3x3.h" />
+    <ClInclude Include="Window.h" />
+    <ClInclude Include="HUDSystem.h" />
+    <ClInclude Include="Render.h" />
+    <ClInclude Include="Shader.h" />
+    <ClInclude Include="GraphicsInclude.h" />
+    <ClInclude Include="ImGui\backends\imgui_impl_opengl3.h" />
+    <ClInclude Include="ImGui\backends\imgui_impl_opengl3_loader.h" />
     <ClInclude Include="Assets.h">
       <Filter>File</Filter>
     </ClInclude>
@@ -156,8 +169,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Vector2D.tpp">
-      <Filter>Maths</Filter>
-    </None>
+    <None Include="Vector2D.tpp" />
   </ItemGroup>
 </Project>

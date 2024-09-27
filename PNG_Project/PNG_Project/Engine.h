@@ -7,6 +7,7 @@
 #include "Factory.h"
 #include "File.h"
 #include "Serialization.h"
+#include "Window.h"
 
 namespace png {
 	enum engineStateType {
@@ -29,7 +30,7 @@ namespace png {
 	private:
 		bool running;
 		
-		GLFWwindow* window;
+		GLHelper* window;
 		fileManagerType fileManager;
 		factoryType componentFactory;
 		systemManagerType systemManager;

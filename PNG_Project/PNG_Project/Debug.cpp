@@ -2,6 +2,7 @@
 #include "ImGui/imgui.h"
 #include "Debug.h"
 #include <iostream>
+#include <chrono>
 /* Assertion Code */
 // uncomment to disable assert()
 // #define NDEBUG
@@ -23,10 +24,10 @@
 /* Test Assert within pngDebug */
 void pngDebug::testAssert() {
 	assert( 1 == 1); //System Start
-	std::cout << "System Started\n";
+	//std::cout << "System Started\n";
 
 	assert((void("void helps to avoid 'unused value' warning"), 2 * 2 == 4)); //A lil confused on the void, testing
-	std::cout << "System Running\n";
+	//std::cout << "System Running\n";
 	
 	/* The two lines below will kill the program here with an assertion error.*/
 	/*
@@ -34,4 +35,6 @@ void pngDebug::testAssert() {
 	std::cout << "System Started\n";
 	*/
 
+
+	//std::cout << lastRender << std::endl;
 }

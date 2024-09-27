@@ -26,6 +26,15 @@ namespace png {
 		std::vector<int> abc{};
 	};
 
+	struct textureComponentType {
+		//GLuint textureID;
+		std::string texturePath;
+	};
+
+	struct volumeComponentType {
+		float volume;
+	};
+
 	////////////
 
 	class componentDataBaseType {
