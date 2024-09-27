@@ -1,4 +1,10 @@
 #pragma once
 
+#include "System.h"
+
+#include <vector>
+#include <string>
+#include <iostream>
+
 //This file is used maths library. With all maths related function and class
 //Eg., matrix, vector

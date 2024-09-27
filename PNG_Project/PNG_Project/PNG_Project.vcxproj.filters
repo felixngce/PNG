@@ -1,79 +1,20 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Debug">
-      <UniqueIdentifier>{ecd39380-3d99-4f58-80b2-910d50f8cc52}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Events">
-      <UniqueIdentifier>{de728c03-5a26-4b49-891f-084c59b8987f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="File">
-      <UniqueIdentifier>{c6e5570a-62af-47a3-8ed2-449d860fef82}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Graphics">
-      <UniqueIdentifier>{f79c009e-e002-4d71-ad6a-6424427a942f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Maths">
-      <UniqueIdentifier>{baa3d11d-d5ad-43ca-a66f-b9f33e83aa23}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Physics">
-      <UniqueIdentifier>{c762f5b8-05ee-41f4-8fd4-ea0c793c98d5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Main">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="Engine">
-      <UniqueIdentifier>{46ef58a1-21e0-488b-9b4a-9305b523e438}</UniqueIdentifier>
-    </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="Main.cpp">
-      <Filter>Main</Filter>
+    <ClCompile Include="Component.cpp">
+      <Filter>Engine</Filter>
     </ClCompile>
     <ClCompile Include="Engine.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
-    <ClCompile Include="Physics.cpp">
-      <Filter>Physics</Filter>
-    </ClCompile>
     <ClCompile Include="Entity.cpp">
-      <Filter>Engine</Filter>
-    </ClCompile>
-    <ClCompile Include="Component.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
     <ClCompile Include="Factory.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
-      <Filter>Main</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\backends\imgui_impl_opengl2.cpp">
-      <Filter>Main</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\imgui.cpp">
-      <Filter>Main</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\imgui_demo.cpp">
-      <Filter>Main</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\imgui_draw.cpp">
-      <Filter>Main</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\imgui_tables.cpp">
-      <Filter>Main</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\imgui_widgets.cpp">
-      <Filter>Main</Filter>
-    </ClCompile>
     <ClCompile Include="Debug.cpp">
       <Filter>Debug</Filter>
-    </ClCompile>
-<<<<<<< Updated upstream
-=======
-    <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
-      <Filter>Physics</Filter>
     </ClCompile>
     <ClCompile Include="Physics.cpp">
       <Filter>Physics</Filter>
@@ -102,54 +43,41 @@
     <ClCompile Include="Main.cpp">
       <Filter>Main</Filter>
     </ClCompile>
-    <ClCompile Include="Matrix3x3.cpp" />
-    <ClCompile Include="GuiFile.cpp">
+    <ClCompile Include="File.cpp">
+      <Filter>File</Filter>
+    </ClCompile>
+    <ClCompile Include="Serialization.cpp">
+      <Filter>File</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
       <Filter>Imgui</Filter>
     </ClCompile>
->>>>>>> Stashed changes
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Physics.h">
-      <Filter>Physics</Filter>
-    </ClInclude>
-    <ClInclude Include="Maths.h">
-      <Filter>Maths</Filter>
-    </ClInclude>
-    <ClInclude Include="Graphic.h">
-      <Filter>Graphics</Filter>
-    </ClInclude>
-    <ClInclude Include="File.h">
-      <Filter>File</Filter>
-    </ClInclude>
-    <ClInclude Include="Events.h">
-      <Filter>Events</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine.h">
+    <ClInclude Include="Component.h">
       <Filter>Engine</Filter>
     </ClInclude>
-    <ClInclude Include="System.h">
+    <ClInclude Include="Engine.h">
       <Filter>Engine</Filter>
     </ClInclude>
     <ClInclude Include="Entity.h">
       <Filter>Engine</Filter>
     </ClInclude>
-    <ClInclude Include="Component.h">
-      <Filter>Engine</Filter>
-    </ClInclude>
     <ClInclude Include="Factory.h">
       <Filter>Engine</Filter>
     </ClInclude>
-<<<<<<< Updated upstream
-    <ClInclude Include="Debug.h" />
-    <ClInclude Include="ImGui\backends\imgui_impl_glfw.h" />
-    <ClInclude Include="ImGui\backends\imgui_impl_opengl2.h" />
-    <ClInclude Include="ImGui\imconfig.h" />
-    <ClInclude Include="ImGui\imgui.h" />
-    <ClInclude Include="ImGui\imgui_internal.h" />
-    <ClInclude Include="ImGui\imstb_rectpack.h" />
-    <ClInclude Include="ImGui\imstb_textedit.h" />
-    <ClInclude Include="ImGui\imstb_truetype.h" />
-=======
+    <ClInclude Include="System.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Debug.h">
+      <Filter>Debug</Filter>
+    </ClInclude>
+    <ClInclude Include="Events.h">
+      <Filter>Events</Filter>
+    </ClInclude>
+    <ClInclude Include="File.h">
+      <Filter>File</Filter>
+    </ClInclude>
     <ClInclude Include="Physics.h">
       <Filter>Physics</Filter>
     </ClInclude>
@@ -186,7 +114,9 @@
     <ClInclude Include="Vector2D.h">
       <Filter>Maths</Filter>
     </ClInclude>
-    <ClInclude Include="Matrix3x3.h" />
+    <ClInclude Include="Serialization.h">
+      <Filter>File</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -221,6 +151,5 @@
     <None Include="Vector2D.tpp">
       <Filter>Maths</Filter>
     </None>
->>>>>>> Stashed changes
   </ItemGroup>
 </Project>
