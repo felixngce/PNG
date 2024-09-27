@@ -30,6 +30,7 @@ bool GLHelper::init(GLint width, GLint height, std::string title) {
 	glfwWindowHint(GLFW_BLUE_BITS, 8); glfwWindowHint(GLFW_ALPHA_BITS, 8);
 
 	GLHelper::ptr_window = glfwCreateWindow(width, height, title.c_str(), NULL, NULL);
+	std::cout << GLHelper::ptr_window;
 	if (!GLHelper::ptr_window) {
 		std::cerr << "GLFW unable to create OpenGL context - abort program\n";
 		glfwTerminate();
@@ -46,6 +47,7 @@ bool GLHelper::init(GLint width, GLint height, std::string title) {
 
 
 }
+
 
 void GLHelper::cleanup() {
 	// Part 1
