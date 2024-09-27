@@ -11,6 +11,7 @@
 #include "ImGui/backends/imgui_impl_opengl2.h"
 
 #include "Matrix3x3.h"
+#include "Drawing.h"
 
 
 namespace png {
@@ -18,6 +19,8 @@ namespace png {
 		/*Window init*/
 		GLHelper::init(1640, 980, "try");
 
+		
+		Renderer::Init();
 
 		/*************/
 
@@ -100,6 +103,10 @@ namespace png {
 		/******** Render here *******/
 		glClearColor(0.7f, 0.7f, 0.f, 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
+
+		Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
+		Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
+
 		/* Random ImGui code here -
 		To create a new window and output text
 		//Will test out shifting this part to Debug
@@ -146,7 +153,7 @@ namespace png {
 		ImGui::DestroyContext();
 		/* End of Random ImGui code chunk 2 */
 
-
+		Renderer::Shutdown();
 		glfwTerminate();
 	}
 

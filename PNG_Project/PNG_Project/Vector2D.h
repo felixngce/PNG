@@ -8,11 +8,9 @@
 
 
 template<typename T>
-class Vector2DType {
-private:
+struct Vector2DType {
     T x, y;
 
-public:
 
     struct ReflectedLineSegment {
         Vector2DType<T> start;
@@ -126,6 +124,8 @@ public:
 
     //
 };
+
+using Vec2 = Vector2DType<float>;
 #include "Vector2D.tpp"
 
 #endif // Vector2DType_H
