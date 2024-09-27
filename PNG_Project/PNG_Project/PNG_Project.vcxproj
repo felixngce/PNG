@@ -115,6 +115,7 @@
     <ClInclude Include="Factory.h" />
     <ClInclude Include="File.h" />
     <ClInclude Include="Graphic.h" />
+    <ClInclude Include="GuiFile.h" />
     <ClInclude Include="ImGui\backends\imgui_impl_glfw.h" />
     <ClInclude Include="ImGui\backends\imgui_impl_opengl2.h" />
     <ClInclude Include="ImGui\imconfig.h" />

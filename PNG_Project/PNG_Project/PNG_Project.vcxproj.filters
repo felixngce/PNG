@@ -52,6 +52,8 @@
     <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
       <Filter>Imgui</Filter>
     </ClCompile>
+    <ClCompile Include="GuiFile.cpp" />
+    <ClCompile Include="Matrix3x3.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -116,6 +118,10 @@
     </ClInclude>
     <ClInclude Include="Serialization.h">
       <Filter>File</Filter>
+    </ClInclude>
+    <ClInclude Include="Matrix3x3.h" />
+    <ClInclude Include="GuiFile.h">
+      <Filter>Imgui</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

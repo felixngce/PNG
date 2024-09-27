@@ -3,16 +3,18 @@
 #include "Factory.h"
 #include "Entity.h"
 #include "Debug.h"
+#include "GuiFile.h"
 //temp
 #include <iostream>
-#include "ImGui/imgui.h"
-#include "ImGui/backends/imgui_impl_glfw.h"
-#include "ImGui/backends/imgui_impl_opengl2.h"
 
-
+int r = 255;
+int g = 0;
+int blue = 0;
 namespace png {
 	engineStateType engineType::init() {
 		/*Window init*/
+		//throw('s');
+
 		if (!glfwInit()) return kError;
 		window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL);
 		if (!window)
@@ -21,16 +23,15 @@ namespace png {
 			return kError;
 		}
 		glfwMakeContextCurrent(window);
-		/*************/
-
-		/* ImGui Init */
-		ImGui::CreateContext();
-		IMGUI_CHECKVERSION();
-		ImGui::StyleColorsDark();
-		ImGui_ImplOpenGL2_Init();
-		ImGui_ImplGlfw_InitForOpenGL(window, true);
-		/*************/
-
+		///*************/
+		///* ImGui Init */
+		//ImGui::CreateContext();
+		//IMGUI_CHECKVERSION();
+		//ImGui::StyleColorsDark();
+		//ImGui_ImplOpenGL2_Init();
+		//ImGui_ImplGlfw_InitForOpenGL(window, true);
+		///*************/
+		gui::init(window);
 		
 		componentFactory.factoryInit();
 		running = true;
@@ -40,9 +41,12 @@ namespace png {
 	
 	void engineType::run() {
 
-		// update physics system
-		physicSys.update();
 
+		//////////////////////////////////////////////////
+		glClear(GL_COLOR_BUFFER_BIT);
+		gui::begin();
+
+		std::string str = "some debugging outputw348279ihsdfkjh";
 		/////////////////Test////////////////////
 		entityType a{};
 		entityType b{};
@@ -50,7 +54,16 @@ namespace png {
 		//a = componentFactory.addEntity();
 		//b = componentFactory.deserializeEntity();
 		//b = componentFactory.addEntity();
-		std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
+		pngDebug::output(str, r, g, blue);
+		/*
+		///Sample Code to use pngDebug::output();
+		std::string ssdf{ "Component amount after add:" };
+		ssdf += std::to_string(componentFactory.getEntityCount());
+		ssdf += "\n";
+		pngDebug::output(ssdf);
+		/////////////////////////////////////////////////////////
+		*/
+
 		a = componentFactory.cloneEntity(b);
 		std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
 		//Test add and access component
@@ -63,13 +76,13 @@ namespace png {
 		//std::cout << "a has data " << output.x << ", " << output.y << std::endl;
 		test1Type output = componentFactory.getComponentData<test1Type>(b);
 		test2Type output2 = componentFactory.getComponentData<test2Type>(b);
-		std::cout << "b has data " << output.x << ", " << output.y << " and ";
+		//std::cout << "b has data " << output.x << ", " << output.y << " and ";
 		for (std::size_t i{}; i < output2.abc.size(); ++i) {
 			std::cout << output2.abc[i] << ",";
 		}
 		output = componentFactory.getComponentData<test1Type>(a);
 		output2 = componentFactory.getComponentData<test2Type>(a);
-		std::cout << "a has data " << output.x << ", " << output.y << " and ";
+		//std::cout << "a has data " << output.x << ", " << output.y << " and ";
 		for (std::size_t i{}; i < output2.abc.size(); ++i) {
 			std::cout << output2.abc[i] << ",";
 		}
@@ -79,38 +92,22 @@ namespace png {
 
 		//quit();
 
-		//////////////////////////////////////////////////
+		
+		
+		//pngDebug::output("System Shutting Down");
 
-		//ImGui::Begin("ImGui Debugging Window");
-		//ImGui::Text("After Remove entity: \n");
-		//ImGui::Text("a has data: \n");
-		//ImGui::Text((std::to_string(output.x)).c_str());
-		//ImGui::Text(",");
-		//ImGui::Text((std::to_string(output.y)).c_str());
-		//ImGui::Text("\nComponent amount after delete: ");
-		//ImGui::Text((std::to_string(componentFactory.getEntityCount())).c_str());
+
+		//ImGui::Begin("ImGui Debugging Window2");
 		//ImGui::End();
 
-		//ImGui::Render
-
-		/******** Render here *******/
-		glClear(GL_COLOR_BUFFER_BIT);
-
-		/* Random ImGui code here -
-		To create a new window and output text
-		//Will test out shifting this part to Debug
-		*/
-		ImGui_ImplOpenGL2_NewFrame();
-		ImGui_ImplGlfw_NewFrame();
-		ImGui::NewFrame();
-
-		ImGui::Begin("ImGui Debugging Window");
-		ImGui::Text("Any Debugging Output");
-		ImGui::End();
+		// update physics system
+		physicSys.update();
+		gui::end();
+		/*ImGui::End();
 
 		ImGui::Render();
 		ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
-		/* End of Random ImGui code chunk*/
+		*//* End of Random ImGui code chunk*/
 		/* Random Call debug code here;
 		*/
 		pngDebug::testAssert();
@@ -131,6 +128,7 @@ namespace png {
 	}
 
 	void engineType::unload() {
+
 		/* Random ImGui code chunk 2 -
 		To close the instance */
 		ImGui_ImplOpenGL2_Shutdown();
