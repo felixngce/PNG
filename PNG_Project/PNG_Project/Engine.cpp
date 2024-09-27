@@ -1,8 +1,9 @@
 #include "Engine.h"
-
+#include "GraphicsInclude.h"
 #include "Factory.h"
 #include "Entity.h"
 #include "Debug.h"
+#include "HUDSystem.h"
 //temp
 #include <iostream>
 #include "ImGui/imgui.h"
@@ -15,14 +16,9 @@
 namespace png {
 	engineStateType engineType::init() {
 		/*Window init*/
-		if (!glfwInit()) return kError;
-		window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL);
-		if (!window)
-		{
-			glfwTerminate();
-			return kError;
-		}
-		glfwMakeContextCurrent(window);
+		GLHelper::init(1640, 980, "try");
+
+
 		/*************/
 
 		/* ImGui Init */
@@ -30,7 +26,7 @@ namespace png {
 		IMGUI_CHECKVERSION();
 		ImGui::StyleColorsDark();
 		ImGui_ImplOpenGL2_Init();
-		ImGui_ImplGlfw_InitForOpenGL(window, true);
+		ImGui_ImplGlfw_InitForOpenGL(window->ptr_window, true);
 		/*************/
 
 		/* Create object for math matrix and testing */
@@ -102,8 +98,8 @@ namespace png {
 		//ImGui::Render
 
 		/******** Render here *******/
+		glClearColor(0.7f, 0.7f, 0.f, 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
-
 		/* Random ImGui code here -
 		To create a new window and output text
 		//Will test out shifting this part to Debug
@@ -111,9 +107,14 @@ namespace png {
 		ImGui_ImplOpenGL2_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
+		//temp
+		volumeComponentType volume{ 0.5 };
+		HUDSystem* hudSys = new HUDSystem();
+		hudSys->RenderUI(volume);
 
 		ImGui::Begin("ImGui Debugging Window");
 		ImGui::Text("Any Debugging Output");
+
 		ImGui::End();
 
 		ImGui::Render();
@@ -123,15 +124,14 @@ namespace png {
 		*/
 		pngDebug::testAssert();
 
-		/* Swap front and back buffers */
-		glfwSwapBuffers(window);
+		glfwSwapBuffers(window->ptr_window);
 		/****** Render End*******/
 		
 		/* Poll for and process events */
 		glfwPollEvents();
 
 		//Check for whether engine continue
-		if (glfwWindowShouldClose(window)) {
+		if (glfwWindowShouldClose(window->ptr_window)) {
 			quit();
 		}
 
