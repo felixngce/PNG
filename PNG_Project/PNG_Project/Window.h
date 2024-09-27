@@ -1,6 +1,6 @@
 #pragma once
 
-#include <GLFW/glfw3.h>
+#include "GraphicsInclude.h"
 #include <string>
 
 struct GLHelper {
@@ -12,4 +12,5 @@ struct GLHelper {
 	static std::string title;
 	static GLFWwindow* ptr_window;
 
+	static GLFWwindow* getWindowContext();
 };

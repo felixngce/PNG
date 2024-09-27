@@ -21,6 +21,9 @@
     <ClCompile Include="Serialization.cpp" />
     <ClCompile Include="Window.cpp" />
     <ClCompile Include="HUDSystem.cpp" />
+    <ClCompile Include="Render.cpp" />
+    <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="..\Extern\glad\src\glad.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Debug.h" />
@@ -47,6 +50,9 @@
     <ClInclude Include="Vector2D.h" />
     <ClInclude Include="Window.h" />
     <ClInclude Include="HUDSystem.h" />
+    <ClInclude Include="Render.h" />
+    <ClInclude Include="Shader.h" />
+    <ClInclude Include="GraphicsInclude.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Vector2D.tpp" />

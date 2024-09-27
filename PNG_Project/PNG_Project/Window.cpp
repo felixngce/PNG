@@ -37,6 +37,11 @@ bool GLHelper::init(GLint width, GLint height, std::string title) {
 	}
 
 	glfwMakeContextCurrent(GLHelper::ptr_window);
+
+	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+		std::cerr << "Failed to initialize GLAD" << std::endl;
+	}
+	
 	glViewport(0, 0, GLHelper::width, GLHelper::height);
 
 
@@ -45,6 +50,11 @@ bool GLHelper::init(GLint width, GLint height, std::string title) {
 void GLHelper::cleanup() {
 	// Part 1
 	glfwTerminate();
+}
+
+GLFWwindow* GLHelper::getWindowContext()
+{
+	return ptr_window;
 }
 
 

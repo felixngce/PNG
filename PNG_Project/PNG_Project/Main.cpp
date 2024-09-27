@@ -11,6 +11,9 @@
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl2.h"
 #include "Window.h"
+#include "Render.h"
+#include "Shader.h"
+
 using namespace png;
 
 int main() {
@@ -22,13 +25,14 @@ int main() {
         //Debug for fail init
         std::cout << "init fail" << std::endl;
     }
- 
+
     /* Loop until the user closes the window */
     while (coreEngine.engineRunning())
     {
         //Start time of game loop, Ensure always at the top
         double startTime = glfwGetTime();
-        
+
+
         coreEngine.run();
 
         //End Time of Game loop. Always at the bottom
