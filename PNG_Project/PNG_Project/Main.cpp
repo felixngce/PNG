@@ -4,6 +4,7 @@
 #include <iostream>
 #include <thread>
 #include <chrono>
+#include <exception>
 
 #include "Matrix3x3.h"
 #include "Debug.h"

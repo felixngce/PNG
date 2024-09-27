@@ -4,42 +4,37 @@
 
 #include <math.h>
 
+#define M_PI 3.14159265358979323846
+
 
 template<typename T>
-class Vector2DType {
-private:
+struct Vector2DType {
     T x, y;
 
-public:
 
     struct ReflectedLineSegment {
-        Vector2D<T> start;
-        Vector2D<T> end;
+        Vector2DType<T> start;
+        Vector2DType<T> end;
 
     };
 
-    struct ReflectedLineSegment {
-        Vector2D<T> start;
-        Vector2D<T> end;
-
-    };
 
     // Constructor
-    Vector2D(T x = T(0), T y = T(0));
+    Vector2DType(T x = T(0), T y = T(0));
 
 
     ////////////////// OPERATORS //////////////////
         // Addition
-    Vector2D operator+(const Vector2D& v) const;
+    Vector2DType operator+(const Vector2DType& v) const;
 
     // Subtraction
-    Vector2D operator-(const Vector2D& v) const;
+    Vector2DType operator-(const Vector2DType& v) const;
 
     // Scalar Multiplication
-    Vector2D operator*(T scalar) const;
+    Vector2DType operator*(T scalar) const;
 
     // Scalar Division
-    Vector2D operator/(T scalar) const;
+    Vector2DType operator/(T scalar) const;
 
 
 
@@ -49,41 +44,41 @@ public:
     T magnitude() const;
 
     // Normalize the vector (Standard Unit Vector)
-    Vector2D normalize() const;
+    Vector2DType normalize() const;
 
     // Computing the normal of the vector
-    Vector2D normalVector() const;
+    Vector2DType normalVector() const;
 
     // Form the vector
-    Vector2D formVector(const Vector2D& point1, const Vector2D& point2) const;
+    Vector2DType formVector(const Vector2DType& point1, const Vector2DType& point2) const;
 
     // Dot Product
-    Vector2D<T> midPoint(const Vector2D& lineStart, const Vector2D& lineEnd) const;
+    Vector2DType<T> midPoint(const Vector2DType& lineStart, const Vector2DType& lineEnd) const;
 
     // Dot Product
-    T dotProduct(const Vector2D& point1, const Vector2D& point2) const;
+    T dotProduct(const Vector2DType& point1, const Vector2DType& point2) const;
 
     // Gradient
-    T gradientOfLine(const Vector2D& point1, const Vector2D& point2) const;
+    T gradientOfLine(const Vector2DType& point1, const Vector2DType& point2) const;
 
     // Check if lines are parallel
-    bool areParallel(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const;
+    bool areParallel(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
 
     // Check if lines are perpendicular
-    bool arePerpendicular(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const;
+    bool arePerpendicular(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
 
 
 
 
     ////////////////// ANGLE //////////////////
         // Calculate angle using Sine (3D)
-    T angle_3D(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const;
+    T angle_3D(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
 
     // Calculate angle using Cosine
-    T angle_2D(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const;
+    T angle_2D(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
 
     // Calculate angle between 2 lines 
-    T angle_BetweenLines(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const;
+    T angle_BetweenLines(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
 
     // Conversion of angle from Rad to Degreee
     T angle_RadtoDeg(const T angleRad) const;
@@ -94,41 +89,43 @@ public:
 
     ////////////////// DISTANCE //////////////////
         // Compute distance between two point
-    T distance_PointToPoint(const Vector2D& point1, const Vector2D& point2) const;
+    T distance_PointToPoint(const Vector2DType& point1, const Vector2DType& point2) const;
 
     // Compute distance between point and line
-    T distance_PointToLine(const Vector2D& point, const Vector2D& lineStart, const Vector2D& lineEnd) const;
+    T distance_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd) const;
 
     // Compute distance between two lines (returns 0 if they intersect)
-    T distance_LineToLine(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const;
+    T distance_LineToLine(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
 
 
     ////////////////// ORTHOGORNAL PROJECTIONS //////////////////
         // Orthogonal project of point to line
-    Vector2D orthogonalProjection_PointToLine(const Vector2D& point, const Vector2D& lineStart, const Vector2D& lineEnd) const;
+    Vector2DType orthogonalProjection_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd) const;
 
     // Orthogonal project of line segment about another line segment
-    Vector2D orthogonalProjection_LineToLine(const Vector2D& line1Start, const Vector2D& line1End, const Vector2D& line2Start, const Vector2D& line2End) const;
+    Vector2DType orthogonalProjection_LineToLine(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
 
 
 
     ////////////////// REFLECTIONS //////////////////
 
         // Orthogonal reflection of point to line
-    Vector2D reflection_PointToLine(const Vector2D& point, const Vector2D& lineStart, const Vector2D& lineEnd) const;
+    Vector2DType reflection_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd) const;
 
     // Reflection of a line segment about another line segment
-    //ReflectedLineSegment reflection_Lines(const Vector2D& lineStart, const Vector2D& lineEnd, 
-   //                                       const Vector2D& lineSegmentStart, const Vector2D& lineSegmentEnd) const;
+    //ReflectedLineSegment reflection_Lines(const Vector2DType& lineStart, const Vector2DType& lineEnd, 
+   //                                       const Vector2DType& lineSegmentStart, const Vector2DType& lineSegmentEnd) const;
     // Skew reflection of point to line
-    Vector2D skewReflection_PointToLine(const Vector2D& point, const Vector2D& lineStart, const Vector2D& lineEnd) const;
+    Vector2DType skewReflection_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd) const;
 
     // Skew reflection of a line segment about another line segment
-    //ReflectedLineSegment Vector2D<T>::skewReflection_LineToLine(const Vector2D& lineStart, const Vector2D& lineEnd, 
-    //                                                            const Vector2D& axisLineStart, const Vector2D& axisLineEnd) const
+    //ReflectedLineSegment Vector2DType<T>::skewReflection_LineToLine(const Vector2DType& lineStart, const Vector2DType& lineEnd, 
+    //                                                            const Vector2DType& axisLineStart, const Vector2DType& axisLineEnd) const
 
     //
 };
+
+using Vec2 = Vector2DType<float>;
 #include "Vector2D.tpp"
 
-#endif // VECTOR2D_H
+#endif // Vector2DType_H

@@ -10,6 +10,9 @@
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
 
+#include "Matrix3x3.h"
+#include "Drawing.h"
+
 
 namespace png {
 
@@ -22,6 +25,8 @@ namespace png {
 		//std::cout << glGetString(GL_VERSION);
 
 		
+		Renderer::Init();
+
 		/*************/
 
 		/* ImGui Init */
@@ -38,9 +43,11 @@ namespace png {
 		//ImGui_ImplOpenGL2_Init();
 		ImGui_ImplOpenGL3_Init("#version 450");
 
+		/* Create object for math matrix and testing */
+		Matrix3x3 matrix3x3;
+		matrix3x3.TestMyMath();
 
-		/*************/
-
+		
 		componentFactory.factoryInit();
 		running = true;
 
@@ -61,6 +68,8 @@ namespace png {
 		// update physics system
 		physicSys.update();
 
+		
+
 		/////////////////Test////////////////////
 		entityType a{};
 		entityType b{};
@@ -68,9 +77,9 @@ namespace png {
 		//a = componentFactory.addEntity();
 		//b = componentFactory.deserializeEntity();
 		//b = componentFactory.addEntity();
-		std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
+		//std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
 		a = componentFactory.cloneEntity(b);
-		std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
+		//std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
 		//Test add and access component
 		//componentFactory.setComponent<test1Type>(a, { 10,20 });
 		//componentFactory.setComponent<test1Type>(b, { 7,25 });
@@ -81,13 +90,13 @@ namespace png {
 		//std::cout << "a has data " << output.x << ", " << output.y << std::endl;
 		test1Type output = componentFactory.getComponentData<test1Type>(b);
 		test2Type output2 = componentFactory.getComponentData<test2Type>(b);
-		std::cout << "b has data " << output.x << ", " << output.y << " and ";
+		//std::cout << "b has data " << output.x << ", " << output.y << " and ";
 		for (std::size_t i{}; i < output2.abc.size(); ++i) {
 			std::cout << output2.abc[i] << ",";
 		}
 		output = componentFactory.getComponentData<test1Type>(a);
 		output2 = componentFactory.getComponentData<test2Type>(a);
-		std::cout << "a has data " << output.x << ", " << output.y << " and ";
+		//std::cout << "a has data " << output.x << ", " << output.y << " and ";
 		for (std::size_t i{}; i < output2.abc.size(); ++i) {
 			std::cout << output2.abc[i] << ",";
 		}
@@ -112,7 +121,12 @@ namespace png {
 		//ImGui::Render
 
 		/******** Render here *******/
-		
+		glClearColor(0.7f, 0.7f, 0.f, 1.f);
+		glClear(GL_COLOR_BUFFER_BIT);
+
+		Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
+		Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
+
 		/* Random ImGui code here -
 		To create a new window and output text
 		//Will test out shifting this part to Debug
@@ -176,7 +190,7 @@ namespace png {
 		ImGui::DestroyContext();
 		/* End of Random ImGui code chunk 2 */
 
-
+		Renderer::Shutdown();
 		glfwTerminate();
 	}
 
