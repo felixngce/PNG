@@ -21,7 +21,7 @@ namespace png {
 	public:
 		const double targetFrameTime{ 1 / 60.0 };
 		
-		engineType() : window{}, physicSys {}, componentFactory{ fileManager }, fileManager{} {}
+		engineType() : window{}, componentFactory{ fileManager }, fileManager{} {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -33,8 +33,8 @@ namespace png {
 		
 		GLFWwindow* window;
 		fileManagerType fileManager;
-		physicsSystem physicSys;
 		factoryType componentFactory;
+		systemManagerType systemManager;
 		
 
 		//All the system that engine control

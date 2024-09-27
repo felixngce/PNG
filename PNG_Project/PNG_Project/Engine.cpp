@@ -41,7 +41,7 @@ namespace png {
 	void engineType::run() {
 
 		// update physics system
-		physicSys.update();
+		//physicSys.update();
 
 		/////////////////Test////////////////////
 		entityType a{};
@@ -150,8 +150,4 @@ namespace png {
 		return running;
 	}
 
-
-	void engineSystem::update() {
-
-	}
 }
