@@ -2,6 +2,7 @@
 #include "ImGui/imgui.h"
 #include "Debug.h"
 #include <iostream>
+#include <chrono>
 /* Assertion Code */
 // uncomment to disable assert()
 // #define NDEBUG
@@ -34,4 +35,6 @@ void pngDebug::testAssert() {
 	std::cout << "System Started\n";
 	*/
 
+
+	//std::cout << lastRender << std::endl;
 }
