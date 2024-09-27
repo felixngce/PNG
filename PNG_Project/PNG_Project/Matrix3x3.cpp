@@ -1,10 +1,16 @@
 
 // include files
 //#include "Maths.h"
+//#include "Vector2D.h"
 #include "Matrix3x3.h"
+
 
 #include <math.h>
 #include <iostream>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 
 
 // include the main.h
@@ -33,6 +39,7 @@ inverse
 
 
 // rmb testing to output
+// check for other mat fn
 
 
 namespace png
@@ -178,8 +185,67 @@ namespace png
     void Matrix3x3::TestMyMath() {
         std::cout << "---- testings for mat3x3 ----" << std::endl;
 
-        //Matrix3x3 m0; // Declare m0 as a Matrix3x3 object
-        //Mtx33Identity(m0); // Initialize m0 as an identity matrix
+        // Create an identity matrix and print it
+        Matrix3x3 m0;
+        Mtx33Identity(m0);
+        std::cout << "Identity Matrix: " << std::endl;
+        for (int i = 0; i < 9; ++i) {
+            std::cout << m0.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
+        }
+
+        // Test Translation
+        float translateX = 2.0f;
+        float translateY = 3.0f;
+        Matrix3x3 m1;
+        Mtx33Translate(m1, translateX, translateY);
+        std::cout << "Translation Matrix (2, 3): " << std::endl;
+        for (int i = 0; i < 9; ++i) {
+            std::cout << m1.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
+        }
+
+        // Test Scaling
+        float scaleX = 1.5f;
+        float scaleY = 0.5f;
+        Matrix3x3 m2;
+        Mtx33Scale(m2, scaleX, scaleY);
+        std::cout << "Scaling Matrix (1.5, 0.5): " << std::endl;
+        for (int i = 0; i < 9; ++i) {
+            std::cout << m2.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
+        }
+
+        // Test Rotation (in degrees)
+        float angleDeg = 45.0f;
+        Matrix3x3 m3;
+        Mtx33RotDeg(m3, angleDeg);
+        std::cout << "Rotation Matrix (45 degrees): " << std::endl;
+        for (int i = 0; i < 9; ++i) {
+            std::cout << m3.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
+        }
+
+        // Test Transpose
+        Matrix3x3 transposeResult;
+        Mtx33Transpose(transposeResult, m3);
+        std::cout << "Transpose of Rotation Matrix: " << std::endl;
+        for (int i = 0; i < 9; ++i) {
+            std::cout << transposeResult.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
+        }
+
+        // Test Inverse
+        Matrix3x3 inverseResult;
+        float determinant;
+        Mtx33Inverse(&inverseResult, &determinant, m3);
+        if (determinant != 0) {
+            std::cout << "Inverse of Rotation Matrix: " << std::endl;
+            for (int i = 0; i < 9; ++i) {
+                std::cout << inverseResult.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
+            }
+        }
+        else {
+            std::cout << "Matrix is not invertible (determinant is zero)." << std::endl;
+        }
+
+
+
 
         std::cout << "Matrix3x3 values: " << std::endl;
 
@@ -192,4 +258,12 @@ namespace png
 
 
 } // end namespace png
+
+
+
+/*
+
+
+
+*/
 
