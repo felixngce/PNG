@@ -7,6 +7,7 @@
 #include "Factory.h"
 #include "File.h"
 #include "Serialization.h"
+#include "Window.h"
 
 
 
@@ -31,7 +32,7 @@ namespace png {
 	private:
 		bool running;
 		
-		GLFWwindow* window;
+		GLHelper* window;
 		fileManagerType fileManager;
 		physicsSystem physicSys;
 		factoryType componentFactory;
