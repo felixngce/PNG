@@ -2,8 +2,6 @@
 #include "Engine.h"
 
 #include <iostream>
-#include <thread>
-#include <chrono>
 #include <exception>
 
 #include "Matrix3x3.h"
@@ -19,6 +17,7 @@
 using namespace png;
 
 int main() {
+    FPSControlType& fpsControl = FPSControlType::getInstance();
     engineType coreEngine{};
     // Set error callback (optional but useful for debugging)
 
@@ -32,18 +31,12 @@ int main() {
     while (coreEngine.engineRunning())
     {
         //Start time of game loop, Ensure always at the top
-        double startTime = glfwGetTime();
-
+        fpsControl.start();
 
         coreEngine.run();
 
         //End Time of Game loop. Always at the bottom
-        double endTime = glfwGetTime();
-        double elapsedTime = endTime - startTime;
-        if (elapsedTime < coreEngine.targetFrameTime) {
-            double sleepTime = coreEngine.targetFrameTime - elapsedTime;
-            std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
-        }
+        fpsControl.end();
     }
     //IMGUI IMPLEMENTATION ENDS HERE///////////////////////////////////////////////////////////////////
 

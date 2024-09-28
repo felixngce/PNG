@@ -9,8 +9,6 @@
 #include "Serialization.h"
 #include "Window.h"
 
-
-
 namespace png {
 	enum engineStateType {
 		kError,
@@ -22,7 +20,7 @@ namespace png {
 	public:
 		const double targetFrameTime{ 1 / 60.0 };
 		
-		engineType() : window{}, physicSys {}, componentFactory{ fileManager }, fileManager{} {}
+		engineType() : window{}, componentFactory{ fileManager }, fileManager{} {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -34,11 +32,23 @@ namespace png {
 		
 		GLHelper* window;
 		fileManagerType fileManager;
-		physicsSystem physicSys;
 		factoryType componentFactory;
-		
+		systemManagerType systemManager;
+	};
 
-		//All the system that engine control
+	class FPSControlType {
+	public:
+		void start();
+		void end();
+		double getElapsedTime();
+		double getCurrentTime();
+		static FPSControlType& getInstance() { static FPSControlType instance; return instance; }
+	private:
+		FPSControlType() = default;
+		const double targetFrameTime{ 1 / 60.0 };
+		double startTime;
+		double endTime;
+		double elapsedTime;
 	};
 
 }

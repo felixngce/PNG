@@ -1,4 +1,8 @@
 #include "Engine.h"
+
+#include <thread>
+#include <chrono>
+
 #include "GraphicsInclude.h"
 #include "Factory.h"
 #include "Entity.h"
@@ -223,7 +227,27 @@ namespace png {
 	}
 
 
-	void engineSystem::update() {
-
+	void FPSControlType::start() {
+		startTime = glfwGetTime();
+		return;
 	}
+
+	void FPSControlType::end() {
+		endTime = glfwGetTime();
+		elapsedTime = endTime - startTime;
+		if (elapsedTime < targetFrameTime) {
+			double sleepTime = targetFrameTime - elapsedTime;
+			std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
+		}
+	}
+
+	double FPSControlType::getElapsedTime() {
+		endTime = glfwGetTime();
+		return endTime - startTime;
+	}
+
+	double FPSControlType::getCurrentTime() {
+		return glfwGetTime();
+	}
+
 }

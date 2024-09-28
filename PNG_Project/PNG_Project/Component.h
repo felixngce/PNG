@@ -94,7 +94,7 @@ namespace png {
 			setData(entityID, std::move(componentData));
 			return;
 		}
-		void cloneData(entityType dstEntityID, entityType srcEntityID) {
+		void cloneData(entityType dstEntityID, entityType srcEntityID) override{
 			T clonedData(getData(srcEntityID));
 			setData(dstEntityID, std::move(clonedData));
 			return;

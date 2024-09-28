@@ -91,7 +91,7 @@ namespace png {
 		if (!entity.HasMember("id") || !entity["id"].IsUint64()) {
 			std::cerr << "No ID" << "Function: " << __FUNCSIG__ << std::endl;
 		}
-		//TODO: Deserialize to next avalible entity slot instead of by entityID
+		//Deserialize to next avalible entity slot instead of by entityID
 		entityType entityID(createEntity());
 		std::cout << "Deserialization: entity ID: " << entityID << std::endl;
 

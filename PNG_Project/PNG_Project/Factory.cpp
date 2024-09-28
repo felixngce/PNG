@@ -52,6 +52,16 @@ namespace png {
 		}
 		return;
 	}
+
+	//Incomplete
+	void factoryType::serializeAllEntity() {
+		for (int i{}; i < entityManager.getMaxEntity(); ++i) {
+			if (entityManager.validEntity(i)) {
+				serializeEntity(i);
+			}
+		}
+	}
+	///
 	entityType factoryType::deserializeEntity() {
 		rapidjson::Document document;
 		if (fileManager.readJSON("./test.json", document)) {
@@ -64,6 +74,10 @@ namespace png {
 			return entityID;
 		}
 		return UINT_MAX;
+	}
+	/////////////
+	void factoryType::deserializeAllEntity() {
+		return;
 	}
 
 }
