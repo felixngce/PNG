@@ -183,6 +183,13 @@ namespace png
         pResult->m[6] = invDet * (pMtx.m[3] * pMtx.m[7] - pMtx.m[6] * pMtx.m[4]);
         pResult->m[7] = -invDet * (pMtx.m[0] * pMtx.m[7] - pMtx.m[6] * pMtx.m[1]);
         pResult->m[8] = invDet * (pMtx.m[0] * pMtx.m[4] - pMtx.m[3] * pMtx.m[1]);
+
+        // to remove '-' from zero when printing
+        for (int i = 0; i < 9; ++i) {
+            if (pResult->m[i] == 0.0f) {
+                pResult->m[i] = 0.0f;
+            }
+        }
     }
 
 
@@ -308,5 +315,4 @@ namespace png
     }
 
 } // end namespace png
-
 
