@@ -9,6 +9,7 @@
 #include "Debug.h"
 #include "InputHandler.h"
 #include "HUDSystem.h"
+#include "Assets.h"
 //temp
 #include <iostream>
 #include "ImGui/imgui.h"
@@ -17,6 +18,7 @@
 
 #include "Matrix3x3.h"
 #include "Drawing.h"
+#include "Rendering.h"
 
 
 namespace png {
@@ -56,6 +58,8 @@ namespace png {
 
 		
 		componentFactory.factoryInit();
+		assetsManagerType::getInstance().init();
+
 		running = true;
 
 		return kOk;

@@ -4,7 +4,7 @@
 #define INPUT_HANDLER_HPP
 
 #include <GLFW/glfw3.h>
-
+#include <unordered_map>
 /*************************************************************************************************************
  * @class InputHandler
  * @brief Manages input events like keyboard, mouse buttons, scrolling, and cursor movement for a GLFW window.
@@ -74,8 +74,13 @@ public:
     static void getMouseScroll(double& xoffset, double& yoffset);
 
 
+    bool isKeyPressed(int key)const;
+
 private:
     GLFWwindow* m_window;   // The GLFW window we're working with
+
+	static std::unordered_map<int, bool> keyStates;   // The current state of each key (pressed or not).
+
 
     static double m_mouseX, m_mouseY;   // The current X / Y position of the mouse cursor in the window.
     static double m_scrollXOffset, m_scrollYOffset;   // The most recent horizontal / vertical scroll offset.

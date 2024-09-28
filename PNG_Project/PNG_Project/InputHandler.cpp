@@ -1,11 +1,14 @@
 #include "InputHandler.h"
 #include <iostream>
+#include "Engine.h"
 // Static member initialization
 double InputHandler::m_mouseX = 0.0;
 double InputHandler::m_mouseY = 0.0;
 
 double InputHandler::m_scrollXOffset = 0.0;
 double InputHandler::m_scrollYOffset = 0.0;
+
+std::unordered_map<int, bool> InputHandler::keyStates;
 
 // Constructor
 InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
@@ -25,6 +28,10 @@ InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
     glfwSetCursorPosCallback(window, cursorPositionCallback);
 }
 
+bool InputHandler::isKeyPressed(int key)const {
+	auto it = keyStates.find(key);
+	return it != keyStates.end() && it->second;
+}
 
 // Static key callback function
 void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods) {
@@ -35,11 +42,13 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
         switch (action) {
         case GLFW_PRESS:
             // If key is pressed, print its character value
+           keyStates[key] = true;
             std::cout << "Key pressed: " << static_cast<char>(key) << std::endl;
             break;
 
         case GLFW_RELEASE:
             // If key is released, print its character value
+			keyStates[key] = false;
             std::cout << "Key released: " << static_cast<char>(key) << std::endl;
             break;
 

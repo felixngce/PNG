@@ -8,6 +8,7 @@
 #include "File.h"
 #include "Serialization.h"
 #include "Window.h"
+#include "InputHandler.h"
 
 namespace png {
 	enum engineStateType {
@@ -20,7 +21,8 @@ namespace png {
 	public:
 		const double targetFrameTime{ 1 / 60.0 };
 		
-		engineType() : window{}, componentFactory{ fileManager }, fileManager{} {}
+		engineType() : window{}, componentFactory{ fileManager }, fileManager{} {
+		}
 		engineStateType init();
 		void run();
 		void unload();
@@ -34,6 +36,7 @@ namespace png {
 		fileManagerType fileManager;
 		factoryType componentFactory;
 		systemManagerType systemManager;
+		//InputHandler inputHandler;
 	};
 
 	class FPSControlType {
