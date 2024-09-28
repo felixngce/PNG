@@ -43,10 +43,10 @@ namespace png {
         static void Mtx33Scale(Matrix3x3& pResult, float x, float y);
 
         // rotate rad
-        static void Mtx33RotRad(Matrix3x3& pResult, double angle);
+        static void Mtx33RotRad(Matrix3x3& pResult, float angle);
 
         // rotate in deg
-        static void Mtx33RotDeg(Matrix3x3& pResult, double angle);
+        static void Mtx33RotDeg(Matrix3x3& pResult, float angle);
 
         // transpose
         static void Mtx33Transpose(Matrix3x3& pResult, const Matrix3x3& pMtx);
