@@ -3,21 +3,27 @@
 #include "Factory.h"
 #include "Entity.h"
 #include "Debug.h"
+#include "InputHandler.h"
 #include "HUDSystem.h"
 //temp
 #include <iostream>
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
-#include "ImGui/backends/imgui_impl_opengl2.h"
+#include "ImGui/backends/imgui_impl_opengl3.h"
 
 #include "Matrix3x3.h"
 #include "Drawing.h"
 
 
 namespace png {
+
+	float bg[3];
+
 	engineStateType engineType::init() {
 		/*Window init*/
+
 		GLHelper::init(1640, 980, "try");
+		//std::cout << glGetString(GL_VERSION);
 
 		
 		Renderer::Init();
@@ -25,16 +31,24 @@ namespace png {
 		/*************/
 
 		/* ImGui Init */
-		ImGui::CreateContext();
 		IMGUI_CHECKVERSION();
+		ImGui::CreateContext();
+
 		ImGui::StyleColorsDark();
-		ImGui_ImplOpenGL2_Init();
+		ImGuiIO& io = ImGui::GetIO();
+		io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+		io.FontGlobalScale = 2.0f;
+
+		std::cout << "ENGINE CPP : \n" << GLHelper::ptr_window << std::endl;
 		ImGui_ImplGlfw_InitForOpenGL(window->ptr_window, true);
-		/*************/
+		//ImGui_ImplOpenGL2_Init();
+		ImGui_ImplOpenGL3_Init("#version 450");
 
 		/* Create object for math matrix and testing */
 		Matrix3x3 matrix3x3;
 		matrix3x3.TestMyMath();
+
+		
 
 		
 		componentFactory.factoryInit();
@@ -45,8 +59,17 @@ namespace png {
 	
 	void engineType::run() {
 
+		glClearColor(bg[0], bg[1], bg[2], 1.f);
+		glClear(GL_COLOR_BUFFER_BIT);
+
+		ImGui_ImplOpenGL3_NewFrame();
+		ImGui_ImplGlfw_NewFrame();
+		ImGui::NewFrame();
+		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
+
+		//temp
 		// update physics system
-		physicSys.update();
+		//physicSys.update();
 
 		
 
@@ -81,7 +104,7 @@ namespace png {
 			std::cout << output2.abc[i] << ",";
 		}
 
-		componentFactory.serializeEntity(a);
+		//componentFactory.serializeEntity(a);
 		//componentFactory.serializeEntity(b);
 
 		//quit();
@@ -101,9 +124,6 @@ namespace png {
 		//ImGui::Render
 
 		/******** Render here *******/
-		glClearColor(0.7f, 0.7f, 0.f, 1.f);
-		glClear(GL_COLOR_BUFFER_BIT);
-
 		Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
 		Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
 
@@ -111,26 +131,55 @@ namespace png {
 		To create a new window and output text
 		//Will test out shifting this part to Debug
 		*/
-		ImGui_ImplOpenGL2_NewFrame();
-		ImGui_ImplGlfw_NewFrame();
-		ImGui::NewFrame();
-		//temp
+/*
 		volumeComponentType volume{ 0.5 };
 		HUDSystem* hudSys = new HUDSystem();
 		hudSys->RenderUI(volume);
 
+		*/
+		
+
+
 		ImGui::Begin("ImGui Debugging Window");
 		ImGui::Text("Any Debugging Output");
 
+
+
+		///////////////////////////////////////////////////////////////////
+
+			// Update the input states
+		
+		
+
+
+		//std::cout << "\nMouse position: (" << mouseX << ", " << mouseY << ")" << std::endl;
+
+
+
+		//////////////////////////////////////////////////////////////////
 		ImGui::End();
 
+
+		ImGui::Begin("Test");
+
+		ImGui::ColorPicker3("Background Color", bg);
+
+		ImGui::End();
+
+
 		ImGui::Render();
-		ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
+
+		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of Random ImGui code chunk*/
 		/* Random Call debug code here;
 		*/
 		pngDebug::testAssert();
 
+		// Create an InputHandler instance with the window
+		InputHandler inputHandler(window->ptr_window);
+
+
+		/* Swap front and back buffers */
 		glfwSwapBuffers(window->ptr_window);
 		/****** Render End*******/
 		
@@ -148,8 +197,16 @@ namespace png {
 	void engineType::unload() {
 		/* Random ImGui code chunk 2 -
 		To close the instance */
-		ImGui_ImplOpenGL2_Shutdown();
+		//ImGui_ImplOpenGL2_Shutdown();
+
+
+		glfwDestroyWindow(window->ptr_window);
+		glfwTerminate();
+
+
 		ImGui_ImplGlfw_Shutdown();
+		ImGui_ImplOpenGL3_Shutdown();
+
 		ImGui::DestroyContext();
 		/* End of Random ImGui code chunk 2 */
 

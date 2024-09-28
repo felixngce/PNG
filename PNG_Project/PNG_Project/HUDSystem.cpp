@@ -10,8 +10,8 @@ namespace png
 
 	void HUDSystem::RenderUI(volumeComponentType &volume) {
 		//ImGui_ImplOpenGL2_NewFrame();
-		//ImGui_ImplGlfw_NewFrame();
-		//ImGui::NewFrame();
+		ImGui_ImplGlfw_NewFrame();
+		ImGui::NewFrame();
 		
 		//Whole screen
 		ImVec2 screenSize = ImGui::GetIO().DisplaySize; // Get the current display size
@@ -73,7 +73,7 @@ namespace png
 
 		ImGui::End();
 
-		//ImGui::Render();
+		ImGui::Render();
 	}
 
 }
