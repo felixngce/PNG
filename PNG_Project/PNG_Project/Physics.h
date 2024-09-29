@@ -8,12 +8,9 @@
 #include <iostream>
 
 
-//Write the class for collision data for any objects, the detection function for collision, the resolution function for collision
-//Like GIT i guess...
 
 namespace png {
 
-	//Class for the collision object (This might change when we try to implement the ECS system)
 	
 	class physicsSystem : public engineSystem {
 	public:

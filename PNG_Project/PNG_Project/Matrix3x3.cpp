@@ -3,7 +3,6 @@
 #include "Matrix3x3.h"
 #include "Vector2D.h"
 
-
 #include <math.h>
 #include <iostream>
 #include <stdio.h>
@@ -11,9 +10,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-
-
-// include the main.h
 
 // for rad
 constexpr float PIOVER180 = 0.0174532925199432f;
@@ -34,10 +30,6 @@ inverse
 
 
 */
-
-
-// rmb testing to output
-// check for other mat fn
 
 
 namespace png
