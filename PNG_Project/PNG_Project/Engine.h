@@ -22,6 +22,7 @@ namespace png {
 		const double targetFrameTime{ 1 / 60.0 };
 		
 		engineType() : window{}, componentFactory{ fileManager }, fileManager{} {
+
 		}
 		engineStateType init();
 		void run();
@@ -36,7 +37,6 @@ namespace png {
 		fileManagerType fileManager;
 		factoryType componentFactory;
 		systemManagerType systemManager;
-		//InputHandler inputHandler;
 	};
 
 	class FPSControlType {

@@ -10,23 +10,43 @@ double InputHandler::m_scrollYOffset = 0.0;
 
 std::unordered_map<int, bool> InputHandler::keyStates;
 
-// Constructor
-InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
-    // Mark the window parameter as unused to silence the warning
-    (void)window; 
+//Constructor
+void InputHandler::init(GLFWwindow* window){
 
-    // Set the key callback to handle keyboard events
-    glfwSetKeyCallback(window, keyCallback);
+    m_window = window;
+	// Mark the window parameter as unused to silence the warning
+	//(void)window;
 
-    // Set the mouse button callback to handle mouse button events
-    glfwSetMouseButtonCallback(window, mouseButtonCallback);
+	// Set the key callback to handle keyboard events
+	glfwSetKeyCallback(window, keyCallback);
 
-    // Set the scroll callback to handle scroll events
-    glfwSetScrollCallback(window, scrollCallback);
+	// Set the mouse button callback to handle mouse button events
+	glfwSetMouseButtonCallback(window, mouseButtonCallback);
 
-    // Set the cursor position callback to handle mouse movement events
-    glfwSetCursorPosCallback(window, cursorPositionCallback);
+	// Set the scroll callback to handle scroll events
+	glfwSetScrollCallback(window, scrollCallback);
+
+	// Set the cursor position callback to handle mouse movement events
+	glfwSetCursorPosCallback(window, cursorPositionCallback);
+
 }
+// Constructor
+//InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
+//    // Mark the window parameter as unused to silence the warning
+//    (void)window; 
+//
+//    // Set the key callback to handle keyboard events
+//    glfwSetKeyCallback(window, keyCallback);
+//
+//    // Set the mouse button callback to handle mouse button events
+//    glfwSetMouseButtonCallback(window, mouseButtonCallback);
+//
+//    // Set the scroll callback to handle scroll events
+//    glfwSetScrollCallback(window, scrollCallback);
+//
+//    // Set the cursor position callback to handle mouse movement events
+//    glfwSetCursorPosCallback(window, cursorPositionCallback);
+//}
 
 bool InputHandler::isKeyPressed(int key)const {
 	auto it = keyStates.find(key);

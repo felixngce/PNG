@@ -60,6 +60,11 @@ namespace png {
 		componentFactory.factoryInit();
 		assetsManagerType::getInstance().init();
 
+		InputHandler::getInstance().init(window->ptr_window);
+
+		// Create an InputHandler instance with the window
+		//InputHandler inputHandler(window->ptr_window);
+
 		running = true;
 
 		return kOk;
@@ -135,6 +140,8 @@ namespace png {
 		Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
 		Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
 
+		//Render
+
 		/* Random ImGui code here -
 		To create a new window and output text
 		//Will test out shifting this part to Debug
@@ -183,8 +190,7 @@ namespace png {
 		*/
 		pngDebug::testAssert();
 
-		// Create an InputHandler instance with the window
-		InputHandler inputHandler(window->ptr_window);
+
 
 
 		/* Swap front and back buffers */

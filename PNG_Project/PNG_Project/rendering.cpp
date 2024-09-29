@@ -24,6 +24,11 @@ namespace png {
 
 	void renderingSystemType::update() {
 		//Update the rendering system
+		int key, action;
+		
+		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_U)) {
+			std::cout << "Hello\n";
+		}
 	}
 
 	void renderingSystemType::render() {
@@ -128,11 +133,4 @@ namespace png {
 	}
 
 
-	//void renderingSystemType::update() {
-	//	int key, action;
-	//	
-	//	if (inputHandler.isKeyPressed(GLFW_KEY_U)) {
-
-	//	}
-	//}
 }

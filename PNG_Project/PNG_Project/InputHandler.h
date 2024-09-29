@@ -11,11 +11,16 @@
  *************************************************************************************************************/
 class InputHandler {
 public:
+
+    static InputHandler& getInstance() { static InputHandler inputHandler; return inputHandler; }
+
     /*********************************************************************************
      * @brief Constructor to initialize the InputHandler with the GLFW window.
      * @param window Pointer to the GLFW window.
      *********************************************************************************/
-    InputHandler(GLFWwindow* window);
+    void init(GLFWwindow* window);
+    
+    //InputHandler(GLFWwindow* window);
 
      /*********************************************************************************
      * @brief Static callback function to handle key events.
@@ -77,6 +82,8 @@ public:
     bool isKeyPressed(int key)const;
 
 private:
+
+
     GLFWwindow* m_window;   // The GLFW window we're working with
 
 	static std::unordered_map<int, bool> keyStates;   // The current state of each key (pressed or not).
