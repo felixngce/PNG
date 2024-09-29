@@ -29,7 +29,11 @@ namespace png {
 	
 	void factoryType::removeEntity(entityType entityID) {
 		entityManager.destroyEntity(entityID);
-		componentManager.deleteAllData(entityID);
+		for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
+			if (entityManager.checkSignature(entityID, i)) {
+				componentManager.deleteData(entityID, i);
+			}
+		}
 		return;
 	}
 

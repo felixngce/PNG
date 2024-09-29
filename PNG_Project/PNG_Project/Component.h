@@ -138,11 +138,8 @@ namespace png {
 			std::cerr << "No component found " << ".Function: " << __FUNCSIG__ << std::endl;
 			return;
 		}
-		
-		//TODO: have deleteData function overload using componentID instead of the type
-		//TODO: delete all data should reference to the signature instead of iterate through data array
-		
-		void deleteAllData(entityType);
+
+		void deleteData(entityType, componentIDType);
 		
 		template <typename T>
 		void setData(entityType entityID, T&& data) {
