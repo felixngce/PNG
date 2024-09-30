@@ -31,6 +31,10 @@ namespace png {
 		}
 	}
 
+	void renderingSystemType::terminate() {
+		//Terminate the rendering system
+	}
+
 	void renderingSystemType::render() {
 		//Render the rendering system
 	}

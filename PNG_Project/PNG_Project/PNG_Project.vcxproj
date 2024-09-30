@@ -114,6 +114,7 @@
     <ClCompile Include="Rendering.cpp" />
     <ClCompile Include="Serialization.cpp" />
     <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="System.cpp" />
     <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>

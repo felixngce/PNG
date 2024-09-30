@@ -15,7 +15,7 @@ namespace png {
 	class factoryType {
 	public:
 		factoryType(fileManagerType& fileManagerRf) : fileManager{fileManagerRf}{}
-		
+
 		//Create new component and its manager
 		template <typename T>
 		void createComponent() {

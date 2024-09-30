@@ -8,23 +8,28 @@ namespace png {
 
 	class engineSystemType {
 	public:
-		engineSystemType(factoryType factoryRf) : componentFactory{factoryRf}{}
+		engineSystemType(factoryType &factoryRf) : componentFactory{factoryRf}{}
+		virtual ~engineSystemType() = default;  // Ensure the destructor is virtual
 
 		virtual void init() = 0;
 		virtual void update() = 0;
 		virtual void terminate() = 0;
-	private:
+	protected:
 		factoryType& componentFactory;
 
 	};
 
 	class systemManagerType {
 	public:
-		void init();
+		static systemManagerType& getInstance() { static systemManagerType systemManager; return systemManager; }
+
+		//systemManagerType() = default;
+		
+		void init(factoryType &factoryRf);
 		void update();
 		void terminate();
 	private:
-		//renderingSystemType renderingSystem;
+		std::vector<std::shared_ptr<engineSystemType>> systemArray;  // Container to hold different systems
 		//
 	};
 

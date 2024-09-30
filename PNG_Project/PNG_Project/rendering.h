@@ -8,9 +8,12 @@ namespace png {
 	/// <summary>
 	/// /
 	/// </summary>
-	class renderingSystemType : engineSystemType {
+	class renderingSystemType : public engineSystemType {
+	public:
+		renderingSystemType(factoryType& factoryRf) : engineSystemType(factoryRf) {}
 		void init() override;
 		void update() override;
+		void terminate() override;
 		void render();
 
 		void createSquareMesh();

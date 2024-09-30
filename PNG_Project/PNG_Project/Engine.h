@@ -36,7 +36,6 @@ namespace png {
 		GLHelper* window;
 		fileManagerType fileManager;
 		factoryType componentFactory;
-		systemManagerType systemManager;
 	};
 
 	class FPSControlType {

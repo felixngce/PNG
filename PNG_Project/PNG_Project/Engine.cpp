@@ -10,6 +10,7 @@
 #include "InputHandler.h"
 #include "HUDSystem.h"
 #include "Assets.h"
+#include "System.h"
 //temp
 #include <iostream>
 #include "ImGui/imgui.h"
@@ -59,7 +60,8 @@ namespace png {
 		
 		componentFactory.factoryInit();
 		assetsManagerType::getInstance().init();
-
+		systemManagerType::getInstance().init(componentFactory);
+		//systemManager.init(componentFactory);
 		InputHandler::getInstance().init(window->ptr_window);
 
 		// Create an InputHandler instance with the window
