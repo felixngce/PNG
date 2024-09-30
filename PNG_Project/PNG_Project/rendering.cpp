@@ -19,6 +19,10 @@ namespace png {
 	void renderingSystemType::init() {
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
+		createSquareMesh();
+		setupShader();
+
+
 
 	}
 
@@ -27,8 +31,12 @@ namespace png {
 		int key, action;
 		
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_U)) {
+			//InputHandler::getInstance().key
+			std::cout << "Key: " << InputHandler::getInstance().isKeyPressed(GLFW_KEY_U) << std::endl;
 			std::cout << "Hello\n";
 		}
+
+
 	}
 
 	void renderingSystemType::terminate() {
@@ -37,10 +45,21 @@ namespace png {
 
 	void renderingSystemType::render() {
 		//Render the rendering system
+		glBindVertexArray(squareMesh.vao);
+		for (size_t i = 0; i < componentFactory.getEntityCount(); i++) {
+		}
+		if (componentFactory.getEntityCount() > 1) {
+			glDrawElementsInstanced(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL, componentFactory.getEntityCount());
+		}
+		else {
+			glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+
+		}
+
+		glBindVertexArray(0);
 	}
 
 	void renderingSystemType::createSquareMesh() {
-		meshType squareMesh;
 		Vec2 pos[4]
 		{
 			Vec2{ -0.5f, 0.5f },
@@ -84,7 +103,7 @@ namespace png {
 	}
 
 	void renderingSystemType::setupShader() {
-		shaderType colShader;
+		 
 
 		char const* vertexShader[]{ R"(
         #version 450 core
@@ -136,5 +155,25 @@ namespace png {
 		glLinkProgram(colShader.id);
 	}
 
+	void renderingSystemType::cleanup() {
 
+			// Clean up shader.
+			{
+				glUseProgram(0);
+				glDeleteProgram(colShader.id);
+				glDeleteShader(colShader.vertId);
+				glDeleteShader(colShader.fragId);
+			}
+
+			glBindVertexArray(0);
+
+			// Clean up box mesh.
+			{
+				glDeleteVertexArrays(1, &squareMesh.vao);
+				glInvalidateBufferData(squareMesh.vbo);
+				glInvalidateBufferData(squareMesh.ebo);
+				glDeleteBuffers(1, &squareMesh.vbo);
+				glDeleteBuffers(1, &squareMesh.ebo);
+			}
+	}
 }

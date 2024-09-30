@@ -47,7 +47,7 @@ namespace png {
 		io.FontGlobalScale = 2.0f;
 
 		std::cout << "ENGINE CPP : \n" << GLHelper::ptr_window << std::endl;
-		ImGui_ImplGlfw_InitForOpenGL(window->ptr_window, true);
+		ImGui_ImplGlfw_InitForOpenGL(window->ptr_window, false);
 		//ImGui_ImplOpenGL2_Init();
 		ImGui_ImplOpenGL3_Init("#version 450");
 
@@ -99,31 +99,36 @@ namespace png {
 
 		//Test add entity
 		//a = componentFactory.addEntity();
-		//b = componentFactory.deserializeEntity();
+		////b = componentFactory.deserializeEntity();
 		//b = componentFactory.addEntity();
 		//std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
-		a = componentFactory.cloneEntity(b);
-		//std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
-		//Test add and access component
+		//a = componentFactory.cloneEntity(b);
+		////std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
+		////Test add and access component
 		//componentFactory.setComponent<test1Type>(a, { 10,20 });
 		//componentFactory.setComponent<test1Type>(b, { 7,25 });
-		/*std::vector<int> testVec{ 3,4 };
-		test2Type test{ testVec };
-		componentFactory.setComponent<test2Type>(b, test);*/
-		//test1Type output = componentFactory.getComponentData<test1Type>(a);
-		//std::cout << "a has data " << output.x << ", " << output.y << std::endl;
-		test1Type output = componentFactory.getComponentData<test1Type>(b);
-		test2Type output2 = componentFactory.getComponentData<test2Type>(b);
-		//std::cout << "b has data " << output.x << ", " << output.y << " and ";
-		for (std::size_t i{}; i < output2.abc.size(); ++i) {
-			std::cout << output2.abc[i] << ",";
-		}
-		output = componentFactory.getComponentData<test1Type>(a);
-		output2 = componentFactory.getComponentData<test2Type>(a);
-		//std::cout << "a has data " << output.x << ", " << output.y << " and ";
-		for (std::size_t i{}; i < output2.abc.size(); ++i) {
-			std::cout << output2.abc[i] << ",";
-		}
+		///*std::vector<int> testVec{ 3,4 };
+		//test2Type test{ testVec };
+		//componentFactory.setComponent<test2Type>(b, test);
+		//*/
+		//std::vector<int> testVec{ 3,4 };
+		//test2Type test{ testVec };
+		//componentFactory.setComponent<test2Type>(b, test);
+
+		////test1Type output = componentFactory.getComponentData<test1Type>(a);
+		////std::cout << "a has data " << output.x << ", " << output.y << std::endl;
+		//test1Type output = componentFactory.getComponentData<test1Type>(b);
+		//test2Type output2 = componentFactory.getComponentData<test2Type>(b);
+		////std::cout << "b has data " << output.x << ", " << output.y << " and ";
+		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
+		//	std::cout << output2.abc[i] << ",";
+		//}
+		//output = componentFactory.getComponentData<test1Type>(a);
+		//output2 = componentFactory.getComponentData<test2Type>(a);
+		////std::cout << "a has data " << output.x << ", " << output.y << " and ";
+		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
+		//	std::cout << output2.abc[i] << ",";
+		//}
 
 		//componentFactory.serializeEntity(a);
 		//componentFactory.serializeEntity(b);
@@ -148,7 +153,7 @@ namespace png {
 		Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
 		Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
 
-		systemManagerType::getInstance().update();
+		//systemManagerType::getInstance().update();
 		//Render
 
 		/* Random ImGui code here -

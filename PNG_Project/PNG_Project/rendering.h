@@ -18,5 +18,14 @@ namespace png {
 
 		void createSquareMesh();
 		void setupShader();
+		void cleanup();
+	private:
+
+		meshType squareMesh;
+		shaderType colShader;
+		textureType texture;
+
 	};
+
+
 }

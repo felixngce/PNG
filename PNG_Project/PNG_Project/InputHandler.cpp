@@ -1,6 +1,8 @@
 #include "InputHandler.h"
 #include <iostream>
 #include "Engine.h"
+#include "ImGui/imgui.h"
+
 // Static member initialization
 double InputHandler::m_mouseX = 0.0;
 double InputHandler::m_mouseY = 0.0;
@@ -49,20 +51,23 @@ void InputHandler::init(GLFWwindow* window){
 //}
 
 bool InputHandler::isKeyPressed(int key)const {
-	auto it = keyStates.find(key);
-	return it != keyStates.end() && it->second;
+	if (keyStates.find(key) != keyStates.end()) {
+		return keyStates.at(key);
+	}
+    return false;
 }
 
 // Static key callback function
 void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods) {
-
     // Check if the key is a printable character (between space and grave accent)
     if ((key > GLFW_KEY_SPACE) && (key <= GLFW_KEY_GRAVE_ACCENT)) {
         // Switch based on the action (press, release, repeat)
         switch (action) {
         case GLFW_PRESS:
             // If key is pressed, print its character value
-           keyStates[key] = true;
+			std::cout << "Key state before: " << keyStates[key] << std::endl;
+            keyStates[key] = (keyStates[key] == GL_TRUE) ? GL_FALSE : GL_TRUE;
+			std::cout << "Key state after: " << keyStates[key] << std::endl;
             std::cout << "Key pressed: " << static_cast<char>(key) << std::endl;
             break;
 
@@ -252,6 +257,13 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
 
 // Static mouse button callback function
 void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
+    ImGuiIO& io = ImGui::GetIO();
+
+    // Forward mouse button events to ImGui
+    if (action == GLFW_PRESS)
+        io.MouseDown[button] = true;
+    else if (action == GLFW_RELEASE)
+        io.MouseDown[button] = false;
     // Switch based on the action (either GLFW_PRESS or GLFW_RELEASE)
     switch (action) {
     
