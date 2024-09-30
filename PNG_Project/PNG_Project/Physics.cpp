@@ -6,11 +6,27 @@
 #include <iostream>;
 //#include "Vector2D.h"
 
-// snapping function is here
-// ;;
+// TODO XT
+/*
+print if got collide or never
+input mouse to object collision
+Do the snapping. Clamping hotspot
+*/
+
+/*
+this file defines the physics component.
+it contains the definition of snapping object to the background
+*/
+
+// Constants for collision detection
+#define COLLISION_LEFT 0x01
+#define COLLISION_RIGHT 0x02
+#define COLLISION_TOP 0x04
+#define COLLISION_BOTTOM 0x08
 
 namespace png {
 	
+	const float GRID_SIZE = 0.5f; // size of grey square
 
 	void physicsSystem::update() {
 		
@@ -18,7 +34,6 @@ namespace png {
 		
 		/*********** test the snapping here **********/
 
-		// window size 1640 x 980
 		// draw 4 grey squares below for snapping testing
 		Renderer::DrawSquare(Vec2{ 0.26, 0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
 		Renderer::DrawSquare(Vec2{ -0.26, 0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
@@ -26,11 +41,11 @@ namespace png {
 		Renderer::DrawSquare(Vec2{ 0.26, -0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
 
 
-
 		// current mouse position
 		double mouseX, mouseY;
 		InputHandler::getMousePosition(mouseX, mouseY);
 
+		// window size 1640 x 980
 		/*
 		xaxis:
 		-1: 820px
@@ -67,9 +82,7 @@ namespace png {
 		Renderer::DrawSquare(blueSquarePos, 0.0f, blueSquareScale, 0.0f, 0.0f, 1.0f);
 
 
-		
-		
-		bool isDragging = false;
+		static bool isDragging = false;
 
 
 		if ((normalizedX > blueSquarePos.x - blueSquareScale.x / 2) &&
@@ -85,79 +98,134 @@ namespace png {
 
 				// Check if the mouse is within the bounds of the square
 				//{
-				isDragging = true;
-				std::cout << "Dragging started." << std::endl;
-				//}
-
-				// If dragging, update the square position with mouse movement
-
-				/*
-				if (isDragging) {
-					squarePos.x = static_cast<float>(mouseX);
-					squarePos.y = static_cast<float>(mouseY);
+				if (!isDragging) {
+					isDragging = true;
+					//std::cout << "Dragging started." << std::endl;
 				}
-				*/
 
+				blueSquarePos.x = normalizedX;
+				blueSquarePos.y = normalizedY;
 			}
-			else {
-				isDragging = false;
-				std::cout << "Dragging ended." << std::endl;
+
+			//else if (isDragging) {
+			//	isDragging = false; // End dragging
+			//	std::cout << "Dragging ended." << std::endl;
+
+			//	// Snap the blue square to the nearest grid position
+			//	SnapToGrid(blueSquarePos.x, blueSquarePos.y);
+			//	std::cout << "Snapped to position: (" << blueSquarePos.x << ", " << blueSquarePos.y << ")\n";
+			//}
+		}
+
+		if (isDragging) {
+			// Perform collision detection
+			int collisionFlag = CheckInstanceBinaryMapCollision(blueSquarePos.x, blueSquarePos.y, blueSquareScale.x, blueSquareScale.y);
+			if (collisionFlag) {
+				//std::cout << "Collision detected!" << std::endl;
 			}
 		}
-		// Handle releasing the mouse button
-		
+		else {
+			// Snap to the nearest grid when dragging ends
+			SnapToCell(&blueSquarePos.x);
+			SnapToCell(&blueSquarePos.y);
+			// normalised coordinate for snapping
+			//std::cout << "Snapped to position: (" << blueSquarePos.x << ", " << blueSquarePos.y << ")\n";
+		}
+
 
 		// update blue square position
 		Renderer::DrawSquare(blueSquarePos, 0.0f, blueSquareScale, 0.f, 0.f, 1.f);
 		
-		
-
 
 	}
 
-	/*
-	// Constructor for Grid
-	Grid::Grid(float size, int r, int c) : cellSize(size), rows(r), cols(c) {}
-
-	// Snap an object's position to the nearest grid cell
-	void Grid::SnapToGrid(float& posX, float& posY) {
-		posX = std::round(posX / cellSize) * cellSize;
-		posY = std::round(posY / cellSize) * cellSize;
-	}
-
-	// Constructor for PhysicsObject
-	PhysicsObject::PhysicsObject(float x, float y, float w, float h)
-		: posX(x), posY(y), width(w), height(h) {}
-
-	// Constructor for PhysicsComponent
-	PhysicsComponent::PhysicsComponent(Grid* g) : grid(g) {}
-
-	// Snaps the object to the grid
-	void PhysicsComponent::SnapObjectToGrid(PhysicsObject& obj) {
-		grid->SnapToGrid(obj.posX, obj.posY);
-	}
-
-	// Updates the physics of the object (including snapping logic)
-	void PhysicsComponent::UpdatePhysics(PhysicsObject& obj) {
-		// Here, other physics like velocity, gravity, or collision could be applied
-		SnapObjectToGrid(obj);  // After physics updates, snap to the grid
-	}
-	*/
-
-
+	// snap to grid
 	
+	//void SnapToGrid(float& x, float& y) {
+	//	// Calculate the nearest grid position based on GRID_SIZE
+	//	int gridX = static_cast<int>(std::round(x / GRID_SIZE));
+	//	int gridY = static_cast<int>(std::round(y / GRID_SIZE));
+
+	//	// Update the position to snap to the center of the nearest grid cell
+	//	x = gridX * GRID_SIZE + GRID_SIZE / 2.0f; // Center of the cell
+	//	y = gridY * GRID_SIZE + GRID_SIZE / 2.0f; // Center of the cell
+	//}
+
+	// Function to snap a coordinate to the center of the nearest grid cell
+	void SnapToCell(float* coordinate) {
+		*coordinate = static_cast<int>(*coordinate) + 0.5f; // Snaps to the center
+	}
+
+	// Function to check for collisions based on the object's position and size
+	int CheckInstanceBinaryMapCollision(float PosX, float PosY, float scaleX, float scaleY) {
+		int Flag = 0;
+
+		// Calculate the hot spots for collision detection
+		float left_x1 = PosX - scaleX / 2;
+		float left_y1 = PosY + scaleY / 4;
+		float left_x2 = PosX - scaleX / 2;
+		float left_y2 = PosY - scaleY / 4;
+
+		float right_x1 = PosX + scaleX / 2;
+		float right_y1 = PosY + scaleY / 4;
+		float right_x2 = PosX + scaleX / 2;
+		float right_y2 = PosY - scaleY / 4;
+
+		float top_x1 = PosX + scaleX / 4;
+		float top_y1 = PosY + scaleY / 2;
+		float top_x2 = PosX - scaleX / 4;
+		float top_y2 = PosY + scaleY / 2;
+
+		float bottom_x1 = PosX + scaleX / 4;
+		float bottom_y1 = PosY - scaleY / 2;
+		float bottom_x2 = PosX - scaleX / 4;
+		float bottom_y2 = PosY - scaleY / 2;
+
+		// Check collision for each hot spot
+		if (GetCellValue(left_x1, left_y1) || GetCellValue(left_x2, left_y2)) {
+			Flag |= COLLISION_LEFT;
+		}
+		if (GetCellValue(right_x1, right_y1) || GetCellValue(right_x2, right_y2)) {
+			Flag |= COLLISION_RIGHT;
+		}
+		if (GetCellValue(top_x1, top_y1) || GetCellValue(top_x2, top_y2)) {
+			Flag |= COLLISION_TOP;
+		}
+		if (GetCellValue(bottom_x1, bottom_y1) || GetCellValue(bottom_x2, bottom_y2)) {
+			Flag |= COLLISION_BOTTOM;
+		}
+
+		return Flag;
+	}
+
+	bool GetCellValue(float posX, float posY)
+	{
+		// Define the four grey squares
+		float gridSize = 0.5f; // Size of each grey square
+		Vec2 greySquares[4] = {
+			Vec2(0.26f, 0.26f),  // Top-right
+			Vec2(-0.26f, 0.26f), // Top-left
+			Vec2(-0.26f, -0.26f),// Bottom-left
+			Vec2(0.26f, -0.26f)  // Bottom-right
+		};
+
+		// Check if the object's position falls within one of the grey squares
+		for (int i = 0; i < 4; i++) {
+			if (posX > greySquares[i].x - gridSize / 2 && posX < greySquares[i].x + gridSize / 2 &&
+				posY > greySquares[i].y - gridSize / 2 && posY < greySquares[i].y + gridSize / 2) {
+				return true;
+			}
+		}
+
+		return false; // Not colliding with any grey square
+	}
+
+	// testing
+	void test() {
+		
+	}
 
 
 
-
-
-
-}
-
-// print if got collide or never
-
-
-// input mouse to object collision
-
-// Do the snapping. Clamping hotspot
+} // end png
 
