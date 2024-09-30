@@ -1,11 +1,11 @@
 #pragma once
 
 #include "Factory.h"
+#include "Entity.h"
 
 //This will the base class of all the system (like event system, entity system etc..)
 
 namespace png {
-
 	class engineSystemType {
 	public:
 		engineSystemType(factoryType &factoryRf) : componentFactory{factoryRf}{}
@@ -14,9 +14,13 @@ namespace png {
 		virtual void init() = 0;
 		virtual void update() = 0;
 		virtual void terminate() = 0;
+
+		void setSignature(componentIDType);
+		const signatureType& getSignature();
 	protected:
 		factoryType& componentFactory;
-
+	private:
+		signatureType systemSignature;
 	};
 
 	class systemManagerType {
@@ -28,8 +32,7 @@ namespace png {
 		void update();
 		void terminate();
 	private:
-		std::vector<std::shared_ptr<engineSystemType>> systemArray;  // Container to hold different systems
-		//
+		std::vector<std::unique_ptr<engineSystemType>> systemArray;  // Container to hold different systems
 	};
 
 }

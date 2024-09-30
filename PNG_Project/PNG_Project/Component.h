@@ -17,8 +17,18 @@
 #include <iostream>
 
 namespace png {
-	//ID for each component, starting from 1
-	typedef std::size_t componentIDType;
+	////ID for each component, starting from 1
+	//typedef std::size_t componentIDType;
+
+	enum class componentIDType : std::size_t {
+		kNone,
+		kTexture,
+		kColor,
+		kVolume,
+		kPosition,
+		kXFormMatrix,
+		kVelocity
+	};
 
 	//Test component
 	struct test1Type {
@@ -127,10 +137,10 @@ namespace png {
 	class componentManagerType {
 	public:
 		template<typename T>
-		void createComponent(std::size_t maxSize) {
+		void createComponent(std::size_t maxSize, componentIDType componentID) {
 			std::unique_ptr<T> componentPointer = std::make_unique<T>();
 			std::size_t ID = this->componentArray.size() + 1;
-			componentPointer->setID(ID);
+			componentPointer->setID(componentID);
 			componentPointer->dataArrayInit(maxSize);
 			this->componentArray.push_back(std::move(componentPointer));
 			return;
@@ -144,7 +154,7 @@ namespace png {
 				}
 			}
 			std::cerr << "No component found " << ".Function: " << __FUNCSIG__ << std::endl;
-			return 0;
+			return componentIDType::kNone;
 		}
 
 		template<typename T>
@@ -166,7 +176,7 @@ namespace png {
 		
 		template <typename T>
 		void setData(entityType entityID, T&& data) {
-			componentIDType componentID = this->getID<T>();
+			std::size_t componentID = static_cast<std::size_t>(this->getID<T>());
 			std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
 			componentDataType<T>* typedComponent = dynamic_cast<componentDataType<T>*>(component.get());
 			if (typedComponent == nullptr) {
@@ -180,7 +190,7 @@ namespace png {
 
 		template <typename T>
 		const T& getData(entityType entityID) {
-			componentIDType componentID = this->getID<T>();
+			std::size_t componentID = static_cast<std::size_t>(this->getID<T>());
 			std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
 			componentDataType<T>* typedComponent = dynamic_cast<componentDataType<T>*>(component.get());
 			if (typedComponent == nullptr) {

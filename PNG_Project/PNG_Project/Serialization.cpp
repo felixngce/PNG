@@ -4,8 +4,8 @@
 
 namespace png {
 	namespace serialization {
-		void serializeComponentData(const test1Type& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
-			rapidjson::Value component{ rapidjson::kObjectType };
+		void serializeComponentData(const positionComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			/*rapidjson::Value component{ rapidjson::kObjectType };
 
 			rapidjson::Value xValue;
 			xValue.SetInt(data.x);
@@ -15,11 +15,11 @@ namespace png {
 			yValue.SetInt(data.y);
 			component.AddMember("y", yValue, allocator);
 
-			document.AddMember("test1TypeComponent", component, allocator);
+			document.AddMember("test1TypeComponent", component, allocator);*/
 			return;
 		}
-		void deserializeComponentData(test1Type& dataRef, rapidjson::Document& document) {
-			if (!document.HasMember("test1TypeComponent") || !document["test1TypeComponent"].IsObject()) {
+		void deserializeComponentData(positionComponentType& dataRef, rapidjson::Document& document) {
+			/*if (!document.HasMember("test1TypeComponent") || !document["test1TypeComponent"].IsObject()) {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 			}
 			const rapidjson::Value& component = document["test1TypeComponent"];
@@ -32,11 +32,13 @@ namespace png {
 			if (!component.HasMember("y") || !component["y"].IsInt()) {
 				std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
 			}
-			dataRef.y = component["y"].GetInt();
+			dataRef.y = component["y"].GetInt();*/
+
+			return;
 		}
 
-		void serializeComponentData(const test2Type& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
-			rapidjson::Value component{ rapidjson::kObjectType };
+		void serializeComponentData(const xformMatrixComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			/*rapidjson::Value component{ rapidjson::kObjectType };
 			rapidjson::Value arrayValue{ rapidjson::kArrayType };
 
 			for (std::size_t i{}; i < data.abc.size(); ++i) {
@@ -45,11 +47,11 @@ namespace png {
 
 			component.AddMember("abc", arrayValue, allocator);
 
-			document.AddMember("test2TypeComponent", component, allocator);
+			document.AddMember("test2TypeComponent", component, allocator);*/
 			return;
 		}
-		void deserializeComponentData(test2Type& data, rapidjson::Document& document) {
-			if (!document.HasMember("test2TypeComponent") || !document["test2TypeComponent"].IsObject()) {
+		void deserializeComponentData(xformMatrixComponentType& data, rapidjson::Document& document) {
+			/*if (!document.HasMember("test2TypeComponent") || !document["test2TypeComponent"].IsObject()) {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 			}
 			const rapidjson::Value& component = document["test2TypeComponent"];
@@ -65,7 +67,16 @@ namespace png {
 				}
 				data.abc.push_back(arrayValue[i].GetInt());
 			}
-			
+			*/
+
+			return;
+		}
+
+		void serializeComponentData(const volumeComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			return;
+		}
+		void deserializeComponentData(volumeComponentType& data, rapidjson::Document& document) {
+			return;
 		}
 	}
 }

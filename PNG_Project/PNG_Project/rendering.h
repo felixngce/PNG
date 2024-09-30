@@ -5,12 +5,9 @@
 #include "Assets.h"
 
 namespace png {
-	/// <summary>
-	/// /
-	/// </summary>
 	class renderingSystemType : public engineSystemType {
 	public:
-		renderingSystemType(factoryType& factoryRf) : engineSystemType(factoryRf) {}
+		renderingSystemType(factoryType& factoryRf);
 		void init() override;
 		void update() override;
 		void terminate() override;
@@ -20,7 +17,7 @@ namespace png {
 		void setupShader();
 		void cleanup();
 	private:
-
+		//Temp???
 		meshType squareMesh;
 		shaderType colShader;
 		textureType texture;

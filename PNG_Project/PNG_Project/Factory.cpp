@@ -6,8 +6,9 @@
 
 namespace png {
 	void factoryType::factoryInit() {
-		createComponent<componentDataType<test1Type>>();
-		createComponent<componentDataType<test2Type>>();
+		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
+		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
+		createComponent<componentDataType<volumeComponentType>>(componentIDType::kVolume);
 		return;
 	}
 
@@ -17,10 +18,11 @@ namespace png {
 
 	entityType factoryType::cloneEntity(entityType entityID) {
 		entityType newID(entityManager.createEntity());
-		for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
-			if (entityManager.checkSignature(entityID, i)) {
-				entityManager.setSignature(newID, i, true);
-				componentManager.cloneData(i, newID, entityID);
+		for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
+			componentIDType componentID = static_cast<componentIDType>(i);
+			if (entityManager.checkSignature(entityID, componentID)) {
+				entityManager.setSignature(newID, componentID, true);
+				componentManager.cloneData(componentID, newID, entityID);
 			}
 		}
 
@@ -37,15 +39,24 @@ namespace png {
 		return this->entityManager.getEntityCount();
 	}
 
+	const std::size_t& factoryType::getMaxEntity() {
+		return entityManager.getEntityCount();
+	}
+
+	const std::bitset<32>& factoryType::getSignature(entityType entityID) {
+		return entityManager.getSignature(entityID);
+	}
+
 	void factoryType::serializeEntity(entityType entityID) {
 		if (entityManager.validEntity(entityID)) {
 			rapidjson::Document document;
 			document.SetObject();
 			rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
 			entityManager.serializeEntity(document, allocator, entityID);
-			for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
-				if (entityManager.checkSignature(entityID, i)) {
-					componentManager.serilaizeComponent(document, allocator, entityID, i);
+			for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
+				componentIDType componentID = static_cast<componentIDType>(i);
+				if (entityManager.checkSignature(entityID, componentID)) {
+					componentManager.serilaizeComponent(document, allocator, entityID, componentID);
 				}
 			}
 			fileManager.writeJSON("./test.json", document);
@@ -66,9 +77,10 @@ namespace png {
 		rapidjson::Document document;
 		if (fileManager.readJSON("./test.json", document)) {
 			entityType entityID(entityManager.deserializeEntity(document));
-			for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
-				if (entityManager.checkSignature(entityID, i)) {
-					componentManager.deserializeComponent(document, entityID, i);
+			for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
+				componentIDType componentID = static_cast<componentIDType>(i);
+				if (entityManager.checkSignature(entityID, componentID)) {
+					componentManager.deserializeComponent(document, entityID, componentID);
 				}
 			}
 			return entityID;

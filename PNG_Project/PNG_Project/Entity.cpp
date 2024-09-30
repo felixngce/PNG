@@ -32,13 +32,6 @@ namespace png {
 
 	void entityManagerType::destroyEntity(entityType entityID) {
 		entityIDArray[entityID] = false;
-		//19 existing entities
-		// signatureArray[19] = 0
-		//remove enttity 9
-		// Get all entities with signature 5
-
-
-		//takes up 1st empty slot
 		signatureArray[entityID].reset();
 		--entityCount;
 		return;
@@ -53,11 +46,12 @@ namespace png {
 			std::cerr << "Attempt to set signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
 		}
 		else {
+			std::size_t castedComponentID = static_cast<std::size_t>(componentID);
 			if (valid) {
-				signatureArray[entityID].set(componentID);
+				signatureArray[entityID].set(castedComponentID);
 			}
 			else {
-				signatureArray[entityID].reset(componentID);
+				signatureArray[entityID].reset(castedComponentID);
 			}
 		}
 		return;
@@ -69,8 +63,13 @@ namespace png {
 			return false;
 		}
 		else {
-			return signatureArray[entityID].test(componentID);
+			std::size_t castedComponentID = static_cast<std::size_t>(componentID);
+			return signatureArray[entityID].test(castedComponentID);
 		}
+	}
+
+	const std::bitset<32>& entityManagerType::getSignature(entityType entityID) {
+		return signatureArray[entityID];
 	}
 
 	void entityManagerType::serializeEntity(rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID) {

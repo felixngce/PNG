@@ -6,8 +6,8 @@
 
 namespace png {
 	void systemManagerType::init(factoryType& factoryRf) {
-		auto renderingSystem = std::make_shared<renderingSystemType>(factoryRf);
-		systemArray.push_back(renderingSystem);
+		std::unique_ptr<renderingSystemType> renderingSystem = std::make_unique<renderingSystemType>(factoryRf);
+		systemArray.push_back(std::move(renderingSystem));
 
 		return;
 	}
@@ -21,5 +21,14 @@ namespace png {
 
 	void systemManagerType::terminate() {
 		return;
+	}
+
+	void engineSystemType::setSignature(componentIDType componentID) {
+		systemSignature.set(static_cast<std::size_t>(componentID));
+		return;
+	}
+
+	const signatureType& engineSystemType::getSignature() {
+		return systemSignature;
 	}
 }

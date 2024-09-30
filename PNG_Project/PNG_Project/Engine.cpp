@@ -92,21 +92,15 @@ namespace png {
 		entityType a{};
 		entityType b{};
 
-		//create empty signature x
-		//x.add(comp1);
-		//x.add(comp2);
-		//attach x to system
-
 		//Test add entity
-		//a = componentFactory.addEntity();
+		a = componentFactory.addEntity();
 		////b = componentFactory.deserializeEntity();
 		//b = componentFactory.addEntity();
-		//std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
-		//a = componentFactory.cloneEntity(b);
-		////std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
-		////Test add and access component
-		//componentFactory.setComponent<test1Type>(a, { 10,20 });
-		//componentFactory.setComponent<test1Type>(b, { 7,25 });
+		std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
+		a = componentFactory.cloneEntity(b);
+		std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
+		//Test add and access component
+		componentFactory.setComponent<volumeComponentType>(a, {10.5});
 		///*std::vector<int> testVec{ 3,4 };
 		//test2Type test{ testVec };
 		//componentFactory.setComponent<test2Type>(b, test);
@@ -115,8 +109,17 @@ namespace png {
 		//test2Type test{ testVec };
 		//componentFactory.setComponent<test2Type>(b, test);
 
-		////test1Type output = componentFactory.getComponentData<test1Type>(a);
-		////std::cout << "a has data " << output.x << ", " << output.y << std::endl;
+		volumeComponentType volOutout = componentFactory.getComponentData<volumeComponentType>(a);
+		std::cout << "a has data " << volOutout.volume << ", " << volOutout.volume << std::endl;
+		std::cout << "a has signature " << componentFactory.getSignature(a) << std::endl;
+
+		componentFactory.removeComponent<volumeComponentType>(a);
+		volOutout = componentFactory.getComponentData<volumeComponentType>(a);
+		std::cout << "a has data after removal" << volOutout.volume << ", " << volOutout.volume << std::endl;
+		std::cout << "a has signature after removal " << componentFactory.getSignature(a) << std::endl;
+
+		componentFactory.removeEntity(a);
+		std::cout << "Component amount after delete:" << componentFactory.getEntityCount() << std::endl;
 		//test1Type output = componentFactory.getComponentData<test1Type>(b);
 		//test2Type output2 = componentFactory.getComponentData<test2Type>(b);
 		////std::cout << "b has data " << output.x << ", " << output.y << " and ";
@@ -133,7 +136,7 @@ namespace png {
 		//componentFactory.serializeEntity(a);
 		//componentFactory.serializeEntity(b);
 
-		//quit();
+		quit();
 
 		//////////////////////////////////////////////////
 
