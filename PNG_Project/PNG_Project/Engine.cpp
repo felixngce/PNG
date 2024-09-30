@@ -66,11 +66,6 @@ namespace png {
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
 		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
-
-		//temp
-		// update physics system
-		//physicSys.update();
-
 		
 
 		/////////////////Test////////////////////
@@ -124,8 +119,14 @@ namespace png {
 		//ImGui::Render
 
 		/******** Render here *******/
-		Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
-		Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
+		// white square
+		Renderer::DrawSquare(Vec2{ 3.0, 1.5f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
+		// red circle
+		Renderer::DrawCircle(Vec2{ 3.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
+
+		// update physics system
+		physicSys.update();
+
 
 		/* Random ImGui code here -
 		To create a new window and output text
