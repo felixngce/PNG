@@ -19,23 +19,22 @@
 using namespace png;
 
 int main() {
-    try {
-        FPSControlType& fpsControl = FPSControlType::getInstance();
-        engineType coreEngine{};
-        // Set error callback (optional but useful for debugging)
+    try{
+    FPSControlType& fpsControl = FPSControlType::getInstance();
+    engineType coreEngine{};
+    // Set error callback (optional but useful for debugging)
 
 
-        /* Loop until the user closes the window */
-        while (coreEngine.engineRunning())
-        {
-            //Start time of game loop, Ensure always at the top
-            fpsControl.start();
+    /* Loop until the user closes the window */
+    while (coreEngine.engineRunning())
+    {
+        //Start time of game loop, Ensure always at the top
+        fpsControl.start();
 
-            coreEngine.run();
+        coreEngine.run();
 
-            //End Time of Game loop. Always at the bottom
-            fpsControl.end();
-        }
+        //End Time of Game loop. Always at the bottom
+        fpsControl.end();
     }
     catch(...) {
        pngDebug::catching(); 
