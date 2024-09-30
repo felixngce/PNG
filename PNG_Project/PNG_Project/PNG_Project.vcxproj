@@ -108,6 +108,7 @@
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Maths.cpp" />
     <ClCompile Include="Matrix3x3.cpp" />
+    <ClCompile Include="Matrix4x4.cpp" />
     <ClCompile Include="Physics.cpp" />
     <ClCompile Include="Factory.cpp" />
     <ClCompile Include="Render.cpp" />
@@ -142,6 +143,7 @@
     <ClInclude Include="InputHandler.h" />
     <ClInclude Include="Maths.h" />
     <ClInclude Include="Matrix3x3.h" />
+    <ClInclude Include="Matrix4x4.h" />
     <ClInclude Include="Physics.h" />
     <ClInclude Include="Render.h" />
     <ClInclude Include="Serialization.h" />

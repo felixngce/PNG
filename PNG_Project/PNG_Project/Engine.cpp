@@ -17,6 +17,7 @@
 #include "ImGui/backends/imgui_impl_opengl3.h"
 
 #include "Matrix3x3.h"
+#include "Matrix4x4.h"
 #include "Drawing.h"
 #include "Physics.h"
 
@@ -36,8 +37,13 @@ namespace png {
 		/*************/
 
 		/* Create object for math matrix and testing */
+		// matrix3x3
 		Matrix3x3 matrix3x3;
 		matrix3x3.TestMyMath();
+
+		// matrix4x4
+		Matrix4x4 matrix4x4;
+		matrix4x4.TestMat4x4();
 		/*************/
 
 		// Create an InputHandler instance with the window
