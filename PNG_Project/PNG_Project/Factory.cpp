@@ -40,6 +40,17 @@ namespace png {
 		return this->entityManager.getEntityCount();
 	}
 
+	std::vector<entityType*> factoryType::getEntitiesWithSignature(signatureType sig) {
+		std::vector<entityType*> entityVec{};
+		for(std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
+			if (entityManager.validEntity(i)) {
+				entityVec.push_back(&i);
+			}
+		}
+		return entityVec;
+	}
+
+
 	void factoryType::serializeEntity(entityType entityID) {
 		if (entityManager.validEntity(entityID)) {
 			rapidjson::Document document;

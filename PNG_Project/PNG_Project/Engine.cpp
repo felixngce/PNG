@@ -191,10 +191,25 @@ namespace png {
 
 		if (ImGui::Button("Add Game Object")) {
 			componentFactory.addSquareEntity();
-			test1Type output = componentFactory.getComponentData<test1Type>(a);
-			std::cout << "a has data " << output.x << ", " << output.y << std::endl;
+
 			std::cout << "Add game object" << std::endl;
 		}
+
+		//std::bitset<32> squareBit = componentFactory.getBitMask<squareComponentType>();
+		//std::vector<entityType> entities = componentFactory.getAllEntities();
+		//// Create the ImGui Combo dropdown list
+		//if (ImGui::BeginCombo("Game Objects", currentItemIndex >= 0 ? objectNames[currentItemIndex] : "Select a GameObject")) {
+		//	for (int i = 0; i < objectNames.size(); i++) {
+		//		bool isSelected = (currentItemIndex == i);
+		//		if (ImGui::Selectable(objectNames[i], isSelected)) {
+		//			currentItemIndex = i;  // Update the selected item
+		//		}
+		//		if (isSelected) {
+		//			ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+		//		}
+		//	}
+		//	ImGui::EndCombo();
+		//}
 
 		ImGui::End();
 

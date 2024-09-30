@@ -46,6 +46,7 @@ namespace png {
 	void renderingSystemType::render() {
 		//Render the rendering system
 		glBindVertexArray(squareMesh.vao);
+		//componentFactory.
 		for (size_t i = 0; i < componentFactory.getEntityCount(); i++) {
 		}
 		if (componentFactory.getEntityCount() > 1) {

@@ -33,6 +33,8 @@ namespace png {
 		void removeEntity(entityType);
 		//Get the current entity count
 		std::size_t getEntityCount();
+		//Get all the entity with the specific signature
+		std::vector<entityType*>getEntitiesWithSignature(signatureType);
 
 		//Set the data/ value for the specific entity, T is the type of component. in the testing, test1Type and test2Type = T
 		template<typename T>
@@ -55,6 +57,7 @@ namespace png {
 		const T& getComponentData(entityType entityID) {
 			return componentManager.getData<T>(entityID);
 		}
+
 
 		void serializeEntity(entityType);
 		void serializeAllEntity();
