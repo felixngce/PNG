@@ -63,9 +63,11 @@ namespace png {
 		Matrix3x3 matrix3x3;
 		matrix3x3.TestMyMath();
 
+		// Create an InputHandler instance with the window
+		InputHandler inputHandler(window->ptr_window);
 		gui::init(window->ptr_window);
 
-		
+
 		/*************/
 
 		componentFactory.factoryInit();
@@ -93,10 +95,10 @@ namespace png {
 		//////////////////////////////////////////////////
 		//glClear(GL_COLOR_BUFFER_BIT);
 
-		std::string str = "some debugging outputw348279ihsdfkjh";
+		std::string str = "some debugging output";
 		/////////////////Test////////////////////
-		entityType a{};
-		entityType b{};
+		/*entityType a{};
+		entityType b{};*/
 		//Test add entity
 		//a = componentFactory.addEntity();
 		//b = componentFactory.deserializeEntity();
@@ -114,36 +116,36 @@ namespace png {
 		
 		
 		//a = componentFactory.cloneEntity(b);
-		b = componentFactory.addEntity();
-		//std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
-		//a = componentFactory.cloneEntity(b);
-		//std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
-		//Test add and access component
-		//componentFactory.setComponent<test1Type>(a, { 10,20 });
-		componentFactory.setComponent<test1Type>(b, { 7,25 });
-		std::vector<int> testVec{ 3,4 };
-		test2Type test{ testVec };
-		componentFactory.setComponent<test2Type>(b, test);
-		//test1Type output = componentFactory.getComponentData<test1Type>(a);
-		//std::cout << "a has data " << output.x << ", " << output.y << std::endl;
-		test1Type output = componentFactory.getComponentData<test1Type>(b);
-		test2Type output2 = componentFactory.getComponentData<test2Type>(b);
-		std::cout << "b has data " << output.x << ", " << output.y << " and ";
-		for (std::size_t i{}; i < output2.abc.size(); ++i) {
-			std::cout << output2.abc[i] << ",";
-		}
-		componentFactory.removeEntity(b);
-		output = componentFactory.getComponentData<test1Type>(b);
-		output2 = componentFactory.getComponentData<test2Type>(b);
-		//std::cout << "a has data " << output.x << ", " << output.y << " and ";
-		for (std::size_t i{}; i < output2.abc.size(); ++i) {
-			std::cout << output2.abc[i] << ",";
-		}
+		//b = componentFactory.addEntity();
+		////std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
+		////a = componentFactory.cloneEntity(b);
+		////std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
+		////Test add and access component
+		////componentFactory.setComponent<test1Type>(a, { 10,20 });
+		//componentFactory.setComponent<test1Type>(b, { 7,25 });
+		//std::vector<int> testVec{ 3,4 };
+		//test2Type test{ testVec };
+		//componentFactory.setComponent<test2Type>(b, test);
+		////test1Type output = componentFactory.getComponentData<test1Type>(a);
+		////std::cout << "a has data " << output.x << ", " << output.y << std::endl;
+		//test1Type output = componentFactory.getComponentData<test1Type>(b);
+		//test2Type output2 = componentFactory.getComponentData<test2Type>(b);
+		//std::cout << "b has data " << output.x << ", " << output.y << " and ";
+		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
+		//	std::cout << output2.abc[i] << ",";
+		//}
+		//componentFactory.removeEntity(b);
+		//output = componentFactory.getComponentData<test1Type>(b);
+		//output2 = componentFactory.getComponentData<test2Type>(b);
+		////std::cout << "a has data " << output.x << ", " << output.y << " and ";
+		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
+		//	std::cout << output2.abc[i] << ",";
+		//}
 
 		//componentFactory.serializeEntity(a);
 		//componentFactory.serializeEntity(b);
 
-		quit();
+		//quit();
 
 		
 		
@@ -174,29 +176,25 @@ namespace png {
 
 		//ImGui::Begin("ImGui Debugging Window");
 		//ImGui::Text("Any Debugging Output");
-		ImGui::ColorPicker3("Background Color", bg);
+		//ImGui::ColorPicker3("Background Color", bg);
 
 		//ImGui::End();
 
 
-		// ImGui::Begin("Test");
-
-		// ImGui::ColorPicker3("Background Color", bg);
-
-		// ImGui::End();
-
-
-		// ImGui::Render();
 		gui::end();
 
-		//ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+		ImGui::Begin("Test");
+
+		ImGui::ColorPicker3("Background Color", bg);
+
+		ImGui::End();
+		gui::render();
+
 		/* End of Random ImGui code chunk*/
 		/* Random Call debug code here;
 		*/
 		pngDebug::testAssert();
 
-		// Create an InputHandler instance with the window
-		InputHandler inputHandler(window->ptr_window);
 
 
 		/* Swap front and back buffers */

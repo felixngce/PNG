@@ -82,8 +82,32 @@
 
         ImGui::End();
 
+    }
+
+    void gui::render() {
+        /******** Render here *******/
+
+        /* Random ImGui code here -
+        To create a new window and output text
+        //Will test out shifting this part to Debug
+        */
+        /*ImGui_ImplOpenGL2_NewFrame();
+        ImGui_ImplGlfw_NewFrame();
+        ImGui::NewFrame();
+
+        ImGui::Begin("ImGui Debugging Window");
+        ImGui::Text("Any Debugging Output");*/
+
+        /* End of Random ImGui code chunk*/
+
         ImGui::Render();
+
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+    }
+    void gui::unload() {
+       
+
     }
     //void showWelcomePopu(bool* p_open){
     //    //The window gets created here. Passing the bool to ImGui::Begin causes the "x" button to show in the top right of the window. Pressing the "x" button toggles the bool passed to it as "true" or "false"
