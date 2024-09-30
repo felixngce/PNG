@@ -6,11 +6,16 @@
 
 #include "Maths.h"
 #include "Window.h"
+#include "Matrix3x3.h"
 
 namespace png {
 	void factoryType::factoryInit() {
-		createComponent<componentDataType<test1Type>>();
-		createComponent<componentDataType<test2Type>>();
+		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
+		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
+		createComponent<componentDataType<colorComponentType>>(componentIDType::kColor);
+		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
+		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
+		createComponent<componentDataType<volumeComponentType>>(componentIDType::kVolume);
 		return;
 	}
 
@@ -20,10 +25,11 @@ namespace png {
 
 	entityType factoryType::cloneEntity(entityType entityID) {
 		entityType newID(entityManager.createEntity());
-		for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
-			if (entityManager.checkSignature(entityID, i)) {
-				entityManager.setSignature(newID, i, true);
-				componentManager.cloneData(i, newID, entityID);
+		for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
+			componentIDType componentID = static_cast<componentIDType>(i);
+			if (entityManager.checkSignature(entityID, componentID)) {
+				entityManager.setSignature(newID, componentID, true);
+				componentManager.cloneData(componentID, newID, entityID);
 			}
 		}
 
@@ -40,16 +46,18 @@ namespace png {
 		return this->entityManager.getEntityCount();
 	}
 
-	std::vector<entityType*> factoryType::getEntitiesWithSignature(signatureType sig) {
-		std::vector<entityType*> entityVec{};
-		for(std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
-			if (entityManager.validEntity(i)) {
-				entityVec.push_back(&i);
-			}
-		}
-		return entityVec;
+	std::vector<entityType> factoryType::getEntitiesWithSignature(signatureType sig) {
+		return entityManager.getEntitiesWithSignature(sig);
 	}
 
+
+	const std::size_t& factoryType::getMaxEntity() {
+		return entityManager.getEntityCount();
+	}
+
+	const std::bitset<32>& factoryType::getSignature(entityType entityID) {
+		return entityManager.getSignature(entityID);
+	}
 
 	void factoryType::serializeEntity(entityType entityID) {
 		if (entityManager.validEntity(entityID)) {
@@ -57,9 +65,10 @@ namespace png {
 			document.SetObject();
 			rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
 			entityManager.serializeEntity(document, allocator, entityID);
-			for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
-				if (entityManager.checkSignature(entityID, i)) {
-					componentManager.serilaizeComponent(document, allocator, entityID, i);
+			for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
+				componentIDType componentID = static_cast<componentIDType>(i);
+				if (entityManager.checkSignature(entityID, componentID)) {
+					componentManager.serilaizeComponent(document, allocator, entityID, componentID);
 				}
 			}
 			fileManager.writeJSON("./test.json", document);
@@ -80,9 +89,10 @@ namespace png {
 		rapidjson::Document document;
 		if (fileManager.readJSON("./test.json", document)) {
 			entityType entityID(entityManager.deserializeEntity(document));
-			for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
-				if (entityManager.checkSignature(entityID, i)) {
-					componentManager.deserializeComponent(document, entityID, i);
+			for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
+				componentIDType componentID = static_cast<componentIDType>(i);
+				if (entityManager.checkSignature(entityID, componentID)) {
+					componentManager.deserializeComponent(document, entityID, componentID);
 				}
 			}
 			return entityID;
@@ -102,17 +112,28 @@ namespace png {
 		
 		int posX = getRandomInt(50, GLHelper::width - 50);
 		int posY = getRandomInt(50, GLHelper::height - 50);
+		Vec2 posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+		positionComponentType pos{ posVec };
+		setComponent<positionComponentType>(sqrEntityId, pos);
 
-		setComponent<test1Type>(sqrEntityId, {posX, posY});
+		colorComponentType color{ 1.0f, 0.0f, 0.0f, 1.0f };
+		setComponent<colorComponentType>(sqrEntityId, color);
 
+		velocityComponentType velocity{ Vec2{0.0f, 0.0f} };
+		setComponent<velocityComponentType>(sqrEntityId, velocity);
+
+		Matrix3x3 baseM{};
+		Matrix3x3::Mtx33Identity(baseM);
+		xformMatrixComponentType xform{ baseM };
+		setComponent<xformMatrixComponentType>(sqrEntityId, xform);
+		//setComponent<xformMatrixComponentType>(sqrEntityId, Matrix3x3::identity());
 		//temp
-		std::vector<int> testVec = {1, 2, 3, 4};
+		/*std::vector<int> testVec = {1, 2, 3, 4};
 		test2Type test{ testVec };
-		setComponent<test2Type>(sqrEntityId, test);
+		setComponent<test2Type>(sqrEntityId, test);*/
 
 
-		std::cout << "Square Entity Data type 1: " << getComponentData<test1Type>(sqrEntityId).x << " " << getComponentData<test1Type>(sqrEntityId).y
-			<< " Data type 2: " << getComponentData<test2Type>(sqrEntityId).abc[0];
+
 		
 	}
 

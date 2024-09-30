@@ -93,26 +93,34 @@ namespace png {
 		entityType b{};
 
 
-		//Test add entity
+		////Test add entity
 		//a = componentFactory.addEntity();
-		////b = componentFactory.deserializeEntity();
-		//b = componentFactory.addEntity();
+		//////b = componentFactory.deserializeEntity();
+		////b = componentFactory.addEntity();
 		//std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
 		//a = componentFactory.cloneEntity(b);
-		////std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
+		//std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
 		////Test add and access component
-		//componentFactory.setComponent<test1Type>(a, { 10,20 });
-		//componentFactory.setComponent<test1Type>(b, { 7,25 });
-		///*std::vector<int> testVec{ 3,4 };
-		//test2Type test{ testVec };
-		//componentFactory.setComponent<test2Type>(b, test);
-		//*/
-		//std::vector<int> testVec{ 3,4 };
-		//test2Type test{ testVec };
-		//componentFactory.setComponent<test2Type>(b, test);
+		//componentFactory.setComponent<volumeComponentType>(a, {10.5});
+		/////*std::vector<int> testVec{ 3,4 };
+		////test2Type test{ testVec };
+		////componentFactory.setComponent<test2Type>(b, test);
+		////*/
+		////std::vector<int> testVec{ 3,4 };
+		////test2Type test{ testVec };
+		////componentFactory.setComponent<test2Type>(b, test);
 
-		////test1Type output = componentFactory.getComponentData<test1Type>(a);
-		////std::cout << "a has data " << output.x << ", " << output.y << std::endl;
+		//volumeComponentType volOutout = componentFactory.getComponentData<volumeComponentType>(a);
+		//std::cout << "a has data " << volOutout.volume << ", " << volOutout.volume << std::endl;
+		//std::cout << "a has signature " << componentFactory.getSignature(a) << std::endl;
+
+		//componentFactory.removeComponent<volumeComponentType>(a);
+		//volOutout = componentFactory.getComponentData<volumeComponentType>(a);
+		//std::cout << "a has data after removal" << volOutout.volume << ", " << volOutout.volume << std::endl;
+		//std::cout << "a has signature after removal " << componentFactory.getSignature(a) << std::endl;
+
+		//componentFactory.removeEntity(a);
+		//std::cout << "Component amount after delete:" << componentFactory.getEntityCount() << std::endl;
 		//test1Type output = componentFactory.getComponentData<test1Type>(b);
 		//test2Type output2 = componentFactory.getComponentData<test2Type>(b);
 		////std::cout << "b has data " << output.x << ", " << output.y << " and ";
@@ -194,22 +202,23 @@ namespace png {
 
 			std::cout << "Add game object" << std::endl;
 		}
-
-		//std::bitset<32> squareBit = componentFactory.getBitMask<squareComponentType>();
-		//std::vector<entityType> entities = componentFactory.getAllEntities();
-		//// Create the ImGui Combo dropdown list
-		//if (ImGui::BeginCombo("Game Objects", currentItemIndex >= 0 ? objectNames[currentItemIndex] : "Select a GameObject")) {
-		//	for (int i = 0; i < objectNames.size(); i++) {
-		//		bool isSelected = (currentItemIndex == i);
-		//		if (ImGui::Selectable(objectNames[i], isSelected)) {
-		//			currentItemIndex = i;  // Update the selected item
-		//		}
-		//		if (isSelected) {
-		//			ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-		//		}
-		//	}
-		//	ImGui::EndCombo();
-		//}
+		signatureType renderSignature = systemManagerType::getInstance().getSignature(systemIDType::renderingSysID);
+		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+		static int currItemIndex = -1;
+		std::string objectName = "GameObject";
+		// Create the ImGui Combo dropdown list
+		if (ImGui::BeginCombo("Game Objects", (currItemIndex >= 0) ? (objectName + std::to_string(currItemIndex)).c_str() : "Select a GameObject")) {
+			for (int i = 0; i < entitiesArr.size(); i++) {
+				bool isSelected = (currItemIndex == i);
+				if (ImGui::Selectable((objectName + std::to_string(i)).c_str(), isSelected)) {
+					currItemIndex = i;  // Update the selected item
+				}
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				}
+			}
+			ImGui::EndCombo();
+		}
 
 		ImGui::End();
 

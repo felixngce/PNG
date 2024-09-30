@@ -15,7 +15,16 @@ applications.
 #include "InputHandler.h"
 
 namespace png {
-	//
+	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf } {
+		//set the signature
+		//setSignature(componentIDType::kTexture);
+		setSignature(componentIDType::kVelocity);
+		setSignature(componentIDType::kColor);
+		setSignature(componentIDType::kXFormMatrix);
+		setSignature(componentIDType::kPosition);
+	}
+
+
 	void renderingSystemType::init() {
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
@@ -35,8 +44,12 @@ namespace png {
 			std::cout << "Key: " << InputHandler::getInstance().isKeyPressed(GLFW_KEY_U) << std::endl;
 			std::cout << "Hello\n";
 		}
+		//System get the signature and operate with the data
+		for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
+			if (getSignature() == componentFactory.getSignature(i)) {
 
-
+			}
+		}
 	}
 
 	void renderingSystemType::terminate() {

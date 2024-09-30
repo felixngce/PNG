@@ -5,13 +5,17 @@
 
 namespace png {
 	//Forward Declaration
-	struct test1Type;
-	struct test2Type;
+	struct positionComponentType;
+	struct xformMatrixComponentType;
+	struct volumeComponentType;
 	namespace serialization {
-		void serializeComponentData(const test1Type&, rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
-		void deserializeComponentData(test1Type&, rapidjson::Document&);
+		void serializeComponentData(const positionComponentType&, rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
+		void deserializeComponentData(positionComponentType&, rapidjson::Document&);
 
-		void serializeComponentData(const test2Type&, rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
-		void deserializeComponentData(test2Type&, rapidjson::Document&);
+		void serializeComponentData(const xformMatrixComponentType&, rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
+		void deserializeComponentData(xformMatrixComponentType&, rapidjson::Document&);
+
+		void serializeComponentData(const volumeComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(volumeComponentType& data, rapidjson::Document& document);
 	}
 }

@@ -18,8 +18,8 @@ namespace png {
 
 		//Create new component and its manager
 		template <typename T>
-		void createComponent() {
-			componentManager.createComponent<T>(entityManager.getMaxEntity());
+		void createComponent(componentIDType componentID) {
+			componentManager.createComponent<T>(entityManager.getMaxEntity(), componentID);
 			return;
 		}
 		
@@ -33,8 +33,19 @@ namespace png {
 		void removeEntity(entityType);
 		//Get the current entity count
 		std::size_t getEntityCount();
+		//Get Max entity possible
+		const std::size_t& getMaxEntity();
+		//Check Signature
+		const std::bitset<32>& getSignature(entityType);
+
+
+		//Get component ID to for settting singature
+		template <typename T>
+		componentIDType getComponentID() {
+			return componentManager.getID<T>();
+		}
 		//Get all the entity with the specific signature
-		std::vector<entityType*>getEntitiesWithSignature(signatureType);
+		std::vector<entityType>getEntitiesWithSignature(signatureType);
 
 		//Set the data/ value for the specific entity, T is the type of component. in the testing, test1Type and test2Type = T
 		template<typename T>
