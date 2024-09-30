@@ -13,9 +13,10 @@ namespace png {
 		return componentID;
 	}
 
-	void componentManagerType::deleteData(entityType entityID, componentIDType componentID) {
-		std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
-		component->deleteData(entityID);
+	void componentManagerType::deleteAllData(entityType entityID) {
+		for (std::unique_ptr<componentDataBaseType>& component : componentArray) {
+			component->deleteData(entityID);
+		}
 		return;
 	}
 

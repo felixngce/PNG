@@ -94,7 +94,7 @@ namespace png {
 			setData(entityID, std::move(componentData));
 			return;
 		}
-		void cloneData(entityType dstEntityID, entityType srcEntityID) override{
+		void cloneData(entityType dstEntityID, entityType srcEntityID) {
 			T clonedData(getData(srcEntityID));
 			setData(dstEntityID, std::move(clonedData));
 			return;
@@ -138,8 +138,11 @@ namespace png {
 			std::cerr << "No component found " << ".Function: " << __FUNCSIG__ << std::endl;
 			return;
 		}
-
-		void deleteData(entityType, componentIDType);
+		
+		//TODO: have deleteData function overload using componentID instead of the type
+		//TODO: delete all data should reference to the signature instead of iterate through data array
+		
+		void deleteAllData(entityType);
 		
 		template <typename T>
 		void setData(entityType entityID, T&& data) {

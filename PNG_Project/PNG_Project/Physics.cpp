@@ -9,25 +9,9 @@ namespace png {
 
 		//throw("something");
 	}
-
-	// move the shape
-
-
 }
 
-/*
 
-Shape myShape(0.0f, 0.0f, 1.0f, 1.0f); // Start at (0,0) moving at (1,1)
-
-	float deltaTime = 0.016f; // Simulated frame time (e.g., ~60 FPS)
-
-	// Simulate a few frames
-	for (int i = 0; i < 5; ++i) {
-		myShape.update(deltaTime);
-	}
-
-
-*/
 
 // shapes to shapes collision
 // circle circle
