@@ -19,24 +19,36 @@
 
 //namespace gui{
     void gui::init(GLFWwindow* window) {
-        
-
+        /* ImGui Init */
         IMGUI_CHECKVERSION();
         ImGui::CreateContext();
 
         ImGui::StyleColorsDark();
         ImGuiIO& io = ImGui::GetIO();
         io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+        io.FontGlobalScale = 2.0f;
 
-        std::cout << "ENGINE CPP : \n" << window << std::endl;
+        std::cout << "ENGINE CPP : \n" << window<< std::endl;
         ImGui_ImplGlfw_InitForOpenGL(window, true);
         //ImGui_ImplOpenGL2_Init();
         ImGui_ImplOpenGL3_Init("#version 450");
+
+        //IMGUI_CHECKVERSION();
+        //ImGui::CreateContext();
+
+        //ImGui::StyleColorsDark();
+        //ImGuiIO& io = ImGui::GetIO();
+        //io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+
+        //std::cout << "ENGINE CPP : \n" << window << std::endl;
+        //ImGui_ImplGlfw_InitForOpenGL(window, true);
+        ////ImGui_ImplOpenGL2_Init();
+        //ImGui_ImplOpenGL3_Init("#version 450");
         /*************/
     }
     
     
-    void gui::begin(){
+    void gui::begin(const char * windowName){
         /******** Render here *******/
 
         /* Random ImGui code here -
@@ -47,7 +59,7 @@
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
-        ImGui::Begin("ImGui Debugging Window");
+        ImGui::Begin(windowName);
 
 
     }
