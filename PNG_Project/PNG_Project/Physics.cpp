@@ -1,6 +1,6 @@
 #include "Physics.h"
 #include "Drawing.h"
-#include "Matrix3x3.h"
+//#include "Matrix3x3.h"
 #include "InputHandler.h"
 
 #include <iostream>;
@@ -16,6 +16,13 @@ Do the snapping. Clamping hotspot
 /*
 this file defines the physics component.
 it contains the definition of snapping object to the background
+
+it implements a basic physics system with snapping and collision 
+detection where a blue square can be dragged around and snapped 
+to the nearest grid cell when the dragging ends. 
+There are four grey squares drawn on the screen, and collision 
+detection checks whether the blue square collides with these 
+grey squares during dragging
 */
 
 // Constants for collision detection
@@ -32,7 +39,6 @@ namespace png {
 		
 		//std::cout << "---- phy sys update ----" << std::endl;
 		
-		/*********** test the snapping here **********/
 
 		// draw 4 grey squares below for snapping testing
 		Renderer::DrawSquare(Vec2{ 0.26, 0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
@@ -68,8 +74,8 @@ namespace png {
 		//float worldY = 1.0f - (static_cast<float>(mouseY) / (screenHeight / 2.0f)); // Map mouseY to [-1, 1]
 
 		// Convert mouse position to normalized coordinates
-		float normalizedX = (static_cast<float>(mouseX) / (screenWidth / 2.0f)) - 1.0f; // Maps 0-1640 to -1 to 1
-		float normalizedY = 1.0f - (static_cast<float>(mouseY) / (screenHeight / 2.0f)); // Maps 0-980 to -1 to 1
+		float normalizedX = (static_cast<float>(mouseX) / screenWidth) * 2.0f - 1.0f; // Maps 0-1640 to -1 to 1
+		float normalizedY = 1.0f - (static_cast<float>(mouseY) / (screenHeight * 2.0f)); // Maps 0-980 to -1 to 1
 
 		// Position and scale of the blue square
 		static Vec2 blueSquarePos = Vec2{ 0.0f, 0.0f }; // Initialize
@@ -79,7 +85,7 @@ namespace png {
 		//Vec2 squarePos = Vec2{ 0.f, 0.f };
 		//Vec2 squarePos = Vec2{ worldX, worldY };
 		//Vec2 squareScale = Vec2{ 0.5f, 0.5f };
-		Renderer::DrawSquare(blueSquarePos, 0.0f, blueSquareScale, 0.0f, 0.0f, 1.0f);
+		Renderer::DrawSquare(blueSquarePos, 0.0f, blueSquareScale, 0.0f, 0.0f, 1.0f); // blue square
 
 
 		static bool isDragging = false;
@@ -119,7 +125,8 @@ namespace png {
 
 		if (isDragging) {
 			// Perform collision detection
-			int collisionFlag = CheckInstanceBinaryMapCollision(blueSquarePos.x, blueSquarePos.y, blueSquareScale.x, blueSquareScale.y);
+			int collisionFlag = CheckInstanceBinaryMapCollision(blueSquarePos.x, blueSquarePos.y, 
+																blueSquareScale.x, blueSquareScale.y);
 			if (collisionFlag) {
 				//std::cout << "Collision detected!" << std::endl;
 			}
@@ -151,7 +158,12 @@ namespace png {
 	//	y = gridY * GRID_SIZE + GRID_SIZE / 2.0f; // Center of the cell
 	//}
 
+	/*--------------------------------------------------------------------------------------*/
 	// Function to snap a coordinate to the center of the nearest grid cell
+	/*Snaps a coordinate to the center of a grid cell.
+	It does so by casting the floating - point value to an integer and adding 0.5f, 
+	centering it within the nearest cell.
+	*/
 	void SnapToCell(float* coordinate) {
 		*coordinate = static_cast<int>(*coordinate) + 0.5f; // Snaps to the center
 	}
@@ -182,23 +194,23 @@ namespace png {
 		float bottom_y2 = PosY - scaleY / 2;
 
 		// Check collision for each hot spot
-		if (GetCellValue(left_x1, left_y1) || GetCellValue(left_x2, left_y2)) {
+		if (GetCell(left_x1, left_y1) || GetCell(left_x2, left_y2)) {
 			Flag |= COLLISION_LEFT;
 		}
-		if (GetCellValue(right_x1, right_y1) || GetCellValue(right_x2, right_y2)) {
+		if (GetCell(right_x1, right_y1) || GetCell(right_x2, right_y2)) {
 			Flag |= COLLISION_RIGHT;
 		}
-		if (GetCellValue(top_x1, top_y1) || GetCellValue(top_x2, top_y2)) {
+		if (GetCell(top_x1, top_y1) || GetCell(top_x2, top_y2)) {
 			Flag |= COLLISION_TOP;
 		}
-		if (GetCellValue(bottom_x1, bottom_y1) || GetCellValue(bottom_x2, bottom_y2)) {
+		if (GetCell(bottom_x1, bottom_y1) || GetCell(bottom_x2, bottom_y2)) {
 			Flag |= COLLISION_BOTTOM;
 		}
 
 		return Flag;
 	}
 
-	bool GetCellValue(float posX, float posY)
+	bool GetCell(float posX, float posY)
 	{
 		// Define the four grey squares
 		float gridSize = 0.5f; // Size of each grey square
@@ -221,8 +233,43 @@ namespace png {
 	}
 
 	// testing
-	void test() {
+	void testPhysics() {
+		//std::cout << "enters test physics" << std::endl;
+
+		// testing the hotspot collision manually cuz my mouse click got problem!
 		
+		// Position and scale of the blue square
+		Vec2 blueSquarePos = Vec2{ -1.0f, -1.0f }; // bottom left
+		Vec2 blueSquareScale = Vec2{ 0.5f, 0.5f };
+		
+		// Simulate movement from left to right and bottom to top
+		for (float x = -1.0f; x <= 1.0f; x += 0.1f) {
+			for (float y = -1.0f; y <= 1.0f; y += 0.1f) {
+				blueSquarePos.x = x;
+				blueSquarePos.y = y;
+
+				// Perform collision detection
+				int collisionFlag = CheckInstanceBinaryMapCollision(blueSquarePos.x, blueSquarePos.y, 
+																	blueSquareScale.x, blueSquareScale.y);
+
+				// Output collision result
+				if (collisionFlag) {
+					//std::cout << "Collision detected at position: (" << blueSquarePos.x << ", " << blueSquarePos.y << ")" << std::endl;
+				}
+				else {
+					//std::cout << "No collision at position: (" << blueSquarePos.x << ", " << blueSquarePos.y << ")" << std::endl;
+				}
+
+				// Draw the blue square and grey squares
+				/*
+				Renderer::DrawSquare(blueSquarePos, 0.0f, blueSquareScale, 0.0f, 0.0f, 1.0f);
+				Renderer::DrawSquare(Vec2{ 0.26, 0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
+				Renderer::DrawSquare(Vec2{ -0.26, 0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
+				Renderer::DrawSquare(Vec2{ -0.26, -0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
+				Renderer::DrawSquare(Vec2{ 0.26, -0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
+				*/
+			}
+		}
 	}
 
 

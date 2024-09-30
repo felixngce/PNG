@@ -146,6 +146,8 @@ namespace png {
 		png::physicsSystem phySystemInstance;
 		phySystemInstance.update();
 
+		testPhysics();
+
 
 		/* Random ImGui code here -
 		To create a new window and output text

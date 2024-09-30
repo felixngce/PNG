@@ -20,15 +20,15 @@ namespace png {
 		
 	};
 
-    void SnapToGrid(float& x, float& y);
+    //void SnapToGrid(float& x, float& y);
 
     void SnapToCell(float* coordinate);
 
     int CheckInstanceBinaryMapCollision(float PosX, float PosY, float scaleX, float scaleY);
 
-    bool GetCellValue(float posX, float posY);
+    bool GetCell(float posX, float posY);
 
-    void test();
+    void testPhysics();
 
 
     /*
