@@ -45,7 +45,7 @@ namespace png
     Matrix3x3::Matrix3x3() : m{ 0.0f }, m2{ {0.0f} } {}
 
     // Constructor from array
-    Matrix3x3::Matrix3x3(const float* pArr) {
+    Matrix3x3::Matrix3x3(const float* pArr) : m2{ 0.0f } {
         for (int i = 0; i < 9; ++i) {
             m[i] = pArr[i];
         }
@@ -54,7 +54,7 @@ namespace png
     // Constructor from individual values
     Matrix3x3::Matrix3x3(float _00, float _01, float _02,
         float _10, float _11, float _12,
-        float _20, float _21, float _22) {
+        float _20, float _21, float _22) : m2{ 0.0f } {
         m[0] = _00; m[1] = _01; m[2] = _02;
         m[3] = _10; m[4] = _11; m[5] = _12;
         m[6] = _20; m[7] = _21; m[8] = _22;
@@ -130,9 +130,9 @@ namespace png
     }
 
     // Rotation matrix in radians
-    void Matrix3x3::Mtx33RotRad(Matrix3x3& pResult, double angle) {
-        double cosA = cos(angle);
-        double sinA = sin(angle);
+    void Matrix3x3::Mtx33RotRad(Matrix3x3& pResult, float angle) {
+        float cosA = cos(angle);
+        float sinA = sin(angle);
 
         if (fabs(cosA) < epsilon) {
             cosA = 0.0;
@@ -147,7 +147,7 @@ namespace png
     }
 
     // Rotation matrix in degrees
-    void Matrix3x3::Mtx33RotDeg(Matrix3x3& pResult, double angle) {
+    void Matrix3x3::Mtx33RotDeg(Matrix3x3& pResult, float angle) {
         Mtx33RotRad(pResult, angle * PIOVER180);
     }
 
@@ -183,6 +183,13 @@ namespace png
         pResult->m[6] = invDet * (pMtx.m[3] * pMtx.m[7] - pMtx.m[6] * pMtx.m[4]);
         pResult->m[7] = -invDet * (pMtx.m[0] * pMtx.m[7] - pMtx.m[6] * pMtx.m[1]);
         pResult->m[8] = invDet * (pMtx.m[0] * pMtx.m[4] - pMtx.m[3] * pMtx.m[1]);
+
+        // to remove '-' from zero when printing
+        for (int i = 0; i < 9; ++i) {
+            if (pResult->m[i] == 0.0f) {
+                pResult->m[i] = 0.0f;
+            }
+        }
     }
 
 
@@ -213,11 +220,11 @@ namespace png
         // Test Scale
         float scaleX = 1.5f;
         float scaleY = 0.5f;
-        Matrix3x3 m2;
-        Mtx33Scale(m2, scaleX, scaleY);
+        Matrix3x3 scalem;
+        Mtx33Scale(scalem, scaleX, scaleY);
         std::cout << "Scaling Matrix (1.5, 0.5): " << std::endl;
         for (int i = 0; i < 9; ++i) {
-            std::cout << m2.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
+            std::cout << scalem.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
         }
         std::cout << " " << std::endl;
 
@@ -308,5 +315,4 @@ namespace png
     }
 
 } // end namespace png
-
 

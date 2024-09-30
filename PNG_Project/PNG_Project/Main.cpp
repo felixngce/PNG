@@ -3,8 +3,6 @@
 #include "Debug.h"
 
 #include <iostream>
-#include <thread>
-#include <chrono>
 #include <exception>
 
 
@@ -22,37 +20,21 @@ using namespace png;
 
 int main() {
     try{
-
-         engineType coreEngine{};
-        // Set error callback (optional but useful for debugging)
-
-        //IMGUI IMPLEMENTATION. COMMENT OUT WINDOW IMPLEMENTATION IF USING////////////////////////////////////
-        if (!coreEngine.init()) {
-            //Debug for fail init
-            std::cout << "init fail" << std::endl;
-        }
-
-        /* Loop until the user closes the window */
-        while (coreEngine.engineRunning())
-        {
-            //Start time of game loop, Ensure always at the top
-            double startTime = glfwGetTime();
+    FPSControlType& fpsControl = FPSControlType::getInstance();
+    engineType coreEngine{};
+    // Set error callback (optional but useful for debugging)
 
 
-            coreEngine.run();
+    /* Loop until the user closes the window */
+    while (coreEngine.engineRunning())
+    {
+        //Start time of game loop, Ensure always at the top
+        fpsControl.start();
 
-            //End Time of Game loop. Always at the bottom
-            double endTime = glfwGetTime();
-            double elapsedTime = endTime - startTime;
-            if (elapsedTime < coreEngine.targetFrameTime) {
-                double sleepTime = coreEngine.targetFrameTime - elapsedTime;
-                std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
-            }
-        }
+        coreEngine.run();
 
-        coreEngine.unload();
-        return 0;
-
+        //End Time of Game loop. Always at the bottom
+        fpsControl.end();
     }
     catch(...) {
        pngDebug::catching(); 
