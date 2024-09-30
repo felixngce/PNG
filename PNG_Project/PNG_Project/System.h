@@ -23,7 +23,6 @@ namespace png {
 	public:
 		static systemManagerType& getInstance() { static systemManagerType systemManager; return systemManager; }
 
-		//systemManagerType() = default;
 		
 		void init(factoryType &factoryRf);
 		void update();

@@ -10,8 +10,6 @@
 #include "Entity.h"
 #include "Serialization.h"
 
-#include "Vector2D.h"
-#include "Vector3D.h"
 
 #include "Matrix3x3.h"
 
@@ -38,6 +36,10 @@ namespace png {
 
 	struct colorComponentType {
 		float r, g, b, a;
+	};
+
+	struct volumeComponentType {
+		float volume;
 	};
 
 	struct positionComponentType {

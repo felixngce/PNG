@@ -9,10 +9,6 @@ namespace png {
 		auto renderingSystem = std::make_shared<renderingSystemType>(factoryRf);
 		systemArray.push_back(renderingSystem);
 
-		//renderingSystem = std::move(renderingSysPointer);
-		//renderingSystem = std::make_unique<renderingSystemType>(factoryRf);
-		//renderingSystem->init(); // Initialize the rendering system
-
 		return;
 	}
 
@@ -24,7 +20,6 @@ namespace png {
 	}
 
 	void systemManagerType::terminate() {
-		//systemManager.terminate();
 		return;
 	}
 }
