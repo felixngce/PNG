@@ -74,8 +74,13 @@ namespace png {
 		//float worldY = 1.0f - (static_cast<float>(mouseY) / (screenHeight / 2.0f)); // Map mouseY to [-1, 1]
 
 		// Convert mouse position to normalized coordinates
-		float normalizedX = (static_cast<float>(mouseX) / screenWidth) * 2.0f - 1.0f; // Maps 0-1640 to -1 to 1
-		float normalizedY = 1.0f - (static_cast<float>(mouseY) / (screenHeight * 2.0f)); // Maps 0-980 to -1 to 1
+		//float normalizedX = (static_cast<float>(mouseX) / screenWidth) * 2.0f - 1.0f;
+		//float normalizedY = 1.0f - (static_cast<float>(mouseY) / (screenHeight * 2.0f));
+
+		float normalizedX = (static_cast<float>(mouseX) / screenWidth) * 2.0f - 1.0f;
+		float normalizedY = 1.0f - (static_cast<float>(mouseY) / screenHeight);
+		//std::cout << "Mouse Position (Normalized): (" << normalizedX << ", " << normalizedY << ")" << std::endl;
+
 
 		// Position and scale of the blue square
 		static Vec2 blueSquarePos = Vec2{ 0.0f, 0.0f }; // Initialize
