@@ -38,6 +38,8 @@ namespace png {
 		GLHelper* window;
 		fileManagerType fileManager;
 		factoryType componentFactory;
+
+		entityType selectedEntity = -1;
 	};
 
 	class FPSControlType {

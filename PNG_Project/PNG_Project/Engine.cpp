@@ -172,7 +172,7 @@ namespace png {
 		*/
 		
 
-
+		ImGui::SetNextWindowSize(ImVec2(500, 500));
 		ImGui::Begin("ImGui Debugging Window");
 		ImGui::Text("Any Debugging Output");
 
@@ -197,21 +197,51 @@ namespace png {
 
 		ImGui::ColorPicker3("Background Color", bg);
 
+		signatureType renderSignature = systemManagerType::getInstance().getSignature(systemIDType::renderingSysID);
+		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+
+
 		if (ImGui::Button("Add Game Object")) {
 			componentFactory.addSquareEntity();
 
 			std::cout << "Add game object" << std::endl;
 		}
-		signatureType renderSignature = systemManagerType::getInstance().getSignature(systemIDType::renderingSysID);
-		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+		if (ImGui::Button("Delete Game Object")) {
+			// Delete the selected game object
+			if (selectedEntity != -1) {
+				componentFactory.removeEntity(selectedEntity);
+				auto it = std::find(entitiesArr.begin(), entitiesArr.end(), selectedEntity);
+				if (it != entitiesArr.end()) {
+					int index = std::distance(entitiesArr.begin(), it);
+					if (index < entitiesArr.size() - 1)
+						selectedEntity = entitiesArr[index + 1];
+					else if (index > 0) {
+						selectedEntity = entitiesArr[index - 1];
+					}
+					else {
+						selectedEntity = -1;
+					}
+
+					entitiesArr.erase(it);
+				}
+			}
+
+			//entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+
+		}
+
+		for (int i = 0; i < entitiesArr.size(); i++) {
+			std::cout << "Entity count: " << std::to_string(entitiesArr[i]) << std::endl;
+		}
 		static int currItemIndex = -1;
 		std::string objectName = "GameObject";
 		// Create the ImGui Combo dropdown list
-		if (ImGui::BeginCombo("Game Objects", (currItemIndex >= 0) ? (objectName + std::to_string(currItemIndex)).c_str() : "Select a GameObject")) {
+		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entitiesArr.size()) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select a GameObj")) {
 			for (int i = 0; i < entitiesArr.size(); i++) {
 				bool isSelected = (currItemIndex == i);
-				if (ImGui::Selectable((objectName + std::to_string(i)).c_str(), isSelected)) {
+				if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
 					currItemIndex = i;  // Update the selected item
+					selectedEntity = entitiesArr[i];  // Save the selected item
 				}
 				if (isSelected) {
 					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
@@ -219,6 +249,7 @@ namespace png {
 			}
 			ImGui::EndCombo();
 		}
+
 
 		ImGui::End();
 
