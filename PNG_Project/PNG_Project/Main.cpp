@@ -23,7 +23,7 @@ using namespace png;
 int main() {
     try{
 
-        engineType coreEngine{};
+         engineType coreEngine{};
         // Set error callback (optional but useful for debugging)
 
         //IMGUI IMPLEMENTATION. COMMENT OUT WINDOW IMPLEMENTATION IF USING////////////////////////////////////
@@ -40,6 +40,7 @@ int main() {
 
 
             coreEngine.run();
+
             //End Time of Game loop. Always at the bottom
             double endTime = glfwGetTime();
             double elapsedTime = endTime - startTime;
@@ -47,23 +48,9 @@ int main() {
                 double sleepTime = coreEngine.targetFrameTime - elapsedTime;
                 std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
             }
-            
         }
-    
-            // /* Loop until the user closes the window */
-            // while (coreEngine.engineRunning())
-            // {
-            //     
-            //     coreEngine.run();
-                
-
-            //     /
-            // }
 
         coreEngine.unload();
-
-
-        glfwTerminate();
         return 0;
 
     }
@@ -71,5 +58,4 @@ int main() {
        pngDebug::catching(); 
     }
     
- //   return 0;
 }
