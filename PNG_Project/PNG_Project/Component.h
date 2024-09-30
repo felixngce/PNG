@@ -10,6 +10,11 @@
 #include "Entity.h"
 #include "Serialization.h"
 
+#include "Vector2D.h"
+#include "Vector3D.h"
+
+#include "Matrix3x3.h"
+
 //debug
 #include <iostream>
 
@@ -31,9 +36,22 @@ namespace png {
 		std::string texturePath;
 	};
 
-	struct volumeComponentType {
-		float volume;
+	struct colorComponentType {
+		float r, g, b, a;
 	};
+
+	struct positionComponentType {
+		Vec2 x, y;
+	};
+
+	struct xformMatrixComponentType {
+		Matrix3x3 xformMatrix;
+	};
+
+	struct velocityComponentType {
+		Vec2 velocity;
+	};
+	
 
 	////////////
 
