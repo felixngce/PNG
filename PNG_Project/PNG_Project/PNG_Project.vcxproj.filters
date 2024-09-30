@@ -62,6 +62,9 @@
     <ClCompile Include="Assets.cpp">
       <Filter>File</Filter>
     </ClCompile>
+    <ClCompile Include="Drawing.cpp" />
+    <ClCompile Include="GuiFile.cpp" />
+    <ClCompile Include="InputHandler.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -138,6 +141,9 @@
     <ClInclude Include="Assets.h">
       <Filter>File</Filter>
     </ClInclude>
+    <ClInclude Include="Drawing.h" />
+    <ClInclude Include="InputHandler.h" />
+    <ClInclude Include="Vector3D.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -169,6 +175,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Vector2D.tpp" />
+    <None Include="Vector2D.cpp" />
+    <None Include="Vector3D.tpp" />
   </ItemGroup>
 </Project>
