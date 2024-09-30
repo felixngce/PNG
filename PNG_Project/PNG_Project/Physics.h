@@ -15,7 +15,7 @@ namespace png {
 
 	//Class for the collision object (This might change when we try to implement the ECS system)
 	
-	class physicsSystem : public engineSystem {
+	class physicsSystem : public engineSystemType {
 	public:
 		void update() override;
 		//The core function that update the core item

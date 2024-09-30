@@ -87,6 +87,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\Extern\glad\src\glad.c" />
+    <ClCompile Include="Assets.cpp" />
     <ClCompile Include="Debug.cpp" />
     <ClCompile Include="Drawing.cpp" />
     <ClCompile Include="GuiFile.cpp" />
@@ -103,6 +104,7 @@
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="Engine.cpp" />
     <ClCompile Include="Entity.cpp" />
+    <ClCompile Include="InputHandler.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Maths.cpp" />
     <ClCompile Include="Matrix3x3.cpp" />
@@ -114,6 +116,7 @@
     <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Assets.h" />
     <ClInclude Include="Debug.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="Drawing.h" />
@@ -136,6 +139,7 @@
     <ClInclude Include="ImGui\imstb_rectpack.h" />
     <ClInclude Include="ImGui\imstb_textedit.h" />
     <ClInclude Include="ImGui\imstb_truetype.h" />
+    <ClInclude Include="InputHandler.h" />
     <ClInclude Include="Maths.h" />
     <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="Physics.h" />

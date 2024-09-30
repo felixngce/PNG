@@ -1,9 +1,14 @@
 #include "Engine.h"
+
+#include <thread>
+#include <chrono>
+
 #include "GraphicsInclude.h"
 #include "Factory.h"
 #include "Entity.h"
 #include "Debug.h"
 #include "GuiFile.h"
+#include "InputHandler.h"
 #include "HUDSystem.h"
 //temp
 #include <iostream>
@@ -83,7 +88,7 @@ namespace png {
 
 		//temp
 		// update physics system
-		physicSys.update();
+		//physicSys.update();
 
 		//////////////////////////////////////////////////
 		//glClear(GL_COLOR_BUFFER_BIT);
@@ -108,33 +113,37 @@ namespace png {
 		*/
 		
 		
-		a = componentFactory.cloneEntity(b);
+		//a = componentFactory.cloneEntity(b);
+		b = componentFactory.addEntity();
+		//std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
+		//a = componentFactory.cloneEntity(b);
 		//std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
 		//Test add and access component
 		//componentFactory.setComponent<test1Type>(a, { 10,20 });
-		//componentFactory.setComponent<test1Type>(b, { 7,25 });
-		/*std::vector<int> testVec{ 3,4 };
+		componentFactory.setComponent<test1Type>(b, { 7,25 });
+		std::vector<int> testVec{ 3,4 };
 		test2Type test{ testVec };
-		componentFactory.setComponent<test2Type>(b, test);*/
+		componentFactory.setComponent<test2Type>(b, test);
 		//test1Type output = componentFactory.getComponentData<test1Type>(a);
 		//std::cout << "a has data " << output.x << ", " << output.y << std::endl;
 		test1Type output = componentFactory.getComponentData<test1Type>(b);
 		test2Type output2 = componentFactory.getComponentData<test2Type>(b);
-		//std::cout << "b has data " << output.x << ", " << output.y << " and ";
+		std::cout << "b has data " << output.x << ", " << output.y << " and ";
 		for (std::size_t i{}; i < output2.abc.size(); ++i) {
 			std::cout << output2.abc[i] << ",";
 		}
-		output = componentFactory.getComponentData<test1Type>(a);
-		output2 = componentFactory.getComponentData<test2Type>(a);
+		componentFactory.removeEntity(b);
+		output = componentFactory.getComponentData<test1Type>(b);
+		output2 = componentFactory.getComponentData<test2Type>(b);
 		//std::cout << "a has data " << output.x << ", " << output.y << " and ";
 		for (std::size_t i{}; i < output2.abc.size(); ++i) {
 			std::cout << output2.abc[i] << ",";
 		}
 
-		componentFactory.serializeEntity(a);
+		//componentFactory.serializeEntity(a);
 		//componentFactory.serializeEntity(b);
 
-		//quit();
+		quit();
 
 		
 		
@@ -186,6 +195,11 @@ namespace png {
 		*/
 		pngDebug::testAssert();
 
+		// Create an InputHandler instance with the window
+		InputHandler inputHandler(window->ptr_window);
+
+
+		/* Swap front and back buffers */
 		glfwSwapBuffers(window->ptr_window);
 		/****** Render End*******/
 		
@@ -230,7 +244,27 @@ namespace png {
 	}
 
 
-	void engineSystem::update() {
-
+	void FPSControlType::start() {
+		startTime = glfwGetTime();
+		return;
 	}
+
+	void FPSControlType::end() {
+		endTime = glfwGetTime();
+		elapsedTime = endTime - startTime;
+		if (elapsedTime < targetFrameTime) {
+			double sleepTime = targetFrameTime - elapsedTime;
+			std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
+		}
+	}
+
+	double FPSControlType::getElapsedTime() {
+		endTime = glfwGetTime();
+		return endTime - startTime;
+	}
+
+	double FPSControlType::getCurrentTime() {
+		return glfwGetTime();
+	}
+
 }
