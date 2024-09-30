@@ -1,5 +1,5 @@
 #pragma once
-//#include <stdexcept>
+#include <string>
 
 //This file is used for debug info for the engine, like framerate, delta time etc..
 
@@ -34,5 +34,11 @@ namespace pngDebug {
 	*/
 	
 	void testAssert();
+	
+
+
+	void output(const char* string, int r = 255, int g =255, int b = 255);
+	void output(std::string string, int integerInput = INT_MIN, int r = 255, int g =255, int b = 255);
+	void catching();
 	//void exceptionCatch( FunctionName)
 }

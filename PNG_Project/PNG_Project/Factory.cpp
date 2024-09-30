@@ -29,7 +29,11 @@ namespace png {
 	
 	void factoryType::removeEntity(entityType entityID) {
 		entityManager.destroyEntity(entityID);
-		componentManager.deleteAllData(entityID);
+		for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
+			if (entityManager.checkSignature(entityID, i)) {
+				componentManager.deleteData(entityID, i);
+			}
+		}
 		return;
 	}
 
@@ -52,6 +56,16 @@ namespace png {
 		}
 		return;
 	}
+
+	//Incomplete
+	void factoryType::serializeAllEntity() {
+		for (int i{}; i < entityManager.getMaxEntity(); ++i) {
+			if (entityManager.validEntity(i)) {
+				serializeEntity(i);
+			}
+		}
+	}
+	///
 	entityType factoryType::deserializeEntity() {
 		rapidjson::Document document;
 		if (fileManager.readJSON("./test.json", document)) {
@@ -64,6 +78,10 @@ namespace png {
 			return entityID;
 		}
 		return UINT_MAX;
+	}
+	/////////////
+	void factoryType::deserializeAllEntity() {
+		return;
 	}
 
 }

@@ -73,12 +73,24 @@ public:
      *********************************************************************************/
     static void getMouseScroll(double& xoffset, double& yoffset);
 
+    /**********************************************************************************
+     * @brief Checks whether the left mouse button is currently pressed.
+     *
+     * This static function returns the current state of the left mouse button
+     * (pressed or not). The state is updated in the mouse button callback.
+     *
+     * @return True if the left mouse button is pressed, false otherwise.
+     *********************************************************************************/
+    static bool isMouseLeftButtonPressed();
+
 
 private:
     GLFWwindow* m_window;   // The GLFW window we're working with
 
     static double m_mouseX, m_mouseY;   // The current X / Y position of the mouse cursor in the window.
     static double m_scrollXOffset, m_scrollYOffset;   // The most recent horizontal / vertical scroll offset.
+    
+    static bool m_isLeftButtonPressed; // To track the left mouse button state
 };
 
 #endif // INPUT_HANDLER_HPP

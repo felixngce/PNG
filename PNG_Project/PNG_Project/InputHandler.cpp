@@ -7,6 +7,8 @@ double InputHandler::m_mouseY = 0.0;
 double InputHandler::m_scrollXOffset = 0.0;
 double InputHandler::m_scrollYOffset = 0.0;
 
+bool InputHandler::m_isLeftButtonPressed = false;
+
 // Constructor
 InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
     // Mark the window parameter as unused to silence the warning
@@ -232,6 +234,7 @@ void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int actio
         switch (button) {
 
         case GLFW_MOUSE_BUTTON_LEFT:  // Left mouse button pressed
+            m_isLeftButtonPressed = true;
             std::cout << "Left mouse button pressed." << std::endl;
             break;
 
@@ -255,7 +258,9 @@ void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int actio
         switch (button) {
 
         case GLFW_MOUSE_BUTTON_LEFT:  // Left mouse button released
+            m_isLeftButtonPressed = false;
             std::cout << "Left mouse button released." << std::endl;
+            
             break;
 
         case GLFW_MOUSE_BUTTON_RIGHT:  // Right mouse button released
@@ -313,4 +318,9 @@ void InputHandler::getMouseScroll(double& xoffset, double& yoffset) {
     // Reset scroll offset after use to avoid repeated action
     m_scrollXOffset = 0;
     m_scrollYOffset = 0;
+}
+
+// Function to check if the left mouse button is pressed
+bool InputHandler::isMouseLeftButtonPressed() {
+    return m_isLeftButtonPressed;
 }

@@ -1,8 +1,13 @@
 #include "Engine.h"
+
+#include <thread>
+#include <chrono>
+
 #include "GraphicsInclude.h"
 #include "Factory.h"
 #include "Entity.h"
 #include "Debug.h"
+#include "GuiFile.h"
 #include "InputHandler.h"
 #include "HUDSystem.h"
 //temp
@@ -15,108 +20,114 @@
 #include "Drawing.h"
 
 
+int r = 255;
+int g = 0;
+int blue = 255;
 namespace png {
 
 	float bg[3];
 
 	engineStateType engineType::init() {
 		/*Window init*/
-
 		GLHelper::init(1640, 980, "try");
-		//std::cout << glGetString(GL_VERSION);
-
-		
+		glfwMakeContextCurrent(window->ptr_window);
 		Renderer::Init();
-
 		/*************/
-
-		/* ImGui Init */
-		IMGUI_CHECKVERSION();
-		ImGui::CreateContext();
-
-		ImGui::StyleColorsDark();
-		ImGuiIO& io = ImGui::GetIO();
-		io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-		io.FontGlobalScale = 2.0f;
-
-		std::cout << "ENGINE CPP : \n" << GLHelper::ptr_window << std::endl;
-		ImGui_ImplGlfw_InitForOpenGL(window->ptr_window, true);
-		//ImGui_ImplOpenGL2_Init();
-		ImGui_ImplOpenGL3_Init("#version 450");
 
 		/* Create object for math matrix and testing */
 		Matrix3x3 matrix3x3;
 		matrix3x3.TestMyMath();
+		/*************/
 
-		
+		// Create an InputHandler instance with the window
+		InputHandler inputHandler(window->ptr_window);
+		/*************/
 
+		// ImGui Initalisation. This should always be as late as possible
+		gui::init(window->ptr_window);
 		
+		/*******Component Factory Init******/
 		componentFactory.factoryInit();
 		running = true;
+		/*************/
 
 		return kOk;
 	}
 	
 	void engineType::run() {
-
+	
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
+		gui::load();
 
-		ImGui_ImplOpenGL3_NewFrame();
-		ImGui_ImplGlfw_NewFrame();
-		ImGui::NewFrame();
+		//ImGui Start, all codes and system calls should be between this and 
+		// the gui::end to output to the gui debugging window
+		gui::begin("Debugging Window");
+		//Possible code to use/ Reference. 
 		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
-		
 
+		std::string str = "some debugging output";
+		pngDebug::output(str, r, g, blue); 
+		///Sample Code/ How to use pngDebug::output();
+		/* Ensure that you have debugging.h and that this call is made in between the gui::begin and gui::end */ 
+		/*
+		componentFactory.addEntity();
+		std::string ssdf{"Component amount after add:"};
+		ssdf += std::to_string(componentFactory.getEntityCount());
+		ssdf += "\n";
+		pngDebug::output(ssdf, r, g, blue);
+		*/
+		png::FPSControlType& fpsControl = FPSControlType::getInstance();
+		componentFactory.addEntity();
+		std::string ssdf{ "Average FPS: " };
+		ssdf += std::to_string(1/fpsControl.getElapsedTime());
+		ssdf += " hertz\n";
+		pngDebug::output(ssdf, 255, 255, 255);
 		/////////////////Test////////////////////
-		entityType a{};
-		entityType b{};
+		/*entityType a{};
+		entityType b{};*/
 		//Test add entity
 		//a = componentFactory.addEntity();
 		//b = componentFactory.deserializeEntity();
 		//b = componentFactory.addEntity();
-		//std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
-		a = componentFactory.cloneEntity(b);
-		//std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
-		//Test add and access component
-		//componentFactory.setComponent<test1Type>(a, { 10,20 });
+	
+		/////////////////////////////////////////////////////////
+		
+		//a = componentFactory.cloneEntity(b);
+		//b = componentFactory.addEntity();
+		////std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
+		////a = componentFactory.cloneEntity(b);
+		////std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
+		////Test add and access component
+		////componentFactory.setComponent<test1Type>(a, { 10,20 });
 		//componentFactory.setComponent<test1Type>(b, { 7,25 });
-		/*std::vector<int> testVec{ 3,4 };
-		test2Type test{ testVec };
-		componentFactory.setComponent<test2Type>(b, test);*/
-		//test1Type output = componentFactory.getComponentData<test1Type>(a);
-		//std::cout << "a has data " << output.x << ", " << output.y << std::endl;
-		test1Type output = componentFactory.getComponentData<test1Type>(b);
-		test2Type output2 = componentFactory.getComponentData<test2Type>(b);
+		//std::vector<int> testVec{ 3,4 };
+		//test2Type test{ testVec };
+		//componentFactory.setComponent<test2Type>(b, test);
+		////test1Type output = componentFactory.getComponentData<test1Type>(a);
+		////std::cout << "a has data " << output.x << ", " << output.y << std::endl;
+		//test1Type output = componentFactory.getComponentData<test1Type>(b);
+		//test2Type output2 = componentFactory.getComponentData<test2Type>(b);
 		//std::cout << "b has data " << output.x << ", " << output.y << " and ";
-		for (std::size_t i{}; i < output2.abc.size(); ++i) {
-			std::cout << output2.abc[i] << ",";
-		}
-		output = componentFactory.getComponentData<test1Type>(a);
-		output2 = componentFactory.getComponentData<test2Type>(a);
-		//std::cout << "a has data " << output.x << ", " << output.y << " and ";
-		for (std::size_t i{}; i < output2.abc.size(); ++i) {
-			std::cout << output2.abc[i] << ",";
-		}
+		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
+		//	std::cout << output2.abc[i] << ",";
+		//}
+		//componentFactory.removeEntity(b);
+		//output = componentFactory.getComponentData<test1Type>(b);
+		//output2 = componentFactory.getComponentData<test2Type>(b);
+		////std::cout << "a has data " << output.x << ", " << output.y << " and ";
+		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
+		//	std::cout << output2.abc[i] << ",";
+		//}
 
 		//componentFactory.serializeEntity(a);
 		//componentFactory.serializeEntity(b);
 
 		//quit();
 
+
 		//////////////////////////////////////////////////
-
-		//ImGui::Begin("ImGui Debugging Window");
-		//ImGui::Text("After Remove entity: \n");
-		//ImGui::Text("a has data: \n");
-		//ImGui::Text((std::to_string(output.x)).c_str());
-		//ImGui::Text(",");
-		//ImGui::Text((std::to_string(output.y)).c_str());
-		//ImGui::Text("\nComponent amount after delete: ");
-		//ImGui::Text((std::to_string(componentFactory.getEntityCount())).c_str());
-		//ImGui::End();
-
-		//ImGui::Render
+		
 
 		/******** Render here *******/
 		// white square
@@ -141,44 +152,18 @@ namespace png {
 		
 
 
-		ImGui::Begin("ImGui Debugging Window");
-		ImGui::Text("Any Debugging Output");
+		gui::end();
 
+		gui::begin("Background");
+		ImGui::ColorPicker3("Pick Color", bg);
+		gui::end();
 
+		gui::render();
 
-		///////////////////////////////////////////////////////////////////
-
-			// Update the input states
-		
-		
-
-
-		//std::cout << "\nMouse position: (" << mouseX << ", " << mouseY << ")" << std::endl;
-
-
-
-		//////////////////////////////////////////////////////////////////
-		ImGui::End();
-
-
-		ImGui::Begin("Test");
-
-		ImGui::ColorPicker3("Background Color", bg);
-
-		ImGui::End();
-
-
-		ImGui::Render();
-
-		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of Random ImGui code chunk*/
 		/* Random Call debug code here;
 		*/
 		pngDebug::testAssert();
-
-		// Create an InputHandler instance with the window
-		InputHandler inputHandler(window->ptr_window);
-
 
 		/* Swap front and back buffers */
 		glfwSwapBuffers(window->ptr_window);
@@ -189,6 +174,11 @@ namespace png {
 
 		//Check for whether engine continue
 		if (glfwWindowShouldClose(window->ptr_window)) {
+			/*gui::begin("Debug Console");
+			pngDebug::output("System Shutting Down");
+			gui::end();
+			gui::render();*/
+
 			quit();
 		}
 
@@ -196,21 +186,15 @@ namespace png {
 	}
 
 	void engineType::unload() {
+
 		/* Random ImGui code chunk 2 -
 		To close the instance */
-		//ImGui_ImplOpenGL2_Shutdown();
 
-
+		gui::unload();
 		glfwDestroyWindow(window->ptr_window);
-		glfwTerminate();
-
-
-		ImGui_ImplGlfw_Shutdown();
-		ImGui_ImplOpenGL3_Shutdown();
-
-		ImGui::DestroyContext();
-		/* End of Random ImGui code chunk 2 */
-
+		//glfwTerminate();
+		std::cout << "System Shutting Down" << std::endl;
+		
 		Renderer::Shutdown();
 		glfwTerminate();
 	}
@@ -224,7 +208,27 @@ namespace png {
 	}
 
 
-	void engineSystem::update() {
-
+	void FPSControlType::start() {
+		startTime = glfwGetTime();
+		return;
 	}
+
+	void FPSControlType::end() {
+		endTime = glfwGetTime();
+		elapsedTime = endTime - startTime;
+		if (elapsedTime < targetFrameTime) {
+			double sleepTime = targetFrameTime - elapsedTime;
+			std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
+		}
+	}
+
+	double FPSControlType::getElapsedTime() {
+		endTime = glfwGetTime();
+		return endTime - startTime;
+	}
+
+	double FPSControlType::getCurrentTime() {
+		return glfwGetTime();
+	}
+
 }

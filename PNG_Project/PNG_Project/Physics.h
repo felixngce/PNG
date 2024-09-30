@@ -13,7 +13,7 @@
 namespace png {
 
 	
-	class physicsSystem : public engineSystem {
+	class physicsSystem : public engineSystemType {
 	public:
 		void update() override;
 		//The core function that update the core item
