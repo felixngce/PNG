@@ -18,6 +18,7 @@
 
 #include "Matrix3x3.h"
 #include "Drawing.h"
+#include "Physics.h"
 
 
 int r = 255;
@@ -136,7 +137,8 @@ namespace png {
 		Renderer::DrawCircle(Vec2{ 3.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
 
 		// update physics system
-		physicSys.update();
+		png::physicsSystem phySystemInstance;
+		phySystemInstance.update();
 
 
 		/* Random ImGui code here -

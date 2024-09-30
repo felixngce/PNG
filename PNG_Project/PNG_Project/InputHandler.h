@@ -82,6 +82,7 @@ public:
      * @return True if the left mouse button is pressed, false otherwise.
      *********************************************************************************/
     static bool isMouseLeftButtonPressed();
+    static bool m_isLeftButtonPressed; // To track the left mouse button state
 
 
 private:
@@ -90,7 +91,7 @@ private:
     static double m_mouseX, m_mouseY;   // The current X / Y position of the mouse cursor in the window.
     static double m_scrollXOffset, m_scrollYOffset;   // The most recent horizontal / vertical scroll offset.
     
-    static bool m_isLeftButtonPressed; // To track the left mouse button state
+    //static bool m_isLeftButtonPressed; // To track the left mouse button state
 };
 
 #endif // INPUT_HANDLER_HPP
