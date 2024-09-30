@@ -17,7 +17,9 @@ namespace png {
 	}
 
 	void systemManagerType::update() {
-		//renderingSystem->update();
+		for (auto& system : systemArray) {
+			system->update();
+		}
 		return;
 	}
 

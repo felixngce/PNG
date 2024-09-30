@@ -32,6 +32,13 @@ namespace png {
 
 	void entityManagerType::destroyEntity(entityType entityID) {
 		entityIDArray[entityID] = false;
+		//19 existing entities
+		// signatureArray[19] = 0
+		//remove enttity 9
+		// Get all entities with signature 5
+
+
+		//takes up 1st empty slot
 		signatureArray[entityID].reset();
 		--entityCount;
 		return;

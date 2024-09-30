@@ -91,6 +91,12 @@ namespace png {
 		/////////////////Test////////////////////
 		entityType a{};
 		entityType b{};
+
+		//create empty signature x
+		//x.add(comp1);
+		//x.add(comp2);
+		//attach x to system
+
 		//Test add entity
 		//a = componentFactory.addEntity();
 		//b = componentFactory.deserializeEntity();
@@ -142,6 +148,7 @@ namespace png {
 		Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
 		Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
 
+		systemManagerType::getInstance().update();
 		//Render
 
 		/* Random ImGui code here -
