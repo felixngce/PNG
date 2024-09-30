@@ -8,7 +8,7 @@
 namespace png {
 	class engineSystemType {
 	public:
-		engineSystemType(factoryType &factoryRf) : componentFactory{factoryRf}{}
+		engineSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{assetsManagerRf} {}
 		virtual ~engineSystemType() = default;  // Ensure the destructor is virtual
 
 		virtual void init() = 0;
@@ -19,16 +19,15 @@ namespace png {
 		const signatureType& getSignature();
 	protected:
 		factoryType& componentFactory;
+		assetsManagerType& assetsManager;
 	private:
 		signatureType systemSignature;
 	};
 
 	class systemManagerType {
 	public:
-		static systemManagerType& getInstance() { static systemManagerType systemManager; return systemManager; }
-
 		
-		void init(factoryType &factoryRf);
+		void init(factoryType &factoryRf, assetsManagerType& assetsManagerRf);
 		void update();
 		void terminate();
 	private:

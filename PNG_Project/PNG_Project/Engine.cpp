@@ -59,9 +59,8 @@ namespace png {
 
 		
 		componentFactory.factoryInit();
-		assetsManagerType::getInstance().init();
-		systemManagerType::getInstance().init(componentFactory);
-		//systemManager.init(componentFactory);
+		assetsManager.init();
+		systemManager.init(componentFactory, assetsManager);
 		InputHandler::getInstance().init(window->ptr_window);
 
 		// Create an InputHandler instance with the window

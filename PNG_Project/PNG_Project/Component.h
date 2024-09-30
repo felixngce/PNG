@@ -28,15 +28,6 @@ namespace png {
 		kVelocity
 	};
 
-	//Test component
-	struct test1Type {
-		int x, y;
-	};
-
-	struct test2Type {
-		std::vector<int> abc{};
-	};
-
 	//struct textureComponentType {
 	//	//GLuint textureID;
 	//	std::string texturePath;

@@ -75,11 +75,6 @@ namespace png {
 	public:
 		void init();
 
-		static assetsManagerType& getInstance() {
-			static assetsManagerType instance;
-			return instance;
-		}
-
 		template<typename T>
 		void createAssetsType() {
 			std::unique_ptr<T> assetsPointer = std::make_unique<T>();
@@ -103,7 +98,7 @@ namespace png {
 		template <typename T>
 		const T& getAsset(std::string key) {
 			assetsIDType assetsID = this->getID<T>();
-			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID - 1];
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
 			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
 			if (typedAsset == nullptr) {
 				std::cerr << "Fail d_casting for asset " << key << ".Function: " << __FUNCSIG__ << std::endl;
@@ -117,9 +112,9 @@ namespace png {
 		}
 
 		template <typename T>
-		void setAsset(std::string key, T&& data) {
+		void addAsset(std::string key, T&& data) {
 			assetsIDType assetsID = this->getID<T>();
-			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID - 1];
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
 			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
 			if (typedAsset == nullptr) {
 				std::cerr << "Fail d_casting for asset " << key << ".Function: " << __FUNCSIG__ << std::endl;
@@ -130,9 +125,9 @@ namespace png {
 		}
 
 		template <typename T>
-		void setAsset(std::string key, T& data) {
+		void addAsset(std::string key, T& data) {
 			assetsIDType assetsID = this->getID<T>();
-			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID - 1];
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
 			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
 			if (typedAsset == nullptr) {
 				std::cerr << "Fail d_casting for asset " << key << ".Function: " << __FUNCSIG__ << std::endl;
@@ -142,9 +137,8 @@ namespace png {
 			}
 		}
 
-		void terminate();
+		void terminate(){}
 	private:
-		assetsManagerType() = default;
 		std::vector<std::unique_ptr<assetsBaseType>> assetsTypeArray;
 	};
 

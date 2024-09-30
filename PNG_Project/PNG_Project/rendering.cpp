@@ -15,7 +15,7 @@ applications.
 #include "InputHandler.h"
 
 namespace png {
-	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf } {
+	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf, assetsManager } {
 		//set the signature
 		//setSignature(componentIDType::kTexture);
 		setSignature(componentIDType::kColor);
@@ -111,7 +111,7 @@ namespace png {
 
 		glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);
 
-		assetsManagerType::getInstance().setAsset<meshType>("squareMesh", squareMesh);
+		assetsManager.addAsset<meshType>("squareMesh", squareMesh);
 	}
 
 	void renderingSystemType::setupShader() {

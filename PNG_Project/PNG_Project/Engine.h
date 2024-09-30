@@ -21,7 +21,7 @@ namespace png {
 	public:
 		const double targetFrameTime{ 1 / 60.0 };
 		
-		engineType() : running{}, window {}, componentFactory{} {}
+		engineType() : running{}, window{}, componentFactory{}, systemManager {} {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -33,6 +33,8 @@ namespace png {
 		
 		GLHelper* window;
 		factoryType componentFactory;
+		assetsManagerType assetsManager;
+		systemManagerType systemManager;
 	};
 
 	class FPSControlType {
