@@ -77,11 +77,12 @@ namespace png {
 		ssdf += "\n";
 		pngDebug::output(ssdf, r, g, blue);
 		*/
+		png::FPSControlType& fpsControl = FPSControlType::getInstance();
 		componentFactory.addEntity();
-		std::string ssdf{ "Component amount after add:" };
-		ssdf += std::to_string(componentFactory.getEntityCount());
-		ssdf += "\n";
-		pngDebug::output(ssdf, r, g, blue);
+		std::string ssdf{ "Average FPS: " };
+		ssdf += std::to_string(1/fpsControl.getElapsedTime());
+		ssdf += " hertz\n";
+		pngDebug::output(ssdf, 255, 255, 255);
 		/////////////////Test////////////////////
 		/*entityType a{};
 		entityType b{};*/
