@@ -264,6 +264,7 @@ void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int actio
         io.MouseDown[button] = true;
     else if (action == GLFW_RELEASE)
         io.MouseDown[button] = false;
+
     // Switch based on the action (either GLFW_PRESS or GLFW_RELEASE)
     switch (action) {
     

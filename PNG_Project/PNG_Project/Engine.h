@@ -30,6 +30,8 @@ namespace png {
 		void quit();
 
 		bool engineRunning();
+
+
 	private:
 		bool running;
 		

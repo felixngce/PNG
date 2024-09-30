@@ -4,6 +4,9 @@
 
 #include "File.h"
 
+#include "Maths.h"
+#include "Window.h"
+
 namespace png {
 	void factoryType::factoryInit() {
 		createComponent<componentDataType<test1Type>>();
@@ -78,6 +81,28 @@ namespace png {
 	/////////////
 	void factoryType::deserializeAllEntity() {
 		return;
+	}
+
+	void factoryType::addSquareEntity() {
+		entityType sqrEntityId{};
+		sqrEntityId = addEntity();
+
+		//Randomly generate pos for square
+		
+		int posX = getRandomInt(50, GLHelper::width - 50);
+		int posY = getRandomInt(50, GLHelper::height - 50);
+
+		setComponent<test1Type>(sqrEntityId, {posX, posY});
+
+		//temp
+		std::vector<int> testVec = {1, 2, 3, 4};
+		test2Type test{ testVec };
+		setComponent<test2Type>(sqrEntityId, test);
+
+
+		std::cout << "Square Entity Data type 1: " << getComponentData<test1Type>(sqrEntityId).x << " " << getComponentData<test1Type>(sqrEntityId).y
+			<< " Data type 2: " << getComponentData<test2Type>(sqrEntityId).abc[0];
+		
 	}
 
 }

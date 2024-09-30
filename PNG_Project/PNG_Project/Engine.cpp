@@ -92,10 +92,6 @@ namespace png {
 		entityType a{};
 		entityType b{};
 
-		//create empty signature x
-		//x.add(comp1);
-		//x.add(comp2);
-		//attach x to system
 
 		//Test add entity
 		//a = componentFactory.addEntity();
@@ -192,6 +188,13 @@ namespace png {
 		ImGui::Begin("Test");
 
 		ImGui::ColorPicker3("Background Color", bg);
+
+		if (ImGui::Button("Add Game Object")) {
+			componentFactory.addSquareEntity();
+			test1Type output = componentFactory.getComponentData<test1Type>(a);
+			std::cout << "a has data " << output.x << ", " << output.y << std::endl;
+			std::cout << "Add game object" << std::endl;
+		}
 
 		ImGui::End();
 

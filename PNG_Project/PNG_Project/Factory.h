@@ -60,6 +60,8 @@ namespace png {
 		void serializeAllEntity();
 		entityType deserializeEntity();
 		void deserializeAllEntity();
+
+		void addSquareEntity();
 		
 	private:
 		//Entity Manager hold the id of the entity and their component signature
