@@ -26,30 +26,14 @@
 /* Test Assert within pngDebug */
 void pngDebug::testAssert() {
 	assert( 1 == 1); //System Start
-	//std::cout << "System Started\n";
-
 	assert((void("void helps to avoid 'unused value' warning"), 2 * 2 == 4)); //A lil confused on the void, testing
-	//std::cout << "System Running\n";
-	
-	/* The two lines below will kill the program here with an assertion error.*/
-	/*
-	assert(8 == 1); //System Start
-	std::cout << "System Started\n";
-	*/
-	
-
-	//std::cout << lastRender << std::endl;
 }
 char txt_green[] = "text green";
 char txt_def[] = "text default";
 
 //Overloaded function output, taking in string and const char*
 void pngDebug::output(const char * string,  int r, int g, int b) {
-    
-	ImGuiStyle* style = &ImGui::GetStyle();
 	ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(r, g, b, 255));
-	
-	//ImGui::InputText("##text1", txt_green, sizeof(txt_green));
 	ImGui::Text(string);
 	ImGui::PopStyleColor();
 }
@@ -59,10 +43,8 @@ void pngDebug::output(std::string string, int integerInput, int r, int g, int b)
         //replace% d with integerInput
 
     }
-	ImGuiStyle* style = &ImGui::GetStyle();
-	ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(r, g, b, 255));
 
-	//ImGui::InputText("##text1", txt_green, sizeof(txt_green));
+	ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(r, g, b, 255));
 	ImGui::Text(string.c_str());
 	ImGui::PopStyleColor();
 

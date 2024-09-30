@@ -32,6 +32,7 @@
         ImGui_ImplGlfw_InitForOpenGL(window, true);
         //ImGui_ImplOpenGL2_Init();
         ImGui_ImplOpenGL3_Init("#version 450");
+       
 
         //IMGUI_CHECKVERSION();
         //ImGui::CreateContext();
@@ -46,9 +47,7 @@
         //ImGui_ImplOpenGL3_Init("#version 450");
         /*************/
     }
-    
-    
-    void gui::begin(const char * windowName){
+    void gui::load() {
         /******** Render here *******/
 
         /* Random ImGui code here -
@@ -59,6 +58,17 @@
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
+
+    }
+    
+    void gui::begin(const char * windowName){
+        /******** Render here *******/
+
+        /* Random ImGui code here -
+        To create a new window and output text
+        //Will test out shifting this part to Debug
+        */
+     
         ImGui::Begin(windowName);
 
 
@@ -106,7 +116,10 @@
 
     }
     void gui::unload() {
-       
+        ImGui_ImplGlfw_Shutdown();
+        ImGui_ImplOpenGL3_Shutdown();
+
+        ImGui::DestroyContext();
 
     }
     //void showWelcomePopu(bool* p_open){

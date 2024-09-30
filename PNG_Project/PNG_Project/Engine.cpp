@@ -22,80 +22,66 @@
 
 int r = 255;
 int g = 0;
-int blue = 0;
+int blue = 255;
 namespace png {
 
 	float bg[3];
 
 	engineStateType engineType::init() {
 		/*Window init*/
-		//throw('s');
-
-		/*if (!glfwInit()) return kError;
-		window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL);
-		if (!window)
-		{
-			glfwTerminate();
-			return kError;
-		}*/
-		///*************/
-		///* ImGui Init */
-		//ImGui::CreateContext();
-		//IMGUI_CHECKVERSION();
-		//ImGui::StyleColorsDark();
-		//ImGui_ImplOpenGL2_Init();
-		//ImGui_ImplGlfw_InitForOpenGL(window, true);
-		///*************/
-		
-
 		GLHelper::init(1640, 980, "try");
-		//std::cout << glGetString(GL_VERSION);
-
 		glfwMakeContextCurrent(window->ptr_window);
-		
 		Renderer::Init();
-
 		/*************/
-
-	
 
 		/* Create object for math matrix and testing */
 		Matrix3x3 matrix3x3;
 		matrix3x3.TestMyMath();
+		/*************/
 
 		// Create an InputHandler instance with the window
 		InputHandler inputHandler(window->ptr_window);
-		gui::init(window->ptr_window);
-
-
 		/*************/
 
+		// ImGui Initalisation. This should always be as late as possible
+		gui::init(window->ptr_window);
+		
+		/*******Component Factory Init******/
 		componentFactory.factoryInit();
 		running = true;
+		/*************/
 
 		return kOk;
 	}
 	
 	void engineType::run() {
-
+	
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
-		/*
-		ImGui_ImplOpenGL3_NewFrame();
-		ImGui_ImplGlfw_NewFrame();
-		ImGui::NewFrame();*/
-		
+		gui::load();
+
+		//ImGui Start, all codes and system calls should be between this and 
+		// the gui::end to output to the gui debugging window
 		gui::begin("Debugging Window");
+		//Possible code to use/ Reference. 
 		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
 
-		//temp
-		// update physics system
-		//physicSys.update();
-
-		//////////////////////////////////////////////////
-		//glClear(GL_COLOR_BUFFER_BIT);
-
 		std::string str = "some debugging output";
+		pngDebug::output(str, r, g, blue); 
+		///Sample Code/ How to use pngDebug::output();
+		/* Ensure that you have debugging.h and that this call is made in between the gui::begin and gui::end */ 
+		/*
+		componentFactory.addEntity();
+		std::string ssdf{"Component amount after add:"};
+		ssdf += std::to_string(componentFactory.getEntityCount());
+		ssdf += "\n";
+		pngDebug::output(ssdf, r, g, blue);
+		*/
+		componentFactory.addEntity();
+		std::string ssdf{ "Component amount after add:" };
+		ssdf += std::to_string(componentFactory.getEntityCount());
+		ssdf += "\n";
+		pngDebug::output(ssdf, r, g, blue);
 		/////////////////Test////////////////////
 		/*entityType a{};
 		entityType b{};*/
@@ -103,17 +89,8 @@ namespace png {
 		//a = componentFactory.addEntity();
 		//b = componentFactory.deserializeEntity();
 		//b = componentFactory.addEntity();
-		pngDebug::output(str, r, g, blue);
-		//gui::end();
-		/*
-		///Sample Code to use pngDebug::output();
-		std::string ssdf{ "Component amount after add:" };
-		ssdf += std::to_string(componentFactory.getEntityCount());
-		ssdf += "\n";
-		pngDebug::output(ssdf);
+	
 		/////////////////////////////////////////////////////////
-		*/
-		
 		
 		//a = componentFactory.cloneEntity(b);
 		//b = componentFactory.addEntity();
@@ -147,15 +124,9 @@ namespace png {
 
 		//quit();
 
+
+		//////////////////////////////////////////////////
 		
-		
-		//pngDebug::output("System Shutting Down");
-
-
-		//ImGui::Begin("ImGui Debugging Window2");
-		//ImGui::End();
-
-		//ImGui::Render
 
 		/******** Render here *******/
 		Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
@@ -174,28 +145,18 @@ namespace png {
 		
 
 
-		//ImGui::Begin("ImGui Debugging Window");
-		//ImGui::Text("Any Debugging Output");
-		//ImGui::ColorPicker3("Background Color", bg);
-
-		//ImGui::End();
-
-
 		gui::end();
 
-		ImGui::Begin("Test");
+		gui::begin("Background");
+		ImGui::ColorPicker3("Pick Color", bg);
+		gui::end();
 
-		ImGui::ColorPicker3("Background Color", bg);
-
-		ImGui::End();
 		gui::render();
 
 		/* End of Random ImGui code chunk*/
 		/* Random Call debug code here;
 		*/
 		pngDebug::testAssert();
-
-
 
 		/* Swap front and back buffers */
 		glfwSwapBuffers(window->ptr_window);
@@ -206,6 +167,11 @@ namespace png {
 
 		//Check for whether engine continue
 		if (glfwWindowShouldClose(window->ptr_window)) {
+			/*gui::begin("Debug Console");
+			pngDebug::output("System Shutting Down");
+			gui::end();
+			gui::render();*/
+
 			quit();
 		}
 
@@ -216,19 +182,12 @@ namespace png {
 
 		/* Random ImGui code chunk 2 -
 		To close the instance */
-		//ImGui_ImplOpenGL2_Shutdown();
 
-
+		gui::unload();
 		glfwDestroyWindow(window->ptr_window);
 		//glfwTerminate();
-
-
-		ImGui_ImplGlfw_Shutdown();
-		ImGui_ImplOpenGL3_Shutdown();
-
-		ImGui::DestroyContext();
-		/* End of Random ImGui code chunk 2 */
-
+		std::cout << "System Shutting Down" << std::endl;
+		
 		Renderer::Shutdown();
 		glfwTerminate();
 	}

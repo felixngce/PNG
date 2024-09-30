@@ -20,6 +20,7 @@
 
 namespace gui {
     void init(GLFWwindow* window);
+    void load();
     void begin(const char * windowName);
     void end();
     void render();
