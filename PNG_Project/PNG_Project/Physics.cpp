@@ -50,6 +50,8 @@ namespace png {
 		// current mouse position
 		double mouseX, mouseY;
 		InputHandler::getMousePosition(mouseX, mouseY);
+		//std::cout << mouseX << std::endl;
+		//std::cout << mouseY << std::endl;
 
 		// window size 1640 x 980
 		/*
