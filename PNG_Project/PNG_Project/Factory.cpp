@@ -6,9 +6,11 @@
 
 namespace png {
 	void factoryType::factoryInit() {
+		createComponent<componentDataType<colorComponentType>>(componentIDType::kColor);
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
-		createComponent<componentDataType<volumeComponentType>>(componentIDType::kVolume);
+		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
+
 		return;
 	}
 
@@ -59,7 +61,7 @@ namespace png {
 					componentManager.serilaizeComponent(document, allocator, entityID, componentID);
 				}
 			}
-			fileManager.writeJSON("./test.json", document);
+			fileManagerType::getInstance().writeJSON("./test.json", document);
 		}
 		return;
 	}
@@ -75,7 +77,7 @@ namespace png {
 	///
 	entityType factoryType::deserializeEntity() {
 		rapidjson::Document document;
-		if (fileManager.readJSON("./test.json", document)) {
+		if (fileManagerType::getInstance().readJSON("./test.json", document)) {
 			entityType entityID(entityManager.deserializeEntity(document));
 			for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
 				componentIDType componentID = static_cast<componentIDType>(i);

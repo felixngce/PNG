@@ -21,9 +21,7 @@ namespace png {
 	public:
 		const double targetFrameTime{ 1 / 60.0 };
 		
-		engineType() : window{}, componentFactory{ fileManager }, fileManager{} {
-
-		}
+		engineType() : running{}, window {}, componentFactory{} {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -31,10 +29,9 @@ namespace png {
 
 		bool engineRunning();
 	private:
-		bool running;
+		bool running{};
 		
 		GLHelper* window;
-		fileManagerType fileManager;
 		factoryType componentFactory;
 	};
 

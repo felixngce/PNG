@@ -14,8 +14,6 @@ namespace png {
 
 	class factoryType {
 	public:
-		factoryType(fileManagerType& fileManagerRf) : fileManager{fileManagerRf}{}
-
 		//Create new component and its manager
 		template <typename T>
 		void createComponent(componentIDType componentID) {
@@ -76,7 +74,5 @@ namespace png {
 		entityManagerType entityManager;
 		//Component Manager control all different types of component and their data
 		componentManagerType componentManager;
-		//Reference of fileManager. Used for serialization and deserialization
-		fileManagerType& fileManager;
 	};
 }

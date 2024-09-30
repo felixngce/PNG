@@ -22,9 +22,7 @@ namespace png {
 
 	enum class componentIDType : std::size_t {
 		kNone,
-		kTexture,
 		kColor,
-		kVolume,
 		kPosition,
 		kXFormMatrix,
 		kVelocity
@@ -39,10 +37,10 @@ namespace png {
 		std::vector<int> abc{};
 	};
 
-	struct textureComponentType {
-		//GLuint textureID;
-		std::string texturePath;
-	};
+	//struct textureComponentType {
+	//	//GLuint textureID;
+	//	std::string texturePath;
+	//};
 
 	struct colorComponentType {
 		float r, g, b, a;
@@ -53,7 +51,7 @@ namespace png {
 	};
 
 	struct positionComponentType {
-		Vec2 x, y;
+		Vec2 pos;
 	};
 
 	struct xformMatrixComponentType {
@@ -139,7 +137,6 @@ namespace png {
 		template<typename T>
 		void createComponent(std::size_t maxSize, componentIDType componentID) {
 			std::unique_ptr<T> componentPointer = std::make_unique<T>();
-			std::size_t ID = this->componentArray.size() + 1;
 			componentPointer->setID(componentID);
 			componentPointer->dataArrayInit(maxSize);
 			this->componentArray.push_back(std::move(componentPointer));
