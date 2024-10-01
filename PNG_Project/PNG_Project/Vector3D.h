@@ -2,191 +2,388 @@
 #ifndef Vector3D_H
 #define Vector3D_H
 
-#include <math.h>
 
-template<typename T>
+constexpr float M_PI_3D = 3.14159265358979323846f;
+
 class Vector3DType {
 private:
-
+    float x, y, z; // 3D components
 
 public:
 
-    T x, y, z; // 3D components
-    // Struct representing a reflected line segment in 3D
-    struct ReflectedLineSegment {
-        Vector3DType<T> start;
-        Vector3DType<T> end;
-    };
+    /***************************************************
+     * @brief Constructor for Vector3DType.
+     * @param x Initial value for the x component (default is 0.0f).
+     * @param y Initial value for the y component (default is 0.0f).
+     * @param z Initial value for the z component (default is 0.0f).
+     ***************************************************/
+    Vector3DType(float x = 0.0f, float y = 0.0f, float z = 0.0f);
 
-    // Constructor
-    Vector3DType(T x = T(0), T y = T(0), T z = T(0));
+    /***************************************************
+     * @brief Destructor for Vector3DType.
+     ***************************************************/
+    ~Vector3DType();
+
+    /***************************************************
+     * @brief Getter for x component.
+     * @return The x component of the vector.
+     ***************************************************/
+    float getX() const;
+
+    /***************************************************
+     * @brief Getter for y component.
+     * @return The y component of the vector.
+     ***************************************************/
+    float getY() const;
+
+    /***************************************************
+     * @brief Getter for z component.
+     * @return The z component of the vector.
+     ***************************************************/
+    float getZ() const;
+
+    /***************************************************
+     * @brief Setter for x component.
+     * @param newX The new value for the x component.
+     ***************************************************/
+    void setX(float newX);
+
+    /***************************************************
+     * @brief Setter for y component.
+     * @param newY The new value for the y component.
+     ***************************************************/
+    void setY(float newY);
+
+    /***************************************************
+     * @brief Setter for z component.
+     * @param newZ The new value for the z component.
+     ***************************************************/
+    void setZ(float newZ);
+
+
 
     ////////////////// OPERATORS //////////////////
-    // Addition
+    /***************************************************
+     * @brief Addition operator.
+     * @param v The vector to add.
+     * @return The resulting vector after addition.
+     ***************************************************/
     Vector3DType operator+(const Vector3DType& v) const;
 
-    // Subtraction
+    /***************************************************
+     * @brief Subtraction operator.
+     * @param v The vector to subtract.
+     * @return The resulting vector after subtraction.
+     ***************************************************/
     Vector3DType operator-(const Vector3DType& v) const;
 
-    // Scalar Multiplication
-    Vector3DType operator*(T scalar) const;
+    /***************************************************
+     * @brief Unary negation operator.
+     * @return The negated vector.
+     ***************************************************/
+    Vector3DType operator-() const;
 
-    // Scalar Division
-    Vector3DType operator/(T scalar) const;
+    /***************************************************
+     * @brief Scalar multiplication operator.
+     * @param scalar The scalar to multiply with.
+     * @return The resulting vector after scalar multiplication.
+     ***************************************************/
+    Vector3DType operator*(float scalar) const;
 
+    /***************************************************
+    * @brief Scalar division operator.
+    * @param scalar The scalar to divide by.
+    * @return The resulting vector after scalar division.
+    * @throw std::runtime_error If scalar is zero.
+    ***************************************************/
+    Vector3DType operator/(float scalar) const;
+
+    /***************************************************
+     * @brief Equality comparison operator.
+     * @param other The vector to compare with.
+     * @return True if the vectors are equal, false otherwise.
+     ***************************************************/
+    bool operator==(const Vector3DType& other) const;
+
+    /***************************************************
+     * @brief Inequality comparison operator.
+     * @param other The vector to compare with.
+     * @return True if the vectors are not equal, false otherwise.
+     ***************************************************/
+    bool operator!=(const Vector3DType& other) const;
 
 
     ////////////////// CALCULATIONS //////////////////
 
-        // Magnitude (also known as the length of the vector)
-    T magnitude() const;
+        /***************************************************
+         * @brief Calculates the magnitude (length) of the vector.
+         * @return The magnitude of the vector.
+         ***************************************************/
+    float magnitude() const;
 
-    // Normalize the vector (Standard Unit Vector)
-    Vector3DType normalize() const;
+    /***************************************************
+     * @brief Normalizes the vector to form a standard unit vector.
+     * @param v The vector to normalize.
+     * @return The normalized vector.
+     ***************************************************/
+     Vector3DType normalize(const Vector3DType& v);
 
-    // Computing the normal of the vector (only meaningful in 3D)
-    Vector3DType normalVector_Line() const;
+    /***************************************************
+    * @brief Computes the normal vector of a plane defined by three points.
+    * @param point1 First point on the plane.
+    * @param point2 Second point on the plane.
+    * @param point3 Third point on the plane.
+    * @return The normal vector of the plane.
+    ***************************************************/
+     Vector3DType normalVector_Plane(const Vector3DType& point1, const Vector3DType& point2, const Vector3DType& point3);
 
-    //Computing the normal of a Plane using 3 point (2 direction vectors)
-    static Vector3DType<T> normalVector_Plane(const Vector3DType& point1, const Vector3DType& point2, const Vector3DType& point3);
+    /***************************************************
+     * @brief Forms a vector from two points.
+     * @param point1 The starting point.
+     * @param point2 The ending point.
+     * @return The vector formed from the two points.
+     ***************************************************/
+     Vector3DType formVector(const Vector3DType& point1, const Vector3DType& point2);
 
-    // Form the vector from two points
-    static Vector3DType formVector(const Vector3DType& point1, const Vector3DType& point2);
+    /***************************************************
+     * @brief Calculates the midpoint between two points.
+     * @param point1 The first point.
+     * @param point2 The second point.
+     * @return The midpoint between the two points.
+     ***************************************************/
+     Vector3DType midPoint(const Vector3DType& point1, const Vector3DType& point2);
 
-    // Midpoint between two points
-    static Vector3DType midPoint(const Vector3DType& point1, const Vector3DType& point2);
+    /***************************************************
+     * @brief Computes the dot product of two vectors.
+     * @param point1 The first vector.
+     * @param point2 The second vector.
+     * @return The dot product of the two vectors.
+     ***************************************************/
+     float dotProduct(const Vector3DType& point1, const Vector3DType& point2);
 
-    // Dot Product
-    static T dotProduct(const Vector3DType& point1, const Vector3DType& point2);
+    /***************************************************
+     * @brief Computes the cross product of two vectors.
+     * @param point1 The first vector.
+     * @param point2 The second vector.
+     * @return The cross product of the two vectors.
+     ***************************************************/
+     Vector3DType crossProduct(const Vector3DType& point1, const Vector3DType& point2);
 
-    // Cross product
-    static Vector3DType crossProduct(const Vector3DType& point1, const Vector3DType& point2);
-
-    // Check if lines are parallel
-    static bool areParallel_LineToLine(const Vector3DType& line1Start, const Vector3DType& line1End,
+    /***************************************************
+     * @brief Checks if two lines are parallel.
+     * @param line1Start The starting point of the first line.
+     * @param line1End The ending point of the first line.
+     * @param line2Start The starting point of the second line.
+     * @param line2End The ending point of the second line.
+     * @return True if the lines are parallel, false otherwise.
+     ***************************************************/
+     bool areParallel_LineToLine(const Vector3DType& line1Start, const Vector3DType& line1End,
         const Vector3DType& line2Start, const Vector3DType& line2End);
 
-    // Check if a line is parallel to a plane (using line start, line end, and normal vector of the plane)
-    static bool areParallel_LineToPlane(const Vector3DType& lineStart, const Vector3DType& lineEnd,
+    /***************************************************
+     * @brief Checks if a line is parallel to a plane.
+     * @param lineStart The starting point of the line.
+     * @param lineEnd The ending point of the line.
+     * @param planeNormal The normal vector of the plane.
+     * @return True if the line is parallel to the plane, false otherwise.
+     ***************************************************/
+     bool areParallel_LineToPlane(const Vector3DType& lineStart, const Vector3DType& lineEnd,
         const Vector3DType& planeNormal);
 
-    // Check if two planes are parallel (using only normal vectors)
-    static bool areParallel_PlaneToPlane(const Vector3DType& planeNormal1, const Vector3DType& planeNormal2);
+    /***************************************************
+     * @brief Checks if two planes are parallel.
+     * @param planeNormal1 The normal vector of the first plane.
+     * @param planeNormal2 The normal vector of the second plane.
+     * @return True if the planes are parallel, false otherwise.
+     ***************************************************/
+     bool areParallel_PlaneToPlane(const Vector3DType& planeNormal1, const Vector3DType& planeNormal2);
 
-    // Check if lines are perpendicular
-    static bool arePerpendicular_LineToLine(const Vector3DType& line1Start, const Vector3DType& line1End,
+    /***************************************************
+     * @brief Checks if two lines are perpendicular.
+     * @param line1Start The starting point of the first line.
+     * @param line1End The ending point of the first line.
+     * @param line2Start The starting point of the second line.
+     * @param line2End The ending point of the second line.
+     * @return True if the lines are perpendicular, false otherwise.
+     ***************************************************/
+     bool arePerpendicular_LineToLine(const Vector3DType& line1Start, const Vector3DType& line1End,
         const Vector3DType& line2Start, const Vector3DType& line2End);
 
-    // Check if a line is perpendicular to a plane
-    static bool arePerpendicular_LineToPlane(const Vector3DType& lineStart, const Vector3DType& lineEnd, const Vector3DType& planeNormal);
+    /***************************************************
+     * @brief Checks if a line is perpendicular to a plane.
+     * @param lineStart The starting point of the line.
+     * @param lineEnd The ending point of the line.
+     * @param planeNormal The normal vector of the plane.
+     * @return True if the line is perpendicular to the plane, false otherwise.
+     ***************************************************/
+     bool arePerpendicular_LineToPlane(const Vector3DType& lineStart, const Vector3DType& lineEnd, const Vector3DType& planeNormal);
 
-    // Check if two planes are perpendicular
-    static bool arePerpendicular_PlaneToPlane(const Vector3DType& planeNormal1, const Vector3DType& planeNormal2);
+    /***************************************************
+     * @brief Checks if two planes are perpendicular.
+     * @param planeNormal1 The normal vector of the first plane.
+     * @param planeNormal2 The normal vector of the second plane.
+     * @return True if the planes are perpendicular, false otherwise.
+     ***************************************************/
+     bool arePerpendicular_PlaneToPlane(const Vector3DType& planeNormal1, const Vector3DType& planeNormal2);
 
 
     ////////////////// ANGLE //////////////////
-    // Calculate angle using cosine between two 3D vectors
-    static T angle_3D(const Vector3DType& line1Start, const Vector3DType& line1End, const Vector3DType& line2Start, const Vector3DType& line2End);
+    /***************************************************
+     * @brief Calculates the angle between two lines.
+     * @param line1Start The starting point of the first line.
+     * @param line1End The ending point of the first line.
+     * @param line2Start The starting point of the second line.
+     * @param line2End The ending point of the second line.
+     * @return The angle between the two lines in radians.
+     ***************************************************/
+     float angle_BetweenLines(const Vector3DType& line1Start, const Vector3DType& line1End, const Vector3DType& line2Start, const Vector3DType& line2End);
 
-    // Calculate angle between 2 lines in 3D
-    static T angle_BetweenLines(const Vector3DType& line1Start, const Vector3DType& line1End, const Vector3DType& line2Start, const Vector3DType& line2End);
+    /***************************************************
+     * @brief Calculates the angle between a line and a plane.
+     * @param lineStart The starting point of the line.
+     * @param lineEnd The ending point of the line.
+     * @param planeNormal The normal vector of the plane.
+     * @return The angle between the line and the plane in radians.
+     ***************************************************/
+     float angle_BetweenLinePlane(const Vector3DType& lineStart, const Vector3DType& lineEnd, const Vector3DType& planeNormal);
 
-    // Calculate angle between a line and a Plane in 3D
-    T angle_BetweenLinePlane(const Vector3DType& lineStart, const Vector3DType& lineEnd, const Vector3DType& planeNormal) const;
+    /***************************************************
+     * @brief Calculates the angle between two planes using their normal vectors.
+     * @param planeNormal1 The normal vector of the first plane.
+     * @param planeNormal2 The normal vector of the second plane.
+     * @return The angle between the two planes in radians.
+     ***************************************************/
+     float angle_BetweenPlanes(const Vector3DType& planeNormal1, const Vector3DType& planeNormal2);
 
-    // Calculate the angle between two planes using their normal vectors
-    T angle_BetweenPlanes(const Vector3DType& planeNormal1, const Vector3DType& planeNormal2) const;
+    /***************************************************
+     * @brief Converts an angle from radians to degrees.
+     * @param angleRad The angle in radians.
+     * @return The angle converted to degrees.
+     ***************************************************/
+     float angle_RadtoDeg(const float angleRad);
 
-    // Conversion of angle from Radian to Degree
-    T angle_RadtoDeg(const T angleRad) const;
-
-    // Conversion of angle from Degree to Radian
-    T angle_DegtoRad(const T angleDeg) const;
+    /***************************************************
+     * @brief Converts an angle from degrees to radians.
+     * @param angleDeg The angle in degrees.
+     * @return The angle converted to radians.
+     ***************************************************/
+     float angle_DegtoRad(const float angleDeg);
 
 
 
     ////////////////// DISTANCE //////////////////
+    /***************************************************
+     * @brief Computes the distance between two points in 3D.
+     * @param point1 The first point.
+     * @param point2 The second point.
+     * @return The distance between the two points.
+     ***************************************************/
+     float distance_PointToPoint(const Vector3DType& point1, const Vector3DType& point2);
 
-    // Compute distance between two points in 3D
-    static T distance_PointToPoint(const Vector3DType& point1, const Vector3DType& point2);
+    /***************************************************
+     * @brief Computes the distance between a point and a line in 3D.
+     * @param point The point.
+     * @param lineStart The starting point of the line.
+     * @param lineEnd The ending point of the line.
+     * @return The distance from the point to the line.
+     ***************************************************/
+     float distance_PointToLine(const Vector3DType& point, const Vector3DType& lineStart, const Vector3DType& lineEnd);
 
-    // Compute distance between a point and a line in 3D
-    T distance_PointToLine(const Vector3DType& point, const Vector3DType& lineStart, const Vector3DType& lineEnd) const;
+    /***************************************************
+     * @brief Computes the distance from a point to a plane in 3D.
+     * @param point The point.
+     * @param planePoint A point on the plane.
+     * @param planeNormal The normal vector of the plane.
+     * @return The distance from the point to the plane.
+     ***************************************************/
+     float distance_PointToPlane(const Vector3DType& point, const Vector3DType& planePoint, const Vector3DType& planeNormal);
 
-    // Compute distance from a point to a plane in 3D
-    T distance_PointToPlane(const Vector3DType& point, const Vector3DType& planePoint, const Vector3DType& planeNormal) const;
+    /***************************************************
+     * @brief Computes the distance between two lines in 3D.
+     * @param line1Start The starting point of the first line.
+     * @param line1End The ending point of the first line.
+     * @param line2Start The starting point of the second line.
+     * @param line2End The ending point of the second line.
+     * @return The distance between the two lines (returns 0 if they intersect).
+     ***************************************************/
+     float distance_LineToLine(const Vector3DType& line1Start, const Vector3DType& line1End,
+        const Vector3DType& line2Start, const Vector3DType& line2End);
 
-    // Compute distance between two lines in 3D (returns 0 if they intersect)
-    T distance_LineToLine(const Vector3DType& line1Start, const Vector3DType& line1End,
-        const Vector3DType& line2Start, const Vector3DType& line2End) const;
+    /***************************************************
+     * @brief Computes the distance from a line to a plane in 3D.
+     * @param lineStart The starting point of the line.
+     * @param lineEnd The ending point of the line.
+     * @param planePoint A point on the plane.
+     * @param planeNormal The normal vector of the plane.
+     * @return The distance from the line to the plane.
+     ***************************************************/
+     float distance_LineToPlane(const Vector3DType& lineStart, const Vector3DType& lineEnd,
+        const Vector3DType& planePoint, const Vector3DType& planeNormal);
 
-    // Compute distance from a line to a plane in 3D
-    T distance_LineToPlane(const Vector3DType& lineStart, const Vector3DType& lineEnd,
-        const Vector3DType& planePoint, const Vector3DType& planeNormal) const;
-
-    // Compute distance between two planes in 3D (returns 0 if they are coincident)
-    T distance_PlaneToPlane(const Vector3DType& planePoint1, const Vector3DType& planeNormal1,
-        const Vector3DType& planePoint2, const Vector3DType& planeNormal2) const;
+    /***************************************************
+     * @brief Computes the distance between two planes in 3D.
+     * @param planePoint1 A point on the first plane.
+     * @param planeNormal1 The normal vector of the first plane.
+     * @param planePoint2 A point on the second plane.
+     * @param planeNormal2 The normal vector of the second plane.
+     * @return The distance between the two planes (returns 0 if they are coincident).
+     ***************************************************/
+     float distance_PlaneToPlane(const Vector3DType& planePoint1, const Vector3DType& planeNormal1,
+        const Vector3DType& planePoint2, const Vector3DType& planeNormal2);
 
 
 
     ////////////////// ORTHOGONAL PROJECTIONS //////////////////
-    // Orthogonal project a point onto a line in 3D
-    static Vector3DType orthogonalProjection_PointToLine(const Vector3DType& point, const Vector3DType& lineStart, const Vector3DType& lineEnd);
+    /***************************************************
+     * @brief Orthogonally projects a point onto a line in 3D.
+     * @param point The point to be projected.
+     * @param lineStart The starting point of the line.
+     * @param lineEnd The ending point of the line.
+     * @return The orthogonal projection of the point onto the line.
+     ***************************************************/
+     Vector3DType orthogonalProjection_PointToLine(const Vector3DType& point, const Vector3DType& lineStart, const Vector3DType& lineEnd);
 
-    // Orthogonal project a point onto a plane in 3D
-    Vector3DType orthogonalProjection_PointToPlane(const Vector3DType& point, const Vector3DType& planeNormal, const Vector3DType& planePoint) const;
-
-    // Orthogonal project one line onto another line in 3D
-    Vector3DType orthogonalProjection_LineToLine(const Vector3DType& line1Start, const Vector3DType& line1End, const Vector3DType& line2Start, const Vector3DType& line2End) const;
-
-    // Orthogonal project a line onto a plane in 3D
-    Vector3DType orthogonalProjection_LineToPlane(const Vector3DType& lineStart, const Vector3DType& lineEnd, const Vector3DType& planeNormal, const Vector3DType& planePoint) const;
-
-    // Orthogonal project one plane onto another plane in 3D
-    Vector3DType orthogonalProjection_PlaneToPlane(const Vector3DType& planeNormal1, const Vector3DType& planePoint1, const Vector3DType& planeNormal2, const Vector3DType& planePoint2) const;
-
-
-
-    ////////////////// SKEW PROJECTIONS //////////////////
-    // Skew project this vector onto another vector in 3D
-    // Vector3DType skewProjection(const Vector3DType& v) const;
+    /***************************************************
+     * @brief Orthogonally projects a point onto a plane in 3D.
+     * @param point The point to be projected.
+     * @param planeNormal The normal vector of the plane.
+     * @param planePoint A point on the plane.
+     * @return The orthogonal projection of the point onto the plane.
+     ***************************************************/
+     Vector3DType orthogonalProjection_PointToPlane(const Vector3DType& point, const Vector3DType& planeNormal, const Vector3DType& planePoint);
 
 
 
     ////////////////// REFLECTIONS //////////////////
+    /***************************************************
+     * @brief Computes the orthogonal reflection of a point about a line in 3D.
+     * @param point The point to be reflected.
+     * @param lineStart The starting point of the line.
+     * @param lineEnd The ending point of the line.
+     * @return The reflection of the point about the line.
+     ***************************************************/
+     Vector3DType reflection_PointToLine(const Vector3DType& point, const Vector3DType& lineStart, const Vector3DType& lineEnd);
 
-    // Orthogonal reflection of a point about a line in 3D
-    Vector3DType orthogonalReflection_PointToLine(const Vector3DType& point, const Vector3DType& lineStart, const Vector3DType& lineEnd) const;
+
+    /***************************************************
+     * @brief Computes the reflection of a point about a plane in 3D.
+     * @param point The point to be reflected.
+     * @param planeNormal The normal vector of the plane.
+     * @param planePoint A point on the plane.
+     * @return The reflection of the point about the plane.
+     ***************************************************/
+     Vector3DType reflection_PointToPlane(const Vector3DType& point, const Vector3DType& planeNormal, const Vector3DType& planePoint);
 
 
-    // Reflection of a line segment about another line segment in 3D
-    ReflectedLineSegment reflection_LineToLine(const Vector3DType& lineStart1, const Vector3DType& lineEnd1,
-        const Vector3DType& lineStart2, const Vector3DType& lineEnd2) const;
 
-    // Reflection of a point about a plane in 3D
-    Vector3DType reflection_PointToPlane(const Vector3DType& point, const Vector3DType& planeNormal, const Vector3DType& planePoint) const;
-
-    // Reflection of a line segment about a plane in 3D
-    ReflectedLineSegment reflection_LineToPlane(const Vector3DType& lineStart, const Vector3DType& lineEnd,
-        const Vector3DType& planeNormal, const Vector3DType& planePoint) const;
-
-    // Reflection of a plane about another plane in 3D
-    ReflectedLineSegment reflection_PlaneToPlane(const Vector3DType& planePoint1, const Vector3DType& planeNormal1,
-        const Vector3DType& planePoint2, const Vector3DType& planeNormal2) const;
-
-    /*
-    // Skew reflection of a point about a line in 3D
-    Vector3DType skewReflection_PointToLine(const Vector3DType& point, const Vector3DType& lineStart, const Vector3DType& lineEnd) const;
-
-    // Skew reflection of a line segment about another line segment in 3D
-    ReflectedLineSegment skewReflection_LineToLine(const Vector3DType& lineStart, const Vector3DType& lineEnd,
-                                                   const Vector3DType& axisLineStart, const Vector3DType& axisLineEnd) const;
-    */
-
+     ////////////////// TEST CASES //////////////////
+     /***************************************************
+    * @brief Test Cases
+    ***************************************************/
+     void vector3dTestCases();
 };
 
-#include "Vector3D.tpp"
+
 
 
 #endif // VECTOR3D_H

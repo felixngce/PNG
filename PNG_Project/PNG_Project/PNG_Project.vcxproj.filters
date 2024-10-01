@@ -53,7 +53,12 @@
       <Filter>Imgui</Filter>
     </ClCompile>
     <ClCompile Include="GuiFile.cpp" />
-    <ClCompile Include="Matrix3x3.cpp" />
+    <ClCompile Include="Vector3D.cpp">
+      <Filter>Maths</Filter>
+    </ClCompile>
+    <ClCompile Include="Matrix3x3.cpp">
+      <Filter>Maths</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -147,6 +152,12 @@
     <ClCompile Include="Assets.cpp">
       <Filter>File</Filter>
     </ClCompile>
+    <ClCompile Include="Drawing.cpp" />
+    <ClCompile Include="GuiFile.cpp" />
+    <ClCompile Include="InputHandler.cpp" />
+    <ClCompile Include="Vector2D.cpp">
+      <Filter>Maths</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -223,6 +234,9 @@
     <ClInclude Include="Assets.h">
       <Filter>File</Filter>
     </ClInclude>
+    <ClInclude Include="Drawing.h" />
+    <ClInclude Include="InputHandler.h" />
+    <ClInclude Include="Vector3D.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -252,8 +266,5 @@
     <Filter Include="Main">
       <UniqueIdentifier>{a0b8f4ff-be20-4fab-9a6f-280e14474222}</UniqueIdentifier>
     </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Vector2D.tpp" />
   </ItemGroup>
 </Project>

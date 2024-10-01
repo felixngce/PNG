@@ -1,3 +1,6 @@
+
+#ifndef DEBUG_CPP
+#define DEBUG_CPP
 /* Include headers */
 #include "ImGui/imgui.h"
 #include "Debug.h"
@@ -11,25 +14,43 @@
 #include <cassert>
 // Use (void) to silence unused warnings.
 #define assertm(exp, msg) assert(((void)msg, exp))
-/* Some functions to use */
-//int DeltaTime() {
-//
-//	//Create and start time
-//	Debug::Delta deltaTimeMain;
-//
-//	
-//	//Count the time
-//	auto duration_ms = deltaTimeMain.elapsed();
-//	std::cout << "Elapsed: " << duration_ms << " milliseconds." << std::endl;
-//}
+/* Some functions to use * /
+ 
 
 /* Test Assert within pngDebug */
-void pngDebug::testAssert() {
+//static std::vector<std::string> pngDebug::initString;
+
+
+void pngDebug::InitOutput::addOutput(std::string s) {
+    initStrings.push_back(s);
+}
+void pngDebug::InitOutput::addOutput(std::vector<std::string> initStrings) {
+    for (std::string s : initStrings) {
+        initStrings.push_back(s);
+    }
+}
+void pngDebug::InitOutput::clearOutput() {
+     initStrings.clear();
+}
+
+void pngDebug::InitOutput::deleteOutput(unsigned int i) {
+    for (std::string s : initStrings) {
+        if (i < initStrings.size()) {
+            initStrings.erase(initStrings.begin() + i);
+        }
+        else {
+            throw std::out_of_range("Deletion from ImGui Init out of range");
+        }
+    }
+}
+void pngDebug::testAssert(...) {
 	assert( 1 == 1); //System Start
 	assert((void("void helps to avoid 'unused value' warning"), 2 * 2 == 4)); //A lil confused on the void, testing
 }
 char txt_green[] = "text green";
 char txt_def[] = "text default";
+
+//Concat strings 
 
 //Overloaded function output, taking in string and const char*
 void pngDebug::output(const char * string,  int r, int g, int b) {
@@ -143,3 +164,4 @@ void pngDebug::catching(){
         MyLogger.close();
     }
 }
+#endif

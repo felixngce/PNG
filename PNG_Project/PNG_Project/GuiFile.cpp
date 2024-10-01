@@ -28,7 +28,8 @@
         io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
         io.FontGlobalScale = 2.0f;
 
-        std::cout << "ENGINE CPP : \n" << window<< std::endl;
+        //std::cout << "ENGINE CPP : \n" << window<< std::endl;
+        
         ImGui_ImplGlfw_InitForOpenGL(window, true);
         //ImGui_ImplOpenGL2_Init();
         ImGui_ImplOpenGL3_Init("#version 450");

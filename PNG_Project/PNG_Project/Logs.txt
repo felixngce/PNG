@@ -12,3 +12,9 @@ Unknown System Error
 23
 something
 something
+GLFW unable to create OpenGL context - abort program
+
+Failed to initialize GLAD
+
+GLFW unable to create OpenGL context - abort program
+GLFW unable to create OpenGL context - abort program

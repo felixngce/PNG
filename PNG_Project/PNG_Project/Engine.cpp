@@ -16,15 +16,18 @@
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
 
+#include "Vector3D.h"
 #include "Matrix3x3.h"
 #include "Matrix4x4.h"
 #include "Drawing.h"
 #include "Physics.h"
 
-
+//Temp For M1
 int r = 255;
 int g = 0;
 int blue = 255;
+std::string MatrixTests;
+
 namespace png {
 
 	float bg[3];
@@ -46,12 +49,34 @@ namespace png {
 		matrix4x4.TestMat4x4();
 		/*************/
 
+		/*String for ImGui*/
+		std::string initOutput = "";
+		/**********************/
+		
 		// Create an InputHandler instance with the window
 		InputHandler inputHandler(window->ptr_window);
 		/*************/
+		/* Create object for math matrix and testing */
+		Matrix3x3 matrix3x3;
+		matrix3x3.TestMyMath();		
+		MatrixTests = matrix3x3.TestMyMath();
 
-		// ImGui Initalisation. This should always be as late as possible
+		/* Create object for math vector2d testing */
+		Vector2DType vector2d;
+		vector2d.vector2dTestCases();
+
+		/* Create object for math vector3d testing */
+		Vector3DType vector3d;
+		vector3d.vector3dTestCases();
+
+		/*************/
+		/*gui::end();
+		gui::render();
+		gui::unload();*/
+		// ImGui Initalisation For The Buttons. This should always be as late as possible
 		gui::init(window->ptr_window);
+		/**********************/
+
 		
 		/*******Component Factory Init******/
 		componentFactory.factoryInit();
@@ -66,6 +91,10 @@ namespace png {
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		gui::load();
+		gui::begin("Matrix Tests (Temporary)");
+
+		pngDebug::output(MatrixTests, 0, 0, 255);
+		gui::end();
 
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
@@ -73,8 +102,8 @@ namespace png {
 		//Possible code to use/ Reference. 
 		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
 
-		std::string str = "some debugging output";
-		pngDebug::output(str, r, g, blue); 
+	
+
 		///Sample Code/ How to use pngDebug::output();
 		/* Ensure that you have debugging.h and that this call is made in between the gui::begin and gui::end */ 
 		/*
@@ -85,11 +114,28 @@ namespace png {
 		pngDebug::output(ssdf, r, g, blue);
 		*/
 		png::FPSControlType& fpsControl = FPSControlType::getInstance();
-		componentFactory.addEntity();
-		std::string ssdf{ "Average FPS: " };
-		ssdf += std::to_string(1/fpsControl.getElapsedTime());
-		ssdf += " hertz\n";
-		pngDebug::output(ssdf, 255, 255, 255);
+		double deltaTime = fpsControl.getElapsedTime(); 
+		static double totalElapsed = 0;
+		totalElapsed += deltaTime * 1000;
+		
+
+
+		std::string fps{ "Average FPS: " };
+		fps += std::to_string(1 / deltaTime);
+		fps += " fps\n";
+		pngDebug::output(fps, 255, 255, 255);
+		//std::cout << MatrixTests;
+
+		std::string str = "Debugging output: ";
+		pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+
+		for (std::string s : debug.getStrings()) {
+			str += "\n";
+			str += s;
+			//str += "\n";
+		}
+		pngDebug::output(str, r, 100, 0);
+
 		/////////////////Test////////////////////
 		/*entityType a{};
 		entityType b{};*/
@@ -102,7 +148,9 @@ namespace png {
 		
 		//a = componentFactory.cloneEntity(b);
 		//b = componentFactory.addEntity();
-		////std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
+		////
+		// 
+		//  << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
 		////a = componentFactory.cloneEntity(b);
 		////std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
 		////Test add and access component
@@ -129,6 +177,8 @@ namespace png {
 
 		//componentFactory.serializeEntity(a);
 		//componentFactory.serializeEntity(b);
+
+		//quit();
 
 		//quit();
 
@@ -160,19 +210,24 @@ namespace png {
 		*/
 		
 
-
+		if (glfwWindowShouldClose(window->ptr_window)) {
+			pngDebug::output("System Shutting Down");
+		}
 		gui::end();
-
 		gui::begin("Background");
 		ImGui::ColorPicker3("Pick Color", bg);
 		gui::end();
-
 		gui::render();
 
 		/* End of Random ImGui code chunk*/
 		/* Random Call debug code here;
 		*/
+		
 		pngDebug::testAssert();
+		if (totalElapsed > debug.timeToClear) {
+			debug.clearOutput();
+			totalElapsed = 0;
+		}
 
 		/* Swap front and back buffers */
 		glfwSwapBuffers(window->ptr_window);
@@ -202,7 +257,7 @@ namespace png {
 		gui::unload();
 		glfwDestroyWindow(window->ptr_window);
 		//glfwTerminate();
-		std::cout << "System Shutting Down" << std::endl;
+		//std::cout << "System Shutting Down" << std::endl;
 		
 		Renderer::Shutdown();
 		glfwTerminate();
@@ -239,5 +294,7 @@ namespace png {
 	double FPSControlType::getCurrentTime() {
 		return glfwGetTime();
 	}
+
+	
 
 }
