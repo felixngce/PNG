@@ -457,8 +457,8 @@ void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, doubl
 
 // Get the current mouse position
 void InputHandler::getMousePosition(double& xpos, double& ypos) {
-    m_mouseX = xpos;
-    m_mouseY = ypos;
+    xpos = m_mouseX;
+    ypos = m_mouseY;
 }
 
 // Get the scroll offset
