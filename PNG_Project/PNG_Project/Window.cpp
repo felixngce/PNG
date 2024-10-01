@@ -14,7 +14,9 @@ bool GLHelper::init(GLint width, GLint height, std::string title) {
 
 	// Part 1
 	if (!glfwInit()) {
-		std::cout << "GLFW init has failed - abort program!!!" << std::endl;
+		// Unable to print onto guiwindow because window isnt initialised. 
+		// Throwing to Log file instead.
+		throw("GLFW init has failed - abort program!");
 		return false;
 	}
 
@@ -30,22 +32,29 @@ bool GLHelper::init(GLint width, GLint height, std::string title) {
 	glfwWindowHint(GLFW_BLUE_BITS, 8); glfwWindowHint(GLFW_ALPHA_BITS, 8);
 
 	GLHelper::ptr_window = glfwCreateWindow(width, height, title.c_str(), NULL, NULL);
-	std::cout << GLHelper::ptr_window;
 	if (!GLHelper::ptr_window) {
-		std::cerr << "GLFW unable to create OpenGL context - abort program\n";
-		glfwTerminate();
+
+		glfwTerminate(); 
+		// Unable to print onto window because window isnt initialised. 
+		// Throwing to Log file instead.
+		throw("GLFW unable to create OpenGL context - abort program"); 
+		
 		return false;
 	}
 
 	glfwMakeContextCurrent(GLHelper::ptr_window);
 
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-		std::cerr << "Failed to initialize GLAD" << std::endl;
+
+		// Unable to print onto window because window isnt initialised. 
+		// Throwing to Log file instead.
+		throw("Failed to initialize GLAD");
+		
 	}
 	
 	glViewport(0, 0, GLHelper::width, GLHelper::height);
 
-
+	return true;
 }
 
 

@@ -2,6 +2,7 @@
 
 // file headers
 #include <iostream>
+#include <string>
 #include "Vector2D.h"
 
 
@@ -31,7 +32,7 @@ namespace png {
 
         
         // Utility functions
-        void TestMyMath(); // For testing purposes
+        std::string TestMyMath(); // For testing purposes
 
         // indentity matrix
         static void Mtx33Identity(Matrix3x3& pResult);

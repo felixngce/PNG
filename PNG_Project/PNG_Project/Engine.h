@@ -51,5 +51,6 @@ namespace png {
 		double elapsedTime;
 	};
 
+
 }
 
