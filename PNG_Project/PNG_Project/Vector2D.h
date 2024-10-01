@@ -3,7 +3,7 @@
 #define Vector2D_H
 
 
-constexpr float M_PI = 3.14159265358979323846f;
+constexpr float M_PI_2D = 3.14159265358979323846f;
 
 class Vector2DType {
 
@@ -118,7 +118,7 @@ public:
      Vector2DType reflection_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd);
 
      ///////////////// TEST CASES /////////////////
-     void vectorTestCases(); // Testing purpose
+     void vector2dTestCases(); // Testing purpose
 
 };
 
