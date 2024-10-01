@@ -34,14 +34,14 @@ void pngDebug::InitOutput::clearOutput() {
 }
 
 void pngDebug::InitOutput::deleteOutput(unsigned int i) {
-    for (std::string s : initStrings) {
-        if (i < initStrings.size()) {
-            initStrings.erase(initStrings.begin() + i);
-        }
-        else {
-            throw std::out_of_range("Deletion from ImGui Init out of range");
-        }
+    //for (std::string s : initStrings) {
+    if (i < initStrings.size()) {
+        initStrings.erase(initStrings.begin() + i);
     }
+    else {
+        throw std::out_of_range("Deletion from ImGui Init out of range");
+    }
+    //}
 }
 void pngDebug::testAssert(...) {
 	assert( 1 == 1); //System Start

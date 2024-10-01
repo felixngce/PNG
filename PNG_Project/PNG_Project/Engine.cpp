@@ -30,6 +30,7 @@ std::string MatrixTests;
 static int frameCount = 0;
 static double totalDeltaTime = 0;
 static double FPS = 0;
+static double totalElapsed = 0;
 
 namespace png {
 
@@ -118,10 +119,9 @@ namespace png {
 		*/
 		png::FPSControlType& fpsControl = FPSControlType::getInstance();
 		double deltaTime = fpsControl.getElapsedTime(); 
-		static double totalElapsed = 0;
 		
-		totalElapsed += deltaTime * 1000;
-		totalDeltaTime += deltaTime;
+		totalElapsed += deltaTime; //Counter to clear the cmd
+		totalDeltaTime += deltaTime; //Counter for FPS. Time is reset everytime after 0.01
 
 		std::string fps{ "Average FPS: " };
 		frameCount++;
@@ -234,8 +234,8 @@ namespace png {
 		*/
 		
 		pngDebug::testAssert();
-		if (totalElapsed > debug.timeToClear) {
-			debug.clearOutput();
+		if (debug.getStrings().size() != 0 && totalElapsed > debug.timeToClear) {
+			debug.deleteOutput(0);
 			totalElapsed = 0;
 		}
 
