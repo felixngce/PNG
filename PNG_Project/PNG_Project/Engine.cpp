@@ -19,10 +19,12 @@
 #include "Matrix3x3.h"
 #include "Drawing.h"
 
-
+//Temp For M1
 int r = 255;
 int g = 0;
 int blue = 255;
+std::string MatrixTests;
+
 namespace png {
 
 	float bg[3];
@@ -43,7 +45,8 @@ namespace png {
 		/*************/
 		/* Create object for math matrix and testing */
 		Matrix3x3 matrix3x3;
-		matrix3x3.TestMyMath();
+
+		MatrixTests = matrix3x3.TestMyMath();
 
 		/*************/
 		/*gui::end();
@@ -67,6 +70,10 @@ namespace png {
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		gui::load();
+		gui::begin("Matrix Tests (Temporary)");
+
+		pngDebug::output(MatrixTests, 0, 0, 255);
+		gui::end();
 
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
@@ -86,15 +93,16 @@ namespace png {
 		pngDebug::output(ssdf, r, g, blue);
 		*/
 		png::FPSControlType& fpsControl = FPSControlType::getInstance();
-		double deltaTime = fpsControl.getElapsedTime();
+		double deltaTime = fpsControl.getElapsedTime(); 
 		static double totalElapsed = 0;
 		totalElapsed += deltaTime * 1000;
 		
 
 		std::string fps{ "Average FPS: " };
 		fps += std::to_string(1 / deltaTime);
-		fps += " hertz\n";
+		fps += " fps\n";
 		pngDebug::output(fps, 255, 255, 255);
+		//std::cout << MatrixTests;
 
 		std::string str = "Debugging output: ";
 		pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
