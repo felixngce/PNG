@@ -57,8 +57,8 @@ namespace png {
 		InputHandler inputHandler(window->ptr_window);
 		/*************/
 		/* Create object for math matrix and testing */
-		Matrix3x3 matrix3x3;
-		matrix3x3.TestMyMath();		
+		//Matrix3x3 matrix3x3;
+		//matrix3x3.TestMyMath();		
 		MatrixTests = matrix3x3.TestMyMath();
 
 		/* Create object for math vector2d testing */

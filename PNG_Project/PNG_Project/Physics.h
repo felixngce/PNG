@@ -1,6 +1,7 @@
 #pragma once
 
 #include "System.h"
+#include "Vector2D.h"
 
 //Temp
 #include <vector>
@@ -25,7 +26,7 @@ namespace png {
 
 	float CalculateDistance(float x1, float y1, float x2, float y2);
 
-	void SnapToNearestCell(float* posX, float* posY);
+	void SnapToNearestCell(Vec2& blueSquarePos);
    
 
 

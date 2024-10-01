@@ -43,6 +43,7 @@ namespace png {
 		// current mouse position
 		double mouseX, mouseY;
 		InputHandler::getMousePosition(mouseX, mouseY);
+		
 
 		// Screen dimensions
 		const float screenWidth = 1640.0f;
@@ -52,7 +53,9 @@ namespace png {
 		float normalizedX = (static_cast<float>(mouseX) / (screenWidth / 2.0f)) - 1.0f;
 		float normalizedY = ((screenHeight - static_cast<float>(mouseY)) / (screenHeight / 2.0f) - 1.0f);
 		normalizedX *= 4.0f;
-		normalizedY *= 2.24f;
+		normalizedY *= 2.25f;
+		std::cout << "mouse position x" << normalizedX << std::endl;
+		std::cout << "mouse position y" << normalizedY << std::endl;
 
 		// Position and scale of a moveable blue square
 		static Vec2 blueSquarePos = Vec2{ 1.5f, -0.5f };
@@ -62,30 +65,32 @@ namespace png {
 		static bool isDragging = false;
 
 		// collision with mouse to move shape around
-		if ((normalizedX > (blueSquarePos.x - (blueSquareScale.x / 2))) &&
-			(normalizedX < (blueSquarePos.x + (blueSquareScale.x / 2))) &&
-			(normalizedY > (blueSquarePos.y - (blueSquareScale.y / 2))) &&
-			(normalizedY < (blueSquarePos.y + (blueSquareScale.y / 2)))) {
+		if ((normalizedX > (blueSquarePos.getX() - (blueSquareScale.getX() / 2))) &&
+			(normalizedX < (blueSquarePos.getX() + (blueSquareScale.getX() / 2))) &&
+			(normalizedY > (blueSquarePos.getY() - (blueSquareScale.getY() / 2))) &&
+			(normalizedY < (blueSquarePos.getY() + (blueSquareScale.getY() / 2)))) {
+			std::cout << "testing mouse to object collision" << std::endl;
 
 			// Check if the left mouse button is pressed
-			if (InputHandler::m_isLeftButtonPressed) {
+			if (InputHandler::isMouseLeftButtonPressed()) {
 				isDragging = true;
+				std::cout << "testing is left button click" << std::endl;
 			}
 		}
 		
 		if (isDragging) {
-			if (!InputHandler::m_isLeftButtonPressed) {
+			if (!InputHandler::isMouseLeftButtonPressed()) {
 				isDragging = false;
 			}
 			// update position
-			blueSquarePos.x = normalizedX;
-			blueSquarePos.y = normalizedY;
+			blueSquarePos.setX(normalizedX);
+			blueSquarePos.setY(normalizedY);
 
 			// collision detection
-			int collisionFlag = CheckInstanceBinaryMapCollision(blueSquarePos.x, blueSquarePos.y, 
-																blueSquareScale.x, blueSquareScale.y);
+			int collisionFlag = CheckInstanceBinaryMapCollision(blueSquarePos.getX(), blueSquarePos.getY(),
+																blueSquareScale.getX(), blueSquareScale.getY());
 			if (collisionFlag) {
-				SnapToNearestCell(&blueSquarePos.x, &blueSquarePos.y);
+				SnapToNearestCell(blueSquarePos);
 			}
 		}
 		Renderer::DrawSquare(blueSquarePos, 0.0f, blueSquareScale, 0.f, 0.f, 1.f);
@@ -98,7 +103,7 @@ namespace png {
 	centering it within the nearest cell.
 	*/
 
-	void SnapToNearestCell(float* posX, float* posY) {
+	void SnapToNearestCell(Vec2 &blueSquarePos) {
 		// Define the four grey squares
 		Vec2 greySquares[4] = {
 			Vec2(0.26f, 0.26f),  // Top-right
@@ -109,11 +114,11 @@ namespace png {
 
 		// Track the nearest grey square
 		Vec2 nearestSquare = greySquares[0];
-		float minDistance = CalculateDistance(*posX, *posY, greySquares[0].x, greySquares[0].y);
+		float minDistance = CalculateDistance(blueSquarePos.getX(), blueSquarePos.getY(), greySquares[0].getX(), greySquares[0].getY());
 
 		// Iterate through all grey squares to find the nearest one
 		for (int i = 1; i < 4; ++i) {
-			float distance = CalculateDistance(*posX, *posY, greySquares[i].x, greySquares[i].y);
+			float distance = CalculateDistance(blueSquarePos.getX(), blueSquarePos.getY(), greySquares[i].getX(), greySquares[i].getY());
 			if (distance < minDistance) {
 				minDistance = distance;
 				nearestSquare = greySquares[i];
@@ -121,8 +126,8 @@ namespace png {
 		}
 
 		// Snap to the nearest square
-		*posX = nearestSquare.x;
-		*posY = nearestSquare.y;
+		blueSquarePos.setX(nearestSquare.getX());
+		blueSquarePos.setY(nearestSquare.getY());
 	}
 
 	// calculate distance between two points
@@ -186,8 +191,8 @@ namespace png {
 	
 		// Check if the object's position falls within one of the grey squares
 		for (int i = 0; i < 4; i++) {
-			if (posX > greySquares[i].x - gridSize / 2 && posX < greySquares[i].x + gridSize / 2 &&
-				posY > greySquares[i].y - gridSize / 2 && posY < greySquares[i].y + gridSize / 2) {
+			if (posX > greySquares[i].getX() - gridSize / 2 && posX < greySquares[i].getX() + gridSize / 2 &&
+				posY > greySquares[i].getY() - gridSize / 2 && posY < greySquares[i].getY() + gridSize / 2) {
 				return true;
 			}
 		}

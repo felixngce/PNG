@@ -90,7 +90,7 @@ public:
      *
      * @return True if the left mouse button is pressed, false otherwise.
      *********************************************************************************/
-     bool isMouseLeftButtonPressed();
+     static bool isMouseLeftButtonPressed();
 
      /**********************************************************************************
      * @brief Checks whether the right mouse button is currently pressed.
