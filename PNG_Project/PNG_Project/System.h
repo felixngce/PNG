@@ -6,6 +6,8 @@
 //This will the base class of all the system (like event system, entity system etc..)
 
 namespace png {
+	class assetsManagerType;
+	
 	class engineSystemType {
 	public:
 		engineSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{assetsManagerRf} {}

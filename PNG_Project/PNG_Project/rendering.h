@@ -7,7 +7,7 @@
 namespace png {
 	class renderingSystemType : public engineSystemType {
 	public:
-		renderingSystemType(factoryType& factoryRf);
+		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager);
 		void init() override;
 		void update() override;
 		void terminate() override;

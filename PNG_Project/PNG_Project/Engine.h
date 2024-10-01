@@ -9,8 +9,11 @@
 #include "Serialization.h"
 #include "Window.h"
 #include "InputHandler.h"
+#include "Assets.h"
 
 namespace png {
+	class assetsManagerType;
+	
 	enum engineStateType {
 		kError,
 		kOk

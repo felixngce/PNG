@@ -94,7 +94,8 @@ namespace png {
 		//Test add entity
 		a = componentFactory.deserializeEntity();
 		b = componentFactory.cloneEntity(a);
-
+		a = componentFactory.addEntity();
+		componentFactory.setComponent<xformMatrixComponentType>(a, { {1.1,2.2}, {3.3,4.4}, 5.6 });
 		
 
 		componentFactory.serializeEntity(b);

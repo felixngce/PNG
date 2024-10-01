@@ -41,36 +41,62 @@ namespace png {
 		}
 
 		void serializeComponentData(const xformMatrixComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
-			rapidjson::Value arraayValue{ rapidjson::kArrayType };
+			rapidjson::Value component{ rapidjson::kObjectType };
 
-			for (std::size_t i{}; i < 3; ++i) {
-				rapidjson::Value row(rapidjson::kArrayType);
-				for (std::size_t j{}; j < 3; ++j) {
-					row.PushBack(data.xformMatrix.m[i * 3 + j], allocator);
-				}
-				arraayValue.PushBack(row, allocator);
-			}
-			document.AddMember("Transform Matrix", arraayValue, allocator);
+			rapidjson::Value scale{ rapidjson::kObjectType };
+			rapidjson::Value xValue;
+			xValue.SetFloat(data.scale.x);
+			scale.AddMember("x", xValue, allocator);
+			rapidjson::Value yValue;
+			yValue.SetFloat(data.scale.y);
+			scale.AddMember("y", yValue, allocator);
+			component.AddMember("Scale", scale, allocator);
+
+			rapidjson::Value trans{ rapidjson::kObjectType };
+			xValue.SetFloat(data.translation.x);
+			trans.AddMember("x", xValue, allocator);
+			yValue.SetFloat(data.translation.y);
+			trans.AddMember("y", yValue, allocator);
+			component.AddMember("Translation", trans, allocator);
+
+			rapidjson::Value rot;
+			rot.SetFloat(data.rotation);
+			component.AddMember("Rotation", rot, allocator);
+
+
+			document.AddMember("Transform Matrix", component, allocator);
 
 			return;
 		}
 		void deserializeComponentData(xformMatrixComponentType& data, rapidjson::Document& document) {
-			if (!document.HasMember("Transform Matrix") || !document["Transform Matrix"].IsArray()) {
+			if (!document.HasMember("Transform Matrix") || !document["Transform Matrix"].IsObject()) {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-			const rapidjson::Value& matrix = document["Transform Matrix"];
+			const rapidjson::Value& component = document["Transform Matrix"];
 
-			for (std::size_t i{}; i < 3; ++i) {
-				const rapidjson::Value& row = matrix[static_cast<rapidjson::SizeType>(i)];
-				if (!row.IsArray()) {
-					std::cerr << "No Array" << "Function: " << __FUNCSIG__ << std::endl;
-					return;
+			if (component.HasMember("Scale")) {
+				const rapidjson::Value& scale = component["Scale"];
+				if (scale.HasMember("x")) {
+					data.scale.x = scale["x"].GetFloat();
 				}
-				for (std::size_t j{}; j < 3; ++j) {
-					data.xformMatrix.m2[i][j] = row[static_cast<rapidjson::SizeType>(j)].GetFloat();
-					data.xformMatrix.m[i * 3 + j] = row[static_cast<rapidjson::SizeType>(j)].GetFloat();
+				if (scale.HasMember("y")) {
+					data.scale.y = scale["y"].GetFloat();
 				}
+			}
+
+			if (component.HasMember("Translation")) {
+				const rapidjson::Value& trans = component["Translation"];
+				if (trans.HasMember("x")) {
+					data.translation.x = trans["x"].GetFloat();
+				}
+				if (trans.HasMember("y")) {
+					data.translation.y = trans["y"].GetFloat();
+				}
+			}
+
+			if (component.HasMember("Rotation")) {
+				data.rotation = component["Rotation"].GetFloat();
 			}
 
 			return;

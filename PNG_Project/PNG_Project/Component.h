@@ -46,7 +46,9 @@ namespace png {
 	};
 
 	struct xformMatrixComponentType {
-		Matrix3x3 xformMatrix;
+		Vec2 scale;
+		Vec2 translation;
+		float rotation;
 	};
 
 	struct velocityComponentType {

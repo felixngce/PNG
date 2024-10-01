@@ -15,7 +15,7 @@ applications.
 #include "InputHandler.h"
 
 namespace png {
-	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf, assetsManager } {
+	renderingSystemType::renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager) : engineSystemType{ factoryRf, assetsManager } {
 		//set the signature
 		//setSignature(componentIDType::kTexture);
 		setSignature(componentIDType::kColor);
