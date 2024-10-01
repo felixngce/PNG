@@ -142,9 +142,11 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Right arrow key based on the action (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
+                keyStates[key] = (keyStates[key] == GL_TRUE) ? GL_FALSE : GL_TRUE;
                 std::cout << "Right arrow key pressed" << std::endl;
                 break;
             case GLFW_RELEASE:
+                keyStates[key] = false;
                 std::cout << "Right arrow key released" << std::endl;
                 break;
             case GLFW_REPEAT:
@@ -157,9 +159,11 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Left arrow key based on the action (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
+                keyStates[key] = (keyStates[key] == GL_TRUE) ? GL_FALSE : GL_TRUE;
                 std::cout << "Left arrow key pressed" << std::endl;
                 break;
             case GLFW_RELEASE:
+                keyStates[key] = false;
                 std::cout << "Left arrow key released" << std::endl;
                 break;
             case GLFW_REPEAT:
@@ -172,9 +176,11 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Up arrow key based on the action (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
+                keyStates[key] = (keyStates[key] == GL_TRUE) ? GL_FALSE : GL_TRUE;
                 std::cout << "Up arrow key pressed" << std::endl;
                 break;
             case GLFW_RELEASE:
+                keyStates[key] = false;
                 std::cout << "Up arrow key released" << std::endl;
                 break;
             case GLFW_REPEAT:
@@ -187,9 +193,11 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Down arrow key based on the action (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
+                keyStates[key] = (keyStates[key] == GL_TRUE) ? GL_FALSE : GL_TRUE;
                 std::cout << "Down arrow key pressed" << std::endl;
                 break;
             case GLFW_RELEASE:
+                keyStates[key] = false;
                 std::cout << "Down arrow key released" << std::endl;
                 break;
             case GLFW_REPEAT:

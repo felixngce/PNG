@@ -14,6 +14,8 @@ namespace png {
 		struct xformObj {
 			glm::vec4 positionScale;
 			float rotation;
+			float padding[3];         // Add padding to match 16-byte alignment
+
 		};
 		renderingSystemType(factoryType& factoryRf);
 		void init() override;

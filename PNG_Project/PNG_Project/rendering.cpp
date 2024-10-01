@@ -51,14 +51,14 @@ namespace png {
 		double dt = FPSControlType::getInstance().getElapsedTime();
 
 
-		std::vector<xformObj> xFormDataArr;
+		std::vector<xformObj> xFormDataArr{};
 
 		// Input handler for selected entity
 		int key, action;
 		//Scale selectedEntity larger
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_UP)) {
 			//InputHandler::getInstance().key
-			std::cout << "Key: " << InputHandler::getInstance().isKeyPressed(GLFW_KEY_U) << std::endl;
+			std::cout << "Key: UP IS PRESSED"  << std::endl;
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
 			xformData.scale.x += 0.1f * static_cast<float>(dt);
 			xformData.scale.y += 0.1f * static_cast<float>(dt);
@@ -104,12 +104,13 @@ namespace png {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
 				objData.positionScale = glm::vec4(posData.pos.x, posData.pos.y, xformData.scale.x, xformData.scale.y);
 				objData.rotation = xformData.rotation;
+				std::cout<< "For: " << i << " Position: " << posData.pos.x << ", " << posData.pos.y << " Scale: " << xformData.scale.x << ", " << xformData.scale.y << " Rotation: " << xformData.rotation << std::endl;
+
 				xFormDataArr.push_back(objData);
 			
 			}
 		}
 		if (entityCount > 0) {
-
 			glNamedBufferSubData(translationBuffer, 0, xFormDataArr.size() * sizeof(xformObj), xFormDataArr.data());
 			render();
 		}
@@ -147,20 +148,22 @@ namespace png {
 
 	void renderingSystemType::render() {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
 		//Render the rendering system
 		glUseProgram(colShader.id);  // Activate the shader program before rendering
+		// Update the maxInstance uniform every frame
+		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
+		glUniform1i(maxInstanceLocation, entityCount);
 		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			std::cerr << "OpenGL error: " << err << std::endl;
 		}
 
-		// Update the maxInstance uniform every frame
-		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
-		glUniform1i(maxInstanceLocation, entityCount);
+
 		glBindVertexArray(squareMesh.vao);
 		//componentFactory.
 		if (entityCount > 1) {
-			glDrawElementsInstanced(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL, entityCount);
+			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, entityCount);
 			GLenum err;
 			while ((err = glGetError()) != GL_NO_ERROR) {
 				std::cerr << "OpenGL error: " << err << std::endl;
@@ -196,11 +199,11 @@ namespace png {
         squareMesh.idxCount = 6;
 
         glCreateBuffers(1, &squareMesh.vbo);
-        glNamedBufferStorage(squareMesh.vbo, sizeof(glm::vec2) * pos.size() + sizeof(glm::vec3) * clr.size(), nullptr, GL_DYNAMIC_STORAGE_BIT);
+        glNamedBufferStorage(squareMesh.vbo, (sizeof(glm::vec2) * pos.size()) + (sizeof(glm::vec3) * clr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
 
 
-        glNamedBufferSubData(squareMesh.vbo, 0, 4 * sizeof(glm::vec2), pos.data());
-		glNamedBufferSubData(squareMesh.vbo, 4 * sizeof(glm::vec2), clr.size(),clr.data());
+        glNamedBufferSubData(squareMesh.vbo, 0, pos.size() * sizeof(glm::vec2), pos.data());
+		glNamedBufferSubData(squareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec3) * clr.size(),clr.data());
 
 
 		// encapsulate information about contents of VBO and VBO handle
@@ -217,7 +220,7 @@ namespace png {
 		// for vertex color array, we use vertex attribute index 9
 		// and vertex buffer binding point 4
 		glEnableVertexArrayAttrib(squareMesh.vao, 9);
-		glVertexArrayVertexBuffer(squareMesh.vao, 4, squareMesh.vbo, sizeof(glm::vec2) * static_cast<GLsizei>(pos.size()), sizeof(glm::vec3));
+		glVertexArrayVertexBuffer(squareMesh.vao, 4, squareMesh.vbo, sizeof(glm::vec2) * pos.size(), sizeof(glm::vec3));
 		glVertexArrayAttribFormat(squareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
 		glVertexArrayAttribBinding(squareMesh.vao, 9, 4);
 
@@ -286,20 +289,26 @@ namespace png {
 				gl_Position = vec4(0.0);  // Set to a default position
 				return;
 			}
-	        float scale_x = translations[gl_InstanceID].positionScale.z;
-	        float scale_y = translations[gl_InstanceID].positionScale.w;
-	        float pos_x = aVertexPosition.x * scale_x + translations[gl_InstanceID].positionScale.x;
-	        float pos_y = aVertexPosition.y * scale_y + translations[gl_InstanceID].positionScale.y;
+			// Apply scaling to the local vertex position
+			float scale_x = translations[gl_InstanceID].positionScale.z;
+			float scale_y = translations[gl_InstanceID].positionScale.w;
+			vec2 scaledPosition = vec2(aVertexPosition.x * scale_x, aVertexPosition.y * scale_y);
+
+			// Apply rotation around the origin (local center)
 			float rotation = translations[gl_InstanceID].rotation;
 			float c = cos(rotation);
 			float s = sin(rotation);
 			mat2 rot = mat2(c, -s, s, c);
-			vec2 pos = rot * vec2(pos_x, pos_y);
-			pos_x = pos.x;
-			pos_y = pos.y;
-	        gl_Position = vec4(pos_x, pos_y, 0.0, 1.0);
+			vec2 rotatedPosition = rot * scaledPosition;
 
-	        vColor = aVertexColor;
+			// Apply translation to move the object to its final position
+			float pos_x = rotatedPosition.x + translations[gl_InstanceID].positionScale.x;
+			float pos_y = rotatedPosition.y + translations[gl_InstanceID].positionScale.y;
+
+			// Final position in clip space
+			gl_Position = vec4(pos_x, pos_y, 0.0, 1.0);
+
+			vColor = aVertexColor;
         }
     )" };
 
