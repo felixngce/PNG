@@ -98,6 +98,47 @@ public:
     ***************************************************/
     Vector3DType operator/(float scalar) const;
 
+    /*****************************************************
+ * @brief Addition assignment operator
+ *
+ * Adds the components of the other vector to this vector.
+ *
+ * @param other The vector to add.
+ * @return A reference to the updated vector.
+ *****************************************************/
+    Vector3DType& operator+=(const Vector3DType& other);
+
+    /*****************************************************
+     * @brief Subtraction assignment operator
+     *
+     * Subtracts the components of the other vector from this vector.
+     *
+     * @param other The vector to subtract.
+     * @return A reference to the updated vector.
+     *****************************************************/
+    Vector3DType& operator-=(const Vector3DType& other);
+
+    /*****************************************************
+     * @brief Scalar multiplication assignment operator
+     *
+     * Multiplies the components of the vector by the scalar.
+     *
+     * @param scalar The scalar to multiply by.
+     * @return A reference to the updated vector.
+     *****************************************************/
+    Vector3DType& operator*=(float scalar);
+
+    /*****************************************************
+     * @brief Scalar division assignment operator
+     *
+     * Divides the components of the vector by the scalar.
+     *
+     * @param scalar The scalar to divide by.
+     * @return A reference to the updated vector.
+     * @throws std::invalid_argument If scalar is zero.
+     *****************************************************/
+    Vector3DType& operator/=(float scalar);
+
     /***************************************************
      * @brief Equality comparison operator.
      * @param other The vector to compare with.
@@ -383,7 +424,7 @@ public:
      void vector3dTestCases();
 };
 
-
+using Vec3 = Vector3DType;
 
 
 #endif // VECTOR3D_H

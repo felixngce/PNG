@@ -11,6 +11,15 @@
  *************************************************************************************************************/
 class InputHandler {
 public:
+
+    /**********************************************************************************
+     * @brief Named struct to track the key states and value
+     *********************************************************************************/
+    struct KeyState {
+        int value;
+        static bool k_isKeyPressed;  // Static member to track key press status
+    };
+
     /*********************************************************************************
      * @brief Constructor to initialize the InputHandler with the GLFW window.
      * @param window Pointer to the GLFW window.
@@ -26,7 +35,7 @@ public:
      * @param action The type of key action (GLFW_PRESS, GLFW_RELEASE, GLFW_REPEAT).
      * @param mods Modifier keys that were held during the key press (Shift, Control, Alt).
      *********************************************************************************/
-    static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
+    static void keyCallback(GLFWwindow* window, int keys, int scancode, int action, int mods);
     
     /**********************************************************************************
      * @brief Static callback function to handle mouse button events.
@@ -81,8 +90,37 @@ public:
      *
      * @return True if the left mouse button is pressed, false otherwise.
      *********************************************************************************/
-    static bool isMouseLeftButtonPressed();
-    static bool m_isLeftButtonPressed; // To track the left mouse button state
+     bool isMouseLeftButtonPressed();
+
+     /**********************************************************************************
+     * @brief Checks whether the right mouse button is currently pressed.
+     *
+     * This static function returns the current state of the right mouse button
+     * (pressed or not). The state is updated in the mouse button callback.
+     *
+     * @return True if the right mouse button is pressed, false otherwise.
+     *********************************************************************************/
+     bool isMouseRightButtonPressed();
+
+     /**********************************************************************************
+    * @brief Checks whether the middle mouse button is currently pressed.
+    *
+    * This static function returns the current state of the middle mouse button
+    * (pressed or not). The state is updated in the mouse button callback.
+    *
+    * @return True if the middke mouse button is pressed, false otherwise.
+    *********************************************************************************/
+     bool isMouseMiddleButtonPressed();
+
+     /**********************************************************************************
+       * @brief Checks whether the keys is currently pressed.
+       *
+       * This static function returns the current state of the key
+       * (pressed or not). The state is updated in the mouse button callback.
+       *
+       * @return True if the key is pressed, false otherwise.
+       *********************************************************************************/
+     bool isKeyPressed(int key);
 
 
 private:
@@ -91,7 +129,12 @@ private:
     static double m_mouseX, m_mouseY;   // The current X / Y position of the mouse cursor in the window.
     static double m_scrollXOffset, m_scrollYOffset;   // The most recent horizontal / vertical scroll offset.
     
-    //static bool m_isLeftButtonPressed; // To track the left mouse button state
+    static bool m_isLeftButtonPressed; // To track the left mouse button state
+    static bool m_isRightButtonPressed; // To track the right mouse button state
+    static bool m_isMiddleButtonPressed; // To track the right mouse button state
+
+
+
 };
 
 #endif // INPUT_HANDLER_HPP

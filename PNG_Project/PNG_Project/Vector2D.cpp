@@ -36,20 +36,23 @@ void Vector2DType::setY(float newY) {
 
 //////////////// OPERATORS //////////////////
 // Addition operator
-
 Vector2DType Vector2DType::operator+(const Vector2DType& v) const {
-    return Vector2DType(x + v.x, y + v.y);
+    return Vector2DType(getX() + v.getX(), getY() + v.getY());
 }
 
 // Subtraction operator
 Vector2DType Vector2DType::operator-(const Vector2DType& v) const {
-    return Vector2DType(x - v.x, y - v.y);
+    return Vector2DType(getX() - v.getX(), getY() - v.getY());
 }
 
+// Negate operator (unary minus)
+Vector2DType Vector2DType::operator-() const {
+    return Vector2DType(-getX(), -getY());
+}
 
 // Scalar Multiplication
 Vector2DType Vector2DType::operator*(float scalar) const {
-    return Vector2DType(x * scalar, y * scalar);
+    return Vector2DType(getX() * scalar, getY() * scalar);
 }
 
 //Division Multiplication
@@ -57,12 +60,43 @@ Vector2DType Vector2DType::operator/(float scalar) const {
     if (scalar == 0) {
         throw std::runtime_error("Division by zero is not allowed.");
     }
-    return Vector2DType(x / scalar, y / scalar);
+    return Vector2DType(getX() / scalar, getY() / scalar);
+}
+
+// Addition assignment 
+Vector2DType& Vector2DType::operator+=(const Vector2DType& v) {
+    setX(getX() + v.getX());
+    setY(getY() + v.getY());
+    return *this;
+}
+
+// Subtraction assignment 
+Vector2DType& Vector2DType::operator-=(const Vector2DType& v) {
+    setX(getX() - v.getX());
+    setY(getY() - v.getY());
+    return *this;
+}
+
+// Scalar multiplication assignment 
+Vector2DType& Vector2DType::operator*=(float scalar) {
+    setX(getX() * scalar);
+    setY(getY() * scalar);
+    return *this;
+}
+
+// Scalar division assignment 
+Vector2DType& Vector2DType::operator/=(float scalar) {
+    if (scalar == 0) {
+        throw std::runtime_error("Division by zero is not allowed.");
+    }
+    setX(getX() / scalar);
+    setY(getY() / scalar);
+    return *this;
 }
 
 //Equal Equal Boolean
 bool Vector2DType::operator==(const Vector2DType& other) const {
-    return x == other.x && y == other.y;
+    return getX() == other.getX() && getY() == other.getY();
 }
 
 //Not Equal Boolean
@@ -76,7 +110,7 @@ bool Vector2DType::operator!=(const Vector2DType& other) const {
 // Magnitude (length of the vector)
 float Vector2DType::magnitude() const {
     // Use getX() and getY() to access x and y
-    return std::sqrt(x * x + y * y);
+    return std::sqrt(getX() * getX() + getY() * getY());
 }
 
 // Normalize the vector (unit vector)
@@ -85,8 +119,8 @@ Vector2DType Vector2DType::normalize(const Vector2DType& v) {
     if (mag == 0) {
         throw std::runtime_error("Cannot normalize a zero vector");
     }
-    // Use getX() and getY() to access x and y
-    return Vector2DType(v.x / mag, v.y / mag);
+
+    return Vector2DType(v.getX() / mag, v.getY() / mag);
 }
 
 // Normal vector (perpendicular vector)
@@ -94,7 +128,7 @@ Vector2DType Vector2DType::normalize(const Vector2DType& v) {
 // normal vector = (-y,x)
 Vector2DType Vector2DType::normalVector() const {
     // Use getX() and getY() to access x and y
-    return Vector2DType(-y, x); // Rotates the vector by 90 degrees
+    return Vector2DType(-getY(), getX());  // Rotates the vector by 90 degrees
 }
 
 // Form the vector from two points
@@ -106,30 +140,30 @@ Vector2DType Vector2DType::formVector(const Vector2DType& lineStart, const Vecto
 // Find the midpoint of the vector
 Vector2DType Vector2DType::midPoint(const Vector2DType& lineStart, const Vector2DType& lineEnd) {
     // Use getX() and getY() to access x and y
-    return Vector2DType((lineStart.x + lineEnd.x) / 2,
-        (lineStart.y + lineEnd.y) / 2);
+    return Vector2DType((lineStart.getX() + lineEnd.getX()) / 2,
+        (lineStart.getY() + lineEnd.getY()) / 2);
 }
 
 // Dot Product of two vectors
 float Vector2DType::dotProduct(const Vector2DType& lineStart, const Vector2DType& lineEnd) {
     // Use getX() and getY() to access x and y
-    return (lineStart.x * lineEnd.x) + (lineStart.y * lineEnd.y);
+    return (lineStart.getX() * lineEnd.getX()) + (lineStart.getY() * lineEnd.getY());
 }
 
 // Gradient of the line 
 float Vector2DType::gradientOfLine(const Vector2DType& point1, const Vector2DType& point2) {
     // Use getX() and getY() to access x and y
-    if (point2.x == point1.x) {
+    if (point2.getX() == point1.getX()) {
         throw std::runtime_error("Line is vertical, no gradient.");
     }
 
-    if (point2.y == point1.y) {
+    if (point2.getY() == point1.getY()) {
         std::cout << "Line is horizontal, gradient = 0." << std::endl;
         return 0.0f; // Explicitly return 0 for a horizontal line
     }
 
     // Calculate the gradient
-    return (point2.y - point1.y) / (point2.x - point1.x);
+    return (point2.getY() - point1.getY()) / (point2.getX() - point1.getX());
 }
 
 bool Vector2DType::areParallel(const Vector2DType& line1Start, const Vector2DType& line1End,
@@ -211,8 +245,8 @@ float Vector2DType::angle_DegtoRad(const float angleDeg) {
 // Compute distance between two points
 float Vector2DType::distance_PointToPoint(const Vector2DType& point1, const Vector2DType& point2) {
     return std::sqrt(
-        std::pow(point2.x - point1.x, 2.0f) +
-        std::pow(point2.y - point1.y, 2.0f)
+        std::pow(point2.getX() - point1.getX(), 2.0f) +
+        std::pow(point2.getY() - point1.getY(), 2.0f)
     );
 }
 
@@ -222,8 +256,8 @@ float Vector2DType::distance_PointToLine(const Vector2DType& point, const Vector
     Vector2DType projectedPoint = orthogonalProjection_PointToLine(point, lineStart, lineEnd);
 
     // Check if the projected point is within the line segment
-    if ((projectedPoint.x >= std::min(lineStart.x, lineEnd.x) && projectedPoint.x <= std::max(lineStart.x, lineEnd.x)) &&
-        (projectedPoint.y >= std::min(lineStart.y, lineEnd.y) && projectedPoint.y <= std::max(lineStart.y, lineEnd.y))) {
+    if ((projectedPoint.getX() >= std::min(lineStart.getX(), lineEnd.getX()) && projectedPoint.getX() <= std::max(lineStart.getX(), lineEnd.getX())) &&
+        (projectedPoint.getY() >= std::min(lineStart.getY(), lineEnd.getY()) && projectedPoint.getY() <= std::max(lineStart.getY(), lineEnd.getY()))) {
         return distance_PointToPoint(point, projectedPoint); // Return distance to the projected point
     }
     else {
@@ -277,8 +311,8 @@ Vector2DType Vector2DType::reflection_PointToLine(const Vector2DType& point, con
     Vector2DType projection = orthogonalProjection_PointToLine(point, lineStart, lineEnd);
 
     // Calculate the reflected point using getters and setters
-    float reflectedX = point.x + 2 * (projection.x - point.x);
-    float reflectedY = point.y + 2 * (projection.y - point.y);
+    float reflectedX = point.getX() + 2 * (projection.getX() - point.getX());
+    float reflectedY = point.getY() + 2 * (projection.getY() - point.getY());
 
     // Return the reflected point as a new Vector2DType object
     return Vector2DType(reflectedX, reflectedY);

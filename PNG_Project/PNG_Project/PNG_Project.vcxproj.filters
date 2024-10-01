@@ -158,6 +158,9 @@
     <ClCompile Include="Vector2D.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
+    <ClInclude Include="Vector3D.h">
+      <Filter>Maths</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -236,7 +239,6 @@
     </ClInclude>
     <ClInclude Include="Drawing.h" />
     <ClInclude Include="InputHandler.h" />
-    <ClInclude Include="Vector3D.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
