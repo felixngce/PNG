@@ -20,7 +20,7 @@ namespace png {
 		
 	};
 
-    //void SnapToGrid(float& x, float& y);
+    void SnapToGrid(float& x, float& y);
 
     void SnapToCell(float* coordinate);
 
@@ -30,7 +30,9 @@ namespace png {
 
     void testPhysics();
 
+	float CalculateDistance(float x1, float y1, float x2, float y2);
 
+	void SnapToNearestCell(float* posX, float* posY);
     /*
    
     */
