@@ -17,6 +17,8 @@ bool InputHandler::m_isMiddleButtonPressed = false;
 bool InputHandler::KeyState::k_isKeyPressed = false;
 // store temp value of states of if the key is pressed
 bool isKeyPressedTemp = false;
+int keyValueTemp = 0;
+
 
 // Constructor
 InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
@@ -39,6 +41,9 @@ InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
 
 // Static key callback function
 void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int action, int mods) {
+    (void)mods;
+    (void)scancode;
+    (void)window;
     //std::vector<std::string> pngDebug::myInitOutput::initString;  // Attribute (vector of strings variable)
     pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
     KeyState key{ 0 };
@@ -51,6 +56,7 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
         switch (action) {
         case GLFW_PRESS:
             key.k_isKeyPressed = true;
+            keyValueTemp = key.value;
             isKeyPressedTemp = key.k_isKeyPressed;
             //std::cout << "Key pressed: " << static_cast<char>(key) << std::endl;
             output = "Key pressed: " + static_cast<char>(key.value);
@@ -62,6 +68,7 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
 
         case GLFW_RELEASE:
             key.k_isKeyPressed = false;
+            keyValueTemp = key.value;
             isKeyPressedTemp = key.k_isKeyPressed;
             // If key is released, print its character value
             //std::cout << "Key released: " << static_cast<char>(key) << std::endl;
@@ -98,6 +105,7 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             switch (action) {
             case GLFW_PRESS:
                 key.k_isKeyPressed = true;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
 
                 //std::cout << "Escape key pressed" << std::endl;
@@ -106,6 +114,7 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
                 break;
             case GLFW_RELEASE:
                 key.k_isKeyPressed = false;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 //std::cout << "Escape key released" << std::endl;
                 output = "Escape key released";
@@ -124,6 +133,7 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             switch (action) {
             case GLFW_PRESS:
                 key.k_isKeyPressed = true;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
     
                 output = "Enter key pressed";
@@ -132,6 +142,7 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             case GLFW_RELEASE:
                 //std::cout << "Enter key released" << std::endl;
                 key.k_isKeyPressed = false;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Enter key released";
                 debug.addOutput(output);
@@ -150,12 +161,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             switch (action) {
             case GLFW_PRESS:
                 key.k_isKeyPressed = true;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Space key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
                 key.k_isKeyPressed = false;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Space key pressed";
                 debug.addOutput(output);
@@ -174,12 +187,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             switch (action) {
             case GLFW_PRESS:
                 key.k_isKeyPressed = true;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Right arrow key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
                 key.k_isKeyPressed = false;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Right arrow key released";
                 debug.addOutput(output);
@@ -197,12 +212,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             case GLFW_PRESS:
                 //std::cout << "Left arrow key pressed" << std::endl;
                 key.k_isKeyPressed = true;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Left arrow key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
                 key.k_isKeyPressed = false;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Left arrow key released";
                 debug.addOutput(output);
@@ -222,12 +239,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             switch (action) {
             case GLFW_PRESS:
                 key.k_isKeyPressed = true;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Up arrow key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
                 key.k_isKeyPressed = false;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 //std::cout << "Up arrow key released" << std::endl;
                 output = "Up arrow key released";
@@ -245,12 +264,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             switch (action) {
             case GLFW_PRESS:
                 key.k_isKeyPressed = true;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Down arrow key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
                 key.k_isKeyPressed = false;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Down arrow key released";
                 debug.addOutput(output);
@@ -268,12 +289,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             switch (action) {
             case GLFW_PRESS:
                 key.k_isKeyPressed = true;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Shift key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
                 key.k_isKeyPressed = false;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Shift arrow key released";
                 debug.addOutput(output);
@@ -291,12 +314,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             switch (action) {
             case GLFW_PRESS:
                 key.k_isKeyPressed = true;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Control key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
                 key.k_isKeyPressed = false;
+                keyValueTemp = key.value;
                 isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Control arrow key released";
                 debug.addOutput(output);
@@ -314,12 +339,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             switch (action) {
                 case GLFW_PRESS:
                     key.k_isKeyPressed = true;
+                    keyValueTemp = key.value;
                     isKeyPressedTemp = key.k_isKeyPressed;
                     output = "Alt key pressed";
                     debug.addOutput(output);
                     break;
                 case GLFW_RELEASE:
                     key.k_isKeyPressed = false;
+                    keyValueTemp = key.value;
                     isKeyPressedTemp = key.k_isKeyPressed;
                     output = "Alt arrow key released";
                     debug.addOutput(output);
@@ -346,6 +373,8 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
 
 // Static mouse button callback function
 void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
+    (void)window;
+    (void)mods;
     // Switch based on the action (either GLFW_PRESS or GLFW_RELEASE)
     pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
     std::string output;
@@ -422,6 +451,7 @@ void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int actio
 
 // Static scroll callback function
 void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
+    (void)window;
     // Handle horizontal scroll (xoffset)
     pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
     std::string output;
@@ -445,12 +475,13 @@ void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yof
 
 // Static cursor position callback function
 void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, double ypos) {
+    (void)window;
     pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
     std::string output;
     // Print or handle the current mouse cursor position
     //std::cout << "Cursor position: (" << xpos << ", " << ypos << ")" << std::endl;
-    output = "Cursor position: (";  
-    output += std::to_string(xpos)+ "," + std::to_string(xpos) + ")";
+    output = "Cursor position: (";
+    output += std::to_string(xpos)+ "," + std::to_string(ypos) + ")";
     debug.addOutput(output);
     m_mouseX = xpos;
     m_mouseY = ypos;
@@ -490,6 +521,9 @@ bool InputHandler::isMouseMiddleButtonPressed() {
 
 // Function to check if the keybutton is pressed
 bool InputHandler::isKeyPressed(int key) {
-    return isKeyPressedTemp;
+    if ((keyValueTemp == key) && (isKeyPressedTemp==true)) {
+        return true;
+    }
+    return false;
 }
 
