@@ -79,6 +79,41 @@ Vector3DType Vector3DType::operator/(float scalar) const {
         this->getZ() / scalar);
 }
 
+//Addition assignment operator
+Vector3DType& Vector3DType::operator+=(const Vector3DType& other) {
+    this->setX(this->getX() + other.getX());
+    this->setY(this->getY() + other.getY());
+    this->setZ(this->getZ() + other.getZ());
+    return *this;
+}
+
+//Subtraction assignment operator
+Vector3DType& Vector3DType::operator-=(const Vector3DType& other) {
+    this->setX(this->getX() - other.getX());
+    this->setY(this->getY() - other.getY());
+    this->setZ(this->getZ() - other.getZ());
+    return *this;
+}
+
+// Scalar multiplication assignment operator
+Vector3DType& Vector3DType::operator*=(float scalar) {
+    this->setX(this->getX() * scalar);
+    this->setY(this->getY() * scalar);
+    this->setZ(this->getZ() * scalar);
+    return *this;
+}
+
+//Scalar division assignment operator
+Vector3DType& Vector3DType::operator/=(float scalar) {
+    if (scalar == 0.0f) {
+        throw std::invalid_argument("Math Error, division by zero.");
+    }
+    this->setX(this->getX() / scalar);
+    this->setY(this->getY() / scalar);
+    this->setZ(this->getZ() / scalar);
+    return *this;
+}
+
 //Equal Equal Boolean
 bool Vector3DType::operator==(const Vector3DType& other) const {
     return ((this->getX() == other.getX()) &&
