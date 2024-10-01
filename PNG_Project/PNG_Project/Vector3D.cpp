@@ -656,7 +656,7 @@ void Vector3DType::vector3dTestCases() {
     Vector3DType planeNormal2(1.0f, 0.0f, 0.0f); // Normal for second plane
     float angleBetweenPlanes = Vector3DType::angle_BetweenPlanes(planeNormal1, planeNormal2);
     std::cout << "Angle between planes: " << angleBetweenPlanes << " radians\n"; // Expected: 90 degrees (π/2 radians)
-    std::cout << "\n---- End of testing for Vector2D ----\n\n";
+    std::cout << "\n---- End of testing for Vector3D ----\n\n";
 }
 
 
