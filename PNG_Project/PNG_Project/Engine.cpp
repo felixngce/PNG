@@ -45,14 +45,12 @@ namespace png {
 		/*************/
 		/* Create object for math matrix and testing */
 		Matrix3x3 matrix3x3;
-		matrix3x3.TestMyMath();
+		matrix3x3.TestMyMath();		
+		MatrixTests = matrix3x3.TestMyMath();
 
 		/* Create object for math vector2d testing */
 		Vector2DType vector2d;
 		vector2d.vectorTestCases();
-		
-
-		MatrixTests = matrix3x3.TestMyMath();
 
 		/*************/
 		/*gui::end();
@@ -103,7 +101,7 @@ namespace png {
 		static double totalElapsed = 0;
 		totalElapsed += deltaTime * 1000;
 		
-/*
+
 
 		std::string fps{ "Average FPS: " };
 		fps += std::to_string(1 / deltaTime);
@@ -163,8 +161,8 @@ namespace png {
 		//componentFactory.serializeEntity(a);
 		//componentFactory.serializeEntity(b);
 
-		quit();
-*/
+		//quit();
+
 		//quit();
 
 
