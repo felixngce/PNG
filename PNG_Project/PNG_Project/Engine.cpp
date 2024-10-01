@@ -52,8 +52,10 @@ namespace png {
 		Matrix3x3 matrix3x3;
 		matrix3x3.TestMyMath();
 
+		/* Create object for math vector2d testing */
+		Vector2DType vector2d;
+		vector2d.vectorTestCases();
 		
-
 		
 		componentFactory.factoryInit();
 		running = true;
@@ -76,7 +78,7 @@ namespace png {
 		//physicSys.update();
 
 		
-
+/*
 		/////////////////Test////////////////////
 		entityType a{};
 		entityType b{};
@@ -113,7 +115,7 @@ namespace png {
 		//componentFactory.serializeEntity(b);
 
 		quit();
-
+*/
 		//////////////////////////////////////////////////
 
 		//ImGui::Begin("ImGui Debugging Window");

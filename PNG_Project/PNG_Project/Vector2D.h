@@ -117,6 +117,8 @@ public:
      // Orthogonal reflection of point to line
      Vector2DType reflection_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd);
 
+     ///////////////// TEST CASES /////////////////
+     void vectorTestCases(); // Testing purpose
 
 };
 
