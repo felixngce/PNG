@@ -68,12 +68,12 @@ namespace png {
 			(normalizedX < (blueSquarePos.getX() + (blueSquareScale.getX() / 2))) &&
 			(normalizedY > (blueSquarePos.getY() - (blueSquareScale.getY() / 2))) &&
 			(normalizedY < (blueSquarePos.getY() + (blueSquareScale.getY() / 2)))) {
-			std::cout << "testing mouse to object collision" << std::endl;
+			//std::cout << "testing mouse to object collision" << std::endl;
 
 			// Check if the left mouse button is pressed
 			if (InputHandler::isMouseLeftButtonPressed()) {
 				isDragging = true;
-				std::cout << "testing is left button click" << std::endl;
+				//std::cout << "testing is left button click" << std::endl;
 			}
 		}
 		
