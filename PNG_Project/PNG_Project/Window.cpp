@@ -7,10 +7,10 @@ GLint GLHelper::height;
 std::string GLHelper::title;
 GLFWwindow* GLHelper::ptr_window;
 
-bool GLHelper::init(GLint width, GLint height, std::string title) {
-	GLHelper::width = width;
-	GLHelper::height = height;
-	GLHelper::title = title;
+bool GLHelper::init(GLint w, GLint h, std::string t) {
+	GLHelper::width = w;
+	GLHelper::height = h;
+	GLHelper::title = t;
 
 	// Part 1
 	if (!glfwInit()) {

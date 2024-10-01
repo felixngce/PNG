@@ -27,6 +27,10 @@ int r = 255;
 int g = 0;
 int blue = 255;
 std::string MatrixTests;
+static int frameCount = 0;
+static double totalDeltaTime = 0;
+static double FPS = 0;
+static double totalElapsed = 0;
 
 namespace png {
 
@@ -115,16 +119,22 @@ namespace png {
 		*/
 		png::FPSControlType& fpsControl = FPSControlType::getInstance();
 		double deltaTime = fpsControl.getElapsedTime(); 
-		static double totalElapsed = 0;
-		totalElapsed += deltaTime * 1000;
 		
-
+		totalElapsed += deltaTime; //Counter to clear the cmd
+		totalDeltaTime += deltaTime; //Counter for FPS. Time is reset everytime after 0.01
 
 		std::string fps{ "Average FPS: " };
-		fps += std::to_string(1 / deltaTime);
+		frameCount++;
+
+		if (totalDeltaTime > 0.01) {
+			FPS = frameCount / totalDeltaTime;
+			totalDeltaTime = 0;
+			frameCount = 0;
+		}
+
+		fps += std::to_string(FPS);
 		fps += " fps\n";
 		pngDebug::output(fps, 255, 255, 255);
-		//std::cout << MatrixTests;
 
 		std::string str = "Debugging output: ";
 		pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
@@ -224,8 +234,8 @@ namespace png {
 		*/
 		
 		pngDebug::testAssert();
-		if (totalElapsed > debug.timeToClear) {
-			debug.clearOutput();
+		if (debug.getStrings().size() != 0 && totalElapsed > debug.timeToClear) {
+			debug.deleteOutput(0);
 			totalElapsed = 0;
 		}
 
@@ -294,6 +304,7 @@ namespace png {
 	double FPSControlType::getCurrentTime() {
 		return glfwGetTime();
 	}
+
 
 	
 

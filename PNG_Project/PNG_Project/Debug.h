@@ -20,7 +20,7 @@ namespace pngDebug {
 		void clearOutput();
 		static InitOutput& getOutput() { static InitOutput output; return output; }
 		std::vector<std::string> getStrings() { return initStrings; }
-		const double timeToClear = 5; //clear the previous output after 5 seconds
+		const double timeToClear = 0.001; //clear the previous output after 5 seconds
 
 	private:
 		InitOutput() = default;

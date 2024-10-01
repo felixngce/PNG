@@ -26,7 +26,8 @@ int main() {
 
         if (!coreEngine.init()) {
             //Debug for fail init
-            std::cout << "init fail" << std::endl;
+            //std::cout << "init fail" << std::endl;
+            throw("Core Engine: init fail");
         }
         /* Loop until the user closes the window */
         while (coreEngine.engineRunning())
