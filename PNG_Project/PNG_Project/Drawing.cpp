@@ -256,7 +256,7 @@ void png::Renderer::DrawSquare(Vec2 pos, float rot, Vec2 scale, float r, float g
 			1.0f, 0.0f, 0.0f, 0.0f,
 			0.0f, 1.0f, 0.0f, 0.0f,
 			0.0f, 0.0f, 1.0f, 0.0f,
-			pos.x, pos.y, 0.0f, 1.0f
+			pos.getX(), pos.getY(), 0.0f, 1.0f
 		};
 
 		float const sin{ std::sinf(rot) };
@@ -269,8 +269,8 @@ void png::Renderer::DrawSquare(Vec2 pos, float rot, Vec2 scale, float r, float g
 		};
 
 		glm::mat4 scaling{
-			scale.x, 0.0f, 0.0f, 0.0f,
-			0.0f, scale.y, 0.0f, 0.0f,
+			scale.getX(), 0.0f, 0.0f, 0.0f,
+			0.0f, scale.getY(), 0.0f, 0.0f,
 			0.0f, 0.0f, 1.0f, 0.0f,
 			0.0f, 0.0f, 0.0f, 1.0f
 		};
@@ -308,12 +308,12 @@ void png::Renderer::DrawCircle(Vec2 pos, Vec2 scale, float r, float g, float b)
 			1.0f, 0.0f, 0.0f, 0.0f,
 			0.0f, 1.0f, 0.0f, 0.0f,
 			0.0f, 0.0f, 1.0f, 0.0f,
-			pos.x, pos.y, 0.0f, 1.0f
+			pos.getX(), pos.getY(), 0.0f, 1.0f
 		};
 
 		glm::mat4 scaling{
-			scale.x, 0.0f, 0.0f, 0.0f,
-			0.0f, scale.y, 0.0f, 0.0f,
+			scale.getX(), 0.0f, 0.0f, 0.0f,
+			0.0f, scale.getY(), 0.0f, 0.0f,
 			0.0f, 0.0f, 1.0f, 0.0f,
 			0.0f, 0.0f, 0.0f, 1.0f
 		};
