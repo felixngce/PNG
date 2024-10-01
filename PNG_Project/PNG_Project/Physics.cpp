@@ -195,6 +195,5 @@ namespace png {
 		return false; // Not colliding with any grey square
 		
 	}
-
 } // end png
 
