@@ -202,7 +202,7 @@ namespace png {
 		signatureType renderSignature = systemManagerType::getInstance().getSignature(systemIDType::renderingSysID);
 		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 
-
+		std::cout << "Entities Arr: " << entitiesArr.size() << std::endl;
 		if (ImGui::Button("Add Game Object")) {
 			componentFactory.addSquareEntity();
 
@@ -221,7 +221,7 @@ namespace png {
 						selectedEntity = entitiesArr[index - 1];
 					}
 					else {
-						selectedEntity = -1;
+						selectedEntity = NULL;
 					}
 
 					entitiesArr.erase(it);

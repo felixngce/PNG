@@ -57,6 +57,10 @@ bool InputHandler::isKeyPressed(int key)const {
     return false;
 }
 
+void InputHandler::setKeyPressed(int key, bool toSet) {
+    keyStates[key] = toSet;
+}
+
 // Static key callback function
 void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods) {
     // Check if the key is a printable character (between space and grave accent)

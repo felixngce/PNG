@@ -22,6 +22,7 @@ namespace png {
 		void update() override;
 		void terminate() override;
 		void render();
+		void spawn2500Entities();
 
 		void createSquareMesh();
 		void setupShader();
@@ -33,7 +34,7 @@ namespace png {
 		textureType texture;
 		size_t entityCount;
 
-		GLsizeiptr translationBufferSize = 100 * sizeof(xformObj);
+		GLsizeiptr translationBufferSize = 2550 * sizeof(xformObj);
 		GLuint translationBuffer = 0;
 
 

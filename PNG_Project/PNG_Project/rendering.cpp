@@ -16,13 +16,16 @@ applications.
 
 #include <array>         // For std::array
 
+#include "Maths.h"
+
 namespace png {
 	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf } {
 		//set the signature
 		//setSignature(componentIDType::kTexture);
 		setSignature(componentIDType::kColor);
-		setSignature(componentIDType::kXForm);
 		setSignature(componentIDType::kPosition);
+		setSignature(componentIDType::kXForm);
+
 	}
 
 
@@ -60,8 +63,8 @@ namespace png {
 			//InputHandler::getInstance().key
 			std::cout << "Key: UP IS PRESSED"  << std::endl;
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.scale.x += 0.1f * static_cast<float>(dt);
-			xformData.scale.y += 0.1f * static_cast<float>(dt);
+			xformData.scale.x += 1.f * static_cast<float>(dt);
+			xformData.scale.y += 1.f * static_cast<float>(dt);
 			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 		}
 		//Scale selectedEntity smaller
@@ -77,7 +80,7 @@ namespace png {
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_LEFT)) {
 			std::cout << "Key: ";
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.rotation += M_PI * static_cast<float>(dt);
+			xformData.rotation += static_cast<float>(2 * M_PI * dt);
 			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 
 		}
@@ -85,9 +88,14 @@ namespace png {
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_RIGHT)) {
 			std::cout << "Key: ";
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.rotation -= M_PI * static_cast<float>(dt);
+			xformData.rotation -= static_cast<float>(2 * M_PI * dt);
 			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 		}
+		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_S)) {
+			spawn2500Entities();
+			InputHandler::getInstance(). setKeyPressed(GLFW_KEY_S, false);
+		}
+
 
 
 
@@ -104,7 +112,6 @@ namespace png {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
 				objData.positionScale = glm::vec4(posData.pos.x, posData.pos.y, xformData.scale.x, xformData.scale.y);
 				objData.rotation = xformData.rotation;
-				std::cout<< "For: " << i << " Position: " << posData.pos.x << ", " << posData.pos.y << " Scale: " << xformData.scale.x << ", " << xformData.scale.y << " Rotation: " << xformData.rotation << std::endl;
 
 				xFormDataArr.push_back(objData);
 			
@@ -116,6 +123,50 @@ namespace png {
 		}
 
 
+	}
+
+	void renderingSystemType::spawn2500Entities() {
+		static bool entitiesSpawned = false;
+		if (!entitiesSpawned) {
+			for (int i = 0; i < 2500; i++) {
+				entityType sqrEntityId{};
+				sqrEntityId = componentFactory.addEntity();
+
+				//Randomly generate pos for square	
+				// 
+
+				float posX = getRandomFloat(-0.95f, 0.95f);
+				float posY = getRandomFloat(-0.95f, 0.95f);
+
+
+				Vec2 posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+				positionComponentType pos{ posVec };
+				componentFactory.setComponent<positionComponentType>(sqrEntityId, pos);
+				//Color component
+				colorComponentType color{ 1.0f, 0.0f, 0.0f, 1.0f };
+				componentFactory.setComponent<colorComponentType>(sqrEntityId, color);
+
+				//velocityComponentType velocity{ Vec2{0.0f, 0.0f} };
+				//setComponent<velocityComponentType>(sqrEntityId, velocity);
+
+				//xform component
+				Vec2 scaleVec{ 0.1f, 0.1f };
+				float rotation = 0.0f;
+				xformComponentType xform{ scaleVec,rotation };
+				componentFactory.setComponent<xformComponentType>(sqrEntityId, xform);
+			}
+			entitiesSpawned = true;
+		}
+		else {
+			int maxEntity = componentFactory.getMaxEntity();
+			for (int i = 0; i < maxEntity; i++) {
+				if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+					componentFactory.removeEntity(i);
+					
+				}
+			}
+			entitiesSpawned = false;
+		}
 	}
 
 	void renderingSystemType::terminate() {

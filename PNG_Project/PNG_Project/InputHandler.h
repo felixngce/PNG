@@ -81,6 +81,8 @@ public:
 
     bool isKeyPressed(int key)const;
 
+	void setKeyPressed(int key, bool isPressed);
+
 private:
 
 
