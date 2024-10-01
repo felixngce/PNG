@@ -52,8 +52,9 @@ namespace pngDebug {
 		- To print out necessary data
 		- To smoothly exit the program should there be an error	
 		- Consider using assert... Program dont need to exit smoothly, but needs to end
+		//void testAssert(...); To do function
+
 	*/
-	void testAssert(...);
 	void output(const char* string, int r = 255, int g=255, int b = 255);
 	void output(std::string string, int integerInput = INT_MIN, int r = 255, int g =255, int b = 255);
 	void catching();

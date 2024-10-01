@@ -229,7 +229,6 @@ namespace png {
 		/* End of ImGui code chunk*/
 
 		/* ImGui Mouse Cursor Output Delete */
-		pngDebug::testAssert();
 		if (debug.getStrings().size() != 0 && totalElapsed > debug.timeToClear) {
 			debug.deleteOutput(0);
 			totalElapsed = 0;

@@ -43,14 +43,16 @@ prior written consent of DigiPen Institute of Technology is prohibited
 4. Consider how to make functions more multi-use
 5. Making a class for the datatype initStrings containing more than just that.
 6. An overload function [] to access initStrings.
+7. To do: pngDebug::testAssert(); //Testing For Any Errors eg. Engine not started etc within a function
+
 
 /* Test Assert within pngDebug */
 
 void pngDebug::InitOutput::addOutput(std::string s) {
     initStrings.push_back(s);
 }
-void pngDebug::InitOutput::addOutput(std::vector<std::string> initStrings) {
-    for (std::string s : initStrings) {
+void pngDebug::InitOutput::addOutput(std::vector<std::string> initString) {
+    for (std::string s : initString) {
         initStrings.push_back(s);
     }
 }
@@ -65,12 +67,6 @@ void pngDebug::InitOutput::deleteOutput(unsigned int i) {
     else {
         throw std::out_of_range("Deletion from ImGui Init out of range");
     }
-}
-
-
-void pngDebug::testAssert(...) {
-	assert( 1 == 1); //System Start
-	assert((void("void helps to avoid 'unused value' warning"), 2 * 2 == 4)); //A lil confused on the void, testing
 }
 
 //Overloaded function output, taking in string and const char*
@@ -184,4 +180,11 @@ void pngDebug::catching(){
         MyLogger.close();
     }
 }
+
+
+//void pngDebug::testAssert(...) { //To do function
+//	assert( 1 == 1); //System Start
+//	assert((void("void helps to avoid 'unused value' warning"), 2 * 2 == 4)); //A lil confused on the void, testing
+//}
+
 #endif

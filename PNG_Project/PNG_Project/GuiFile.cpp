@@ -18,8 +18,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #pragma once
 
 /* Include headers */
-
-//#include "Debug.h"
 #include "GuiFile.h"
 /* Assertion Code */
 // uncomment to disable assert()
