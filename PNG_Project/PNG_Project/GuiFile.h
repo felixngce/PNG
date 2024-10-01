@@ -1,8 +1,24 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file GuiFile.h
+\author Soo En Serene, s.enserene, 2301500
+\par s.enserene@digipen.edu
+\date Sept 21, 2024
+\brief This contains declarations of functions utilising ImGui
+for Init, Render and such. More functions are to be implemented
+as more ImGui functions are being used.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 #pragma once
 
 /* Include headers */
 
-//#include "Debug.h"
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"

@@ -117,6 +117,7 @@ namespace png {
 		ssdf += "\n";
 		pngDebug::output(ssdf, r, g, blue);
 		*/
+		/////////////////////////// FPS //////////////////////////////
 		png::FPSControlType& fpsControl = FPSControlType::getInstance();
 		double deltaTime = fpsControl.getElapsedTime(); 
 		
@@ -145,6 +146,7 @@ namespace png {
 			//str += "\n";
 		}
 		pngDebug::output(str, r, 100, 0);
+		/////////////////////////// FPS DEBUG END //////////////////////////////
 
 		/////////////////Test////////////////////
 		/*entityType a{};
@@ -208,15 +210,11 @@ namespace png {
 
 
 
-		/* Random ImGui code here -
-		To create a new window and output text
-		//Will test out shifting this part to Debug
-		*/
-/*
+
+		/*
 		volumeComponentType volume{ 0.5 };
 		HUDSystem* hudSys = new HUDSystem();
 		hudSys->RenderUI(volume);
-
 		*/
 		
 
@@ -228,11 +226,9 @@ namespace png {
 		ImGui::ColorPicker3("Pick Color", bg);
 		gui::end();
 		gui::render();
+		/* End of ImGui code chunk*/
 
-		/* End of Random ImGui code chunk*/
-		/* Random Call debug code here;
-		*/
-		
+		/* ImGui Mouse Cursor Output Delete */
 		pngDebug::testAssert();
 		if (debug.getStrings().size() != 0 && totalElapsed > debug.timeToClear) {
 			debug.deleteOutput(0);
@@ -249,10 +245,9 @@ namespace png {
 		//Check for whether engine continue
 		if (glfwWindowShouldClose(window->ptr_window)) {
 			/*gui::begin("Debug Console");
-			pngDebug::output("System Shutting Down");
+			pngDebug::output("System Shutting Down"); 
 			gui::end();
 			gui::render();*/
-
 			quit();
 		}
 
@@ -266,9 +261,7 @@ namespace png {
 
 		gui::unload();
 		glfwDestroyWindow(window->ptr_window);
-		//glfwTerminate();
-		//std::cout << "System Shutting Down" << std::endl;
-		
+
 		Renderer::Shutdown();
 		glfwTerminate();
 	}

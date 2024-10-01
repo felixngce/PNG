@@ -1,6 +1,27 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file Debug.cpp
+\author Soo En Serene, s.enserene, 2301500
+\par s.enserene@digipen.edu
+\date Sept 21, 2024
+\brief This contains implementations of functions required for
+Debugging and Logging to a file via a try-catch. It also contains 
+some functions utilising ImGui for printing output in place of 
+std::cout. More functions are to be implemented.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
 
 #ifndef DEBUG_CPP
 #define DEBUG_CPP
+
+
 /* Include headers */
 #include "ImGui/imgui.h"
 #include "Debug.h"
@@ -14,12 +35,16 @@
 #include <cassert>
 // Use (void) to silence unused warnings.
 #define assertm(exp, msg) assert(((void)msg, exp))
-/* Some functions to use * /
- 
+
+/* Some functions to make * /
+1. Concat strings function to be made
+2. << Overload operator to concat strings  
+3. Better the output functions so its easier
+4. Consider how to make functions more multi-use
+5. Making a class for the datatype initStrings containing more than just that.
+6. An overload function [] to access initStrings.
 
 /* Test Assert within pngDebug */
-//static std::vector<std::string> pngDebug::initString;
-
 
 void pngDebug::InitOutput::addOutput(std::string s) {
     initStrings.push_back(s);
@@ -34,23 +59,19 @@ void pngDebug::InitOutput::clearOutput() {
 }
 
 void pngDebug::InitOutput::deleteOutput(unsigned int i) {
-    //for (std::string s : initStrings) {
-    if (i < initStrings.size()) {
-        initStrings.erase(initStrings.begin() + i);
+    if (i < initStrings.size()) { // Check for out of range
+        initStrings.erase(initStrings.begin() + i); //Delete the number 
     }
     else {
         throw std::out_of_range("Deletion from ImGui Init out of range");
     }
-    //}
 }
+
+
 void pngDebug::testAssert(...) {
 	assert( 1 == 1); //System Start
 	assert((void("void helps to avoid 'unused value' warning"), 2 * 2 == 4)); //A lil confused on the void, testing
 }
-char txt_green[] = "text green";
-char txt_def[] = "text default";
-
-//Concat strings 
 
 //Overloaded function output, taking in string and const char*
 void pngDebug::output(const char * string,  int r, int g, int b) {
@@ -60,9 +81,8 @@ void pngDebug::output(const char * string,  int r, int g, int b) {
 }
 //Overloaded function output, taking in string and const char*
 void pngDebug::output(std::string string, int integerInput, int r, int g, int b) {
-    if (integerInput != INT_MIN) {
+    if (integerInput != INT_MIN) { //If not default input
         //replace% d with integerInput
-
     }
 
 	ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(r, g, b, 255));
