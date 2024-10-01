@@ -15,12 +15,12 @@ namespace png {
 		kError,
 		kOk
 	};
-	
+
 	class engineType
 	{
 	public:
 		const double targetFrameTime{ 1 / 60.0 };
-		
+
 		engineType() : window{}, componentFactory{ fileManager }, fileManager{} {
 
 		}
@@ -31,15 +31,16 @@ namespace png {
 
 		bool engineRunning();
 
+		static entityType getSelectedEntity() { return selectedEntity; }
 
 	private:
 		bool running;
-		
+
 		GLHelper* window;
 		fileManagerType fileManager;
 		factoryType componentFactory;
 
-		entityType selectedEntity = -1;
+		static entityType selectedEntity;
 	};
 
 	class FPSControlType {

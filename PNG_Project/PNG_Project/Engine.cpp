@@ -25,6 +25,7 @@
 namespace png {
 
 	float bg[3];
+	entityType engineType::selectedEntity = -1;
 
 	engineStateType engineType::init() {
 		/*Window init*/
@@ -32,8 +33,9 @@ namespace png {
 		GLHelper::init(1640, 980, "try");
 		//std::cout << glGetString(GL_VERSION);
 
-		
+
 		Renderer::Init();
+
 
 		/*************/
 
@@ -55,9 +57,9 @@ namespace png {
 		Matrix3x3 matrix3x3;
 		matrix3x3.TestMyMath();
 
-		
 
-		
+
+
 		componentFactory.factoryInit();
 		assetsManagerType::getInstance().init();
 		systemManagerType::getInstance().init(componentFactory);
@@ -71,7 +73,7 @@ namespace png {
 
 		return kOk;
 	}
-	
+
 	void engineType::run() {
 
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
@@ -86,7 +88,7 @@ namespace png {
 		// update physics system
 		//physicSys.update();
 
-		
+
 
 		/////////////////Test////////////////////
 		entityType a{};
@@ -154,23 +156,23 @@ namespace png {
 		//ImGui::Render
 
 		/******** Render here *******/
-		Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
-		Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
+		//Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
+		//Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
+		systemManagerType::getInstance().update();
 
-		//systemManagerType::getInstance().update();
 		//Render
 
 		/* Random ImGui code here -
 		To create a new window and output text
 		//Will test out shifting this part to Debug
 		*/
-/*
-		volumeComponentType volume{ 0.5 };
-		HUDSystem* hudSys = new HUDSystem();
-		hudSys->RenderUI(volume);
+		/*
+				volumeComponentType volume{ 0.5 };
+				HUDSystem* hudSys = new HUDSystem();
+				hudSys->RenderUI(volume);
 
-		*/
-		
+				*/
+
 
 		ImGui::SetNextWindowSize(ImVec2(500, 500));
 		ImGui::Begin("ImGui Debugging Window");
@@ -181,8 +183,8 @@ namespace png {
 		///////////////////////////////////////////////////////////////////
 
 			// Update the input states
-		
-		
+
+
 
 
 		//std::cout << "\nMouse position: (" << mouseX << ", " << mouseY << ")" << std::endl;
@@ -252,7 +254,7 @@ namespace png {
 
 
 		ImGui::Render();
-
+		//systemManagerType::getInstance().render();
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of Random ImGui code chunk*/
 		/* Random Call debug code here;
@@ -262,10 +264,11 @@ namespace png {
 
 
 
+
 		/* Swap front and back buffers */
 		glfwSwapBuffers(window->ptr_window);
 		/****** Render End*******/
-		
+
 		/* Poll for and process events */
 		glfwPollEvents();
 
@@ -295,6 +298,8 @@ namespace png {
 
 		Renderer::Shutdown();
 		glfwTerminate();
+
+		systemManagerType::getInstance().terminate();
 	}
 
 	void engineType::quit() {

@@ -9,7 +9,9 @@ namespace png {
 		std::unique_ptr<renderingSystemType> renderingSystem = std::make_unique<renderingSystemType>(factoryRf);
 		
 		systemArray.push_back(std::move(renderingSystem));
-
+		for (auto& system : systemArray) {
+			system->init();
+		}
 		return;
 	}
 
@@ -21,6 +23,9 @@ namespace png {
 	}
 
 	void systemManagerType::terminate() {
+		for (auto& system : systemArray) {
+			system->terminate();
+		}
 		return;
 	}
 

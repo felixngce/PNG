@@ -10,13 +10,14 @@
 
 namespace png {
 	void factoryType::factoryInit() {
+
+		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
+		createComponent<componentDataType<colorComponentType>>(componentIDType::kColor);
+		createComponent<componentDataType<volumeComponentType>>(componentIDType::kVolume);
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
-		createComponent<componentDataType<colorComponentType>>(componentIDType::kColor);
-		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
-		createComponent<componentDataType<volumeComponentType>>(componentIDType::kVolume);
 		return;
 	}
 
@@ -110,8 +111,12 @@ namespace png {
 		sqrEntityId = addEntity();
 
 		//Randomly generate pos for square	
-		int posX = getRandomInt(50, GLHelper::width - 50);
-		int posY = getRandomInt(50, GLHelper::height - 50);
+		// 
+		
+		float posX = getRandomFloat(-0.95f,0.95f);
+		float posY = getRandomFloat(-0.95f, 0.95f);
+
+
 		Vec2 posVec{ static_cast<float>(posX), static_cast<float>(posY) };
 		positionComponentType pos{ posVec };
 		setComponent<positionComponentType>(sqrEntityId, pos);
@@ -124,7 +129,7 @@ namespace png {
 		//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
 		//xform component
-		Vec2 scaleVec{ 50.0f, 50.0f };
+		Vec2 scaleVec{ 0.1f, 0.1f };
 		float rotation = 0.0f;
 		xformComponentType xform{ scaleVec,rotation };
 		setComponent<xformComponentType>(sqrEntityId, xform);

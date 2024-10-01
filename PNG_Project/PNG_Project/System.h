@@ -2,7 +2,6 @@
 
 #include "Factory.h"
 #include "Entity.h"
-
 //This will the base class of all the system (like event system, entity system etc..)
 
 namespace png {
@@ -35,6 +34,8 @@ namespace png {
 		void init(factoryType &factoryRf);
 		void update();
 		void terminate();
+	
+
 	private:
 		std::vector<std::unique_ptr<engineSystemType>> systemArray;  // Container to hold different systems
 	};
