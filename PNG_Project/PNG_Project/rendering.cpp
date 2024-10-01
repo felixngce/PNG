@@ -18,9 +18,8 @@ namespace png {
 	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf } {
 		//set the signature
 		//setSignature(componentIDType::kTexture);
-		setSignature(componentIDType::kVelocity);
 		setSignature(componentIDType::kColor);
-		setSignature(componentIDType::kXFormMatrix);
+		setSignature(componentIDType::kXForm);
 		setSignature(componentIDType::kPosition);
 	}
 

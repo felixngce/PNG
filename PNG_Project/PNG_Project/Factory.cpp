@@ -11,6 +11,7 @@
 namespace png {
 	void factoryType::factoryInit() {
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
+		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
 		createComponent<componentDataType<colorComponentType>>(componentIDType::kColor);
 		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
@@ -108,29 +109,27 @@ namespace png {
 		entityType sqrEntityId{};
 		sqrEntityId = addEntity();
 
-		//Randomly generate pos for square
-		
+		//Randomly generate pos for square	
 		int posX = getRandomInt(50, GLHelper::width - 50);
 		int posY = getRandomInt(50, GLHelper::height - 50);
 		Vec2 posVec{ static_cast<float>(posX), static_cast<float>(posY) };
 		positionComponentType pos{ posVec };
 		setComponent<positionComponentType>(sqrEntityId, pos);
 
+		//Color component
 		colorComponentType color{ 1.0f, 0.0f, 0.0f, 1.0f };
 		setComponent<colorComponentType>(sqrEntityId, color);
 
-		velocityComponentType velocity{ Vec2{0.0f, 0.0f} };
-		setComponent<velocityComponentType>(sqrEntityId, velocity);
+		//velocityComponentType velocity{ Vec2{0.0f, 0.0f} };
+		//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
-		Matrix3x3 baseM{};
-		Matrix3x3::Mtx33Identity(baseM);
-		xformMatrixComponentType xform{ baseM };
-		setComponent<xformMatrixComponentType>(sqrEntityId, xform);
-		//setComponent<xformMatrixComponentType>(sqrEntityId, Matrix3x3::identity());
-		//temp
-		/*std::vector<int> testVec = {1, 2, 3, 4};
-		test2Type test{ testVec };
-		setComponent<test2Type>(sqrEntityId, test);*/
+		//xform component
+		Vec2 scaleVec{ 50.0f, 50.0f };
+		float rotation = 0.0f;
+		xformComponentType xform{ scaleVec,rotation };
+		setComponent<xformComponentType>(sqrEntityId, xform);
+
+
 
 
 

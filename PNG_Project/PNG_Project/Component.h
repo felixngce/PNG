@@ -26,6 +26,7 @@ namespace png {
 		kColor,
 		kVolume,
 		kPosition,
+		kXForm,
 		kXFormMatrix,
 		kVelocity
 	};
@@ -54,6 +55,12 @@ namespace png {
 
 	struct positionComponentType {
 		Vec2 pos;
+	};
+
+	struct xformComponentType {
+		Vec2 scale;
+		float rotation;
+		//pos represents translate
 	};
 
 	struct xformMatrixComponentType {

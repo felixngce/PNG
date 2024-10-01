@@ -75,7 +75,7 @@ namespace png {
 	std::vector<entityType> entityManagerType::getEntitiesWithSignature(signatureType sig) {
 		std::vector<entityType> entityVec{};
 		for (std::size_t i{}; i < getMaxEntity(); ++i) {
-			if (signatureArray[i] == sig) {
+			if ((signatureArray[i] & sig) == sig) {
 				entityVec.push_back(i);
 			}
 		}

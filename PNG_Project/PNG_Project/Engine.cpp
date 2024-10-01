@@ -230,9 +230,6 @@ namespace png {
 
 		}
 
-		for (int i = 0; i < entitiesArr.size(); i++) {
-			std::cout << "Entity count: " << std::to_string(entitiesArr[i]) << std::endl;
-		}
 		static int currItemIndex = -1;
 		std::string objectName = "GameObject";
 		// Create the ImGui Combo dropdown list
