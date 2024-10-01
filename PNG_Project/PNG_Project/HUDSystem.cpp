@@ -33,6 +33,7 @@ namespace png
 		ImGui::PushStyleColor(ImGuiCol_ButtonActive, IM_COL32(0, 180, 0, 255)); // Darker green when pressed
 		if (ImGui::Button("Play")) {
 			std::cout << "Play button pressed" << std::endl;
+			
 		}
 		ImGui::PopStyleColor(3); // Pop the three style colors for Play
 

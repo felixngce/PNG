@@ -196,7 +196,7 @@ namespace png
     // printing function for testing my matrix3x3
     void Matrix3x3::TestMyMath() {
         std::cout << "---- testings for matrix3x3 ----" << std::endl;
-
+        
         // Create an identity matrix and print it
         Matrix3x3 m0;
         Mtx33Identity(m0);
