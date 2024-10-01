@@ -16,6 +16,7 @@
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
 
+#include "Vector3D.h"
 #include "Matrix3x3.h"
 #include "Drawing.h"
 
@@ -50,7 +51,11 @@ namespace png {
 
 		/* Create object for math vector2d testing */
 		Vector2DType vector2d;
-		vector2d.vectorTestCases();
+		vector2d.vector2dTestCases();
+
+		/* Create object for math vector3d testing */
+		Vector3DType vector3d;
+		vector3d.vector3dTestCases();
 
 		/*************/
 		/*gui::end();

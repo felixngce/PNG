@@ -231,12 +231,12 @@ float Vector2DType::angle_BetweenLines(const Vector2DType& line1Start, const Vec
 
 // Convert angle from Radians to Degrees
 float Vector2DType::angle_RadtoDeg(const float angleRad) {
-    return angleRad * (180.0f / M_PI_2); // Convert radians to degrees
+    return angleRad * (180.0f / M_PI_2D); // Convert radians to degrees
 }
 
 // Convert angle from Degrees to Radians
 float Vector2DType::angle_DegtoRad(const float angleDeg) {
-    return angleDeg * (M_PI_2 / 180.0f); // Convert degrees to radians
+    return angleDeg * (M_PI_2D / 180.0f); // Convert degrees to radians
 }
 
 
@@ -318,7 +318,7 @@ Vector2DType Vector2DType::reflection_PointToLine(const Vector2DType& point, con
     return Vector2DType(reflectedX, reflectedY);
 }
 // Utility function to test the vector
-void Vector2DType::vectorTestCases() {
+void Vector2DType::vector2dTestCases() {
 
         std::cout << "\n---- Testing Cases for Vector2D ----\n";
         // Create some vectors to test
@@ -456,12 +456,12 @@ void Vector2DType::vectorTestCases() {
         Vector2DType angleLine2Start(0.0f, 0.0f);
         Vector2DType angleLine2End(0.0f, 1.0f); // Vertical line
         float angleRad = Vector2DType::angle_BetweenLines(angleLine1Start, angleLine1End, angleLine2Start, angleLine2End);
-        std::cout << "Angle between angleLine1 and angleLine2 = " << angleRad * (180.0f / M_PI_2) << " degrees\n"; // Expected: 90 degrees
+        std::cout << "Angle between angleLine1 and angleLine2 = " << angleRad * (180.0f / M_PI_2D) << " degrees\n"; // Expected: 90 degrees
 
         Vector2DType angleLine3Start(0.0f, 0.0f);
         Vector2DType angleLine3End(1.0f, 1.0f); // 45-degree line
         float angleRad2 = Vector2DType::angle_BetweenLines(angleLine1Start, angleLine1End, angleLine3Start, angleLine3End);
-        std::cout << "Angle between horizontal line and 45-degree line = " << angleRad2 * (180.0f / M_PI_2) << " degrees\n"; // Expected: 45 degrees
+        std::cout << "Angle between horizontal line and 45-degree line = " << angleRad2 * (180.0f / M_PI_2D) << " degrees\n"; // Expected: 45 degrees
 
         try {
             Vector2DType line4Start(1.0f, 1.0f);
@@ -474,7 +474,7 @@ void Vector2DType::vectorTestCases() {
 
         // Radians to Degrees
         std::cout << "Testing Radians to Degrees Conversion:\n";
-        float angleInRad = M_PI_2; // 180 degrees
+        float angleInRad = M_PI_2D; // 180 degrees
         float angleInDeg = Vector2DType::angle_RadtoDeg(angleInRad);
         std::cout << "Angle in degrees (from PI radians) = " << angleInDeg << " degrees\n"; // Expected: 180 degrees
 

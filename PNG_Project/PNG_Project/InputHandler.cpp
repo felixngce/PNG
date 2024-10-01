@@ -8,7 +8,15 @@ double InputHandler::m_mouseY = 0.0;
 double InputHandler::m_scrollXOffset = 0.0;
 double InputHandler::m_scrollYOffset = 0.0;
 
+// Handling the states of the mouse
 bool InputHandler::m_isLeftButtonPressed = false;
+bool InputHandler::m_isRightButtonPressed = false;
+bool InputHandler::m_isMiddleButtonPressed = false;
+
+// Handling the states of if teh key is pressed
+bool InputHandler::KeyState::k_isKeyPressed = false;
+// store temp value of states of if the key is pressed
+bool isKeyPressedTemp = false;
 
 // Constructor
 InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
@@ -30,19 +38,22 @@ InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
 
 
 // Static key callback function
-void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods) {
+void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int action, int mods) {
     //std::vector<std::string> pngDebug::myInitOutput::initString;  // Attribute (vector of strings variable)
     pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+    KeyState key{ 0 };
+    key.value = keys ;
 
     std::string output;
     // Check if the key is a printable character (between space and grave accent)
-    if ((key > GLFW_KEY_SPACE) && (key <= GLFW_KEY_GRAVE_ACCENT)) {
+    if ((key.value > GLFW_KEY_SPACE) && (key.value <= GLFW_KEY_GRAVE_ACCENT)) {
         // Switch based on the action (press, release, repeat)
         switch (action) {
         case GLFW_PRESS:
-            // If key is pressed, print its character value
+            key.k_isKeyPressed = true;
+            isKeyPressedTemp = key.k_isKeyPressed;
             //std::cout << "Key pressed: " << static_cast<char>(key) << std::endl;
-            output = "Key pressed: " + static_cast<char>(key);
+            output = "Key pressed: " + static_cast<char>(key.value);
             debug.addOutput(output);
             //pngDebug::initString;
                 //.push_back(output);
@@ -50,10 +61,12 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             break;
 
         case GLFW_RELEASE:
+            key.k_isKeyPressed = false;
+            isKeyPressedTemp = key.k_isKeyPressed;
             // If key is released, print its character value
             //std::cout << "Key released: " << static_cast<char>(key) << std::endl;
             output = "Key released: ";
-            output += static_cast<char>(key);
+            output += static_cast<char>(key.value);
             output += "\n";
             debug.addOutput(output);
             break;
@@ -62,7 +75,7 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // If key is held down (repeat event), print its character value
             //std::cout << "Key repeated: " << static_cast<char>(key) << std::endl;
             output = "Key repeated: ";
-            output += static_cast<char>(key);
+            output += static_cast<char>(key.value);
             output += "\n";
             debug.addOutput(output);
             break;
@@ -79,16 +92,21 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
     // Handle special keys that are not printable, such as Escape, Enter, and arrow keys
     else {
         // Switch based on the specific key
-        switch (key) {
+        switch (key.value) {
         case GLFW_KEY_ESCAPE:
             // Handle Escape key based on the action (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
+                key.k_isKeyPressed = true;
+                isKeyPressedTemp = key.k_isKeyPressed;
+
                 //std::cout << "Escape key pressed" << std::endl;
                 output = "Escape key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
+                key.k_isKeyPressed = false;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 //std::cout << "Escape key released" << std::endl;
                 output = "Escape key released";
                 debug.addOutput(output);
@@ -105,18 +123,22 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Enter key based on the action (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
+                key.k_isKeyPressed = true;
+                isKeyPressedTemp = key.k_isKeyPressed;
+    
                 output = "Enter key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
                 //std::cout << "Enter key released" << std::endl;
-
-                output = "Escape key released";
+                key.k_isKeyPressed = false;
+                isKeyPressedTemp = key.k_isKeyPressed;
+                output = "Enter key released";
                 debug.addOutput(output);
                 break;
             case GLFW_REPEAT:
 
-                output = "Escape key repeated";
+                output = "Enter key repeated";
                 debug.addOutput(output);
                 //std::cout << "Enter key repeated" << std::endl;
                 break;
@@ -127,14 +149,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Space key based on the action (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
-                //std::cout << "Space key pressed" << std::endl;
-
+                key.k_isKeyPressed = true;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Space key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
-                //std::cout << "Space key released" << std::endl;
-
+                key.k_isKeyPressed = false;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Space key pressed";
                 debug.addOutput(output);
                 break;
@@ -151,11 +173,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Right arrow key based on the action (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
-                //std::cout << "Right arrow key pressed" << std::endl;
+                key.k_isKeyPressed = true;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Right arrow key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
+                key.k_isKeyPressed = false;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Right arrow key released";
                 debug.addOutput(output);
                 break;
@@ -171,12 +196,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             switch (action) {
             case GLFW_PRESS:
                 //std::cout << "Left arrow key pressed" << std::endl;
-
+                key.k_isKeyPressed = true;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Left arrow key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
-
+                key.k_isKeyPressed = false;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Left arrow key released";
                 debug.addOutput(output);
                 //std::cout << "Left arrow key released" << std::endl;
@@ -194,10 +221,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Up arrow key based on the action (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
+                key.k_isKeyPressed = true;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Up arrow key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
+                key.k_isKeyPressed = false;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 //std::cout << "Up arrow key released" << std::endl;
                 output = "Up arrow key released";
                 debug.addOutput(output);
@@ -213,10 +244,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Down arrow key based on the action (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
+                key.k_isKeyPressed = true;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Down arrow key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
+                key.k_isKeyPressed = false;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Down arrow key released";
                 debug.addOutput(output);
                 break;
@@ -232,10 +267,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Shift key (both left and right) based on the (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
+                key.k_isKeyPressed = true;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Shift key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
+                key.k_isKeyPressed = false;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Shift arrow key released";
                 debug.addOutput(output);
                 break;
@@ -251,10 +290,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Control key (both left and right) based on the (press, release, repeat)
             switch (action) {
             case GLFW_PRESS:
+                key.k_isKeyPressed = true;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Control key pressed";
                 debug.addOutput(output);
                 break;
             case GLFW_RELEASE:
+                key.k_isKeyPressed = false;
+                isKeyPressedTemp = key.k_isKeyPressed;
                 output = "Control arrow key released";
                 debug.addOutput(output);
                 break;
@@ -270,10 +313,14 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // Handle Alt key (both left and right) based on the action(press, release, repeat)
             switch (action) {
                 case GLFW_PRESS:
+                    key.k_isKeyPressed = true;
+                    isKeyPressedTemp = key.k_isKeyPressed;
                     output = "Alt key pressed";
                     debug.addOutput(output);
                     break;
                 case GLFW_RELEASE:
+                    key.k_isKeyPressed = false;
+                    isKeyPressedTemp = key.k_isKeyPressed;
                     output = "Alt arrow key released";
                     debug.addOutput(output);
                     break;
@@ -288,7 +335,7 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
             // If the key is not specifically handled, print its key code
             //std::cout << "Other key pressed: " << key << std::endl;
             output = "Other key pressed: ";
-            output += static_cast<char>(key);
+            output += static_cast<char>(key.value);
             output += "\n";
             debug.addOutput(output);
             break;
@@ -310,16 +357,19 @@ void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int actio
 
         case GLFW_MOUSE_BUTTON_LEFT:  // Left mouse button pressed
             m_isLeftButtonPressed = true;
+           
             output = "Left mouse button pressed.";
             debug.addOutput(output);
             break;
 
         case GLFW_MOUSE_BUTTON_RIGHT:  // Right mouse button pressed
+            m_isRightButtonPressed = true;
             output = "Right mouse button pressed.";
             debug.addOutput(output);
             break;
 
         case GLFW_MOUSE_BUTTON_MIDDLE:  // Middle mouse button pressed
+            m_isMiddleButtonPressed = true;
             output = "Middle mouse button pressed.";
             debug.addOutput(output);
             break;
@@ -343,12 +393,13 @@ void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int actio
             break;
 
         case GLFW_MOUSE_BUTTON_RIGHT:  // Right mouse button released
+            m_isRightButtonPressed = false;
             output = "Right mouse button released.";
             debug.addOutput(output);
             break;
 
         case GLFW_MOUSE_BUTTON_MIDDLE:  // Middle mouse button released
-            //std::cout << "Middle mouse button released." << std::endl;
+            m_isMiddleButtonPressed = false;
             output = "Middle mouse button released.";
             debug.addOutput(output);
             break;
@@ -424,3 +475,19 @@ void InputHandler::getMouseScroll(double& xoffset, double& yoffset) {
 bool InputHandler::isMouseLeftButtonPressed() {
     return m_isLeftButtonPressed;
 }
+
+// Function to check if the right mouse button is pressed
+bool InputHandler::isMouseRightButtonPressed() {
+    return m_isRightButtonPressed;
+}
+
+// Function to check if the middle mouse button is pressed
+bool InputHandler::isMouseMiddleButtonPressed() {
+    return m_isMiddleButtonPressed;
+}
+
+// Function to check if the keybutton is pressed
+bool InputHandler::isKeyPressed(int key) {
+    return isKeyPressedTemp;
+}
+

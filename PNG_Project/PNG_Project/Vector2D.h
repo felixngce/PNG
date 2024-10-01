@@ -3,7 +3,7 @@
 #define Vector2D_H
 
 
-constexpr float M_PI_2 = 3.14159265358979323846f;
+constexpr float M_PI_2D = 3.14159265358979323846f;
 
 class Vector2DType {
 
@@ -293,7 +293,7 @@ public:
     /*****************************************************
      * @brief Runs test cases for the vector operations.
      *****************************************************/
-     void vectorTestCases();
+     void vector2dTestCases();
 
 };
 
