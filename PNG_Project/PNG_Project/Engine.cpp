@@ -146,7 +146,6 @@ namespace png {
 		png::physicsSystem phySystemInstance;
 		phySystemInstance.update();
 
-		testPhysics();
 
 
 		/* Random ImGui code here -
