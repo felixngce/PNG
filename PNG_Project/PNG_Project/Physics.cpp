@@ -1,10 +1,8 @@
 #include "Physics.h"
 #include "Drawing.h"
-//#include "Matrix3x3.h"
 #include "InputHandler.h"
 
 #include <iostream>;
-//#include "Vector2D.h"
 
 // TODO XT
 /*
@@ -36,23 +34,15 @@ namespace png {
 	const float GRID_SIZE = 0.5f; // size of grey square
 
 	void physicsSystem::update() {
-		
-		//std::cout << "---- phy sys update ----" << std::endl;
-		
-
 		// draw 4 grey squares below for snapping testing
 		Renderer::DrawSquare(Vec2{ 0.26, 0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
 		Renderer::DrawSquare(Vec2{ -0.26, 0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
 		Renderer::DrawSquare(Vec2{ -0.26, -0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
 		Renderer::DrawSquare(Vec2{ 0.26, -0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
 
-
 		// current mouse position
 		double mouseX, mouseY;
 		InputHandler::getMousePosition(mouseX, mouseY);
-		// print test the mouse position
-		//std::cout << mouseX << std::endl; //(0 left, 1640 right)
-		//std::cout << mouseY << std::endl; //(0 top, 900 bottom)
 
 		// Screen dimensions
 		const float screenWidth = 1640.0f;
@@ -61,69 +51,36 @@ namespace png {
 		// Convert mouse position to normalized coordinates
 		float normalizedX = (static_cast<float>(mouseX) / (screenWidth / 2.0f)) - 1.0f;
 		float normalizedY = ((screenHeight - static_cast<float>(mouseY)) / (screenHeight / 2.0f) - 1.0f);
-
 		normalizedX *= 4.0f;
 		normalizedY *= 2.24f;
-		// print test
-		//std::cout << "MousePos X : " << normalizedX << " | Y: " << normalizedY << std::endl;
-		// a square to move around
-		// Position and scale of the blue square
+
+		// Position and scale of a moveable blue square
 		static Vec2 blueSquarePos = Vec2{ 0.5f, 0.5f };
 		Vec2 blueSquareScale = Vec2{ 0.5f, 0.5f };
 
+		// flag
 		static bool isDragging = false;
 
-		// ------------------------ for testing ------------------------
-		if ((normalizedX > (blueSquarePos.x - (blueSquareScale.x / 2))) &&
-			(normalizedX < (blueSquarePos.x + (blueSquareScale.x / 2)))) {
-
-			//std::cout << "Inside X , ";
-		}
-
-		if ((normalizedY > (blueSquarePos.y - (blueSquareScale.y / 2))) &&
-			(normalizedY < (blueSquarePos.y + (blueSquareScale.y / 2)))) {
-
-			//std::cout << "Inside Y ";
-		}
-		std::cout << std::endl;
-
-		/*if ((normalizedY > blueSquarePos.y - blueSquareScale.y / 2) &&
-			(normalizedY < blueSquarePos.y + blueSquareScale.y / 2)) {
-
-			std::cout << "inside the blue square Y coordinate" << std::endl;
-		}*/
-
-		// ---------------------- end for testing -------------------------
-
-
-
+		// collision with mouse to move shape around
 		if ((normalizedX > (blueSquarePos.x - (blueSquareScale.x / 2))) &&
 			(normalizedX < (blueSquarePos.x + (blueSquareScale.x / 2))) &&
 			(normalizedY > (blueSquarePos.y - (blueSquareScale.y / 2))) &&
 			(normalizedY < (blueSquarePos.y + (blueSquareScale.y / 2)))) {
 
-			//std::cout << "inside the blue square" << std::endl;
-
 			// Check if the left mouse button is pressed
 			if (InputHandler::m_isLeftButtonPressed) {
-				//std::cout << "testing mouse click in system." << std::endl;
 				isDragging = true;
 			}
-			
 		}
 		
-
 		if (isDragging) {
-			//std::cout << "is dragging" << std::endl;
-
 			if (!InputHandler::m_isLeftButtonPressed) {
 				isDragging = false;
-				//hasMoved = true;
 			}
-
+			blueSquarePos.x = normalizedX;
+			blueSquarePos.y = normalizedY;
 
 			// Perform collision detection
-			/*
 			int collisionFlag = CheckInstanceBinaryMapCollision(blueSquarePos.x, blueSquarePos.y, 
 																blueSquareScale.x, blueSquareScale.y);
 			if (collisionFlag) {
@@ -132,37 +89,22 @@ namespace png {
 
 			SnapToCell(&blueSquarePos.x);
 			SnapToCell(&blueSquarePos.y);
-
-			*/
-			else {
-				blueSquarePos.x = normalizedX;
-				blueSquarePos.y = normalizedY;
-				
-			}
+			
 		}
 		
 		Renderer::DrawSquare(blueSquarePos, 0.0f, blueSquareScale, 0.f, 0.f, 1.f);
 		
 		
-		//hasMoved = false;
-
-		//else {
-
+		if (!InputHandler::m_isLeftButtonPressed) {
 			// Snap to the nearest grid when dragging ends
 
-
 			// normalised coordinate for snapping
-			//std::cout << "Snapped to position: (" << blueSquarePos.x << ", " << blueSquarePos.y << ")\n";
-		//}
+			std::cout << "Snapped to position: (" << blueSquarePos.x << ", " << blueSquarePos.y << ")\n";
+	
 		// update blue square position
-		
-		
-		
-
+		}
 	}
 	
-	
-
 	/*--------------------------------------------------------------------------------------*/
 	// Function to snap a coordinate to the center of the nearest grid cell
 	/*Snaps a coordinate to the center of a grid cell.
@@ -170,16 +112,11 @@ namespace png {
 	centering it within the nearest cell.
 	*/
 	void SnapToCell(float* coordinate) {
-		/*
 		*coordinate = static_cast<int>(*coordinate) + 0.5f; // Snaps to the center
-		* 
-		*/
 	}
 
 	// Function to check for collisions based on the object's position and size
 	int CheckInstanceBinaryMapCollision(float PosX, float PosY, float scaleX, float scaleY) {
-		int Flag = 0;
-		/*
 		int Flag = 0;
 
 		// Calculate the hot spots for collision detection
@@ -218,13 +155,10 @@ namespace png {
 		}
 
 		return Flag;
-		*/
-		return Flag;
 	}
 
 	bool GetCell(float posX, float posY)
 	{
-		/*
 		// Define the four grey squares
 		float gridSize = 0.5f; // Size of each grey square
 		Vec2 greySquares[4] = {
@@ -243,8 +177,7 @@ namespace png {
 		}
 
 		return false; // Not colliding with any grey square
-		*/
-		return false;
+		
 	}
 
 	// testing
@@ -261,7 +194,10 @@ namespace png {
 		// Simulate movement from left to right and bottom to top
 		for (float x = -1.0f; x <= 1.0f; x += 0.1f) {
 			for (float y = -1.0f; y <= 1.0f; y += 0.1f) {
-				/*
+				
+				Vec2 blueSquarePos = Vec2{ 0.f, 0.f };
+				Vec2 blueSquareScale = Vec2{ 0.f, 0.f };
+
 				blueSquarePos.x = x;
 				blueSquarePos.y = y;
 
@@ -276,8 +212,6 @@ namespace png {
 				else {
 					//std::cout << "No collision at position: (" << blueSquarePos.x << ", " << blueSquarePos.y << ")" << std::endl;
 				}
-
-				*/ // remove this end call
 
 				// Draw the blue square and grey squares
 				/*
