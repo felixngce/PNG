@@ -1,29 +1,42 @@
+/*!************************************************************************
+\file   Physics.cpp
+\author Yu XiaoTing
+\date   01/10/2024
+
+\brief
+This file declares the physics component.
+it contains the definition of snapping object to the background.
+it implements a basic physics system with snapping and collision
+detection where a blue square can be dragged around and snapped
+to the nearest grid cell when the dragging ends.
+There are four grey squares drawn on the screen, and collision
+detection checks whether the blue square collides with these
+grey squares during dragging
+
+The functions consist of:
+- update
+Updates the physics system by drawing squares, handling mouse-object
+collision, and snapping the blue square to the nearest grey square.
+
+- CheckInstanceBinaryMapCollision
+Checks for collisions between the blue square and grey squares based
+on the object's position and scale.
+
+- GetCell
+Determines if a position falls within any of the grey squares.
+
+- CalculateDistance
+Calculates the Euclidean distance between two points in 2D space.
+
+- SnapToNearestCell
+Snaps the blue square to the center of the nearest grey square.
+**************************************************************************/
+
+// Headers
 #include "Physics.h"
 #include "Drawing.h"
 #include "InputHandler.h"
-
 #include <iostream>;
-
-// TODO XT
-/*
-print if got collide or never
-input mouse to object collision
-Do the snapping. Clamping hotspot
-
-comment properly
-*/
-
-/*
-this file defines the physics component.
-it contains the definition of snapping object to the background
-
-it implements a basic physics system with snapping and collision 
-detection where a blue square can be dragged around and snapped 
-to the nearest grid cell when the dragging ends. 
-There are four grey squares drawn on the screen, and collision 
-detection checks whether the blue square collides with these 
-grey squares during dragging
-*/
 
 // Constants for collision detection
 #define COLLISION_LEFT 0x01
@@ -33,6 +46,17 @@ grey squares during dragging
 
 namespace png {
 
+	/**************************************************************************/
+	/*!
+	\brief
+	Updates the physics system by drawing squares, handling mouse-object
+	collision, and snapping the blue square to the nearest grey square.
+
+	This function draws 4 grey squares, tracks the mouse position, detects
+	collision with a moveable blue square, and moves it. If the blue square
+	collides with a grey square, it snaps to the nearest square.
+	*/
+	/**************************************************************************/
 	void physicsSystem::update() {
 		// draw 4 grey squares below for snapping testing
 		Renderer::DrawSquare(Vec2{ 0.26, 0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
@@ -53,8 +77,6 @@ namespace png {
 		float normalizedY = ((screenHeight - static_cast<float>(mouseY)) / (screenHeight / 2.0f) - 1.0f);
 		normalizedX *= 4.0f;
 		normalizedY *= 2.25f;
-		/*std::cout << "mouse position x" << normalizedX << std::endl;
-		std::cout << "mouse position y" << normalizedY << std::endl;*/
 
 		// Position and scale of a moveable blue square
 		static Vec2 blueSquarePos = Vec2{ 1.5f, -0.5f };
@@ -68,12 +90,10 @@ namespace png {
 			(normalizedX < (blueSquarePos.getX() + (blueSquareScale.getX() / 2))) &&
 			(normalizedY > (blueSquarePos.getY() - (blueSquareScale.getY() / 2))) &&
 			(normalizedY < (blueSquarePos.getY() + (blueSquareScale.getY() / 2)))) {
-			//std::cout << "testing mouse to object collision" << std::endl;
 
 			// Check if the left mouse button is pressed
 			if (InputHandler::isMouseLeftButtonPressed()) {
 				isDragging = true;
-				//std::cout << "testing is left button click" << std::endl;
 			}
 		}
 		
@@ -95,13 +115,16 @@ namespace png {
 		Renderer::DrawSquare(blueSquarePos, 0.0f, blueSquareScale, 0.f, 0.f, 1.f);
 	}
 	
-	/*--------------------------------------------------------------------------------------*/
-	// Function to snap a coordinate to the center of the nearest grid cell
-	/*Snaps a coordinate to the center of a grid cell.
-	It does so by casting the floating - point value to an integer and adding 0.5f, 
-	centering it within the nearest cell.
-	*/
+	/**************************************************************************/
+	/*!
+	\brief
+	Snaps the blue square to the center of the nearest grey square.
 
+	\param blueSquarePos
+	The current position of the blue square. This is updated to snap
+	to the nearest grey square.
+	*/
+	/**************************************************************************/
 	void SnapToNearestCell(Vec2 &blueSquarePos) {
 		// Define the four grey squares
 		Vec2 greySquares[4] = {
@@ -113,11 +136,17 @@ namespace png {
 
 		// Track the nearest grey square
 		Vec2 nearestSquare = greySquares[0];
-		float minDistance = CalculateDistance(blueSquarePos.getX(), blueSquarePos.getY(), greySquares[0].getX(), greySquares[0].getY());
+		float minDistance = CalculateDistance(blueSquarePos.getX(), 
+											blueSquarePos.getY(), 
+											greySquares[0].getX(), 
+											greySquares[0].getY());
 
 		// Iterate through all grey squares to find the nearest one
 		for (int i = 1; i < 4; ++i) {
-			float distance = CalculateDistance(blueSquarePos.getX(), blueSquarePos.getY(), greySquares[i].getX(), greySquares[i].getY());
+			float distance = CalculateDistance(blueSquarePos.getX(), 
+												blueSquarePos.getY(), 
+												greySquares[i].getX(), 
+												greySquares[i].getY());
 			if (distance < minDistance) {
 				minDistance = distance;
 				nearestSquare = greySquares[i];
@@ -129,12 +158,54 @@ namespace png {
 		blueSquarePos.setY(nearestSquare.getY());
 	}
 
-	// calculate distance between two points
+	/**************************************************************************/
+	/*!
+	\brief
+	Calculates the Euclidean distance between two points in 2D space.
+
+	\param x1
+	The x-coordinate of the first point.
+
+	\param y1
+	The y-coordinate of the first point.
+
+	\param x2
+	The x-coordinate of the second point.
+
+	\param y2
+	The y-coordinate of the second point.
+
+	\return
+	Returns the distance between the two points.
+	*/
+	/**************************************************************************/
 	float CalculateDistance(float x1, float y1, float x2, float y2) {
 		return sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
 	}
 
-	// Function to check for collisions based on the object's position and size
+	/**************************************************************************/
+	/*!
+	\brief
+	Checks for collisions between the blue square and grey squares based
+	on the object's position and scale.
+
+	\param PosX
+	The x-coordinate of the blue square.
+
+	\param PosY
+	The y-coordinate of the blue square.
+
+	\param scaleX
+	The width of the blue square.
+
+	\param scaleY
+	The height of the blue square.
+
+	\return
+	Returns a flag indicating whether a collision has occurred, and which
+	side of the square collided (left, right, top, bottom).
+	*/
+	/**************************************************************************/
 	int CheckInstanceBinaryMapCollision(float PosX, float PosY, 
 										float scaleX, float scaleY) {
 		int Flag = 0;
@@ -160,8 +231,8 @@ namespace png {
 		float bottom_x2 = PosX - scaleX / 4;
 		float bottom_y2 = PosY - scaleY / 2;
 
-	// Check collision for each hot spot
-	if (GetCell(left_x1, left_y1) || GetCell(left_x2, left_y2)) {
+		// Check collision for each hot spot
+		if (GetCell(left_x1, left_y1) || GetCell(left_x2, left_y2)) {
 			Flag |= COLLISION_LEFT;
 		}
 		if (GetCell(right_x1, right_y1) || GetCell(right_x2, right_y2)) {
@@ -173,10 +244,24 @@ namespace png {
 		if (GetCell(bottom_x1, bottom_y1) || GetCell(bottom_x2, bottom_y2)) {
 			Flag |= COLLISION_BOTTOM;
 		}
-
 		return Flag;
 	}
 
+	/**************************************************************************/
+	/*!
+	\brief
+	Determines if a position falls within any of the grey squares.
+
+	\param posX
+	The x-coordinate of the point to check.
+
+	\param posY
+	The y-coordinate of the point to check.
+
+	\return
+	Returns true if the point is within a grey square, otherwise returns false.
+	*/
+	/**************************************************************************/
 	bool GetCell(float posX, float posY)
 	{
 		// Define the four grey squares
@@ -190,14 +275,13 @@ namespace png {
 	
 		// Check if the object's position falls within one of the grey squares
 		for (int i = 0; i < 4; i++) {
-			if (posX > greySquares[i].getX() - gridSize / 2 && posX < greySquares[i].getX() + gridSize / 2 &&
-				posY > greySquares[i].getY() - gridSize / 2 && posY < greySquares[i].getY() + gridSize / 2) {
+			if (posX > greySquares[i].getX() - gridSize / 2 && 
+				posX < greySquares[i].getX() + gridSize / 2 &&
+				posY > greySquares[i].getY() - gridSize / 2 && 
+				posY < greySquares[i].getY() + gridSize / 2) {
 				return true;
 			}
 		}
-
 		return false; // Not colliding with any grey square
-		
 	}
 } // end png
-
