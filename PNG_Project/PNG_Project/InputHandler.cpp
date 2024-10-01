@@ -300,7 +300,7 @@ void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yof
 // Static cursor position callback function
 void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, double ypos) {
     // Print or handle the current mouse cursor position
-    std::cout << "Cursor position: (" << xpos << ", " << ypos << ")" << std::endl;
+    //std::cout << "Cursor position: (" << xpos << ", " << ypos << ")" << std::endl;
     m_mouseX = xpos;
     m_mouseY = ypos;
 }
