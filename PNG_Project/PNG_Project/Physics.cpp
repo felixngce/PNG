@@ -9,6 +9,8 @@
 print if got collide or never
 input mouse to object collision
 Do the snapping. Clamping hotspot
+
+comment properly
 */
 
 /*
@@ -75,31 +77,18 @@ namespace png {
 			if (!InputHandler::m_isLeftButtonPressed) {
 				isDragging = false;
 			}
+			// update position
 			blueSquarePos.x = normalizedX;
 			blueSquarePos.y = normalizedY;
 
-			//SnapToNearestCell(&blueSquarePos.x, &blueSquarePos.y);
-
-			// Perform collision detection
-			int collisionFlag = CheckInstanceBinaryMapCollision(blueSquarePos.x, blueSquarePos.y, blueSquareScale.x, blueSquareScale.y);
+			// collision detection
+			int collisionFlag = CheckInstanceBinaryMapCollision(blueSquarePos.x, blueSquarePos.y, 
+																blueSquareScale.x, blueSquareScale.y);
 			if (collisionFlag) {
 				SnapToNearestCell(&blueSquarePos.x, &blueSquarePos.y);
-				////std::cout << "Collision detected!" << std::endl;
-				//SnapToCell(&blueSquarePos.x);
-				//SnapToCell(&blueSquarePos.y);
-				//std::cout << "Snapped to position: (" << blueSquarePos.x << ", " << blueSquarePos.y << ")\n";
-			
 			}
-
-			/*SnapToCell(&blueSquarePos.x);
-			SnapToCell(&blueSquarePos.y);*/
-			
 		}
-		
 		Renderer::DrawSquare(blueSquarePos, 0.0f, blueSquareScale, 0.f, 0.f, 1.f);
-		
-		
-		
 	}
 	
 	/*--------------------------------------------------------------------------------------*/
@@ -134,19 +123,11 @@ namespace png {
 		// Snap to the nearest square
 		*posX = nearestSquare.x;
 		*posY = nearestSquare.y;
-
-		//std::cout << "Snapped to nearest square at position: (" << *posX << ", " << *posY << ")\n";
 	}
 
-	// Function to calculate the Euclidean distance between two points
+	// calculate distance between two points
 	float CalculateDistance(float x1, float y1, float x2, float y2) {
 		return sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
-	}
-
-
-	
-	void SnapToCell(float* coordinate) {
-		*coordinate = static_cast<int>(*coordinate) + 0.5f; // Snaps to the center
 	}
 
 	// Function to check for collisions based on the object's position and size
@@ -189,8 +170,6 @@ namespace png {
 			Flag |= COLLISION_BOTTOM;
 		}
 
-		
-
 		return Flag;
 	}
 
@@ -205,7 +184,6 @@ namespace png {
 			Vec2(0.26f, -0.26f)  // Bottom-right
 		};
 	
-
 		// Check if the object's position falls within one of the grey squares
 		for (int i = 0; i < 4; i++) {
 			if (posX > greySquares[i].x - gridSize / 2 && posX < greySquares[i].x + gridSize / 2 &&
@@ -217,13 +195,6 @@ namespace png {
 		return false; // Not colliding with any grey square
 		
 	}
-
-
-	// testing
-	void testPhysics() {
-	
-		
-	} // end test physics
 
 } // end png
 
