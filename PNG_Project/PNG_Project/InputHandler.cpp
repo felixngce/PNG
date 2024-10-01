@@ -449,16 +449,18 @@ void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, doubl
     std::string output;
     // Print or handle the current mouse cursor position
     //std::cout << "Cursor position: (" << xpos << ", " << ypos << ")" << std::endl;
-    output = "Cursor position: (";
+    output = "Cursor position: (";  
     output += std::to_string(xpos)+ "," + std::to_string(xpos) + ")";
     debug.addOutput(output);
+    m_mouseX = xpos;
+    m_mouseY = ypos;
 }
 
 
 // Get the current mouse position
 void InputHandler::getMousePosition(double& xpos, double& ypos) {
-    m_mouseX = xpos;
-    m_mouseY = ypos;
+    xpos = m_mouseX;
+    ypos = m_mouseY;
 }
 
 // Get the scroll offset

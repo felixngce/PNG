@@ -43,7 +43,6 @@ namespace png {
 		// current mouse position
 		double mouseX, mouseY;
 		InputHandler::getMousePosition(mouseX, mouseY);
-		
 
 		// Screen dimensions
 		const float screenWidth = 1640.0f;
@@ -54,8 +53,8 @@ namespace png {
 		float normalizedY = ((screenHeight - static_cast<float>(mouseY)) / (screenHeight / 2.0f) - 1.0f);
 		normalizedX *= 4.0f;
 		normalizedY *= 2.25f;
-		std::cout << "mouse position x" << normalizedX << std::endl;
-		std::cout << "mouse position y" << normalizedY << std::endl;
+		/*std::cout << "mouse position x" << normalizedX << std::endl;
+		std::cout << "mouse position y" << normalizedY << std::endl;*/
 
 		// Position and scale of a moveable blue square
 		static Vec2 blueSquarePos = Vec2{ 1.5f, -0.5f };
