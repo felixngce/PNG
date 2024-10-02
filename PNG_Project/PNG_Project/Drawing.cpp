@@ -295,6 +295,7 @@ void png::Renderer::DrawSquare(Vec2 pos, float rot, Vec2 scale, float r, float g
 	{
 		glUniformMatrix4fv(loc, 1, GL_FALSE, &object_to_hclip[0][0]);
 	}
+	glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(box.idx_count), GL_UNSIGNED_SHORT, NULL, 2);
 
 	glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(box.idx_count), GL_UNSIGNED_SHORT, nullptr);
 }

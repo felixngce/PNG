@@ -5,13 +5,22 @@
 
 namespace png {
 	//Forward Declaration
-	struct test1Type;
-	struct test2Type;
-	namespace serialization {
-		void serializeComponentData(const test1Type&, rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
-		void deserializeComponentData(test1Type&, rapidjson::Document&);
+	struct positionComponentType;
+	struct xformComponentType;
+	struct colorComponentType;
+	struct velocityComponentType;
 
-		void serializeComponentData(const test2Type&, rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
-		void deserializeComponentData(test2Type&, rapidjson::Document&);
+	namespace serialization {
+		void serializeComponentData(const positionComponentType&, rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
+		void deserializeComponentData(positionComponentType&, rapidjson::Document&);
+
+		void serializeComponentData(const xformComponentType&, rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
+		void deserializeComponentData(xformComponentType&, rapidjson::Document&);
+
+		void serializeComponentData(const colorComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(colorComponentType& data, rapidjson::Document& document);
+
+		void serializeComponentData(const velocityComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(velocityComponentType& data, rapidjson::Document& document);
 	}
 }

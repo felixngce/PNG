@@ -10,6 +10,8 @@
 #include "GuiFile.h"
 #include "InputHandler.h"
 #include "HUDSystem.h"
+#include "Assets.h"
+#include "System.h"
 //temp
 #include <iostream>
 #include "ImGui/imgui.h"
@@ -20,6 +22,7 @@
 #include "Matrix3x3.h"
 #include "Matrix4x4.h"
 #include "Drawing.h"
+#include "Rendering.h"
 #include "Physics.h"
 
 //Temp For M1
@@ -35,11 +38,15 @@ static double totalElapsed = 0;
 namespace png {
 
 	float bg[3];
+	entityType engineType::selectedEntity = SIZE_MAX;
 
 	engineStateType engineType::init() {
 		/*Window init*/
-		GLHelper::init(1640, 980, "try");
-		glfwMakeContextCurrent(window->ptr_window);
+
+		GLHelper::init();
+		//std::cout << glGetString(GL_VERSION);
+
+
 		Renderer::Init();
 		/*************/
 
@@ -84,12 +91,19 @@ namespace png {
 		
 		/*******Component Factory Init******/
 		componentFactory.factoryInit();
+		assetsManager.init();
+		systemManager.init(componentFactory, assetsManager);
+		InputHandler::getInstance().init(window->ptr_window);
+
+		// Create an InputHandler instance with the window
+		//InputHandler inputHandler(window->ptr_window);
+
 		running = true;
 		/*************/
 
 		return kOk;
 	}
-	
+
 	void engineType::run() {
 	
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
@@ -149,42 +163,7 @@ namespace png {
 		/////////////////////////// FPS DEBUG END //////////////////////////////
 
 		/////////////////Test////////////////////
-		/*entityType a{};
-		entityType b{};*/
-		//Test add entity
-		//a = componentFactory.addEntity();
-		//b = componentFactory.deserializeEntity();
-		//b = componentFactory.addEntity();
-	
-		/////////////////////////////////////////////////////////
-		
-		//a = componentFactory.cloneEntity(b);
-		//b = componentFactory.addEntity();
-		////
-		// 
-		//  << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
-		////a = componentFactory.cloneEntity(b);
-		////std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
-		////Test add and access component
-		////componentFactory.setComponent<test1Type>(a, { 10,20 });
-		//componentFactory.setComponent<test1Type>(b, { 7,25 });
-		//std::vector<int> testVec{ 3,4 };
-		//test2Type test{ testVec };
-		//componentFactory.setComponent<test2Type>(b, test);
-		////test1Type output = componentFactory.getComponentData<test1Type>(a);
-		////std::cout << "a has data " << output.x << ", " << output.y << std::endl;
-		//test1Type output = componentFactory.getComponentData<test1Type>(b);
-		//test2Type output2 = componentFactory.getComponentData<test2Type>(b);
-		//std::cout << "b has data " << output.x << ", " << output.y << " and ";
-		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
-		//	std::cout << output2.abc[i] << ",";
-		//}
-		//componentFactory.removeEntity(b);
-		//output = componentFactory.getComponentData<test1Type>(b);
-		//output2 = componentFactory.getComponentData<test2Type>(b);
-		////std::cout << "a has data " << output.x << ", " << output.y << " and ";
-		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
-		//	std::cout << output2.abc[i] << ",";
+
 		//}
 
 		//componentFactory.serializeEntity(a);
@@ -210,6 +189,12 @@ namespace png {
 
 
 
+		/******** Render here *******/
+		//Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
+		//Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
+		systemManager.update();
+
+		//Render
 
 		/*
 		volumeComponentType volume{ 0.5 };
@@ -237,7 +222,7 @@ namespace png {
 		/* Swap front and back buffers */
 		glfwSwapBuffers(window->ptr_window);
 		/****** Render End*******/
-		
+
 		/* Poll for and process events */
 		glfwPollEvents();
 
@@ -263,6 +248,8 @@ namespace png {
 
 		Renderer::Shutdown();
 		glfwTerminate();
+
+		systemManager.terminate();
 	}
 
 	void engineType::quit() {
