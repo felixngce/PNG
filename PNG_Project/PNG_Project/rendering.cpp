@@ -109,6 +109,9 @@ namespace png {
 				xFormDataArr.push_back(objData);
 			
 			}
+			if (entityCount == componentFactory.getEntityCount()) {
+				break;
+			}
 		}
 		if (entityCount > 0) {
 			glNamedBufferSubData(translationBuffer, 0, xFormDataArr.size() * sizeof(xformObj), xFormDataArr.data());
