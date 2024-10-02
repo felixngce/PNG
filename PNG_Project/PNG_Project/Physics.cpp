@@ -36,7 +36,7 @@ Snaps the blue square to the center of the nearest grey square.
 #include "Physics.h"
 #include "Drawing.h"
 #include "InputHandler.h"
-#include <iostream>;
+#include <iostream>
 
 // Constants for collision detection
 #define COLLISION_LEFT 0x01
