@@ -17,7 +17,7 @@ applications.
 #include <array>         // For std::array
 
 namespace png {
-	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf } {
+	renderingSystemType::renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager) : engineSystemType{ factoryRf, assetsManager } {
 		//set the signature
 		//setSignature(componentIDType::kTexture);
 		setSignature(componentIDType::kColor);

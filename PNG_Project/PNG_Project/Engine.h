@@ -9,8 +9,11 @@
 #include "Serialization.h"
 #include "Window.h"
 #include "InputHandler.h"
+#include "Assets.h"
 
 namespace png {
+	class assetsManagerType;
+	
 	enum engineStateType {
 		kError,
 		kOk
@@ -20,10 +23,8 @@ namespace png {
 	{
 	public:
 		const double targetFrameTime{ 1 / 60.0 };
-
-		engineType() : window{}, componentFactory{ fileManager }, fileManager{} {
-
-		}
+		
+		engineType() : running{}, window{}, componentFactory{}, systemManager {} {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -34,13 +35,12 @@ namespace png {
 		static entityType getSelectedEntity() { return selectedEntity; }
 
 	private:
-		bool running;
-
+		bool running{};
+		
 		GLHelper* window;
-		fileManagerType fileManager;
 		factoryType componentFactory;
-
-		static entityType selectedEntity;
+		assetsManagerType assetsManager;
+		systemManagerType systemManager;
 	};
 
 	class FPSControlType {

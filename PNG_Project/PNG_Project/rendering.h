@@ -17,7 +17,7 @@ namespace png {
 			float padding[3];         // Add padding to match 16-byte alignment
 
 		};
-		renderingSystemType(factoryType& factoryRf);
+		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager);
 		void init() override;
 		void update() override;
 		void terminate() override;

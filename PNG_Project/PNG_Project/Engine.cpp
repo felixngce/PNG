@@ -30,7 +30,7 @@ namespace png {
 	engineStateType engineType::init() {
 		/*Window init*/
 
-		GLHelper::init(1640, 980, "try");
+		GLHelper::init();
 		//std::cout << glGetString(GL_VERSION);
 
 
@@ -61,9 +61,8 @@ namespace png {
 
 
 		componentFactory.factoryInit();
-		assetsManagerType::getInstance().init();
-		systemManagerType::getInstance().init(componentFactory);
-		//systemManager.init(componentFactory);
+		assetsManager.init();
+		systemManager.init(componentFactory, assetsManager);
 		InputHandler::getInstance().init(window->ptr_window);
 
 		// Create an InputHandler instance with the window
@@ -94,46 +93,14 @@ namespace png {
 		entityType a{};
 		entityType b{};
 
-
-		////Test add entity
-		//a = componentFactory.addEntity();
-		//////b = componentFactory.deserializeEntity();
-		////b = componentFactory.addEntity();
-		//std::cout << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
-		//a = componentFactory.cloneEntity(b);
-		//std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
-		////Test add and access component
-		//componentFactory.setComponent<volumeComponentType>(a, {10.5});
-		/////*std::vector<int> testVec{ 3,4 };
-		////test2Type test{ testVec };
-		////componentFactory.setComponent<test2Type>(b, test);
-		////*/
-		////std::vector<int> testVec{ 3,4 };
-		////test2Type test{ testVec };
-		////componentFactory.setComponent<test2Type>(b, test);
-
-		//volumeComponentType volOutout = componentFactory.getComponentData<volumeComponentType>(a);
-		//std::cout << "a has data " << volOutout.volume << ", " << volOutout.volume << std::endl;
-		//std::cout << "a has signature " << componentFactory.getSignature(a) << std::endl;
-
-		//componentFactory.removeComponent<volumeComponentType>(a);
-		//volOutout = componentFactory.getComponentData<volumeComponentType>(a);
-		//std::cout << "a has data after removal" << volOutout.volume << ", " << volOutout.volume << std::endl;
-		//std::cout << "a has signature after removal " << componentFactory.getSignature(a) << std::endl;
-
-		//componentFactory.removeEntity(a);
-		//std::cout << "Component amount after delete:" << componentFactory.getEntityCount() << std::endl;
-		//test1Type output = componentFactory.getComponentData<test1Type>(b);
-		//test2Type output2 = componentFactory.getComponentData<test2Type>(b);
-		////std::cout << "b has data " << output.x << ", " << output.y << " and ";
-		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
-		//	std::cout << output2.abc[i] << ",";
-		//}
-		//output = componentFactory.getComponentData<test1Type>(a);
-		//output2 = componentFactory.getComponentData<test2Type>(a);
-		////std::cout << "a has data " << output.x << ", " << output.y << " and ";
-		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
-		//	std::cout << output2.abc[i] << ",";
+		//Test add entity
+		a = componentFactory.deserializeEntity();
+		b = componentFactory.cloneEntity(a);
+		a = componentFactory.addEntity();
+		componentFactory.setComponent<xformMatrixComponentType>(a, { {1.1,2.2}, {3.3,4.4}, 5.6 });
+		
+		componentFactory.removeComponent<volumeComponentType>(a);
+		componentFactory.serializeEntity(b);
 		//}
 
 		//componentFactory.serializeEntity(a);
