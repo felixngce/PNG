@@ -101,11 +101,12 @@ namespace png {
 				throw("Fail d_casting for asset");
 			}
 			else {
-				if (typedAsset->getData(key) == nullptr)
-					std::cerr << "Fail getting data for asset " << key << ".Function: " << __FUNCSIG__ << std::endl;
+				if (typedAsset->getData(key) == nullptr) {
 					throw("Fail getting data for asset");
-				else
+				}
+				else {
 					return typedAsset->getData(key);
+				}
 			}
 		}
 
