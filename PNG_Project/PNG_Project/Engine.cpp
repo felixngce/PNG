@@ -11,6 +11,7 @@
 #include "HUDSystem.h"
 #include "Assets.h"
 #include "System.h"
+#include <limits>
 //temp
 #include <iostream>
 #include "ImGui/imgui.h"
@@ -24,6 +25,7 @@
 
 namespace png {
 
+	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
 	entityType engineType::selectedEntity = -1;
 
@@ -202,7 +204,6 @@ namespace png {
 		signatureType renderSignature = systemManagerType::getInstance().getSignature(systemIDType::renderingSysID);
 		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 
-		std::cout << "Entities Arr: " << entitiesArr.size() << std::endl;
 		if (ImGui::Button("Add Game Object")) {
 			componentFactory.addSquareEntity();
 
@@ -210,6 +211,7 @@ namespace png {
 		}
 		if (ImGui::Button("Delete Game Object")) {
 			// Delete the selected game object
+			// != -1
 			if (selectedEntity != -1) {
 				componentFactory.removeEntity(selectedEntity);
 				auto it = std::find(entitiesArr.begin(), entitiesArr.end(), selectedEntity);
@@ -221,7 +223,7 @@ namespace png {
 						selectedEntity = entitiesArr[index - 1];
 					}
 					else {
-						selectedEntity = NULL;
+						selectedEntity = -1;
 					}
 
 					entitiesArr.erase(it);
@@ -235,7 +237,7 @@ namespace png {
 		static int currItemIndex = -1;
 		std::string objectName = "GameObject";
 		// Create the ImGui Combo dropdown list
-		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entitiesArr.size()) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select a GameObj")) {
+		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entitiesArr.size()) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select Obj")) {
 			for (int i = 0; i < entitiesArr.size(); i++) {
 				bool isSelected = (currItemIndex == i);
 				if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {

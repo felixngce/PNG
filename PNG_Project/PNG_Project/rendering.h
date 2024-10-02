@@ -23,7 +23,7 @@ namespace png {
 		void terminate() override;
 		void render();
 		void spawn2500Entities();
-
+		GLuint loadTexture(const std::string& filename);
 		void createSquareMesh();
 		void setupShader();
 		void cleanup();
@@ -31,6 +31,7 @@ namespace png {
 		//Temp???
 		meshType squareMesh;
 		shaderType colShader;
+		shaderType texShader;
 		textureType texture;
 		size_t entityCount;
 

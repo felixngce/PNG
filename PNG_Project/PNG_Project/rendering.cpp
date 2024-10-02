@@ -1,7 +1,6 @@
 /*!
 @file       Rendering.cpp
 @author  	f.ng@digipen.edu
-@co-author	parminder.singh@digipen.edu
 @date    	22/03/2024
 
 This file implements functionality useful and necessary to build OpenGL
@@ -18,6 +17,9 @@ applications.
 
 #include "Maths.h"
 
+#define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
+#include "stb_image.h"
+
 namespace png {
 	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf } {
 		//set the signature
@@ -27,13 +29,53 @@ namespace png {
 		setSignature(componentIDType::kXForm);
 
 	}
+	void checkOpenGLError(const char* stmt, const char* fname, int line) {
+		GLenum err = glGetError();
+		if (err != GL_NO_ERROR) {
+			std::cerr << "OpenGL error " << err << " at " << fname << ":" << line << " - for " << stmt << std::endl;
+		}
+	}
 
+	#define CHECK_GL_ERROR(stmt) do { \
+			stmt; \
+			checkOpenGLError(#stmt, __FILE__, __LINE__); \
+		} while (0)
+
+
+
+	GLuint renderingSystemType::loadTexture(const std::string& filename) {
+		GLuint textureID;
+		glGenTextures(1, &textureID);
+		glBindTexture(GL_TEXTURE_2D, textureID);
+
+		int width, height, nrChannels;
+		stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
+		unsigned char* data = stbi_load(filename.c_str(), &width, &height, &nrChannels, 0);
+		if (data) {
+			GLenum format = (nrChannels == 3) ? GL_RGB : GL_RGBA;
+			glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+			glGenerateMipmap(GL_TEXTURE_2D);
+
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		}
+		else {
+			std::cerr << "Failed to load texture: " << filename << std::endl;
+			glDeleteTextures(1, &textureID);
+			textureID = 0;
+		}
+
+		stbi_image_free(data);  // Free the loaded image
+		return textureID;
+	}
 
 	void renderingSystemType::init() {
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
-		GLint w = GLHelper::width, h = GLHelper::height;
-		glViewport(0, 0, w, h);
+		//GLint w = GLHelper::width, h = GLHelper::height;
+		//glViewport(0, 0, w, h);
 		createSquareMesh();
 		setupShader();
 
@@ -44,17 +86,57 @@ namespace png {
 			std::cerr << "OpenGL error: " << err << std::endl;
 		}
 		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, translationBuffer);
+		std::string bgTexture = "../Extern/Assets/Libra_Logo_00000.png";
+		texture.id = loadTexture(bgTexture);
 
+		// Set up background texture buffer
+		float quadVertices[] = {
+			// positions   // texCoords
+			-1.0f,  1.0f,  0.0f, 1.0f,   // top-left
+			-1.0f, -1.0f,  0.0f, 0.0f,   // bottom-left
+			 1.0f, -1.0f,  1.0f, 0.0f,   // bottom-right
+			 1.0f,  1.0f,  1.0f, 1.0f    // top-right
+		};
+
+		unsigned int quadIndices[] = {
+			0, 1, 2,
+			2, 3, 0
+		};
+
+		GLuint VBO, EBO;
+		glGenVertexArrays(1, &texture.quadVAO);
+		glGenBuffers(1, &VBO);
+		glGenBuffers(1, &EBO);
+		// bind VAO
+		glBindVertexArray(texture.quadVAO);
+
+		//bind VBO
+		glBindBuffer(GL_ARRAY_BUFFER, VBO);
+		glBufferData(GL_ARRAY_BUFFER, sizeof(quadVertices), quadVertices, GL_STATIC_DRAW);
+
+		//bind EBO
+		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+		glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(quadIndices), quadIndices, GL_STATIC_DRAW);
+
+		// Set the vertex attribute pointers
+		glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)0);
+		glEnableVertexAttribArray(0);
+
+		glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)(2 * sizeof(float)));
+		glEnableVertexAttribArray(1);
+
+		glBindVertexArray(0);
 
 	}
 
+
+
 	void renderingSystemType::update() {
-		//Update the rendering system
+
 		entityType selectedEntity = engineType::getSelectedEntity();
 		double dt = FPSControlType::getInstance().getElapsedTime();
-
-
 		std::vector<xformObj> xFormDataArr{};
+
 
 		// Input handler for selected entity
 		int key, action;
@@ -98,13 +180,9 @@ namespace png {
 
 
 
-
-
-
-
-		//System get the signature and operate with the data
+		//System gets each entity's data based on matching signature
 		entityCount = 0;
-		for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
+		for (std::size_t i{}; i < componentFactory.getMaxEntity()+5; ++i) {
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
 				xformObj objData;
@@ -112,100 +190,43 @@ namespace png {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
 				objData.positionScale = glm::vec4(posData.pos.x, posData.pos.y, xformData.scale.x, xformData.scale.y);
 				objData.rotation = xformData.rotation;
+				//Padding to ensure the size of the struct is a multiple of 16 bytes
+				objData.padding[0] = 0.0f;
+				objData.padding[1] = 0.0f;
+				objData.padding[2] = 0.0f;
 
 				xFormDataArr.push_back(objData);
 			
 			}
 		}
 		if (entityCount > 0) {
+			// Update the buffer data for adding / removing entities
 			glNamedBufferSubData(translationBuffer, 0, xFormDataArr.size() * sizeof(xformObj), xFormDataArr.data());
-			render();
 		}
-
+		render();
 
 	}
 
-	void renderingSystemType::spawn2500Entities() {
-		static bool entitiesSpawned = false;
-		if (!entitiesSpawned) {
-			for (int i = 0; i < 2500; i++) {
-				entityType sqrEntityId{};
-				sqrEntityId = componentFactory.addEntity();
-
-				//Randomly generate pos for square	
-				// 
-
-				float posX = getRandomFloat(-0.95f, 0.95f);
-				float posY = getRandomFloat(-0.95f, 0.95f);
-
-
-				Vec2 posVec{ static_cast<float>(posX), static_cast<float>(posY) };
-				positionComponentType pos{ posVec };
-				componentFactory.setComponent<positionComponentType>(sqrEntityId, pos);
-				//Color component
-				colorComponentType color{ 1.0f, 0.0f, 0.0f, 1.0f };
-				componentFactory.setComponent<colorComponentType>(sqrEntityId, color);
-
-				//velocityComponentType velocity{ Vec2{0.0f, 0.0f} };
-				//setComponent<velocityComponentType>(sqrEntityId, velocity);
-
-				//xform component
-				Vec2 scaleVec{ 0.1f, 0.1f };
-				float rotation = 0.0f;
-				xformComponentType xform{ scaleVec,rotation };
-				componentFactory.setComponent<xformComponentType>(sqrEntityId, xform);
-			}
-			entitiesSpawned = true;
-		}
-		else {
-			int maxEntity = componentFactory.getMaxEntity();
-			for (int i = 0; i < maxEntity; i++) {
-				if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
-					componentFactory.removeEntity(i);
-					
-				}
-			}
-			entitiesSpawned = false;
-		}
-	}
-
-	void renderingSystemType::terminate() {
-		//Terminate the rendering system
-				// Clean up shader.
-		{
-			glUseProgram(0);
-			glDeleteProgram(colShader.id);
-			glDeleteShader(colShader.vertId);
-			glDeleteShader(colShader.fragId);
-
-			//// Detach and delete shaders after linking
-			//glDetachShader(colShader.id, colShader.vertId);
-			//glDetachShader(colShader.id, colShader.fragId);
-			//glDeleteShader(colShader.vertId);
-			//glDeleteShader(colShader.fragId);
-		}
-
-		glBindVertexArray(0);
-
-		// Clean up box mesh.
-		{
-			glDeleteVertexArrays(1, &squareMesh.vao);
-			glInvalidateBufferData(squareMesh.vbo);
-			glInvalidateBufferData(squareMesh.ebo);
-			glDeleteBuffers(1, &squareMesh.vbo);
-			glDeleteBuffers(1, &squareMesh.ebo);
-		}
-	}
-
+	
 	void renderingSystemType::render() {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		CHECK_GL_ERROR(glUseProgram(texShader.id));
+		// Bind the background texture
+		glActiveTexture(GL_TEXTURE0);
+		CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
+		glUniform1i(glGetUniformLocation(texShader.id, "backgroundTexture"), 0);
 
-		//Render the rendering system
+		// Render the fullscreen quad
+		glBindVertexArray(texture.quadVAO);
+		CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
+		GLenum err;		
+		while ((err = glGetError()) != GL_NO_ERROR) {
+			std::cerr << "OpenGL error: " << err << std::endl;
+		}
 		glUseProgram(colShader.id);  // Activate the shader program before rendering
 		// Update the maxInstance uniform every frame
 		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
 		glUniform1i(maxInstanceLocation, entityCount);
-		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			std::cerr << "OpenGL error: " << err << std::endl;
 		}
@@ -281,20 +302,6 @@ namespace png {
 		glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);
 		glBindVertexArray(0);
 
-       /* glCreateVertexArrays(1, &squareMesh.vao);
-        glEnableVertexArrayAttrib(squareMesh.vao, 0);
-        glVertexArrayVertexBuffer(squareMesh.vao, 0, squareMesh.vbo, 0, sizeof(glm::vec2));
-        glVertexArrayAttribFormat(squareMesh.vao, 0, 2, GL_FLOAT, GL_FALSE, 0);
-        glVertexArrayAttribBinding(squareMesh.vao, 0, 0);
-
-        glEnableVertexArrayAttrib(squareMesh.vao, 1);
-        glVertexArrayVertexBuffer(squareMesh.vao, 1, squareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec2));
-        glVertexArrayAttribFormat(squareMesh.vao, 1, 2, GL_FLOAT, GL_FALSE, 0);
-        glVertexArrayAttribBinding(squareMesh.vao, 1, 1);
-
-        glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);*/
-
-        //assetsManagerType::getInstance().setAsset<meshType>("squareMesh", squareMesh);
     }
 	void checkShaderCompilation(GLuint shader) {
 		GLint success;
@@ -317,7 +324,7 @@ namespace png {
 	}
 	void renderingSystemType::setupShader() {
 
-
+		//Shader program setup for colored square
 		char const* vertexShader[]{ R"(
         #version 450 core
         layout (location=8) in vec2 aVertexPosition;
@@ -393,18 +400,152 @@ namespace png {
 		glLinkProgram(colShader.id);
 		checkProgramLinking(colShader.id);
 
+		// Buffer size for colored square is set to 2550 instances
+		// maxInstance is a uniform var to tell the shader how many instances to process
 		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
-
 		// Set the uniform value for maxInstance
-		int maxInstance = entityCount;  // Example value for the number of instances
+		int maxInstance = entityCount; 
 		glUseProgram(colShader.id);
 		glUniform1i(maxInstanceLocation, maxInstance);
+
+
+
+		// Shader program
+		const char* vertexShaderSource[]{ R"(
+		#version 450 core
+		layout(location = 0) in vec2 aPos;
+		layout(location = 1) in vec2 aTexCoord;
+		out vec2 TexCoord;
+		void main()
+		{
+			gl_Position = vec4(aPos, 0.0, 1.0);
+			TexCoord = aTexCoord;
+		}
+		)" };
+
+		const char* fragmentShaderSource[]{ R"(
+		#version 450 core
+		out vec4 FragColor;
+		in vec2 TexCoord;
+		uniform sampler2D backgroundTexture;
+		void main()
+		{
+			FragColor = texture(backgroundTexture, TexCoord);
+		}
+	)" };
+
+		texShader.id = glCreateProgram();
+		texShader.vertId = glCreateShader(GL_VERTEX_SHADER);
+		texShader.fragId = glCreateShader(GL_FRAGMENT_SHADER);
+
+
+		glShaderSource(texShader.vertId, 1, vertexShaderSource, nullptr);
+		glCompileShader(texShader.vertId);
+		checkShaderCompilation(texShader.vertId);
+
+		glShaderSource(texShader.fragId, 1, fragmentShaderSource, nullptr);
+		glCompileShader(texShader.fragId);
+		checkShaderCompilation(texShader.fragId);
+
+		glAttachShader(texShader.id, texShader.vertId);
+		glAttachShader(texShader.id, texShader.fragId);
+		glLinkProgram(texShader.id);
+		checkProgramLinking(texShader.id);
 	}
 
+
+	void renderingSystemType::spawn2500Entities() {
+		static bool entitiesSpawned = false;
+		if (!entitiesSpawned) {
+			for (int i = 0; i < 2500; i++) {
+				entityType sqrEntityId{};
+				sqrEntityId = componentFactory.addEntity();
+
+				//Randomly generate pos for square	
+				// 
+
+				float posX = getRandomFloat(-0.95f, 0.95f);
+				float posY = getRandomFloat(-0.95f, 0.95f);
+
+
+				Vec2 posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+				positionComponentType pos{ posVec };
+				componentFactory.setComponent<positionComponentType>(sqrEntityId, pos);
+				//Color component
+				colorComponentType color{ 1.0f, 0.0f, 0.0f, 1.0f };
+				componentFactory.setComponent<colorComponentType>(sqrEntityId, color);
+
+				//velocityComponentType velocity{ Vec2{0.0f, 0.0f} };
+				//setComponent<velocityComponentType>(sqrEntityId, velocity);
+
+				//xform component
+				Vec2 scaleVec{ 0.1f, 0.1f };
+				float rotation = 0.0f;
+				xformComponentType xform{ scaleVec,rotation };
+				componentFactory.setComponent<xformComponentType>(sqrEntityId, xform);
+			}
+			entitiesSpawned = true;
+		}
+		else {
+			int maxEntity = componentFactory.getMaxEntity();
+			for (int i = 0; i < maxEntity; i++) {
+				if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+					componentFactory.removeEntity(i);
+
+				}
+			}
+			entitiesSpawned = false;
+		}
+	}
+
+	void renderingSystemType::terminate() {
+		//Terminate the rendering system
+				// Clean up shader.
+		{
+			glUseProgram(0);
+			glDeleteProgram(colShader.id);
+			glDeleteShader(colShader.vertId);
+			glDeleteShader(colShader.fragId);
+
+			// Detach and delete shaders after linking
+			glDetachShader(texture.id, texShader.vertId);
+			glDetachShader(texture.id, texShader.fragId);
+			glDeleteShader(texShader.vertId);
+			glDeleteShader(texShader.fragId);
+		}
+
+		glBindVertexArray(0);
+
+		// Clean up box mesh.
+		{
+			glDeleteVertexArrays(1, &squareMesh.vao);
+			glInvalidateBufferData(squareMesh.vbo);
+			glInvalidateBufferData(squareMesh.ebo);
+			glDeleteBuffers(1, &squareMesh.vbo);
+			glDeleteBuffers(1, &squareMesh.ebo);
+		}
+	}
 	void renderingSystemType::cleanup() {
 
 		return;
 	}
 
+	void printBufferRawData(GLuint bufferID, std::size_t size) {
+		// Allocate memory to hold the buffer data
+		unsigned char* data = new unsigned char[size];
+
+		// Copy buffer data to client memory
+		glGetNamedBufferSubData(bufferID, 0, size, data);
+
+		// Print out the bytes in 1s and 0s
+		for (std::size_t i = 0; i < size; ++i) {
+			// Print each byte as a series of 8 bits
+			for (int j = 7; j >= 0; --j) {
+				std::cout << ((data[i] >> j) & 1);
+			}
+			std::cout << " ";  // Separate bytes for readability
+		}
+		std::cout << std::endl;
+	}
 
 }
