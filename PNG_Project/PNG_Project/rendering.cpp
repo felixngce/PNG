@@ -51,6 +51,7 @@ namespace png {
 
 		int width, height, nrChannels;
 		stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
+		
 		unsigned char* data = stbi_load(filename.c_str(), &width, &height, &nrChannels, 0);
 		if (data) {
 			GLenum format = (nrChannels == 3) ? GL_RGB : GL_RGBA;
@@ -375,7 +376,7 @@ namespace png {
 			float r = translations[gl_InstanceID].r;
 			float g = translations[gl_InstanceID].g;
 			float b = translations[gl_InstanceID].b;
-			vColor = aVertexColor * vec3(r, g, b);
+			vColor = vec3(r, g, b);
         }
     )" };
 
