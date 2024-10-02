@@ -32,7 +32,7 @@ namespace png {
 		bool engineRunning();
 
 		static entityType getSelectedEntity() { return selectedEntity; }
-
+		static bool isBackgroundSet() { return setBackground; }
 	private:
 		bool running;
 
@@ -41,6 +41,7 @@ namespace png {
 		factoryType componentFactory;
 
 		static entityType selectedEntity;
+		static bool setBackground;
 	};
 
 	class FPSControlType {

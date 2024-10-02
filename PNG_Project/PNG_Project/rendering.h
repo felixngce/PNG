@@ -24,6 +24,7 @@ namespace png {
 		void terminate() override;
 		void render();
 		void spawn2500Entities();
+		void toRenderBackground(bool toRender) { renderBackground = toRender; }
 		GLuint loadTexture(const std::string& filename);
 		void createSquareMesh();
 		void setupShader();
@@ -38,6 +39,8 @@ namespace png {
 
 		GLsizeiptr shaderDataBufferSize = 2550 * sizeof(xformObj);
 		GLuint shaderDataBuffer = 0;
+
+		bool renderBackground = false;
 
 
 	};

@@ -21,7 +21,8 @@ applications.
 #include "stb_image.h"
 
 namespace png {
-	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf } {
+	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf }
+		, colShader{}, entityCount{ 0 }, squareMesh{}, texShader{}, texture{} {
 		//set the signature
 		//setSignature(componentIDType::kTexture);
 		setSignature(componentIDType::kColor);
@@ -138,8 +139,7 @@ namespace png {
 		std::vector<xformObj> shaderDataArr{};
 
 
-		// Input handler for selected entity
-		int key, action;
+
 		//Scale selectedEntity larger
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_UP)) {
 			//InputHandler::getInstance().key
@@ -212,15 +212,18 @@ namespace png {
 	
 	void renderingSystemType::render() {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-		CHECK_GL_ERROR(glUseProgram(texShader.id));
-		// Bind the background texture
-		glActiveTexture(GL_TEXTURE0);
-		CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
-		glUniform1i(glGetUniformLocation(texShader.id, "backgroundTexture"), 0);
+		
 
 		// Render the fullscreen quad
 		glBindVertexArray(texture.quadVAO);
-		CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
+		if (engineType::isBackgroundSet()) {
+			CHECK_GL_ERROR(glUseProgram(texShader.id));
+			// Bind the background texture
+			glActiveTexture(GL_TEXTURE0);
+			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
+			glUniform1i(glGetUniformLocation(texShader.id, "backgroundTexture"), 0);
+			CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
+		}
 		GLenum err;		
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			std::cerr << "OpenGL error: " << err << std::endl;
@@ -228,7 +231,7 @@ namespace png {
 		glUseProgram(colShader.id);  // Activate the shader program before rendering
 		// Update the maxInstance uniform every frame
 		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
-		glUniform1i(maxInstanceLocation, entityCount);
+		glUniform1i(maxInstanceLocation, static_cast<GLint>(entityCount));
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			std::cerr << "OpenGL error: " << err << std::endl;
 		}
@@ -237,15 +240,13 @@ namespace png {
 		glBindVertexArray(squareMesh.vao);
 		//componentFactory.
 		if (entityCount > 1) {
-			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, entityCount);
-			GLenum err;
+			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLint>(entityCount));
 			while ((err = glGetError()) != GL_NO_ERROR) {
 				std::cerr << "OpenGL error: " << err << std::endl;
 			}
 		}
 		else {
 			glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-			GLenum err;
 			while ((err = glGetError()) != GL_NO_ERROR) {
 				std::cerr << "OpenGL error: " << err << std::endl;
 			}
@@ -412,9 +413,9 @@ namespace png {
 		// maxInstance is a uniform var to tell the shader how many instances to process
 		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
 		// Set the uniform value for maxInstance
-		int maxInstance = entityCount; 
+		size_t maxInstance = entityCount; 
 		glUseProgram(colShader.id);
-		glUniform1i(maxInstanceLocation, maxInstance);
+		glUniform1i(maxInstanceLocation, static_cast<GLint>(maxInstance));
 
 
 
@@ -495,7 +496,7 @@ namespace png {
 			entitiesSpawned = true;
 		}
 		else {
-			int maxEntity = componentFactory.getMaxEntity();
+			size_t maxEntity = componentFactory.getMaxEntity();
 			for (int i = 0; i < maxEntity; i++) {
 				if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 					componentFactory.removeEntity(i);

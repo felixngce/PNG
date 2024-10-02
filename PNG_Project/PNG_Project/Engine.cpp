@@ -28,7 +28,7 @@ namespace png {
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
 	entityType engineType::selectedEntity = -1;
-
+	bool engineType::setBackground = false;
 	engineStateType engineType::init() {
 		/*Window init*/
 
@@ -203,6 +203,7 @@ namespace png {
 
 		signatureType renderSignature = systemManagerType::getInstance().getSignature(systemIDType::renderingSysID);
 		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+		ImGui::Checkbox("Render Background", &setBackground);
 
 		if (ImGui::Button("Add Game Object")) {
 			componentFactory.addSquareEntity();
