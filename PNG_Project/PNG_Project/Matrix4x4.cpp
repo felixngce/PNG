@@ -147,7 +147,7 @@ namespace png {
     // inverse matrix
     void Matrix4x4::Mtx44Inverse(Matrix4x4* pResult, float* determinant,
                                 const Matrix4x4& pMtx) {
-        // hvnt finish
+        // xt TODO
     }
 
     // test matrix4x4
