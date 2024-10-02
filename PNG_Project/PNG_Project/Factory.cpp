@@ -14,7 +14,6 @@ namespace png {
 		createComponent<componentDataType<colorComponentType>>(componentIDType::kColor);
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
-		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
 
 		return;

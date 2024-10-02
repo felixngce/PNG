@@ -40,7 +40,7 @@ namespace png {
 			return;
 		}
 
-		void serializeComponentData(const xformMatrixComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+		void serializeComponentData(const xformComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
 			rapidjson::Value scale{ rapidjson::kObjectType };
@@ -52,13 +52,6 @@ namespace png {
 			scale.AddMember("y", yValue, allocator);
 			component.AddMember("Scale", scale, allocator);
 
-			rapidjson::Value trans{ rapidjson::kObjectType };
-			xValue.SetFloat(data.translation.x);
-			trans.AddMember("x", xValue, allocator);
-			yValue.SetFloat(data.translation.y);
-			trans.AddMember("y", yValue, allocator);
-			component.AddMember("Translation", trans, allocator);
-
 			rapidjson::Value rot;
 			rot.SetFloat(data.rotation);
 			component.AddMember("Rotation", rot, allocator);
@@ -68,7 +61,7 @@ namespace png {
 
 			return;
 		}
-		void deserializeComponentData(xformMatrixComponentType& data, rapidjson::Document& document) {
+		void deserializeComponentData(xformComponentType& data, rapidjson::Document& document) {
 			if (!document.HasMember("Transform Matrix") || !document["Transform Matrix"].IsObject()) {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
@@ -82,16 +75,6 @@ namespace png {
 				}
 				if (scale.HasMember("y")) {
 					data.scale.y = scale["y"].GetFloat();
-				}
-			}
-
-			if (component.HasMember("Translation")) {
-				const rapidjson::Value& trans = component["Translation"];
-				if (trans.HasMember("x")) {
-					data.translation.x = trans["x"].GetFloat();
-				}
-				if (trans.HasMember("y")) {
-					data.translation.y = trans["y"].GetFloat();
 				}
 			}
 

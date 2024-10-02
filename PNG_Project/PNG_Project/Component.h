@@ -25,7 +25,6 @@ namespace png {
 		kColor,
 		kPosition,
 		kXForm,
-		kXFormMatrix,
 		kVelocity
 	};
 
@@ -50,12 +49,6 @@ namespace png {
 		Vec2 scale;
 		float rotation;
 		//pos represents translate
-	};
-
-	struct xformMatrixComponentType {
-		Vec2 scale;
-		Vec2 translation;
-		float rotation;
 	};
 
 	struct velocityComponentType {
@@ -113,12 +106,12 @@ namespace png {
 			return typeid(T);
 		}
 		void serializeComponent(rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID) override {
-			//serialization::serializeComponentData(dataArray[entityID], document, allocator);
+			serialization::serializeComponentData(dataArray[entityID], document, allocator);
 			return;
 		}
 		void deserializeComponent(rapidjson::Document& document, entityType entityID) override{
 			T componentData{};
-			//serialization::deserializeComponentData(componentData, document);
+			serialization::deserializeComponentData(componentData, document);
 			setData(entityID, std::move(componentData));
 			return;
 		}
