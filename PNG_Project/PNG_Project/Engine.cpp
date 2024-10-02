@@ -230,7 +230,6 @@ namespace png {
 				}
 			}
 
-			//entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 
 		}
 

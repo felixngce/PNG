@@ -79,13 +79,13 @@ namespace png {
 		createSquareMesh();
 		setupShader();
 
-		glCreateBuffers(1, &translationBuffer);
-		glNamedBufferStorage(translationBuffer, translationBufferSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
+		glCreateBuffers(1, &shaderDataBuffer);
+		glNamedBufferStorage(shaderDataBuffer, shaderDataBufferSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
 		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			std::cerr << "OpenGL error: " << err << std::endl;
 		}
-		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, translationBuffer);
+		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, shaderDataBuffer);
 		std::string bgTexture = "../Extern/Assets/Libra_Logo_00000.png";
 		texture.id = loadTexture(bgTexture);
 
@@ -135,7 +135,7 @@ namespace png {
 
 		entityType selectedEntity = engineType::getSelectedEntity();
 		double dt = FPSControlType::getInstance().getElapsedTime();
-		std::vector<xformObj> xFormDataArr{};
+		std::vector<xformObj> shaderDataArr{};
 
 
 		// Input handler for selected entity
@@ -182,26 +182,28 @@ namespace png {
 
 		//System gets each entity's data based on matching signature
 		entityCount = 0;
-		for (std::size_t i{}; i < componentFactory.getMaxEntity()+5; ++i) {
+		size_t maxEntity = 5000;
+		for (std::size_t i{}; i < maxEntity; ++i) {
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
 				xformObj objData;
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
+				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
 				objData.positionScale = glm::vec4(posData.pos.x, posData.pos.y, xformData.scale.x, xformData.scale.y);
 				objData.rotation = xformData.rotation;
 				//Padding to ensure the size of the struct is a multiple of 16 bytes
-				objData.padding[0] = 0.0f;
-				objData.padding[1] = 0.0f;
-				objData.padding[2] = 0.0f;
+				objData.r = colorData.r;
+				objData.g = colorData.g;
+				objData.b = colorData.b;
 
-				xFormDataArr.push_back(objData);
+				shaderDataArr.push_back(objData);
 			
 			}
 		}
 		if (entityCount > 0) {
 			// Update the buffer data for adding / removing entities
-			glNamedBufferSubData(translationBuffer, 0, xFormDataArr.size() * sizeof(xformObj), xFormDataArr.data());
+			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
 		render();
 
@@ -332,6 +334,8 @@ namespace png {
 		struct xformObj {
 			vec4 positionScale;  // (x, y, scaleX, scaleY)
 			float rotation;      // Rotation in radians
+			//vec3 color;          
+			float r, g, b;       
 		};
 		layout(std430, binding = 0) buffer TranslationBuffer {
 
@@ -366,7 +370,11 @@ namespace png {
 			// Final position in clip space
 			gl_Position = vec4(pos_x, pos_y, 0.0, 1.0);
 
-			vColor = aVertexColor;
+			// Set color from the instance data
+			float r = translations[gl_InstanceID].r;
+			float g = translations[gl_InstanceID].g;
+			float b = translations[gl_InstanceID].b;
+			vColor = aVertexColor * vec3(r, g, b);
         }
     )" };
 

@@ -116,13 +116,16 @@ namespace png {
 		float posX = getRandomFloat(-0.95f,0.95f);
 		float posY = getRandomFloat(-0.95f, 0.95f);
 
+		float r = getRandomFloat(0.0f, 1.0f);
+		float g = getRandomFloat(0.0f, 1.0f);
+		float b = getRandomFloat(0.0f, 1.0f);
 
 		Vec2 posVec{ static_cast<float>(posX), static_cast<float>(posY) };
 		positionComponentType pos{ posVec };
 		setComponent<positionComponentType>(sqrEntityId, pos);
 
 		//Color component
-		colorComponentType color{ 1.0f, 0.0f, 0.0f, 1.0f };
+		colorComponentType color{ r, g, b, 1.0f };
 		setComponent<colorComponentType>(sqrEntityId, color);
 
 		//velocityComponentType velocity{ Vec2{0.0f, 0.0f} };

@@ -14,7 +14,8 @@ namespace png {
 		struct xformObj {
 			glm::vec4 positionScale;
 			float rotation;
-			float padding[3];         // Add padding to match 16-byte alignment
+			float r, g, b;        // Add padding to match 16-byte alignment
+
 
 		};
 		renderingSystemType(factoryType& factoryRf);
@@ -35,8 +36,8 @@ namespace png {
 		textureType texture;
 		size_t entityCount;
 
-		GLsizeiptr translationBufferSize = 2550 * sizeof(xformObj);
-		GLuint translationBuffer = 0;
+		GLsizeiptr shaderDataBufferSize = 2550 * sizeof(xformObj);
+		GLuint shaderDataBuffer = 0;
 
 
 	};
