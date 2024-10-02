@@ -10,11 +10,13 @@
 
 namespace png {
 	void factoryType::factoryInit() {
-
 		createComponent<componentDataType<colorComponentType>>(componentIDType::kColor);
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
+
+		deserializeEntity("./object_1.json");
+		deserializeEntity("./object_2.json");
 
 		return;
 	}
@@ -37,12 +39,14 @@ namespace png {
 	}
 	
 	void factoryType::removeEntity(entityType entityID) {
-		entityManager.destroyEntity(entityID);
+		
 		for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
-			if (entityManager.checkSignature(entityID, i)) {
-				componentManager.deleteData(entityID, i);
+			componentIDType componentID = static_cast<componentIDType>(i);
+			if (entityManager.checkSignature(entityID, componentID)) {
+				componentManager.deleteData(entityID, componentID);
 			}
 		}
+		entityManager.destroyEntity(entityID);
 		return;
 	}
 
@@ -75,7 +79,7 @@ namespace png {
 					componentManager.serilaizeComponent(document, allocator, entityID, componentID);
 				}
 			}
-			fileManagerType::getInstance().writeJSON("./test.json", document);
+			fileManagerType::getInstance().writeJSON("./object_1.json", document);
 		}
 		return;
 	}
@@ -89,9 +93,9 @@ namespace png {
 		}
 	}
 	///
-	entityType factoryType::deserializeEntity() {
+	entityType factoryType::deserializeEntity(std::string filename) {
 		rapidjson::Document document;
-		if (fileManagerType::getInstance().readJSON("./test.json", document)) {
+		if (fileManagerType::getInstance().readJSON(filename, document)) {
 			entityType entityID(entityManager.deserializeEntity(document));
 			for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
 				componentIDType componentID = static_cast<componentIDType>(i);
@@ -119,7 +123,7 @@ namespace png {
 		float posY = getRandomFloat(-0.95f, 0.95f);
 
 
-		Vec2 posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+		Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
 		positionComponentType pos{ posVec };
 		setComponent<positionComponentType>(sqrEntityId, pos);
 
@@ -127,11 +131,11 @@ namespace png {
 		colorComponentType color{ 1.0f, 0.0f, 0.0f, 1.0f };
 		setComponent<colorComponentType>(sqrEntityId, color);
 
-		//velocityComponentType velocity{ Vec2{0.0f, 0.0f} };
+		//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
 		//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
 		//xform component
-		Vec2 scaleVec{ 0.1f, 0.1f };
+		Vector2DType scaleVec{ 0.1f, 0.1f };
 		float rotation = 0.0f;
 		xformComponentType xform{ scaleVec,rotation };
 		setComponent<xformComponentType>(sqrEntityId, xform);

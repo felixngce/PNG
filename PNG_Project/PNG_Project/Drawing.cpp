@@ -86,40 +86,40 @@ void png::Renderer::Init()
 {
 	// Create box mesh.
 	{
-		Vec2 pos[4]
+		Vector2DType pos[4]
 		{
-			Vec2{ -0.5f, 0.5f },
-			Vec2{ -0.5f, -0.5f },
-			Vec2{ 0.5f, -0.5f },
-			Vec2{ 0.5f, 0.5f }
+			Vector2DType{ -0.5f, 0.5f },
+			Vector2DType{ -0.5f, -0.5f },
+			Vector2DType{ 0.5f, -0.5f },
+			Vector2DType{ 0.5f, 0.5f }
 		};
-		Vec2 uv[4]
+		Vector2DType uv[4]
 		{
-			Vec2{ 0.0f, 1.0f },
-			Vec2{ 0.0f, 0.0f },
-			Vec2{ 1.0f, 0.0f },
-			Vec2{ 1.0f, 1.0f }
+			Vector2DType{ 0.0f, 1.0f },
+			Vector2DType{ 0.0f, 0.0f },
+			Vector2DType{ 1.0f, 0.0f },
+			Vector2DType{ 1.0f, 1.0f }
 		};
 		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
 
 		box.idx_count = 6;
 
 		glCreateBuffers(1, &box.vbo);
-		glNamedBufferStorage(box.vbo, 8 * sizeof(Vec2), nullptr, GL_DYNAMIC_STORAGE_BIT);
-		glNamedBufferSubData(box.vbo, 0, 4 * sizeof(Vec2), pos);
-		glNamedBufferSubData(box.vbo, 4 * sizeof(Vec2), 4 * sizeof(Vec2), uv);
+		glNamedBufferStorage(box.vbo, 8 * sizeof(Vector2DType), nullptr, GL_DYNAMIC_STORAGE_BIT);
+		glNamedBufferSubData(box.vbo, 0, 4 * sizeof(Vector2DType), pos);
+		glNamedBufferSubData(box.vbo, 4 * sizeof(Vector2DType), 4 * sizeof(Vector2DType), uv);
 
 		glCreateBuffers(1, &box.ebo);
 		glNamedBufferStorage(box.ebo, 6 * sizeof(unsigned short), idx, 0);
 
 		glCreateVertexArrays(1, &box.vao);
 		glEnableVertexArrayAttrib(box.vao, 0);
-		glVertexArrayVertexBuffer(box.vao, 0, box.vbo, 0, sizeof(Vec2));
+		glVertexArrayVertexBuffer(box.vao, 0, box.vbo, 0, sizeof(Vector2DType));
 		glVertexArrayAttribFormat(box.vao, 0, 2, GL_FLOAT, GL_FALSE, 0);
 		glVertexArrayAttribBinding(box.vao, 0, 0);
 
 		glEnableVertexArrayAttrib(box.vao, 1);
-		glVertexArrayVertexBuffer(box.vao, 1, box.vbo, 4 * sizeof(Vec2), sizeof(Vec2));
+		glVertexArrayVertexBuffer(box.vao, 1, box.vbo, 4 * sizeof(Vector2DType), sizeof(Vector2DType));
 		glVertexArrayAttribFormat(box.vao, 1, 2, GL_FLOAT, GL_FALSE, 0);
 		glVertexArrayAttribBinding(box.vao, 1, 1);
 
@@ -128,25 +128,25 @@ void png::Renderer::Init()
 
 	// Create circle mesh.
 	{
-		Vec2 pos[17]
+		Vector2DType pos[17]
 		{
-			Vec2{ -0.461940f, 0.191341f },
-			Vec2{ -0.353554f, 0.353553f },
-			Vec2{ -0.191342f, 0.461940f },
-			Vec2{ 0.0f, 0.5f },
-			Vec2{ 0.191341f, 0.461940f },
-			Vec2{ 0.353553f, 0.353554f },
-			Vec2{ 0.461940f, 0.191342f },
-			Vec2{ 0.5f, 0.0f },
-			Vec2{ 0.461940f, -0.191342f },
-			Vec2{ 0.353553f, -0.353553f },
-			Vec2{ 0.191342f, -0.461940f },
-			Vec2{ 0.0f, -0.5f },
-			Vec2{ -0.191342f, -0.461940f },
-			Vec2{ -0.353553f, -0.353553f },
-			Vec2{ -0.461940f, -0.191342f },
-			Vec2{ -0.5f, 0.0f },
-			Vec2{ 0.0f, 0.0f }
+			Vector2DType{ -0.461940f, 0.191341f },
+			Vector2DType{ -0.353554f, 0.353553f },
+			Vector2DType{ -0.191342f, 0.461940f },
+			Vector2DType{ 0.0f, 0.5f },
+			Vector2DType{ 0.191341f, 0.461940f },
+			Vector2DType{ 0.353553f, 0.353554f },
+			Vector2DType{ 0.461940f, 0.191342f },
+			Vector2DType{ 0.5f, 0.0f },
+			Vector2DType{ 0.461940f, -0.191342f },
+			Vector2DType{ 0.353553f, -0.353553f },
+			Vector2DType{ 0.191342f, -0.461940f },
+			Vector2DType{ 0.0f, -0.5f },
+			Vector2DType{ -0.191342f, -0.461940f },
+			Vector2DType{ -0.353553f, -0.353553f },
+			Vector2DType{ -0.461940f, -0.191342f },
+			Vector2DType{ -0.5f, 0.0f },
+			Vector2DType{ 0.0f, 0.0f }
 		};
 
 		unsigned short idx[48]
@@ -172,14 +172,14 @@ void png::Renderer::Init()
 		circle.idx_count = 48;
 
 		glCreateBuffers(1, &circle.vbo);
-		glNamedBufferStorage(circle.vbo, 17 * sizeof(Vec2), pos, 0);
+		glNamedBufferStorage(circle.vbo, 17 * sizeof(Vector2DType), pos, 0);
 
 		glCreateBuffers(1, &circle.ebo);
 		glNamedBufferStorage(circle.ebo, 48 * sizeof(unsigned short), idx, 0);
 
 		glCreateVertexArrays(1, &circle.vao);
 		glEnableVertexArrayAttrib(circle.vao, 0);
-		glVertexArrayVertexBuffer(circle.vao, 0, circle.vbo, 0, sizeof(Vec2));
+		glVertexArrayVertexBuffer(circle.vao, 0, circle.vbo, 0, sizeof(Vector2DType));
 		glVertexArrayAttribFormat(circle.vao, 0, 2, GL_FLOAT, GL_FALSE, 0);
 		glVertexArrayAttribBinding(circle.vao, 0, 0);
 
@@ -247,7 +247,7 @@ void png::Renderer::ClearColorBuffer()
 	glClear(GL_COLOR_BUFFER_BIT);
 }
 
-void png::Renderer::DrawSquare(Vec2 pos, float rot, Vec2 scale, float r, float g, float b)
+void png::Renderer::DrawSquare(Vector2DType pos, float rot, Vector2DType scale, float r, float g, float b)
 {
 	glm::mat4 object_to_world{ 1.0f };
 
@@ -300,7 +300,7 @@ void png::Renderer::DrawSquare(Vec2 pos, float rot, Vec2 scale, float r, float g
 	glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(box.idx_count), GL_UNSIGNED_SHORT, nullptr);
 }
 
-void png::Renderer::DrawCircle(Vec2 pos, Vec2 scale, float r, float g, float b)
+void png::Renderer::DrawCircle(Vector2DType pos, Vector2DType scale, float r, float g, float b)
 {
 	glm::mat4 object_to_world{ 1.0f };
 

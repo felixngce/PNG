@@ -70,7 +70,7 @@ namespace png {
 
 		void serializeEntity(entityType);
 		void serializeAllEntity();
-		entityType deserializeEntity();
+		entityType deserializeEntity(std::string);
 		void deserializeAllEntity();
 
 		void addSquareEntity();

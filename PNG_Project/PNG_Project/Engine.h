@@ -22,7 +22,6 @@ namespace png {
 	class engineType
 	{
 	public:
-		const double targetFrameTime{ 1 / 60.0 };
 		
 		engineType() : running{}, window{}, componentFactory{}, systemManager {} {}
 		engineStateType init();
@@ -49,6 +48,7 @@ namespace png {
 		void end();
 		double getElapsedTime();
 		double getCurrentTime();
+		double getFPS();
 		static FPSControlType& getInstance() { static FPSControlType instance; return instance; }
 	private:
 		FPSControlType() = default;
@@ -56,6 +56,9 @@ namespace png {
 		double startTime;
 		double endTime;
 		double elapsedTime;
+		int frameCount;
+		double totalElapsedTime;
+		double FPS;
 	};
 
 

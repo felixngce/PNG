@@ -58,35 +58,38 @@ namespace png {
 		//Scale selectedEntity larger
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_UP)) {
 			//InputHandler::getInstance().key
-			std::cout << "Key: UP IS PRESSED"  << std::endl;
-			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.scale.x += 0.1f * static_cast<float>(dt);
-			xformData.scale.y += 0.1f * static_cast<float>(dt);
-			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.scale.x += 0.1f * static_cast<float>(dt);
+				xformData.scale.y += 0.1f * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
 		}
 		//Scale selectedEntity smaller
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_DOWN)) {
-			std::cout << "Key: ";
-			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.scale.x -= 0.1f * static_cast<float>(dt);
-			xformData.scale.y -= 0.1f * static_cast<float>(dt);
-			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.scale.x -= 0.1f * static_cast<float>(dt);
+				xformData.scale.y -= 0.1f * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
 		}
 
 		//Rotate selectedEntity clockwise
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_LEFT)) {
-			std::cout << "Key: ";
-			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.rotation += M_PI * static_cast<float>(dt);
-			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.rotation += M_PI_2D * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
 		}
 		//Rotate selectedEntity counter-clockwise
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_RIGHT)) {
-			std::cout << "Key: ";
-			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.rotation -= M_PI * static_cast<float>(dt);
-			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.rotation -= M_PI_2D * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
 		}
 
 

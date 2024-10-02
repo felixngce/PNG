@@ -20,7 +20,6 @@ namespace png {
 		// Unable to print onto guiwindow because window isnt initialised. 
 		// Throwing to Log file instead.
 		throw("GLFW init has failed - abort program!");
-		return false;
 	}
 
 		// Before asking GLFW to create an OpenGL context, we specify the minimum constraints in that context:
@@ -41,8 +40,6 @@ namespace png {
 		// Unable to print onto window because window isnt initialised. 
 		// Throwing to Log file instead.
 		throw("GLFW unable to create OpenGL context - abort program"); 
-		
-		return false;
 	}
 
 		glfwMakeContextCurrent(GLHelper::ptr_window);

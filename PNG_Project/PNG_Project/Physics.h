@@ -26,7 +26,7 @@ namespace png {
 
 	float CalculateDistance(float x1, float y1, float x2, float y2);
 
-	void SnapToNearestCell(Vec2& blueSquarePos);
+	void SnapToNearestCell(Vector2DType& blueSquarePos);
    
 
 

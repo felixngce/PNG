@@ -59,9 +59,7 @@ namespace png {
 		}
 		const T& getData(const std::string& key) {
 			if (nameToAssetDataMap.find(key) == nameToAssetDataMap.end()) {
-				std::cerr << "Attempt to getData to asset " << key << ". Function: " << __FUNCSIG__ << std::endl;
-				const T& failValue{};
-				return failValue;
+				throw("Attempt to getData to asset");
 			}
 			else {
 				return nameToAssetDataMap[key];
@@ -91,8 +89,7 @@ namespace png {
 					return assetsArray->getID();
 				}
 			}
-			std::cerr << "No component found " << ".Function: " << __FUNCSIG__ << std::endl;
-			return 0;
+			throw("No component found");
 		}
 
 		template <typename T>
@@ -101,11 +98,12 @@ namespace png {
 			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
 			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
 			if (typedAsset == nullptr) {
-				std::cerr << "Fail d_casting for asset " << key << ".Function: " << __FUNCSIG__ << std::endl;
+				throw("Fail d_casting for asset");
 			}
 			else {
 				if (typedAsset->getData(key) == nullptr)
 					std::cerr << "Fail getting data for asset " << key << ".Function: " << __FUNCSIG__ << std::endl;
+					throw("Fail getting data for asset");
 				else
 					return typedAsset->getData(key);
 			}
@@ -117,7 +115,7 @@ namespace png {
 			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
 			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
 			if (typedAsset == nullptr) {
-				std::cerr << "Fail d_casting for asset " << key << ".Function: " << __FUNCSIG__ << std::endl;
+				throw("Fail d_casting for asset");
 			}
 			else {
 				typedAsset->setData(key, std::move(data));
@@ -130,7 +128,7 @@ namespace png {
 			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
 			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
 			if (typedAsset == nullptr) {
-				std::cerr << "Fail d_casting for asset " << key << ".Function: " << __FUNCSIG__ << std::endl;
+				throw("Fail d_casting for asset");
 			}
 			else {
 				typedAsset->setData(key, data);

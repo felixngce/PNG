@@ -24,48 +24,44 @@ int keyValueTemp = 0;
 
 std::unordered_map<int, bool> InputHandler::keyStates;
 
-// Constructor
-InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
-    // Mark the window parameter as unused to silence the warning
-    (void)window; 
-
-	// Set the key callback to handle keyboard events
-	glfwSetKeyCallback(window, keyCallback);
-
-	// Set the mouse button callback to handle mouse button events
-	glfwSetMouseButtonCallback(window, mouseButtonCallback);
-
-	// Set the scroll callback to handle scroll events
-	glfwSetScrollCallback(window, scrollCallback);
-
-	// Set the cursor position callback to handle mouse movement events
-	glfwSetCursorPosCallback(window, cursorPositionCallback);
-
-}
-// Constructor
+//// Constructor
 //InputHandler::InputHandler(GLFWwindow* window) : m_window(window){
 //    // Mark the window parameter as unused to silence the warning
 //    (void)window; 
 //
-//    // Set the key callback to handle keyboard events
-//    glfwSetKeyCallback(window, keyCallback);
+//	// Set the key callback to handle keyboard events
+//	glfwSetKeyCallback(window, keyCallback);
 //
-//    // Set the mouse button callback to handle mouse button events
-//    glfwSetMouseButtonCallback(window, mouseButtonCallback);
+//	// Set the mouse button callback to handle mouse button events
+//	glfwSetMouseButtonCallback(window, mouseButtonCallback);
 //
-//    // Set the scroll callback to handle scroll events
-//    glfwSetScrollCallback(window, scrollCallback);
+//	// Set the scroll callback to handle scroll events
+//	glfwSetScrollCallback(window, scrollCallback);
 //
-//    // Set the cursor position callback to handle mouse movement events
-//    glfwSetCursorPosCallback(window, cursorPositionCallback);
+//	// Set the cursor position callback to handle mouse movement events
+//	glfwSetCursorPosCallback(window, cursorPositionCallback);
+//
 //}
+void InputHandler::init(GLFWwindow* window) {
+    // Set the key callback to handle keyboard events
+    glfwSetKeyCallback(window, keyCallback);
 
-bool InputHandler::isKeyPressed(int key)const {
-	if (keyStates.find(key) != keyStates.end()) {
-		return keyStates.at(key);
-	}
-    return false;
+    // Set the mouse button callback to handle mouse button events
+    glfwSetMouseButtonCallback(window, mouseButtonCallback);
+
+    // Set the scroll callback to handle scroll events
+    glfwSetScrollCallback(window, scrollCallback);
+
+    // Set the cursor position callback to handle mouse movement events
+    glfwSetCursorPosCallback(window, cursorPositionCallback);
 }
+
+//bool InputHandler::isKeyPressed(int key) const {
+//	if (keyStates.find(key) != keyStates.end()) {
+//		return keyStates.at(key);
+//	}
+//    return false;
+//}
 
 // Static key callback function
 void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int action, int mods) {
@@ -92,7 +88,7 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
             //pngDebug::initString;
                 //.push_back(output);
                 //addInitString(output);
-                // 
+               
    //         // If key is pressed, print its character value
 			//std::cout << "Key state before: " << keyStates[key] << std::endl;
    //         keyStates[key] = (keyStates[key] == GL_TRUE) ? GL_FALSE : GL_TRUE;

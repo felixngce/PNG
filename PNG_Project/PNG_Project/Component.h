@@ -42,17 +42,17 @@ namespace png {
 	};
 
 	struct positionComponentType {
-		Vec2 pos;
+		Vector2DType pos;
 	};
 
 	struct xformComponentType {
-		Vec2 scale;
+		Vector2DType scale;
 		float rotation;
 		//pos represents translate
 	};
 
 	struct velocityComponentType {
-		Vec2 velocity;
+		Vector2DType velocity;
 	};
 	
 
@@ -91,9 +91,7 @@ namespace png {
 		}
 		const T& getData(entityType entityID) {
 			if (!validDataArray[entityID]) {
-				std::cerr << "Attempt to getData to entity " << entityID << ". Function: " << __FUNCSIG__ << std::endl;
-				const T& failValue{};
-				return failValue;
+				throw("Attempt to getData to entity ");
 			}
 			else {
 				return dataArray[entityID];
