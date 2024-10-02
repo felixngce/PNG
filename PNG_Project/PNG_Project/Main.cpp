@@ -5,12 +5,10 @@
 #include <iostream>
 #include <exception>
 
-
 #include "Matrix3x3.h"
 #include "Debug.h"
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
-//#include "ImGui/backends/imgui_impl_opengl2.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
 #include "Window.h"
 #include "Render.h"
