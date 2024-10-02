@@ -11,9 +11,7 @@
 namespace png {
 	void factoryType::factoryInit() {
 
-		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
 		createComponent<componentDataType<colorComponentType>>(componentIDType::kColor);
-		createComponent<componentDataType<volumeComponentType>>(componentIDType::kVolume);
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);

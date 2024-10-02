@@ -25,7 +25,7 @@
 namespace png {
 
 	float bg[3];
-	entityType engineType::selectedEntity = -1;
+	entityType engineType::selectedEntity = SIZE_MAX;
 
 	engineStateType engineType::init() {
 		/*Window init*/
@@ -90,17 +90,7 @@ namespace png {
 
 
 		/////////////////Test////////////////////
-		entityType a{};
-		entityType b{};
 
-		//Test add entity
-		a = componentFactory.deserializeEntity();
-		b = componentFactory.cloneEntity(a);
-		a = componentFactory.addEntity();
-		componentFactory.setComponent<xformMatrixComponentType>(a, { {1.1,2.2}, {3.3,4.4}, 5.6 });
-		
-		componentFactory.removeComponent<volumeComponentType>(a);
-		componentFactory.serializeEntity(b);
 		//}
 
 		//componentFactory.serializeEntity(a);
@@ -125,7 +115,7 @@ namespace png {
 		/******** Render here *******/
 		//Renderer::DrawSquare(Vec2{ -1.0, 1.0f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
 		//Renderer::DrawCircle(Vec2{ 0.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
-		systemManagerType::getInstance().update();
+		systemManager.update();
 
 		//Render
 
@@ -166,7 +156,7 @@ namespace png {
 
 		ImGui::ColorPicker3("Background Color", bg);
 
-		signatureType renderSignature = systemManagerType::getInstance().getSignature(systemIDType::renderingSysID);
+		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 
 
@@ -177,7 +167,7 @@ namespace png {
 		}
 		if (ImGui::Button("Delete Game Object")) {
 			// Delete the selected game object
-			if (selectedEntity != -1) {
+			if (selectedEntity != SIZE_MAX) {
 				componentFactory.removeEntity(selectedEntity);
 				auto it = std::find(entitiesArr.begin(), entitiesArr.end(), selectedEntity);
 				if (it != entitiesArr.end()) {
@@ -188,7 +178,7 @@ namespace png {
 						selectedEntity = entitiesArr[index - 1];
 					}
 					else {
-						selectedEntity = -1;
+						selectedEntity = SIZE_MAX;
 					}
 
 					entitiesArr.erase(it);
@@ -266,7 +256,7 @@ namespace png {
 		Renderer::Shutdown();
 		glfwTerminate();
 
-		systemManagerType::getInstance().terminate();
+		systemManager.terminate();
 	}
 
 	void engineType::quit() {

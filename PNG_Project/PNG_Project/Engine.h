@@ -32,7 +32,7 @@ namespace png {
 
 		bool engineRunning();
 
-		static entityType getSelectedEntity() { return selectedEntity; }
+		static entityType selectedEntity;
 
 	private:
 		bool running{};

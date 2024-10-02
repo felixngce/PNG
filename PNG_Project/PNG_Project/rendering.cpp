@@ -47,7 +47,7 @@ namespace png {
 
 	void renderingSystemType::update() {
 		//Update the rendering system
-		entityType selectedEntity = engineType::getSelectedEntity();
+		entityType selectedEntity = engineType::selectedEntity;
 		double dt = FPSControlType::getInstance().getElapsedTime();
 
 
