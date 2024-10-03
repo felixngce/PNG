@@ -76,19 +76,19 @@ namespace png
 {
     /**************************************************************************/
     /*!
-    \brief
-    Default constructor that initializes matrix to zero.
+        \brief
+        Default constructor that initializes matrix to zero.
     */
     /**************************************************************************/
     Matrix3x3::Matrix3x3() : m{ 0.0f }, m2{ {0.0f} } {}
 
     /**************************************************************************/
     /*!
-    \brief
-    Constructor that initializes matrix with values from a given array.
+        \brief
+        Constructor that initializes matrix with values from a given array.
 
-    \param pArr
-    Pointer to an array of 9 floats representing matrix elements.
+        \param pArr
+        Pointer to an array of 9 floats representing matrix elements.
     */
     /**************************************************************************/
     Matrix3x3::Matrix3x3(const float* pArr) : m2{ 0.0f } {
@@ -99,11 +99,11 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Constructor that initializes matrix with individual values.
+        \brief
+        Constructor that initializes matrix with individual values.
 
-    \param _00, _01, _02, _10, _11, _12, _20, _21, _22
-    Individual float values representing each element in the matrix.
+        \param _00, _01, _02, _10, _11, _12, _20, _21, _22
+        Individual float values representing each element in the matrix.
     */
     /**************************************************************************/
     Matrix3x3::Matrix3x3(float _00, float _01, float _02,
@@ -116,14 +116,14 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Assignment operator to copy values from another matrix.
+        \brief
+        Assignment operator to copy values from another matrix.
 
-    \param rhs
-    The matrix to copy values from.
+        \param rhs
+        The matrix to copy values from.
 
-    \return
-    A reference to this matrix with the copied values.
+        \return
+        A reference to this matrix with the copied values.
     */
     /**************************************************************************/
     Matrix3x3& Matrix3x3::operator=(const Matrix3x3& rhs) {
@@ -137,14 +137,15 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Multiplication assignment operator to multiply two matrices and assign the result to this matrix.
+        \brief
+        Multiplication assignment operator to multiply two 
+        matrices and assign the result to this matrix.
 
-    \param rhs
-    The matrix to multiply with.
+        \param rhs
+        The matrix to multiply with.
 
-    \return
-    A reference to this matrix after multiplication.
+        \return
+        A reference to this matrix after multiplication.
     */
     /**************************************************************************/
     Matrix3x3& Matrix3x3::operator*=(const Matrix3x3& rhs) {
@@ -168,17 +169,17 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Multiplication operator to multiply two matrices and return the result.
+        \brief
+        Multiplication operator to multiply two matrices and return the result.
 
-    \param lhs
-    The left-hand side matrix.
+        \param lhs
+        The left-hand side matrix.
 
-    \param rhs
-    The right-hand side matrix.
+        \param rhs
+        The right-hand side matrix.
 
-    \return
-    A new matrix containing the result of the multiplication.
+        \return
+        A new matrix containing the result of the multiplication.
     */
     /**************************************************************************/
     Matrix3x3 operator*(const Matrix3x3& lhs, const Matrix3x3& rhs) {
@@ -200,11 +201,11 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Sets the given matrix to the identity matrix.
+        \brief
+        Sets the given matrix to the identity matrix.
 
-    \param pResult
-    Reference to the matrix that will be set to identity.
+        \param pResult
+        Reference to the matrix that will be set to identity.
     */
     /**************************************************************************/
     void Matrix3x3::Mtx33Identity(Matrix3x3& pResult) {
@@ -215,17 +216,17 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Creates a translation matrix that moves points by a specified amount in x and y.
+        \brief
+        Creates a translation matrix that moves points by a specified amount in x and y.
 
-    \param pResult
-    Reference to the matrix that will store the translation matrix.
+        \param pResult
+        Reference to the matrix that will store the translation matrix.
 
-    \param x
-    The amount of translation along the x-axis.
+        \param x
+        The amount of translation along the x-axis.
 
-    \param y
-    The amount of translation along the y-axis.
+        \param y
+        The amount of translation along the y-axis.
     */
     /**************************************************************************/
     void Matrix3x3::Mtx33Translate(Matrix3x3& pResult, float x, float y) {
@@ -236,17 +237,17 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Creates a scaling matrix that scales points by a specified amount in x and y.
+        \brief
+        Creates a scaling matrix that scales points by a specified amount in x and y.
 
-    \param pResult
-    Reference to the matrix that will store the scaling matrix.
+        \param pResult
+        Reference to the matrix that will store the scaling matrix.
 
-    \param x
-    The scaling factor along the x-axis.
+        \param x
+        The scaling factor along the x-axis.
 
-    \param y
-    The scaling factor along the y-axis.
+        \param y
+        The scaling factor along the y-axis.
     */
     /**************************************************************************/
     void Matrix3x3::Mtx33Scale(Matrix3x3& pResult, float x, float y) {
@@ -257,14 +258,14 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Creates a rotation matrix for a specified angle in radians.
+        \brief
+        Creates a rotation matrix for a specified angle in radians.
 
-    \param pResult
-    Reference to the matrix that will store the rotation matrix.
+        \param pResult
+        Reference to the matrix that will store the rotation matrix.
 
-    \param angle
-    The rotation angle in radians.
+        \param angle
+        The rotation angle in radians.
     */
     /**************************************************************************/
     void Matrix3x3::Mtx33RotRad(Matrix3x3& pResult, float angle) {
@@ -285,14 +286,14 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Creates a rotation matrix for a specified angle in degrees.
+        \brief
+        Creates a rotation matrix for a specified angle in degrees.
 
-    \param pResult
-    Reference to the matrix that will store the rotation matrix.
+        \param pResult
+        Reference to the matrix that will store the rotation matrix.
 
-    \param angle
-    The rotation angle in degrees.
+        \param angle
+        The rotation angle in degrees.
     */
     /**************************************************************************/
     void Matrix3x3::Mtx33RotDeg(Matrix3x3& pResult, float angle) {
@@ -301,14 +302,14 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Calculates the transpose of the given matrix.
+        \brief
+        Calculates the transpose of the given matrix.
 
-    \param pResult
-    Reference to the matrix that will store the transposed matrix.
+        \param pResult
+        Reference to the matrix that will store the transposed matrix.
 
-    \param pMtx
-    Reference to the matrix that will be transposed.
+        \param pMtx
+        Reference to the matrix that will be transposed.
     */
     /**************************************************************************/
     void Matrix3x3::Mtx33Transpose(Matrix3x3& pResult, const Matrix3x3& pMtx) {
@@ -319,20 +320,17 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Calculates the inverse of the given matrix and its determinant.
+        \brief
+        Calculates the inverse of the given matrix and its determinant.
 
-    \param pResult
-    Pointer to the matrix that will store the inverse of the input matrix.
+        \param pResult
+        Pointer to the matrix that will store the inverse of the input matrix.
 
-    \param determinant
-    Pointer to a float that will store the determinant of the matrix.
+        \param determinant
+        Pointer to a float that will store the determinant of the matrix.
 
-    \param pMtx
-    Reference to the matrix to be inverted.
-
-    \details
-    If the determinant is zero, the matrix is not invertible, and the function prints an error message.
+        \param pMtx
+        Reference to the matrix to be inverted.
     */
     /**************************************************************************/
     void Matrix3x3::Mtx33Inverse(Matrix3x3* pResult, float* determinant, const Matrix3x3& pMtx) {
@@ -371,11 +369,11 @@ namespace png
 
     /**************************************************************************/
     /*!
-    \brief
-    Prints the matrix to a string for testing purposes.
+        \brief
+        Prints the matrix to a string for testing purposes.
 
-    \return
-    A string representation of the matrix for debugging.
+        \return
+        A string representation of the matrix for debugging.
     */
     /**************************************************************************/
     std::string Matrix3x3::TestMyMath() {
