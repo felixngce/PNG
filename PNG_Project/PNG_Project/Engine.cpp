@@ -27,15 +27,7 @@
 #include "Rendering.h"
 #include "Physics.h"
 
-//Temp For M1
-int r = 255;
-int g = 0;
-int blue = 255;
-std::string MatrixTests;
-static int frameCount = 0;
-static double totalDeltaTime = 0;
-static double FPS = 0;
-static double totalElapsed = 0;
+
 
 namespace png {
 
@@ -43,7 +35,18 @@ namespace png {
 	float bg[3];
 	//entityType engineType::selectedEntity = -1;
 	bool engineType::setBackground = false;
+	bool engineType::setDrawDebug = false;
 	entityType engineType::selectedEntity = SIZE_MAX;
+
+	//Temp For M1
+	int r = 255;
+	int g = 0;
+	int blue = 255;
+	std::string MatrixTests;
+	static int frameCount = 0;
+	static double totalDeltaTime = 0;
+	static double FPS = 0;
+	static double totalElapsed = 0;
 
 	engineStateType engineType::init() {
 		/*Window init*/
