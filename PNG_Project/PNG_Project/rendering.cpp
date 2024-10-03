@@ -21,7 +21,7 @@ applications.
 #include "stb_image.h"
 
 namespace png {
-	renderingSystemType::renderingSystemType(factoryType& factoryRf) : engineSystemType{ factoryRf }
+	renderingSystemType::renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager) : engineSystemType{ factoryRf, assetsManager }
 		, colShader{}, entityCount{ 0 }, squareMesh{}, texShader{}, texture{} {
 		//set the signature
 		//setSignature(componentIDType::kTexture);
@@ -144,35 +144,38 @@ namespace png {
 		//Scale selectedEntity larger
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_UP)) {
 			//InputHandler::getInstance().key
-			std::cout << "Key: UP IS PRESSED"  << std::endl;
-			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.scale.x += 1.f * static_cast<float>(dt);
-			xformData.scale.y += 1.f * static_cast<float>(dt);
-			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.scale.x += 1.f * static_cast<float>(dt);
+				xformData.scale.y += 1.f * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
 		}
 		//Scale selectedEntity smaller
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_DOWN)) {
-			std::cout << "Key: ";
-			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.scale.x -= 0.1f * static_cast<float>(dt);
-			xformData.scale.y -= 0.1f * static_cast<float>(dt);
-			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.scale.x -= 1.f * static_cast<float>(dt);
+				xformData.scale.y -= 1.f * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
 		}
 
 		//Rotate selectedEntity clockwise
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_LEFT)) {
-			std::cout << "Key: ";
-			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.rotation += static_cast<float>(2 * M_PI * dt);
-			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.rotation += M_PI_2D * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
 		}
 		//Rotate selectedEntity counter-clockwise
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_RIGHT)) {
-			std::cout << "Key: ";
-			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-			xformData.rotation -= static_cast<float>(2 * M_PI * dt);
-			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.rotation -= M_PI_2D * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
 		}
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_S)) {
 			spawn2500Entities();
@@ -200,6 +203,9 @@ namespace png {
 
 				shaderDataArr.push_back(objData);
 			
+			}
+			if (entityCount == componentFactory.getEntityCount()) {
+				break;
 			}
 		}
 		if (entityCount > 0) {
@@ -478,7 +484,7 @@ namespace png {
 				float posY = getRandomFloat(-0.95f, 0.95f);
 
 
-				Vec2 posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+				Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
 				positionComponentType pos{ posVec };
 				componentFactory.setComponent<positionComponentType>(sqrEntityId, pos);
 				//Color component
@@ -489,7 +495,7 @@ namespace png {
 				//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
 				//xform component
-				Vec2 scaleVec{ 0.1f, 0.1f };
+				Vector2DType scaleVec{ 0.1f, 0.1f };
 				float rotation = 0.0f;
 				xformComponentType xform{ scaleVec,rotation };
 				componentFactory.setComponent<xformComponentType>(sqrEntityId, xform);

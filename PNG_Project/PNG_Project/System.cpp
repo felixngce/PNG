@@ -5,8 +5,8 @@
 #include "Rendering.h"
 
 namespace png {
-	void systemManagerType::init(factoryType& factoryRf) {
-		std::unique_ptr<renderingSystemType> renderingSystem = std::make_unique<renderingSystemType>(factoryRf);
+	void systemManagerType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf) {
+		std::unique_ptr<renderingSystemType> renderingSystem = std::make_unique<renderingSystemType>(factoryRf, assetsManagerRf);
 		
 		systemArray.push_back(std::move(renderingSystem));
 		for (auto& system : systemArray) {

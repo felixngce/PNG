@@ -1,10 +1,24 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file GuiFile.cpp
+\author Soo En Serene, s.enserene, 2301500
+\par s.enserene@digipen.edu
+\date Sept 21, 2024
+\brief This contains implementations of functions utilising ImGui 
+for Init, Render and such. More functions are to be implemented 
+as more ImGui functions are being used.
 
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 #pragma once
 
 /* Include headers */
-#include "ImGui/imgui.h"
-//#include "Debug.h"
-#include <iostream>
+#include "GuiFile.h"
 /* Assertion Code */
 // uncomment to disable assert()
 // #define NDEBUG
@@ -13,16 +27,47 @@
 #define assertm(exp, msg) assert(((void)msg, exp))
 
 
-namespace gui{
+void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should only be called after this
+    /* ImGui Init */
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+
+    ImGui::StyleColorsDark();
+    ImGuiIO& io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    io.FontGlobalScale = 2.0f;
+
+    ImGui_ImplGlfw_InitForOpenGL(window, true);
+    ImGui_ImplOpenGL3_Init("#version 450");
+    /*************/
+}
+void gui::load() { //Load the ImGui //ImGui functions should only be called after this
+    /******** This is called to define the start of a new frame *******/
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGui_ImplGlfw_NewFrame();
+    ImGui::NewFrame();
+
+}
     
-    //void showWelcomePopu(bool* p_open){
-    //    //The window gets created here. Passing the bool to ImGui::Begin causes the "x" button to show in the top right of the window. Pressing the "x" button toggles the bool passed to it as "true" or "false"
-    //    //If the window cannot get created, it will call ImGui::End
-    //    if (!ImGui::Begin("Welcome", p_open)){
-    //        ImGui::End();
-    //    } else {
-    //        ImGui::Text("Welcome");
-    //        ImGui::End();
-    //    }
-    //}
+void gui::begin(const char * windowName){ // Define the start of a window with window title
+    /* ImGui code here -
+    To create a new window and output text
+    */
+    ImGui::Begin(windowName);
+
+}
+    
+void gui::end() { //Define the end of a window.
+    ImGui::End();
+}
+
+void gui::render() { //Call render here. This should only be called once. 
+    /******** Render here *******/
+    ImGui::Render();
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+}
+void gui::unload() { //Unload the ImGui //ImGui Functions should not be called after this.
+    ImGui_ImplGlfw_Shutdown();
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui::DestroyContext();
 }

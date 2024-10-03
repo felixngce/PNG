@@ -22,28 +22,16 @@ namespace png {
 
 	enum class componentIDType : std::size_t {
 		kNone,
-		kTexture,
 		kColor,
-		kVolume,
 		kPosition,
 		kXForm,
-		kXFormMatrix,
 		kVelocity
 	};
 
-	//Test component
-	struct test1Type {
-		int x, y;
-	};
-
-	struct test2Type {
-		std::vector<int> abc{};
-	};
-
-	struct textureComponentType {
-		//GLuint textureID;
-		std::string texturePath;
-	};
+	//struct textureComponentType {
+	//	//GLuint textureID;
+	//	std::string texturePath;
+	//};
 
 	struct colorComponentType {
 		float r, g, b, a;
@@ -54,21 +42,17 @@ namespace png {
 	};
 
 	struct positionComponentType {
-		Vec2 pos;
+		Vector2DType pos;
 	};
 
 	struct xformComponentType {
-		Vec2 scale;
+		Vector2DType scale;
 		float rotation;
 		//pos represents translate
 	};
 
-	struct xformMatrixComponentType {
-		Matrix3x3 xformMatrix;
-	};
-
 	struct velocityComponentType {
-		Vec2 velocity;
+		Vector2DType velocity;
 	};
 	
 
@@ -107,9 +91,7 @@ namespace png {
 		}
 		const T& getData(entityType entityID) {
 			if (!validDataArray[entityID]) {
-				std::cerr << "Attempt to getData to entity " << entityID << ". Function: " << __FUNCSIG__ << std::endl;
-				const T& failValue{};
-				return failValue;
+				throw("Attempt to getData to entity ");
 			}
 			else {
 				return dataArray[entityID];
@@ -122,12 +104,12 @@ namespace png {
 			return typeid(T);
 		}
 		void serializeComponent(rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID) override {
-			//serialization::serializeComponentData(dataArray[entityID], document, allocator);
+			serialization::serializeComponentData(dataArray[entityID], document, allocator);
 			return;
 		}
 		void deserializeComponent(rapidjson::Document& document, entityType entityID) override{
 			T componentData{};
-			//serialization::deserializeComponentData(componentData, document);
+			serialization::deserializeComponentData(componentData, document);
 			setData(entityID, std::move(componentData));
 			return;
 		}
@@ -146,7 +128,6 @@ namespace png {
 		template<typename T>
 		void createComponent(std::size_t maxSize, componentIDType componentID) {
 			std::unique_ptr<T> componentPointer = std::make_unique<T>();
-			std::size_t ID = this->componentArray.size() + 1;
 			componentPointer->setID(componentID);
 			componentPointer->dataArrayInit(maxSize);
 			this->componentArray.push_back(std::move(componentPointer));
@@ -175,11 +156,8 @@ namespace png {
 			std::cerr << "No component found " << ".Function: " << __FUNCSIG__ << std::endl;
 			return;
 		}
-		
-		//TODO: have deleteData function overload using componentID instead of the type
-		//TODO: delete all data should reference to the signature instead of iterate through data array
-		
-		void deleteAllData(entityType);
+
+		void deleteData(entityType, componentIDType);
 		
 		template <typename T>
 		void setData(entityType entityID, T&& data) {

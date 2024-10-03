@@ -2,130 +2,297 @@
 #ifndef Vector2D_H
 #define Vector2D_H
 
-#include <math.h>
 
-#define M_PI 3.14159265358979323846
+constexpr float M_PI_2D = 3.14159265358979323846f;
+
+class Vector2DType {
+
+public:
+    
+    float x, y;
+  
+    /*****************************************************
+     * @brief Constructor for Vector2DType.
+     * @param x X-coordinate of the vector, default is 0.0f.
+     * @param y Y-coordinate of the vector, default is 0.0f.
+     *****************************************************/
+    Vector2DType(float x = 0.0f, float y = 0.0f);
+
+    /*****************************************************
+    * @brief Destructor for Vector2DType.
+    *****************************************************/
+    ~Vector2DType();
+
+    /*****************************************************
+    * @brief Gets the X-coordinate of the vector.
+    * @return The X-coordinate.
+    *****************************************************/
+    float getX() const;
+
+    /*****************************************************
+    * @brief Gets the Y-coordinate of the vector.
+    * @return The Y-coordinate.
+    *****************************************************/
+    float getY() const;
+
+    /*****************************************************
+     * @brief Sets the X-coordinate of the vector.
+     * @param newX The new X-coordinate.
+     *****************************************************/
+    void setX(float newX);
+
+    /*****************************************************
+     * @brief Sets the Y-coordinate of the vector.
+     * @param newY The new Y-coordinate.
+     *****************************************************/
+    void setY(float newY);
 
 
-template<typename T>
-struct Vector2DType {
-    T x, y;
-
-
-    struct ReflectedLineSegment {
-        Vector2DType<T> start;
-        Vector2DType<T> end;
-
-    };
-
-
-    // Constructor
-    Vector2DType(T x = T(0), T y = T(0));
-
-
-    ////////////////// OPERATORS //////////////////
-        // Addition
+     ////////////////// OPERATORS //////////////////
+     /*****************************************************
+     * @brief Adds two vectors.
+     * @param v The vector to add.
+     * @return The resulting vector from the addition.
+     *****************************************************/
     Vector2DType operator+(const Vector2DType& v) const;
 
-    // Subtraction
+    /*****************************************************
+     * @brief Subtracts one vector from another.
+     * @param v The vector to subtract.
+     * @return The resulting vector from the subtraction.
+     *****************************************************/
     Vector2DType operator-(const Vector2DType& v) const;
 
-    // Scalar Multiplication
-    Vector2DType operator*(T scalar) const;
+    /*****************************************************
+     * @brief Negate operator (unary minus).
+     *
+     * This operator negates both the x and y components of the vector.
+     *
+     * @return A new vector that is the negation of the current vector.
+     *****************************************************/
+    Vector2DType operator-() const;
 
-    // Scalar Division
-    Vector2DType operator/(T scalar) const;
+    /*****************************************************
+     * @brief Multiplies the vector by a scalar.
+     * @param scalar The scalar to multiply by.
+     * @return The resulting scaled vector.
+     *****************************************************/
+    Vector2DType operator*(float scalar) const;
+
+
+    /*****************************************************
+     * @brief Divides the vector by a scalar.
+     * @param scalar The scalar to divide by.
+     * @return The resulting vector after division.
+     *****************************************************/
+    Vector2DType operator/(float scalar) const;
+
+    /*****************************************************
+     * @brief Addition assignment operator (+=) for vectors.
+     * @param v The vector to add.
+     * @return A reference to the resulting vector.
+     *****************************************************/
+    Vector2DType& operator+=(const Vector2DType& v);
+
+    /*****************************************************
+     * @brief Subtraction assignment operator (-=) for vectors.
+     * @param v The vector to subtract.
+     * @return A reference to the resulting vector.
+     *****************************************************/
+    Vector2DType& operator-=(const Vector2DType& v);
+
+    /*****************************************************
+     * @brief Scalar multiplication assignment operator (*=).
+     * @param scalar The scalar to multiply by.
+     * @return A reference to the resulting vector.
+     *****************************************************/
+    Vector2DType& operator*=(float scalar);
+
+    /*****************************************************
+     * @brief Scalar division assignment operator (/=).
+     * @param scalar The scalar to divide by.
+     * @return A reference to the resulting vector.
+     * @throws std::runtime_error if scalar is zero.
+     *****************************************************/
+    Vector2DType& operator/=(float scalar);
+
+    /*****************************************************
+     * @brief Compares if two vectors are equal.
+     * @param other The vector to compare with.
+     * @return True if the vectors are equal, false otherwise.
+     *****************************************************/
+    bool operator==(const Vector2DType& other) const;
+
+
+    /*****************************************************
+     * @brief Compares if two vectors are not equal.
+     * @param other The vector to compare with.
+     * @return True if the vectors are not equal, false otherwise.
+     *****************************************************/
+    bool operator!=(const Vector2DType& other) const;
 
 
 
     ////////////////// CALCULATIONS //////////////////
 
-        // Magnitude (also known as the length of the vector)
-    T magnitude() const;
+    /*****************************************************
+     * @brief Computes the magnitude (length) of the vector.
+     * @return The magnitude of the vector.
+     *****************************************************/
+    float magnitude() const;
 
-    // Normalize the vector (Standard Unit Vector)
-    Vector2DType normalize() const;
+    /*****************************************************
+     * @brief Normalizes the vector.
+     * @param v The vector to normalize.
+     * @return The normalized vector (unit vector).
+     *****************************************************/
+     Vector2DType normalize(const Vector2DType& v);
 
-    // Computing the normal of the vector
-    Vector2DType normalVector() const;
+     /*****************************************************
+      * @brief Computes the normal vector (perpendicular vector).
+      * @return The normal vector.
+     *****************************************************/
+     Vector2DType normalVector() const;
 
-    // Form the vector
-    Vector2DType formVector(const Vector2DType& point1, const Vector2DType& point2) const;
+     /*****************************************************
+      * @brief Forms a vector from two points.
+      * @param point1 The starting point.
+      * @param point2 The ending point.
+      * @return The vector formed by the two points.
+      *****************************************************/
+     Vector2DType formVector(const Vector2DType& point1, const Vector2DType& point2);
 
-    // Dot Product
-    Vector2DType<T> midPoint(const Vector2DType& lineStart, const Vector2DType& lineEnd) const;
+     /*****************************************************
+      * @brief Computes the midpoint between two points.
+      * @param lineStart The starting point of the line.
+      * @param lineEnd The ending point of the line.
+      * @return The midpoint of the line.
+      *****************************************************/
+     Vector2DType midPoint(const Vector2DType& lineStart, const Vector2DType& lineEnd);
 
-    // Dot Product
-    T dotProduct(const Vector2DType& point1, const Vector2DType& point2) const;
+     /*****************************************************
+      * @brief Computes the dot product of two vectors.
+      * @param point1 The first vector.
+      * @param point2 The second vector.
+      * @return The dot product of the two vectors.
+      *****************************************************/
+     float dotProduct(const Vector2DType& point1, const Vector2DType& point2);
 
-    // Gradient
-    T gradientOfLine(const Vector2DType& point1, const Vector2DType& point2) const;
+     /*****************************************************
+      * @brief Computes the gradient of the line formed by two points.
+      * @param point1 The starting point of the line.
+      * @param point2 The ending point of the line.
+      * @return The gradient of the line.
+      *****************************************************/
+     float gradientOfLine(const Vector2DType& point1, const Vector2DType& point2);
 
-    // Check if lines are parallel
-    bool areParallel(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
+     /*****************************************************
+      * @brief Checks if two lines are parallel.
+      * @param line1Start The starting point of the first line.
+      * @param line1End The ending point of the first line.
+      * @param line2Start The starting point of the second line.
+      * @param line2End The ending point of the second line.
+      * @return True if the lines are parallel, false otherwise.
+      *****************************************************/
+     bool areParallel(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End);
 
-    // Check if lines are perpendicular
-    bool arePerpendicular(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
+     /*****************************************************
+     * @brief Checks if two lines are perpendicular.
+     * @param line1Start The starting point of the first line.
+     * @param line1End The ending point of the first line.
+     * @param line2Start The starting point of the second line.
+     * @param line2End The ending point of the second line.
+     * @return True if the lines are perpendicular, false otherwise.
+     *****************************************************/
+     bool arePerpendicular(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End);
 
 
 
 
     ////////////////// ANGLE //////////////////
-        // Calculate angle using Sine (3D)
-    T angle_3D(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
+    /*****************************************************
+     * @brief Calculates the angle between two lines.
+     * @param line1Start The starting point of the first line.
+     * @param line1End The ending point of the first line.
+     * @param line2Start The starting point of the second line.
+     * @param line2End The ending point of the second line.
+     * @return The angle between the two lines in radians.
+     *****************************************************/
+     float angle_BetweenLines(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End);
 
-    // Calculate angle using Cosine
-    T angle_2D(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
+     /*****************************************************
+      * @brief Converts an angle from radians to degrees.
+      * @param angleRad The angle in radians.
+      * @return The angle in degrees.
+      *****************************************************/
+     float angle_RadtoDeg(const float angleRad);
 
-    // Calculate angle between 2 lines 
-    T angle_BetweenLines(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
 
-    // Conversion of angle from Rad to Degreee
-    T angle_RadtoDeg(const T angleRad) const;
+     /*****************************************************
+      * @brief Converts an angle from degrees to radians.
+      * @param angleDeg The angle in degrees.
+      * @return The angle in radians.
+      *****************************************************/
+     float angle_DegtoRad(const float angleRad);
 
-    // Cnversion of angle from Degree to Radian
-    T angle_DegtoRad(const T angleRad) const;
 
 
     ////////////////// DISTANCE //////////////////
-        // Compute distance between two point
-    T distance_PointToPoint(const Vector2DType& point1, const Vector2DType& point2) const;
+    /*****************************************************
+     * @brief Computes the distance between two points.
+     * @param point1 The first point.
+     * @param point2 The second point.
+     * @return The distance between the two points.
+     *****************************************************/
+     float distance_PointToPoint(const Vector2DType& point1, const Vector2DType& point2);
 
-    // Compute distance between point and line
-    T distance_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd) const;
+     /*****************************************************
+      * @brief Computes the distance between a point and a line.
+      * @param point The point.
+      * @param lineStart The starting point of the line.
+      * @param lineEnd The ending point of the line.
+      * @return The shortest distance between the point and the line.
+      *****************************************************/
+     float distance_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd);
 
-    // Compute distance between two lines (returns 0 if they intersect)
-    T distance_LineToLine(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
+     /*****************************************************
+        * @brief Computes the distance between two lines.
+        * @param line1Start The starting point of the first line.
+        * @param line1End The ending point of the first line.
+        * @param line2Start The starting point of the second line.
+        * @param line2End The ending point of the second line.
+        * @return The shortest distance between the two lines, or 0 if they intersect.
+        *****************************************************/
+     float distance_LineToLine(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End);
 
 
     ////////////////// ORTHOGORNAL PROJECTIONS //////////////////
-        // Orthogonal project of point to line
-    Vector2DType orthogonalProjection_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd) const;
+    /*****************************************************
+     * @brief Computes the orthogonal projection of a point onto a line.
+     * @param point The point to project.
+     * @param lineStart The starting point of the line.
+     * @param lineEnd The ending point of the line.
+     * @return The projected point on the line.
+     *****************************************************/
+     Vector2DType orthogonalProjection_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd);
 
-    // Orthogonal project of line segment about another line segment
-    Vector2DType orthogonalProjection_LineToLine(const Vector2DType& line1Start, const Vector2DType& line1End, const Vector2DType& line2Start, const Vector2DType& line2End) const;
-
-
-
+      
     ////////////////// REFLECTIONS //////////////////
+    /*****************************************************
+     * @brief Computes the reflection of a point across a line.
+     * @param point The point to reflect.
+     * @param lineStart The starting point of the line.
+     * @param lineEnd The ending point of the line.
+     * @return The reflected point.
+     *****************************************************/
+     Vector2DType reflection_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd);
 
-        // Orthogonal reflection of point to line
-    Vector2DType reflection_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd) const;
+     ///////////////// TEST CASES /////////////////
+    /*****************************************************
+     * @brief Runs test cases for the vector operations.
+     *****************************************************/
+     void vector2dTestCases();
 
-    // Reflection of a line segment about another line segment
-    //ReflectedLineSegment reflection_Lines(const Vector2DType& lineStart, const Vector2DType& lineEnd, 
-   //                                       const Vector2DType& lineSegmentStart, const Vector2DType& lineSegmentEnd) const;
-    // Skew reflection of point to line
-    Vector2DType skewReflection_PointToLine(const Vector2DType& point, const Vector2DType& lineStart, const Vector2DType& lineEnd) const;
-
-    // Skew reflection of a line segment about another line segment
-    //ReflectedLineSegment Vector2DType<T>::skewReflection_LineToLine(const Vector2DType& lineStart, const Vector2DType& lineEnd, 
-    //                                                            const Vector2DType& axisLineStart, const Vector2DType& axisLineEnd) const
-
-    //
 };
-
-using Vec2 = Vector2DType<float>;
-#include "Vector2D.tpp"
 
 #endif // Vector2DType_H

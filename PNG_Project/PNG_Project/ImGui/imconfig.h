@@ -134,3 +134,8 @@ namespace ImGui
     void MyFunction(const char* name, MyMatrix44* mtx);
 }
 */
+
+//Added on 1/10/24
+//struct ImGuiContext;
+//extern thread_local ImGuiContext* threadCTX;
+//#define GImGui threadCTX
