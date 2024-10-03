@@ -64,10 +64,10 @@ namespace png {
 	/**************************************************************************/
 	void physicsSystem::update() {
 		// draw 4 grey squares below for snapping testing
-		Renderer::DrawSquare(Vec2{ 0.26, 0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
-		Renderer::DrawSquare(Vec2{ -0.26, 0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
-		Renderer::DrawSquare(Vec2{ -0.26, -0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
-		Renderer::DrawSquare(Vec2{ 0.26, -0.26f }, 0.0f, Vec2{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
+		Renderer::DrawSquare(Vector2DType{ 0.26, 0.26f }, 0.0f, Vector2DType{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
+		Renderer::DrawSquare(Vector2DType{ -0.26, 0.26f }, 0.0f, Vector2DType{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
+		Renderer::DrawSquare(Vector2DType{ -0.26, -0.26f }, 0.0f, Vector2DType{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
+		Renderer::DrawSquare(Vector2DType{ 0.26, -0.26f }, 0.0f, Vector2DType{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
 
 		// current mouse position
 		double mouseX, mouseY;
@@ -84,8 +84,8 @@ namespace png {
 		normalizedY *= 2.25f;
 
 		// Position and scale of a moveable blue square
-		static Vec2 blueSquarePos = Vec2{ 1.5f, -0.5f };
-		Vec2 blueSquareScale = Vec2{ 0.5f, 0.5f };
+		static Vector2DType blueSquarePos = Vector2DType{ 1.5f, -0.5f };
+		Vector2DType blueSquareScale = Vector2DType{ 0.5f, 0.5f };
 
 		// flag for moving the square around
 		static bool isDragging = false;
@@ -130,17 +130,17 @@ namespace png {
 		to the nearest grey square.
 	*/
 	/**************************************************************************/
-	void SnapToNearestCell(Vec2 &blueSquarePos) {
+	void SnapToNearestCell(Vector2DType &blueSquarePos) {
 		// Define the four grey squares
-		Vec2 greySquares[4] = {
-			Vec2(0.26f, 0.26f),  // Top-right
-			Vec2(-0.26f, 0.26f), // Top-left
-			Vec2(-0.26f, -0.26f),// Bottom-left
-			Vec2(0.26f, -0.26f)  // Bottom-right
+		Vector2DType greySquares[4] = {
+			Vector2DType(0.26f, 0.26f),  // Top-right
+			Vector2DType(-0.26f, 0.26f), // Top-left
+			Vector2DType(-0.26f, -0.26f),// Bottom-left
+			Vector2DType(0.26f, -0.26f)  // Bottom-right
 		};
 
 		// Track the nearest grey square
-		Vec2 nearestSquare = greySquares[0];
+		Vector2DType nearestSquare = greySquares[0];
 		float minDistance = CalculateDistance(blueSquarePos.getX(), 
 											blueSquarePos.getY(), 
 											greySquares[0].getX(), 
@@ -271,11 +271,11 @@ namespace png {
 	{
 		// Define the four grey squares
 		float gridSize = 0.5f; // Size of each grey square
-		Vec2 greySquares[4] = {
-			Vec2(0.26f, 0.26f),  // Top-right
-			Vec2(-0.26f, 0.26f), // Top-left
-			Vec2(-0.26f, -0.26f),// Bottom-left
-			Vec2(0.26f, -0.26f)  // Bottom-right
+		Vector2DType greySquares[4] = {
+			Vector2DType(0.26f, 0.26f),  // Top-right
+			Vector2DType(-0.26f, 0.26f), // Top-left
+			Vector2DType(-0.26f, -0.26f),// Bottom-left
+			Vector2DType(0.26f, -0.26f)  // Bottom-right
 		};
 	
 		// Check if the object's position falls within one of the grey squares

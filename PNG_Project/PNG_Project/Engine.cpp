@@ -10,6 +10,9 @@
 #include "GuiFile.h"
 #include "InputHandler.h"
 #include "HUDSystem.h"
+#include "Assets.h"
+#include "System.h"
+#include <limits>
 //temp
 #include <iostream>
 #include "ImGui/imgui.h"
@@ -19,7 +22,9 @@
 #include "Vector3D.h"
 #include "Matrix3x3.h"
 #include "Matrix4x4.h"
+#include "Maths.h"
 #include "Drawing.h"
+#include "Rendering.h"
 #include "Physics.h"
 
 //Temp For M1
@@ -34,13 +39,20 @@ static double totalElapsed = 0;
 
 namespace png {
 
+	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
+	//entityType engineType::selectedEntity = -1;
+	bool engineType::setBackground = false;
+	entityType engineType::selectedEntity = SIZE_MAX;
 
 	engineStateType engineType::init() {
 		/*Window init*/
-		GLHelper::init(1640, 980, "try");
-		glfwMakeContextCurrent(window->ptr_window);
-		Renderer::Init();
+
+		GLHelper::init();
+		//std::cout << glGetString(GL_VERSION);
+
+
+		//Renderer::Init();
 		/*************/
 
 
@@ -49,7 +61,7 @@ namespace png {
 		/**********************/
 		
 		// Create an InputHandler instance with the window
-		InputHandler inputHandler(window->ptr_window);
+		//InputHandler inputHandler(window->ptr_window);
 		/*************/
 		/* Create object for math matrix and testing */
 
@@ -71,6 +83,12 @@ namespace png {
 		Vector3DType vector3d;
 		vector3d.vector3dTestCases();
 
+		/*******Component Factory Init******/
+		componentFactory.factoryInit();
+		assetsManager.init();
+		systemManager.init(componentFactory, assetsManager);
+		InputHandler::getInstance().init(window->ptr_window);
+
 		/*************/
 		/*gui::end();
 		gui::render();
@@ -80,18 +98,22 @@ namespace png {
 		/**********************/
 
 		
-		/*******Component Factory Init******/
-		componentFactory.factoryInit();
+		
+
+		// Create an InputHandler instance with the window
+		//InputHandler inputHandler(window->ptr_window);
+
 		running = true;
 		/*************/
 
 		return kOk;
 	}
-	
+
 	void engineType::run() {
 	
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
+
 		gui::load();
 		gui::begin("Matrix Tests (Temporary)");
 
@@ -117,19 +139,9 @@ namespace png {
 		*/
 		/////////////////////////// FPS //////////////////////////////
 		png::FPSControlType& fpsControl = FPSControlType::getInstance();
-		double deltaTime = fpsControl.getElapsedTime(); 
+		double FPS = fpsControl.getFPS();
 		
-		totalElapsed += deltaTime; //Counter to clear the cmd
-		totalDeltaTime += deltaTime; //Counter for FPS. Time is reset everytime after 0.01
-
 		std::string fps{ "Average FPS: " };
-		frameCount++;
-
-		if (totalDeltaTime > 0.01) {
-			FPS = frameCount / totalDeltaTime;
-			totalDeltaTime = 0;
-			frameCount = 0;
-		}
 
 		fps += std::to_string(FPS);
 		fps += " fps\n";
@@ -143,64 +155,17 @@ namespace png {
 			str += s;
 			//str += "\n";
 		}
+
 		pngDebug::output(str, r, 100, 0);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
 
-		/////////////////Test////////////////////
-		/*entityType a{};
-		entityType b{};*/
-		//Test add entity
-		//a = componentFactory.addEntity();
-		//b = componentFactory.deserializeEntity();
-		//b = componentFactory.addEntity();
-	
-		/////////////////////////////////////////////////////////
-		
-		//a = componentFactory.cloneEntity(b);
-		//b = componentFactory.addEntity();
-		////
-		// 
-		//  << "Component amount after add:" << componentFactory.getEntityCount() << std::endl;
-		////a = componentFactory.cloneEntity(b);
-		////std::cout << "Component amount after clone:" << componentFactory.getEntityCount() << std::endl;
-		////Test add and access component
-		////componentFactory.setComponent<test1Type>(a, { 10,20 });
-		//componentFactory.setComponent<test1Type>(b, { 7,25 });
-		//std::vector<int> testVec{ 3,4 };
-		//test2Type test{ testVec };
-		//componentFactory.setComponent<test2Type>(b, test);
-		////test1Type output = componentFactory.getComponentData<test1Type>(a);
-		////std::cout << "a has data " << output.x << ", " << output.y << std::endl;
-		//test1Type output = componentFactory.getComponentData<test1Type>(b);
-		//test2Type output2 = componentFactory.getComponentData<test2Type>(b);
-		//std::cout << "b has data " << output.x << ", " << output.y << " and ";
-		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
-		//	std::cout << output2.abc[i] << ",";
-		//}
-		//componentFactory.removeEntity(b);
-		//output = componentFactory.getComponentData<test1Type>(b);
-		//output2 = componentFactory.getComponentData<test2Type>(b);
-		////std::cout << "a has data " << output.x << ", " << output.y << " and ";
-		//for (std::size_t i{}; i < output2.abc.size(); ++i) {
-		//	std::cout << output2.abc[i] << ",";
-		//}
-
-		//componentFactory.serializeEntity(a);
-		//componentFactory.serializeEntity(b);
-
-		//quit();
-
-		//quit();
-
-
-		//////////////////////////////////////////////////
 		
 
 		/******** Render here *******/
 		// white square
-		Renderer::DrawSquare(Vec2{ 3.0, 1.5f }, 0.0f, Vec2{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
+		//Renderer::DrawSquare(Vector2DType{ 3.0, 1.5f }, 0.0f, Vector2DType{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
 		// red circle
-		Renderer::DrawCircle(Vec2{ 3.0f, 0.0f }, Vec2{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
+		//Renderer::DrawCircle(Vector2DType{ 3.0f, 0.0f }, Vector2DType{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
 
 		// update physics system
 		png::physicsSystem phySystemInstance;
@@ -208,13 +173,12 @@ namespace png {
 
 
 
+		/******** Render here *******/
+		//Renderer::DrawSquare(Vector2DType{ -1.0, 1.0f }, 0.0f, Vector2DType{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
+		//Renderer::DrawCircle(Vector2DType{ 0.0f, 0.0f }, Vector2DType{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
+		systemManager.update();
 
-		/*
-		volumeComponentType volume{ 0.5 };
-		HUDSystem* hudSys = new HUDSystem();
-		hudSys->RenderUI(volume);
-		*/
-		
+		//Render
 
 		if (glfwWindowShouldClose(window->ptr_window)) {
 			pngDebug::output("System Shutting Down");
@@ -222,8 +186,70 @@ namespace png {
 		gui::end();
 		gui::begin("Background");
 		ImGui::ColorPicker3("Pick Color", bg);
+
+		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
+		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+		ImGui::Checkbox("Render Background", &setBackground);
+
+		if (ImGui::Button("Add Game Object")) {
+			if (selectedEntity != SIZE_MAX) {
+				entityType newEntityID = componentFactory.cloneEntity(selectedEntity);
+
+				float posX = getRandomFloat(-0.95f, 0.95f);
+				float posY = getRandomFloat(-0.95f, 0.95f);
+
+				Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+				positionComponentType pos{ posVec };
+				componentFactory.setComponent<positionComponentType>(newEntityID, pos);
+			}
+			else {
+				componentFactory.addSquareEntity();
+			}
+			std::cout << "Add game object" << std::endl;
+		}
+		if (ImGui::Button("Delete Game Object")) {
+			// Delete the selected game object
+			if (selectedEntity != SIZE_MAX) {
+				componentFactory.removeEntity(selectedEntity);
+				auto it = std::find(entitiesArr.begin(), entitiesArr.end(), selectedEntity);
+				if (it != entitiesArr.end()) {
+					int index = std::distance(entitiesArr.begin(), it);
+					if (index < entitiesArr.size() - 1)
+						selectedEntity = entitiesArr[index + 1];
+					else if (index > 0) {
+						selectedEntity = entitiesArr[index - 1];
+					}
+					else {
+						selectedEntity = SIZE_MAX;
+					}
+
+					entitiesArr.erase(it);
+				}
+			}
+
+
+		}
+
+		static int currItemIndex = -1;
+		std::string objectName = "GameObject";
+		// Create the ImGui Combo dropdown list
+		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entitiesArr.size()) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select Obj")) {
+			for (int i = 0; i < entitiesArr.size(); i++) {
+				bool isSelected = (currItemIndex == i);
+				if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
+					currItemIndex = i;  // Update the selected item
+					selectedEntity = entitiesArr[i];  // Save the selected item
+				}
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				}
+			}
+			ImGui::EndCombo();
+		}
+
 		gui::end();
 		gui::render();
+		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of ImGui code chunk*/
 
 		/* ImGui Mouse Cursor Output Delete */
@@ -235,7 +261,7 @@ namespace png {
 		/* Swap front and back buffers */
 		glfwSwapBuffers(window->ptr_window);
 		/****** Render End*******/
-		
+
 		/* Poll for and process events */
 		glfwPollEvents();
 
@@ -259,8 +285,10 @@ namespace png {
 		gui::unload();
 		glfwDestroyWindow(window->ptr_window);
 
-		Renderer::Shutdown();
+		//Renderer::Shutdown();
 		glfwTerminate();
+
+		systemManager.terminate();
 	}
 
 	void engineType::quit() {
@@ -281,21 +309,28 @@ namespace png {
 		endTime = glfwGetTime();
 		elapsedTime = endTime - startTime;
 		if (elapsedTime < targetFrameTime) {
-			double sleepTime = targetFrameTime - elapsedTime;
+			double sleepTime = (targetFrameTime - elapsedTime) / 2;
 			std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
+		}
+		elapsedTime = glfwGetTime() - startTime;
+		totalElapsedTime += elapsedTime;
+		++frameCount;
+		if (totalElapsedTime > 1.0) {
+			FPS = frameCount / totalElapsedTime;
+			frameCount = 0;
+			totalElapsedTime = 0;
 		}
 	}
 
 	double FPSControlType::getElapsedTime() {
-		endTime = glfwGetTime();
-		return endTime - startTime;
+		return glfwGetTime() - startTime;
 	}
 
 	double FPSControlType::getCurrentTime() {
 		return glfwGetTime();
 	}
-
-
 	
-
+	double FPSControlType::getFPS() {
+		return FPS;
+	}
 }

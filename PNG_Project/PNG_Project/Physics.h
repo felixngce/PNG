@@ -144,5 +144,5 @@ namespace png {
 		to the nearest grey square.
 	*/
 	/**************************************************************************/
-	void SnapToNearestCell(Vec2& blueSquarePos);
+	void SnapToNearestCell(Vector2DType& blueSquarePos);
 }

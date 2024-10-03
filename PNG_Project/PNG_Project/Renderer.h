@@ -22,11 +22,11 @@ namespace SE
 
 		static void ClearColorBuffer();
 
-		static void DrawSquare(Vec2 pos, f32 rot, Vec2 scale, Vec3 const &color);
+		static void DrawSquare(Vector2DType pos, f32 rot, Vector2DType scale, Vec3 const &color);
 
-		static void DrawSquare(Vec2 pos, f32 rot, Vec2 scale, AssetHandle tex);
+		static void DrawSquare(Vector2DType pos, f32 rot, Vector2DType scale, AssetHandle tex);
 
-		static void DrawCircle(Vec2 pos, Vec2 scale, Vec3 const &color);
+		static void DrawCircle(Vector2DType pos, Vector2DType scale, Vec3 const &color);
 
 		Renderer() = delete;
 	};

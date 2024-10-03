@@ -8,31 +8,42 @@
 #include "File.h"
 #include "Serialization.h"
 #include "Window.h"
+#include "InputHandler.h"
+#include "Assets.h"
 
 namespace png {
+	class assetsManagerType;
+	
 	enum engineStateType {
 		kError,
 		kOk
 	};
-	
+
 	class engineType
 	{
 	public:
-		const double targetFrameTime{ 1 / 60.0 };
 		
-		engineType() : window{}, componentFactory{ fileManager }, fileManager{} {}
+		engineType() : running{}, window{}, componentFactory{}, systemManager {} {}
 		engineStateType init();
 		void run();
 		void unload();
 		void quit();
 
 		bool engineRunning();
+
+		static entityType getSelectedEntity() { return selectedEntity; }
+		static bool isBackgroundSet() { return setBackground; }
+		//static entityType selectedEntity;
+
 	private:
-		bool running;
+		bool running{};
 		
 		GLHelper* window;
-		fileManagerType fileManager;
 		factoryType componentFactory;
+
+		static entityType selectedEntity;
+		static bool setBackground;
+		assetsManagerType assetsManager;
 		systemManagerType systemManager;
 	};
 
@@ -42,6 +53,7 @@ namespace png {
 		void end();
 		double getElapsedTime();
 		double getCurrentTime();
+		double getFPS();
 		static FPSControlType& getInstance() { static FPSControlType instance; return instance; }
 	private:
 		FPSControlType() = default;
@@ -49,6 +61,9 @@ namespace png {
 		double startTime;
 		double endTime;
 		double elapsedTime;
+		int frameCount;
+		double totalElapsedTime;
+		double FPS;
 	};
 
 

@@ -1,5 +1,5 @@
 #include "Maths.h"
-
+#include <random>
 /*
 TODOS:
 
@@ -36,6 +36,34 @@ cross product
 
 namespace png
 {
+
+	int getRandomInt(int min, int max) {
+        // Create a random device to seed the random number engine
+        std::random_device rd;
+
+        // Use a Mersenne Twister engine for randomness
+        std::mt19937 gen(rd());
+
+        // Create a uniform distribution in the range [min, max]
+        std::uniform_int_distribution<int> dis(min, max);
+
+        // Return a random number within the range
+        return dis(gen);
+	}
+
+    float getRandomFloat(float min, float max) {
+		// Create a random device to seed the random number engine
+		std::random_device rd;
+
+		// Use a Mersenne Twister engine for randomness
+		std::mt19937 gen(rd());
+
+		// Create a uniform distribution in the range [min, max]
+		std::uniform_real_distribution<float> dis(min, max);
+
+		// Return a random number within the range
+		return dis(gen);
+    }
 // initialize
 
 //class vec3 {
