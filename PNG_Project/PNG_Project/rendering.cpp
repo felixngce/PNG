@@ -180,7 +180,7 @@ namespace png {
 		glUseProgram(colShader.id);  // Activate the shader program before rendering
 		// Update the maxInstance uniform every frame
 		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
-		glUniform1i(maxInstanceLocation, entityCount*2);
+		glUniform1i(maxInstanceLocation, entityCount);
 		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			//std::cerr << "OpenGL error: " << err << std::endl;
@@ -190,7 +190,6 @@ namespace png {
 
 		//Draw debug lines
 		glBindVertexArray(debugSquareMesh.vao);
-
 		//componentFactory.
 		if (entityCount > 1) {
 			glDrawElementsInstanced(GL_LINE_LOOP, static_cast<GLsizei>(debugSquareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, entityCount);
@@ -211,6 +210,7 @@ namespace png {
 			}
 
 		}
+
 		//Draw squareMesh
 		glBindVertexArray(squareMesh.vao);
 		//componentFactory.
