@@ -51,15 +51,6 @@ namespace png {
 		//Renderer::Init();
 		/*************/
 
-		/* Create object for math matrix and testing */
-		// matrix3x3
-		Matrix3x3 matrix3x3;
-		matrix3x3.TestMyMath();
-
-		// matrix4x4
-		Matrix4x4 matrix4x4;
-		matrix4x4.TestMat4x4();
-		/*************/
 
 		/*String for ImGui*/
 		std::string initOutput = "";
@@ -69,9 +60,16 @@ namespace png {
 		//InputHandler inputHandler(window->ptr_window);
 		/*************/
 		/* Create object for math matrix and testing */
-		//Matrix3x3 matrix3x3;
-		//matrix3x3.TestMyMath();		
+
+		// matrix3x3
+		Matrix3x3 matrix3x3;
+		matrix3x3.TestMyMath();		
 		MatrixTests = matrix3x3.TestMyMath();
+
+		// matrix4x4
+		Matrix4x4 matrix4x4;
+		matrix4x4.TestMat4x4();
+
 
 		/* Create object for math vector2d testing */
 		Vector2DType vector2d;
