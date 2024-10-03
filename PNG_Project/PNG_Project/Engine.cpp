@@ -12,6 +12,7 @@
 #include "HUDSystem.h"
 #include "Assets.h"
 #include "System.h"
+#include <limits>
 //temp
 #include <iostream>
 #include "ImGui/imgui.h"
@@ -26,20 +27,26 @@
 #include "Rendering.h"
 #include "Physics.h"
 
-//Temp For M1
-int r = 255;
-int g = 0;
-int blue = 255;
-std::string MatrixTests;
-static int frameCount = 0;
-static double totalDeltaTime = 0;
-static double FPS = 0;
-static double totalElapsed = 0;
+
 
 namespace png {
 
+	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
+	//entityType engineType::selectedEntity = -1;
+	bool engineType::setBackground = false;
+	bool engineType::setDrawDebug = false;
 	entityType engineType::selectedEntity = SIZE_MAX;
+
+	//Temp For M1
+	int r = 255;
+	int g = 0;
+	int blue = 255;
+	std::string MatrixTests;
+	static int frameCount = 0;
+	static double totalDeltaTime = 0;
+	static double FPS = 0;
+	static double totalElapsed = 0;
 
 	engineStateType engineType::init() {
 		/*Window init*/
@@ -190,7 +197,7 @@ namespace png {
 
 		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
-
+		ImGui::Checkbox("Render Background", &setBackground);
 
 		if (ImGui::Button("Add Game Object")) {
 			if (selectedEntity != SIZE_MAX) {
@@ -234,14 +241,13 @@ namespace png {
 			}
 			debug.addOutput("Game object not found");
 
-			//entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 
 		}
 
 		static int currItemIndex = -1;
 		std::string objectName = "GameObject";
 		// Create the ImGui Combo dropdown list
-		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entitiesArr.size()) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select a GameObj")) {
+		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entitiesArr.size()) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select Obj")) {
 			for (int i = 0; i < entitiesArr.size(); i++) {
 				bool isSelected = (currItemIndex == i);
 				if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {

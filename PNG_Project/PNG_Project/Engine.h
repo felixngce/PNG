@@ -31,13 +31,20 @@ namespace png {
 
 		bool engineRunning();
 
-		static entityType selectedEntity;
+		static entityType getSelectedEntity() { return selectedEntity; }
+		static bool isBackgroundSet() { return setBackground; }
+		static bool isDebug() { return setDrawDebug; }
+		//static entityType selectedEntity;
 
 	private:
 		bool running{};
 		
 		GLHelper* window;
 		factoryType componentFactory;
+
+		static entityType selectedEntity;
+		static bool setBackground;
+		static bool setDrawDebug;
 		assetsManagerType assetsManager;
 		systemManagerType systemManager;
 	};
