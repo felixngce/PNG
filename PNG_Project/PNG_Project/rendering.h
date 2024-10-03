@@ -24,11 +24,13 @@ namespace png {
 		void render();
 
 		void createSquareMesh();
+		void createDebuggingLinesMesh();
 		void setupShader();
 		void cleanup();
 	private:
 		//Temp???
 		meshType squareMesh;
+		meshType debugSquareMesh;
 		shaderType colShader;
 		textureType texture;
 		size_t entityCount;

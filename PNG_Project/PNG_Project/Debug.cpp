@@ -102,6 +102,15 @@ void pngDebug::output(std::string string, int integerInput, int r, int g, int b)
 
 }
 
+//Overloaded function output, taking in string and const char*
+void pngDebug::output(std::string string, bool w) {
+    if (w) {
+        ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(255, 255, 255, 255));
+        ImGui::Text(string.c_str());
+        ImGui::PopStyleColor();
+    }
+    
+}
 
 //Overloaded function output, taking in string and const char*
 void pngDebug::output(std::string string, double integerInput, int r, int g, int b) {

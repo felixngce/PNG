@@ -12,6 +12,8 @@ applications.
 
 #include "Vector2D.h"
 
+#include "Debug.h"
+
 #include "InputHandler.h"
 
 #include <array>         // For std::array
@@ -31,14 +33,27 @@ namespace png {
 		glClearColor(0.0, 0.0, 0.0, 0.0);
 		GLint w = GLHelper::width, h = GLHelper::height;
 		glViewport(0, 0, w, h);
+		createDebuggingLinesMesh();
+		setupShader();
+		glCreateBuffers(1, &translationBuffer);
+		glNamedBufferStorage(translationBuffer, translationBufferSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
+		GLenum err;
+		while ((err = glGetError()) != GL_NO_ERROR) {
+			//std::cerr << "OpenGL error: " << err << std::endl;
+			pngDebug::output("OpenGL error when rendering");
+		}
+		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, translationBuffer);
+
+
 		createSquareMesh();
 		setupShader();
 
 		glCreateBuffers(1, &translationBuffer);
 		glNamedBufferStorage(translationBuffer, translationBufferSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
-		GLenum err;
+
 		while ((err = glGetError()) != GL_NO_ERROR) {
-			std::cerr << "OpenGL error: " << err << std::endl;
+			//std::cerr << "OpenGL error: " << err << std::endl;
+			pngDebug::output("OpenGL error when rendering");
 		}
 		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, translationBuffer);
 
@@ -107,8 +122,14 @@ namespace png {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
 				objData.positionScale = glm::vec4(posData.pos.x, posData.pos.y, xformData.scale.x, xformData.scale.y);
 				objData.rotation = xformData.rotation;
-				std::cout<< "For: " << i << " Position: " << posData.pos.x << ", " << posData.pos.y << " Scale: " << xformData.scale.x << ", " << xformData.scale.y << " Rotation: " << xformData.rotation << std::endl;
-
+				/*std::cout<< "For: " << i << " Position: " << posData.pos.x << ", " << posData.pos.y 
+					<< " Scale: " << xformData.scale.x << ", " << xformData.scale.y 
+					<< " Rotation: " << xformData.rotation << std::endl;*/
+				std::string positionData = "For " + std::to_string(i) + " Position: " + std::to_string(posData.pos.x);
+				positionData += ", " + std::to_string(posData.pos.y);
+				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
+				positionData += " Rotation: " + std::to_string(xformData.rotation);
+				pngDebug::output(positionData, true);
 				xFormDataArr.push_back(objData);
 			
 			}
@@ -159,27 +180,56 @@ namespace png {
 		glUseProgram(colShader.id);  // Activate the shader program before rendering
 		// Update the maxInstance uniform every frame
 		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
-		glUniform1i(maxInstanceLocation, entityCount);
+		glUniform1i(maxInstanceLocation, entityCount*2);
 		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
-			std::cerr << "OpenGL error: " << err << std::endl;
+			//std::cerr << "OpenGL error: " << err << std::endl;
+			pngDebug::output("OpenGL error when rendering");
+
 		}
 
+		//Draw debug lines
+		glBindVertexArray(debugSquareMesh.vao);
 
+		//componentFactory.
+		if (entityCount > 1) {
+			glDrawElementsInstanced(GL_LINE_LOOP, static_cast<GLsizei>(debugSquareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, entityCount);
+			GLenum err;
+			while ((err = glGetError()) != GL_NO_ERROR) {
+				//std::cerr << "OpenGL error: " << err << std::endl;
+				pngDebug::output("OpenGL error when rendering");
+
+			}
+		}
+		else {
+			glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+			GLenum err;
+			while ((err = glGetError()) != GL_NO_ERROR) {
+				//std::cerr << "OpenGL error: " << err << std::endl;
+				pngDebug::output("OpenGL error when rendering");
+
+			}
+
+		}
+		//Draw squareMesh
 		glBindVertexArray(squareMesh.vao);
 		//componentFactory.
 		if (entityCount > 1) {
 			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, entityCount);
 			GLenum err;
 			while ((err = glGetError()) != GL_NO_ERROR) {
-				std::cerr << "OpenGL error: " << err << std::endl;
+				//std::cerr << "OpenGL error: " << err << std::endl;
+				pngDebug::output("OpenGL error when rendering");
+
 			}
 		}
 		else {
 			glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 			GLenum err;
 			while ((err = glGetError()) != GL_NO_ERROR) {
-				std::cerr << "OpenGL error: " << err << std::endl;
+				//std::cerr << "OpenGL error: " << err << std::endl;
+				pngDebug::output("OpenGL error when rendering");
+
 			}
 
 		}
@@ -188,7 +238,7 @@ namespace png {
 	}
 
 
-
+	
     void renderingSystemType::createSquareMesh() {
         // Define vertex position and color attributes
         std::array<glm::vec2, 4>pos{
@@ -200,6 +250,7 @@ namespace png {
             glm::vec3(1.f, 0.f, 0.f), glm::vec3(0.f, 1.f, 0.f),
             glm::vec3(0.f, 0.f, 1.f), glm::vec3(1.f, 1.f, 1.f)
         };
+
         constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
 
         squareMesh.idxCount = 6;
@@ -251,13 +302,66 @@ namespace png {
 
         //assetsManagerType::getInstance().setAsset<meshType>("squareMesh", squareMesh);
     }
+	void renderingSystemType::createDebuggingLinesMesh() {
+		// Define vertex position and color attributes
+
+		std::array<glm::vec2, 4>debugOuterPos{
+			glm::vec2(0.51f, -0.51f), glm::vec2(0.51f, 0.51f),
+			glm::vec2(-0.51f, 0.51f), glm::vec2(-0.51f, -0.51f)
+		};
+
+		std::array<glm::vec3, 4> debugClr = {
+			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f),
+			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f)
+		};
+		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
+
+		debugSquareMesh.idxCount = 6;
+
+		/*glCreateBuffers(1, &debugSquareMesh.vbo);
+		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugInnerPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);*/
+
+		glCreateBuffers(1, &debugSquareMesh.vbo);
+		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugOuterPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
+
+		glNamedBufferSubData(debugSquareMesh.vbo, 0, debugOuterPos.size() * sizeof(glm::vec2), debugOuterPos.data());
+		glNamedBufferSubData(debugSquareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec3) * debugClr.size(), debugClr.data());
+
+
+		// encapsulate information about contents of VBO and VBO handle
+		// to another object called VAO
+		glCreateVertexArrays(1, &debugSquareMesh.vao);
+
+		// for vertex position array, we use vertex attribute index 8
+		// and vertex buffer binding point 3
+		glEnableVertexArrayAttrib(debugSquareMesh.vao, 8);
+		glVertexArrayVertexBuffer(debugSquareMesh.vao, 3, debugSquareMesh.vbo, 0, sizeof(glm::vec2));
+
+		glVertexArrayAttribFormat(debugSquareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(debugSquareMesh.vao, 8, 3);
+		// for vertex color array, we use vertex attribute index 9
+		// and vertex buffer binding point 4
+		glEnableVertexArrayAttrib(debugSquareMesh.vao, 9);
+		glVertexArrayVertexBuffer(debugSquareMesh.vao, 4, debugSquareMesh.vbo, sizeof(glm::vec2) * debugOuterPos.size(), sizeof(glm::vec3));
+		glVertexArrayAttribFormat(debugSquareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
+
+		glCreateBuffers(1, &debugSquareMesh.ebo);
+		glNamedBufferStorage(debugSquareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
+
+		glVertexArrayElementBuffer(debugSquareMesh.vao, debugSquareMesh.ebo);
+		glBindVertexArray(0);
+
+	}
 	void checkShaderCompilation(GLuint shader) {
 		GLint success;
 		glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
 		if (!success) {
 			char infoLog[512];
 			glGetShaderInfoLog(shader, 512, nullptr, infoLog);
-			std::cerr << "ERROR: Shader Compilation Failed\n" << infoLog << std::endl;
+			//std::cerr << "ERROR: Shader Compilation Failed\n" << infoLog << std::endl;
+			pngDebug::output("ERROR: Shader Compilation Failed");
+
 		}
 	}
 
@@ -267,7 +371,9 @@ namespace png {
 		if (!success) {
 			char infoLog[512];
 			glGetProgramInfoLog(program, 512, nullptr, infoLog);
-			std::cerr << "ERROR: Program Linking Failed\n" << infoLog << std::endl;
+			//std::cerr << "ERROR: Program Linking Failed\n" << infoLog << std::endl;
+			pngDebug::output("ERROR: Program Linking Failed");
+
 		}
 	}
 	void renderingSystemType::setupShader() {
