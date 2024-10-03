@@ -76,8 +76,8 @@ namespace png {
 	void renderingSystemType::init() {
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
-		//GLint w = GLHelper::width, h = GLHelper::height;
-		//glViewport(0, 0, w, h);
+		GLint w = GLHelper::width, h = GLHelper::height;
+		glViewport(0, 0, w, h);
 		createSquareMesh();
 		setupShader();
 
