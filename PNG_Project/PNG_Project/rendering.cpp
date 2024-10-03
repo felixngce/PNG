@@ -20,6 +20,9 @@ applications.
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
 #include "stb_image.h"
 
+#include "ext/matrix_transform.hpp"
+#include "gtc/matrix_transform.hpp"
+#include "gtc/type_ptr.hpp"
 namespace png {
 	renderingSystemType::renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager) : engineSystemType{ factoryRf, assetsManager }
 		, colShader{}, entityCount{ 0 }, squareMesh{}, texShader{}, texture{} {
@@ -77,6 +80,8 @@ namespace png {
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
 		GLint w = GLHelper::width, h = GLHelper::height;
+		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
+
 		glViewport(0, 0, w, h);
 		createSquareMesh();
 		setupShader();
@@ -134,6 +139,13 @@ namespace png {
 
 
 	void renderingSystemType::update() {
+		GLint w = GLHelper::width, h = GLHelper::height;
+		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
+
+		glViewport(0, 0, w, h);
+
+
+		projection = glm::ortho(-aspectRatio, aspectRatio, -1.0f, 1.0f, -1.0f, 1.0f);
 
 		entityType selectedEntity = engineType::getSelectedEntity();
 		double dt = FPSControlType::getInstance().getElapsedTime();
@@ -238,7 +250,10 @@ namespace png {
 		glUseProgram(colShader.id);  // Activate the shader program before rendering
 		// Update the maxInstance uniform every frame
 		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
+		GLint projLocation = glGetUniformLocation(colShader.id, "projection");
+
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(entityCount));
+		glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			std::cerr << "OpenGL error: " << err << std::endl;
 		}
@@ -331,7 +346,7 @@ namespace png {
 			glGetProgramInfoLog(program, 512, nullptr, infoLog);
 			std::cerr << "ERROR: Program Linking Failed\n" << infoLog << std::endl;
 		}
-	}
+	}	
 	void renderingSystemType::setupShader() {
 
 		//Shader program setup for colored square
@@ -353,6 +368,7 @@ namespace png {
 
         layout (location=0) out vec3 vColor;
 		uniform int maxInstance;  // Maximum number of instances to process
+		uniform mat4 projection;  // Projection matrix
 
         void main() {
 			if (gl_InstanceID >= maxInstance) {
@@ -376,7 +392,7 @@ namespace png {
 			float pos_y = rotatedPosition.y + translations[gl_InstanceID].positionScale.y;
 
 			// Final position in clip space
-			gl_Position = vec4(pos_x, pos_y, 0.0, 1.0);
+			gl_Position = projection * vec4(pos_x, pos_y, 0.0, 1.0);
 
 			// Set color from the instance data
 			float r = translations[gl_InstanceID].r;

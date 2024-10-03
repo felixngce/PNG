@@ -37,6 +37,8 @@ namespace png {
 		textureType texture;
 		size_t entityCount;
 
+		glm::mat4 projection;
+
 		GLsizeiptr shaderDataBufferSize = 2550 * sizeof(xformObj);
 		GLuint shaderDataBuffer = 0;
 
