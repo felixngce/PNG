@@ -68,8 +68,8 @@ namespace png {
 
 		// matrix4x4
 		Matrix4x4 matrix4x4;
-		matrix4x4.TestMat4x4();
-
+		MatrixTests += matrix4x4.TestMat4x4();
+		//MatrixTests += matrix4x4.TestMyMath();
 
 		/* Create object for math vector2d testing */
 		Vector2DType vector2d;

@@ -60,6 +60,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // file headers
 #include <iostream>
 #include "Vector2D.h"
+#include <string>
 
 namespace png {
 
@@ -265,6 +266,6 @@ namespace png {
             Prints the matrix 4x4 for testing purposes.
         */
         /**************************************************************************/
-        void TestMat4x4();
+        std::string TestMat4x4();
     };
 }
