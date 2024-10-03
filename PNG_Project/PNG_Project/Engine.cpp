@@ -36,10 +36,10 @@ static int frameCount = 0;
 static double totalDeltaTime = 0;
 static double FPS = 0;
 static double totalElapsed = 0;
+#define const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 
 namespace png {
 
-	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
 	//entityType engineType::selectedEntity = -1;
 	bool engineType::setBackground = false;
@@ -168,8 +168,10 @@ namespace png {
 		//Renderer::DrawCircle(Vector2DType{ 3.0f, 0.0f }, Vector2DType{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
 
 		// update physics system
-		png::physicsSystem phySystemInstance;
-		phySystemInstance.update();
+		png::physicsSystem phySystemInstance(componentFactory);
+		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
+		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
+		phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
 
 
 
@@ -187,7 +189,6 @@ namespace png {
 		gui::begin("Background");
 		ImGui::ColorPicker3("Pick Color", bg);
 
-		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 		ImGui::Checkbox("Render Background", &setBackground);
 

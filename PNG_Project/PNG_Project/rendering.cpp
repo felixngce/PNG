@@ -189,9 +189,49 @@ namespace png {
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
 		}
+		//Scale selectedEntity larger
+		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_W)) {
+			//InputHandler::getInstance().key
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+				//posData.pos.x += 1.f * static_cast<float>(dt);
+				posData.pos.y += 1.f * static_cast<float>(dt);
+				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+			}
+		}
+		//Scale selectedEntity larger
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_S)) {
+			//InputHandler::getInstance().key
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+				//posData.pos.x += 1.f * static_cast<float>(dt);
+				posData.pos.y -= 1.f * static_cast<float>(dt);
+				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+			}
+		}
+		//Scale selectedEntity larger
+		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_A)) {
+			//InputHandler::getInstance().key
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+				posData.pos.x -= 1.f * static_cast<float>(dt);
+				//posData.pos.y += 1.f * static_cast<float>(dt);
+				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+			}
+		}
+		//Scale selectedEntity larger
+		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_D)) {
+			//InputHandler::getInstance().key
+			if (selectedEntity < componentFactory.getEntityCount()) {
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+				posData.pos.x += 1.f * static_cast<float>(dt);
+				//posData.pos.y += 1.f * static_cast<float>(dt);
+				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+			}
+		}
+		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_B)) {
 			spawn2500Entities();
-			InputHandler::getInstance(). setKeyPressed(GLFW_KEY_S, false);
+			InputHandler::getInstance(). setKeyPressed(GLFW_KEY_B, false);
 		}
 
 
@@ -499,12 +539,14 @@ namespace png {
 				float posX = getRandomFloat(-0.95f, 0.95f);
 				float posY = getRandomFloat(-0.95f, 0.95f);
 
-
+				float r = getRandomFloat(0.0f, 1.0f);
+				float g = getRandomFloat(0.0f, 1.0f);
+				float b = getRandomFloat(0.0f, 1.0f);
 				Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
 				positionComponentType pos{ posVec };
 				componentFactory.setComponent<positionComponentType>(sqrEntityId, pos);
 				//Color component
-				colorComponentType color{ 1.0f, 0.0f, 0.0f, 1.0f };
+				colorComponentType color{ r, g, b, 1.0f };
 				componentFactory.setComponent<colorComponentType>(sqrEntityId, color);
 
 				//velocityComponentType velocity{ Vec2{0.0f, 0.0f} };

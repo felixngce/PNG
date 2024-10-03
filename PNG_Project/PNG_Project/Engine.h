@@ -11,7 +11,10 @@
 #include "InputHandler.h"
 #include "Assets.h"
 
+
+
 namespace png {
+
 	class assetsManagerType;
 	
 	enum engineStateType {
@@ -21,6 +24,7 @@ namespace png {
 
 	class engineType
 	{
+
 	public:
 		
 		engineType() : running{}, window{}, componentFactory{}, systemManager {} {}
@@ -32,6 +36,7 @@ namespace png {
 		bool engineRunning();
 
 		static entityType getSelectedEntity() { return selectedEntity; }
+		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
 		static bool isBackgroundSet() { return setBackground; }
 		//static entityType selectedEntity;
 

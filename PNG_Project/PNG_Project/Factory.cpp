@@ -15,12 +15,12 @@ namespace png {
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
 
-		deserializeEntity("./object_1.json");
-		deserializeEntity("./object_2.json");
+		//deserializeEntity("./object_1.json");
 		deserializeEntity("./grid_1.json");
 		deserializeEntity("./grid_2.json");
 		deserializeEntity("./grid_3.json");
 		deserializeEntity("./grid_4.json");
+		deserializeEntity("./object_2.json");
 
 		return;
 	}
