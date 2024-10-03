@@ -386,7 +386,7 @@ namespace png
         //std::cout << "Identity Matrix: " << std::endl;
         MatrixTestOutput += "Identity Matrix: \n";
         for (int i = 0; i < 9; ++i) {
-            std::cout << m0.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
+            
             MatrixTestOutput +=  std::to_string(m0.m[i]) + ((i + 1) % 3 == 0 ? "\n" : " ");
         }
         //std::cout << " " << std::endl;
@@ -401,7 +401,6 @@ namespace png
         MatrixTestOutput += "Translation Matrix (2, 3): \n";
 
         for (int i = 0; i < 9; ++i) {
-            std::cout << m1.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(m1.m[i]) + ((i + 1) % 3 == 0 ? "\n" : " ");
         }
         //std::cout << " " << std::endl;
@@ -416,11 +415,9 @@ namespace png
         //std::cout << "Scaling Matrix (1.5, 0.5): " << std::endl;
         MatrixTestOutput += "Scaling Matrix (1.5, 0.5): \n";
         for (int i = 0; i < 9; ++i) {
-            std::cout << scalem.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(scalem.m[i]) + ((i + 1) % 3 == 0 ? "\n" : " ");
 
         }
-        std::cout << " " << std::endl;
         MatrixTestOutput += "\n";
 
 
@@ -430,47 +427,33 @@ namespace png
                             4, 5, 6,
                             7, 8, 9);
         MatrixTestOutput += "multiply matrix 01\n1 2 3\n4 5 6\n7 8 9\n";
-        std::cout << "multiply matrix 01" << std::endl;
-        std::cout << "1 2 3" << std::endl;
-        std::cout << "4 5 6" << std::endl;
-        std::cout << "7 8 9" << std::endl;
 
         Matrix3x3 multiply2(9, 8, 7,
                             6, 5, 4,
                             3, 2, 1);
         MatrixTestOutput += "multiply matrix 02\n9 8 7\n6 5 4\n3 2 1\n";
-        std::cout << "multiply matrix 02" << std::endl;
-        std::cout << "9 8 7" << std::endl;
-        std::cout << "6 5 4" << std::endl;
-        std::cout << "3 2 1" << std::endl;
 
         // multiplication
         Matrix3x3 result = multiply1 * multiply2;
 
         // Print the multiplication
-        std::cout << "Result of m1 * m2:" << std::endl;
         MatrixTestOutput += "Result of m1 * m2\n";
 
         for (int i = 0; i < 9; ++i) {
-            std::cout << result.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(result.m[i]) + ((i + 1) % 3 == 0 ? "\n" : " ");
 
         }
         MatrixTestOutput += "\n";
-        std::cout << " " << std::endl;
 
         // Test rotation in Radians
         float angleRad = 90.0f * PIOVER180;
         Matrix3x3 mRad;
         Mtx33RotRad(mRad, angleRad);
-        std::cout << "Rotation Matrix (90 degrees in radians): " << std::endl;
         MatrixTestOutput += "Rotation Matrix (90 degrees in radians): \n";
         for (int i = 0; i < 9; ++i) {
-            std::cout << mRad.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(mRad.m[i]) + ((i + 1) % 3 == 0 ? "\n" : " ");
 
         }
-        std::cout << " " << std::endl;
         MatrixTestOutput += "\n";
 
 
@@ -479,14 +462,11 @@ namespace png
         float angledegree1 = 45.0f;
         Matrix3x3 m3;
         Mtx33RotDeg(m3, angledegree1);
-        std::cout << "Rotation Matrix (45 degrees in degrees): " << std::endl;
         MatrixTestOutput += "Rotation Matrix (45 degrees in degrees):\n";
 
         for (int i = 0; i < 9; ++i) {
-            std::cout << m3.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(m3.m[i]) + ((i + 1) % 3 == 0 ? "\n" : " ");
         }
-        std::cout << " " << std::endl;
         MatrixTestOutput += "\n";
 
 
@@ -494,29 +474,23 @@ namespace png
         float angledegree2 = 90.0f;
         Matrix3x3 mdeg;
         Mtx33RotDeg(mdeg, angledegree2);
-        std::cout << "Rotation Matrix (90 degrees in degrees): " << std::endl;
         MatrixTestOutput += "Rotation Matrix (90 degrees in degrees):\n";
 
         for (int i = 0; i < 9; ++i) {
-            std::cout << mdeg.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(mdeg.m[i]) + ((i + 1) % 3 == 0 ? "\n" : " ");
 
         }
-        std::cout << " " << std::endl;
         MatrixTestOutput += "\n";
 
         // Test Transpose
         Matrix3x3 transposeResult;
         Mtx33Transpose(transposeResult, mdeg);
-        std::cout << "Transpose of Rotation Matrix: " << std::endl;
         MatrixTestOutput += "Transpose of Rotation Matrix:\n";
 
         for (int i = 0; i < 9; ++i) {
-            std::cout << transposeResult.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(transposeResult.m[i]) + ((i + 1) % 3 == 0 ? "\n" : " ");
 
         }
-        std::cout << " " << std::endl;
         MatrixTestOutput += "\n";
 
         // Test Inverse
@@ -524,24 +498,20 @@ namespace png
         float determinant;
         Mtx33Inverse(&inverseResult, &determinant, m3);
         if (determinant != 0) {
-            std::cout << "Inverse of Rotation Matrix: " << std::endl;
             MatrixTestOutput += "Inverse of Rotation Matrix:\n";
 
             for (int i = 0; i < 9; ++i) {
-                std::cout << inverseResult.m[i] << ((i + 1) % 3 == 0 ? "\n" : " ");
                 MatrixTestOutput += std::to_string(inverseResult.m[i]) + ((i + 1) % 3 == 0 ? "\n" : " ");
 
             }
         }
         else {
-            std::cout << "Matrix is not invertible" << std::endl;
+            
             MatrixTestOutput += "Matrix is not invertible:\n";
 
         }
-        std::cout << "\n" << std::endl;
         MatrixTestOutput += " ";
         MatrixTestOutput += "---- Matrix tests completed ----\n";
-        std::cout << "---- matrix tests completed ----" << std::endl;
         return MatrixTestOutput;
     }
 

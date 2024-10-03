@@ -51,6 +51,13 @@ prior written consent of DigiPen Institute of Technology is prohibited
 void pngDebug::InitOutput::addOutput(std::string s) {
     initStrings.push_back(s);
 }
+void pngDebug::InitOutput::addOutput(const char * s) {
+    std::string string = "";
+    for (int i = 0; i < strlen(s); i++) {
+        string += s[i];
+    }
+    initStrings.push_back(string);
+}
 void pngDebug::InitOutput::addOutput(std::vector<std::string> initString) {
     for (std::string s : initString) {
         initStrings.push_back(s);

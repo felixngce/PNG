@@ -59,6 +59,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // include files
 #include "Matrix4x4.h"
 #include "Vector2D.h"
+#include "Debug.h"
 
 #include <math.h>
 #include <iostream>
@@ -389,7 +390,8 @@ namespace png {
                 pMtx.m[6] * (pMtx.m[8] * pMtx.m[13] - pMtx.m[12] * pMtx.m[9]));
 
         if (*determinant == 0.0f) {
-            std::cerr << "Matrix is not invertible\n";
+            //std::cerr << "Matrix is not invertible\n";
+            pngDebug::output("Matrix is not invertible\n");
             return;
         }
 
@@ -486,7 +488,6 @@ namespace png {
         //std::cout << "Identity Matrix: " << std::endl;
         MatrixTestOutput += "Identity Matrix: \n";
         for (int i = 0; i < 16; ++i) {
-            std::cout << m0.m[i] << ((i + 1) % 4 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(m0.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
         }
         //std::cout << " " << std::endl;
@@ -502,7 +503,6 @@ namespace png {
         MatrixTestOutput += "Translation Matrix (2, 3, 1): \n";
 
         for (int i = 0; i < 16; ++i) {
-            std::cout << m1.m[i] << ((i + 1) % 4 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(m1.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
         }
         //std::cout << " " << std::endl;
@@ -518,11 +518,9 @@ namespace png {
         //std::cout << "Scaling Matrix (1.5, 0.5): " << std::endl;
         MatrixTestOutput += "Scaling Matrix (1.5, 0.5, 1.5): \n";
         for (int i = 0; i < 16; ++i) {
-            std::cout << scalem.m[i] << ((i + 1) % 4 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(scalem.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
 
         }
-        std::cout << " " << std::endl;
         MatrixTestOutput += "\n";
 
 
@@ -560,7 +558,6 @@ namespace png {
         Matrix4x4 result = multiply1 * multiply2;
 
         // Print the multiplication
-        std::cout << "Result of m1 * m2:" << std::endl;
         MatrixTestOutput += "Result of m1 * m2\n";
 
         for (int i = 0; i < 16; ++i) {
@@ -574,14 +571,12 @@ namespace png {
         float angleRad = 90.0f * PIOVER180;
         Matrix4x4 mRad;
         Mtx44RotRad(mRad, angleRad);
-        std::cout << "Rotation Matrix (90 degrees in radians): " << std::endl;
+        //std::cout << "Rotation Matrix (90 degrees in radians): " << std::endl;
         MatrixTestOutput += "Rotation Matrix (90 degrees in radians): \n";
         for (int i = 0; i < 16; ++i) {
-            std::cout << mRad.m[i] << ((i + 1) % 4 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(mRad.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
 
         }
-        std::cout << " " << std::endl;
         MatrixTestOutput += "\n";
 
 
@@ -605,7 +600,6 @@ namespace png {
         float angledegree2 = 45.0f;
         Matrix4x4 mdeg;
         Mtx44RotDeg(mdeg, angledegree2);
-        std::cout << "Rotation Matrix (45 degrees in degrees): " << std::endl;
         MatrixTestOutput += "Rotation Matrix (45 degrees in degrees):\n";
 
         for (int i = 0; i < 16; ++i) {
@@ -617,15 +611,12 @@ namespace png {
         // Test Transpose
         Matrix4x4 transposeResult;
         Mtx44Transpose(transposeResult, mdeg);
-        std::cout << "Transpose of Rotation Matrix: " << std::endl;
         MatrixTestOutput += "Transpose of Rotation Matrix:\n";
 
         for (int i = 0; i < 16; ++i) {
-            std::cout << transposeResult.m[i] << ((i + 1) % 4 == 0 ? "\n" : " ");
             MatrixTestOutput += std::to_string(transposeResult.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
 
         }
-        std::cout << " " << std::endl;
         MatrixTestOutput += "\n";
 
         // Test Inverse
@@ -633,24 +624,20 @@ namespace png {
         float determinant;
         Mtx44Inverse(&inverseResult, &determinant, mRad);
         if (determinant != 0) {
-            std::cout << "Inverse of Rotation Matrix: " << std::endl;
             MatrixTestOutput += "Inverse of Rotation Matrix:\n";                                                   
 
             for (int i = 0; i < 16; ++i) {
-                std::cout << inverseResult.m[i] << ((i + 1) % 4 == 0 ? "\n" : " ");
+              
                 MatrixTestOutput += std::to_string(inverseResult.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
 
             }
         }
         else {
-            std::cout << "Matrix is not invertible" << std::endl;
             MatrixTestOutput += "Matrix is not invertible:\n";
 
         }
-        std::cout << "\n" << std::endl;
         MatrixTestOutput += " ";
         MatrixTestOutput += "---- Matrix tests completed ----\n";
-        std::cout << "---- matrix tests completed ----" << std::endl;
         return MatrixTestOutput;
         
     }

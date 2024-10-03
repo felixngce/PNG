@@ -157,7 +157,7 @@ namespace png {
 		/////////////////////////// FPS DEBUG END //////////////////////////////
 		totalDeltaTime += fpsControl.getCurrentTime();
 			/* ImGui Mouse Cursor Output Delete */
-		if (debug.getStrings().size() > 2 && totalDeltaTime > debug.timeToClear) {
+		if (debug.getStrings().size() > 10 && totalDeltaTime > debug.timeToClear) {
 			debug.deleteOutput(0);
 			totalElapsed = 0;
 		}
@@ -206,7 +206,9 @@ namespace png {
 			else {
 				componentFactory.addSquareEntity();
 			}
-			std::cout << "Add game object" << std::endl;
+			
+			debug.addOutput("Add game object");
+			//pngDebug::output("Add game object");
 		}
 		if (ImGui::Button("Delete Game Object")) {
 			// Delete the selected game object
@@ -225,8 +227,12 @@ namespace png {
 					}
 
 					entitiesArr.erase(it);
+					debug.addOutput("Delete game object");
+
 				}
+
 			}
+			debug.addOutput("Game object not found");
 
 			//entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 

@@ -45,6 +45,7 @@ namespace pngDebug {
 	class InitOutput {
 	public:
 		void addOutput(std::string);
+		void addOutput(const char*);
 		void addOutput(std::vector<std::string> initStrings);
 		void deleteOutput(unsigned int);
 		void clearOutput();
