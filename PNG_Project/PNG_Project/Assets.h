@@ -1,19 +1,38 @@
 #pragma once
-
 #include <memory>
 #include <unordered_map>
 #include <vector>
 #include <typeindex>
 #include <iostream>
 
+#include "GraphicsInclude.h"
+
 namespace png {
-	enum class assetsEnumType{
+	enum class assetsEnumType {
 		kAssets1,
 		kAssets2
 	};
 
 	typedef std::size_t assetsIDType;
-	
+
+	struct meshType {
+		GLuint vao;
+		GLuint vbo;
+		GLuint ebo;
+		GLuint idxCount;
+	};
+
+	struct shaderType {
+		GLuint id;
+		GLuint vertId;
+		GLuint fragId;
+	};
+
+
+	struct textureType {
+		std::vector<unsigned char> data;
+	};
+
 	class assetsBaseType {
 	public:
 		~assetsBaseType() = default;
@@ -25,15 +44,31 @@ namespace png {
 	};
 
 	template <typename T>
-	class assetsType : public assetsBaseType{
+	class assetsType : public assetsBaseType {
 	public:
 		std::type_index getType() const override {
 			return typeid(T);
 		}
+		void setData(std::string key, T&& data) {
+			nameToAssetDataMap[key] = std::move(data);
+			return;
+		}
+		void setData(std::string key, T& data) {
+			nameToAssetDataMap[key] = data;
+			return;
+		}
+		const T& getData(const std::string& key) {
+			if (nameToAssetDataMap.find(key) == nameToAssetDataMap.end()) {
+				throw("Attempt to getData to asset");
+			}
+			else {
+				return nameToAssetDataMap[key];
+			}
+		}
 	private:
-		std::unordered_map<std::string, T> dataArray;
+		std::unordered_map<std::string, T> nameToAssetDataMap;
 	};
-	
+
 	class assetsManagerType {
 	public:
 		void init();
@@ -54,16 +89,54 @@ namespace png {
 					return assetsArray->getID();
 				}
 			}
-			std::cerr << "No component found " << ".Function: " << __FUNCSIG__ << std::endl;
-			return 0;
+			throw("No component found");
 		}
 
 		template <typename T>
-		const T& getAsset(std::string) {
-			assetsIDType assetsID = this->getID();
+		const T& getAsset(std::string key) {
+			assetsIDType assetsID = this->getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			if (typedAsset == nullptr) {
+				throw("Fail d_casting for asset");
+			}
+			else {
+				if (typedAsset->getData(key) == nullptr) {
+					throw("Fail getting data for asset");
+				}
+				else {
+					return typedAsset->getData(key);
+				}
+			}
 		}
 
-		void terminate();
+		template <typename T>
+		void addAsset(std::string key, T&& data) {
+			assetsIDType assetsID = this->getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			if (typedAsset == nullptr) {
+				throw("Fail d_casting for asset");
+			}
+			else {
+				typedAsset->setData(key, std::move(data));
+			}
+		}
+
+		template <typename T>
+		void addAsset(std::string key, T& data) {
+			assetsIDType assetsID = this->getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			if (typedAsset == nullptr) {
+				throw("Fail d_casting for asset");
+			}
+			else {
+				typedAsset->setData(key, data);
+			}
+		}
+
+		void terminate(){}
 	private:
 		std::vector<std::unique_ptr<assetsBaseType>> assetsTypeArray;
 	};

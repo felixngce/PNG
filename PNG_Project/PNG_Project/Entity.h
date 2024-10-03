@@ -8,7 +8,7 @@
 #include "Serialization.h"
 
 namespace png {
-	typedef std::size_t componentIDType;
+	enum class componentIDType : std::size_t;
 
 	//Just a number representing the entity, like entityID
 	typedef std::size_t entityType;
@@ -29,6 +29,10 @@ namespace png {
 		
 		void setSignature(entityType, componentIDType, bool);
 		bool checkSignature(entityType, componentIDType);
+		const std::bitset<32>& getSignature(entityType);
+
+		std::vector<entityType> getEntitiesWithSignature(signatureType);
+
 
 		std::size_t getEntityCount();
 

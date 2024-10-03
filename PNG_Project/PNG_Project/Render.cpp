@@ -12,7 +12,7 @@ GLApp::TranslationBuf GLApp::tb;
 void GLApp::init() {
 	glClearColor(1.f, 0.f, 0.f, 1.f);
 
-	GLint w = GLHelper::width, h = GLHelper::height;
+	GLint w = png::GLHelper::width, h = png::GLHelper::height;
 	glViewport(0, 0, w, h);
 
 	//initialize vao and create shader pgm

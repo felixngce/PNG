@@ -26,3 +26,7 @@ invalid string position
 invalid string position
 invalid string position
 invalid string position
+GLFW unable to create OpenGL context - abort program
+GLFW unable to create OpenGL context - abort program
+GLFW unable to create OpenGL context - abort program
+GLFW unable to create OpenGL context - abort program

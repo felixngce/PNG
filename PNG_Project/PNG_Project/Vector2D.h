@@ -7,11 +7,9 @@ constexpr float M_PI_2D = 3.14159265358979323846f;
 
 class Vector2DType {
 
-private:
+public:
     
     float x, y;
-
-public:
   
     /*****************************************************
      * @brief Constructor for Vector2DType.
@@ -296,7 +294,5 @@ public:
      void vector2dTestCases();
 
 };
-
-using Vec2 = Vector2DType;
 
 #endif // Vector2DType_H

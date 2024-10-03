@@ -46,11 +46,12 @@ namespace png {
 			std::cerr << "Attempt to set signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
 		}
 		else {
+			std::size_t castedComponentID = static_cast<std::size_t>(componentID);
 			if (valid) {
-				signatureArray[entityID].set(componentID);
+				signatureArray[entityID].set(castedComponentID);
 			}
 			else {
-				signatureArray[entityID].reset(componentID);
+				signatureArray[entityID].reset(castedComponentID);
 			}
 		}
 		return;
@@ -62,8 +63,24 @@ namespace png {
 			return false;
 		}
 		else {
-			return signatureArray[entityID].test(componentID);
+			std::size_t castedComponentID = static_cast<std::size_t>(componentID);
+			return signatureArray[entityID].test(castedComponentID);
 		}
+	}
+
+	const std::bitset<32>& entityManagerType::getSignature(entityType entityID) {
+		return signatureArray[entityID];
+	}
+
+	std::vector<entityType> entityManagerType::getEntitiesWithSignature(signatureType sig) {
+		std::vector<entityType> entityVec{};
+		for (std::size_t i{}; i < getMaxEntity(); ++i) {
+			if ((signatureArray[i] & sig) == sig) {
+				entityVec.push_back(i);
+			}
+		}
+		return entityVec;
+
 	}
 
 	void entityManagerType::serializeEntity(rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID) {

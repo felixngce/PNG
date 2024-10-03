@@ -1,32 +1,43 @@
-
 #pragma once
 
-#include "Sheeeep/Types.h"
-#include "Sheeeep/AssetDatabase/AssetHandle.h"
-#include "Sheeeep/Math/Matrix4x4.h"
-#include "Sheeeep/Math/Vector2.h"
-#include "Sheeeep/Math/Vector3.h"
+#include "GraphicsInclude.h"
+#include "Engine.h"
+#include "Assets.h"
+#include "System.h"
 
-namespace SE
-{
-	struct Renderer
-	{
-		static void Init();
+namespace png {
+	class renderingSystemType : public engineSystemType {
 
-		static void Shutdown();
 
-		static void SetProjectionMatrix(Mat4 const& m);
+	public:
 
-		static void SetClearColor(f32 r, f32 g, f32 b);
+		struct xformObj {
+			glm::vec4 positionScale;
+			float rotation;
+			float padding[3];         // Add padding to match 16-byte alignment
 
-		static void ClearColorBuffer();
+		};
+		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager);
+		void init() override;
+		void update() override;
+		void terminate() override;
+		void render();
 
-		static void DrawSquare(Vec2 pos, f32 rot, Vec2 scale, Vec3 const& color);
+		void createSquareMesh();
+		void setupShader();
+		void cleanup();
+	private:
+		//Temp???
+		meshType squareMesh;
+		shaderType colShader;
+		textureType texture;
+		size_t entityCount;
 
-		static void DrawSquare(Vec2 pos, f32 rot, Vec2 scale, AssetHandle tex);
+		GLsizeiptr translationBufferSize = 100 * sizeof(xformObj);
+		GLuint translationBuffer = 0;
 
-		static void DrawCircle(Vec2 pos, Vec2 scale, Vec3 const& color);
 
-		Renderer() = delete;
 	};
+
+
 }
