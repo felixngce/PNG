@@ -1,7 +1,8 @@
 #pragma once
 /*!************************************************************************
 \file   Matrix3x3.h
-\author Yu XiaoTing
+\author Yu XiaoTing, xiaoting.yu, 2301512
+\para xiaoting.yu@digipen.edu
 \date   01/10/2024
 
 \brief
@@ -51,6 +52,9 @@ Calculates the inverse of the given matrix and its determinant.
 - TestMyMath()
 Prints the matrix to a string for testing purposes.
 
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
 **************************************************************************/
 
 // file headers

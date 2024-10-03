@@ -1,7 +1,8 @@
 #pragma once
 /*!************************************************************************
 \file   Physics.h
-\author Yu XiaoTing
+\author Yu XiaoTing, xiaoting.yu, 2301512
+\para xiaoting.yu@digipen.edu
 \date   01/10/2024
 
 \brief
@@ -31,6 +32,10 @@ Calculates the Euclidean distance between two points in 2D space.
 
 - SnapToNearestCell
 Snaps the blue square to the center of the nearest grey square.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
 **************************************************************************/
 
 // Headers
