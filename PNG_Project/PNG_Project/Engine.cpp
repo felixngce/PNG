@@ -155,8 +155,12 @@ namespace png {
 
 		pngDebug::output(str, r, 100, 0);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
-
-		
+		totalDeltaTime += fpsControl.getCurrentTime();
+			/* ImGui Mouse Cursor Output Delete */
+		if (debug.getStrings().size() > 2 && totalDeltaTime > debug.timeToClear) {
+			debug.deleteOutput(0);
+			totalElapsed = 0;
+		}
 
 		/******** Render here *******/
 		// white square
@@ -249,11 +253,7 @@ namespace png {
 		gui::render();
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of ImGui code chunk*/
-		/* ImGui Mouse Cursor Output Delete */
-		if (debug.getStrings().size() != 0 && totalElapsed > debug.timeToClear) {
-			debug.deleteOutput(0);
-			totalElapsed = 0;
-		}
+	
 
 		/* Swap front and back buffers */
 		glfwSwapBuffers(window->ptr_window);
