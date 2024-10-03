@@ -17,6 +17,7 @@ namespace png {
 
 		deserializeEntity("./object_1.json");
 		deserializeEntity("./object_2.json");
+		deserializeEntity("./grid_1.json");
 
 		return;
 	}

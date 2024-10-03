@@ -77,6 +77,7 @@ namespace png {
 		const float screenWidth = 1640.0f;
 		const float screenHeight = 980.0f;
 
+
 		// Convert mouse position to normalized coordinates
 		float normalizedX = (static_cast<float>(mouseX) / (screenWidth / 2.0f)) - 1.0f;
 		float normalizedY = ((screenHeight - static_cast<float>(mouseY)) / (screenHeight / 2.0f) - 1.0f);
