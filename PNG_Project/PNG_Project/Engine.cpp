@@ -198,6 +198,7 @@ namespace png {
 		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 		ImGui::Checkbox("Render Background", &setBackground);
+		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
 
 		if (ImGui::Button("Add Game Object")) {
 			if (selectedEntity != SIZE_MAX) {

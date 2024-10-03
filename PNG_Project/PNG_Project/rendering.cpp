@@ -82,14 +82,14 @@ namespace png {
 		glViewport(0, 0, w, h);
 		createDebuggingLinesMesh();
 		setupShader();
-		glCreateBuffers(1, &translationBuffer);
-		glNamedBufferStorage(translationBuffer, translationBufferSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
+		glCreateBuffers(1, &shaderDataBuffer);
+		glNamedBufferStorage(shaderDataBuffer, shaderDataBufferSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
 		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			//std::cerr << "OpenGL error: " << err << std::endl;
 			pngDebug::output("OpenGL error when rendering");
 		}
-		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, translationBuffer);
+		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, shaderDataBuffer);
 
 
 		createSquareMesh();
@@ -97,7 +97,6 @@ namespace png {
 
 		glCreateBuffers(1, &shaderDataBuffer);
 		glNamedBufferStorage(shaderDataBuffer, shaderDataBufferSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
-		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			//std::cerr << "OpenGL error: " << err << std::endl;
 			pngDebug::output("OpenGL error when rendering");
@@ -268,30 +267,30 @@ namespace png {
 			pngDebug::output("OpenGL error when rendering");
 
 		}
+		if (engineType::isDebug()) {
+			//Draw debug lines
+			glBindVertexArray(debugSquareMesh.vao);
+			//componentFactory.
+			if (entityCount > 1) {
+				glDrawElementsInstanced(GL_LINE_LOOP, static_cast<GLsizei>(debugSquareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, entityCount);
+				GLenum err;
+				while ((err = glGetError()) != GL_NO_ERROR) {
+					//std::cerr << "OpenGL error: " << err << std::endl;
+					pngDebug::output("OpenGL error when rendering");
 
-		//Draw debug lines
-		glBindVertexArray(debugSquareMesh.vao);
-		//componentFactory.
-		if (entityCount > 1) {
-			glDrawElementsInstanced(GL_LINE_LOOP, static_cast<GLsizei>(debugSquareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, entityCount);
-			GLenum err;
-			while ((err = glGetError()) != GL_NO_ERROR) {
-				//std::cerr << "OpenGL error: " << err << std::endl;
-				pngDebug::output("OpenGL error when rendering");
+				}
+			}
+			else {
+				glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+				GLenum err;
+				while ((err = glGetError()) != GL_NO_ERROR) {
+					//std::cerr << "OpenGL error: " << err << std::endl;
+					pngDebug::output("OpenGL error when rendering");
+
+				}
 
 			}
 		}
-		else {
-			glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-			GLenum err;
-			while ((err = glGetError()) != GL_NO_ERROR) {
-				//std::cerr << "OpenGL error: " << err << std::endl;
-				pngDebug::output("OpenGL error when rendering");
-
-			}
-
-		}
-
 		//Draw squareMesh
 		glBindVertexArray(squareMesh.vao);
 		//componentFactory.
