@@ -73,6 +73,9 @@ namespace png {
 		Vector3DType vector3d;
 		vector3d.vector3dTestCases();
 
+		//test
+		pngDebug::checkThisForMe(9.4, false, 0);
+
 		/*************/
 		/*gui::end();
 		gui::render();
@@ -133,10 +136,9 @@ namespace png {
 			frameCount = 0;
 		}
 
-		fps += std::to_string(FPS);
-		fps += " fps\n";
-		pngDebug::output(fps, 255, 255, 255);
-
+		fps += "%d fps\n";
+		pngDebug::output(fps, FPS, 255, 255, 255);
+		
 		std::string str = "Debugging output: ";
 		pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
 
@@ -227,7 +229,6 @@ namespace png {
 		gui::end();
 		gui::render();
 		/* End of ImGui code chunk*/
-
 		/* ImGui Mouse Cursor Output Delete */
 		if (debug.getStrings().size() != 0 && totalElapsed > debug.timeToClear) {
 			debug.deleteOutput(0);

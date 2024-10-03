@@ -19,7 +19,6 @@ bool GLHelper::init(GLint w, GLint h, std::string t) {
 		throw("GLFW init has failed - abort program!");
 		return false;
 	}
-
 	// Before asking GLFW to create an OpenGL context, we specify the minimum constraints in that context:
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
