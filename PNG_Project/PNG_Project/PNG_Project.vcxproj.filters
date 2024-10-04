@@ -59,6 +59,9 @@
     <ClCompile Include="Matrix3x3.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
+    <ClCompile Include="Matrix4x4.cpp" />
+    <ClCompile Include="Rendering.cpp" />
+    <ClCompile Include="System.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -87,9 +90,6 @@
     </ClInclude>
     <ClInclude Include="Physics.h">
       <Filter>Physics</Filter>
-    </ClInclude>
-    <ClInclude Include="Graphic.h">
-      <Filter>Graphics</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imgui.h">
       <Filter>Imgui</Filter>
@@ -152,7 +152,6 @@
     <ClCompile Include="Assets.cpp">
       <Filter>File</Filter>
     </ClCompile>
-    <ClCompile Include="Drawing.cpp" />
     <ClCompile Include="GuiFile.cpp" />
     <ClCompile Include="InputHandler.cpp" />
     <ClCompile Include="Vector2D.cpp">
@@ -161,6 +160,9 @@
     <ClInclude Include="Vector3D.h">
       <Filter>Maths</Filter>
     </ClInclude>
+    <ClInclude Include="Matrix4x4.h" />
+    <ClInclude Include="Rendering.h" />
+    <ClInclude Include="stb_image.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -237,7 +239,6 @@
     <ClInclude Include="Assets.h">
       <Filter>File</Filter>
     </ClInclude>
-    <ClInclude Include="Drawing.h" />
     <ClInclude Include="InputHandler.h" />
   </ItemGroup>
   <ItemGroup>

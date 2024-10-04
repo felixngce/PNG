@@ -2,7 +2,7 @@
 *****************************************************************/
 /*!
 \file Debug.cpp
-\author Soo En Serene, s.enserene, 2301500
+\author Soo En Serene, s.enserene, 2301500 (100%)
 \par s.enserene@digipen.edu
 \date Sept 21, 2024
 \brief This contains implementations of functions required for

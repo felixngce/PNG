@@ -1,3 +1,19 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file Assets.cpp
+\author Felix Ng Chin Ee, f.ng@digipen.edu, 2301432 (100%)
+\par f.ng@digipen.edu
+\date Sept 20, 2024
+\brief This contains implementations of functions required for
+managing all assets
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 #include "Assets.h"
 #include "Rendering.h"
 namespace png {

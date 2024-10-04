@@ -1,3 +1,19 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file Assets.cpp
+\author Yuen Harriman, Harriman.yuen@digipen.edu, 2301447 (100%)
+\par Harriman.yuen@digipen.edu
+\date Sept 20, 2024
+\brief This contains implementations of functions required for reading 
+files
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 #include "File.h"
 
 #include <iostream>
