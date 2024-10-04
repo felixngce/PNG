@@ -30,7 +30,19 @@ match the puzzles.
 CUSTOM DEMO INPUT AND USAGE
 Uses IMGUI to:
 - generate objects
+
+> 'add game object' to spawn randomize quads
 - background
+> hover over to select the background color picker.
+> add texture to the background using the checkbox.
+
 - debugging window
+> 'select object', object0 to object3 represents the white grid.
+> 'select object', object4 onwards are moveable shapes that you have spawned.
+> 'select object', click on the object[id] to control induvial movement of the game objects.
+
 - print output text for math functions
+> 'matrix tests (temporary)' , expand it to show the output for the matrix functions test.
+
+Use wasd to move the object in the window and it will snap to the 4 squares.
 

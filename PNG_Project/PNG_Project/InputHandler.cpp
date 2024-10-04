@@ -534,6 +534,8 @@ void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yof
         output += "\n";
         debug.addOutput(output);
     }
+    m_scrollXOffset = xoffset;
+    m_scrollYOffset = yoffset;
 }
 
 // Static cursor position callback function
