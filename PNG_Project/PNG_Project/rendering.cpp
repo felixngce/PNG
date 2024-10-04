@@ -738,10 +738,16 @@ namespace png {
 			// Print each byte as a series of 8 bits
 			for (int j = 7; j >= 0; --j) {
 				std::cout << ((data[i] >> j) & 1);
+
+				pngDebug::output("%d", ((data[i] >> j)) & 1, 255, 0, 255);
 			}
 			std::cout << " ";  // Separate bytes for readability
+			pngDebug::output(" ", 255, 0, 255);
+
 		}
 		std::cout << std::endl;
+		pngDebug::output("\n", 255, 0, 255);
+
 	}
 
 }

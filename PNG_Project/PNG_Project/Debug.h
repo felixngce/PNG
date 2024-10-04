@@ -62,6 +62,26 @@ namespace pngDebug {
 		InitOutput() = default;
 		std::vector<std::string> initStrings;
 	};
+	class EntityDetails {
+	public:
+		void addOutput(std::string);
+		void addOutput(const char*);
+		void addOutput(std::vector<std::string> entityDets);
+		void deleteOutput(unsigned int);
+		void clearOutput();
+		static EntityDetails& getOutput() {
+			static EntityDetails entity;
+			return entity;
+		}
+		std::vector<std::string> getStrings() {
+			return EntityDets;
+		}
+		const double timeToClear = 0.003; //clear the previous output after 0.1 seconds
+
+	private:
+		EntityDetails() = default;
+		std::vector<std::string> EntityDets;
+	};
 
 	
 	/*!***********************************************************************
@@ -105,6 +125,7 @@ namespace pngDebug {
 
 	void output(const char* string, int r = 255, int g=255, int b = 255);
 	void output(std::string string, int integerInput = INT_MIN, int r = 255, int g = 255, int b = 255);
+	void output(size_t integerInput, std::string string, int r = 255, int g = 255, int b = 255);
 	void output(std::string string, bool w);
 	void output(std::string string, double doubleInput = LONG_MIN, int r = 255, int g =255, int b = 255);
 	void catching();

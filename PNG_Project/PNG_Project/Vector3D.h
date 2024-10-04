@@ -1,7 +1,7 @@
 #pragma once
 #ifndef Vector3D_H
 #define Vector3D_H
-
+#include <string>
 
 constexpr float M_PI_3D = 3.14159265358979323846f;
 
@@ -421,7 +421,7 @@ public:
      /***************************************************
     * @brief Test Cases
     ***************************************************/
-     void vector3dTestCases();
+     std::string vector3dTestCases();
 };
 
 using Vec3 = Vector3DType;
