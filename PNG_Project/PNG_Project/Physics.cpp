@@ -42,6 +42,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Drawing.h"
 #include "InputHandler.h"
 #include <iostream>
+#include "Window.h"
+#include "Engine.h"
 
 // Constants for collision detection
 #define COLLISION_LEFT 0x01
@@ -50,7 +52,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #define COLLISION_BOTTOM 0x08
 
 namespace png {
-
+	physicsSystem::physicsSystem(factoryType& factoryRf) : componentFactory(factoryRf) {
+	}
 	/**************************************************************************/
 	/*!
 		\brief
@@ -62,64 +65,32 @@ namespace png {
 		collides with a grey square, it snaps to the nearest square.
 	*/
 	/**************************************************************************/
-	void physicsSystem::update() {
+	void physicsSystem::update(std::vector<entityType> gameObjs) {
 		// draw 4 grey squares below for snapping testing
-		Renderer::DrawSquare(Vector2DType{ 0.26, 0.26f }, 0.0f, Vector2DType{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
-		Renderer::DrawSquare(Vector2DType{ -0.26, 0.26f }, 0.0f, Vector2DType{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
-		Renderer::DrawSquare(Vector2DType{ -0.26, -0.26f }, 0.0f, Vector2DType{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
-		Renderer::DrawSquare(Vector2DType{ 0.26, -0.26f }, 0.0f, Vector2DType{ 0.5f, 0.5f }, 0.8f, 0.8f, 0.8f);
-
-		// current mouse position
-		double mouseX, mouseY;
-		InputHandler::getMousePosition(mouseX, mouseY);
-
-		// Screen dimensions
-		const float screenWidth = 1640.0f;
-		const float screenHeight = 980.0f;
-
-		// Convert mouse position to normalized coordinates
-		float normalizedX = (static_cast<float>(mouseX) / (screenWidth / 2.0f)) - 1.0f;
-		float normalizedY = ((screenHeight - static_cast<float>(mouseY)) / (screenHeight / 2.0f) - 1.0f);
-		normalizedX *= 4.0f;
-		normalizedY *= 2.25f;
-
-		// Position and scale of a moveable blue square
-		static Vector2DType blueSquarePos = Vector2DType{ 1.5f, -0.5f };
-		Vector2DType blueSquareScale = Vector2DType{ 0.5f, 0.5f };
-
-		// flag for moving the square around
-		static bool isDragging = false;
-
 		// collision with mouse to move shape around
-		if ((normalizedX > (blueSquarePos.getX() - (blueSquareScale.getX() / 2))) &&
-			(normalizedX < (blueSquarePos.getX() + (blueSquareScale.getX() / 2))) &&
-			(normalizedY > (blueSquarePos.getY() - (blueSquareScale.getY() / 2))) &&
-			(normalizedY < (blueSquarePos.getY() + (blueSquareScale.getY() / 2)))) {
+		constexpr size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
+		//Selected entity from GUI menu
+		entityType currentEntity = engineType::getSelectedEntity();
+		//Selected pos and scale
+		Vector2DType currEntityPos{};
+		Vector2DType currEntityScale{};
 
-			// Check if the left mouse button is pressed
-			if (InputHandler::isMouseLeftButtonPressed()) {
-				isDragging = true;
-			}
-		}
-		
-		if (isDragging) {
-			if (!InputHandler::isMouseLeftButtonPressed()) {
-				isDragging = false;
-			}
-			// update position
-			blueSquarePos.setX(normalizedX);
-			blueSquarePos.setY(normalizedY);
+		//If there is a selected entity
+		if (currentEntity != NO_ENTITY) {
+			currEntityPos = componentFactory.getComponentData<positionComponentType>(currentEntity).pos;
+			currEntityScale = componentFactory.getComponentData<xformComponentType>(currentEntity).scale;
 
-			// collision detection
-			int collisionFlag = CheckInstanceBinaryMapCollision(blueSquarePos.getX(), blueSquarePos.getY(),
-																blueSquareScale.getX(), blueSquareScale.getY());
+			int collisionFlag = CheckInstanceBinaryMapCollision(currEntityPos.x, currEntityPos.y,
+				currEntityScale.x, currEntityScale.y);
+			Vector2DType tempPosVec{};
 			if (collisionFlag) {
-				SnapToNearestCell(blueSquarePos);
+				SnapToNearestCell(currEntityPos);
+				componentFactory.setComponent<positionComponentType>(currentEntity, { currEntityPos });
 			}
 		}
-		Renderer::DrawSquare(blueSquarePos, 0.0f, blueSquareScale, 0.f, 0.f, 1.f);
+
 	}
-	
+
 	/**************************************************************************/
 	/*!
 		\brief
@@ -130,28 +101,28 @@ namespace png {
 		to the nearest grey square.
 	*/
 	/**************************************************************************/
-	void SnapToNearestCell(Vector2DType &blueSquarePos) {
+	void SnapToNearestCell(Vector2DType& blueSquarePos) {
 		// Define the four grey squares
 		Vector2DType greySquares[4] = {
-			Vector2DType(0.26f, 0.26f),  // Top-right
-			Vector2DType(-0.26f, 0.26f), // Top-left
-			Vector2DType(-0.26f, -0.26f),// Bottom-left
-			Vector2DType(0.26f, -0.26f)  // Bottom-right
+			Vector2DType(0.15f, 0.15f),  // Top-right
+			Vector2DType(-0.15f, 0.15f), // Top-left
+			Vector2DType(-0.15f, -0.15f),// Bottom-left
+			Vector2DType(0.15f, -0.15f)  // Bottom-right
 		};
 
 		// Track the nearest grey square
 		Vector2DType nearestSquare = greySquares[0];
-		float minDistance = CalculateDistance(blueSquarePos.getX(), 
-											blueSquarePos.getY(), 
-											greySquares[0].getX(), 
-											greySquares[0].getY());
+		float minDistance = CalculateDistance(blueSquarePos.getX(),
+			blueSquarePos.getY(),
+			greySquares[0].getX(),
+			greySquares[0].getY());
 
 		// Iterate through all grey squares to find the nearest one
 		for (int i = 1; i < 4; ++i) {
-			float distance = CalculateDistance(blueSquarePos.getX(), 
-												blueSquarePos.getY(), 
-												greySquares[i].getX(), 
-												greySquares[i].getY());
+			float distance = CalculateDistance(blueSquarePos.getX(),
+				blueSquarePos.getY(),
+				greySquares[i].getX(),
+				greySquares[i].getY());
 			if (distance < minDistance) {
 				minDistance = distance;
 				nearestSquare = greySquares[i];
@@ -211,8 +182,8 @@ namespace png {
 		side of the square collided (left, right, top, bottom).
 	*/
 	/**************************************************************************/
-	int CheckInstanceBinaryMapCollision(float PosX, float PosY, 
-										float scaleX, float scaleY) {
+	int CheckInstanceBinaryMapCollision(float PosX, float PosY,
+		float scaleX, float scaleY) {
 		int Flag = 0;
 
 		// Calculate the hot spots for collision detection
@@ -269,20 +240,22 @@ namespace png {
 	/**************************************************************************/
 	bool GetCell(float posX, float posY)
 	{
+		//Get each "grid's" coordinates and store here
+
 		// Define the four grey squares
-		float gridSize = 0.5f; // Size of each grey square
+		float gridSize = 0.25f; // Size of each grey square
 		Vector2DType greySquares[4] = {
-			Vector2DType(0.26f, 0.26f),  // Top-right
-			Vector2DType(-0.26f, 0.26f), // Top-left
-			Vector2DType(-0.26f, -0.26f),// Bottom-left
-			Vector2DType(0.26f, -0.26f)  // Bottom-right
+			Vector2DType(0.15f, 0.15f),  // Top-right
+			Vector2DType(-0.15f, 0.15f), // Top-left
+			Vector2DType(-0.15f, -0.15f),// Bottom-left
+			Vector2DType(0.15f, -0.15f)  // Bottom-right
 		};
-	
+
 		// Check if the object's position falls within one of the grey squares
 		for (int i = 0; i < 4; i++) {
-			if (posX > greySquares[i].getX() - gridSize / 2 && 
+			if (posX > greySquares[i].getX() - gridSize / 2 &&
 				posX < greySquares[i].getX() + gridSize / 2 &&
-				posY > greySquares[i].getY() - gridSize / 2 && 
+				posY > greySquares[i].getY() - gridSize / 2 &&
 				posY < greySquares[i].getY() + gridSize / 2) {
 				return true;
 			}

@@ -47,6 +47,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <string>
 #include <iostream>
 #include <math.h>
+#include <limits>
 
 
 namespace png {
@@ -64,9 +65,12 @@ namespace png {
 	/**************************************************************************/
 	class physicsSystem {
 	public:
-		void update();
+		physicsSystem(factoryType& factoryRf);
+
+		void update(std::vector<entityType> gameObjs);
 	private:
-		
+		factoryType& componentFactory;
+
 	};
 
 	/**************************************************************************/

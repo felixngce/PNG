@@ -128,6 +128,8 @@ public:
      bool isKeyPressed(int key);
 
 
+	void setKeyPressed(int key, bool isPressed);
+
 private:
 
 

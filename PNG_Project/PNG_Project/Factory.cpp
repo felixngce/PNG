@@ -15,6 +15,10 @@ namespace png {
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
 
+		deserializeEntity("./grid_1.json");
+		deserializeEntity("./grid_2.json");
+		deserializeEntity("./grid_3.json");
+		deserializeEntity("./grid_4.json");
 		deserializeEntity("./object_1.json");
 		deserializeEntity("./object_2.json");
 
@@ -122,20 +126,25 @@ namespace png {
 		float posX = getRandomFloat(-0.95f,0.95f);
 		float posY = getRandomFloat(-0.95f, 0.95f);
 
+		float r = getRandomFloat(0.0f, 1.0f);
+		float g = getRandomFloat(0.0f, 1.0f);
+		float b = getRandomFloat(0.0f, 1.0f);
 
 		Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
 		positionComponentType pos{ posVec };
 		setComponent<positionComponentType>(sqrEntityId, pos);
 
 		//Color component
-		colorComponentType color{ 1.0f, 0.0f, 0.0f, 1.0f };
+		colorComponentType color{ r, g, b, 1.0f };
 		setComponent<colorComponentType>(sqrEntityId, color);
 
 		//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
 		//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
+		float scalex = getRandomFloat(0.1f, 0.5f);
+		float scaley = getRandomFloat(0.1f, 0.5f);
 		//xform component
-		Vector2DType scaleVec{ 0.1f, 0.1f };
+		Vector2DType scaleVec{ scalex, scaley };
 		float rotation = 0.0f;
 		xformComponentType xform{ scaleVec,rotation };
 		setComponent<xformComponentType>(sqrEntityId, xform);

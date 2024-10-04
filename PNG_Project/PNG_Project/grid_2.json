@@ -1,0 +1,23 @@
+{
+    "entity": {
+      "id": 0,
+      "signature": "00000000000000000000000000001110"
+    },
+    "Color Component": {
+      "r": 255.0,
+      "g": 255.0,
+      "b": 255.0,
+      "a": 255.5
+    },
+    "Position Component": {
+      "x": 0.15,
+        "y": 0.15
+    },
+    "Transform Matrix": {
+      "Scale": {
+        "x": 0.25,
+        "y": 0.25
+      },
+      "Rotation": 0.0
+    }
+  }

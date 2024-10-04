@@ -30,7 +30,8 @@ namespace png {
 
 
 	struct textureType {
-		std::vector<unsigned char> data;
+		GLuint id;
+		GLuint quadVAO;
 	};
 
 	class assetsBaseType {

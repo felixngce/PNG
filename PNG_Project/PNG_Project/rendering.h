@@ -14,7 +14,8 @@ namespace png {
 		struct xformObj {
 			glm::vec4 positionScale;
 			float rotation;
-			float padding[3];         // Add padding to match 16-byte alignment
+			float r, g, b;        // Add padding to match 16-byte alignment
+
 
 		};
 		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager);
@@ -22,7 +23,9 @@ namespace png {
 		void update() override;
 		void terminate() override;
 		void render();
-
+		void spawn2500Entities();
+		void toRenderBackground(bool toRender) { renderBackground = toRender; }
+		GLuint loadTexture(const std::string& filename);
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
 		void setupShader();
@@ -32,11 +35,16 @@ namespace png {
 		meshType squareMesh;
 		meshType debugSquareMesh;
 		shaderType colShader;
+		shaderType texShader;
 		textureType texture;
 		size_t entityCount;
 
-		GLsizeiptr translationBufferSize = 100 * sizeof(xformObj);
-		GLuint translationBuffer = 0;
+		glm::mat4 projection;
+
+		GLsizeiptr shaderDataBufferSize = 2550 * sizeof(xformObj);
+		GLuint shaderDataBuffer = 0;
+
+		bool renderBackground = false;
 
 
 	};

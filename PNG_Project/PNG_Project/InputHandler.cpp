@@ -56,6 +56,9 @@ void InputHandler::init(GLFWwindow* window) {
     glfwSetCursorPosCallback(window, cursorPositionCallback);
 }
 
+void InputHandler::setKeyPressed(int key, bool toSet) {
+    keyStates[key] = toSet;
+}
 //bool InputHandler::isKeyPressed(int key) const {
 //	if (keyStates.find(key) != keyStates.end()) {
 //		return keyStates.at(key);
