@@ -1,5 +1,29 @@
 #pragma once
+/*!*************************************************************************
+\file   Shader.h
+\author Felix Ng Chin Ee, f.ng, 2301432
+\co-author Gabriel Peh, peh.j, 2301454
+\par    f.ng@digipen.edu
+\par    peh.j@digipen.edu
+\date   04/10/2024
 
+\brief
+This file defines the GLSLShader class, which represents an OpenGL shader
+program that compiles, links, and validates multiple shader objects
+(e.g., vertex, fragment, geometry shaders) into an executable program.
+
+The GLSLShader class provides the following functionality:
+- Compilation and linking of shader programs from source files or strings.
+- Setting of uniforms for shader programs, supporting multiple data types.
+- Binding of vertex attributes and fragment data locations.
+- Validation of shader programs to ensure compatibility with the current OpenGL state.
+- Printing and retrieving shader information such as active attributes, uniforms, and log messages.
+- Support for managing shader programs with functions for deletion and reusability.
+
+The class also allows users to manage uniforms and attributes dynamically
+without relying solely on layout qualifiers within GLSL code.
+
+**************************************************************************/
 #include "GraphicsInclude.h"
 #include "Window.h"
 #include <string>
