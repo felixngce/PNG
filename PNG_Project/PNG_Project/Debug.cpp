@@ -76,6 +76,35 @@ void pngDebug::InitOutput::deleteOutput(unsigned int i) {
     }
 }
 
+
+
+void pngDebug::EntityDetails::addOutput(std::string s) {
+    EntityDets.push_back(s);
+}
+void pngDebug::EntityDetails::addOutput(const char * s) {
+    std::string string = "";
+    for (int i = 0; i < strlen(s); i++) {
+        string += s[i];
+    }
+    EntityDets.push_back(string);
+}
+void pngDebug::EntityDetails::addOutput(std::vector<std::string> entity) {
+    for (std::string s : entity) {
+        EntityDets.push_back(s);
+    }
+}
+void pngDebug::EntityDetails::clearOutput() {
+     EntityDets.clear();
+}
+
+void pngDebug::EntityDetails::deleteOutput(unsigned int i) {
+    if (i < EntityDets.size()) { // Check for out of range
+        EntityDets.erase(EntityDets.begin() + i); //Delete the number 
+    }
+    else {
+        throw std::out_of_range("Deletion from ImGui Init out of range");
+    }
+}
 //Overloaded function output, taking in string and const char*
 void pngDebug::output(const char * string,  int r, int g, int b) {
 	ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(r, g, b, 255));
@@ -102,6 +131,24 @@ void pngDebug::output(std::string string, int integerInput, int r, int g, int b)
 
 }
 
+void pngDebug::output(size_t integerInput, std::string string, int r, int g, int b) {
+    if (integerInput != INT_MIN) { //If not default input
+        if (string.empty()) {
+            return;
+        }
+        //replace% d with integerInput
+        std::string input = std::to_string(integerInput);
+        while (string.find("%d") != std::string::npos) {
+            string.replace(string.find("%d"), 2, input);
+        }
+
+    }
+
+    ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(50, 30, 0, 255));
+    ImGui::Text(string.c_str());
+    ImGui::PopStyleColor();
+
+}
 //Overloaded function output, taking in string and const char*
 void pngDebug::output(std::string string, bool w) {
     if (w) {

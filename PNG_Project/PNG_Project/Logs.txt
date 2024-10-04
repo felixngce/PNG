@@ -30,3 +30,10 @@ GLFW unable to create OpenGL context - abort program
 GLFW unable to create OpenGL context - abort program
 GLFW unable to create OpenGL context - abort program
 GLFW unable to create OpenGL context - abort program
+Init works
+Init works
+Init works
+Init works
+Init works
+Init works
+Init works

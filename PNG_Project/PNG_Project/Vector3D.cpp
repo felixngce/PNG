@@ -537,9 +537,10 @@ Vector3DType Vector3DType::reflection_PointToPlane(const Vector3DType& point,
 }
 
 // Utility function to test the vector
-void Vector3DType::vector3dTestCases() {
-
+std::string Vector3DType::vector3dTestCases() {
+    std::string VectorCases = "";
     std::cout << "\n---- Testing Cases for Vector3D ----\n";
+    VectorCases += "\n---- Testing Cases for Vector3D ----\n";
     // Test Vector3DType constructor
     Vector3DType v1(3.0f, 4.0f, 5.0f);
     Vector3DType v2(1.0f, 2.0f, 3.0f);
@@ -657,6 +658,7 @@ void Vector3DType::vector3dTestCases() {
     float angleBetweenPlanes = Vector3DType::angle_BetweenPlanes(planeNormal1, planeNormal2);
     std::cout << "Angle between planes: " << angleBetweenPlanes << " radians\n"; // Expected: 90 degrees (π/2 radians)
     std::cout << "\n---- End of testing for Vector3D ----\n\n";
+    return VectorCases;
 }
 
 
