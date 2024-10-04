@@ -730,6 +730,7 @@ namespace png {
 		// Allocate memory to hold the buffer data
 		unsigned char* data = new unsigned char[size];
 
+
 		// Copy buffer data to client memory
 		glGetNamedBufferSubData(bufferID, 0, size, data);
 
@@ -747,7 +748,7 @@ namespace png {
 		}
 		std::cout << std::endl;
 		pngDebug::output("\n", 255, 0, 255);
-
+		delete[] data;
 	}
 
 }

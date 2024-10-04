@@ -14,9 +14,20 @@
 #include "Render.h"
 #include "Shader.h"
 
+#include <crtdbg.h> // Required for _CrtSetDbgFlag and related functions
+
+
 using namespace png;
 
 int main() {
+
+#if defined(DEBUG) | defined(_DEBUG)
+    _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+#endif
+
+    //_CrtSetBreakAlloc(2067);
+
+
     try {
         FPSControlType& fpsControl = FPSControlType::getInstance();
         engineType coreEngine{};
@@ -45,5 +56,7 @@ int main() {
     catch(...) {
        pngDebug::catching(); 
     }
+
+    return 0;
     
 }

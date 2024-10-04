@@ -36,10 +36,10 @@ namespace png {
 
 	class assetsBaseType {
 	public:
-		~assetsBaseType() = default;
+		virtual ~assetsBaseType() = default;
 		virtual void setID(assetsIDType) final;
 		virtual const assetsIDType& getID() final;
-		virtual std::type_index getType() const = 0;
+		virtual std::type_index getType() const { return typeid(assetsBaseType); };
 	private:
 		assetsIDType assetsID;
 	};
@@ -47,6 +47,7 @@ namespace png {
 	template <typename T>
 	class assetsType : public assetsBaseType {
 	public:
+		assetsType() {};
 		std::type_index getType() const override {
 			return typeid(T);
 		}
@@ -74,12 +75,20 @@ namespace png {
 	public:
 		void init();
 
+		~assetsManagerType()
+		{
+		}
+
 		template<typename T>
 		void createAssetsType() {
-			std::unique_ptr<T> assetsPointer = std::make_unique<T>();
-			std::size_t ID = this->assetsTypeArray.size();
-			assetsPointer->setID(ID);
-			this->assetsTypeArray.push_back(std::move(assetsPointer));
+			//std::unique_ptr<T> assetsPointer = std::make_unique<T>();
+			//std::size_t ID = this->assetsTypeArray.size();
+			//assetsPointer->setID(ID);
+			//this->assetsTypeArray.push_back(std::move(assetsPointer));
+			// 
+			assetsTypeArray.push_back(T());
+			//assetsTypeArray.emplace_back(std::make_unique<T>());
+			//assetsTypeArray.back()->setID(assetsTypeArray.size() - 1);
 			return;
 		}
 
@@ -115,7 +124,7 @@ namespace png {
 		void addAsset(std::string key, T&& data) {
 			assetsIDType assetsID = this->getID<T>();
 			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(std::move(asset));
 			if (typedAsset == nullptr) {
 				throw("Fail d_casting for asset");
 			}
@@ -128,18 +137,23 @@ namespace png {
 		void addAsset(std::string key, T& data) {
 			assetsIDType assetsID = this->getID<T>();
 			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(std::move(asset));
+
+			assetsBaseType* t = reinterpret_cast<assetsType<T>*>(&assetsTypeArray[assetsID]);
+
 			if (typedAsset == nullptr) {
 				throw("Fail d_casting for asset");
 			}
 			else {
-				typedAsset->setData(key, data);
+				t->setData(key, data);
 			}
 		}
 
-		void terminate(){}
+		void terminate()
+		{
+		}
 	private:
-		std::vector<std::unique_ptr<assetsBaseType>> assetsTypeArray;
+		std::vector<assetsBaseType> assetsTypeArray;
 	};
 
 }
