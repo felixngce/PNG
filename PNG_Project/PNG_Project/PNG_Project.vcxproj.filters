@@ -145,7 +145,6 @@
     <ClCompile Include="Matrix3x3.cpp" />
     <ClCompile Include="Window.cpp" />
     <ClCompile Include="HUDSystem.cpp" />
-    <ClCompile Include="Render.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="..\Extern\glad\src\glad.c" />
     <ClCompile Include="ImGui\backends\imgui_impl_opengl3.cpp" />
@@ -231,7 +230,6 @@
     <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="Window.h" />
     <ClInclude Include="HUDSystem.h" />
-    <ClInclude Include="Render.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="GraphicsInclude.h" />
     <ClInclude Include="ImGui\backends\imgui_impl_opengl3.h" />

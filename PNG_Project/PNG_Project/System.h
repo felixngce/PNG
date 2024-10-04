@@ -1,4 +1,24 @@
 #pragma once
+/*!*************************************************************************
+\file   System.h
+\author Felix Ng Chin Ee, f.ng, 2301432
+\par    f.ng@digipen.edu
+\date   03/10/2024
+
+\brief
+This file defines the engineSystemType and systemManagerType classes, which serve as the base framework for different systems
+within the engine, such as rendering, event, or entity systems.
+
+The classes included are:
+- engineSystemType: A base class for all engine systems. It provides basic system management with virtual functions for initialization,
+  updating, and termination. It holds references to the component factory and the assets manager to manage resources efficiently.
+
+- systemManagerType: A manager class that handles different systems by storing them in a container, initializing, updating, and
+  terminating each system as required.
+
+The file also contains the systemIDType enumeration to uniquely identify each system (e.g., rendering system).
+
+**************************************************************************/
 
 #include "Factory.h"
 #include "Entity.h"

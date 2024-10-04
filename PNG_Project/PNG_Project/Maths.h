@@ -1,19 +1,20 @@
-/* Start Header
-*****************************************************************/
-/*!
-\file Math.h
-\author Felix Ng Chin Ee, 2301432, f.ng@digipen.edu(100%)
-\par f.ng@digipen.edu
-\date Sept 20, 2024
-\brief This contains implementations of functions required for
-math
+/*!************************************************************************
+\file   Maths.h
+\author Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
+\date 27 Sep 2024
 
-Copyright (C) 2024 DigiPen Institute of Technology.
-Reproduction or disclosure of this file or its contents without the
-prior written consent of DigiPen Institute of Technology is prohibited
-*/
-/*End Header
-*****************************************************************/
+\brief
+    This file declares functions for generating random integers and floating-point
+    numbers within a specified range. The random number generation is achieved
+    using the Mersenne Twister engine for reliable randomness and the uniform
+    distribution to ensure that the numbers fall within the desired range.
+
+\The functions consist of:
+    - getRandomInt(int min, int max): Returns a random integer between the
+      specified minimum and maximum values, inclusive.
+    - getRandomFloat(float min, float max): Returns a random floating-point
+      number between the specified minimum and maximum values.
+************************************************************************/
 #pragma once
 
 #include "System.h"

@@ -110,7 +110,6 @@
     <ClCompile Include="Matrix4x4.cpp" />
     <ClCompile Include="Physics.cpp" />
     <ClCompile Include="Factory.cpp" />
-    <ClCompile Include="Render.cpp" />
     <ClCompile Include="Rendering.cpp" />
     <ClCompile Include="Serialization.cpp" />
     <ClCompile Include="Shader.cpp" />
@@ -146,7 +145,6 @@
     <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="Matrix4x4.h" />
     <ClInclude Include="Physics.h" />
-    <ClInclude Include="Render.h" />
     <ClInclude Include="Rendering.h" />
     <ClInclude Include="Serialization.h" />
     <ClInclude Include="Shader.h" />

@@ -1,9 +1,33 @@
-#include "Window.h"
+/*!************************************************************************
+\file   Window.cpp
+\author Peh Jun Wei Gabriel, peh.j, 2301454
+\par    peh.j@digipen.edu
+\date   04/10/2024
 
+\brief
+This file implements the GLHelper class, which is responsible for managing
+the initialization, configuration, and cleanup of an OpenGL window using GLFW.
+
+The functions consist of:
+- init()
+  Initializes the GLFW window and sets up the OpenGL context.
+
+- windowConfigInit()
+  Reads the window configuration (width, height, title) from a file.
+
+- cleanup()
+  Cleans up and terminates the GLFW window.
+
+- getWindowContext()
+  Returns the current GLFW window context.
+
+**************************************************************************/
+
+#include "Window.h"
 #include <iostream>
 #include <sstream>
-
 #include "File.h"
+
 
 namespace png {
 	// static data members declared in GLHelper
