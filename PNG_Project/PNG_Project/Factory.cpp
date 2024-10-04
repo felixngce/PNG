@@ -51,6 +51,7 @@ namespace png {
 			}
 		}
 		entityManager.destroyEntity(entityID);
+		//
 		return;
 	}
 
@@ -63,7 +64,7 @@ namespace png {
 	}
 
 
-	const std::size_t& factoryType::getMaxEntity() {
+	std::size_t factoryType::getMaxEntity() {
 		return entityManager.getEntityCount();
 	}
 

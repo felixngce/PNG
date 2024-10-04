@@ -431,7 +431,8 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
 // Static mouse button callback function
 void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
     ImGuiIO& io = ImGui::GetIO();
-
+    (void)window; // Suppress the unused parameter warning
+    (void)mods;
     // Forward mouse button events to ImGui
     if (action == GLFW_PRESS)
         io.MouseDown[button] = true;

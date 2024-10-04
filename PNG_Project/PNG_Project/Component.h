@@ -47,7 +47,7 @@ namespace png {
 
 	struct xformComponentType {
 		Vector2DType scale;
-		float rotation;
+		float rotation{};
 		//pos represents translate
 	};
 
@@ -142,7 +142,7 @@ namespace png {
 				}
 			}
 			std::cerr << "No component found " << ".Function: " << __FUNCSIG__ << std::endl;
-			return componentIDType::kNone;
+			throw std::exception("Failed Value");
 		}
 
 		template<typename T>
@@ -188,8 +188,10 @@ namespace png {
 				}
 			}
 
-			const T& failValue{};
-			return failValue;
+			throw std::exception("Failed Value");
+
+			//const T& failValue{};
+			//return failValue;
 		}
 
 		void cloneData(componentIDType, entityType dstEntityID, entityType srcEntityID);

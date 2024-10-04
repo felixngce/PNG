@@ -9,6 +9,7 @@ namespace png
 	}
 
 	void HUDSystem::RenderUI(volumeComponentType &volume) {
+		(void)volume;
 		//ImGui_ImplOpenGL2_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();

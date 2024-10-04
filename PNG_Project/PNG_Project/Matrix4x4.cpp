@@ -306,7 +306,6 @@ namespace png {
     void Matrix4x4::Mtx44RotRad(Matrix4x4& pResult, float angle) {
         float cosA = cos(angle);
         float sinA = sin(angle);
-        float oneMinusCosA = 1.0f - cosA;
 
         if (fabs(cosA) < epsilon) {
             cosA = 0.0;

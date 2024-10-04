@@ -144,7 +144,7 @@ void pngDebug::output(size_t integerInput, std::string string, int r, int g, int
 
     }
 
-    ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(50, 30, 0, 255));
+    ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(r, b, g, 255));
     ImGui::Text(string.c_str());
     ImGui::PopStyleColor();
 

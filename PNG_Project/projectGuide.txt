@@ -1,0 +1,11 @@
+Different Project Settings
+- No different
+
+Different Configuration Setup
+- No different
+
+Differences in different project under the same solution
+- No different
+
+How to turn on/off IMGUI window. 
+- Nil
