@@ -2,7 +2,7 @@
 #ifndef Vector2D_H
 #define Vector2D_H
 
-
+#include <string>
 constexpr float M_PI_2D = 3.14159265358979323846f;
 
 class Vector2DType {
@@ -291,7 +291,7 @@ public:
     /*****************************************************
      * @brief Runs test cases for the vector operations.
      *****************************************************/
-     void vector2dTestCases();
+     std::string vector2dTestCases();
 
 };
 

@@ -38,7 +38,14 @@ namespace png {
 	void checkOpenGLError(const char* stmt, const char* fname, int line) {
 		GLenum err = glGetError();
 		if (err != GL_NO_ERROR) {
-			std::cerr << "OpenGL error " << err << " at " << fname << ":" << line << " - for " << stmt << std::endl;
+			std::string out = "OpenGL error ";
+			out += err + " at ";
+			pngDebug::output(out, true);
+			pngDebug::output(fname);
+			std::string out2 = ":" + line;
+			out2 += " - for ";
+			pngDebug::output(out2, true);
+			pngDebug::output(stmt);
 		}
 	}
 
@@ -69,7 +76,9 @@ namespace png {
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 		}
 		else {
-			std::cerr << "Failed to load texture: " << filename << std::endl;
+			//std::cerr << "Failed to load texture: " << filename << std::endl;
+			pngDebug::output("Failed to load texture");
+			pngDebug::output(filename, true);
 			glDeleteTextures(1, &textureID);
 			textureID = 0;
 		}
@@ -171,8 +180,8 @@ namespace png {
 			//InputHandler::getInstance().key
 			if (selectedEntity < componentFactory.getEntityCount()) {
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-				xformData.scale.x += 1.f * static_cast<float>(dt);
-				xformData.scale.y += 1.f * static_cast<float>(dt);
+				xformData.scale.x += 2.f * static_cast<float>(dt);
+				xformData.scale.y += 2.f * static_cast<float>(dt);
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
 		}
@@ -180,8 +189,8 @@ namespace png {
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_DOWN)) {
 			if (selectedEntity < componentFactory.getEntityCount()) {
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-				xformData.scale.x -= 1.f * static_cast<float>(dt);
-				xformData.scale.y -= 1.f * static_cast<float>(dt);
+				xformData.scale.x -= 2.f * static_cast<float>(dt);
+				xformData.scale.y -= 2.f * static_cast<float>(dt);
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
 		}
@@ -208,7 +217,7 @@ namespace png {
 			if (selectedEntity < componentFactory.getEntityCount()) {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
 				//posData.pos.x += 1.f * static_cast<float>(dt);
-				posData.pos.y += 1.f * static_cast<float>(dt);
+				posData.pos.y += 3.f * static_cast<float>(dt);
 				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 			}
 		}
@@ -218,7 +227,7 @@ namespace png {
 			if (selectedEntity < componentFactory.getEntityCount()) {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
 				//posData.pos.x += 1.f * static_cast<float>(dt);
-				posData.pos.y -= 1.f * static_cast<float>(dt);
+				posData.pos.y -= 3.f * static_cast<float>(dt);
 				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 			}
 		}
@@ -227,7 +236,7 @@ namespace png {
 			//InputHandler::getInstance().key
 			if (selectedEntity < componentFactory.getEntityCount()) {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-				posData.pos.x -= 1.f * static_cast<float>(dt);
+				posData.pos.x -= 3.f * static_cast<float>(dt);
 				//posData.pos.y += 1.f * static_cast<float>(dt);
 				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 			}
@@ -237,7 +246,7 @@ namespace png {
 			//InputHandler::getInstance().key
 			if (selectedEntity < componentFactory.getEntityCount()) {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-				posData.pos.x += 1.f * static_cast<float>(dt);
+				posData.pos.x += 3.f * static_cast<float>(dt);
 				//posData.pos.y += 1.f * static_cast<float>(dt);
 				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 			}
@@ -307,7 +316,9 @@ namespace png {
 		}
 		GLenum err;		
 		while ((err = glGetError()) != GL_NO_ERROR) {
-			std::cerr << "OpenGL error: " << err << std::endl;
+			//std::cerr << "OpenGL error: " << err << std::endl;
+			pngDebug::output("OpenGL error when rendering");
+
 		}
 		glUseProgram(colShader.id);  // Activate the shader program before rendering
 		// Update the maxInstance uniform every frame
@@ -724,10 +735,16 @@ namespace png {
 			// Print each byte as a series of 8 bits
 			for (int j = 7; j >= 0; --j) {
 				std::cout << ((data[i] >> j) & 1);
+
+				pngDebug::output("%d", ((data[i] >> j)) & 1, 255, 0, 255);
 			}
 			std::cout << " ";  // Separate bytes for readability
+			pngDebug::output(" ", 255, 0, 255);
+
 		}
 		std::cout << std::endl;
+		pngDebug::output("\n", 255, 0, 255);
+
 	}
 
 }

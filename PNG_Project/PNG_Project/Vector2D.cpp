@@ -318,9 +318,10 @@ Vector2DType Vector2DType::reflection_PointToLine(const Vector2DType& point, con
     return Vector2DType(reflectedX, reflectedY);
 }
 // Utility function to test the vector
-void Vector2DType::vector2dTestCases() {
-
+std::string Vector2DType::vector2dTestCases() {
+    std::string VectorCases = "";
         std::cout << "\n---- Testing Cases for Vector2D ----\n";
+        VectorCases+= "\n---- Testing Cases for Vector2D ----\n";
         // Create some vectors to test
         Vector2DType vec10(1.0f, 1.0f);   // First vector
         Vector2DType vec20(2.0f, 2.0f);   // Second vector (2x of vec10)
@@ -545,5 +546,5 @@ void Vector2DType::vector2dTestCases() {
         std::cout << "Reflected point of (2, 3) across line segment (0, 0) to (4, 4) = (" << reflectedPoint.getX() << ", " << reflectedPoint.getY() << ")\n\n"; // Expected: (3, 2)
 
         std::cout << "---- End of testing for Vector2D ----\n\n";
-
+        return VectorCases;
 }

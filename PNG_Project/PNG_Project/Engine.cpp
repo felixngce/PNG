@@ -43,6 +43,7 @@ namespace png {
 	int g = 0;
 	int blue = 255;
 	std::string MatrixTests;
+	std::string VectorTests;
 	static int frameCount = 0;
 	static double totalDeltaTime = 0;
 	static double FPS = 0;
@@ -80,16 +81,17 @@ namespace png {
 
 		/* Create object for math vector2d testing */
 		Vector2DType vector2d;
-		vector2d.vector2dTestCases();
+		VectorTests = vector2d.vector2dTestCases();
 
 		/* Create object for math vector3d testing */
 		Vector3DType vector3d;
-		vector3d.vector3dTestCases();
+		VectorTests += vector3d.vector3dTestCases();
+		
 
-		//test
-		pngDebug::checkThisForMe(9.4, false, 0);
+		//test output is here
 		/*******Component Factory Init******/
 		componentFactory.factoryInit();
+
 		assetsManager.init();
 		systemManager.init(componentFactory, assetsManager);
 		InputHandler::getInstance().init(window->ptr_window);
@@ -119,6 +121,7 @@ namespace png {
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
 
+		
 		gui::load();
 		gui::begin("Matrix Tests (Temporary)");
 
@@ -152,13 +155,30 @@ namespace png {
 		pngDebug::output(fps, currentFPS, 255, 255, 255);
 		
 		std::string str = "Debugging output: ";
+	
+		pngDebug::EntityDetails& ent = pngDebug::EntityDetails::getOutput();
+
+		//test output is here
+		pngDebug::checkThisForMe(ent.getStrings().size(), false, 0);
+
+		for (std::string s : ent.getStrings()) {
+			str += s;
+		}
+		
+		pngDebug::output(str, 0, 255, 255);
+		str = "";
+
 		pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+	
 
 		for (std::string s : debug.getStrings()) {
 			str += "\n";
 			str += s;
 			//str += "\n";
 		}
+
+		
+
 
 		pngDebug::output(str, r, 100, 0);
 		/////////////////////////// FPS DEBUG END //////////////////////////////

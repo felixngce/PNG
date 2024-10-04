@@ -1,9 +1,15 @@
 #include "Entity.h"
 
 //Debug
-#include <iostream>
+#include "Debug.h"
+#include <string>
+#include <vector>
 
 namespace png {
+	std::vector<std::string> vectorOfStr = {};
+	std::string str = {};
+	pngDebug::EntityDetails& ent = pngDebug::EntityDetails::getOutput();
+
 	entityManagerType::entityManagerType() : entityIDArray{}, signatureArray{}, entityCount {} {
 		entityIDArray.resize(maxEntityNumber);
 		signatureArray.resize(maxEntityNumber);
@@ -26,7 +32,8 @@ namespace png {
 			}
 		}
 
-		std::cerr << "Max entity reached";
+		//std::cerr << "Max entity reached";
+		ent.addOutput("Max entity reached");
 		return SIZE_MAX;
 	}
 
@@ -43,7 +50,12 @@ namespace png {
 
 	void entityManagerType::setSignature(entityType entityID, componentIDType componentID, bool valid) {
 		if (!entityIDArray[entityID]) {
-			std::cerr << "Attempt to set signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
+			//std::cerr << "Attempt to set signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
+			//pngDebug::output("Attempt to set signature for invalid entity: Entity %d. Function: __FUNCSIG__", entityID);
+			ent.addOutput("Attempt to set signature for invalid entity: Entity ");
+			ent.addOutput(std::to_string(entityID));
+			ent.addOutput(".Function: __FUNCSIG__");
+				
 		}
 		else {
 			std::size_t castedComponentID = static_cast<std::size_t>(componentID);
@@ -59,7 +71,12 @@ namespace png {
 
 	bool entityManagerType::checkSignature(entityType entityID, componentIDType componentID) {
 		if (!entityIDArray[entityID]) {
-			std::cerr << "Attempt to check signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
+			//std::cerr << "Attempt to check signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
+//			pngDebug::output(entityID, "Attempt to set signature for invalid entity: %d Function: __FUNCSIG__");
+			ent.addOutput("Attempt to set signature for invalid entity: Entity ");
+			ent.addOutput(std::to_string(entityID));
+			ent.addOutput(".Function: __FUNCSIG__");
+
 			return false;
 		}
 		else {
@@ -101,19 +118,35 @@ namespace png {
 
 	entityType entityManagerType::deserializeEntity(rapidjson::Document& document) {
 		if (!document.HasMember("entity") || !document["entity"].IsObject()) {
-			std::cerr << "No Entity Object" << "Function: " << __FUNCSIG__ << std::endl;
+			//std::cerr << "No Entity Object" << "Function: " << __FUNCSIG__ << std::endl;
+			ent.addOutput("No Entity Object Function: __FUNCSIG__");
+
 		}
 
 		const rapidjson::Value& entity = document["entity"];
 		if (!entity.HasMember("id") || !entity["id"].IsUint64()) {
-			std::cerr << "No ID" << "Function: " << __FUNCSIG__ << std::endl;
+			//std::cerr << "No ID" << "Function: " << __FUNCSIG__ << std::endl;
+			
+			ent.addOutput("No ID Function: __FUNCSIG__");
+
 		}
 		//Deserialize to next avalible entity slot instead of by entityID
 		entityType entityID(createEntity());
-		std::cout << "Deserialization: entity ID: " << entityID << std::endl;
+		//std::cout << "Deserialization: entity ID: " << entityID << std::endl;
+		//std::string o = "Deserialisation: entity ID: %d\n";
+		ent.addOutput("Deserialisation: entity ID: ");
+		ent.addOutput(std::to_string(entityID));
+		ent.addOutput("\n");
+
+
+
 
 		if (!entity.HasMember("signature") || !entity["signature"].IsString()) {
-			std::cerr << "No Signature" << "Function: " << __FUNCSIG__ << std::endl;
+			//std::cerr << "No Signature" << "Function: " << __FUNCSIG__ << std::endl;
+			//pngDebug::output("No Signature Function: __FUNCSIG__");
+			ent.addOutput("No Signature Function: __FUNCSIG__");
+
+
 		}
 		std::bitset<32> signatureBit(entity["signature"].GetString());
 		signatureArray[entityID] = signatureBit;
