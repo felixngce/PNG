@@ -25,7 +25,7 @@ applications.
 #include "gtc/type_ptr.hpp"
 namespace png {
 	renderingSystemType::renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager) : engineSystemType{ factoryRf, assetsManager }
-		, colShader{}, entityCount{ 0 }, squareMesh{}, texShader{}, texture{} {
+		, colShader{}, entityCount{ 0 }, squareMesh{}, texShader{}, texture{}, projection{} {
 		//set the signature
 		//setSignature(componentIDType::kTexture);
 		setSignature(componentIDType::kColor);
@@ -80,7 +80,6 @@ namespace png {
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
 		GLint w = GLHelper::width, h = GLHelper::height;
-		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
 
 		glViewport(0, 0, w, h);
 		createSquareMesh();
@@ -536,8 +535,8 @@ namespace png {
 				//Randomly generate pos for square	
 				// 
 
-				float posX = getRandomFloat(-0.95f, 0.95f);
-				float posY = getRandomFloat(-0.95f, 0.95f);
+				float posX = getRandomFloat(-1.5f, 1.5f);
+				float posY = getRandomFloat(-1.f, 1.f);
 
 				float r = getRandomFloat(0.0f, 1.0f);
 				float g = getRandomFloat(0.0f, 1.0f);
@@ -553,8 +552,11 @@ namespace png {
 				//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
 				//xform component
-				Vector2DType scaleVec{ 0.1f, 0.1f };
-				float rotation = 0.0f;
+				float scalex = getRandomFloat(0.1f, 0.5f);
+				float scaley = getRandomFloat(0.1f, 0.5f);
+				float rotation = getRandomFloat(0.0f, 2 * M_PI_2D);
+				Vector2DType scaleVec{ scalex, scaley };
+				//float rotation = 0.0f;
 				xformComponentType xform{ scaleVec,rotation };
 				componentFactory.setComponent<xformComponentType>(sqrEntityId, xform);
 			}
@@ -565,7 +567,8 @@ namespace png {
 			for (int i = 0; i < maxEntity; i++) {
 				if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 					componentFactory.removeEntity(i);
-
+					entityType selectedEntity = engineType::getSelectedEntity();
+					engineType::setSelectedEntity(SIZE_MAX);
 				}
 			}
 			entitiesSpawned = false;

@@ -68,7 +68,7 @@ namespace png {
 	void physicsSystem::update(std::vector<entityType> gameObjs) {
 		// draw 4 grey squares below for snapping testing
 		// collision with mouse to move shape around
-		const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
+		constexpr size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 		//Selected entity from GUI menu
 		entityType currentEntity = engineType::getSelectedEntity();
 		//Selected pos and scale
