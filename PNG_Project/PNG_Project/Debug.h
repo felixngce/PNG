@@ -120,6 +120,8 @@ namespace pngDebug {
 			else if (!equalTo)
 				return true;
 		}
+		(void)firstParam;
+		(void)secondParam;
 		return false; //Optional true / false returned in case they want to use it.
 	}
 
