@@ -1,18 +1,28 @@
-/* !
-@file    	glslshader.h
-@author  	
-@co-author	
-@date    	31/03/2024
+/*!*************************************************************************
+\file   Shader.cpp
+\author Felix Ng Chin Ee, f.ng, 2301432
+\co-author Gabriel Peh, peh.j, 2301454
+\par    f.ng@digipen.edu
+\par    peh.j@digipen.edu
+\date   04/10/2024
 
-Note: The contents of this file must not be updated by students. Otherwise,
-something that works for you will not work for me. If you want something to be
-modified, updated, or altered and it is useful for the entire class, please
-speak to me.
+\brief
+This file contains definitions of the member functions of the GLSLShader class,
+which represents an OpenGL shader program used for compiling, linking, and validating
+shader objects (vertex, fragment, geometry, etc.). This class allows users to manage
+shader programs, set uniforms, and bind attributes dynamically.
 
-This file contains definitions of member functions of class GLShader.
-Please see the class declaration for information about these functions.
+The class provides the following functionalities:
+- Compiling and linking multiple shader sources into a single executable shader program.
+- Setting uniforms with various data types (e.g., boolean, integer, float, vectors, and matrices).
+- Validating shader programs to ensure compatibility with the current OpenGL state.
+- Printing the active attributes and uniforms from the shader program.
+- Managing shader program objects, including deletion, usage, and validation.
 
-*//*__________________________________________________________________________*/
+Students should avoid modifying this file. If changes are necessary, please consult with the instructor.
+
+**************************************************************************/
+
 #include "Shader.h"
 #include <iostream>
 #include <fstream>

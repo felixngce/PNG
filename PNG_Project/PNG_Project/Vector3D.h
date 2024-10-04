@@ -1,4 +1,24 @@
 #pragma once
+/*!************************************************************************
+\file   Vector3D.h
+\author Sherrayne Chloe Tay, tay.h, 2301525
+\par    tay.h@digipen.edu
+\date   01/10/2024
+
+\brief
+This file defines the Vector3DType class, which represents a 3D vector
+with various operations such as vector addition, subtraction, scalar multiplication,
+dot product, cross product, and geometric calculations involving distances, angles, and projections.
+
+The functions include:
+- Constructors and destructors for vector initialization and cleanup.
+- Getter and setter functions for accessing and modifying vector components.
+- Operator overloads for basic vector operations.
+- Functions for checking if vectors, lines, and planes are parallel or perpendicular.
+- Functions for calculating angles, distances, and performing orthogonal projections.
+- Reflection functions to compute the reflection of points about lines and planes.
+
+**************************************************************************/
 #ifndef Vector3D_H
 #define Vector3D_H
 #include <string>

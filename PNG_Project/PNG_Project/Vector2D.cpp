@@ -1,3 +1,24 @@
+/*!*************************************************************************
+\file   Vector2D.cpp
+\author Sherrayne Chloe Tay, tay.h, 2301535
+\par    tay.h@digipen.edu
+\date   03/10/2024
+
+\brief
+This file defines the Vector2DType class, which represents a 2D vector
+and provides various operations such as vector addition, subtraction,
+scalar multiplication, dot product, distance calculation, and geometric
+calculations involving angles, reflections, and projections.
+
+The class includes:
+- Constructor and destructor for creating and managing vector objects.
+- Getter and setter functions for accessing and modifying vector components.
+- Operator overloads for arithmetic operations on vectors.
+- Functions for calculating the magnitude, normalization, and forming vectors.
+- Functions for geometric checks like parallelism and perpendicularity.
+- Functions for calculating distances, angles, orthogonal projections, and reflections.
+
+**************************************************************************/
 #include "Vector2D.h"
 #include <iostream>
 #include <algorithm> // For std::min
