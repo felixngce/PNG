@@ -144,12 +144,12 @@ namespace png {
 		*/
 		/////////////////////////// FPS //////////////////////////////
 		png::FPSControlType& fpsControl = FPSControlType::getInstance();
-		double FPS = fpsControl.getFPS();
+		double currentFPS = fpsControl.getFPS();
 		
 		std::string fps{ "Average FPS: " };
 
 		fps += "%d fps\n";
-		pngDebug::output(fps, FPS, 255, 255, 255);
+		pngDebug::output(fps, currentFPS, 255, 255, 255);
 		
 		std::string str = "Debugging output: ";
 		pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
@@ -225,8 +225,8 @@ namespace png {
 				componentFactory.removeEntity(selectedEntity);
 				auto it = std::find(entitiesArr.begin(), entitiesArr.end(), selectedEntity);
 				if (it != entitiesArr.end()) {
-					int index = std::distance(entitiesArr.begin(), it);
-					if (index < entitiesArr.size() - 1)
+					_int64 index = std::distance(entitiesArr.begin(), it);
+					if (index < static_cast<_int64>(entitiesArr.size()) - 1)
 						selectedEntity = entitiesArr[index + 1];
 					else if (index > 0) {
 						selectedEntity = entitiesArr[index - 1];

@@ -326,8 +326,7 @@ namespace png {
 			glBindVertexArray(debugSquareMesh.vao);
 			//componentFactory.
 			if (entityCount > 1) {
-				glDrawElementsInstanced(GL_LINE_LOOP, static_cast<GLsizei>(debugSquareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, entityCount);
-				GLenum err;
+				glDrawElementsInstanced(GL_LINE_LOOP, static_cast<GLsizei>(debugSquareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLsizei>(entityCount));
 				while ((err = glGetError()) != GL_NO_ERROR) {
 					//std::cerr << "OpenGL error: " << err << std::endl;
 					pngDebug::output("OpenGL error when rendering");
@@ -336,7 +335,6 @@ namespace png {
 			}
 			else {
 				glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-				GLenum err;
 				while ((err = glGetError()) != GL_NO_ERROR) {
 					//std::cerr << "OpenGL error: " << err << std::endl;
 					pngDebug::output("OpenGL error when rendering");
@@ -675,7 +673,6 @@ namespace png {
 			for (int i = 0; i < maxEntity; i++) {
 				if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 					componentFactory.removeEntity(i);
-					entityType selectedEntity = engineType::getSelectedEntity();
 					engineType::setSelectedEntity(SIZE_MAX);
 				}
 			}

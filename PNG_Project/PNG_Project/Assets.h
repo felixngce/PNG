@@ -36,7 +36,7 @@ namespace png {
 
 	class assetsBaseType {
 	public:
-		~assetsBaseType() = default;
+		virtual ~assetsBaseType() = default;
 		virtual void setID(assetsIDType) final;
 		virtual const assetsIDType& getID() final;
 		virtual std::type_index getType() const = 0;

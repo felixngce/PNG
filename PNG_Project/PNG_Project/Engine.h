@@ -63,7 +63,10 @@ namespace png {
 		double getFPS();
 		static FPSControlType& getInstance() { static FPSControlType instance; return instance; }
 	private:
-		FPSControlType() = default;
+		FPSControlType()
+			: startTime(0.0), endTime(0.0), elapsedTime(0.0),
+			frameCount(0), totalElapsedTime(0.0), FPS(0.0),
+			targetFrameTime(1 / 60.0) {}
 		const double targetFrameTime{ 1 / 60.0 };
 		double startTime;
 		double endTime;

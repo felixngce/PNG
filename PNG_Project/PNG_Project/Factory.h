@@ -32,7 +32,7 @@ namespace png {
 		//Get the current entity count
 		std::size_t getEntityCount();
 		//Get Max entity possible
-		const std::size_t& getMaxEntity();
+		std::size_t getMaxEntity();
 		//Check Signature
 		const std::bitset<32>& getSignature(entityType);
 
