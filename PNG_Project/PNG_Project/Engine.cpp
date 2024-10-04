@@ -27,23 +27,26 @@
 #include "Rendering.h"
 #include "Physics.h"
 
-//Temp For M1
-int r = 255;
-int g = 0;
-int blue = 255;
-std::string MatrixTests;
-static int frameCount = 0;
-static double totalDeltaTime = 0;
-static double FPS = 0;
-static double totalElapsed = 0;
-#define const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
+
 
 namespace png {
 
+	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
 	//entityType engineType::selectedEntity = -1;
 	bool engineType::setBackground = false;
+	bool engineType::setDrawDebug = false;
 	entityType engineType::selectedEntity = SIZE_MAX;
+
+	//Temp For M1
+	int r = 255;
+	int g = 0;
+	int blue = 255;
+	std::string MatrixTests;
+	static int frameCount = 0;
+	static double totalDeltaTime = 0;
+	static double FPS = 0;
+	static double totalElapsed = 0;
 
 	engineStateType engineType::init() {
 		/*Window init*/
@@ -72,8 +75,8 @@ namespace png {
 
 		// matrix4x4
 		Matrix4x4 matrix4x4;
-		matrix4x4.TestMat4x4();
-
+		MatrixTests += matrix4x4.TestMat4x4();
+		//MatrixTests += matrix4x4.TestMyMath();
 
 		/* Create object for math vector2d testing */
 		Vector2DType vector2d;
@@ -83,6 +86,8 @@ namespace png {
 		Vector3DType vector3d;
 		vector3d.vector3dTestCases();
 
+		//test
+		pngDebug::checkThisForMe(9.4, false, 0);
 		/*******Component Factory Init******/
 		componentFactory.factoryInit();
 		assetsManager.init();
@@ -143,10 +148,9 @@ namespace png {
 		
 		std::string fps{ "Average FPS: " };
 
-		fps += std::to_string(FPS);
-		fps += " fps\n";
-		pngDebug::output(fps, 255, 255, 255);
-
+		fps += "%d fps\n";
+		pngDebug::output(fps, FPS, 255, 255, 255);
+		
 		std::string str = "Debugging output: ";
 		pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
 
@@ -158,8 +162,12 @@ namespace png {
 
 		pngDebug::output(str, r, 100, 0);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
-
-		
+		totalDeltaTime += fpsControl.getCurrentTime();
+			/* ImGui Mouse Cursor Output Delete */
+		if (debug.getStrings().size() > 10 && totalDeltaTime > debug.timeToClear) {
+			debug.deleteOutput(0);
+			totalElapsed = 0;
+		}
 
 		/******** Render here *******/
 		// white square
@@ -191,6 +199,7 @@ namespace png {
 
 		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 		ImGui::Checkbox("Render Background", &setBackground);
+		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
 
 		if (ImGui::Button("Add Game Object")) {
 			if (selectedEntity != SIZE_MAX) {
@@ -206,7 +215,9 @@ namespace png {
 			else {
 				componentFactory.addSquareEntity();
 			}
-			std::cout << "Add game object" << std::endl;
+			
+			debug.addOutput("Add game object");
+			//pngDebug::output("Add game object");
 		}
 		if (ImGui::Button("Delete Game Object")) {
 			// Delete the selected game object
@@ -225,8 +236,12 @@ namespace png {
 					}
 
 					entitiesArr.erase(it);
+					debug.addOutput("Delete game object");
+
 				}
+
 			}
+			debug.addOutput("Game object not found");
 
 
 		}
@@ -252,12 +267,7 @@ namespace png {
 		gui::render();
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of ImGui code chunk*/
-
-		/* ImGui Mouse Cursor Output Delete */
-		if (debug.getStrings().size() != 0 && totalElapsed > debug.timeToClear) {
-			debug.deleteOutput(0);
-			totalElapsed = 0;
-		}
+	
 
 		/* Swap front and back buffers */
 		glfwSwapBuffers(window->ptr_window);

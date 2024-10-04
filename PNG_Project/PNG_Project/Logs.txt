@@ -20,6 +20,12 @@ GLFW unable to create OpenGL context - abort program
 GLFW unable to create OpenGL context - abort program
 Deletion from ImGui Init out of range
 Deletion from ImGui Init out of range
+GLFW init has failed - abort program!
+runtime error
+invalid string position
+invalid string position
+invalid string position
+invalid string position
 GLFW unable to create OpenGL context - abort program
 GLFW unable to create OpenGL context - abort program
 GLFW unable to create OpenGL context - abort program

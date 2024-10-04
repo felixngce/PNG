@@ -27,11 +27,13 @@ namespace png {
 		void toRenderBackground(bool toRender) { renderBackground = toRender; }
 		GLuint loadTexture(const std::string& filename);
 		void createSquareMesh();
+		void createDebuggingLinesMesh();
 		void setupShader();
 		void cleanup();
 	private:
 		//Temp???
 		meshType squareMesh;
+		meshType debugSquareMesh;
 		shaderType colShader;
 		shaderType texShader;
 		textureType texture;

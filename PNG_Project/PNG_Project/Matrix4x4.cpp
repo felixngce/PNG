@@ -59,6 +59,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // include files
 #include "Matrix4x4.h"
 #include "Vector2D.h"
+#include "Debug.h"
 
 #include <math.h>
 #include <iostream>
@@ -389,7 +390,8 @@ namespace png {
                 pMtx.m[6] * (pMtx.m[8] * pMtx.m[13] - pMtx.m[12] * pMtx.m[9]));
 
         if (*determinant == 0.0f) {
-            std::cerr << "Matrix is not invertible\n";
+            //std::cerr << "Matrix is not invertible\n";
+            pngDebug::output("Matrix is not invertible\n");
             return;
         }
 
@@ -474,10 +476,169 @@ namespace png {
         Prints the matrix 4x4 for testing purposes.
     */
     /**************************************************************************/
-    void Matrix4x4::TestMat4x4() {
+    std::string Matrix4x4::TestMat4x4() {
         // doing the tests here
-        std::cout << "---- can print matrix 4x4 stuff ----" << std::endl;
+        //std::cout << "---- can print matrix 4x4 stuff ----" << std::endl;
 
+        std::string MatrixTestOutput = "";
+        //std::cout << "---- testings for matrix3x3 ----" << std::endl;
+        // Create an identity matrix and print it
+        Matrix4x4 m0;
+        Mtx44Identity(m0);
+        //std::cout << "Identity Matrix: " << std::endl;
+        MatrixTestOutput += "Identity Matrix: \n";
+        for (int i = 0; i < 16; ++i) {
+            MatrixTestOutput += std::to_string(m0.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+        }
+        //std::cout << " " << std::endl;
+        MatrixTestOutput += "\n";
+
+        // Test Translation
+        float translateX = 2.0f;
+        float translateY = 3.0f;
+        float translateZ = 1.0f;
+        Matrix4x4 m1;
+        Mtx44Translate(m1, translateX, translateY, translateZ);
+        //std::cout << "Translation Matrix (2, 3): " << std::endl;
+        MatrixTestOutput += "Translation Matrix (2, 3, 1): \n";
+
+        for (int i = 0; i < 16; ++i) {
+            MatrixTestOutput += std::to_string(m1.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+        }
+        //std::cout << " " << std::endl;
+        MatrixTestOutput += "\n";
+
+
+        // Test Scale
+        float scaleX = 1.5f;
+        float scaleY = 0.5f;
+        float scaleZ = 1.5f;
+        Matrix4x4 scalem;
+        Mtx44Scale(scalem, scaleX, scaleY, scaleZ);
+        //std::cout << "Scaling Matrix (1.5, 0.5): " << std::endl;
+        MatrixTestOutput += "Scaling Matrix (1.5, 0.5, 1.5): \n";
+        for (int i = 0; i < 16; ++i) {
+            MatrixTestOutput += std::to_string(scalem.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+
+        }
+        MatrixTestOutput += "\n";
+
+
+        // Test matrix multiplication
+        // create two matrix
+        Matrix4x4 multiply1(
+            1, 2, 3, 4, 
+            5, 6, 7, 8, 
+            9, 1, 4, 5,
+            1, 4, 5, 4
+        );
+        MatrixTestOutput += "multiply matrix 01\n";
+        for (int i = 0; i < 16; ++i) {
+            //std::cout << multiply1.m[i] << ((i + 1) % 4 == 0 ? "\n" : " ");
+            MatrixTestOutput += std::to_string(multiply1.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+        }
+        Matrix4x4 multiply2(
+            9, 8, 7, 6, 
+            5, 4, 3, 2, 
+            1, 9, 8, 7,
+            1, 4, 5, 4
+        );
+        MatrixTestOutput += "multiply matrix 02\n";
+        for (int i = 0; i < 16; ++i) {
+          //  std::cout << multiply2.m[i] << ((i + 1) % 4 == 0 ? "\n" : " ");
+            MatrixTestOutput += std::to_string(multiply2.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+        }
+        /*
+        std::cout << "multiply matrix 02" << std::endl;
+        std::cout << "9 8 7" << std::endl;
+        //std::cout << "6 5 4" << std::endl;
+        std::cout << "3 2 1" << std::endl;*/
+
+        // multiplication
+        Matrix4x4 result = multiply1 * multiply2;
+
+        // Print the multiplication
+        MatrixTestOutput += "Result of m1 * m2\n";
+
+        for (int i = 0; i < 16; ++i) {
+            //std::cout << result.m[i] << ((i + 1) % 4 == 0 ? "\n" : " ");
+            MatrixTestOutput += std::to_string(result.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+        }
+        MatrixTestOutput += "\n";
+        //std::cout << " " << std::endl;
+
+        // Test rotation in Radians
+        float angleRad = 90.0f * PIOVER180;
+        Matrix4x4 mRad;
+        Mtx44RotRad(mRad, angleRad);
+        //std::cout << "Rotation Matrix (90 degrees in radians): " << std::endl;
+        MatrixTestOutput += "Rotation Matrix (90 degrees in radians): \n";
+        for (int i = 0; i < 16; ++i) {
+            MatrixTestOutput += std::to_string(mRad.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+
+        }
+        MatrixTestOutput += "\n";
+
+
+        // Test rotation in degree
+        // testing 45degree
+        /*float angledegree1 = 45.0f;
+        Matrix4x4 m3;
+        Mtx44RotDeg(m3, angledegree1);
+        std::cout << "Rotation Matrix (45 degrees in degrees): " << std::endl;
+        MatrixTestOutput += "Rotation Matrix (45 degrees in degrees):\n";
+
+        for (int i = 0; i < 16; ++i) {
+            std::cout << m3.m[i] << ((i + 1) % 4 == 0 ? "\n" : " ");
+            MatrixTestOutput += std::to_string(m3.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+        }
+        std::cout << " " << std::endl;
+        MatrixTestOutput += "\n";*/
+
+
+        // testing 90degree
+        float angledegree2 = 45.0f;
+        Matrix4x4 mdeg;
+        Mtx44RotDeg(mdeg, angledegree2);
+        MatrixTestOutput += "Rotation Matrix (45 degrees in degrees):\n";
+
+        for (int i = 0; i < 16; ++i) {
+            MatrixTestOutput += std::to_string(mdeg.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+
+        }
+        MatrixTestOutput += "\n";
+
+        // Test Transpose
+        Matrix4x4 transposeResult;
+        Mtx44Transpose(transposeResult, mdeg);
+        MatrixTestOutput += "Transpose of Rotation Matrix:\n";
+
+        for (int i = 0; i < 16; ++i) {
+            MatrixTestOutput += std::to_string(transposeResult.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+
+        }
+        MatrixTestOutput += "\n";
+
+        // Test Inverse
+        Matrix4x4 inverseResult;
+        float determinant;
+        Mtx44Inverse(&inverseResult, &determinant, mRad);
+        if (determinant != 0) {
+            MatrixTestOutput += "Inverse of Rotation Matrix:\n";                                                   
+
+            for (int i = 0; i < 16; ++i) {
+              
+                MatrixTestOutput += std::to_string(inverseResult.m[i]) + ((i + 1) % 4 == 0 ? "\n" : " ");
+
+            }
+        }
+        else {
+            MatrixTestOutput += "Matrix is not invertible:\n";
+
+        }
+        MatrixTestOutput += " ";
+        MatrixTestOutput += "---- Matrix tests completed ----\n";
+        return MatrixTestOutput;
         
     }
 

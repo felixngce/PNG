@@ -38,6 +38,7 @@ namespace png {
 		static entityType getSelectedEntity() { return selectedEntity; }
 		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
 		static bool isBackgroundSet() { return setBackground; }
+		static bool isDebug() { return setDrawDebug; }
 		//static entityType selectedEntity;
 
 	private:
@@ -48,6 +49,7 @@ namespace png {
 
 		static entityType selectedEntity;
 		static bool setBackground;
+		static bool setDrawDebug;
 		assetsManagerType assetsManager;
 		systemManagerType systemManager;
 	};

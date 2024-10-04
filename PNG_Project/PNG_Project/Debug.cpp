@@ -51,6 +51,13 @@ prior written consent of DigiPen Institute of Technology is prohibited
 void pngDebug::InitOutput::addOutput(std::string s) {
     initStrings.push_back(s);
 }
+void pngDebug::InitOutput::addOutput(const char * s) {
+    std::string string = "";
+    for (int i = 0; i < strlen(s); i++) {
+        string += s[i];
+    }
+    initStrings.push_back(string);
+}
 void pngDebug::InitOutput::addOutput(std::vector<std::string> initString) {
     for (std::string s : initString) {
         initStrings.push_back(s);
@@ -78,7 +85,15 @@ void pngDebug::output(const char * string,  int r, int g, int b) {
 //Overloaded function output, taking in string and const char*
 void pngDebug::output(std::string string, int integerInput, int r, int g, int b) {
     if (integerInput != INT_MIN) { //If not default input
+        if (string.empty()) {
+            return;
+        }
         //replace% d with integerInput
+        std::string input = std::to_string(integerInput);
+        while (string.find("%d") != std::string::npos) {
+            string.replace(string.find("%d"), 2, input);
+        }
+
     }
 
 	ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(r, g, b, 255));
@@ -86,6 +101,43 @@ void pngDebug::output(std::string string, int integerInput, int r, int g, int b)
 	ImGui::PopStyleColor();
 
 }
+
+//Overloaded function output, taking in string and const char*
+void pngDebug::output(std::string string, bool w) {
+    if (w) {
+        ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(255, 255, 255, 255));
+        ImGui::Text(string.c_str());
+        ImGui::PopStyleColor();
+    }
+    
+}
+
+//Overloaded function output, taking in string and const char*
+void pngDebug::output(std::string string, double integerInput, int r, int g, int b) {
+    if (integerInput != LONG_MIN) { //If not default input
+        if (string.empty()) {
+            return;
+        }
+        //replace% d with integerInput
+        std::string input = std::to_string(integerInput);
+        while (string.find("%d") != std::string::npos) {
+            string.replace(string.find("%d"), 2, input);
+
+        }
+    }
+
+    ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(r, g, b, 255));
+    ImGui::Text(string.c_str());
+    ImGui::PopStyleColor();
+
+}
+
+
+//template <typename T, typename N>
+//bool pngDebug::checkThisForMe(T firstParam, bool equalTo, N secondParam) {
+//
+//}
+
 
 void pngDebug::catching(){
     try {
