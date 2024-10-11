@@ -1,38 +1,22 @@
+/*!************************************************************************
+\file   Maths.cpp
+\author Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
+\date 27 Sep 2024
+
+\brief
+    This file contains functions for generating random integers and floating-point
+    numbers within a specified range. The random number generation is achieved
+    using the Mersenne Twister engine for reliable randomness and the uniform
+    distribution to ensure that the numbers fall within the desired range.
+
+\The functions consist of:
+    - getRandomInt(int min, int max): Returns a random integer between the
+      specified minimum and maximum values, inclusive.
+    - getRandomFloat(float min, float max): Returns a random floating-point
+      number between the specified minimum and maximum values.
+************************************************************************/
 #include "Maths.h"
 #include <random>
-/*
-TODOS:
-
-//refer to matrix and vector cpp files for the definition of math =
-
-@xiaoting
-MATRIX 3x3 4x4:
-constructor, 
-multiply assignment and operator, 
-identity matrix,
-(transformation): translate, scale, rotate radian mode, rotate degree
-transpose
-inverse
-
-@sherrayne
-VECTOR 2D 3D:
-binary operator multiply divide
-normalise
-lengthofvector
-squarelength
-sqrt??
-distance
-sqaured distance
-dot product
-cross product
-
-
-*/
-
-
-// rmb testing to output
-
-
 
 namespace png
 {
@@ -64,27 +48,6 @@ namespace png
 		// Return a random number within the range
 		return dis(gen);
     }
-// initialize
-
-//class vec3 {
-//public:
-//	float x; // x axis
-//	float y; // y axis
-//	float z; // z axis
-//
-//	vec3(float uX, float uY, float uZ) {
-//		// copy assignment
-//		x = uX;
-//		y = uY;
-//		z = uZ;
-//
-//		//std::cout << "mathscpp is printing" << std::endl;
-//
-//	}
-//};
-
-
-
 
 
 } // end namespace png

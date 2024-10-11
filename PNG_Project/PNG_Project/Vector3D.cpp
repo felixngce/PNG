@@ -1,4 +1,27 @@
-﻿#include "Vector3D.h"
+﻿/*!************************************************************************
+\file   Vector3D.cpp
+\author Sherrayne Chloe Tay, tay.h, 2301535
+\par    tay.h@digipen.edu
+\date   01/10/2024
+
+\brief
+This file implements the Vector3DType class, which provides various 3D vector
+operations and geometric calculations.
+
+The class supports operations such as:
+- Vector addition, subtraction, scalar multiplication, and division.
+- Dot product, cross product, and vector magnitude.
+- Orthogonal projections of points onto lines and planes.
+- Reflection of points about lines and planes.
+- Calculation of angles between lines and planes.
+- Calculation of distances between points, lines, and planes.
+- Checking if lines and planes are parallel or perpendicular.
+
+The file also provides several utility functions for testing vector operations.
+
+**************************************************************************/
+
+#include "Vector3D.h"
 #include <math.h>
 #include <iostream>
 #include <algorithm> // For std::min

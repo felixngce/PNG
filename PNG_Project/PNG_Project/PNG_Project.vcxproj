@@ -89,7 +89,6 @@
     <ClCompile Include="..\Extern\glad\src\glad.c" />
     <ClCompile Include="Assets.cpp" />
     <ClCompile Include="Debug.cpp" />
-    <ClCompile Include="Drawing.cpp" />
     <ClCompile Include="GuiFile.cpp" />
     <ClCompile Include="File.cpp" />
     <ClCompile Include="HUDSystem.cpp" />
@@ -111,7 +110,6 @@
     <ClCompile Include="Matrix4x4.cpp" />
     <ClCompile Include="Physics.cpp" />
     <ClCompile Include="Factory.cpp" />
-    <ClCompile Include="Render.cpp" />
     <ClCompile Include="Rendering.cpp" />
     <ClCompile Include="Serialization.cpp" />
     <ClCompile Include="Shader.cpp" />
@@ -124,13 +122,11 @@
     <ClInclude Include="Assets.h" />
     <ClInclude Include="Debug.h" />
     <ClInclude Include="Component.h" />
-    <ClInclude Include="Drawing.h" />
     <ClInclude Include="Engine.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="Events.h" />
     <ClInclude Include="Factory.h" />
     <ClInclude Include="File.h" />
-    <ClInclude Include="Graphic.h" />
     <ClInclude Include="GuiFile.h" />
     <ClInclude Include="GraphicsInclude.h" />
     <ClInclude Include="HUDSystem.h" />
@@ -149,7 +145,6 @@
     <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="Matrix4x4.h" />
     <ClInclude Include="Physics.h" />
-    <ClInclude Include="Render.h" />
     <ClInclude Include="Rendering.h" />
     <ClInclude Include="Serialization.h" />
     <ClInclude Include="Shader.h" />

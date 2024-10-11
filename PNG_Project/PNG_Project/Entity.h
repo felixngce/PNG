@@ -1,5 +1,21 @@
 #pragma once
+/* Start Header
+*****************************************************************/
+/*!
+\file Entity.h
+\author Harriman Yuen, harriman.yuen, 2301447 (100%)
+\par harriman.yuen@digipen.edu
+\date Sept 20, 2024
+\brief This contains declarations of functions required for
+the entity class containing creation, deletions, 
+serialization and deserialization.
 
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 //This file is define entity class and entity manager
 
 #include <vector>

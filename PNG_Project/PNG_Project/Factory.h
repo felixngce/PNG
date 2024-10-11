@@ -1,4 +1,23 @@
 #pragma once
+/* Start Header
+*****************************************************************/
+/*!
+\file Factory.h
+\author Harriman Yuen, harriman.yuen, 2301447 (100%)
+\par harriman.yuen@digipen.edu
+\date Sept 20, 2024
+\brief This contains implementations of functions required for
+controlling the entity and component creation, deletions, 
+serialization and deserialization (Like a factory).
+This is the interface (where the other systems will add or 
+modify any object.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 
 //Factory that create an object using the entity manager and component manager
 //This will be the interface for add/modify object
@@ -32,7 +51,7 @@ namespace png {
 		//Get the current entity count
 		std::size_t getEntityCount();
 		//Get Max entity possible
-		const std::size_t& getMaxEntity();
+		std::size_t getMaxEntity();
 		//Check Signature
 		const std::bitset<32>& getSignature(entityType);
 

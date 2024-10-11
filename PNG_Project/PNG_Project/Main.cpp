@@ -1,3 +1,26 @@
+/*!************************************************************************
+\file   Main.cpp
+\author Yuen Harriman, 2301447, Harriman.yuen@digipen.edu
+\co-author Yu XiaoTing, 2301512, xiaoting.yu@digipen.edu
+           Sherrayne Chloe Tay, 2301525, tay.h@digipen.edu
+           Gabriel Peh, 2301454, peh.j@digipen.edu
+           Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
+           Soo En Serene, 2301500, s.enserene@digipen.edu
+
+\date 27 Sept 2023
+
+\brief
+    This is the entry point of the game engine, responsible for initializing
+    and running the core engine loop. It sets up the necessary components,
+    controls the game loop with FPS control, and handles cleanup when the
+    engine stops running. The engine is initialized through the
+    `engineType` class, and its main operations occur in the `run()`
+    function, while timing and control are handled by `FPSControlType`.
+
+\The functions consist of:
+    - main(): The entry point of the program. Initializes the core engine,
+      manages the game loop, and handles any exceptions that may occur.
+************************************************************************/
 //Set to be the entry point of the engine for now
 #include "Engine.h"
 #include "Debug.h"
@@ -11,7 +34,6 @@
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
 #include "Window.h"
-#include "Render.h"
 #include "Shader.h"
 
 #include <crtdbg.h> // Required for _CrtSetDbgFlag and related functions

@@ -1,3 +1,20 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file InputHandler.h
+\author Sherrayne Chloe Tay, 2301525, tay.h@digipen.edu(100%)
+\par tay.h@digipen.edu
+\Input Handling
+\date Sept 20, 2024
+\brief This contains declarations of functions required for
+input handling
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 #pragma once
 
 #ifndef INPUT_HANDLER_HPP

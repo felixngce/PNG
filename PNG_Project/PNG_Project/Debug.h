@@ -3,7 +3,7 @@
 /*!
 \file Debug.h
 \author Soo En Serene, s.enserene, 2301500
-\par s.enserene@digipen.edu (100%)
+\par s.enserene@digipen.edu
 \date Sept 21, 2024
 \brief This contains declarations of functions required for
 Debugging and Logging to a file via a try-catch. It also contains
@@ -120,6 +120,8 @@ namespace pngDebug {
 			else if (!equalTo)
 				return true;
 		}
+		(void)firstParam;
+		(void)secondParam;
 		return false; //Optional true / false returned in case they want to use it.
 	}
 

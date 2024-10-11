@@ -1,3 +1,24 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file InputHandler.cpp
+\author Sherrayne Chloe Tay, 2301525, tay.h@digipen.edu(90%)
+\par tay.h@digipen.edu
+\Input Handling 
+
+\co-author Soo En Serene, 2301500, s.enserene@digipen.edu(10%)
+\par s.enserene@digipen.edu
+\Output onto imgui
+\date Sept 20, 2024
+\brief This contains implementations of functions required for
+input handling
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 #include "InputHandler.h"
 #include "Debug.h"
 #include <iostream>
@@ -431,7 +452,8 @@ void InputHandler::keyCallback(GLFWwindow* window, int keys, int scancode, int a
 // Static mouse button callback function
 void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
     ImGuiIO& io = ImGui::GetIO();
-
+    (void)window; // Suppress the unused parameter warning
+    (void)mods;
     // Forward mouse button events to ImGui
     if (action == GLFW_PRESS)
         io.MouseDown[button] = true;

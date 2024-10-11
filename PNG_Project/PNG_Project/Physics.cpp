@@ -39,7 +39,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 // Headers
 #include "Physics.h"
-#include "Drawing.h"
 #include "InputHandler.h"
 #include <iostream>
 #include "Window.h"

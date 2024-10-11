@@ -1,6 +1,30 @@
 #pragma once
 
 //Base class for the game engine, engine is used to control different system
+
+/* Start Header
+*****************************************************************/
+/*!
+\file Engine.h
+\author Harriman Yuen, 2301447, harriman.yuen
+\co-author  Yu XiaoTing, 2301512, xiaoting.yu
+			Sherrayne Chloe Tay, 2301525, tay.h
+			Gabriel Peh, 2301454, peh.j
+			Felix Ng Chin Ee, 2301432, f.ng
+			Soo En Serene, 2301500, s.enserene
+\par harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu, tay.h@digipen.edu,
+	 peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
+\date Sept 20, 2024
+\
+\brief This contains declarations and implementations of classes and
+functions as well as the calling of other functions to be run.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 #include <GLFW/glfw3.h>
 
 #include "Physics.h"
@@ -63,7 +87,10 @@ namespace png {
 		double getFPS();
 		static FPSControlType& getInstance() { static FPSControlType instance; return instance; }
 	private:
-		FPSControlType() = default;
+		FPSControlType()
+			: startTime(0.0), endTime(0.0), elapsedTime(0.0),
+			frameCount(0), totalElapsedTime(0.0), FPS(0.0),
+			targetFrameTime(1 / 60.0) {}
 		const double targetFrameTime{ 1 / 60.0 };
 		double startTime;
 		double endTime;

@@ -1,6 +1,23 @@
 #pragma once
 
-//This file define the base component manager
+/* Start Header
+*****************************************************************/
+/*!
+\file Component.h
+\author Harriman Yuen, 2301447, harriman.yuen (100%)
+\par harriman.yuen@digipen.edu
+\date Sept 20, 2024
+\brief This contains declarations and implementations of classes and 
+functions required for the component creation, deletions, serialization 
+and deserialization based on the entity data.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+//This file defines the base component manager
 
 #include <vector>
 #include <memory>
@@ -47,7 +64,7 @@ namespace png {
 
 	struct xformComponentType {
 		Vector2DType scale;
-		float rotation;
+		float rotation{};
 		//pos represents translate
 	};
 
@@ -142,7 +159,7 @@ namespace png {
 				}
 			}
 			std::cerr << "No component found " << ".Function: " << __FUNCSIG__ << std::endl;
-			return componentIDType::kNone;
+			throw std::exception("Failed Value");
 		}
 
 		template<typename T>
@@ -188,8 +205,10 @@ namespace png {
 				}
 			}
 
-			const T& failValue{};
-			return failValue;
+			throw std::exception("Failed Value");
+
+			//const T& failValue{};
+			//return failValue;
 		}
 
 		void cloneData(componentIDType, entityType dstEntityID, entityType srcEntityID);

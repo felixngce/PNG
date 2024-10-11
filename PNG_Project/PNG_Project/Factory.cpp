@@ -1,3 +1,20 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file Factory.cpp
+\author Harriman Yuen, harriman.yuen, 2301447 (100%)
+\par harriman.yuen@digipen.edu
+\date Sept 20, 2024
+\brief This contains implementations of functions required for 
+mass controlling the entity creation, deletions, serialization and 
+deserialization (Like a factory).
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 #include "Factory.h"
 
 #include "memory"
@@ -51,6 +68,7 @@ namespace png {
 			}
 		}
 		entityManager.destroyEntity(entityID);
+		//
 		return;
 	}
 
@@ -63,7 +81,7 @@ namespace png {
 	}
 
 
-	const std::size_t& factoryType::getMaxEntity() {
+	std::size_t factoryType::getMaxEntity() {
 		return entityManager.getEntityCount();
 	}
 
