@@ -49,13 +49,4 @@ namespace png {
 		component->deserializeComponent(entityObject, entityID);
 		return;
 	}
-
-	void componentManagerType::deserializePrefabComponent(rapidjson::Document& document, componentIDType componentID) {
-		std::size_t castedComponentID = static_cast<std::size_t>(componentID);
-		std::unique_ptr<componentDataBaseType>& component = componentArray[castedComponentID - 1];
-		component->deserializePrefabComponent(document);
-		return;
-	}
-
-
 }

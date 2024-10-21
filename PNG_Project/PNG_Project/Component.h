@@ -111,11 +111,6 @@ namespace png {
 		virtual void deserializeComponent(rapidjson::Value&, entityType) = 0;
 
 		/*
-			deserialize the data of the component from json file and set the data to the prefab data array
-		*/
-		virtual void deserializePrefabComponent(rapidjson::Document&) = 0;
-
-		/*
 			clone the component data from one existing entity to another
 		*/
 		virtual void cloneData(entityType, entityType) = 0;
@@ -150,12 +145,6 @@ namespace png {
 			setData(entityID, std::move(componentData));
 			return;
 		}
-		void deserializePrefabComponent(rapidjson::Document& document) override {
-			T componentData{};
-			serialization::deserializeComponentData(componentData, document);
-			prefabDataArray.emplace_back(std::move(componentData));
-			return;
-		}
 		void cloneData(entityType dstEntityID, entityType srcEntityID) override{
 			T clonedData(getData(srcEntityID));
 			setData(dstEntityID, std::move(clonedData));
@@ -163,7 +152,7 @@ namespace png {
 		}
 	private:
 		std::vector<T> dataArray;
-		std::vector<T> prefabDataArray;
+		//std::vector<T> prefabDataArray;
 	};
 	
 	class componentManagerType {
@@ -215,7 +204,6 @@ namespace png {
 
 		void serilaizeComponent(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, componentIDType);
 		void deserializeComponent(rapidjson::Value& document, entityType ID, componentIDType componentID);
-		void deserializePrefabComponent(rapidjson::Document&, componentIDType);
 
 	private:
 		std::vector<std::unique_ptr<componentDataBaseType>> componentArray;

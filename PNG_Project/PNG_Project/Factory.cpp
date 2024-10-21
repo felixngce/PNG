@@ -231,7 +231,7 @@ namespace png {
 		return entityManager.isPrefab(entityID);
 	}
 
-	const std::string& factoryType::getPrefabName() {
+	std::string factoryType::getPrefabName() {
 		return entityManager.getPrefabName(0);
 	}
 

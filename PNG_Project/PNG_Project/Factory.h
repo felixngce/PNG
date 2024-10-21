@@ -108,7 +108,7 @@ namespace png {
 		//Check whether that is the prefab
 		bool isPrefab(entityType);
 		//get prefab name (temp)
-		const std::string& getPrefabName();
+		std::string getPrefabName();
 
 		//void addSquareEntity();
 	private:
