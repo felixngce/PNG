@@ -89,6 +89,7 @@
     <ClCompile Include="..\Extern\glad\src\glad.c" />
     <ClCompile Include="Assets.cpp" />
     <ClCompile Include="Debug.cpp" />
+    <ClCompile Include="Events.cpp" />
     <ClCompile Include="GuiFile.cpp" />
     <ClCompile Include="File.cpp" />
     <ClCompile Include="HUDSystem.cpp" />

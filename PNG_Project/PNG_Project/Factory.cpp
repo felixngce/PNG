@@ -24,6 +24,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Maths.h"
 #include "Window.h"
 #include "Matrix3x3.h"
+#include "Events.h"
 
 namespace png {
 	void factoryType::factoryInit() {
@@ -31,15 +32,64 @@ namespace png {
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
-		deserializeEntity("./grid_1.json");
-		deserializeEntity("./grid_2.json");
-		deserializeEntity("./grid_3.json");
-		deserializeEntity("./grid_4.json");
-		deserializeEntity("./object_1.json");
-		deserializeEntity("./object_2.json");
 
+		loadPrefab();
 
 		return;
+	}
+
+	void factoryType::processEvent(baseEventType event) {
+		
+		
+		switch (event.getType())
+		{
+		case eventType::kAddObjectType: {
+			std::size_t currentPrefabCount{};
+
+			for (std::size_t i{}; i < entityManager.getMaxEntity(); i++) {
+				if (currentPrefabCount == entityManager.getPrefabCount()) {
+					break;
+				}
+				if (entityManager.isPrefab(i)) {
+					usePrefab(i);
+					++currentPrefabCount;
+				}
+			}
+			break;
+		}
+		{
+		case eventType::kDeleteObjectType:
+			for (std::size_t i{}; i < entityManager.getMaxEntity(); i++) {
+				if (entityManager.getEntityCount() == 0) {
+					break;
+				}
+				if (entityManager.validEntity(i)) {
+					removeEntity(i);
+				}
+			}
+			break;
+		}
+		{
+		case eventType::kSerializeScene:
+			serializeAllEntity();
+			for (std::size_t i{}; i < entityManager.getMaxEntity(); i++) {
+				if (entityManager.getEntityCount() == 0) {
+					break;
+				}
+				if (entityManager.validEntity(i)) {
+					removeEntity(i);
+				}
+			}
+			break;
+		}
+		{
+		case eventType::kDeSerializeScene:
+			deserializeAllEntity("./scene_01.json");
+			break;
+		}
+		default:
+			break;
+		}
 	}
 
 	entityType factoryType::addEntity() {
@@ -60,15 +110,7 @@ namespace png {
 	}
 	
 	void factoryType::removeEntity(entityType entityID) {
-		
-		for (std::size_t i{ 1 }; i < entityManager.getMaxComponent(); ++i) {
-			componentIDType componentID = static_cast<componentIDType>(i);
-			if (entityManager.checkSignature(entityID, componentID)) {
-				componentManager.deleteData(entityID, componentID);
-			}
-		}
 		entityManager.destroyEntity(entityID);
-		//
 		return;
 	}
 
@@ -76,9 +118,9 @@ namespace png {
 		return this->entityManager.getEntityCount();
 	}
 
-	std::vector<entityType> factoryType::getEntitiesWithSignature(signatureType sig) {
-		return entityManager.getEntitiesWithSignature(sig);
-	}
+	//std::vector<entityType> factoryType::getEntitiesWithSignature(signatureType sig) {
+	//	return entityManager.getEntitiesWithSignature(sig);
+	//}
 
 
 	std::size_t factoryType::getMaxEntity() {
@@ -89,89 +131,170 @@ namespace png {
 		return entityManager.getSignature(entityID);
 	}
 
-	void factoryType::serializeEntity(entityType entityID) {
-		if (entityManager.validEntity(entityID)) {
-			rapidjson::Document document;
-			document.SetObject();
-			rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
-			entityManager.serializeEntity(document, allocator, entityID);
-			for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
-				componentIDType componentID = static_cast<componentIDType>(i);
-				if (entityManager.checkSignature(entityID, componentID)) {
-					componentManager.serilaizeComponent(document, allocator, entityID, componentID);
-				}
-			}
-			fileManagerType::getInstance().writeJSON("./object_1.json", document);
-		}
-		return;
-	}
 
-	//Incomplete
 	void factoryType::serializeAllEntity() {
-		for (int i{}; i < entityManager.getMaxEntity(); ++i) {
-			if (entityManager.validEntity(i)) {
-				serializeEntity(i);
-			}
-		}
-	}
-	///
-	entityType factoryType::deserializeEntity(std::string filename) {
+		std::size_t sceneEntityCount{};
+		
 		rapidjson::Document document;
-		if (fileManagerType::getInstance().readJSON(filename, document)) {
-			entityType entityID(entityManager.deserializeEntity(document));
-			for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
-				componentIDType componentID = static_cast<componentIDType>(i);
-				if (entityManager.checkSignature(entityID, componentID)) {
-					componentManager.deserializeComponent(document, entityID, componentID);
-				}
+		document.SetObject();
+		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+
+		rapidjson::Value entitiesArray(rapidjson::kArrayType);
+
+		for (int i{}; i < entityManager.getMaxEntity(); ++i) {
+			if (sceneEntityCount == entityManager.getEntityCount()) {
+				break;
 			}
-			return entityID;
+			
+			if (entityManager.validEntity(i)) {
+				rapidjson::Value entity(rapidjson::kObjectType);
+				serializeEntity(entity, allocator, i, false);
+				entitiesArray.PushBack(entity, allocator);
+				sceneEntityCount++;
+			}
 		}
-		return UINT_MAX;
+
+		rapidjson::Value entityCountVal;
+		entityCountVal.SetUint64(sceneEntityCount);
+		document.AddMember("entities list", entitiesArray, allocator);
+		fileManagerType::getInstance().writeJSON("./scene_01.json", document);
 	}
-	/////////////
-	void factoryType::deserializeAllEntity() {
+
+	void factoryType::deserializeAllEntity(std::string filename) {
+		rapidjson::Document document{};
+		fileManagerType::getInstance().readJSON(filename, document);
+		if (document.HasMember("entities list") && document["entities list"].IsArray()) {
+			rapidjson::Value& entityesArray = document["entities list"];
+			for (rapidjson::SizeType i = 0; i < entityesArray.Size(); ++i) {
+				rapidjson::Value& entityData = entityesArray[i];
+				deserializeEntity(entityData);
+			}
+		}
 		return;
 	}
 
-	void factoryType::addSquareEntity() {
-		entityType sqrEntityId{};
-		sqrEntityId = addEntity();
-
-		//Randomly generate pos for square	
-		// 
-		
-		float posX = getRandomFloat(-0.95f,0.95f);
-		float posY = getRandomFloat(-0.95f, 0.95f);
-
-		float r = getRandomFloat(0.0f, 1.0f);
-		float g = getRandomFloat(0.0f, 1.0f);
-		float b = getRandomFloat(0.0f, 1.0f);
-
-		Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
-		positionComponentType pos{ posVec };
-		setComponent<positionComponentType>(sqrEntityId, pos);
-
-		//Color component
-		colorComponentType color{ r, g, b, 1.0f };
-		setComponent<colorComponentType>(sqrEntityId, color);
-
-		//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
-		//setComponent<velocityComponentType>(sqrEntityId, velocity);
-
-		float scalex = getRandomFloat(0.1f, 0.5f);
-		float scaley = getRandomFloat(0.1f, 0.5f);
-		//xform component
-		Vector2DType scaleVec{ scalex, scaley };
-		float rotation = 0.0f;
-		xformComponentType xform{ scaleVec,rotation };
-		setComponent<xformComponentType>(sqrEntityId, xform);
-
-
-
-
-
-		
+	void factoryType::loadPrefab() {
+		std::string prefabList = fileManagerType::getInstance().readFile("./PrefabList.txt");
+		std::istringstream ss{ prefabList };
+		std::string prefabFileName{};
+		rapidjson::Document document;
+		while (std::getline(ss, prefabFileName)){
+			fileManagerType::getInstance().readJSON(prefabFileName, document);
+			deserializeEntity(document);
+		}
+		return;
 	}
+
+	void factoryType::savePrefab() {
+		std::string fullPrefabList{};
+
+		std::size_t currentPrefabCount{};
+		for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
+			if (currentPrefabCount == entityManager.getPrefabCount()) {
+				break;
+			}
+			if (entityManager.isPrefab(i)) {
+				std::string fullFileName = "./" + entityManager.getPrefabName(i) + ".json";
+				rapidjson::Document document{};
+				document.SetObject();
+				rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+				serializeEntity(document, allocator, i, true);
+				fileManagerType::getInstance().writeJSON(fullFileName, document);
+				fullPrefabList += fullFileName + "\n";
+			}
+		}
+
+		fileManagerType::getInstance().writeFile("./PrefabList.txt", fullPrefabList);
+	}
+
+	entityType factoryType::usePrefab(entityType prefabEntityID) {
+		entityType entityID = cloneEntity(prefabEntityID);
+		return entityID;
+	}
+
+	void factoryType::addPrefab(entityType entityID, std::string prefabName) {
+		entityType prefabID(cloneEntity(entityID));
+		entityManager.setPrefab(prefabID, prefabName);
+		return;
+	}
+
+	void factoryType::removePrefab(std::string prefabName) {
+		for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
+			if (entityManager.isPrefab(i) && entityManager.getPrefabName(i) == prefabName) {
+				entityManager.deletePrefab(i);
+				break;
+			}
+		}
+	}
+
+	bool factoryType::isPrefab(entityType entityID) {
+		return entityManager.isPrefab(entityID);
+	}
+
+	const std::string& factoryType::getPrefabName() {
+		return entityManager.getPrefabName(0);
+	}
+
+
+	void factoryType::serializeEntity(rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID, bool isPrefab) {
+		entityManager.serializeEntityData(entityObject, allocator, entityID, isPrefab);
+		for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
+			componentIDType componentID = static_cast<componentIDType>(i);
+			if (entityManager.checkSignature(entityID, componentID)) {
+				componentManager.serilaizeComponent(entityObject, allocator, entityID, componentID);
+			}
+		}
+	}
+
+	entityType factoryType::deserializeEntity(rapidjson::Value& entityObject) {
+		entityType entityID(entityManager.deserializeEntityData(entityObject));
+		for (std::size_t i = static_cast<std::size_t>(componentIDType::kNone) + 1; i < entityManager.getMaxComponent(); ++i) {
+			componentIDType componentID = static_cast<componentIDType>(i);
+			if (entityManager.checkSignature(entityID, componentID)) {
+				componentManager.deserializeComponent(entityObject, entityID, componentID);
+			}
+		}
+		return entityID;
+	}
+
+	//void factoryType::addSquareEntity() {
+	//	entityType sqrEntityId{};
+	//	sqrEntityId = addEntity();
+
+	//	//Randomly generate pos for square	
+	//	// 
+	//	
+	//	float posX = getRandomFloat(-0.95f,0.95f);
+	//	float posY = getRandomFloat(-0.95f, 0.95f);
+
+	//	float r = getRandomFloat(0.0f, 1.0f);
+	//	float g = getRandomFloat(0.0f, 1.0f);
+	//	float b = getRandomFloat(0.0f, 1.0f);
+
+	//	Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+	//	positionComponentType pos{ posVec };
+	//	setComponent<positionComponentType>(sqrEntityId, pos);
+
+	//	//Color component
+	//	colorComponentType color{ r, g, b, 1.0f };
+	//	setComponent<colorComponentType>(sqrEntityId, color);
+
+	//	//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
+	//	//setComponent<velocityComponentType>(sqrEntityId, velocity);
+
+	//	float scalex = getRandomFloat(0.1f, 0.5f);
+	//	float scaley = getRandomFloat(0.1f, 0.5f);
+	//	//xform component
+	//	Vector2DType scaleVec{ scalex, scaley };
+	//	float rotation = 0.0f;
+	//	xformComponentType xform{ scaleVec,rotation };
+	//	setComponent<xformComponentType>(sqrEntityId, xform);
+
+
+
+
+
+	//	
+	//}
 
 }

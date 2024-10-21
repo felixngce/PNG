@@ -33,9 +33,10 @@ namespace png {
 	std::string str = {};
 	pngDebug::EntityDetails& ent = pngDebug::EntityDetails::getOutput();
 
-	entityManagerType::entityManagerType() : entityIDArray{}, signatureArray{}, entityCount {} {
+	entityManagerType::entityManagerType() : entityIDArray{}, signatureArray{}, prefabArray{}, prefabCount{}, entityCount{} {
 		entityIDArray.resize(maxEntityNumber);
 		signatureArray.resize(maxEntityNumber);
+		prefabArray.resize(maxEntityNumber);
 	}
 
 	std::size_t entityManagerType::getMaxEntity() {
@@ -48,27 +49,49 @@ namespace png {
 
 	entityType entityManagerType::createEntity() {
 		for (std::size_t i{}; i < maxEntityNumber; ++i) {
-			if (!entityIDArray[i]) {
+			if (!entityIDArray[i] && !isPrefab(i)) {
 				++entityCount;
 				entityIDArray[i] = true;
 				return i;
 			}
 		}
-
-		//std::cerr << "Max entity reached";
-		ent.addOutput("Max entity reached");
-		return SIZE_MAX;
+		throw("Max entity reached");
 	}
 
 	void entityManagerType::destroyEntity(entityType entityID) {
-		entityIDArray[entityID] = false;
-		signatureArray[entityID].reset();
-		--entityCount;
+		if (entityIDArray[entityID] == true) {
+			entityIDArray[entityID] = false;
+			signatureArray[entityID].reset();
+			--entityCount;
+		}
 		return;
 	}
 
 	bool entityManagerType::validEntity(entityType entityID) {
 		return entityIDArray[entityID];
+	}
+
+	void entityManagerType::setPrefab(entityType entityID, std::string prefabName) {
+		prefabArray[entityID].isPrefab = true;
+		prefabArray[entityID].prefabName = prefabName;
+		++prefabCount;
+		entityIDArray[entityID] = false;
+		--entityCount;
+		return;
+	}
+
+	void entityManagerType::deletePrefab(entityType entityID) {
+		prefabArray[entityID].isPrefab = false;
+		prefabArray[entityID].prefabName = "";
+		--prefabCount;
+	}
+
+	bool entityManagerType::isPrefab(entityType entityID) {
+		return prefabArray[entityID].isPrefab;
+	}
+
+	std::string entityManagerType::getPrefabName(entityType entityID) {
+		return prefabArray[entityID].prefabName;
 	}
 
 	void entityManagerType::setSignature(entityType entityID, componentIDType componentID, bool valid) {
@@ -93,7 +116,7 @@ namespace png {
 	}
 
 	bool entityManagerType::checkSignature(entityType entityID, componentIDType componentID) {
-		if (!entityIDArray[entityID]) {
+		if (!entityIDArray[entityID] && !isPrefab(entityID)) {
 			//std::cerr << "Attempt to check signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
 //			pngDebug::output(entityID, "Attempt to set signature for invalid entity: %d Function: __FUNCSIG__");
 			ent.addOutput("Attempt to set signature for invalid entity: Entity ");
@@ -120,64 +143,70 @@ namespace png {
 			}
 		}
 		return entityVec;
-
-	}
-
-	void entityManagerType::serializeEntity(rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID) {
-		rapidjson::Value entity{ rapidjson::kObjectType };
-
-		rapidjson::Value idValue;
-		idValue.SetUint64(entityID);
-		entity.AddMember("id", idValue, allocator);
-
-		std::string signatureString = signatureArray[entityID].to_string();
-		rapidjson::Value signatureValue;
-		signatureValue.SetString(signatureString.c_str(), allocator);
-		entity.AddMember("signature", signatureValue, allocator);
-
-		document.AddMember("entity", entity, allocator);
-		return;
-	}
-
-	entityType entityManagerType::deserializeEntity(rapidjson::Document& document) {
-		if (!document.HasMember("entity") || !document["entity"].IsObject()) {
-			//std::cerr << "No Entity Object" << "Function: " << __FUNCSIG__ << std::endl;
-			ent.addOutput("No Entity Object Function: __FUNCSIG__");
-
-		}
-
-		const rapidjson::Value& entity = document["entity"];
-		if (!entity.HasMember("id") || !entity["id"].IsUint64()) {
-			//std::cerr << "No ID" << "Function: " << __FUNCSIG__ << std::endl;
-			
-			ent.addOutput("No ID Function: __FUNCSIG__");
-
-		}
-		//Deserialize to next avalible entity slot instead of by entityID
-		entityType entityID(createEntity());
-		//std::cout << "Deserialization: entity ID: " << entityID << std::endl;
-		//std::string o = "Deserialisation: entity ID: %d\n";
-		ent.addOutput("Deserialisation: entity ID: ");
-		ent.addOutput(std::to_string(entityID));
-		ent.addOutput("\n");
-
-
-
-
-		if (!entity.HasMember("signature") || !entity["signature"].IsString()) {
-			//std::cerr << "No Signature" << "Function: " << __FUNCSIG__ << std::endl;
-			//pngDebug::output("No Signature Function: __FUNCSIG__");
-			ent.addOutput("No Signature Function: __FUNCSIG__");
-
-
-		}
-		std::bitset<32> signatureBit(entity["signature"].GetString());
-		signatureArray[entityID] = signatureBit;
-
-		return entityID;
 	}
 
 	std::size_t entityManagerType::getEntityCount() {
 		return entityCount;
+	}
+
+	std::size_t entityManagerType::getPrefabCount() {
+		return prefabCount;
+	}
+
+	void entityManagerType::serializeEntityData(rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID, bool isPrefab) {
+		rapidjson::Value item{ rapidjson::kObjectType };
+		
+		std::string signatureString = signatureArray[entityID].to_string();
+		rapidjson::Value signatureValue;
+		signatureValue.SetString(signatureString.c_str(), allocator);
+		item.AddMember("signature", signatureValue, allocator);
+		
+		if (isPrefab) {
+			std::string prefabName = getPrefabName(entityID);
+			rapidjson::Value prefabNameValue{};
+			prefabNameValue.SetString(prefabName.c_str(), allocator);
+			item.AddMember("name", prefabNameValue, allocator);
+			entityObject.AddMember("prefab", item, allocator);
+		}
+		else {
+			rapidjson::Value idValue;
+			idValue.SetUint64(entityID);
+			item.AddMember("id", idValue, allocator);
+			entityObject.AddMember("entity", item, allocator);
+		}
+
+		return;
+	}
+
+	entityType entityManagerType::deserializeEntityData(rapidjson::Value& entityObject) {
+		rapidjson::Value item{};
+		entityType entityID(createEntity());
+		if (entityObject.HasMember("entity") && entityObject["entity"].IsObject()) {
+			item = entityObject["entity"];
+			if (!item.HasMember("id") || !item["id"].IsUint64()) {
+				throw("dersilize entity id error");
+			}
+		}
+		else if (entityObject.HasMember("prefab") && entityObject["prefab"].IsObject()) {
+			item = entityObject["prefab"];
+			if (!item.HasMember("name") || !item["name"].IsString()) {
+				throw("dersilize Prefab name error");
+			}
+			else {
+				std::string prefabName = item["name"].GetString();
+				setPrefab(entityID, prefabName);
+			}
+		}
+		else {
+			throw("dserialize entity error");
+		}
+		
+		if (!item.HasMember("signature") || !item["signature"].IsString()) {
+			ent.addOutput("No Signature Function: __FUNCSIG__");
+		}
+		std::bitset<32> signatureBit(item["signature"].GetString());
+		signatureArray[entityID] = signatureBit;
+
+		return entityID;
 	}
 }

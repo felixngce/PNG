@@ -27,7 +27,7 @@
 
 namespace png {
 	namespace serialization {
-		void serializeComponentData(const positionComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+		void serializeComponentData(const positionComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
 			rapidjson::Value xValue;
@@ -38,15 +38,15 @@ namespace png {
 			yValue.SetFloat(data.pos.y);
 			component.AddMember("y", yValue, allocator);
 
-			document.AddMember("Position Component", component, allocator);
+			entityObject.AddMember("Position Component", component, allocator);
 			return;
 		}
-		void deserializeComponentData(positionComponentType& dataRef, rapidjson::Document& document) {
-			if (!document.HasMember("Position Component") || !document["Position Component"].IsObject()) {
+		void deserializeComponentData(positionComponentType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("Position Component") || !entityObject["Position Component"].IsObject()) {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-			const rapidjson::Value& component = document["Position Component"];
+			const rapidjson::Value& component = entityObject["Position Component"];
 
 			if (!component.HasMember("x") || !component["x"].IsFloat()) {
 				std::cerr << "No member x" << "Function: " << __FUNCSIG__ << std::endl;
@@ -63,7 +63,7 @@ namespace png {
 			return;
 		}
 
-		void serializeComponentData(const xformComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+		void serializeComponentData(const xformComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
 			rapidjson::Value scale{ rapidjson::kObjectType };
@@ -80,16 +80,16 @@ namespace png {
 			component.AddMember("Rotation", rot, allocator);
 
 
-			document.AddMember("Transform Matrix", component, allocator);
+			entityObject.AddMember("Transform Matrix", component, allocator);
 
 			return;
 		}
-		void deserializeComponentData(xformComponentType& data, rapidjson::Document& document) {
-			if (!document.HasMember("Transform Matrix") || !document["Transform Matrix"].IsObject()) {
+		void deserializeComponentData(xformComponentType& data, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("Transform Matrix") || !entityObject["Transform Matrix"].IsObject()) {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-			const rapidjson::Value& component = document["Transform Matrix"];
+			const rapidjson::Value& component = entityObject["Transform Matrix"];
 
 			if (component.HasMember("Scale")) {
 				const rapidjson::Value& scale = component["Scale"];
@@ -108,7 +108,7 @@ namespace png {
 			return;
 		}
 
-		void serializeComponentData(const colorComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+		void serializeComponentData(const colorComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
 			rapidjson::Value rValue;
@@ -127,15 +127,15 @@ namespace png {
 			aValue.SetFloat(data.a);
 			component.AddMember("a", aValue, allocator);
 
-			document.AddMember("Color Component", component, allocator);
+			entityObject.AddMember("Color Component", component, allocator);
 			return;
 		}
-		void deserializeComponentData(colorComponentType& data, rapidjson::Document& document) {
-			if (!document.HasMember("Color Component") || !document["Color Component"].IsObject()) {
+		void deserializeComponentData(colorComponentType& data, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("Color Component") || !entityObject["Color Component"].IsObject()) {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-			const rapidjson::Value& component = document["Color Component"];
+			const rapidjson::Value& component = entityObject["Color Component"];
 
 			if (!component.HasMember("r") || !component["r"].IsFloat()) {
 				std::cerr << "No member r" << "Function: " << __FUNCSIG__ << std::endl;
@@ -164,7 +164,7 @@ namespace png {
 			return;
 		}
 
-		void serializeComponentData(const velocityComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+		void serializeComponentData(const velocityComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
 			rapidjson::Value xValue;
@@ -175,15 +175,15 @@ namespace png {
 			yValue.SetFloat(data.velocity.y);
 			component.AddMember("y", yValue, allocator);
 
-			document.AddMember("Velocity Component", component, allocator);
+			entityObject.AddMember("Velocity Component", component, allocator);
 			return;
 		}
-		void deserializeComponentData(velocityComponentType& dataRef, rapidjson::Document& document) {
-			if (!document.HasMember("Velocity Component") || !document["Velocity Component"].IsObject()) {
+		void deserializeComponentData(velocityComponentType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("Velocity Component") || !entityObject["Velocity Component"].IsObject()) {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-			const rapidjson::Value& component = document["Velocity Component"];
+			const rapidjson::Value& component = entityObject["Velocity Component"];
 
 			if (!component.HasMember("x") || !component["x"].IsFloat()) {
 				std::cerr << "No member x" << "Function: " << __FUNCSIG__ << std::endl;
@@ -200,4 +200,5 @@ namespace png {
 			return;
 		}
 	}
+
 }

@@ -37,3 +37,8 @@ Init works
 Init works
 Init works
 Init works
+Accessing invalid Component
+Accessing invalid Component
+Accessing invalid Component
+bad allocation
+bad allocation

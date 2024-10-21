@@ -34,6 +34,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Window.h"
 #include "InputHandler.h"
 #include "Assets.h"
+#include "Events.h"
 
 
 
@@ -51,7 +52,7 @@ namespace png {
 
 	public:
 		
-		engineType() : running{}, window{}, componentFactory{}, systemManager {} {}
+		engineType() : running{}, window{}, componentFactory{}, systemManager{}, eventManager{componentFactory} {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -63,19 +64,19 @@ namespace png {
 		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
 		static bool isBackgroundSet() { return setBackground; }
 		static bool isDebug() { return setDrawDebug; }
-		//static entityType selectedEntity;
+		
 
 	private:
 		bool running{};
-		
-		GLHelper* window;
-		factoryType componentFactory;
-
 		static entityType selectedEntity;
 		static bool setBackground;
 		static bool setDrawDebug;
+		GLHelper* window;
+		factoryType componentFactory;
+		//HUDSystem levelEditor;
 		assetsManagerType assetsManager;
 		systemManagerType systemManager;
+		eventManagerType eventManager;
 	};
 
 	class FPSControlType {

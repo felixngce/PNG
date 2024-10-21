@@ -279,7 +279,7 @@ namespace png {
 		entityCount = 0;
 		size_t maxEntity = 5000;
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+			if (!componentFactory.isPrefab(i) && (getSignature()& componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
 				xformObj objData;
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);

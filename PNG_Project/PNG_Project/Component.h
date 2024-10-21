@@ -34,9 +34,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <iostream>
 
 namespace png {
-	////ID for each component, starting from 1
-	//typedef std::size_t componentIDType;
-
+	//ID for each component, starting from 1
 	enum class componentIDType : std::size_t {
 		kNone,
 		kColor,
@@ -74,16 +72,52 @@ namespace png {
 	
 
 	////////////
-
+	
+	/*
+		Base Class for different type of component array
+	*/
 	class componentDataBaseType {
 	public:
+		/*
+			destructor
+		*/
 		virtual ~componentDataBaseType() = default;
+
+		/*
+			@brief: Mutator for component ID
+			@param:
+				componentID
+		*/
 		virtual void setID(componentIDType) final;
+
+		/*
+			Accessor for component ID
+		*/
 		virtual const componentIDType& getID() final;
-		virtual void deleteData(entityType) = 0;
+
+		/*
+			To get the type of the specific compoennt. Can be used for matching the template type of the data
+		*/
 		virtual std::type_index getType() const = 0;
-		virtual void serializeComponent(rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType) = 0;
-		virtual void deserializeComponent(rapidjson::Document&, entityType) = 0;
+
+		/*
+			serialize the data of the component of one entity to the json file
+		*/
+		virtual void serializeComponent(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType) = 0;
+
+		/*
+			deserialize the data of the component from json file and set the data to the data array
+		*/
+		virtual void deserializeComponent(rapidjson::Value&, entityType) = 0;
+
+		/*
+			deserialize the data of the component from json file and set the data to the prefab data array
+		*/
+		virtual void deserializePrefabComponent(rapidjson::Document&) = 0;
+
+		/*
+			clone the component data from one existing entity to another
+		*/
 		virtual void cloneData(entityType, entityType) = 0;
 	private:
 		componentIDType componentID{};
@@ -94,40 +128,32 @@ namespace png {
 	public:
 		void dataArrayInit(std::size_t maxSize) {
 			dataArray.resize(maxSize);
-			validDataArray.resize(maxSize);
-			return;
-		}
-		void deleteData(entityType entityID) override {
-			validDataArray[entityID] = false;
 			return;
 		}
 		void setData(entityType entityID, T&& data) {
 			dataArray[entityID] = std::move(data);
-			validDataArray[entityID] = true;
 			return;
 		}
 		const T& getData(entityType entityID) {
-			if (!validDataArray[entityID]) {
-				throw("Attempt to getData to entity ");
-			}
-			else {
-				return dataArray[entityID];
-			}
-		}
-		bool validData(entityType entityID) {
-			return validDataArray[entityID];
+			return dataArray[entityID];
 		}
 		std::type_index getType() const override {
 			return typeid(T);
 		}
-		void serializeComponent(rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID) override {
-			serialization::serializeComponentData(dataArray[entityID], document, allocator);
+		void serializeComponent(rapidjson::Value& EntityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID) override {
+			serialization::serializeComponentData(dataArray[entityID], EntityObject, allocator);
 			return;
 		}
-		void deserializeComponent(rapidjson::Document& document, entityType entityID) override{
+		void deserializeComponent(rapidjson::Value& entityObject, entityType entityID) override{
+			T componentData{};
+			serialization::deserializeComponentData(componentData, entityObject);
+			setData(entityID, std::move(componentData));
+			return;
+		}
+		void deserializePrefabComponent(rapidjson::Document& document) override {
 			T componentData{};
 			serialization::deserializeComponentData(componentData, document);
-			setData(entityID, std::move(componentData));
+			prefabDataArray.emplace_back(std::move(componentData));
 			return;
 		}
 		void cloneData(entityType dstEntityID, entityType srcEntityID) override{
@@ -137,7 +163,7 @@ namespace png {
 		}
 	private:
 		std::vector<T> dataArray;
-		std::vector<bool> validDataArray;
+		std::vector<T> prefabDataArray;
 	};
 	
 	class componentManagerType {
@@ -158,32 +184,15 @@ namespace png {
 					return component->getID();
 				}
 			}
-			std::cerr << "No component found " << ".Function: " << __FUNCSIG__ << std::endl;
-			throw std::exception("Failed Value");
+			throw std::exception("No component found");
 		}
-
-		template<typename T>
-		void deleteData(entityType entityID) {
-			for (std::unique_ptr<componentDataBaseType>& component : componentArray) {
-				if (component->getType() == typeid(T)) {
-					component->deleteData(entityID);
-					return;
-				}
-			}
-			std::cerr << "No component found " << ".Function: " << __FUNCSIG__ << std::endl;
-			return;
-		}
-
-		void deleteData(entityType, componentIDType);
 		
 		template <typename T>
 		void setData(entityType entityID, T&& data) {
 			std::size_t componentID = static_cast<std::size_t>(this->getID<T>());
-			std::cout << "Component ID: " << componentID << " Arr size: " << componentArray.size() << std::endl;
-			std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
-			componentDataType<T>* typedComponent = dynamic_cast<componentDataType<T>*>(component.get());
+			componentDataType<T>* typedComponent = dynamic_cast<componentDataType<T>*>(componentArray[componentID - 1].get());
 			if (typedComponent == nullptr) {
-				std::cerr << "Fail d_casting for entity " << entityID << ".Function: " << __FUNCSIG__ << std::endl;
+				throw std::exception("Fail d_casting for entity");
 			}
 			else {
 				typedComponent->setData(entityID, std::move(data));
@@ -194,27 +203,19 @@ namespace png {
 		template <typename T>
 		const T& getData(entityType entityID) {
 			std::size_t componentID = static_cast<std::size_t>(this->getID<T>());
-			std::unique_ptr<componentDataBaseType>& component = componentArray[componentID - 1];
-			componentDataType<T>* typedComponent = dynamic_cast<componentDataType<T>*>(component.get());
+			componentDataType<T>* typedComponent = dynamic_cast<componentDataType<T>*>(componentArray[componentID - 1].get());
 			if (typedComponent == nullptr) {
-				std::cerr << "Fail d_casting for entity " << entityID << ".Function: " << __FUNCSIG__ << std::endl;
+				throw std::exception("Fail d_casting for entity");
 			}
-			else {
-				if (typedComponent->validData(entityID)) {
-					return typedComponent->getData(entityID);
-				}
-			}
-
-			throw std::exception("Failed Value");
-
-			//const T& failValue{};
-			//return failValue;
+			
+			return typedComponent->getData(entityID);
 		}
 
 		void cloneData(componentIDType, entityType dstEntityID, entityType srcEntityID);
 
-		void serilaizeComponent(rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, componentIDType);
-		void deserializeComponent(rapidjson::Document&, entityType, componentIDType);
+		void serilaizeComponent(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, componentIDType);
+		void deserializeComponent(rapidjson::Value& document, entityType ID, componentIDType componentID);
+		void deserializePrefabComponent(rapidjson::Document&, componentIDType);
 
 	private:
 		std::vector<std::unique_ptr<componentDataBaseType>> componentArray;

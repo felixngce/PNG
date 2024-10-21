@@ -29,13 +29,6 @@ namespace png {
 		return componentID;
 	}
 
-	void componentManagerType::deleteData(entityType entityID, componentIDType componentID) {
-		std::size_t castedComponentID = static_cast<std::size_t>(componentID);
-		std::unique_ptr<componentDataBaseType>& component = componentArray[castedComponentID - 1];
-		component->deleteData(entityID);
-		return;
-	}
-
 	void componentManagerType::cloneData(componentIDType componentID, entityType dstEntityID, entityType srcEntityID) {
 		std::size_t castedComponentID = static_cast<std::size_t>(componentID);
 		std::unique_ptr<componentDataBaseType>& component = componentArray[castedComponentID - 1];
@@ -43,17 +36,24 @@ namespace png {
 		return;
 	}
 
-	void componentManagerType::serilaizeComponent(rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID, componentIDType componentID) {
+	void componentManagerType::serilaizeComponent(rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID, componentIDType componentID) {
 		std::size_t castedComponentID = static_cast<std::size_t>(componentID);
 		std::unique_ptr<componentDataBaseType>& component = componentArray[castedComponentID - 1];
-		component->serializeComponent(document, allocator, entityID);
+		component->serializeComponent(entityObject, allocator, entityID);
 		return;
 	}
 
-	void componentManagerType::deserializeComponent(rapidjson::Document& document, entityType entityID, componentIDType componentID) {
+	void componentManagerType::deserializeComponent(rapidjson::Value& entityObject, entityType entityID, componentIDType componentID) {
 		std::size_t castedComponentID = static_cast<std::size_t>(componentID);
 		std::unique_ptr<componentDataBaseType>& component = componentArray[castedComponentID - 1];
-		component->deserializeComponent(document, entityID);
+		component->deserializeComponent(entityObject, entityID);
+		return;
+	}
+
+	void componentManagerType::deserializePrefabComponent(rapidjson::Document& document, componentIDType componentID) {
+		std::size_t castedComponentID = static_cast<std::size_t>(componentID);
+		std::unique_ptr<componentDataBaseType>& component = componentArray[castedComponentID - 1];
+		component->deserializePrefabComponent(document);
 		return;
 	}
 

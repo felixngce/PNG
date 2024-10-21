@@ -62,6 +62,7 @@
     <ClCompile Include="Matrix4x4.cpp" />
     <ClCompile Include="Rendering.cpp" />
     <ClCompile Include="System.cpp" />
+    <ClCompile Include="Events.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -190,9 +191,6 @@
     </ClInclude>
     <ClInclude Include="Physics.h">
       <Filter>Physics</Filter>
-    </ClInclude>
-    <ClInclude Include="Graphic.h">
-      <Filter>Graphics</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imgui.h">
       <Filter>Imgui</Filter>
