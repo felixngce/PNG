@@ -56,7 +56,6 @@ namespace png {
 
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
-	//entityType engineType::selectedEntity = -1;
 	bool engineType::setBackground = false;
 	bool engineType::setDrawDebug = false;
 	entityType engineType::selectedEntity = SIZE_MAX;
@@ -74,13 +73,7 @@ namespace png {
 
 	engineStateType engineType::init() {
 		/*Window init*/
-
 		GLHelper::init();
-		//std::cout << glGetString(GL_VERSION);
-
-
-		//Renderer::Init();
-		/*************/
 
 
 		/*String for ImGui*/
@@ -192,97 +185,56 @@ namespace png {
 			totalElapsed = 0;
 		}
 
-		/******** Render here *******/
-		// white square
-		//Renderer::DrawSquare(Vector2DType{ 3.0, 1.5f }, 0.0f, Vector2DType{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
-		// red circle
-		//Renderer::DrawCircle(Vector2DType{ 3.0f, 0.0f }, Vector2DType{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
-
 		// update physics system
 		png::physicsSystem phySystemInstance(componentFactory);
 		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
-		phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
-
+		//phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
+		systemManager.update();
 
 
 		/******** Render here *******/
-		//Renderer::DrawSquare(Vector2DType{ -1.0, 1.0f }, 0.0f, Vector2DType{ 1.0f, 1.0f }, 1.0f, 1.0f, 1.0f);
-		//Renderer::DrawCircle(Vector2DType{ 0.0f, 0.0f }, Vector2DType{ 1.0f, 1.0f }, 1.0f, 0.0f, 0.0f);
-		systemManager.update();
-
-		//Render
-
-		if (glfwWindowShouldClose(window->ptr_window)) {
-			pngDebug::output("System Shutting Down");
-		}
 		gui::end();
 		gui::begin("Background");
 		ImGui::ColorPicker3("Pick Color", bg);
 
-		std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
-		ImGui::Checkbox("Render Background", &setBackground);
-		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+		//ImGui::Checkbox("Render Background", &setBackground);
+		//ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
 
 		if (ImGui::Button("Add Game Object")) {
-			if (selectedEntity != SIZE_MAX) {
-				entityType newEntityID = componentFactory.cloneEntity(selectedEntity);
-
-				float posX = getRandomFloat(-0.95f, 0.95f);
-				float posY = getRandomFloat(-0.95f, 0.95f);
-
-				Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
-				positionComponentType pos{ posVec };
-				componentFactory.setComponent<positionComponentType>(newEntityID, pos);
-			}
-			else {
-				componentFactory.addSquareEntity();
-			}
-			
-			debug.addOutput("Add game object");
-			//pngDebug::output("Add game object");
+			eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
+			/*std::string prefabName = eventManager.executeQuery(baseQueryType<std::string>([&]() ->
+				const std::string& {
+					return componentFactory.getPrefabName();
+				}));
+			std::cerr << "prefabName: " << prefabName << std::endl;*/
 		}
 		if (ImGui::Button("Delete Game Object")) {
-			// Delete the selected game object
-			if (selectedEntity != SIZE_MAX) {
-				componentFactory.removeEntity(selectedEntity);
-				auto it = std::find(entitiesArr.begin(), entitiesArr.end(), selectedEntity);
-				if (it != entitiesArr.end()) {
-					_int64 index = std::distance(entitiesArr.begin(), it);
-					if (index < static_cast<_int64>(entitiesArr.size()) - 1)
-						selectedEntity = entitiesArr[index + 1];
-					else if (index > 0) {
-						selectedEntity = entitiesArr[index - 1];
-					}
-					else {
-						selectedEntity = SIZE_MAX;
-					}
-
-					entitiesArr.erase(it);
-					debug.addOutput("Delete game object");
-
-				}
-
-			}
-			debug.addOutput("Game object not found");
-
-
+			eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
+		}
+		if (ImGui::Button("Serialize Game Object")) {
+			eventManager.queueEvent(baseEventType(eventType::kSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
+		}
+		if (ImGui::Button("DeSerialize Game Object")) {
+			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
 		}
 
 		static int currItemIndex = -1;
 		std::string objectName = "GameObject";
 		// Create the ImGui Combo dropdown list
-		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entitiesArr.size()) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select Obj")) {
-			for (int i = 0; i < entitiesArr.size(); i++) {
-				bool isSelected = (currItemIndex == i);
-				if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
-					currItemIndex = i;  // Update the selected item
-					selectedEntity = entitiesArr[i];  // Save the selected item
-				}
-				if (isSelected) {
-					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-				}
-			}
+		if (ImGui::BeginCombo(" ", "Select object")){
+		/*if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entitiesArr.size()) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select Obj")) {*/
+			//for (int i = 0; i < entitiesArr.size(); i++) {
+			//	bool isSelected = (currItemIndex == i);
+			//	if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
+			//		currItemIndex = i;  // Update the selected item
+			//		selectedEntity = entitiesArr[i];  // Save the selected item
+			//	}
+			//	if (isSelected) {
+			//		ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+			//	}
+			//}
 			ImGui::EndCombo();
 		}
 
@@ -298,13 +250,11 @@ namespace png {
 
 		/* Poll for and process events */
 		glfwPollEvents();
+		eventManager.dispatchEvent();
 
 		//Check for whether engine continue
 		if (glfwWindowShouldClose(window->ptr_window)) {
-			/*gui::begin("Debug Console");
-			pngDebug::output("System Shutting Down"); 
-			gui::end();
-			gui::render();*/
+			//pngDebug::output("System Shutting Down");
 			quit();
 		}
 
@@ -319,7 +269,6 @@ namespace png {
 		gui::unload();
 		glfwDestroyWindow(window->ptr_window);
 
-		//Renderer::Shutdown();
 		glfwTerminate();
 
 		systemManager.terminate();

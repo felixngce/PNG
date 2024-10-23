@@ -34,16 +34,16 @@ namespace png {
 	struct velocityComponentType;
 
 	namespace serialization {
-		void serializeComponentData(const positionComponentType&, rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
-		void deserializeComponentData(positionComponentType&, rapidjson::Document&);
+		void serializeComponentData(const positionComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
+		void deserializeComponentData(positionComponentType&, rapidjson::Value&);
 
-		void serializeComponentData(const xformComponentType&, rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
-		void deserializeComponentData(xformComponentType&, rapidjson::Document&);
+		void serializeComponentData(const xformComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
+		void deserializeComponentData(xformComponentType&, rapidjson::Value&);
 
-		void serializeComponentData(const colorComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
-		void deserializeComponentData(colorComponentType& data, rapidjson::Document& document);
+		void serializeComponentData(const colorComponentType& data, rapidjson::Value& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(colorComponentType& data, rapidjson::Value& document);
 
-		void serializeComponentData(const velocityComponentType& data, rapidjson::Document& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
-		void deserializeComponentData(velocityComponentType& data, rapidjson::Document& document);
+		void serializeComponentData(const velocityComponentType& data, rapidjson::Value& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(velocityComponentType& data, rapidjson::Value& document);
 	}
 }

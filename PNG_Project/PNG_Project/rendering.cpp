@@ -279,7 +279,7 @@ namespace png {
 		entityCount = 0;
 		size_t maxEntity = 5000;
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+			if (!componentFactory.isPrefab(i) && (getSignature()& componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
 				xformObj objData;
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
@@ -744,6 +744,7 @@ namespace png {
 		// Allocate memory to hold the buffer data
 		unsigned char* data = new unsigned char[size];
 
+
 		// Copy buffer data to client memory
 		glGetNamedBufferSubData(bufferID, 0, size, data);
 
@@ -761,7 +762,7 @@ namespace png {
 		}
 		std::cout << std::endl;
 		pngDebug::output("\n", 255, 0, 255);
-
+		delete[] data;
 	}
 
 }

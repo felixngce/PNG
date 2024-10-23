@@ -20,6 +20,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 #include <string>
 #include <fstream>
+#include <sstream>
 #include <rapidjson/document.h>
 
 namespace png {

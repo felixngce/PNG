@@ -28,6 +28,13 @@ namespace png {
 
 	//Just a number representing the entity, like entityID
 	typedef std::size_t entityType;
+	//ID For prefab
+	typedef std::size_t prefabIDType;
+	//Info realated to the prefab
+	struct prefabInfoType {
+		bool isPrefab{};
+		std::string prefabName{};
+	};
 	//Signature that represent different type of entity
 	typedef std::bitset<32> signatureType;
 
@@ -42,6 +49,11 @@ namespace png {
 		entityType createEntity();
 		void destroyEntity(entityType);
 		bool validEntity(entityType);
+
+		void setPrefab(entityType, std::string);
+		void deletePrefab(entityType);
+		bool isPrefab(entityType);
+		std::string getPrefabName(entityType);
 		
 		void setSignature(entityType, componentIDType, bool);
 		bool checkSignature(entityType, componentIDType);
@@ -49,17 +61,19 @@ namespace png {
 
 		std::vector<entityType> getEntitiesWithSignature(signatureType);
 
-
 		std::size_t getEntityCount();
+		std::size_t getPrefabCount();
 
-		void serializeEntity(rapidjson::Document&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType);
-		entityType deserializeEntity(rapidjson::Document&);
+		void serializeEntityData(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, bool);
+		entityType deserializeEntityData(rapidjson::Value&);
+
 	private:
 		static const std::size_t maxEntityNumber = 5000;
 		
 		std::vector<bool> entityIDArray;
 		std::vector<signatureType> signatureArray;
+		std::vector<prefabInfoType> prefabArray;
 		std::size_t entityCount;
-		
+		std::size_t prefabCount;
 	};
 }

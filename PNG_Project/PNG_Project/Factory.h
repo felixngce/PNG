@@ -29,6 +29,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Component.h"
 
 namespace png {
+	class baseEventType;
 	class fileManagerType;
 
 	class factoryType {
@@ -42,6 +43,8 @@ namespace png {
 		
 		//init function for factory
 		void factoryInit();
+		//To process event from imgui
+		void processEvent(baseEventType);
 		//Find the avalible ID for new entity
 		entityType addEntity();
 		//Clone Entity from existing entity
@@ -61,13 +64,13 @@ namespace png {
 		componentIDType getComponentID() {
 			return componentManager.getID<T>();
 		}
-		//Get all the entity with the specific signature
-		std::vector<entityType>getEntitiesWithSignature(signatureType);
+		////Get all the entity with the specific signature
+		//std::vector<entityType>getEntitiesWithSignature(signatureType);
 
 		//Set the data/ value for the specific entity, T is the type of component. in the testing, test1Type and test2Type = T
 		template<typename T>
 		void setComponent(entityType entityID, T data) {
-			if (entityManager.validEntity(entityID)) {
+			if (entityManager.validEntity(entityID) || entityManager.isPrefab(entityID)) {
 				componentManager.setData<T>(entityID, std::move(data));
 				entityManager.setSignature(entityID, componentManager.getID<T>(), true);
 			}
@@ -76,24 +79,41 @@ namespace png {
 		//remove the component of entity, T is the type of component. In the testing, test1Type and test2Type = T
 		template<typename T>
 		void removeComponent(entityType entityID) {
-			componentManager.deleteData<T>(entityID);
+			//componentManager.deleteData<T>(entityID);
 			entityManager.setSignature(entityID, componentManager.getID<T>(), false);
 			return;
 		}
 		//Obtain component data of the entity,  T is the type of component. In the testing, test1Type and test2Type = T
 		template<typename T>
 		const T& getComponentData(entityType entityID) {
-			return componentManager.getData<T>(entityID);
+			if (entityManager.getSignature(entityID).test(static_cast<std::size_t>(componentManager.getID<T>()))) {
+				return componentManager.getData<T>(entityID);
+			}
+			throw("Accessing invalid Component");
 		}
 
-
-		void serializeEntity(entityType);
 		void serializeAllEntity();
-		entityType deserializeEntity(std::string);
-		void deserializeAllEntity();
+		void deserializeAllEntity(std::string);
 
-		void addSquareEntity();
-		
+		//Load all the template from json
+		void loadPrefab();
+		//save all the prefab to different json
+		void savePrefab();
+		//clone the prefab to active entity
+		entityType usePrefab(entityType);
+		//clone active entity to prefab
+		void addPrefab(entityType, std::string);
+		//remove prefab
+		void removePrefab(std::string);
+		//Check whether that is the prefab
+		bool isPrefab(entityType);
+		//get prefab name (temp)
+		std::string getPrefabName();
+
+		//void addSquareEntity();
+	private:
+		void serializeEntity(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, bool);
+		entityType deserializeEntity(rapidjson::Value& document);
 	private:
 		//Entity Manager hold the id of the entity and their component signature
 		entityManagerType entityManager;

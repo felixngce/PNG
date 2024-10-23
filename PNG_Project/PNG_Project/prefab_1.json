@@ -1,6 +1,6 @@
 {
-    "entity": {
-        "id": 0,
+    "prefab": {
+        "name": "prefab1",
         "signature": "00000000000000000000000000001110"
     },
     "Color Component": {
