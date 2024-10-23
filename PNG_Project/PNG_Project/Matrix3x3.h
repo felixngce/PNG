@@ -149,16 +149,6 @@ namespace png {
         friend Matrix3x3 operator*(const Matrix3x3& lhs, const Matrix3x3& rhs);
 
         
-        /**************************************************************************/
-        /*!
-            \brief
-            Prints the matrix to a string for testing purposes.
-
-            \return
-            A string representation of the matrix for debugging.
-        */
-        /**************************************************************************/
-        std::string TestMyMath();
 
         /**************************************************************************/
         /*!

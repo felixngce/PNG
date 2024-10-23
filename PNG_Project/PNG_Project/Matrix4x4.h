@@ -260,12 +260,6 @@ namespace png {
         /**************************************************************************/
         static void Mtx44Inverse(Matrix4x4* pResult, float* determinant, const Matrix4x4& pMtx);
 
-        /**************************************************************************/
-        /*!
-            \brief
-            Prints the matrix 4x4 for testing purposes.
-        */
-        /**************************************************************************/
-        std::string TestMat4x4();
+
     };
 }

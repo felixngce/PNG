@@ -84,33 +84,13 @@ namespace png {
 
 
 		/*String for ImGui*/
-		std::string initOutput = "";
 		/**********************/
 		
 		// Create an InputHandler instance with the window
 		//InputHandler inputHandler(window->ptr_window);
 		/*************/
-		/* Create object for math matrix and testing */
-
-		// matrix3x3
-		Matrix3x3 matrix3x3;
-		matrix3x3.TestMyMath();		
-		MatrixTests = matrix3x3.TestMyMath();
-
-		// matrix4x4
-		Matrix4x4 matrix4x4;
-		MatrixTests += matrix4x4.TestMat4x4();
-		//MatrixTests += matrix4x4.TestMyMath();
-
-		/* Create object for math vector2d testing */
-		Vector2DType vector2d;
-		VectorTests = vector2d.vector2dTestCases();
-
-		/* Create object for math vector3d testing */
-		Vector3DType vector3d;
-		VectorTests += vector3d.vector3dTestCases();
 		
-
+		
 		//test output is here
 		/*******Component Factory Init******/
 		componentFactory.factoryInit();

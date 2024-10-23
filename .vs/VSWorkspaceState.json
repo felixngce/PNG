@@ -1,5 +1,10 @@
 {
-  "ExpandedNodes": [],
-  "SelectedNode": "\\PNG_Project.sln",
+  "ExpandedNodes": [
+    "",
+    "\\PNG_Project",
+    "\\PNG_Project\\PNG_Project",
+    "\\PNG_Project\\PNG_Project\\ImGui"
+  ],
+  "SelectedNode": "\\PNG_Project\\PNG_Project\\ImGui\\imgui_demo.cpp",
   "PreviewInSolutionExplorer": false
 }
