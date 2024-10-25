@@ -35,12 +35,22 @@ void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should 
     ImGui::StyleColorsDark();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-    io.FontGlobalScale = 2.0f;
+    io.FontGlobalScale = 1.0f;
+    //gui::font();
+    
 
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 450");
     /*************/
+
 }
+void gui::font() {
+    ImGuiIO& io = ImGui::GetIO();
+    float fontSize = 10.0f;// *2.0f;
+    io.Fonts->AddFontFromFileTTF("../Extern/Assets/OpenSans-Bold.ttf", fontSize);
+    io.FontDefault = io.Fonts->AddFontFromFileTTF("../Extern/Assets/OpenSans-Regular.ttf", fontSize);
+}
+
 void gui::load() { //Load the ImGui //ImGui functions should only be called after this
     /******** This is called to define the start of a new frame *******/
     ImGui_ImplOpenGL3_NewFrame();

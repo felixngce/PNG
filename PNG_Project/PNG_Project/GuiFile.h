@@ -37,6 +37,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 namespace gui {
     void init(GLFWwindow* window);
     void load();
+    void font();
     void begin(const char * windowName);
     void end();
     void render();

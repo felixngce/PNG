@@ -91,7 +91,8 @@ namespace png {
 		assetsManager.init();
 		systemManager.init(componentFactory, assetsManager);
 		InputHandler::getInstance().init(window->ptr_window);
-
+		
+		
 		/*************/
 		/*gui::end();
 		gui::render();
@@ -99,7 +100,7 @@ namespace png {
 		// ImGui Initalisation For The Buttons. This should always be as late as possible
 		gui::init(window->ptr_window);
 		/**********************/
-
+		
 		
 		
 
@@ -116,14 +117,10 @@ namespace png {
 	
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
-
 		
 		gui::load();
-		gui::begin("Matrix Tests (Temporary)");
-
-		pngDebug::output(MatrixTests, 0, 0, 255);
+		gui::begin("Dockspace");
 		gui::end();
-
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
 		gui::begin("Debugging Window");
