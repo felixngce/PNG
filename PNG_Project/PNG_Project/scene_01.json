@@ -1,3 +1,50 @@
 {
-    "entities list": []
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000000000001110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": 0.5,
+                "y": 0.5
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000001110",
+                "id": 3
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 255.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -0.6872839331626892,
+                "y": -0.5
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.25,
+                    "y": 0.25
+                },
+                "Rotation": 0.0
+            }
+        }
+    ]
 }

@@ -112,22 +112,49 @@ namespace png {
 
 		return kOk;
 	}
-
+	void TestImGuiMenu() {
+		//IMGUI_DEMO_MARKER("Examples/Menu");
+		//ImGui::MenuItem("(demo menu)", NULL, false, false);
+		if (ImGui::MenuItem("New")) {}
+		if (ImGui::MenuItem("Open", "Ctrl+O")) {}
+		if (ImGui::BeginMenu("Open Recent"))
+		{
+			ImGui::MenuItem("file_1.cpp");
+			ImGui::MenuItem("file_2.inl");
+			ImGui::MenuItem("file_3.h");
+			if (ImGui::BeginMenu("More.."))
+			{
+				ImGui::MenuItem("Files");
+				ImGui::MenuItem("Assets");
+				if (ImGui::BeginMenu("Recurse.."))
+				{
+					TestImGuiMenu();
+					ImGui::EndMenu();
+				}
+				ImGui::EndMenu();
+			}
+			ImGui::EndMenu();
+		}
+		if (ImGui::MenuItem("Save", "Ctrl+S")) { }
+		if (ImGui::MenuItem("Save As..")) {}
+	}
 	void engineType::run() {
-	
+
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
-		
+
 		gui::load();
 		gui::begin("Dockspace");
 		gui::end();
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
+		
 		gui::begin("Debugging Window");
 		//Possible code to use/ Reference. 
 		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
 
-	
+		
+		
 
 		///Sample Code/ How to use pngDebug::output();
 		/* Ensure that you have debugging.h and that this call is made in between the gui::begin and gui::end */ 
@@ -192,7 +219,20 @@ namespace png {
 
 		/******** Render here *******/
 		gui::end();
+		gui::beginWMenu("Tabs");
+		if (ImGui::BeginMenuBar())
+		{
+			if (ImGui::BeginMenu("Menu"))
+			{
+				TestImGuiMenu();
+				ImGui::EndMenu();
+			}
+			ImGui::EndMenuBar();
+		}
+
+		gui::end();
 		gui::begin("Background");
+		
 		ImGui::ColorPicker3("Pick Color", bg);
 		
 		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);

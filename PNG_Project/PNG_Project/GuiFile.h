@@ -39,7 +39,8 @@ namespace gui {
     void load();
     void font();
     void styles();
-    void begin(const char * windowName);
+    void begin(const char* windowName);
+    void beginWMenu(const char* windowName);
     void end();
     void render();
     void unload();

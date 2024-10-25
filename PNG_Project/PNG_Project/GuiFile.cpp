@@ -101,6 +101,14 @@ void gui::begin(const char * windowName){ // Define the start of a window with w
     ImGui::Begin(windowName);
 
 }
+
+void gui::beginWMenu(const char* windowName) { // Define the start of a window with window title
+    /* ImGui code here -
+    To create a new window and output text
+    */
+    ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar);
+
+}
     
 void gui::end() { //Define the end of a window.
     ImGui::End();
