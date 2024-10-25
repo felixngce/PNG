@@ -194,7 +194,7 @@ namespace png {
 		gui::end();
 		gui::begin("Background");
 		ImGui::ColorPicker3("Pick Color", bg);
-
+		
 		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 		//ImGui::Checkbox("Render Background", &setBackground);
 		//ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
@@ -236,6 +236,9 @@ namespace png {
 		}
 
 		gui::end();
+		gui::begin("File Space");
+		gui::end();
+
 		gui::render();
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of ImGui code chunk*/
