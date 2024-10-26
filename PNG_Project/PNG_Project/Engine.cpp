@@ -72,7 +72,8 @@ namespace png {
 	static double totalElapsed = 0;
 
 	engineStateType engineType::init() {
-
+		/*Window init*/
+		GLHelper::init();
 
 		/*String for ImGui*/
 		/**********************/
@@ -90,11 +91,11 @@ namespace png {
 
 		//test output is here
 		/*******Component Factory Init******/
-		componentFactory.factoryInit();
+		componentFactory.init();
 		assetsManager.init();
 		systemManager.init();
 		InputHandler::getInstance().init(window->ptr_window);
-
+		gui::init(window->ptr_window);
 		/**********************/
 
 		

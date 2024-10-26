@@ -49,7 +49,7 @@ namespace png {
 	//template specialization for loadAsset function
 	template<>
 	void assetsManagerType::loadAsset<textureType>(textureType& texture, std::string fileName) {
-		GLuint textureID;
+		GLuint textureID{};
 		glGenTextures(1, &textureID);
 		glBindTexture(GL_TEXTURE_2D, textureID);
 

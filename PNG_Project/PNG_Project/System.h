@@ -29,6 +29,7 @@ namespace png {
 	
 	enum class systemIDType : std::size_t {
 		renderingSysID = 0,
+		transformationSysID,
 		physicsSysID,
 		logicSysID,
 		animationSysID
