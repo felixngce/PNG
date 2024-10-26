@@ -72,8 +72,6 @@ namespace png {
 	static double totalElapsed = 0;
 
 	engineStateType engineType::init() {
-		/*Window init*/
-		GLHelper::init();
 
 
 		/*String for ImGui*/
@@ -85,22 +83,20 @@ namespace png {
 		
 		
 		//test output is here
+		/* Create object for math vector3d testing */
+		Vector3DType vector3d;
+		VectorTests += vector3d.vector3dTestCases();
+		
+
+		//test output is here
 		/*******Component Factory Init******/
 		componentFactory.factoryInit();
-
 		assetsManager.init();
-		systemManager.init(componentFactory, assetsManager);
+		systemManager.init();
 		InputHandler::getInstance().init(window->ptr_window);
-		
-		
-		/*************/
-		/*gui::end();
-		gui::render();
-		gui::unload();*/
-		// ImGui Initalisation For The Buttons. This should always be as late as possible
-		gui::init(window->ptr_window);
+
 		/**********************/
-		
+
 		
 		
 
@@ -294,7 +290,6 @@ namespace png {
 
 		//Check for whether engine continue
 		if (glfwWindowShouldClose(window->ptr_window)) {
-			//pngDebug::output("System Shutting Down");
 			quit();
 		}
 
@@ -303,15 +298,12 @@ namespace png {
 
 	void engineType::unload() {
 
-		/* Random ImGui code chunk 2 -
-		To close the instance */
-
 		gui::unload();
-		glfwDestroyWindow(window->ptr_window);
-
-		glfwTerminate();
-
 		systemManager.terminate();
+		assetsManager.terminate();
+		componentFactory.terminate();
+		glfwDestroyWindow(window->ptr_window);
+		glfwTerminate();
 	}
 
 	void engineType::quit() {

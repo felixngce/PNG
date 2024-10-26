@@ -35,6 +35,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "InputHandler.h"
 #include "Assets.h"
 #include "Events.h"
+#include "SystemManager.h"
 
 
 
@@ -52,7 +53,7 @@ namespace png {
 
 	public:
 		
-		engineType() : running{}, window{}, componentFactory{}, systemManager{}, eventManager{componentFactory} {}
+		engineType() : running{}, window{}, componentFactory{}, systemManager{componentFactory, assetsManager}, eventManager{componentFactory} {}
 		engineStateType init();
 		void run();
 		void unload();

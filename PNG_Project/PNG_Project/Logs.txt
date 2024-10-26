@@ -42,3 +42,12 @@ Accessing invalid Component
 Accessing invalid Component
 bad allocation
 bad allocation
+No component found
+dont have the unload function for this asset type
+dont have the unload function for this asset type
+Attempt to getData to asset
+dont have the unload function for this asset type
+dont have the unload function for this asset type
+dont have the unload function for this asset type
+dont have the unload function for this asset type
+dont have the unload function for this asset type

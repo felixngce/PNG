@@ -13,7 +13,8 @@ Reproduction or disclosure of this file or its contents without the
 prior written consent of DigiPen Institute of Technology is prohibited
 */
 /*End Header
-*****************************************************************/#pragma once
+*****************************************************************/
+#pragma once
 #include <memory>
 #include <unordered_map>
 #include <vector>
@@ -21,13 +22,10 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <iostream>
 
 #include "GraphicsInclude.h"
+#include "Debug.h"
+#include "stb_image.h"
 
 namespace png {
-	enum class assetsEnumType {
-		kAssets1,
-		kAssets2
-	};
-
 	typedef std::size_t assetsIDType;
 
 	struct meshType {
@@ -43,10 +41,15 @@ namespace png {
 		GLuint fragId;
 	};
 
-
+	//Max can have 20 texture at the same 
 	struct textureType {
 		GLuint id;
 		GLuint quadVAO;
+	};
+
+	struct audioType {
+		//temp object
+		float sound;
 	};
 
 	class assetsBaseType {
@@ -54,26 +57,43 @@ namespace png {
 		virtual ~assetsBaseType() = default;
 		virtual void setID(assetsIDType) final;
 		virtual const assetsIDType& getID() final;
+		
+		virtual void unloadAllAssets() = 0;
+
 		virtual std::type_index getType() const = 0;
 	private:
-		assetsIDType assetsID;
+		assetsIDType assetsID{};
 	};
 
 	template <typename T>
 	class assetsType : public assetsBaseType {
 	public:
+		/*
+			Unload all assets in the map
+		*/
+		void unloadAllAssets() override {
+			for (auto pair = nameToAssetDataMap.begin(); pair != nameToAssetDataMap.end(); ++pair) {
+				unloadAsset(pair->second);
+			}
+		}
+
+		/*/
+			get the type index of the assets type
+		*/
 		std::type_index getType() const override {
 			return typeid(T);
 		}
-		void setData(std::string key, T&& data) {
-			nameToAssetDataMap[key] = std::move(data);
+
+		/*
+			add the asset struct into map
+			Prevent replacing asset with same name. Done at the manager 
+		*/
+		void pushAsset(std::string key, T&& asset) {
+			nameToAssetDataMap[key] = std::move(asset);
 			return;
 		}
-		void setData(std::string key, T& data) {
-			nameToAssetDataMap[key] = data;
-			return;
-		}
-		const T& getData(const std::string& key) {
+
+		T& getData(const std::string& key) {
 			if (nameToAssetDataMap.find(key) == nameToAssetDataMap.end()) {
 				throw("Attempt to getData to asset");
 			}
@@ -81,14 +101,102 @@ namespace png {
 				return nameToAssetDataMap[key];
 			}
 		}
+
+		bool haveAsset(std::string key) {
+			return nameToAssetDataMap.find(key) != nameToAssetDataMap.end();
+		}
 	private:
 		std::unordered_map<std::string, T> nameToAssetDataMap;
 	};
 
 	class assetsManagerType {
 	public:
+		/*
+			1. Create all type of assets array
+			2. Load all the assets using file manager and save it at respecive map
+		*/
 		void init();
 
+		/*
+			Get the assets type ID based the template type
+			Template Type is assetsType
+		*/
+		template<typename T>
+		const assetsIDType& getID() {
+			for (std::unique_ptr<assetsBaseType>& assetsArray : assetsTypeArray) {
+				if (assetsArray->getType() == typeid(T)) {
+					return assetsArray->getID();
+				}
+			}
+			throw("No Assets Type found");
+		}
+
+		/*
+			Get the asset based on the assets type and name of the assets
+			Template Type is assetsType
+		*/
+		template <typename T>
+		T& getAsset(std::string key) {
+			assetsIDType assetsID = this->getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			if (typedAsset == nullptr) {
+				throw("Fail d_casting for asset");
+			}
+			else {
+				return typedAsset->getData(key);
+			}
+		}
+
+		/*
+			call the function of individual asset type to add assets to the map
+			Prevent the asset with the same type and same name to replace to old asset (To avoid potential memory leak)
+			Template Type is assetsType
+		*/
+		template <typename T>
+		void addAsset(std::string key, std::string fileName) {
+			assetsIDType assetsID = getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			if (typedAsset == nullptr) {
+				throw("Fail d_casting for asset");
+			}
+			else {
+				if (!typedAsset->haveAsset(key)) {
+					T assetItem{};
+					loadAsset<T>(assetItem, fileName);
+					typedAsset->pushAsset(key, std::move(assetItem));
+				}
+			}
+		}
+
+		/*
+			for assets that create internally in the engine like mesh and shader
+			call the function of individual assset type to add assets to the map
+			Template Type is assetsType
+		*/
+		template <typename T>
+		void addAsset(std::string key, T&& assets) {
+			assetsIDType assetsID = getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			if (typedAsset == nullptr) {
+				throw("Fail d_casting for asset");
+			}
+			else {
+				typedAsset->pushAsset(key, std::move(assets));
+			}
+		}
+
+		/*
+			Unload all the assets
+		*/
+		void terminate();
+	private:
+		/*
+			Helper fucntion to create the type of the assets data array during init stage
+			Template Type is assetsType
+		*/
 		template<typename T>
 		void createAssetsType() {
 			std::unique_ptr<T> assetsPointer = std::make_unique<T>();
@@ -98,63 +206,29 @@ namespace png {
 			return;
 		}
 
+		/*
+			Default function when there is no load asset function for specific type of assets
+		*/
 		template<typename T>
-		const assetsIDType& getID() {
-			for (std::unique_ptr<assetsBaseType>& assetsArray : assetsTypeArray) {
-				if (assetsArray->getType() == typeid(T)) {
-					return assetsArray->getID();
-				}
-			}
-			throw("No component found");
+		void loadAsset(T& asset, std::string fileName) {
+			throw("No loadAsset Function for assets type");
 		}
 
-		template <typename T>
-		const T& getAsset(std::string key) {
-			assetsIDType assetsID = this->getID<T>();
-			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
-			if (typedAsset == nullptr) {
-				throw("Fail d_casting for asset");
-			}
-			else {
-				if (typedAsset->getData(key) == nullptr) {
-					throw("Fail getting data for asset");
-				}
-				else {
-					return typedAsset->getData(key);
-				}
-			}
-		}
-
-		template <typename T>
-		void addAsset(std::string key, T&& data) {
-			assetsIDType assetsID = this->getID<T>();
-			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
-			if (typedAsset == nullptr) {
-				throw("Fail d_casting for asset");
-			}
-			else {
-				typedAsset->setData(key, std::move(data));
-			}
-		}
-
-		template <typename T>
-		void addAsset(std::string key, T& data) {
-			assetsIDType assetsID = this->getID<T>();
-			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
-			if (typedAsset == nullptr) {
-				throw("Fail d_casting for asset");
-			}
-			else {
-				typedAsset->setData(key, data);
-			}
-		}
-
-		void terminate(){}
 	private:
 		std::vector<std::unique_ptr<assetsBaseType>> assetsTypeArray;
 	};
 
+	//Template type specialization for loadAsset
+	template<>
+	void assetsManagerType::loadAsset<textureType>(textureType& texture, std::string fileName);
+
+	//template specialization function to unload each type of asset
+	template <typename T>
+	void unloadAsset(T&);
+	template<>
+	void unloadAsset(textureType&);
+	template<>
+	void unloadAsset(meshType& mesh);
+	template<>
+	void unloadAsset(shaderType& shader);
 }
