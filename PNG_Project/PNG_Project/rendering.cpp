@@ -183,88 +183,88 @@ namespace png {
 
 		projection = glm::ortho(-aspectRatio, aspectRatio, -1.0f, 1.0f, -1.0f, 1.0f);
 
-		entityType selectedEntity = engineType::getSelectedEntity();
-		double dt = FPSControlType::getInstance().getElapsedTime();
+		/*entityType selectedEntity = engineType::getSelectedEntity();*/
+		//double dt = FPSControlType::getInstance().getElapsedTime();
 		std::vector<xformObj> shaderDataArr{};
 
 
 
-		//Scale selectedEntity larger
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_UP)) {
-			//InputHandler::getInstance().key
-			if (selectedEntity < componentFactory.getEntityCount()) {
-				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-				xformData.scale.x += 2.f * static_cast<float>(dt);
-				xformData.scale.y += 2.f * static_cast<float>(dt);
-				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-			}
-		}
-		//Scale selectedEntity smaller
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_DOWN)) {
-			if (selectedEntity < componentFactory.getEntityCount()) {
-				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-				xformData.scale.x -= 2.f * static_cast<float>(dt);
-				xformData.scale.y -= 2.f * static_cast<float>(dt);
-				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-			}
-		}
+		////Scale selectedEntity larger
+		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_UP)) {
+		//	//InputHandler::getInstance().key
+		//	if (selectedEntity < componentFactory.getEntityCount()) {
+		//		xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+		//		xformData.scale.x += 2.f * static_cast<float>(dt);
+		//		xformData.scale.y += 2.f * static_cast<float>(dt);
+		//		componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+		//	}
+		//}
+		////Scale selectedEntity smaller
+		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_DOWN)) {
+		//	if (selectedEntity < componentFactory.getEntityCount()) {
+		//		xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+		//		xformData.scale.x -= 2.f * static_cast<float>(dt);
+		//		xformData.scale.y -= 2.f * static_cast<float>(dt);
+		//		componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+		//	}
+		//}
 
-		//Rotate selectedEntity clockwise
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_LEFT)) {
-			if (selectedEntity < componentFactory.getEntityCount()) {
-				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-				xformData.rotation += M_PI_2D * static_cast<float>(dt);
-				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-			}
-		}
-		//Rotate selectedEntity counter-clockwise
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_RIGHT)) {
-			if (selectedEntity < componentFactory.getEntityCount()) {
-				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-				xformData.rotation -= M_PI_2D * static_cast<float>(dt);
-				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-			}
-		}
-		//Scale selectedEntity larger
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_W)) {
-			//InputHandler::getInstance().key
-			if (selectedEntity < componentFactory.getEntityCount()) {
-				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-				//posData.pos.x += 1.f * static_cast<float>(dt);
-				posData.pos.y += 3.f * static_cast<float>(dt);
-				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-			}
-		}
-		//Scale selectedEntity larger
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_S)) {
-			//InputHandler::getInstance().key
-			if (selectedEntity < componentFactory.getEntityCount()) {
-				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-				//posData.pos.x += 1.f * static_cast<float>(dt);
-				posData.pos.y -= 3.f * static_cast<float>(dt);
-				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-			}
-		}
-		//Scale selectedEntity larger
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_A)) {
-			//InputHandler::getInstance().key
-			if (selectedEntity < componentFactory.getEntityCount()) {
-				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-				posData.pos.x -= 3.f * static_cast<float>(dt);
-				//posData.pos.y += 1.f * static_cast<float>(dt);
-				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-			}
-		}
-		//Scale selectedEntity larger
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_D)) {
-			//InputHandler::getInstance().key
-			if (selectedEntity < componentFactory.getEntityCount()) {
-				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-				posData.pos.x += 3.f * static_cast<float>(dt);
-				//posData.pos.y += 1.f * static_cast<float>(dt);
-				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-			}
-		}
+		////Rotate selectedEntity clockwise
+		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_LEFT)) {
+		//	if (selectedEntity < componentFactory.getEntityCount()) {
+		//		xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+		//		xformData.rotation += M_PI_2D * static_cast<float>(dt);
+		//		componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+		//	}
+		//}
+		////Rotate selectedEntity counter-clockwise
+		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_RIGHT)) {
+		//	if (selectedEntity < componentFactory.getEntityCount()) {
+		//		xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+		//		xformData.rotation -= M_PI_2D * static_cast<float>(dt);
+		//		componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+		//	}
+		//}
+		////Scale selectedEntity larger
+		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_W)) {
+		//	//InputHandler::getInstance().key
+		//	if (selectedEntity < componentFactory.getEntityCount()) {
+		//		positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+		//		//posData.pos.x += 1.f * static_cast<float>(dt);
+		//		posData.pos.y += 3.f * static_cast<float>(dt);
+		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+		//	}
+		//}
+		////Scale selectedEntity larger
+		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_S)) {
+		//	//InputHandler::getInstance().key
+		//	if (selectedEntity < componentFactory.getEntityCount()) {
+		//		positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+		//		//posData.pos.x += 1.f * static_cast<float>(dt);
+		//		posData.pos.y -= 3.f * static_cast<float>(dt);
+		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+		//	}
+		//}
+		////Scale selectedEntity larger
+		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_A)) {
+		//	//InputHandler::getInstance().key
+		//	if (selectedEntity < componentFactory.getEntityCount()) {
+		//		positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+		//		posData.pos.x -= 3.f * static_cast<float>(dt);
+		//		//posData.pos.y += 1.f * static_cast<float>(dt);
+		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+		//	}
+		//}
+		////Scale selectedEntity larger
+		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_D)) {
+		//	//InputHandler::getInstance().key
+		//	if (selectedEntity < componentFactory.getEntityCount()) {
+		//		positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+		//		posData.pos.x += 3.f * static_cast<float>(dt);
+		//		//posData.pos.y += 1.f * static_cast<float>(dt);
+		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+		//	}
+		//}
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_B)) {
 			spawn2500Entities();
 			InputHandler::getInstance(). setKeyPressed(GLFW_KEY_B, false);

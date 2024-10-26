@@ -72,37 +72,19 @@ namespace png {
 	static double totalElapsed = 0;
 
 	engineStateType engineType::init() {
-		/*Window init*/
-		GLHelper::init();
+		////test output is here
+		///* Create object for math vector3d testing */
+		//Vector3DType vector3d;
+		//VectorTests += vector3d.vector3dTestCases();
 
-		/*String for ImGui*/
-		/**********************/
-		
-		// Create an InputHandler instance with the window
-		//InputHandler inputHandler(window->ptr_window);
-		/*************/
-		
-		
-		//test output is here
-		/* Create object for math vector3d testing */
-		Vector3DType vector3d;
-		VectorTests += vector3d.vector3dTestCases();
-		
-
-		//test output is here
-		/*******Component Factory Init******/
+		/****Engine component Init****/
+		window->init();
 		componentFactory.init();
 		assetsManager.init();
 		systemManager.init();
 		InputHandler::getInstance().init(window->ptr_window);
 		gui::init(window->ptr_window);
-		/**********************/
-
-		
-		
-
-		// Create an InputHandler instance with the window
-		//InputHandler inputHandler(window->ptr_window);
+		/*****************************/
 
 		running = true;
 		/*************/
@@ -298,13 +280,12 @@ namespace png {
 	}
 
 	void engineType::unload() {
-
 		gui::unload();
 		systemManager.terminate();
 		assetsManager.terminate();
 		componentFactory.terminate();
 		glfwDestroyWindow(window->ptr_window);
-		glfwTerminate();
+		window->cleanup();
 	}
 
 	void engineType::quit() {
