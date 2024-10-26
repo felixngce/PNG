@@ -1,5 +1,6 @@
 #pragma once
 #include "rendering.h"
+#include "Transformation.h"
 #include "Factory.h"
 #include "Assets.h"
 
@@ -17,5 +18,6 @@ namespace png {
 
 	private:
 		renderingSystemType renderingSystem;
+		transformationSystemType transformationSystem;
 	};
 }
