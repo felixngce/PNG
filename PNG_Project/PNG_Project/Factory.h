@@ -42,7 +42,12 @@ namespace png {
 		}
 		
 		//init function for factory
-		void factoryInit();
+		void init();
+		/*
+			terminate function for component factory
+			Serialize the current scene
+		*/
+		void terminate();
 		//To process event from imgui
 		void processEvent(baseEventType);
 		//Find the avalible ID for new entity
@@ -79,7 +84,6 @@ namespace png {
 		//remove the component of entity, T is the type of component. In the testing, test1Type and test2Type = T
 		template<typename T>
 		void removeComponent(entityType entityID) {
-			//componentManager.deleteData<T>(entityID);
 			entityManager.setSignature(entityID, componentManager.getID<T>(), false);
 			return;
 		}

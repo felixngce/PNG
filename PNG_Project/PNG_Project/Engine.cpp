@@ -72,59 +72,42 @@ namespace png {
 	static double totalElapsed = 0;
 
 	engineStateType engineType::init() {
-		/*Window init*/
-		GLHelper::init();
 
 
 		/*String for ImGui*/
 		std::string initOutput = "";
-		/**********************/
-		
-		// Create an InputHandler instance with the window
-		//InputHandler inputHandler(window->ptr_window);
-		/*************/
-		/* Create object for math matrix and testing */
 
-		// matrix3x3
-		Matrix3x3 matrix3x3;
-		matrix3x3.TestMyMath();		
-		MatrixTests = matrix3x3.TestMyMath();
+		///* Create object for math matrix and testing */
 
-		// matrix4x4
-		Matrix4x4 matrix4x4;
-		MatrixTests += matrix4x4.TestMat4x4();
-		//MatrixTests += matrix4x4.TestMyMath();
+		//// matrix3x3
+		//Matrix3x3 matrix3x3;
+		//matrix3x3.TestMyMath();		
+		//MatrixTests = matrix3x3.TestMyMath();
 
-		/* Create object for math vector2d testing */
-		Vector2DType vector2d;
-		VectorTests = vector2d.vector2dTestCases();
+		//// matrix4x4
+		//Matrix4x4 matrix4x4;
+		//MatrixTests += matrix4x4.TestMat4x4();
+		////MatrixTests += matrix4x4.TestMyMath();
 
-		/* Create object for math vector3d testing */
-		Vector3DType vector3d;
-		VectorTests += vector3d.vector3dTestCases();
+		///* Create object for math vector2d testing */
+		//Vector2DType vector2d;
+		//VectorTests = vector2d.vector2dTestCases();
+
+		///* Create object for math vector3d testing */
+		//Vector3DType vector3d;
+		//VectorTests += vector3d.vector3dTestCases();
 		
 
-		//test output is here
-		/*******Component Factory Init******/
-		componentFactory.factoryInit();
-
+		/*******Engine Component Init******/
+		/*Window init*/
+		GLHelper::init();
+		componentFactory.init();
 		assetsManager.init();
-		systemManager.init(componentFactory, assetsManager);
+		systemManager.init();
 		InputHandler::getInstance().init(window->ptr_window);
-
-		/*************/
-		/*gui::end();
-		gui::render();
-		gui::unload();*/
 		// ImGui Initalisation For The Buttons. This should always be as late as possible
 		gui::init(window->ptr_window);
 		/**********************/
-
-		
-		
-
-		// Create an InputHandler instance with the window
-		//InputHandler inputHandler(window->ptr_window);
 
 		running = true;
 		/*************/
@@ -274,7 +257,6 @@ namespace png {
 
 		//Check for whether engine continue
 		if (glfwWindowShouldClose(window->ptr_window)) {
-			//pngDebug::output("System Shutting Down");
 			quit();
 		}
 
@@ -283,15 +265,12 @@ namespace png {
 
 	void engineType::unload() {
 
-		/* Random ImGui code chunk 2 -
-		To close the instance */
-
 		gui::unload();
-		glfwDestroyWindow(window->ptr_window);
-
-		glfwTerminate();
-
 		systemManager.terminate();
+		assetsManager.terminate();
+		componentFactory.terminate();
+		glfwDestroyWindow(window->ptr_window);
+		glfwTerminate();
 	}
 
 	void engineType::quit() {

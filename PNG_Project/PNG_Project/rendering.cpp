@@ -24,17 +24,17 @@
 	- checkProgramLinking(): Checks and logs errors during the linking of shader programs.
 	- printBufferRawData(): Prints the raw buffer data as bits for debugging purposes.
 ************************************************************************/
-#include "Rendering.h"
-
-#include "Vector2D.h"
-
-#include "Debug.h"
-
-#include "InputHandler.h"
-
 #include <array>         // For std::array
 
+#include "Rendering.h"
+#include "Engine.h"
+#include "Vector2D.h"
+#include "System.h"
+#include "Debug.h"
 #include "Maths.h"
+#include "InputHandler.h"
+#include "Assets.h"
+
 
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
 #include "stb_image.h"
@@ -43,15 +43,6 @@
 #include "gtc/matrix_transform.hpp"
 #include "gtc/type_ptr.hpp"
 namespace png {
-	renderingSystemType::renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager) : engineSystemType{ factoryRf, assetsManager }
-		, colShader{}, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, texShader{}, texture{}, projection{} {
-		//set the signature
-		//setSignature(componentIDType::kTexture);
-		setSignature(componentIDType::kColor);
-		setSignature(componentIDType::kPosition);
-		setSignature(componentIDType::kXForm);
-
-	}
 	void checkOpenGLError(const char* stmt, const char* fname, int line) {
 		GLenum err = glGetError();
 		if (err != GL_NO_ERROR) {
@@ -73,38 +64,44 @@ namespace png {
 
 
 
-	GLuint renderingSystemType::loadTexture(const std::string& filename) {
-		GLuint textureID;
-		glGenTextures(1, &textureID);
-		glBindTexture(GL_TEXTURE_2D, textureID);
+	//GLuint renderingSystemType::loadTexture(const std::string& filename) {
+	//	GLuint textureID;
+	//	glGenTextures(1, &textureID);
+	//	glBindTexture(GL_TEXTURE_2D, textureID);
 
-		int width, height, nrChannels;
-		stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
-		
-		unsigned char* data = stbi_load(filename.c_str(), &width, &height, &nrChannels, 0);
-		if (data) {
-			GLenum format = (nrChannels == 3) ? GL_RGB : GL_RGBA;
-			glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
-			glGenerateMipmap(GL_TEXTURE_2D);
+	//	int width, height, nrChannels;
+	//	stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
+	//	
+	//	unsigned char* data = stbi_load(filename.c_str(), &width, &height, &nrChannels, 0);
+	//	if (data) {
+	//		GLenum format = (nrChannels == 3) ? GL_RGB : GL_RGBA;
+	//		glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+	//		glGenerateMipmap(GL_TEXTURE_2D);
 
-			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-		}
-		else {
-			//std::cerr << "Failed to load texture: " << filename << std::endl;
-			pngDebug::output("Failed to load texture");
-			pngDebug::output(filename, true);
-			glDeleteTextures(1, &textureID);
-			textureID = 0;
-		}
+	//		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	//		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+	//		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+	//		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	//	}
+	//	else {
+	//		//std::cerr << "Failed to load texture: " << filename << std::endl;
+	//		pngDebug::output("Failed to load texture");
+	//		pngDebug::output(filename, true);
+	//		glDeleteTextures(1, &textureID);
+	//		textureID = 0;
+	//	}
 
-		stbi_image_free(data);  // Free the loaded image
-		return textureID;
-	}
+	//	stbi_image_free(data);  // Free the loaded image
+	//	return textureID;
+	//}
 
 	void renderingSystemType::init() {
+		//set the signature
+		//setSignature(componentIDType::kTexture);
+		setSignature(componentIDType::kColor);
+		setSignature(componentIDType::kPosition);
+		setSignature(componentIDType::kXForm);
+		
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
 		GLint w = GLHelper::width, h = GLHelper::height;
@@ -132,8 +129,8 @@ namespace png {
 			pngDebug::output("OpenGL error when rendering");
 		}
 		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, shaderDataBuffer);
-		std::string bgTexture = "../Extern/Assets/Libra_Logo_00000.png";
-		texture.id = loadTexture(bgTexture);
+
+		textureType& texture = assetsManager.getAsset<textureType>("bg_texture");
 
 		// Set up background texture buffer
 		float quadVertices[] = {
@@ -277,7 +274,7 @@ namespace png {
 
 		//System gets each entity's data based on matching signature
 		entityCount = 0;
-		size_t maxEntity = 5000;
+		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
 			if (!componentFactory.isPrefab(i) && (getSignature()& componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
@@ -320,6 +317,8 @@ namespace png {
 	void renderingSystemType::render() {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		
+		//temp
+		textureType& texture = assetsManager.getAsset<textureType>("bg_texture");
 
 		// Render the fullscreen quad
 		glBindVertexArray(texture.quadVAO);
@@ -711,6 +710,10 @@ namespace png {
 	void renderingSystemType::terminate() {
 		//Terminate the rendering system
 				// Clean up shader.
+
+		//temp
+		textureType& texture = assetsManager.getAsset<textureType>("bg_texture");
+
 		{
 			glUseProgram(0);
 			glDeleteProgram(colShader.id);

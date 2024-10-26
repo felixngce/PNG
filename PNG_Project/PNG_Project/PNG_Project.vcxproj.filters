@@ -61,8 +61,9 @@
     </ClCompile>
     <ClCompile Include="Matrix4x4.cpp" />
     <ClCompile Include="Rendering.cpp" />
-    <ClCompile Include="System.cpp" />
     <ClCompile Include="Events.cpp" />
+    <ClCompile Include="System.cpp" />
+    <ClCompile Include="SystemManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -75,9 +76,6 @@
       <Filter>Engine</Filter>
     </ClInclude>
     <ClInclude Include="Factory.h">
-      <Filter>Engine</Filter>
-    </ClInclude>
-    <ClInclude Include="System.h">
       <Filter>Engine</Filter>
     </ClInclude>
     <ClInclude Include="Debug.h">
@@ -161,8 +159,10 @@
       <Filter>Maths</Filter>
     </ClInclude>
     <ClInclude Include="Matrix4x4.h" />
-    <ClInclude Include="Rendering.h" />
     <ClInclude Include="stb_image.h" />
+    <ClInclude Include="rendering.h" />
+    <ClInclude Include="System.h" />
+    <ClInclude Include="SystemManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
