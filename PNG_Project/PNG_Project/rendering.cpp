@@ -106,6 +106,8 @@ namespace png {
 		glClearColor(0.0, 0.0, 0.0, 0.0);
 		GLint w = GLHelper::width, h = GLHelper::height;
 
+		setupFrameBuffer();
+
 		glViewport(0, 0, w, h);
 		createDebuggingLinesMesh();
 		setupShader();
@@ -172,9 +174,33 @@ namespace png {
 
 	}
 
+	void renderingSystemType::setupFrameBuffer() {
+		glGenFramebuffers(1, &frameBuffer);
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
+		// Create a texture to attach to the framebuffer
+		glGenTextures(1, &frameBufferTexture);
+		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
+		GLint w = GLHelper::width, h = GLHelper::height;
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, w, h, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		// Attach the texture to the framebuffer
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
+		engineType::setTextureID(frameBufferTexture);
+
+		// Check for completeness
+		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+			// Handle error
+		}
+
+		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
+	}
 
 	void renderingSystemType::update() {
+
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
+
 		GLint w = GLHelper::width, h = GLHelper::height;
 		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
 
@@ -310,7 +336,7 @@ namespace png {
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
 		render();
-
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	}
 
 	
@@ -390,6 +416,9 @@ namespace png {
 			}
 
 		}
+
+		engineType::setTextureID(frameBufferTexture);
+
 		glUseProgram(0);
 		glBindVertexArray(0);
 	}
@@ -725,6 +754,9 @@ namespace png {
 			glDetachShader(texture.id, texShader.fragId);
 			glDeleteShader(texShader.vertId);
 			glDeleteShader(texShader.fragId);
+
+			// Detach and delete frame buffer
+			
 		}
 
 		glBindVertexArray(0);

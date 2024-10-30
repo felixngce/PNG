@@ -161,7 +161,7 @@
     </ClInclude>
     <ClInclude Include="Matrix4x4.h" />
     <ClInclude Include="stb_image.h" />
-    <ClInclude Include="rendering.h" />
+    <ClInclude Include="Rendering.h" />
     <ClInclude Include="System.h" />
     <ClInclude Include="SystemManager.h" />
     <ClInclude Include="Transformation.h" />

@@ -58,6 +58,7 @@ namespace png {
 	float bg[3];
 	bool engineType::setBackground = false;
 	bool engineType::setDrawDebug = false;
+	GLuint engineType::gameTextureID{};
 	entityType engineType::selectedEntity = SIZE_MAX;
 
 	//Temp For M1
@@ -119,11 +120,18 @@ namespace png {
 	}
 	void engineType::run() {
 
+		glfwMakeContextCurrent(window->ptr_window);
+
+
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
 
 		gui::load();
 		gui::begin("Dockspace");
+		ImVec2 availableSize = ImGui::GetContentRegionAvail();
+
+		ImTextureID texID = (void*)(intptr_t)gameTextureID;
+		ImGui::Image(texID, availableSize);
 		gui::end();
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window

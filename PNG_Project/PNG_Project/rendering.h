@@ -45,7 +45,7 @@ namespace png {
 
 		};
 		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf }
-			, colShader{}, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, texShader{}, projection{}{}
+			, colShader{}, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, texShader{}, projection{}, frameBuffer{}, frameBufferTexture{} {}
 		void init() override;
 		void update() override;
 		void terminate() override;
@@ -57,7 +57,10 @@ namespace png {
 		void createDebuggingLinesMesh();
 		void setupShader();
 		void cleanup();
+		void setupFrameBuffer();
 	private:
+		GLuint frameBuffer;
+		GLuint frameBufferTexture;
 		meshType squareMesh;
 		meshType debugSquareMesh;
 		shaderType colShader;

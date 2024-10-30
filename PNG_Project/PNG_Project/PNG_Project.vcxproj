@@ -148,7 +148,7 @@
     <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="Matrix4x4.h" />
     <ClInclude Include="Physics.h" />
-    <ClInclude Include="rendering.h" />
+    <ClInclude Include="Rendering.h" />
     <ClInclude Include="Serialization.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="stb_image.h" />
