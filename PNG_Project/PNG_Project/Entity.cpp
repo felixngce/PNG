@@ -33,10 +33,10 @@ namespace png {
 	std::string str = {};
 	pngDebug::EntityDetails& ent = pngDebug::EntityDetails::getOutput();
 
-	entityManagerType::entityManagerType() : entityIDArray{}, signatureArray{}, prefabArray{}, prefabCount{}, entityCount{} {
+	entityManagerType::entityManagerType() : entityIDArray{}, signatureArray{}, prefabArray{}, entityCount{} {
 		entityIDArray.resize(maxEntityNumber);
 		signatureArray.resize(maxEntityNumber);
-		prefabArray.resize(maxEntityNumber);
+		//prefabArray.resize(maxEntityNumber);
 	}
 
 	std::size_t entityManagerType::getMaxEntity() {
@@ -72,26 +72,34 @@ namespace png {
 	}
 
 	void entityManagerType::setPrefab(entityType entityID, std::string prefabName) {
-		prefabArray[entityID].isPrefab = true;
-		prefabArray[entityID].prefabName = prefabName;
-		++prefabCount;
+		/*prefabArray[entityID].isPrefab = true;
+		prefabArray[entityID].prefabName = prefabName;*/
+		//++prefabCount;
+		prefabInfoType newPrefabInfo{ true, prefabName, entityID };
+		prefabArray.emplace_back(std::move(newPrefabInfo));
 		entityIDArray[entityID] = false;
 		--entityCount;
 		return;
 	}
 
-	void entityManagerType::deletePrefab(entityType entityID) {
-		prefabArray[entityID].isPrefab = false;
+	void entityManagerType::deletePrefab(prefabIDType prefabID) {
+		/*prefabArray[entityID].isPrefab = false;
 		prefabArray[entityID].prefabName = "";
-		--prefabCount;
+		--prefabCount;*/
+		prefabArray.erase(prefabArray.begin() + prefabID);
 	}
 
 	bool entityManagerType::isPrefab(entityType entityID) {
-		return prefabArray[entityID].isPrefab;
+		for (std::size_t i{}; i < getPrefabCount(); ++i) {
+			if (prefabArray[i].entityID == entityID) {
+				return true;
+			}
+		}
+		return false;
 	}
 
-	std::string entityManagerType::getPrefabName(entityType entityID) {
-		return prefabArray[entityID].prefabName;
+	std::string entityManagerType::getPrefabName(prefabIDType prefabID) {
+		return prefabArray[prefabID].prefabName;
 	}
 
 	void entityManagerType::setSignature(entityType entityID, componentIDType componentID, bool valid) {
@@ -150,7 +158,12 @@ namespace png {
 	}
 
 	std::size_t entityManagerType::getPrefabCount() {
-		return prefabCount;
+		//return prefabCount;
+		return prefabArray.size();
+	}
+
+	const std::vector<prefabInfoType>& entityManagerType::getPrefabArray() {
+		return prefabArray;
 	}
 
 	void entityManagerType::serializeEntityData(rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID, bool isPrefab) {

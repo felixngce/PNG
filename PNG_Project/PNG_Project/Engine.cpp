@@ -256,6 +256,13 @@ namespace png {
 		if (ImGui::Button("DeSerialize Game Object")) {
 			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
 		}
+		/////Test usage to get prefab name or ID///////
+		if (ImGui::Button("test print prefab name")) {
+			const std::vector<prefabInfoType>& prefabArrayRf = componentFactory.getPrefabArray();
+			for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
+				std::string name = prefabArrayRf[i].prefabName;
+			}
+		}
 
 		static int currItemIndex = -1;
 		std::string objectName = "GameObject";

@@ -100,15 +100,19 @@ namespace png {
 		//save all the prefab to different json
 		void savePrefab();
 		//clone the prefab to active entity
-		entityType usePrefab(entityType);
+		entityType usePrefab(prefabIDType);
 		//clone active entity to prefab
 		void addPrefab(entityType, std::string);
 		//remove prefab
-		void removePrefab(std::string);
+		void removePrefab(prefabIDType);
 		//Check whether that is the prefab
 		bool isPrefab(entityType);
-		//get prefab name (temp)
-		std::string getPrefabName();
+		////get prefab name (temp)
+		//std::string getPrefabName(entityType);
+		//get the number of prefab
+		std::size_t getPrefabCount();
+		//Get the prefab array
+		const std::vector<prefabInfoType>& getPrefabArray();
 
 		//void addSquareEntity();
 	private:

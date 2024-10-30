@@ -34,6 +34,7 @@ namespace png {
 	struct prefabInfoType {
 		bool isPrefab{};
 		std::string prefabName{};
+		entityType entityID;
 	};
 	//Signature that represent different type of entity
 	typedef std::bitset<32> signatureType;
@@ -63,6 +64,7 @@ namespace png {
 
 		std::size_t getEntityCount();
 		std::size_t getPrefabCount();
+		const std::vector<prefabInfoType>& getPrefabArray();
 
 		void serializeEntityData(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, bool);
 		entityType deserializeEntityData(rapidjson::Value&);
@@ -74,6 +76,6 @@ namespace png {
 		std::vector<signatureType> signatureArray;
 		std::vector<prefabInfoType> prefabArray;
 		std::size_t entityCount;
-		std::size_t prefabCount;
+		//std::size_t prefabCount;
 	};
 }
