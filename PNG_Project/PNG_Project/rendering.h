@@ -27,12 +27,12 @@
 #pragma once
 
 #include "GraphicsInclude.h"
-#include "Engine.h"
+#include "Factory.h"
 #include "Assets.h"
 #include "System.h"
 
 namespace png {
-	class renderingSystemType : public engineSystemType {
+	class renderingSystemType : public baseSystemType {
 
 
 	public:
@@ -44,14 +44,15 @@ namespace png {
 
 
 		};
-		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManager);
+		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf }
+			, colShader{}, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, texShader{}, projection{}{}
 		void init() override;
 		void update() override;
 		void terminate() override;
 		void render();
 		void spawn2500Entities();
 		void toRenderBackground(bool toRender) { renderBackground = toRender; }
-		GLuint loadTexture(const std::string& filename);
+		//GLuint loadTexture(const std::string& filename);
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
 		void setupShader();
@@ -61,7 +62,7 @@ namespace png {
 		meshType debugSquareMesh;
 		shaderType colShader;
 		shaderType texShader;
-		textureType texture;
+		//textureType texture;
 		size_t entityCount;
 
 		glm::mat4 projection;
@@ -70,8 +71,9 @@ namespace png {
 		GLuint shaderDataBuffer = 0;
 
 		bool renderBackground = false;
-
-
+	protected:
+		factoryType& componentFactory;
+		assetsManagerType& assetsManager;
 	};
 
 

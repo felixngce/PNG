@@ -27,7 +27,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Events.h"
 
 namespace png {
-	void factoryType::factoryInit() {
+	void factoryType::init() {
 		createComponent<componentDataType<colorComponentType>>(componentIDType::kColor);
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
@@ -35,12 +35,16 @@ namespace png {
 
 		loadPrefab();
 
+		deserializeAllEntity("./scene_01.json");
+
 		return;
 	}
 
+	void factoryType::terminate() {
+		serializeAllEntity();
+	}
+
 	void factoryType::processEvent(baseEventType event) {
-		
-		
 		switch (event.getType())
 		{
 		case eventType::kAddObjectType: {
