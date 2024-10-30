@@ -192,7 +192,7 @@ namespace png {
 	void factoryType::savePrefab() {
 		std::string fullPrefabList{};
 
-		std::size_t currentPrefabCount{};
+		/*std::size_t currentPrefabCount{};
 		for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
 			if (currentPrefabCount == entityManager.getPrefabCount()) {
 				break;
@@ -206,37 +206,53 @@ namespace png {
 				fileManagerType::getInstance().writeJSON(fullFileName, document);
 				fullPrefabList += fullFileName + "\n";
 			}
+		}*/
+		const std::vector<prefabInfoType>& prefabArrayRf = getPrefabArray();
+		for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
+			std::string fullFileName = "./" + getPrefabName(i) + ".json";
+			rapidjson::Document document{};
+			document.SetObject();
+			rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+			serializeEntity(document, allocator, prefabArrayRf[i].entityID, true);
+			fileManagerType::getInstance().writeJSON(fullFileName, document);
+			fullPrefabList += fullFileName + "\n";
 		}
+		
 
 		fileManagerType::getInstance().writeFile("./PrefabList.txt", fullPrefabList);
 	}
 
-	entityType factoryType::usePrefab(entityType prefabEntityID) {
-		entityType entityID = cloneEntity(prefabEntityID);
+	entityType factoryType::usePrefab(prefabIDType prefabID) {
+		entityType entityID = cloneEntity(getPrefabArray()[prefabID].entityID);
 		return entityID;
 	}
 
 	void factoryType::addPrefab(entityType entityID, std::string prefabName) {
-		entityType prefabID(cloneEntity(entityID));
-		entityManager.setPrefab(prefabID, prefabName);
+		entityType prefabEntityID(cloneEntity(entityID));
+		entityManager.setPrefab(prefabEntityID, prefabName);
 		return;
 	}
 
-	void factoryType::removePrefab(std::string prefabName) {
-		for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
+	void factoryType::removePrefab(prefabIDType prefabID) {
+		/*for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
 			if (entityManager.isPrefab(i) && entityManager.getPrefabName(i) == prefabName) {
 				entityManager.deletePrefab(i);
 				break;
 			}
-		}
+		}*/
+		entityManager.deletePrefab(prefabID);
 	}
 
 	bool factoryType::isPrefab(entityType entityID) {
 		return entityManager.isPrefab(entityID);
 	}
 
-	std::string factoryType::getPrefabName() {
-		return entityManager.getPrefabName(0);
+	std::string factoryType::getPrefabName(prefabIDType prefabID) {
+		return entityManager.getPrefabName(prefabID);
+	}
+
+	const std::vector<prefabInfoType>& factoryType::getPrefabArray() {
+		return entityManager.getPrefabArray();
 	}
 
 

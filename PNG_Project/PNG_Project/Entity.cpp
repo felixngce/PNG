@@ -33,10 +33,10 @@ namespace png {
 	std::string str = {};
 	pngDebug::EntityDetails& ent = pngDebug::EntityDetails::getOutput();
 
-	entityManagerType::entityManagerType() : entityIDArray{}, signatureArray{}, prefabArray{}, prefabCount{}, entityCount{} {
+	entityManagerType::entityManagerType() : entityIDArray{}, signatureArray{}, prefabArray{}, entityCount{} {
 		entityIDArray.resize(maxEntityNumber);
 		signatureArray.resize(maxEntityNumber);
-		prefabArray.resize(maxEntityNumber);
+		//prefabArray.resize(maxEntityNumber);
 	}
 
 	std::size_t entityManagerType::getMaxEntity() {
@@ -49,9 +49,9 @@ namespace png {
 
 	entityType entityManagerType::createEntity() {
 		for (std::size_t i{}; i < maxEntityNumber; ++i) {
-			if (!entityIDArray[i] && !isPrefab(i)) {
+			if (entityIDArray[i] == entityStatus::kInactive) {
 				++entityCount;
-				entityIDArray[i] = true;
+				entityIDArray[i] = entityStatus::kIsActive;
 				return i;
 			}
 		}
@@ -59,8 +59,8 @@ namespace png {
 	}
 
 	void entityManagerType::destroyEntity(entityType entityID) {
-		if (entityIDArray[entityID] == true) {
-			entityIDArray[entityID] = false;
+		if (entityIDArray[entityID] == entityStatus::kIsActive) {
+			entityIDArray[entityID] = entityStatus::kInactive;
 			signatureArray[entityID].reset();
 			--entityCount;
 		}
@@ -68,34 +68,39 @@ namespace png {
 	}
 
 	bool entityManagerType::validEntity(entityType entityID) {
-		return entityIDArray[entityID];
+		return entityIDArray[entityID] == entityStatus::kIsActive;
 	}
 
 	void entityManagerType::setPrefab(entityType entityID, std::string prefabName) {
-		prefabArray[entityID].isPrefab = true;
+		/*prefabArray[entityID].isPrefab = true;
 		prefabArray[entityID].prefabName = prefabName;
-		++prefabCount;
-		entityIDArray[entityID] = false;
+		++prefabCount;*/
+		prefabInfoType newPrefab{ prefabName, entityID };
+		prefabArray.push_back(std::move(newPrefab));
+		entityIDArray[entityID] = entityStatus::kIsPrefab;
 		--entityCount;
 		return;
 	}
 
-	void entityManagerType::deletePrefab(entityType entityID) {
-		prefabArray[entityID].isPrefab = false;
+	void entityManagerType::deletePrefab(prefabIDType prefabID) {
+		/*prefabArray[entityID].isPrefab = false;
 		prefabArray[entityID].prefabName = "";
-		--prefabCount;
+		--prefabCount;*/
+		entityIDArray[prefabArray[prefabID].entityID] = entityStatus::kInactive;
+		prefabArray.erase(prefabArray.begin() + prefabID);
+
 	}
 
 	bool entityManagerType::isPrefab(entityType entityID) {
-		return prefabArray[entityID].isPrefab;
+		return entityIDArray[entityID] == entityStatus::kIsPrefab;
 	}
 
-	std::string entityManagerType::getPrefabName(entityType entityID) {
-		return prefabArray[entityID].prefabName;
+	std::string entityManagerType::getPrefabName(prefabIDType prefabID) {
+		return prefabArray[prefabID].prefabName;
 	}
 
 	void entityManagerType::setSignature(entityType entityID, componentIDType componentID, bool valid) {
-		if (!entityIDArray[entityID]) {
+		if (entityIDArray[entityID] == entityStatus::kInactive) {
 			//std::cerr << "Attempt to set signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
 			//pngDebug::output("Attempt to set signature for invalid entity: Entity %d. Function: __FUNCSIG__", entityID);
 			ent.addOutput("Attempt to set signature for invalid entity: Entity ");
@@ -116,7 +121,7 @@ namespace png {
 	}
 
 	bool entityManagerType::checkSignature(entityType entityID, componentIDType componentID) {
-		if (!entityIDArray[entityID] && !isPrefab(entityID)) {
+		if (entityIDArray[entityID] == entityStatus::kInactive) {
 			//std::cerr << "Attempt to check signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
 //			pngDebug::output(entityID, "Attempt to set signature for invalid entity: %d Function: __FUNCSIG__");
 			ent.addOutput("Attempt to set signature for invalid entity: Entity ");
@@ -135,7 +140,7 @@ namespace png {
 		return signatureArray[entityID];
 	}
 
-	std::vector<entityType> entityManagerType::getEntitiesWithSignature(signatureType sig) {
+	/*std::vector<entityType> entityManagerType::getEntitiesWithSignature(signatureType sig) {
 		std::vector<entityType> entityVec{};
 		for (std::size_t i{}; i < getMaxEntity(); ++i) {
 			if ((signatureArray[i] & sig) == sig) {
@@ -143,14 +148,18 @@ namespace png {
 			}
 		}
 		return entityVec;
-	}
+	}*/
 
 	std::size_t entityManagerType::getEntityCount() {
 		return entityCount;
 	}
 
 	std::size_t entityManagerType::getPrefabCount() {
-		return prefabCount;
+		return prefabArray.size();
+	}
+
+	const std::vector<prefabInfoType>& entityManagerType::getPrefabArray() {
+		return prefabArray;
 	}
 
 	void entityManagerType::serializeEntityData(rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID, bool isPrefab) {
@@ -162,7 +171,14 @@ namespace png {
 		item.AddMember("signature", signatureValue, allocator);
 		
 		if (isPrefab) {
-			std::string prefabName = getPrefabName(entityID);
+			prefabIDType prefabID{};
+			for (std::size_t i{}; i < prefabArray.size(); ++i) {
+				if (prefabArray[i].entityID == entityID) {
+					prefabID = i;
+					break;
+				}
+			}
+			std::string prefabName = getPrefabName(prefabID);
 			rapidjson::Value prefabNameValue{};
 			prefabNameValue.SetString(prefabName.c_str(), allocator);
 			item.AddMember("name", prefabNameValue, allocator);
