@@ -49,15 +49,18 @@ namespace png {
 		void init() override;
 		void update() override;
 		void terminate() override;
-		void render();
-		void spawn2500Entities();
-		void toRenderBackground(bool toRender) { renderBackground = toRender; }
-		//GLuint loadTexture(const std::string& filename);
+
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
 		void setupShader();
-		void cleanup();
+		void setupQuadGeometry();
 		void setupFrameBuffer();
+
+		void toRenderBackground(bool toRender) { renderBackground = toRender; }
+		void render();
+		void spawn2500Entities();
+
+		void cleanup();
 	private:
 		GLuint frameBuffer;
 		GLuint frameBufferTexture;
@@ -72,6 +75,9 @@ namespace png {
 
 		GLsizeiptr shaderDataBufferSize = 2550 * sizeof(xformObj);
 		GLuint shaderDataBuffer = 0;
+
+		GLuint baseQuadVAO{};
+		GLuint baseQuadVBO{};
 
 		bool renderBackground = false;
 	protected:

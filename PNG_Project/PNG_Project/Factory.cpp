@@ -277,44 +277,44 @@ namespace png {
 		return entityID;
 	}
 
-	//void factoryType::addSquareEntity() {
-	//	entityType sqrEntityId{};
-	//	sqrEntityId = addEntity();
+	void factoryType::addSquareEntity() {
+		entityType sqrEntityId{};
+		sqrEntityId = addEntity();
 
-	//	//Randomly generate pos for square	
-	//	// 
-	//	
-	//	float posX = getRandomFloat(-0.95f,0.95f);
-	//	float posY = getRandomFloat(-0.95f, 0.95f);
+		//Randomly generate pos for square	
+		// 
+		
+		float posX = getRandomFloat(-0.95f,0.95f);
+		float posY = getRandomFloat(-0.95f, 0.95f);
 
-	//	float r = getRandomFloat(0.0f, 1.0f);
-	//	float g = getRandomFloat(0.0f, 1.0f);
-	//	float b = getRandomFloat(0.0f, 1.0f);
+		float r = getRandomFloat(0.0f, 1.0f);
+		float g = getRandomFloat(0.0f, 1.0f);
+		float b = getRandomFloat(0.0f, 1.0f);
 
-	//	Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
-	//	positionComponentType pos{ posVec };
-	//	setComponent<positionComponentType>(sqrEntityId, pos);
+		Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+		positionComponentType pos{ posVec };
+		setComponent<positionComponentType>(sqrEntityId, pos);
 
-	//	//Color component
-	//	colorComponentType color{ r, g, b, 1.0f };
-	//	setComponent<colorComponentType>(sqrEntityId, color);
+		//Color component
+		colorComponentType color{ r, g, b, 1.0f };
+		setComponent<colorComponentType>(sqrEntityId, color);
 
-	//	//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
-	//	//setComponent<velocityComponentType>(sqrEntityId, velocity);
+		//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
+		//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
-	//	float scalex = getRandomFloat(0.1f, 0.5f);
-	//	float scaley = getRandomFloat(0.1f, 0.5f);
-	//	//xform component
-	//	Vector2DType scaleVec{ scalex, scaley };
-	//	float rotation = 0.0f;
-	//	xformComponentType xform{ scaleVec,rotation };
-	//	setComponent<xformComponentType>(sqrEntityId, xform);
-
-
+		float scalex = getRandomFloat(0.1f, 0.5f);
+		float scaley = getRandomFloat(0.1f, 0.5f);
+		//xform component
+		Vector2DType scaleVec{ scalex, scaley };
+		float rotation = 0.0f;
+		xformComponentType xform{ scaleVec,rotation };
+		setComponent<xformComponentType>(sqrEntityId, xform);
 
 
 
-	//	
-	//}
+
+
+		
+	}
 
 }

@@ -223,11 +223,13 @@ namespace png {
 		ImGui::ColorPicker3("Pick Color", bg);
 		
 		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
-		//ImGui::Checkbox("Render Background", &setBackground);
-		//ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+		ImGui::Checkbox("Render Background", &setBackground);
+		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
 
 		if (ImGui::Button("Add Game Object")) {
 			eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
+			componentFactory.addSquareEntity();
+
 			/*std::string prefabName = eventManager.executeQuery(baseQueryType<std::string>([&]() ->
 				const std::string& {
 					return componentFactory.getPrefabName();

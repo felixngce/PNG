@@ -116,7 +116,7 @@ namespace png {
 		//Access to the reference of prefab array
 		const std::vector<prefabInfoType>& getPrefabArray();
 
-		//void addSquareEntity();
+		void addSquareEntity();
 	private:
 		void serializeEntity(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, bool);
 		entityType deserializeEntity(rapidjson::Value& document);
