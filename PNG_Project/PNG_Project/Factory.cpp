@@ -119,6 +119,7 @@ namespace png {
 	}
 
 	entityStatus factoryType::getEntityStatus(entityType entityID) {
+		//if (entityManager.isEntity)
 		return entityManager.getEntityStatus(entityID);
 	}
 
