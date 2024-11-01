@@ -67,8 +67,8 @@ namespace png {
 		return;
 	}
 
-	bool entityManagerType::validEntity(entityType entityID) {
-		return entityIDArray[entityID] == entityStatus::kIsActive;
+	entityStatus entityManagerType::getEntityStatus(entityType entityID) {
+		return entityIDArray[entityID];
 	}
 
 	void entityManagerType::setPrefab(entityType entityID, std::string prefabName) {
@@ -91,9 +91,9 @@ namespace png {
 
 	}
 
-	bool entityManagerType::isPrefab(entityType entityID) {
-		return entityIDArray[entityID] == entityStatus::kIsPrefab;
-	}
+	//bool entityManagerType::isPrefab(entityType entityID) {
+	//	return entityIDArray[entityID] == entityStatus::kIsPrefab;
+	//}
 
 	std::string entityManagerType::getPrefabName(prefabIDType prefabID) {
 		return prefabArray[prefabID].prefabName;
