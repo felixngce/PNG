@@ -96,17 +96,17 @@ namespace png {
 		prefabArray.erase(prefabArray.begin() + prefabID);
 	}
 
-	bool entityManagerType::isPrefab(entityType entityID) {
-		for (std::size_t i{}; i < getPrefabCount(); ++i) {
-			if (prefabArray[i].entityID == entityID) {
-				return true;
-			}
-		}
-		return false;
-		/*entityIDArray[prefabArray[prefabID].entityID] = entityStatus::kInactive;
-		prefabArray.erase(prefabArray.begin() + prefabID);*/
+	//bool entityManagerType::isPrefab(entityType entityID) {
+	//	for (std::size_t i{}; i < getPrefabCount(); ++i) {
+	//		if (prefabArray[i].entityID == entityID) {
+	//			return true;
+	//		}
+	//	}
+	//	return false;
+	//	/*entityIDArray[prefabArray[prefabID].entityID] = entityStatus::kInactive;
+	//	prefabArray.erase(prefabArray.begin() + prefabID);*/
 
-	}
+	//}
 	//bool entityManagerType::isPrefab(entityType entityID) {
 	//	return entityIDArray[entityID] == entityStatus::kIsPrefab;
 	//}
