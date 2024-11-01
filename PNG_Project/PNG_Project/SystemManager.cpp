@@ -15,6 +15,7 @@ namespace png {
 		//physicsSystem.update();
 		//logicSystem.update();
 		//animationSystem.update();
+		
 		transformationSystem.update();
 		renderingSystem.update();
 		return;

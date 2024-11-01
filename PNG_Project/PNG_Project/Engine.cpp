@@ -222,7 +222,8 @@ namespace png {
 		ImGui::ColorPicker3("Pick Color", bg);
 		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 
-		const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
+		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
+		
 		//ImGui::Checkbox("Render Background", &setBackground);
 		//ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
 
@@ -266,31 +267,50 @@ namespace png {
 
 		}
 
+		
+		
+
+		
 		static int currItemIndex = -1;
 		std::string objectName = "GameObject";
-		// Create the ImGui Combo dropdown list
+		size_t maxEntity = componentFactory.getMaxEntity();
+		static int entityCount = 0;
+		//System gets each entity's data based on matching signature
 		
-		//if (ImGui::BeginCombo(" ", "Select object")) {
-			if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entitiesArr.size()) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select Object")) {
-				for (int i = 0; i < entitiesArr.size(); i++) {
+
+		// Create the ImGui Combo dropdown list
+		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select Object")) {
+			/*for (int i = 0; i < entitiesArr.size(); i++) {
+						
+			}*/
+			for (std::size_t i{}; i < maxEntity; ++i) {
+				//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
+				if (componentFactory.getEntityStatus(i) == entityStatus::kIsActive){
+					//(componentFactory.isEntity(i))
+					entityCount++;
 					bool isSelected = (currItemIndex == i);
-					//if (ImGui::Selectable((objectName + entitiesArr[i].prefabName).c_str, isSelected)) {
-					//	currItemIndex = i;  // Update the selected item
-					//	selectedEntity = entitiesArr[i];  // Save the selected item
-					//}
 					if (ImGui::Selectable((objectName + std::to_string(i)).c_str(), isSelected)) {
+						currItemIndex = i;  // Update the selected item
+						selectedEntity = i;  // Save the selected item
+					}
+					/*if (ImGui::Selectable((objectName + std::to_string(i)).c_str(), isSelected)) {
 						currItemIndex = i;
 						selectedEntity = i;
-					}
+					}*/
 					if (isSelected) {
 						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 					}
 				}
-				ImGui::EndCombo();
+				if (entityCount == componentFactory.getEntityCount()) {
+					break;
+				}
 			}
-		/*	ImGui::EndCombo();
+			ImGui::EndCombo();
+		}
 
-		}*/
+		
+
+
 
 		gui::end();
 		gui::begin("File Space");
