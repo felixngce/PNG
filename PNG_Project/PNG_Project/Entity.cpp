@@ -75,16 +75,17 @@ namespace png {
 		/*prefabArray[entityID].isPrefab = true;
 		prefabArray[entityID].prefabName = prefabName;*/
 		//++prefabCount;
-		prefabInfoType newPrefabInfo{ true, prefabName, entityID };
+		/*prefabInfoType newPrefabInfo{ true, prefabName, entityID };
 		prefabArray.emplace_back(std::move(newPrefabInfo));
 		entityIDArray[entityID] = false;
-		prefabArray[entityID].prefabName = prefabName;
+		prefabArray[entityID].prefabName = prefabName;*/
 
-		/*++prefabCount;*/
+		//++prefabCount;
 		prefabInfoType newPrefab{ prefabName, entityID };
 		prefabArray.push_back(std::move(newPrefab));
 		entityIDArray[entityID] = entityStatus::kIsPrefab;
-		--entityCount;
+		--entityCount;/*
+		*/
 		return;
 	}
 
@@ -102,8 +103,8 @@ namespace png {
 			}
 		}
 		return false;
-		entityIDArray[prefabArray[prefabID].entityID] = entityStatus::kInactive;
-		prefabArray.erase(prefabArray.begin() + prefabID);
+		/*entityIDArray[prefabArray[prefabID].entityID] = entityStatus::kInactive;
+		prefabArray.erase(prefabArray.begin() + prefabID);*/
 
 	}
 

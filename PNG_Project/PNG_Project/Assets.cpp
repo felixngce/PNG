@@ -30,7 +30,7 @@ namespace png {
 			}
 		}
 
-		return  Files;
+		return  jsonFiles;
 	}
 	void assetsBaseType::setID(assetsIDType newID) {
 		assetsID = newID;
