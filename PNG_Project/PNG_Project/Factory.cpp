@@ -54,7 +54,7 @@ namespace png {
 				if (currentPrefabCount == entityManager.getPrefabCount()) {
 					break;
 				}
-				if (entityManager.isPrefab(i)) {
+				if (entityManager.getEntityStatus(i) == entityStatus::kIsPrefab) {
 					usePrefab(i);
 					++currentPrefabCount;
 				}
@@ -67,7 +67,7 @@ namespace png {
 				if (entityManager.getEntityCount() == 0) {
 					break;
 				}
-				if (entityManager.validEntity(i)) {
+				if (entityManager.getEntityStatus(i) == entityStatus::kIsActive) {
 					removeEntity(i);
 				}
 			}
@@ -80,7 +80,7 @@ namespace png {
 				if (entityManager.getEntityCount() == 0) {
 					break;
 				}
-				if (entityManager.validEntity(i)) {
+				if (entityManager.getEntityStatus(i) == entityStatus::kIsActive) {
 					removeEntity(i);
 				}
 			}
@@ -118,6 +118,10 @@ namespace png {
 		return;
 	}
 
+	entityStatus factoryType::getEntityStatus(entityType entityID) {
+		return entityManager.getEntityStatus(entityID);
+	}
+
 	std::size_t factoryType::getEntityCount() {
 		return this->entityManager.getEntityCount();
 	}
@@ -150,7 +154,7 @@ namespace png {
 				break;
 			}
 			
-			if (entityManager.validEntity(i)) {
+			if (entityManager.getEntityStatus(i) == entityStatus::kIsActive) {
 				rapidjson::Value entity(rapidjson::kObjectType);
 				serializeEntity(entity, allocator, i, false);
 				entitiesArray.PushBack(entity, allocator);
@@ -262,9 +266,9 @@ namespace png {
 		entityManager.deletePrefab(prefabID);
 	}
 
-	bool factoryType::isPrefab(entityType entityID) {
-		return entityManager.isPrefab(entityID);
-	}
+	//bool factoryType::isPrefab(entityType entityID) {
+	//	return entityManager.isPrefab(entityID);
+	//}
 
 	//std::string factoryType::getPrefabName(entityType entityID) {
 	//	if (isPrefab(entityID)) {
