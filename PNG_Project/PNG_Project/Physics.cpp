@@ -1,3 +1,12 @@
+/*
+TODO
+create more component for force, velocity and force
+apply force
+adding more component meaning adding parameters
+
+*/
+
+
 /*!************************************************************************
 \file   Physics.cpp
 \author Yu XiaoTing, xiaoting.yu, 2301512

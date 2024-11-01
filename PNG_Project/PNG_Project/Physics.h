@@ -150,3 +150,7 @@ namespace png {
 	/**************************************************************************/
 	void SnapToNearestCell(Vector2DType& blueSquarePos);
 }
+
+
+
+
