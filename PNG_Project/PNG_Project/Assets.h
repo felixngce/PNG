@@ -172,6 +172,23 @@ namespace png {
 			}
 		}
 
+		template <typename T>
+		void addAsset(std::string key, std::string fileName1, std::string fileName2) {
+			assetsIDType assetsID = getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			if (typedAsset == nullptr) {
+				throw("Fail d_casting for asset");
+			}
+			else {
+				if (!typedAsset->haveAsset(key)) {
+					T assetItem{};
+					loadAsset<T>(assetItem, fileName1, fileName2);
+					typedAsset->pushAsset(key, std::move(assetItem));
+				}
+			}
+		}
+
 		/*
 			for assets that create internally in the engine like mesh and shader
 			call the function of individual asset type to add assets to the map
@@ -213,6 +230,11 @@ namespace png {
 		*/
 		template<typename T>
 		void loadAsset(T& asset, std::string fileName) {
+			throw("No loadAsset Function for assets type");
+		}
+
+		template<typename T>
+		void loadAsset(T& asset, std::string fileName1, std::string fileName2) {
 			throw("No loadAsset Function for assets type");
 		}
 

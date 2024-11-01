@@ -349,7 +349,7 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		
 		//temp
-		textureType& texture = assetsManager.getAsset<textureType>("bg_texture");
+		textureType& texture = assetsManager.getAsset<textureType>("Tile_Cracked_Star_Fill");
 
 		// Render the fullscreen quad
 		glBindVertexArray(baseQuadVAO);
@@ -746,7 +746,7 @@ namespace png {
 				// Clean up shader.
 
 		//temp
-		textureType& texture = assetsManager.getAsset<textureType>("bg_texture");
+		textureType& texture = assetsManager.getAsset<textureType>("Tile_Cracked_Star_Fill");
 
 		{
 			glUseProgram(0);
@@ -755,10 +755,11 @@ namespace png {
 			glDeleteShader(colShader.fragId);
 
 			// Detach and delete shaders after linking
-			glDetachShader(texture.id, texShader.vertId);
-			glDetachShader(texture.id, texShader.fragId);
-			glDeleteShader(texShader.vertId);
-			glDeleteShader(texShader.fragId);
+			
+			//glDetachShader(texture.id, texShader.vertId);
+			//glDetachShader(texture.id, texShader.fragId);
+			//glDeleteShader(texShader.vertId);
+			//glDeleteShader(texShader.fragId);
 
 			// Detach and delete frame buffer
 			

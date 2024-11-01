@@ -161,6 +161,10 @@
     <ClInclude Include="Vector3D.h" />
     <ClInclude Include="Window.h" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite.frag" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite.vert" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

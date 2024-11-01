@@ -19,18 +19,32 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 namespace png {
 	namespace fs = std::filesystem;
-	std::vector<fs::path> getJsonFiles(const std::string& directoryPath) {
-		std::vector<fs::path> jsonFiles;
+
+	std::vector<fs::path> getFilesByExtension(const std::string& directoryPath, const std::string& extension) {
+		std::vector<fs::path> files;
 
 		for (const auto& entry : fs::directory_iterator(directoryPath)) {
-			if (fs::is_regular_file(entry) && entry.path().extension() == ".png") {
-				std::cout << entry.path() << std::endl;
-				jsonFiles.push_back(entry.path());
+			if (fs::is_regular_file(entry) && entry.path().extension() == extension) {
+				files.push_back(entry.path());
 			}
 		}
 
-		return  Files;
+		return files;
 	}
+
+	fs::path findFileInDirectory(const std::string& directoryPath, const std::string& targetFileName) {
+		fs::path targetPath;
+
+		for (const auto& entry : fs::directory_iterator(directoryPath)) {
+			if (fs::is_regular_file(entry) && entry.path().filename() == targetFileName) {
+				targetPath = entry.path();
+				break; // Exit loop once the file is found
+			}
+		}
+
+		return targetPath; // Returns an empty path if not found
+	}
+
 	void assetsBaseType::setID(assetsIDType newID) {
 		assetsID = newID;
 		return;
@@ -46,9 +60,22 @@ namespace png {
 		this->createAssetsType<assetsType<shaderType>>();
 		this->createAssetsType<assetsType<textureType>>();
 
-		std::vector<fs::path> jsonFiles = getJsonFiles("../Extern/Assets/Sprites");
-		//Load the assets from file
-		this->addAsset<textureType>("bg_texture", "../Extern/Assets/Sprites/Libra_Logo.png");
+		// Load textures from file
+		std::vector<fs::path> spriteFiles = getFilesByExtension("../Extern/Assets/Sprites", ".png");
+		for (const fs::path& file : spriteFiles) {
+			std::cout << file.filename().string() << std::endl;
+			this->addAsset<textureType>(file.stem().string(), file.string());
+		}
+
+		// Load Shaders from file
+		std::vector<fs::path> shaderFiles = getFilesByExtension("../Extern/Assets/Shaders", ".vert");
+		for (const fs::path& file : shaderFiles) {
+			fs::path fragPath = findFileInDirectory("../Extern/Assets/Shaders", file.stem().string() + ".frag");
+			shaderType shader;
+			this->addAsset<shaderType>(file.stem().string(), file.string(), fragPath.string());
+		}
+
+
 
 		//this->setAsset<meshType>("squareMesh", renderingSystemType::createSquareMesh());
 		return;
@@ -98,6 +125,15 @@ namespace png {
 		return;
 	}
 
+	// Load shaders
+	template<>
+	void assetsManagerType::loadAsset<shaderType>(shaderType& shader, std::string vertFile, std::string fragFile) {
+		
+
+
+		return;
+	}
+
 	//Overload function for unloading asset
 	
 	template<typename T>
@@ -108,6 +144,7 @@ namespace png {
 	//GPU auto clean up texture so there is no explicit unload needed
 	template <>
 	void unloadAsset(textureType&) {
+
 		return;
 	}
 
