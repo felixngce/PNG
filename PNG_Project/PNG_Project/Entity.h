@@ -26,53 +26,130 @@ prior written consent of DigiPen Institute of Technology is prohibited
 namespace png {
 	enum class componentIDType : std::size_t;
 
-	//Just a number representing the entity, like entityID
+	/*
+		Just a number representing the entity, like entityID
+	*/
 	typedef std::size_t entityType;
-	//ID For prefab
+
+	/*
+		Id for the prefab.Index for the PrefabArray
+	*/
 	typedef std::size_t prefabIDType;
-	//Info realated to the prefab
+
+	/*
+		Additional info for the prefab
+		In the factory, component data is placed the same place as regular entity. PrefabInfoType is addional info unique to the prefab
+		Using the entityID within prefabInfoType, componentData of the prefab can be accessed and modified.
+	*/
 	struct prefabInfoType {
-		bool isPrefab{};
+		//prefab name user given. Only used for serialization and displaying at imgui
 		std::string prefabName{};
+		//The corresponding index at the entity array
 		entityType entityID;
 	};
-	//Signature that represent different type of entity
+
+	/*
+		enum that show whether this entity is active entity or prefab
+	*/
+	enum class entityStatus : std::size_t {
+		kInactive,
+		kIsActive,
+		kIsPrefab
+	};
+
+	/*
+		Signature that represent different type of entity. Signature represent to component to comprised of
+	*/
 	typedef std::bitset<32> signatureType;
 
 	//Class that manage the signature of every entity and their respective ID
 	class entityManagerType {
 	public:
+		/*
+			Contructor. Resize the data array and signature array to max entity number
+		*/
 		entityManagerType();
 
+		/*
+			accessor for the max entity number allowed
+		*/
 		std::size_t getMaxEntity();
+		/*
+			accessor for the max amount of component allowed
+		*/
 		std::size_t getMaxComponent();
 
+		/*
+			find the next empty slot(not used as entity and prefab). Set it as active
+		*/
 		entityType createEntity();
-		void destroyEntity(entityType);
-		bool validEntity(entityType);
+		/*
+			Set the entity as inactive
+		*/
+		void destroyEntity(entityType entityID);
+		/*
+			check whether the entity is active
+		*/
+		bool validEntity(entityType entityID);
 
-		void setPrefab(entityType, std::string);
-		void deletePrefab(entityType);
-		bool isPrefab(entityType);
-		std::string getPrefabName(entityType);
+		/*
+			set the current active entity to be prefab
+		*/
+		void setPrefab(entityType entityID, std::string prefabName);
+		/*
+			remove the selected prefab
+		*/
+		void deletePrefab(prefabIDType prefabID);
+		/*
+			Check whether entity is prefab
+		*/
+		bool isPrefab(entityType entityID);
+		/*
+			Accessor to the prefab name 
+		*/
+		std::string getPrefabName(prefabIDType prefabID);
 		
-		void setSignature(entityType, componentIDType, bool);
-		bool checkSignature(entityType, componentIDType);
-		const std::bitset<32>& getSignature(entityType);
+		/*
+			When Adding or deleting component, signature of the entity will be set here
+		*/
+		void setSignature(entityType entityID, componentIDType componentID, bool valid);
+		/*
+			Check whether the entity consist of the component
+		*/
+		bool checkSignature(entityType entityID, componentIDType componentID);
+		/*
+			Accessor of the signature of the entity
+		*/
+		const std::bitset<32>& getSignature(entityType entityID);
 
-		std::vector<entityType> getEntitiesWithSignature(signatureType);
-
+		//std::vector<entityType> getEntitiesWithSignature(signatureType);
+		/*
+			accessor to the current entity count
+		*/
 		std::size_t getEntityCount();
+		/*
+			accessor to the current prefab count
+		*/
 		std::size_t getPrefabCount();
+		/*
+			accessor to the reference to the prefab array
+		*/
 		const std::vector<prefabInfoType>& getPrefabArray();
 
-		void serializeEntityData(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, bool);
+		/*
+			serialize the entity data to the json file
+			There is two different serialization for active entity and prefab
+		*/
+		void serializeEntityData(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType entityID, bool isPrefab);
+		/*
+			Funtion create the new entity and deserialize the data to it. If the deserialized object is prefab, function will set the newly created object to prefab
+		*/
 		entityType deserializeEntityData(rapidjson::Value&);
 
 	private:
 		static const std::size_t maxEntityNumber = 5000;
 		
-		std::vector<bool> entityIDArray;
+		std::vector<entityStatus> entityIDArray;
 		std::vector<signatureType> signatureArray;
 		std::vector<prefabInfoType> prefabArray;
 		std::size_t entityCount;

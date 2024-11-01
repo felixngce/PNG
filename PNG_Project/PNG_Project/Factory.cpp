@@ -210,6 +210,24 @@ namespace png {
 		const std::vector<prefabInfoType>& prefabArrayRf = getPrefabArray();
 		for (std::size_t i{}; i < getPrefabCount(); ++i) {
 			std::string fullFileName = "./" + entityManager.getPrefabName(i) + ".json";
+		/*std::size_t currentPrefabCount{};
+		for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
+			if (currentPrefabCount == entityManager.getPrefabCount()) {
+				break;
+			}
+			if (entityManager.isPrefab(i)) {
+				std::string fullFileName = "./" + entityManager.getPrefabName(i) + ".json";
+				rapidjson::Document document{};
+				document.SetObject();
+				rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+				serializeEntity(document, allocator, i, true);
+				fileManagerType::getInstance().writeJSON(fullFileName, document);
+				fullPrefabList += fullFileName + "\n";
+			}
+		}*/
+		// const std::vector<prefabInfoType>& prefabArrayRf = getPrefabArray();
+		// for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
+		// 	std::string fullFileName = "./" + getPrefabName(i) + ".json";
 			rapidjson::Document document{};
 			document.SetObject();
 			rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
@@ -217,6 +235,7 @@ namespace png {
 			fileManagerType::getInstance().writeJSON(fullFileName, document);
 			fullPrefabList += fullFileName + "\n";
 		}
+		
 
 		fileManagerType::getInstance().writeFile("./PrefabList.txt", fullPrefabList);
 	}
@@ -257,6 +276,10 @@ namespace png {
 	std::size_t factoryType::getPrefabCount() {
 		return entityManager.getPrefabCount();
 	}
+	
+	std::string factoryType::getPrefabName(prefabIDType prefabID) {
+		return entityManager.getPrefabName(prefabID);
+	}
 
 	const std::vector<prefabInfoType>& factoryType::getPrefabArray() {
 		return entityManager.getPrefabArray();
@@ -284,44 +307,44 @@ namespace png {
 		return entityID;
 	}
 
-	//void factoryType::addSquareEntity() {
-	//	entityType sqrEntityId{};
-	//	sqrEntityId = addEntity();
+	void factoryType::addSquareEntity() {
+		entityType sqrEntityId{};
+		sqrEntityId = addEntity();
 
-	//	//Randomly generate pos for square	
-	//	// 
-	//	
-	//	float posX = getRandomFloat(-0.95f,0.95f);
-	//	float posY = getRandomFloat(-0.95f, 0.95f);
+		//Randomly generate pos for square	
+		// 
+		
+		float posX = getRandomFloat(-0.95f,0.95f);
+		float posY = getRandomFloat(-0.95f, 0.95f);
 
-	//	float r = getRandomFloat(0.0f, 1.0f);
-	//	float g = getRandomFloat(0.0f, 1.0f);
-	//	float b = getRandomFloat(0.0f, 1.0f);
+		float r = getRandomFloat(0.0f, 1.0f);
+		float g = getRandomFloat(0.0f, 1.0f);
+		float b = getRandomFloat(0.0f, 1.0f);
 
-	//	Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
-	//	positionComponentType pos{ posVec };
-	//	setComponent<positionComponentType>(sqrEntityId, pos);
+		Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+		positionComponentType pos{ posVec };
+		setComponent<positionComponentType>(sqrEntityId, pos);
 
-	//	//Color component
-	//	colorComponentType color{ r, g, b, 1.0f };
-	//	setComponent<colorComponentType>(sqrEntityId, color);
+		//Color component
+		colorComponentType color{ r, g, b, 1.0f };
+		setComponent<colorComponentType>(sqrEntityId, color);
 
-	//	//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
-	//	//setComponent<velocityComponentType>(sqrEntityId, velocity);
+		//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
+		//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
-	//	float scalex = getRandomFloat(0.1f, 0.5f);
-	//	float scaley = getRandomFloat(0.1f, 0.5f);
-	//	//xform component
-	//	Vector2DType scaleVec{ scalex, scaley };
-	//	float rotation = 0.0f;
-	//	xformComponentType xform{ scaleVec,rotation };
-	//	setComponent<xformComponentType>(sqrEntityId, xform);
-
-
+		float scalex = getRandomFloat(0.1f, 0.5f);
+		float scaley = getRandomFloat(0.1f, 0.5f);
+		//xform component
+		Vector2DType scaleVec{ scalex, scaley };
+		float rotation = 0.0f;
+		xformComponentType xform{ scaleVec,rotation };
+		setComponent<xformComponentType>(sqrEntityId, xform);
 
 
 
-	//	
-	//}
+
+
+		
+	}
 
 }

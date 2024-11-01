@@ -49,9 +49,9 @@ namespace png {
 
 	entityType entityManagerType::createEntity() {
 		for (std::size_t i{}; i < maxEntityNumber; ++i) {
-			if (!entityIDArray[i] && !isPrefab(i)) {
+			if (entityIDArray[i] == entityStatus::kInactive) {
 				++entityCount;
-				entityIDArray[i] = true;
+				entityIDArray[i] = entityStatus::kIsActive;
 				return i;
 			}
 		}
@@ -59,8 +59,8 @@ namespace png {
 	}
 
 	void entityManagerType::destroyEntity(entityType entityID) {
-		if (entityIDArray[entityID] == true) {
-			entityIDArray[entityID] = false;
+		if (entityIDArray[entityID] == entityStatus::kIsActive) {
+			entityIDArray[entityID] = entityStatus::kInactive;
 			signatureArray[entityID].reset();
 			--entityCount;
 		}
@@ -68,7 +68,7 @@ namespace png {
 	}
 
 	bool entityManagerType::validEntity(entityType entityID) {
-		return entityIDArray[entityID];
+		return entityIDArray[entityID] == entityStatus::kIsActive;
 	}
 
 	void entityManagerType::setPrefab(entityType entityID, std::string prefabName) {
@@ -78,6 +78,12 @@ namespace png {
 		prefabInfoType newPrefabInfo{ true, prefabName, entityID };
 		prefabArray.emplace_back(std::move(newPrefabInfo));
 		entityIDArray[entityID] = false;
+		prefabArray[entityID].prefabName = prefabName;
+
+		/*++prefabCount;*/
+		prefabInfoType newPrefab{ prefabName, entityID };
+		prefabArray.push_back(std::move(newPrefab));
+		entityIDArray[entityID] = entityStatus::kIsPrefab;
 		--entityCount;
 		return;
 	}
@@ -96,14 +102,21 @@ namespace png {
 			}
 		}
 		return false;
+		entityIDArray[prefabArray[prefabID].entityID] = entityStatus::kInactive;
+		prefabArray.erase(prefabArray.begin() + prefabID);
+
 	}
+
+	// bool entityManagerType::isPrefab(entityType entityID) {
+	// 	return entityIDArray[entityID] == entityStatus::kIsPrefab;
+	// }
 
 	std::string entityManagerType::getPrefabName(prefabIDType prefabID) {
 		return prefabArray[prefabID].prefabName;
 	}
 
 	void entityManagerType::setSignature(entityType entityID, componentIDType componentID, bool valid) {
-		if (!entityIDArray[entityID]) {
+		if (entityIDArray[entityID] == entityStatus::kInactive) {
 			//std::cerr << "Attempt to set signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
 			//pngDebug::output("Attempt to set signature for invalid entity: Entity %d. Function: __FUNCSIG__", entityID);
 			ent.addOutput("Attempt to set signature for invalid entity: Entity ");
@@ -124,7 +137,7 @@ namespace png {
 	}
 
 	bool entityManagerType::checkSignature(entityType entityID, componentIDType componentID) {
-		if (!entityIDArray[entityID] && !isPrefab(entityID)) {
+		if (entityIDArray[entityID] == entityStatus::kInactive) {
 			//std::cerr << "Attempt to check signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
 //			pngDebug::output(entityID, "Attempt to set signature for invalid entity: %d Function: __FUNCSIG__");
 			ent.addOutput("Attempt to set signature for invalid entity: Entity ");
@@ -143,7 +156,7 @@ namespace png {
 		return signatureArray[entityID];
 	}
 
-	std::vector<entityType> entityManagerType::getEntitiesWithSignature(signatureType sig) {
+	/*std::vector<entityType> entityManagerType::getEntitiesWithSignature(signatureType sig) {
 		std::vector<entityType> entityVec{};
 		for (std::size_t i{}; i < getMaxEntity(); ++i) {
 			if ((signatureArray[i] & sig) == sig) {
@@ -151,14 +164,13 @@ namespace png {
 			}
 		}
 		return entityVec;
-	}
+	}*/
 
 	std::size_t entityManagerType::getEntityCount() {
 		return entityCount;
 	}
 
 	std::size_t entityManagerType::getPrefabCount() {
-		//return prefabCount;
 		return prefabArray.size();
 	}
 
@@ -175,7 +187,14 @@ namespace png {
 		item.AddMember("signature", signatureValue, allocator);
 		
 		if (isPrefab) {
-			std::string prefabName = getPrefabName(entityID);
+			prefabIDType prefabID{};
+			for (std::size_t i{}; i < prefabArray.size(); ++i) {
+				if (prefabArray[i].entityID == entityID) {
+					prefabID = i;
+					break;
+				}
+			}
+			std::string prefabName = getPrefabName(prefabID);
 			rapidjson::Value prefabNameValue{};
 			prefabNameValue.SetString(prefabName.c_str(), allocator);
 			item.AddMember("name", prefabNameValue, allocator);

@@ -116,9 +116,17 @@ namespace png {
 		//get the number of prefab
 		std::size_t getPrefabCount();
 		//Get the prefab array
+		
+		// void removePrefab(prefabIDType prefabID);
+		// //Check whether that is the prefab
+		// bool isPrefab(entityType);
+
+		//get prefab name (temp)
+		std::string getPrefabName(prefabIDType prefabID);
+		//Access to the reference of prefab array
 		const std::vector<prefabInfoType>& getPrefabArray();
 
-		//void addSquareEntity();
+		void addSquareEntity();
 	private:
 		void serializeEntity(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, bool);
 		entityType deserializeEntity(rapidjson::Value& document);

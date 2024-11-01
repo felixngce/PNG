@@ -20,12 +20,14 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <vector>
 #include <typeindex>
 #include <iostream>
+#include <filesystem>
 
 #include "GraphicsInclude.h"
 #include "Debug.h"
 #include "stb_image.h"
 
 namespace png {
+
 	typedef std::size_t assetsIDType;
 
 	struct meshType {
@@ -172,7 +174,7 @@ namespace png {
 
 		/*
 			for assets that create internally in the engine like mesh and shader
-			call the function of individual assset type to add assets to the map
+			call the function of individual asset type to add assets to the map
 			Template Type is assetsType
 		*/
 		template <typename T>
