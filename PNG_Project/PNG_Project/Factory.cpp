@@ -17,7 +17,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 *****************************************************************/
 #include "Factory.h"
 
-#include "memory"
+#include <memory>
 
 #include "File.h"
 
