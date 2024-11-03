@@ -1,10 +1,15 @@
 #include "NewInputHandler.h"
+#include "Debug.h"
 #include <GLFW/glfw3.h>
 #include <typeindex>
 #include <iostream>
 
 // Static member initialization
 InputEvents::Dispatcher InputHandler::dispatcher;
+// Static member variable definitions
+double InputHandler::m_mouseX = 0.0;
+double InputHandler::m_mouseY = 0.0;
+bool InputHandler::spawning = false;
 
 void InputHandler::init(GLFWwindow* window) {
     glfwSetKeyCallback(window, keyCallback);
@@ -37,11 +42,41 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
 
 void onKeyPress(const InputEvents::Event& event) {
     const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
-    std::cout << "Key Event - Key: " << keyEvent.key
-        << ", Action: "
-        << (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+
+    // Check if the key is a printable character
+    std::string keyChar;
+    std::string keyOutput;
+    if ((keyEvent.key > GLFW_KEY_SPACE) && (keyEvent.key <= GLFW_KEY_GRAVE_ACCENT)) {
+        keyChar = static_cast<char>(keyEvent.key);
+    }
+    else {
+        // Handle special keys by mapping their codes to names
+        switch (keyEvent.key) {
+        case GLFW_KEY_ENTER: keyChar = "Enter"; break;
+        case GLFW_KEY_ESCAPE: keyChar = "Escape"; break;
+        case GLFW_KEY_BACKSPACE: keyChar = "Backspace"; break;
+        case GLFW_KEY_TAB: keyChar = "Tab"; break;
+        case GLFW_KEY_UP: keyChar = "Up Arrow"; break;
+        case GLFW_KEY_DOWN: keyChar = "Down Arrow"; break;
+        case GLFW_KEY_LEFT: keyChar = "Left Arrow"; break;
+        case GLFW_KEY_RIGHT: keyChar = "Right Arrow"; break;
+        case GLFW_KEY_LEFT_SHIFT: keyChar = "Left Shift"; break;
+        case GLFW_KEY_RIGHT_SHIFT: keyChar = "Right Shift"; break;
+        case GLFW_KEY_LEFT_CONTROL: keyChar = "Left Ctrl"; break;
+        case GLFW_KEY_RIGHT_CONTROL: keyChar = "Right Ctrl"; break;
+        case GLFW_KEY_SPACE: keyChar = "Space"; break;
+            // Add more special keys as needed
+        default: keyChar = "Special Key"; break;
+        }
+    }
+
+    keyOutput = "Key Event - Key: " + keyChar
+        + ", Action: "
+        + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
             keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
-        << std::endl;
+        + "\n";
+    debug.addOutput(keyOutput);
 }
 
 // Mouse button callback function
@@ -59,11 +94,27 @@ void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int actio
 
 void onMouseButtonPress(const InputEvents::Event& event) {
     const auto& mouseEvent = static_cast<const InputEvents::MouseButtonEvent&>(event);
-    std::cout << "Mouse Button Event - Button: " << mouseEvent.button
-        << ", Action: " << (mouseEvent.action == InputEvents::Action::PRESS ? "Press" :
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+
+    std::string mouseButtonName;
+    std::string mouseOutput;
+
+    switch (mouseEvent.button) {
+    case GLFW_MOUSE_BUTTON_LEFT:   mouseButtonName = "Left Button"; break;
+    case GLFW_MOUSE_BUTTON_RIGHT:  mouseButtonName = "Right Button"; break;
+    case GLFW_MOUSE_BUTTON_MIDDLE: mouseButtonName = "Middle Button"; break;
+    default: mouseButtonName = "Unknown Button"; break;
+    }
+
+    // Print the mouse event details
+   mouseOutput = "Mouse Button Event - Button: " + mouseButtonName
+        + ", Action: "
+        + (mouseEvent.action == InputEvents::Action::PRESS ? "Press" :
             mouseEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
-        << std::endl;
+       + "\n";
+   debug.addOutput(mouseOutput);
 }
+
 
 // Scroll callback function
 void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
@@ -75,9 +126,32 @@ void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yof
 // Cursor position callback function
 void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, double ypos) {
     (void)window;
+    // Update the stored mouse position
+    m_mouseX = xpos;
+    m_mouseY = ypos;
+
+    // Create and dispatch a MouseMoveEvent with the current position
     InputEvents::MouseMoveEvent event(xpos, ypos);
     dispatcher.dispatch(event);
 }
+// Function to get the current mouse position
+void InputHandler::getMousePosition(double& x, double& y) {
+    x = m_mouseX;
+    y = m_mouseY;
+}
+
+
+// Listener function for MouseMoveEvent
+void onMouseMove(const InputEvents::Event& event) {
+    const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+
+    std::string mousePositionOutput;
+    mousePositionOutput = "Current mouse Position: (" + std::to_string(moveEvent.getX())
+                        + ", " + std::to_string(moveEvent.getY()) + ")" + "\n";
+    debug.addOutput(mousePositionOutput);
+}
+
 
 void InputEvents::Dispatcher::registerListener(const std::type_index& eventType, EventCallback callback) {
     listeners[eventType].push_back(std::move(callback));
@@ -90,6 +164,26 @@ void  InputEvents::Dispatcher::dispatch(const Event& event) {
             callback(event);
         }
     }
+}
+
+void onObjectSpawn(const InputEvents::Event& event) {
+
+    const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+
+    // Check if the key is a printable character
+    std::string keyChar;
+    if (keyEvent.key == GLFW_KEY_B) {
+        InputHandler::spawning = true;
+        keyChar = static_cast<char>(keyEvent.key);
+        std::cout << "Object Spawn - Key: " + keyChar
+            + ", Action: "
+            + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
+                keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
+            + ", event is: " + std::to_string(InputHandler::spawning) + "\n";
+
+    }
+
 }
 
 

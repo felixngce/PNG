@@ -6,6 +6,7 @@
 #include <memory>
 #include <typeindex>
 
+
 // Forward declare GLFW
 struct GLFWwindow;
 
@@ -52,6 +53,10 @@ namespace InputEvents {
         double xpos;
         double ypos;
         MouseMoveEvent(double x, double y) : xpos(x), ypos(y) {}
+
+        // Getter methods for x and y
+        double getX() const { return xpos; }
+        double getY() const { return ypos; }
     };
 
     // Dispatcher class
@@ -75,6 +80,12 @@ class InputHandler {
 public:
     static void init(GLFWwindow* window);
     static InputEvents::Dispatcher dispatcher;
+    // Function to get the current mouse position
+
+    void getMousePosition(double& x, double& y);
+    static bool spawning;
+
+
 
 private:
     static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
@@ -82,7 +93,12 @@ private:
     static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
     static void scrollCallback(GLFWwindow* window, double xoffset, double yoffset);
     static void cursorPositionCallback(GLFWwindow* window, double xpos, double ypos);
+    // Static variables to store the current mouse position
+    static double m_mouseX;
+    static double m_mouseY;
 };
 
 void onMouseButtonPress(const InputEvents::Event& event);
 void onKeyPress(const InputEvents::Event& event);
+void onMouseMove(const InputEvents::Event& event);
+void onObjectSpawn(const InputEvents::Event& event);
