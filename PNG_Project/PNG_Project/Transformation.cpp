@@ -1,5 +1,5 @@
 #include "Transformation.h"
-#include "InputHandler.h"
+#include "NewInputHandler.h"
 #include "Engine.h"
 
 namespace png {
@@ -10,7 +10,7 @@ namespace png {
     }
 
     void transformationSystemType::update(){
-		entityType selectedEntity = engineType::getSelectedEntity();
+		/*entityType selectedEntity = engineType::getSelectedEntity();
 		double dt = FPSControlType::getInstance().getElapsedTime();
 		//Scale selectedEntity larger
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_UP)) {
@@ -88,6 +88,7 @@ namespace png {
 				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 			}
 		}
+		*/
     }
 
     void transformationSystemType::terminate(){

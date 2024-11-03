@@ -32,7 +32,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Entity.h"
 #include "Debug.h"
 #include "GuiFile.h"
-#include "InputHandler.h"
+#include "NewInputHandler.h"
 #include "HUDSystem.h"
 #include "Assets.h"
 #include "System.h"
@@ -82,7 +82,14 @@ namespace png {
 		componentFactory.init();
 		assetsManager.init();
 		systemManager.init();
-		InputHandler::getInstance().init(window->ptr_window);
+
+		//input handling
+		InputHandler::init(window->ptr_window);
+		// Register onKeyPress as a listener for KeyEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onKeyPress);
+		// Register onMouseButtonEvent as a listener for MouseButtonEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
+
 		gui::init(window->ptr_window);
 		/*****************************/
 

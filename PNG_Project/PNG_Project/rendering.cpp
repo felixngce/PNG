@@ -32,7 +32,7 @@
 #include "System.h"
 #include "Debug.h"
 #include "Maths.h"
-#include "InputHandler.h"
+#include "NewInputHandler.h"
 #include "Assets.h"
 
 
@@ -265,10 +265,10 @@ namespace png {
 		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 		//	}
 		//}
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_B)) {
+		/*if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_B)) {
 			spawn2500Entities();
 			InputHandler::getInstance(). setKeyPressed(GLFW_KEY_B, false);
-		}
+		}*/
 
 
 

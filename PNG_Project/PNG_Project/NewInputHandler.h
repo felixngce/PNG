@@ -1,0 +1,88 @@
+#pragma once
+
+#include <unordered_map>
+#include <functional>
+#include <vector>
+#include <memory>
+#include <typeindex>
+
+// Forward declare GLFW
+struct GLFWwindow;
+
+namespace InputEvents {
+    // Enum for different types of actions
+    enum class Action {
+        PRESS,
+        RELEASE,
+        REPEAT
+    };
+
+    // Base Event class
+    class Event {
+    public:
+        virtual ~Event() = default;
+    };
+
+    // Specific event classes inheriting from Event
+    class KeyEvent : public Event {
+    public:
+        int key;
+        Action action;
+        KeyEvent(int key, Action action) : key(key), action(action) {}
+        
+    };
+
+    class MouseButtonEvent : public Event {
+    public:
+        int button;
+        Action action;
+        MouseButtonEvent(int button, Action action) : button(button), action(action){}
+        
+    };
+
+    class MouseScrollEvent : public Event {
+    public:
+        double xoffset;
+        double yoffset;
+        MouseScrollEvent(double x, double y) : xoffset(x), yoffset(y) {}
+    };
+
+    class MouseMoveEvent : public Event {
+    public:
+        double xpos;
+        double ypos;
+        MouseMoveEvent(double x, double y) : xpos(x), ypos(y) {}
+    };
+
+    // Dispatcher class
+    class Dispatcher {
+    public:
+        using EventCallback = std::function<void(const Event&)>;
+
+        void registerListener(const std::type_index& eventType, EventCallback callback);
+        void dispatch(const Event& event);
+
+    private:
+        std::unordered_map<std::type_index, std::vector<EventCallback>> listeners;
+    };
+
+
+
+}  // namespace Events
+
+// InputHandler class
+class InputHandler {
+public:
+    static void init(GLFWwindow* window);
+    static InputEvents::Dispatcher dispatcher;
+
+private:
+    static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
+    static InputEvents::Action convertGLFWAction(int action);  // Helper function to convert action
+    static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
+    static void scrollCallback(GLFWwindow* window, double xoffset, double yoffset);
+    static void cursorPositionCallback(GLFWwindow* window, double xpos, double ypos);
+};
+
+void onMouseButtonPress(const InputEvents::Event& event);
+void onKeyPress(const InputEvents::Event& event);
