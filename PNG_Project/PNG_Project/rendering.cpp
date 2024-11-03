@@ -32,7 +32,7 @@
 #include "System.h"
 #include "Debug.h"
 #include "Maths.h"
-#include "InputHandler.h"
+#include "NewInputHandler.h"
 #include "Assets.h"
 
 
@@ -270,9 +270,13 @@ namespace png {
 		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 		//	}
 		//}
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_B)) {
+		// Register onKeyPress as a listener for KeyEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
+
+		if (InputHandler::spawning == true) {
 			spawn2500Entities();
-			InputHandler::getInstance(). setKeyPressed(GLFW_KEY_B, false);
+			InputHandler::spawning = false;
+			std::cout << "Now event is: " + std::to_string(InputHandler::spawning) + "\n";
 		}
 
 		std::vector<xformObj> shaderDataArr{}; // Whole data 
