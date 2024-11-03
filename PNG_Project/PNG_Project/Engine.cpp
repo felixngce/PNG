@@ -122,7 +122,7 @@ namespace png {
 
 		glfwMakeContextCurrent(window->ptr_window);
 
-
+		
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
 
@@ -136,6 +136,152 @@ namespace png {
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
 
+		gui::beginWMenu("Tabs");
+		if (ImGui::BeginMenuBar())
+		{
+			if (ImGui::BeginMenu("Menu"))
+			{
+				TestImGuiMenu();
+				ImGui::EndMenu();
+			}
+			ImGui::EndMenuBar();
+
+		}
+		gui::end();
+		gui::begin("Inspector");
+
+
+		static int entityCount3 = 0;
+		static int currItemIndex = -1;
+		static float color[4] = { 0, 0, 0, 0};
+		ImGui::ColorPicker4("Color Picker", color);
+
+		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//ImGui::DebugStartItemPicker();
+		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
+
+		//ImGui::Checkbox("Render Background", &setBackground);
+		//ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+
+		// if (ImGui::Button("Add Game Object")) {
+		// 	eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
+		// }
+		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+		ImGui::Checkbox("Render Background", &setBackground);
+		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+		static std::vector<std::size_t> entitiesArr;
+
+		if (ImGui::Button("Add Game Object")) {
+			//eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
+			componentFactory.addSquareEntity();
+			pngDebug::output("Object Added");
+
+			/*std::string prefabName = eventManager.executeQuery(baseQueryType<std::string>([&]() ->
+			const std::string& {
+				return componentFactory.getPrefabName();
+			}));*/
+			//std::cerr << "prefabName: " << prefabName << std::endl;
+
+		}
+		if (ImGui::Button("Delete Game Object")) {
+			if (selectedEntity != -1) {
+				//eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
+
+				componentFactory.removeEntity(selectedEntity);
+				pngDebug::output("Object Deleted");
+				entitiesArr.erase(std::find(entitiesArr.begin(), entitiesArr.end(), selectedEntity));
+				selectedEntity = -1;
+				currItemIndex = -1;
+				//ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+
+			}
+
+		}
+
+		if (ImGui::Button("Delete All Game Objects")) {
+			eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
+
+			//componentFactory.removeEntity(selectedEntity);
+			pngDebug::output("All Objects Deleted");
+			entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
+			selectedEntity = -1;
+			currItemIndex = -1;
+			//ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+
+		}
+		/*if (ImGui::Button("Delete Game Object")) {
+			eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
+		}*/
+		if (ImGui::Button("Serialize Game Object")) {
+			eventManager.queueEvent(baseEventType(eventType::kSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
+		}
+		if (ImGui::Button("DeSerialize Game Object")) {
+			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
+		}
+		/////Test usage to get prefab name or ID///////
+		if (ImGui::Button("test print prefab name")) {
+			//const std::vector<prefabInfoType>& prefabArrayRf = componentFactory.getPrefabArray();
+			for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
+				std::string name = prefabArrayRf[i].prefabName;
+				pngDebug::output(name, 100, 100, 0);
+				std::cout << name << std::endl;
+			}
+
+		}
+
+
+		std::string objectName = "GameObject";
+		size_t maxEntity = componentFactory.getMaxEntity();
+		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < maxEntity; ++i) {
+			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
+			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.getEntityStatus(i) == entityStatus::kIsActive) {
+				//(componentFactory.isEntity(i))
+				entityCount3++;
+				entitiesArr.emplace_back(i);
+
+			}
+			if (entityCount3 == componentFactory.getEntityCount() - componentFactory.getPrefabCount()) {
+				break;
+			}
+		}
+
+
+		//System gets each entity's data based on matching signature
+
+		// Create the ImGui Combo dropdown list
+		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entityCount3) ? (objectName + std::to_string(selectedEntity)).c_str() : currItemIndex == -2? "Background" : "Select Object")) {
+			if (ImGui::Selectable("Background", true)) {
+				currItemIndex = -2;
+				selectedEntity = -1;
+				ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+			}
+			else {
+				for (int i = 0; i < entitiesArr.size(); i++) {
+					bool isSelected = (currItemIndex == entitiesArr[i]);
+
+
+					if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
+						currItemIndex = entitiesArr[i];  // Update the selected item
+						selectedEntity = entitiesArr[i];  // Save the selected item
+					}
+
+					if (isSelected) {
+						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+					}
+				}
+			}
+			
+
+			ImGui::EndCombo();
+		}
+
+
+
+
+
+		gui::end();
+		gui::begin("File Space");
+		gui::end();
 		gui::begin("Debugging Window");
 		//Possible code to use/ Reference. 
 		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
@@ -201,126 +347,21 @@ namespace png {
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
 		systemManager.update();
-
+		if (selectedEntity == -1) { //Change the color for background only when nothing is selected
+			for (int i = 0; i < 3; i++) {
+				bg[i] = color[i];
+			}
+		}
+		else {
+			colorComponentType lala{};
+			lala.r = color[0];
+			lala.g = color[1];
+			lala.b = color[2];
+			lala.a = color[3];
+			componentFactory.setComponent<colorComponentType>(selectedEntity, lala);
+		}
 
 		/******** Render here *******/
-		gui::end();
-		gui::beginWMenu("Tabs");
-		if (ImGui::BeginMenuBar())
-		{
-			if (ImGui::BeginMenu("Menu"))
-			{
-				TestImGuiMenu();
-				ImGui::EndMenu();
-			}
-			ImGui::EndMenuBar();
-		}
-
-		gui::end();
-		gui::begin("Background");
-
-		ImGui::ColorPicker3("Pick Color", bg);
-		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
-
-		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
-		
-		//ImGui::Checkbox("Render Background", &setBackground);
-		//ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
-
-		// if (ImGui::Button("Add Game Object")) {
-		// 	eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
-		// }
-		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
-		ImGui::Checkbox("Render Background", &setBackground);
-		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
-		static std::vector<std::size_t> entitiesArr;
-
-		if (ImGui::Button("Add Game Object")) {
-			eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
-			componentFactory.addSquareEntity();
-
-			/*std::string prefabName = eventManager.executeQuery(baseQueryType<std::string>([&]() ->
-			const std::string& {
-				return componentFactory.getPrefabName();
-			}));*/
-			//std::cerr << "prefabName: " << prefabName << std::endl;
-		}
-		if (ImGui::Button("Delete Game Object")) {
-			componentFactory.removeEntity(selectedEntity);
-			pngDebug::output("Object Deleted");
-			entitiesArr.erase(std::find(entitiesArr.begin(), entitiesArr.end(), selectedEntity));
-
-		}
-		/*if (ImGui::Button("Delete Game Object")) {
-			eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
-		}*/
-		if (ImGui::Button("Serialize Game Object")) {
-			eventManager.queueEvent(baseEventType(eventType::kSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
-		}
-		if (ImGui::Button("DeSerialize Game Object")) {
-			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
-		}
-		/////Test usage to get prefab name or ID///////
-		if (ImGui::Button("test print prefab name")) {
-			//const std::vector<prefabInfoType>& prefabArrayRf = componentFactory.getPrefabArray();
-			for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
-				std::string name = prefabArrayRf[i].prefabName;
-				pngDebug::output(name, 100, 100, 0);
-				std::cout << name << std::endl;
-			}
-
-		}
-
-		
-
-		static int entityCount = 0;
-
-		static int currItemIndex = -1;
-		std::string objectName = "GameObject";
-		size_t maxEntity = componentFactory.getMaxEntity();
-		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < maxEntity; ++i) {
-			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
-			if (std::count(entitiesArr.begin(), entitiesArr.end(), i)<=0 && componentFactory.getEntityStatus(i) == entityStatus::kIsActive) {
-				//(componentFactory.isEntity(i))
-				entityCount++;
-				entitiesArr.emplace_back(i);
-				
-			}
-			if (entityCount == componentFactory.getEntityCount()) {
-				break;
-			}
-		}
-		
-
-		//System gets each entity's data based on matching signature
-
-		// Create the ImGui Combo dropdown list
-		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select Object")) {
-			for (int i = 0; i < entitiesArr.size(); i++) {
-				bool isSelected = (currItemIndex == entitiesArr[i]);
-
-				if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
-					currItemIndex = entitiesArr[i];  // Update the selected item
-					selectedEntity = entitiesArr[i];  // Save the selected item
-				}
-				/*if (ImGui::Selectable((objectName + std::to_string(i)).c_str(), isSelected)) {
-					currItemIndex = i;
-					selectedEntity = i;
-				}*/
-				if (isSelected) {
-					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-				}
-			}
-			
-			ImGui::EndCombo();
-		}
-
-		
-
-
-
-		gui::end();
-		gui::begin("File Space");
 		gui::end();
 
 		gui::render();
