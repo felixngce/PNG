@@ -25,6 +25,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "GraphicsInclude.h"
 #include "Debug.h"
 #include "stb_image.h"
+#include "File.h"
 
 namespace png {
 

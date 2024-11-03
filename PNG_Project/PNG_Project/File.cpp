@@ -21,6 +21,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <rapidjson/prettywriter.h>
 
 namespace png {
+    namespace fs = std::filesystem;
     std::string fileManagerType::readFile(const std::string& filePath) {
         std::ifstream is;
         is.open(filePath);
@@ -30,8 +31,13 @@ namespace png {
         }
         std::string content{};
         std::string line{};
+        bool firstLine = true;
         while (std::getline(is, line)){
-            content += line + '\n';
+            if (!firstLine) {
+				content += '\n';
+            }
+            content += line;
+            firstLine = false;
         }
 
         is.close();
@@ -50,6 +56,31 @@ namespace png {
         os << content;
         os.close();
         return true;
+    }
+
+    std::vector<fs::path> fileManagerType::getFilesByExtension(const std::string& directoryPath, const std::string& extension) {
+        std::vector<fs::path> files;
+
+        for (const auto& entry : fs::directory_iterator(directoryPath)) {
+            if (fs::is_regular_file(entry) && entry.path().extension() == extension) {
+                files.push_back(entry.path());
+            }
+        }
+
+        return files;
+    }
+
+    fs::path fileManagerType::findFileInDirectory(const std::string& directoryPath, const std::string& targetFileName) {
+        fs::path targetPath;
+
+        for (const auto& entry : fs::directory_iterator(directoryPath)) {
+            if (fs::is_regular_file(entry) && entry.path().filename() == targetFileName) {
+                targetPath = entry.path();
+                break; // Exit loop once the file is found
+            }
+        }
+
+        return targetPath; // Returns an empty path if not found
     }
 
     bool fileManagerType::writeJSON(const std::string& filePath, const rapidjson::Document& document) {
@@ -76,5 +107,17 @@ namespace png {
 
         return true;
 
+    }
+
+    bool fileManagerType::readShaderFile(const std::string& filePath, std::string& shader) {
+        std::ifstream file(filePath);
+        if (!file.is_open()) {
+            std::cerr << "Error opening file: " << filePath << std::endl;
+            return false;
+        }
+
+        std::stringstream buffer;
+        buffer << file.rdbuf();
+        shader = buffer.str();
     }
 }

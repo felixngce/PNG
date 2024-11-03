@@ -80,6 +80,7 @@ namespace png {
 
 		/****Engine component Init****/
 		window->init();
+		glfwMakeContextCurrent(window->ptr_window);
 		componentFactory.init();
 		assetsManager.init();
 		systemManager.init();
@@ -132,6 +133,26 @@ namespace png {
 
 		ImTextureID texID = (void*)(intptr_t)gameTextureID;
 		ImGui::Image(texID, availableSize);
+
+		// Get the window position and size
+		ImVec2 windowPos = ImGui::GetCursorScreenPos();
+		ImVec2 windowSize = availableSize; // Size of the image
+
+		// Get the current mouse position
+		ImVec2 mousePos = ImGui::GetMousePos();
+
+		// Check if the mouse is inside the image area
+		// windowPos is bottomleft
+		bool isMouseInside = (mousePos.x >= windowPos.x && mousePos.x <= windowPos.x + windowSize.x &&
+			mousePos.y <= windowPos.y && mousePos.y >= windowPos.y - windowSize.y);
+
+		// Handle mouse input if inside
+		if (isMouseInside) {
+			// Your mouse input handling code here
+			std::cout << "Mouse is inside the image area" << std::endl;
+		}
+
+
 		gui::end();
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
