@@ -153,8 +153,6 @@ namespace png {
 
 		static int entityCount3 = 0;
 		static int currItemIndex = -1;
-		static float color[4] = { 0, 0, 0, 0};
-		ImGui::ColorPicker4("Color Picker", color);
 
 		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		//ImGui::DebugStartItemPicker();
@@ -214,9 +212,13 @@ namespace png {
 		}*/
 		if (ImGui::Button("Serialize Game Object")) {
 			eventManager.queueEvent(baseEventType(eventType::kSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
+			entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
+			selectedEntity = -1;
+			currItemIndex = -1;
 		}
 		if (ImGui::Button("DeSerialize Game Object")) {
 			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
+			
 		}
 		/////Test usage to get prefab name or ID///////
 		if (ImGui::Button("test print prefab name")) {
@@ -229,7 +231,70 @@ namespace png {
 
 		}
 
+		//ImGuiSliderFlags s = 3;
+		static float scale[2] = { 0, 0 };
+		static float rot[1] = { 0 };
+		static float pos[2] = { 0 , 0};
+		static float color[4] = { 0, 0, 0, 0 };
 
+		if (selectedEntity != -1) {
+			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(selectedEntity);
+			scale[0] = xformData.scale.x;
+			scale[1] = xformData.scale.y;
+			rot[0] = xformData.rotation;
+			pos[0] = posData.pos.x;
+			pos[1] = posData.pos.y;
+			color[0] = colorData.r;
+			color[1] = colorData.g;
+			color[2] = colorData.b;
+			color[3] = colorData.a;
+
+		}
+		ImGui::ColorPicker4("Color Picker", color);
+
+		
+		if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
+			if (selectedEntity != -1) {
+				xformComponentType xformData;
+				xformData.scale.x = scale[0];
+				xformData.scale.y = scale[1];
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
+		}
+		if (ImGui::SliderFloat("Rotation", rot, -1.0, 1.0, "%.2f")) {
+			if (selectedEntity != -1) {
+				xformComponentType xformData;
+				xformData.rotation = rot[0];
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
+		}
+		if (ImGui::SliderFloat2("Position", pos, -5.0, 5.0, "%.2f")) {
+			if (selectedEntity != -1) {
+				positionComponentType posData;
+
+				posData.pos.x = pos[0];
+				posData.pos.y = pos[1];
+				//positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+
+				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+			}
+		}
+
+		if (selectedEntity == -1) { //Change the color for background only when nothing is selected
+			for (int i = 0; i < 3; i++) {
+				bg[i] = color[i];
+			}
+		}
+		else {
+			colorComponentType lala{};
+			lala.r = color[0];
+			lala.g = color[1];
+			lala.b = color[2];
+			lala.a = color[3];
+			componentFactory.setComponent<colorComponentType>(selectedEntity, lala);
+		}
 		std::string objectName = "GameObject";
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < maxEntity; ++i) {
@@ -258,13 +323,10 @@ namespace png {
 			else {
 				for (int i = 0; i < entitiesArr.size(); i++) {
 					bool isSelected = (currItemIndex == entitiesArr[i]);
-
-
 					if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
 						currItemIndex = entitiesArr[i];  // Update the selected item
 						selectedEntity = entitiesArr[i];  // Save the selected item
 					}
-
 					if (isSelected) {
 						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 					}
@@ -347,19 +409,7 @@ namespace png {
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
 		systemManager.update();
-		if (selectedEntity == -1) { //Change the color for background only when nothing is selected
-			for (int i = 0; i < 3; i++) {
-				bg[i] = color[i];
-			}
-		}
-		else {
-			colorComponentType lala{};
-			lala.r = color[0];
-			lala.g = color[1];
-			lala.b = color[2];
-			lala.a = color[3];
-			componentFactory.setComponent<colorComponentType>(selectedEntity, lala);
-		}
+
 
 		/******** Render here *******/
 		gui::end();
