@@ -217,9 +217,6 @@ namespace png {
 			//str += "\n";
 		}
 
-		
-
-
 		pngDebug::output(str, r, 100, 0);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
 		totalDeltaTime += fpsControl.getCurrentTime();
@@ -236,9 +233,9 @@ namespace png {
 		//phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
 		systemManager.update();
 
-
-		/******** Render here *******/
 		gui::end();
+
+		/******** Start of ImGui Left Side Dock (Tabs) *******/
 		gui::beginWMenu("Tabs");
 		if (ImGui::BeginMenuBar())
 		{
@@ -260,7 +257,7 @@ namespace png {
 		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
 
 		if (ImGui::Button("Add Game Object")) {
-			eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
+			//eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
 			componentFactory.addSquareEntity();
 
 			/*std::string prefabName = eventManager.executeQuery(baseQueryType<std::string>([&]() ->
