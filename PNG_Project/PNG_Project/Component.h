@@ -40,7 +40,8 @@ namespace png {
 		kColor,
 		kPosition,
 		kXForm,
-		kVelocity
+		kVelocity,
+		kXFormMatrix,
 	};
 
 	//struct textureComponentType {
@@ -68,6 +69,10 @@ namespace png {
 
 	struct velocityComponentType {
 		Vector2DType velocity;
+	};
+
+	struct xformMatrixComponentType {
+		Matrix3x3 xformMatrix;
 	};
 	
 

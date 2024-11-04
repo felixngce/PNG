@@ -32,7 +32,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Entity.h"
 #include "Debug.h"
 #include "GuiFile.h"
-#include "InputHandler.h"
+#include "NewInputHandler.h"
 #include "HUDSystem.h"
 #include "Assets.h"
 #include "System.h"
@@ -83,10 +83,20 @@ namespace png {
 
 		/****Engine component Init****/
 		window->init();
+		glfwMakeContextCurrent(window->ptr_window);
 		componentFactory.init();
 		assetsManager.init();
 		systemManager.init();
-		InputHandler::getInstance().init(window->ptr_window);
+
+		//input handling
+		InputHandler::init(window->ptr_window);
+		// Register onKeyPress as a listener for KeyEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onKeyPress);
+		// Register onMouseButtonEvent as a listener for MouseButtonEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
+		// Register onMouseMove as a listener for MouseMoveEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
+
 		gui::init(window->ptr_window);
 		/*****************************/
 
@@ -138,6 +148,26 @@ namespace png {
 
 		ImTextureID texID = (void*)(intptr_t)gameTextureID;
 		ImGui::Image(texID, availableSize);
+
+		// Get the window position and size
+		ImVec2 windowPos = ImGui::GetCursorScreenPos();
+		ImVec2 windowSize = availableSize; // Size of the image
+
+		// Get the current mouse position
+		ImVec2 mousePos = ImGui::GetMousePos();
+
+		// Check if the mouse is inside the image area
+		// windowPos is bottomleft
+		bool isMouseInside = (mousePos.x >= windowPos.x && mousePos.x <= windowPos.x + windowSize.x &&
+			mousePos.y <= windowPos.y && mousePos.y >= windowPos.y - windowSize.y);
+
+		// Handle mouse input if inside
+		if (isMouseInside) {
+			// Your mouse input handling code here
+			std::cout << "Mouse is inside the image area" << std::endl;
+		}
+
+
 		gui::end();
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window

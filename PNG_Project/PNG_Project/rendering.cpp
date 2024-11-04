@@ -32,7 +32,7 @@
 #include "System.h"
 #include "Debug.h"
 #include "Maths.h"
-#include "InputHandler.h"
+#include "NewInputHandler.h"
 #include "Assets.h"
 
 
@@ -65,38 +65,6 @@ namespace png {
 	} while (0)
 
 
-
-	//GLuint renderingSystemType::loadTexture(const std::string& filename) {
-	//	GLuint textureID;
-	//	glGenTextures(1, &textureID);
-	//	glBindTexture(GL_TEXTURE_2D, textureID);
-
-	//	int width, height, nrChannels;
-	//	stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
-	//	
-	//	unsigned char* data = stbi_load(filename.c_str(), &width, &height, &nrChannels, 0);
-	//	if (data) {
-	//		GLenum format = (nrChannels == 3) ? GL_RGB : GL_RGBA;
-	//		glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
-	//		glGenerateMipmap(GL_TEXTURE_2D);
-
-	//		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-	//		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-	//		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-	//		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-	//	}
-	//	else {
-	//		//std::cerr << "Failed to load texture: " << filename << std::endl;
-	//		pngDebug::output("Failed to load texture");
-	//		pngDebug::output(filename, true);
-	//		glDeleteTextures(1, &textureID);
-	//		textureID = 0;
-	//	}
-
-	//	stbi_image_free(data);  // Free the loaded image
-	//	return textureID;
-	//}
-
 	void renderingSystemType::init() {
 		//The system will only interact with entities that have at least the following components
 		setSignature(componentIDType::kColor);
@@ -106,10 +74,8 @@ namespace png {
 
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
-
 		setupFrameBuffer();
 		createDebuggingLinesMesh();
-		setupShader();
 
 		// I assume this is for the instancing buffer?
 		glCreateBuffers(1, &shaderDataBuffer);
@@ -130,6 +96,15 @@ namespace png {
 		GLint w = GLHelper::width, h = GLHelper::height;
 		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
 		projection = glm::ortho(-aspectRatio, aspectRatio, -1.0f, 1.0f, -1.0f, 1.0f); // Passed into shader
+
+
+		shaderType InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite");
+
+		GLint maxInstanceLocation = glGetUniformLocation(InstShader.id, "maxInstance");
+		// Set the uniform value for maxInstance
+		size_t maxInstance = entityCount;
+		glUseProgram(InstShader.id);
+		glUniform1i(maxInstanceLocation, static_cast<GLint>(maxInstance));
 
 	}
 
@@ -295,12 +270,17 @@ namespace png {
 		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 		//	}
 		//}
-		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_B)) {
+		// Register onKeyPress as a listener for KeyEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
+
+		if (InputHandler::spawning == true) {
 			spawn2500Entities();
-			InputHandler::getInstance(). setKeyPressed(GLFW_KEY_B, false);
+			InputHandler::spawning = false;
+			std::cout << "Now event is: " + std::to_string(InputHandler::spawning) + "\n";
 		}
 
 		std::vector<xformObj> shaderDataArr{}; // Whole data 
+
 
 
 		//System gets each entity's data based on matching signature
@@ -349,16 +329,17 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		
 		//temp
-		textureType& texture = assetsManager.getAsset<textureType>("bg_texture");
+		textureType& texture = assetsManager.getAsset<textureType>("Tile_Cracked_Star_Fill");
 
 		// Render the fullscreen quad
 		glBindVertexArray(baseQuadVAO);
 		if (engineType::isBackgroundSet()) {
-			CHECK_GL_ERROR(glUseProgram(texShader.id));
+			shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
+			CHECK_GL_ERROR(glUseProgram(bgShader.id));
 			// Bind the background texture
 			glActiveTexture(GL_TEXTURE0);
 			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
-			glUniform1i(glGetUniformLocation(texShader.id, "backgroundTexture"), 0);
+			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
 			CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
 		}
 		GLenum err;		
@@ -367,10 +348,11 @@ namespace png {
 			pngDebug::output("OpenGL error when rendering");
 
 		}
-		glUseProgram(colShader.id);  // Activate the shader program before rendering
+		shaderType& InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite");
+		glUseProgram(InstShader.id);  // Activate the shader program before rendering
 		// Update the maxInstance uniform every frame
-		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
-		GLint projLocation = glGetUniformLocation(colShader.id, "projection");
+		GLint maxInstanceLocation = glGetUniformLocation(InstShader.id, "maxInstance");
+		GLint projLocation = glGetUniformLocation(InstShader.id, "projection");
 
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(entityCount));
 		glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
@@ -530,7 +512,7 @@ namespace png {
 		glBindVertexArray(0);
 
 	}
-	void checkShaderCompilation(GLuint shader) {
+	void checkShaderCompilationn(GLuint shader) {
 		GLint success;
 		glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
 		if (!success) {
@@ -542,7 +524,7 @@ namespace png {
 		}
 	}
 
-	void checkProgramLinking(GLuint program) {
+	void checkProgramLinkingg(GLuint program) {
 		GLint success;
 		glGetProgramiv(program, GL_LINK_STATUS, &success);
 		if (!success) {
@@ -555,140 +537,12 @@ namespace png {
 	}	
 	void renderingSystemType::setupShader() {
 
-		//Shader program setup for colored square
-		char const* vertexShader[]{ R"(
-        #version 450 core
-        layout (location=8) in vec2 aVertexPosition;
-        layout (location=9) in vec3 aVertexColor;
-		struct xformObj {
-			vec4 positionScale;  // (x, y, scaleX, scaleY)
-			float rotation;      // Rotation in radians
-			//vec3 color;          
-			float r, g, b;       
-		};
-		layout(std430, binding = 0) buffer TranslationBuffer {
-
-			xformObj translations[];
-		};
 		
-
-        layout (location=0) out vec3 vColor;
-		uniform int maxInstance;  // Maximum number of instances to process
-		uniform mat4 projection;  // Projection matrix
-
-        void main() {
-			if (gl_InstanceID >= maxInstance) {
-				gl_Position = vec4(0.0);  // Set to a default position
-				return;
-			}
-			// Apply scaling to the local vertex position
-			float scale_x = translations[gl_InstanceID].positionScale.z;
-			float scale_y = translations[gl_InstanceID].positionScale.w;
-			vec2 scaledPosition = vec2(aVertexPosition.x * scale_x, aVertexPosition.y * scale_y);
-
-			// Apply rotation around the origin (local center)
-			float rotation = translations[gl_InstanceID].rotation;
-			float c = cos(rotation);
-			float s = sin(rotation);
-			mat2 rot = mat2(c, -s, s, c);
-			vec2 rotatedPosition = rot * scaledPosition;
-
-			// Apply translation to move the object to its final position
-			float pos_x = rotatedPosition.x + translations[gl_InstanceID].positionScale.x;
-			float pos_y = rotatedPosition.y + translations[gl_InstanceID].positionScale.y;
-
-			// Final position in clip space
-			gl_Position = projection * vec4(pos_x, pos_y, 0.0, 1.0);
-
-			// Set color from the instance data
-			float r = translations[gl_InstanceID].r;
-			float g = translations[gl_InstanceID].g;
-			float b = translations[gl_InstanceID].b;
-			vColor = vec3(r, g, b);
-        }
-    )" };
-
-		char const* fragShader[]{ R"(
-        #version 450 core
-
-        layout (location=0) in vec3 vInterpColor;
-
-        layout (location=0) out vec4 fFragColor;
-
-        void main () {
-	        fFragColor = vec4(vInterpColor, 1.0);
-        }
-    )" };
-
-		colShader.id = glCreateProgram();
-		colShader.vertId = glCreateShader(GL_VERTEX_SHADER);
-		colShader.fragId = glCreateShader(GL_FRAGMENT_SHADER);
-		
-
-		glShaderSource(colShader.vertId, 1, vertexShader, nullptr);
-		glCompileShader(colShader.vertId);
-		checkShaderCompilation(colShader.vertId);
-
-		glShaderSource(colShader.fragId, 1, fragShader, nullptr);
-		glCompileShader(colShader.fragId);
-		checkShaderCompilation(colShader.fragId);
-
-		glAttachShader(colShader.id, colShader.vertId);
-		glAttachShader(colShader.id, colShader.fragId);
-		glLinkProgram(colShader.id);
-		checkProgramLinking(colShader.id);
 
 		// Buffer size for colored square is set to 2550 instances
 		// maxInstance is a uniform var to tell the shader how many instances to process
-		GLint maxInstanceLocation = glGetUniformLocation(colShader.id, "maxInstance");
-		// Set the uniform value for maxInstance
-		size_t maxInstance = entityCount; 
-		glUseProgram(colShader.id);
-		glUniform1i(maxInstanceLocation, static_cast<GLint>(maxInstance));
 
 
-
-		// Shader program
-		const char* vertexShaderSource[]{ R"(
-		#version 450 core
-		layout(location = 0) in vec2 aPos;
-		layout(location = 1) in vec2 aTexCoord;
-		out vec2 TexCoord;
-		void main()
-		{
-			gl_Position = vec4(aPos, 0.0, 1.0);
-			TexCoord = aTexCoord;
-		}
-		)" };
-
-		const char* fragmentShaderSource[]{ R"(
-		#version 450 core
-		out vec4 FragColor;
-		in vec2 TexCoord;
-		uniform sampler2D backgroundTexture;
-		void main()
-		{
-			FragColor = texture(backgroundTexture, TexCoord);
-		}
-	)" };
-
-		texShader.id = glCreateProgram();
-		texShader.vertId = glCreateShader(GL_VERTEX_SHADER);
-		texShader.fragId = glCreateShader(GL_FRAGMENT_SHADER);
-
-
-		glShaderSource(texShader.vertId, 1, vertexShaderSource, nullptr);
-		glCompileShader(texShader.vertId);
-		checkShaderCompilation(texShader.vertId);
-
-		glShaderSource(texShader.fragId, 1, fragmentShaderSource, nullptr);
-		glCompileShader(texShader.fragId);
-		checkShaderCompilation(texShader.fragId);
-
-		glAttachShader(texShader.id, texShader.vertId);
-		glAttachShader(texShader.id, texShader.fragId);
-		glLinkProgram(texShader.id);
-		checkProgramLinking(texShader.id);
 	}
 
 
@@ -746,19 +600,19 @@ namespace png {
 				// Clean up shader.
 
 		//temp
-		textureType& texture = assetsManager.getAsset<textureType>("bg_texture");
 
 		{
-			glUseProgram(0);
-			glDeleteProgram(colShader.id);
-			glDeleteShader(colShader.vertId);
-			glDeleteShader(colShader.fragId);
+			//glUseProgram(0);
+			//glDeleteProgram(colShader.id);
+			//glDeleteShader(colShader.vertId);
+			//glDeleteShader(colShader.fragId);
 
 			// Detach and delete shaders after linking
-			glDetachShader(texture.id, texShader.vertId);
-			glDetachShader(texture.id, texShader.fragId);
-			glDeleteShader(texShader.vertId);
-			glDeleteShader(texShader.fragId);
+			
+			//glDetachShader(texture.id, texShader.vertId);
+			//glDetachShader(texture.id, texShader.fragId);
+			//glDeleteShader(texShader.vertId);
+			//glDeleteShader(texShader.fragId);
 
 			// Detach and delete frame buffer
 			
