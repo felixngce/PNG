@@ -38,9 +38,12 @@ namespace png {
 	public:
 
 		struct xformObj {
-			glm::vec4 positionScale;
-			float rotation;
+			//glm::vec4 positionScale;
+			glm::mat4 transform;
+			//float rotation;
+
 			float r, g, b;        // Add padding to match 16-byte alignment
+			float padding; // To align struct to 16-byte boundaries (optional depending on padding)
 
 
 		};

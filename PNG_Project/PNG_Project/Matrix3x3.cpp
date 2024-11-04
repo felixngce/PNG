@@ -167,6 +167,8 @@ namespace png
         return *this;
     }
 
+
+
     /**************************************************************************/
     /*!
         \brief
@@ -197,6 +199,37 @@ namespace png
         result.m[8] = lhs.m[6] * rhs.m[2] + lhs.m[7] * rhs.m[5] + lhs.m[8] * rhs.m[8];
 
         return result;
+    }
+
+    /**************************************************************************/
+    /*!
+        \brief
+        Converts the 3x3Matrix to a glm::mat3 matrix for graphics.
+
+        \param customMatrix
+        Reference to the matrix to be converted to a glm::mat3.
+
+        \param glmMatrix
+        Reference to the matrix that is being converted
+
+        \return
+        A glm::mat3 version of the matrix.
+    */
+    /**************************************************************************/
+    void Matrix3x3::convertToGLM(const Matrix3x3& customMatrix, glm::mat3& glmMatrix) {
+        // GLM is column-major, so we need to rearrange the data accordingly
+        
+        glmMatrix[0][0] = customMatrix.m[0];  // First column
+        glmMatrix[1][0] = customMatrix.m[3];
+        glmMatrix[2][0] = customMatrix.m[6];
+
+        glmMatrix[0][1] = customMatrix.m[1];  // Second column
+        glmMatrix[1][1] = customMatrix.m[4];
+        glmMatrix[2][1] = customMatrix.m[7];
+
+        glmMatrix[0][2] = customMatrix.m[2];  // Third column
+        glmMatrix[1][2] = customMatrix.m[5];
+        glmMatrix[2][2] = customMatrix.m[8];
     }
 
     /**************************************************************************/

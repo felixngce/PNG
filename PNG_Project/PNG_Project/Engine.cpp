@@ -25,7 +25,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Engine.h"
 
 #include <thread>
-#include <chrono>
+
+
 
 #include "GraphicsInclude.h"
 #include "Factory.h"
@@ -39,6 +40,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <limits>
 //temp
 #include <iostream>
+#include <chrono>
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
@@ -91,8 +93,7 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onKeyPress);
 		// Register onMouseButtonEvent as a listener for MouseButtonEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
-		// Register onMouseMove as a listener for MouseMoveEvent
-		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
+
 
 		gui::init(window->ptr_window);
 		/*****************************/
@@ -128,6 +129,8 @@ namespace png {
 		if (ImGui::MenuItem("Save", "Ctrl+S")) { }
 		if (ImGui::MenuItem("Save As..")) {}
 	}
+
+
 	void engineType::run() {
 
 		glfwMakeContextCurrent(window->ptr_window);
@@ -157,8 +160,8 @@ namespace png {
 
 		// Handle mouse input if inside
 		if (isMouseInside) {
-			// Your mouse input handling code here
-			std::cout << "Mouse is inside the image area" << std::endl;
+			// Register onMouseMove as a listener for MouseMoveEvent
+			//InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
 		}
 
 

@@ -1,8 +1,17 @@
 #include "SystemManager.h"
-
+#include <chrono>
+using Clock = std::chrono::high_resolution_clock;
+using TimePoint = std::chrono::time_point<Clock>;
 namespace png {
 	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : renderingSystem{ factoryRf, assetsManagerRf }, transformationSystem{factoryRf} {}
-
+	double measureTime(std::function<void()> systemFunction) {
+		
+		auto start = Clock::now();
+		systemFunction(); // Run the system's function
+		auto end = Clock::now();
+		std::chrono::duration<double, std::milli> duration = end - start;
+		return duration.count(); // Time in milliseconds
+	}
 	void systemManagerType::init() {
 		/*physicsSystem.init();
 		logicSystem.init();
@@ -15,8 +24,12 @@ namespace png {
 		//physicsSystem.update();
 		//logicSystem.update();
 		//animationSystem.update();
-		transformationSystem.update();
-		renderingSystem.update();
+		double renderingTime = measureTime([this]() {renderingSystem.update(); });
+		double transformationTime = measureTime([this]() {transformationSystem.update(); });
+		std::cout << "Render Time: " << renderingTime << " ms\n";
+		std::cout << "xform Time: " << transformationTime << " ms\n";
+		//transformationSystem.update();
+		//renderingSystem.update();
 		return;
 	}
 

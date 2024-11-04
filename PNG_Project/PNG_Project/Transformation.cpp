@@ -1,7 +1,7 @@
 #include "Transformation.h"
 #include "NewInputHandler.h"
 #include "Engine.h"
-
+#include "Assets.h"
 namespace png {
     void transformationSystemType::init(){
         //Set the system signature
@@ -12,13 +12,13 @@ namespace png {
     void transformationSystemType::update(){
 
 		int entityCount = 0;
-		const static float width = 100.f;
-		const static float height = 100.f;
+		const static float width = 1000.f;
+		const static float height = 1000.f;
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 
-
+				
 
 				xformMatrixComponentType xformMatrixData{};
 
@@ -30,12 +30,14 @@ namespace png {
 
 				float posX = posData.pos.x / GLHelper::width;
 				float posY = posData.pos.y / GLHelper::height;
-				float scaleX = xformData.scale.x;
-				float scaleY = xformData.scale.y;
+				float scaleX = width * xformData.scale.x / GLHelper::width;
+				float scaleY = height * xformData.scale.y / GLHelper::height;
+				Matrix3x3 scaleMatrix, rotMatrix, transMatrix;
+				Matrix3x3::Mtx33Scale(scaleMatrix, scaleX, scaleY);
+				Matrix3x3::Mtx33RotRad(rotMatrix, xformData.rotation);
+				Matrix3x3::Mtx33Translate(transMatrix, posX, posY);
 
-				Matrix3x3::Mtx33Scale(xformMatrixData.xformMatrix, scaleX, scaleY);
-				Matrix3x3::Mtx33RotRad(xformMatrixData.xformMatrix, xformData.rotation);
-				Matrix3x3::Mtx33Translate(xformMatrixData.xformMatrix, posX, posY);
+				xformMatrixData.xformMatrix = scaleMatrix * rotMatrix * transMatrix;
 
 
 				componentFactory.setComponent<xformMatrixComponentType>(i, xformMatrixData);

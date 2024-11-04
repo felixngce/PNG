@@ -181,6 +181,20 @@ namespace png {
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
+	void printMatrix(const glm::mat4& matrix) {
+		int rows = matrix.length();       // Number of columns (mat3: 3, mat4: 4)
+		int cols = matrix[0].length();    // Number of rows (mat3: 3, mat4: 4)
+
+		for (int row = 0; row < cols; ++row) {
+			for (int col = 0; col < rows; ++col) {
+				std::cout << matrix[col][row] << " ";
+			}
+			std::cout << std::endl;
+		}
+	}
+
+	static bool testRendering = false;
+	std::vector<renderingSystemType::xformObj> shaderDataArr{}; // Whole data 
 
 	void renderingSystemType::update() {
 
@@ -273,49 +287,60 @@ namespace png {
 		// Register onKeyPress as a listener for KeyEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 
-		if (InputHandler::spawning == true) {
+		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
 			spawn2500Entities();
 			InputHandler::spawning = false;
 			std::cout << "Now event is: " + std::to_string(InputHandler::spawning) + "\n";
 		}
+		else {
+			InputHandler::spawning = false;
+		}
 
-		std::vector<xformObj> shaderDataArr{}; // Whole data 
 
 
 
 		//System gets each entity's data based on matching signature
 		entityCount = 0;
 		size_t maxEntity = componentFactory.getMaxEntity();
-		for (std::size_t i{}; i < maxEntity; ++i) {
-			if (!componentFactory.isPrefab(i) && (getSignature()& componentFactory.getSignature(i)) == getSignature()) {
-				entityCount++;
-				xformObj objData;
-				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
-				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
-				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
-				objData.positionScale = glm::vec4(posData.pos.x, posData.pos.y, xformData.scale.x, xformData.scale.y);
-				objData.rotation = xformData.rotation;
-				/*std::cout<< "For: " << i << " Position: " << posData.pos.x << ", " << posData.pos.y 
-					<< " Scale: " << xformData.scale.x << ", " << xformData.scale.y 
-					<< " Rotation: " << xformData.rotation << std::endl;*/
-				std::string positionData = "For " + std::to_string(i) + " Position: " + std::to_string(posData.pos.x);
-				positionData += ", " + std::to_string(posData.pos.y);
-				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
-				positionData += " Rotation: " + std::to_string(xformData.rotation);
-				pngDebug::output(positionData, true);
-				///xFormDataArr.push_back(objData);
-				//Padding to ensure the size of the struct is a multiple of 16 bytes
-				objData.r = colorData.r;
-				objData.g = colorData.g;
-				objData.b = colorData.b;
+			shaderDataArr.clear();
+			for (std::size_t i{}; i < maxEntity; ++i) {
+				if (!componentFactory.isPrefab(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+					entityCount++;
+					xformObj objData;
+					xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
+					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
+					colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
+					xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(i);
+					glm::mat3 glmXformData{};
+					Matrix3x3::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+					printMatrix(glmXformData);
+					glm::mat4 glmFinalXformData(glmXformData);
+					objData.transform = glmFinalXformData;
+					//objData.positionScale = glm::vec4(posData.pos.x, posData.pos.y, xformData.scale.x, xformData.scale.y);
+					//objData.rotation = xformData.rotation;
+					/*std::cout<< "For: " << i << " Position: " << posData.pos.x << ", " << posData.pos.y
+						<< " Scale: " << xformData.scale.x << ", " << xformData.scale.y
+						<< " Rotation: " << xformData.rotation << std::endl;*/
+					std::string positionData = "For " + std::to_string(i) + " Position: " + std::to_string(posData.pos.x);
+					positionData += ", " + std::to_string(posData.pos.y);
+					positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
+					positionData += " Rotation: " + std::to_string(xformData.rotation);
+					pngDebug::output(positionData, true);
+					///xFormDataArr.push_back(objData);
+					//Padding to ensure the size of the struct is a multiple of 16 bytes
+					objData.r = colorData.r;
+					objData.g = colorData.g;
+					objData.b = colorData.b;
 
-				shaderDataArr.push_back(objData);
+					shaderDataArr.push_back(objData);
+
+				}
+				if (entityCount == componentFactory.getEntityCount()) {
+					break;
+				}
+			}
 			
-			}
-			if (entityCount == componentFactory.getEntityCount()) {
-				break;
-			}
-		}
+		
 		if (entityCount > 0) {
 			// Update the buffer data for adding / removing entities
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
@@ -342,7 +367,7 @@ namespace png {
 			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
 			CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
 		}
-		GLenum err;		
+		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			//std::cerr << "OpenGL error: " << err << std::endl;
 			pngDebug::output("OpenGL error when rendering");
@@ -394,7 +419,7 @@ namespace png {
 
 			}
 		}
-		else {
+		else if (entityCount == 1) {
 			glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 			while ((err = glGetError()) != GL_NO_ERROR) {
 				//std::cerr << "OpenGL error: " << err << std::endl;
