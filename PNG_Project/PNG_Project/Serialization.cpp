@@ -199,6 +199,13 @@ namespace png {
 
 			return;
 		}
+
+		void serializeComponentData(const xformMatrixComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+
+		}
+		void deserializeComponentData(xformMatrixComponentType& dataRef, rapidjson::Value& entityObject) {
+
+		}
 	}
 
 }

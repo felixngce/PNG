@@ -32,6 +32,7 @@ namespace png {
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
+		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
 
 		loadPrefab();
 

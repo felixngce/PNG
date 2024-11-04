@@ -2,8 +2,6 @@
 #include "NewInputHandler.h"
 #include "Engine.h"
 
-#include "Matrix3x3.h"
-
 namespace png {
     void transformationSystemType::init(){
         //Set the system signature
@@ -23,7 +21,7 @@ namespace png {
 
 
 				xformMatrixComponentType xformMatrixData{};
-				
+
 				Matrix3x3::Mtx33Identity(xformMatrixData.xformMatrix);
 
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
@@ -43,7 +41,7 @@ namespace png {
 				componentFactory.setComponent<xformMatrixComponentType>(i, xformMatrixData);
 
 			}
-
+		}
 		/*entityType selectedEntity = engineType::getSelectedEntity();
 		double dt = FPSControlType::getInstance().getElapsedTime();
 		//Scale selectedEntity larger

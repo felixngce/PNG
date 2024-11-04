@@ -281,8 +281,7 @@ namespace png {
 
 		std::vector<xformObj> shaderDataArr{}; // Whole data 
 
-		colorComponentType exampleEntity = //ur float
-		componentFactory.setComponent<colorComponentType>(objID, exampleEntity);
+
 
 		//System gets each entity's data based on matching signature
 		entityCount = 0;
