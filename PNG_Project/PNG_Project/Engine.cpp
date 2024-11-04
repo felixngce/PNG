@@ -49,6 +49,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Maths.h"
 #include "Rendering.h"
 #include "Physics.h"
+#include "Font.h"
 
 
 
@@ -60,6 +61,8 @@ namespace png {
 	bool engineType::setDrawDebug = false;
 	GLuint engineType::gameTextureID{};
 	entityType engineType::selectedEntity = SIZE_MAX;
+
+
 
 	//Temp For M1
 	int r = 255;
@@ -89,6 +92,9 @@ namespace png {
 
 		running = true;
 		/*************/
+
+		FontRenderer::Init();
+		FontRenderer::LoadFont("../BrawlerRegular.ttf", 48);
 
 		return kOk;
 	}
@@ -311,11 +317,11 @@ namespace png {
 					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 				}
 			}
-			
 			ImGui::EndCombo();
 		}
+			
 
-		
+		FontRenderer::RenderText("ilovegam", 0.0f, 0.0f, 100.0f, glm::vec3(0.0f, 1.0f, 1.0f), 0);
 
 
 
@@ -351,6 +357,7 @@ namespace png {
 		componentFactory.terminate();
 		glfwDestroyWindow(window->ptr_window);
 		window->cleanup();
+		FontRenderer::Exit();
 	}
 
 	void engineType::quit() {
