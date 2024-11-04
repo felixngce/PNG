@@ -2,6 +2,8 @@
 #include "NewInputHandler.h"
 #include "Engine.h"
 
+#include "Matrix3x3.h"
+
 namespace png {
     void transformationSystemType::init(){
         //Set the system signature
@@ -10,6 +12,38 @@ namespace png {
     }
 
     void transformationSystemType::update(){
+
+		int entityCount = 0;
+		const static float width = 100.f;
+		const static float height = 100.f;
+		size_t maxEntity = componentFactory.getMaxEntity();
+		for (std::size_t i{}; i < maxEntity; ++i) {
+			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+
+
+
+				xformMatrixComponentType xformMatrixData{};
+				
+				Matrix3x3::Mtx33Identity(xformMatrixData.xformMatrix);
+
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
+				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
+
+				float posX = posData.pos.x / GLHelper::width;
+				float posY = posData.pos.y / GLHelper::height;
+				float scaleX = xformData.scale.x;
+				float scaleY = xformData.scale.y;
+
+				Matrix3x3::Mtx33Scale(xformMatrixData.xformMatrix, scaleX, scaleY);
+				Matrix3x3::Mtx33RotRad(xformMatrixData.xformMatrix, xformData.rotation);
+				Matrix3x3::Mtx33Translate(xformMatrixData.xformMatrix, posX, posY);
+
+
+				componentFactory.setComponent<xformMatrixComponentType>(i, xformMatrixData);
+
+			}
+
 		/*entityType selectedEntity = engineType::getSelectedEntity();
 		double dt = FPSControlType::getInstance().getElapsedTime();
 		//Scale selectedEntity larger

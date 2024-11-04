@@ -2,6 +2,7 @@
 
 #include "System.h"
 
+
 namespace png {
 	class transformationSystemType : public baseSystemType {
 	public:

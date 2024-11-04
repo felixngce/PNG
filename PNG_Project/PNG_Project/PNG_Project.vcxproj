@@ -164,6 +164,8 @@
   <ItemGroup>
     <None Include="..\Extern\Assets\Shaders\Basic_Sprite.frag" />
     <None Include="..\Extern\Assets\Shaders\Basic_Sprite.vert" />
+    <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag" />
+    <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

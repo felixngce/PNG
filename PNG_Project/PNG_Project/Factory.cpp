@@ -310,6 +310,8 @@ namespace png {
 		xformComponentType xform{ scaleVec,rotation };
 		setComponent<xformComponentType>(sqrEntityId, xform);
 
+		xformMatrixComponentType xformMatrix{};
+		setComponent<xformMatrixComponentType>(sqrEntityId, xformMatrix);
 
 
 

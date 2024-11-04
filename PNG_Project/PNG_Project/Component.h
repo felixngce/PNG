@@ -66,6 +66,10 @@ namespace png {
 		//pos represents translate
 	};
 
+	struct xformMatrixComponentType {
+		Matrix3x3 xformMatrix;
+	};
+
 	struct velocityComponentType {
 		Vector2DType velocity;
 	};
