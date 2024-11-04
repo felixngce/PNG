@@ -32,6 +32,7 @@ namespace png {
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
+		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
 
 		loadPrefab();
 
@@ -284,8 +285,12 @@ namespace png {
 		//Randomly generate pos for square	
 		// 
 		
-		float posX = getRandomFloat(-0.95f,0.95f);
-		float posY = getRandomFloat(-0.95f, 0.95f);
+		//float posX = getRandomFloat(-0.95f,0.95f);
+		//float posY = getRandomFloat(-0.95f, 0.95f);
+
+		float posX = getRandomFloat(-GLHelper::width / 2, GLHelper::width / 2);
+		float posY = getRandomFloat(-GLHelper::height / 2, GLHelper::height / 2);
+
 
 		float r = getRandomFloat(0.0f, 1.0f);
 		float g = getRandomFloat(0.0f, 1.0f);
@@ -302,19 +307,22 @@ namespace png {
 		//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
 		//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
-		float scalex = getRandomFloat(0.1f, 0.5f);
-		float scaley = getRandomFloat(0.1f, 0.5f);
+		//float scalex = getRandomFloat(0.1f, 0.5f);
+		//float scaley = getRandomFloat(0.1f, 0.5f);
+
+
+		float scalex = getRandomFloat(0.5f, 2.f);
+		float scaley = getRandomFloat(0.5f, 2.f);
+
+
 		//xform component
 		Vector2DType scaleVec{ scalex, scaley };
 		float rotation = 0.0f;
 		xformComponentType xform{ scaleVec,rotation };
 		setComponent<xformComponentType>(sqrEntityId, xform);
 
-
-
-
-
-		
+		xformMatrixComponentType xformMatrix{};
+		setComponent<xformMatrixComponentType>(sqrEntityId, xformMatrix);		
 	}
 
 }

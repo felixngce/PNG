@@ -61,6 +61,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <iostream>
 #include <string>
 #include "Vector2D.h"
+#include "GraphicsInclude.h"
 
 namespace png {
 
@@ -147,8 +148,23 @@ namespace png {
         */
         /**************************************************************************/
         friend Matrix3x3 operator*(const Matrix3x3& lhs, const Matrix3x3& rhs);
+        /**************************************************************************/
+        /*!
+            \brief
+            Creates a translation matrix that moves points by a specified amount in x and y.
 
-        
+            \param pResult
+            Reference to the matrix that will store the translation matrix.
+
+            \param x
+            The amount of translation along the x-axis.
+
+            \param y
+            The amount of translation along the y-axis.
+        */
+        /**************************************************************************/
+        static void convertToGLM(const Matrix3x3& customMatrix, glm::mat3& glmMatrix);
+
 
         /**************************************************************************/
         /*!

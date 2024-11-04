@@ -68,7 +68,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <stdlib.h>
 #include <string.h>
 
-
 // for rad
 constexpr float PIOVER180 = 0.0174532925199432f;
 
