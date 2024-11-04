@@ -173,14 +173,15 @@ void onObjectSpawn(const InputEvents::Event& event) {
 
     // Check if the key is a printable character
     std::string keyChar;
+    std::string objectSpawnOutput;
     if (keyEvent.key == GLFW_KEY_B) {
         InputHandler::spawning = true;
         keyChar = static_cast<char>(keyEvent.key);
-        std::cout << "Object Spawn - Key: " + keyChar
-            + ", Action: "
-            + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
-                keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
-            + ", event is: " + std::to_string(InputHandler::spawning) + "\n";
+        objectSpawnOutput = "Object Spawn - Key: " + keyChar
+                            + ", Action: "
+                            + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
+                               keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
+                            + ", Objects Spawning = " + std::to_string(InputHandler::spawning) + "\n";
 
     }
 
