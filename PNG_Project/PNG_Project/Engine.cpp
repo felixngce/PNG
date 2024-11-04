@@ -91,8 +91,7 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onKeyPress);
 		// Register onMouseButtonEvent as a listener for MouseButtonEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
-		// Register onMouseMove as a listener for MouseMoveEvent
-		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
+
 
 		gui::init(window->ptr_window);
 		/*****************************/
@@ -157,8 +156,8 @@ namespace png {
 
 		// Handle mouse input if inside
 		if (isMouseInside) {
-			// Your mouse input handling code here
-			std::cout << "Mouse is inside the image area" << std::endl;
+			// Register onMouseMove as a listener for MouseMoveEvent
+			InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
 		}
 
 
