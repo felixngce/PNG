@@ -38,6 +38,7 @@
 
 
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
+#define COUNT_TO_SWITCH_TO_INSTANCING 1
 #include "stb_image.h"
 
 #include "ext/matrix_transform.hpp"
@@ -294,10 +295,20 @@ namespace png {
 		//System gets each entity's data based on matching signature
 		entityCount = 0;
 		size_t maxEntity = componentFactory.getMaxEntity();
+
+		for (std::size_t i{}; i < maxEntity; ++i) {
+			if (!componentFactory.isPrefab(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+				entityCount++;
+			}
+			if (entityCount == componentFactory.getEntityCount()) {
+				break;
+			}
+		}
+
+		if (entityCount >= COUNT_TO_SWITCH_TO_INSTANCING) {
 			shaderDataArr.clear();
 			for (std::size_t i{}; i < maxEntity; ++i) {
 				if (!componentFactory.isPrefab(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
-					entityCount++;
 					xformObj objData;
 					xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
 					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
@@ -323,12 +334,12 @@ namespace png {
 					//objData.textureID = texture.id;
 
 					shaderDataArr.push_back(objData);
+					
 
 				}
-				if (entityCount == componentFactory.getEntityCount()) {
-					break;
-				}
+
 			}
+		}
 			
 		
 		if (entityCount > 0) {
@@ -345,7 +356,7 @@ namespace png {
 		
 		//temp
 		textureType& texture = assetsManager.getAsset<textureType>("Tile_Cracked_Star_Fill");
-
+		GLenum err;
 		// Render the fullscreen quad
 		glBindVertexArray(baseQuadVAO);
 		if (engineType::isBackgroundSet()) {
@@ -354,15 +365,12 @@ namespace png {
 			// Bind the background texture
 			glActiveTexture(GL_TEXTURE0);
 			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
+
 			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
 			CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
-		}
-		GLenum err;
-		while ((err = glGetError()) != GL_NO_ERROR) {
-			//std::cerr << "OpenGL error: " << err << std::endl;
-			pngDebug::output("OpenGL error when rendering");
 
 		}
+
 		shaderType& InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite");
 		glUseProgram(InstShader.id);  // Activate the shader program before rendering
 		// Update the maxInstance uniform every frame
@@ -371,52 +379,40 @@ namespace png {
 
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(entityCount));
 		glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
-		while ((err = glGetError()) != GL_NO_ERROR) {
-			//std::cerr << "OpenGL error: " << err << std::endl;
-			pngDebug::output("OpenGL error when rendering");
-
-		}
 		if (engineType::isDebug()) {
 			//Draw debug lines
 			glBindVertexArray(debugSquareMesh.vao);
 			//componentFactory.
 			if (entityCount > 1) {
 				glDrawElementsInstanced(GL_LINE_LOOP, static_cast<GLsizei>(debugSquareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLsizei>(entityCount));
-				while ((err = glGetError()) != GL_NO_ERROR) {
-					//std::cerr << "OpenGL error: " << err << std::endl;
-					pngDebug::output("OpenGL error when rendering");
 
-				}
 			}
 			else {
 				glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-				while ((err = glGetError()) != GL_NO_ERROR) {
-					//std::cerr << "OpenGL error: " << err << std::endl;
-					pngDebug::output("OpenGL error when rendering");
-
-				}
 
 			}
 		}
 		//Draw squareMesh
 		glBindVertexArray(squareMesh.vao);
 		//componentFactory.
-		if (entityCount > 1) {
+		if (entityCount >= COUNT_TO_SWITCH_TO_INSTANCING) {
 			textureType instancingTex = assetsManager.getAsset<textureType>("Tile_Aries_Fill");
-			CHECK_GL_ERROR(glUseProgram(instancingTex.id));
+			CHECK_GL_ERROR(glUseProgram(InstShader.id));
+
 			// Bind the background texture
 			glActiveTexture(GL_TEXTURE0);
 			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, instancingTex.id));
-			glUniform1i(glGetUniformLocation(instancingTex.id, "instTex"), 0);
-			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLint>(entityCount));
-			while ((err = glGetError()) != GL_NO_ERROR) {
-				//std::cerr << "OpenGL error: " << err << std::endl;
-				pngDebug::output("OpenGL error when rendering");
 
-			}
+			glUniform1i(glGetUniformLocation(InstShader.id, "instTex"), 0);
+			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLint>(entityCount));
+
+			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind texture
+
 		}
-		else if (entityCount == 1) {
-			glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
+			for (int i = 0; i < entityCount; i++) {
+				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+			}
 			while ((err = glGetError()) != GL_NO_ERROR) {
 				//std::cerr << "OpenGL error: " << err << std::endl;
 				pngDebug::output("OpenGL error when rendering");
