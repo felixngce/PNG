@@ -151,16 +151,14 @@ namespace png {
         /**************************************************************************/
         /*!
             \brief
-            Creates a translation matrix that moves points by a specified amount in x and y.
+            Converts the 3x3Matrix to a glm::mat3 matrix for graphics.
 
-            \param pResult
-            Reference to the matrix that will store the translation matrix.
+            \param customMatrix
+            Reference to the matrix to be converted to a glm::mat3.
 
-            \param x
-            The amount of translation along the x-axis.
+            \param glmMatrix
+            Reference to the matrix that is being converted
 
-            \param y
-            The amount of translation along the y-axis.
         */
         /**************************************************************************/
         static void convertToGLM(const Matrix3x3& customMatrix, glm::mat3& glmMatrix);

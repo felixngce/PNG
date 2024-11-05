@@ -212,8 +212,6 @@ namespace png
         \param glmMatrix
         Reference to the matrix that is being converted
 
-        \return
-        A glm::mat3 version of the matrix.
     */
     /**************************************************************************/
     void Matrix3x3::convertToGLM(const Matrix3x3& customMatrix, glm::mat3& glmMatrix) {

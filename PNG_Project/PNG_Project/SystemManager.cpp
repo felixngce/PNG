@@ -24,16 +24,12 @@ namespace png {
 		//physicsSystem.update();
 		//logicSystem.update();
 		//animationSystem.update();
-		double renderingTime = measureTime([this]() {
-			renderingSystem.update(); }
-		);
-		double transformationTime = measureTime([this]() {
-			transformationSystem.update(); 
-		});
-		std::cout << "Render Time: " << renderingTime << " ms\n";
-		std::cout << "xform Time: " << transformationTime << " ms\n";
-		//transformationSystem.update();
-		//renderingSystem.update();
+		//double renderingTime = measureTime([this]() {renderingSystem.update(); });
+		//double transformationTime = measureTime([this]() {transformationSystem.update(); });
+		//std::cout << "Render Time: " << renderingTime << " ms\n";
+		//std::cout << "xform Time: " << transformationTime << " ms\n";
+		transformationSystem.update();
+		renderingSystem.update();
 		return;
 	}
 

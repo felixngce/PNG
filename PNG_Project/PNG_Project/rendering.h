@@ -41,9 +41,9 @@ namespace png {
 			//glm::vec4 positionScale;
 			glm::mat4 transform;
 			//float rotation;
-
-			float r, g, b;        // Add padding to match 16-byte alignment
-			float padding; // To align struct to 16-byte boundaries (optional depending on padding)
+			glm::vec4 color;     // 16 bytes
+			//float r, g, b;        // Add padding to match 16-byte alignment
+			//int padding; // To align struct to 16-byte boundaries (optional depending on padding)
 
 
 		};

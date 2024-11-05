@@ -2,6 +2,7 @@
 #include "NewInputHandler.h"
 #include "Engine.h"
 #include "Assets.h"
+
 namespace png {
     void transformationSystemType::init(){
         //Set the system signature
@@ -12,8 +13,8 @@ namespace png {
     void transformationSystemType::update(){
 
 		int entityCount = 0;
-		const static float width = 1000.f;
-		const static float height = 1000.f;
+		const static float width = 300.f;
+		const static float height = 300.f;
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
@@ -22,22 +23,27 @@ namespace png {
 
 				xformMatrixComponentType xformMatrixData{};
 
-				Matrix3x3::Mtx33Identity(xformMatrixData.xformMatrix);
+				Matrix4x4::Mtx44Identity(xformMatrixData.xformMatrix);
 
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
 
-				float posX = posData.pos.x / GLHelper::width;
-				float posY = posData.pos.y / GLHelper::height;
-				float scaleX = width * xformData.scale.x / GLHelper::width;
-				float scaleY = height * xformData.scale.y / GLHelper::height;
-				Matrix3x3 scaleMatrix, rotMatrix, transMatrix;
-				Matrix3x3::Mtx33Scale(scaleMatrix, scaleX, scaleY);
-				Matrix3x3::Mtx33RotRad(rotMatrix, xformData.rotation);
-				Matrix3x3::Mtx33Translate(transMatrix, posX, posY);
+				float posX = posData.pos.x / (GLHelper::width / 2);
+				float posY = posData.pos.y / (GLHelper::height / 2);
+				//float scaleX = xformData.scale.x * (width / GLHelper::width);  // Scale relative to the width
+				//float scaleY = xformData.scale.y * (height / GLHelper::height); // Scale relative to the height
 
-				xformMatrixData.xformMatrix = scaleMatrix * rotMatrix * transMatrix;
+
+				float scaleX = width / (GLHelper::width / 2) * xformData.scale.x;
+				float scaleY = height / (GLHelper::height / 2) * xformData.scale.y;
+				Matrix4x4 scaleMatrix, rotMatrix, transMatrix;
+				Matrix4x4::Mtx44Scale(scaleMatrix, scaleX, scaleY,1);
+				Matrix4x4::Mtx44RotRad(rotMatrix, xformData.rotation);
+				Matrix4x4::Mtx44Translate(transMatrix, posX, posY,0);
+
+				//xformMatrixData.xformMatrix = scaleMatrix * rotMatrix * transMatrix;
+				xformMatrixData.xformMatrix = transMatrix * rotMatrix * scaleMatrix;
 
 
 				componentFactory.setComponent<xformMatrixComponentType>(i, xformMatrixData);

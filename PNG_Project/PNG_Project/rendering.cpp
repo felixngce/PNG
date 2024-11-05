@@ -193,6 +193,17 @@ namespace png {
 		}
 	}
 
+	void printGLMMatrix(const glm::mat4& matrix) {
+		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
+		for (int i = 0; i < 4; ++i) {
+			std::cout << "| ";
+			for (int j = 0; j < 4; ++j) {
+				std::cout << matrix[i][j] << " ";
+			}
+			std::cout << "|" << std::endl;
+		}
+	}
+
 	static bool testRendering = false;
 	std::vector<renderingSystemType::xformObj> shaderDataArr{}; // Whole data 
 
@@ -311,11 +322,13 @@ namespace png {
 					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
 					colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
 					xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(i);
-					glm::mat3 glmXformData{};
-					Matrix3x3::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
-					printMatrix(glmXformData);
-					glm::mat4 glmFinalXformData(glmXformData);
-					objData.transform = glmFinalXformData;
+					glm::mat4 glmXformData{};
+					Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+					//printMatrix(glmXformData);
+					objData.transform = glm::transpose(glmXformData);
+
+					//objData.transform = glmXformData;
+					printGLMMatrix(objData.transform);
 					//objData.positionScale = glm::vec4(posData.pos.x, posData.pos.y, xformData.scale.x, xformData.scale.y);
 					//objData.rotation = xformData.rotation;
 					/*std::cout<< "For: " << i << " Position: " << posData.pos.x << ", " << posData.pos.y
@@ -328,9 +341,10 @@ namespace png {
 					pngDebug::output(positionData, true);
 					///xFormDataArr.push_back(objData);
 					//Padding to ensure the size of the struct is a multiple of 16 bytes
-					objData.r = colorData.r;
-					objData.g = colorData.g;
-					objData.b = colorData.b;
+					//objData.r = colorData.r;
+					//objData.g = colorData.g;
+					//objData.b = colorData.b;
+					objData.color = glm::vec4(colorData.r, colorData.g, colorData.b, 1.0f);
 
 					shaderDataArr.push_back(objData);
 
