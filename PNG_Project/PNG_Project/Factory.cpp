@@ -33,6 +33,7 @@ namespace png {
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
 		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
+		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
 
 		loadPrefab();
 
@@ -323,6 +324,10 @@ namespace png {
 
 		xformMatrixComponentType xformMatrix{};
 		setComponent<xformMatrixComponentType>(sqrEntityId, xformMatrix);		
+
+		textureComponentType texture{};
+		texture.textureName = "Tile_Aries_Fill";
+		setComponent<textureComponentType>(sqrEntityId, texture);
 	}
 
 }

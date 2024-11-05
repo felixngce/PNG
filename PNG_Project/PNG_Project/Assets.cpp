@@ -127,6 +127,8 @@ namespace png {
 		stbi_image_free(data);  // Free the loaded image
 
 		texture.id = textureID;
+		texture.width = width;
+		texture.height = height;
 		return;
 	}
 

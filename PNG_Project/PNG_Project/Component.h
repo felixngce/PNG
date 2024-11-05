@@ -42,6 +42,7 @@ namespace png {
 		kXForm,
 		kVelocity,
 		kXFormMatrix,
+		kTexture,
 	};
 
 	//struct textureComponentType {
@@ -73,6 +74,10 @@ namespace png {
 
 	struct xformMatrixComponentType {
 		Matrix4x4 xformMatrix;
+	};
+
+	struct textureComponentType {
+		std::string textureName;
 	};
 	
 

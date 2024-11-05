@@ -48,6 +48,8 @@ namespace png {
 	struct textureType {
 		GLuint id;
 		GLuint quadVAO;
+		int width;
+		int height;
 	};
 
 	struct audioType {

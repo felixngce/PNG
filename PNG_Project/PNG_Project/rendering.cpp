@@ -106,6 +106,11 @@ namespace png {
 		glUseProgram(InstShader.id);
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(maxInstance));
 
+		//glGenTextures(1, &textureArray);
+		//glBindTexture(GL_TEXTURE_2D_ARRAY, textureArray);
+		//for(int i=0;i<)
+		//glTexStorage3D(GL_TEXTURE_2D_ARRAY, mipLevels, GL_RGBA8, width, height, numLayers);
+
 	}
 
 	/*
@@ -150,6 +155,58 @@ namespace png {
 		glEnableVertexAttribArray(1);
 
 		glBindVertexArray(0);
+	}
+
+	void renderingSystemType::createSquareMesh() {
+
+		// Define vertex position and color attributes
+		std::array<glm::vec2, 4>pos{
+			glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
+			glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
+		};
+
+		std::array<glm::vec2, 4> clr = {
+			glm::vec2(0.0f, 1.0f), glm::vec2(0.0f, 0.0f),
+			glm::vec2(1.0f, 0.0f), glm::vec2(1.0f, 1.0f)
+		};
+
+		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
+
+		squareMesh.idxCount = 6;
+
+		glCreateBuffers(1, &squareMesh.vbo);
+		glNamedBufferStorage(squareMesh.vbo, (sizeof(glm::vec2) * pos.size()) + (sizeof(glm::vec2) * clr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
+
+
+		glNamedBufferSubData(squareMesh.vbo, 0, pos.size() * sizeof(glm::vec2), pos.data());
+		glNamedBufferSubData(squareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec2) * clr.size(), clr.data());
+
+
+		// encapsulate information about contents of VBO and VBO handle
+		// to another object called VAO
+		glCreateVertexArrays(1, &squareMesh.vao);
+
+		// for vertex position array, we use vertex attribute index 8
+		// and vertex buffer binding point 3
+		glEnableVertexArrayAttrib(squareMesh.vao, 8);
+		glVertexArrayVertexBuffer(squareMesh.vao, 3, squareMesh.vbo, 0, sizeof(glm::vec2));
+
+		glVertexArrayAttribFormat(squareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(squareMesh.vao, 8, 3);
+		// for vertex color array, we use vertex attribute index 9
+		// and vertex buffer binding point 4
+		glEnableVertexArrayAttrib(squareMesh.vao, 9);
+		glVertexArrayVertexBuffer(squareMesh.vao, 4, squareMesh.vbo, sizeof(glm::vec2) * pos.size(), sizeof(glm::vec2));
+		glVertexArrayAttribFormat(squareMesh.vao, 9, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(squareMesh.vao, 9, 4);
+
+		glCreateBuffers(1, &squareMesh.ebo);
+		glNamedBufferStorage(squareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
+
+		glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);
+		glBindVertexArray(0);
+
+
 	}
 
 	//Main frame buffer that all game-related rendering will target
@@ -214,87 +271,6 @@ namespace png {
 
 
 
-		/*entityType selectedEntity = engineType::getSelectedEntity();*/
-		//double dt = FPSControlType::getInstance().getElapsedTime();
-
-
-
-		////Scale selectedEntity larger
-		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_UP)) {
-		//	//InputHandler::getInstance().key
-		//	if (selectedEntity < componentFactory.getEntityCount()) {
-		//		xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-		//		xformData.scale.x += 2.f * static_cast<float>(dt);
-		//		xformData.scale.y += 2.f * static_cast<float>(dt);
-		//		componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-		//	}
-		//}
-		////Scale selectedEntity smaller
-		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_DOWN)) {
-		//	if (selectedEntity < componentFactory.getEntityCount()) {
-		//		xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-		//		xformData.scale.x -= 2.f * static_cast<float>(dt);
-		//		xformData.scale.y -= 2.f * static_cast<float>(dt);
-		//		componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-		//	}
-		//}
-
-		////Rotate selectedEntity clockwise
-		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_LEFT)) {
-		//	if (selectedEntity < componentFactory.getEntityCount()) {
-		//		xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-		//		xformData.rotation += M_PI_2D * static_cast<float>(dt);
-		//		componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-		//	}
-		//}
-		////Rotate selectedEntity counter-clockwise
-		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_RIGHT)) {
-		//	if (selectedEntity < componentFactory.getEntityCount()) {
-		//		xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
-		//		xformData.rotation -= M_PI_2D * static_cast<float>(dt);
-		//		componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-		//	}
-		//}
-		////Scale selectedEntity larger
-		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_W)) {
-		//	//InputHandler::getInstance().key
-		//	if (selectedEntity < componentFactory.getEntityCount()) {
-		//		positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-		//		//posData.pos.x += 1.f * static_cast<float>(dt);
-		//		posData.pos.y += 3.f * static_cast<float>(dt);
-		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-		//	}
-		//}
-		////Scale selectedEntity larger
-		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_S)) {
-		//	//InputHandler::getInstance().key
-		//	if (selectedEntity < componentFactory.getEntityCount()) {
-		//		positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-		//		//posData.pos.x += 1.f * static_cast<float>(dt);
-		//		posData.pos.y -= 3.f * static_cast<float>(dt);
-		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-		//	}
-		//}
-		////Scale selectedEntity larger
-		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_A)) {
-		//	//InputHandler::getInstance().key
-		//	if (selectedEntity < componentFactory.getEntityCount()) {
-		//		positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-		//		posData.pos.x -= 3.f * static_cast<float>(dt);
-		//		//posData.pos.y += 1.f * static_cast<float>(dt);
-		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-		//	}
-		//}
-		////Scale selectedEntity larger
-		//if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_D)) {
-		//	//InputHandler::getInstance().key
-		//	if (selectedEntity < componentFactory.getEntityCount()) {
-		//		positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-		//		posData.pos.x += 3.f * static_cast<float>(dt);
-		//		//posData.pos.y += 1.f * static_cast<float>(dt);
-		//		componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-		//	}
-		//}
 		// Register onKeyPress as a listener for KeyEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 
@@ -306,8 +282,6 @@ namespace png {
 		else {
 			InputHandler::spawning = false;
 		}
-
-
 
 
 		//System gets each entity's data based on matching signature
@@ -322,29 +296,24 @@ namespace png {
 					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
 					colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
 					xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(i);
+					//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
+
+					//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
+
 					glm::mat4 glmXformData{};
 					Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
 					//printMatrix(glmXformData);
 					objData.transform = glm::transpose(glmXformData);
 
-					//objData.transform = glmXformData;
-					printGLMMatrix(objData.transform);
-					//objData.positionScale = glm::vec4(posData.pos.x, posData.pos.y, xformData.scale.x, xformData.scale.y);
-					//objData.rotation = xformData.rotation;
-					/*std::cout<< "For: " << i << " Position: " << posData.pos.x << ", " << posData.pos.y
-						<< " Scale: " << xformData.scale.x << ", " << xformData.scale.y
-						<< " Rotation: " << xformData.rotation << std::endl;*/
 					std::string positionData = "For " + std::to_string(i) + " Position: " + std::to_string(posData.pos.x);
 					positionData += ", " + std::to_string(posData.pos.y);
 					positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
 					positionData += " Rotation: " + std::to_string(xformData.rotation);
 					pngDebug::output(positionData, true);
-					///xFormDataArr.push_back(objData);
-					//Padding to ensure the size of the struct is a multiple of 16 bytes
-					//objData.r = colorData.r;
-					//objData.g = colorData.g;
-					//objData.b = colorData.b;
+
 					objData.color = glm::vec4(colorData.r, colorData.g, colorData.b, 1.0f);
+
+					//objData.textureID = texture.id;
 
 					shaderDataArr.push_back(objData);
 
@@ -442,7 +411,7 @@ namespace png {
 			}
 
 		}
-
+		// Sends game frame to imgui to render as texture
 		engineType::setTextureID(frameBufferTexture);
 
 		glUseProgram(0);
@@ -451,55 +420,7 @@ namespace png {
 
 
 	
-    void renderingSystemType::createSquareMesh() {
-        // Define vertex position and color attributes
-        std::array<glm::vec2, 4>pos{
-            glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f),
-            glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f)
-        };
 
-        std::array<glm::vec3, 4> clr = {
-            glm::vec3(1.f, 0.f, 0.f), glm::vec3(0.f, 1.f, 0.f),
-            glm::vec3(0.f, 0.f, 1.f), glm::vec3(1.f, 1.f, 1.f)
-        };
-
-        constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
-
-        squareMesh.idxCount = 6;
-
-        glCreateBuffers(1, &squareMesh.vbo);
-        glNamedBufferStorage(squareMesh.vbo, (sizeof(glm::vec2) * pos.size()) + (sizeof(glm::vec3) * clr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
-
-
-        glNamedBufferSubData(squareMesh.vbo, 0, pos.size() * sizeof(glm::vec2), pos.data());
-		glNamedBufferSubData(squareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec3) * clr.size(),clr.data());
-
-
-		// encapsulate information about contents of VBO and VBO handle
-		// to another object called VAO
-		glCreateVertexArrays(1, &squareMesh.vao);
-
-		// for vertex position array, we use vertex attribute index 8
-		// and vertex buffer binding point 3
-		glEnableVertexArrayAttrib(squareMesh.vao, 8);
-		glVertexArrayVertexBuffer(squareMesh.vao, 3, squareMesh.vbo, 0, sizeof(glm::vec2));
-
-		glVertexArrayAttribFormat(squareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(squareMesh.vao, 8, 3);
-		// for vertex color array, we use vertex attribute index 9
-		// and vertex buffer binding point 4
-		glEnableVertexArrayAttrib(squareMesh.vao, 9);
-		glVertexArrayVertexBuffer(squareMesh.vao, 4, squareMesh.vbo, sizeof(glm::vec2) * pos.size(), sizeof(glm::vec3));
-		glVertexArrayAttribFormat(squareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(squareMesh.vao, 9, 4);
-
-        glCreateBuffers(1, &squareMesh.ebo);
-        glNamedBufferStorage(squareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
-
-		glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);
-		glBindVertexArray(0);
-
-    }
 	void renderingSystemType::createDebuggingLinesMesh() {
 		// Define vertex position and color attributes
 
