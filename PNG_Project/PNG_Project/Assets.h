@@ -110,6 +110,15 @@ namespace png {
 		bool haveAsset(std::string key) {
 			return nameToAssetDataMap.find(key) != nameToAssetDataMap.end();
 		}
+
+		int getAssetCount()const {
+			return nameToAssetDataMap.size();
+		}
+
+		const std::unordered_map<std::string, T>& getAllAssets() const {
+			return nameToAssetDataMap;
+		}
+
 	private:
 		std::unordered_map<std::string, T> nameToAssetDataMap;
 	};
@@ -210,6 +219,37 @@ namespace png {
 			}
 		}
 
+
+		template <typename T>
+		const std::unordered_map<std::string, T>& getAllAssets() {
+			assetsIDType assetsID = getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			if (typedAsset == nullptr) {
+				throw std::runtime_error("Failed dynamic_cast for asset type");
+			}
+			else {
+				return typedAsset->getAllAssets();
+			}
+		}
+
+		/*
+			Gets no. of loaded assets for the specified type.
+			Get using assetsManager.getAssetCount<type>();
+		*/
+		template <typename T>
+		int getAssetCount() {
+			assetsIDType assetsID = getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+
+			if (typedAsset == nullptr) {
+				throw("Failed dynamic_cast for asset type");
+			}
+			else {
+				return typedAsset->getAssetCount();
+			}
+		}
 		/*
 			Unload all the assets
 		*/

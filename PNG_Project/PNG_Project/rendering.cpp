@@ -25,6 +25,7 @@
 	- printBufferRawData(): Prints the raw buffer data as bits for debugging purposes.
 ************************************************************************/
 #include <array>         // For std::array
+#include <cmath>
 
 #include "Rendering.h"
 #include "Engine.h"
@@ -108,8 +109,14 @@ namespace png {
 
 		//glGenTextures(1, &textureArray);
 		//glBindTexture(GL_TEXTURE_2D_ARRAY, textureArray);
-		//for(int i=0;i<)
-		//glTexStorage3D(GL_TEXTURE_2D_ARRAY, mipLevels, GL_RGBA8, width, height, numLayers);
+		//int texArrWidth = assetsManager.getAsset<textureType>("Tile_Aries_Fill").width;
+		//int texArrHeight = assetsManager.getAsset<textureType>("Tile_Aries_Fill").height;
+		//std::unordered_map<std::string, textureType> texMap = assetsManager.getAllAssets<textureType>();
+		//int layers = texMap.size();																			//No. of textures in the texArray
+		//int mipLevels = static_cast<int>(std::floor(std::log2(std::max(texArrWidth, texArrHeight))) + 1);
+		//glTexStorage3D(GL_TEXTURE_2D_ARRAY, mipLevels, GL_RGBA8, texArrWidth, texArrHeight, layers);
+		
+
 
 	}
 
@@ -395,6 +402,12 @@ namespace png {
 		glBindVertexArray(squareMesh.vao);
 		//componentFactory.
 		if (entityCount > 1) {
+			textureType instancingTex = assetsManager.getAsset<textureType>("Tile_Aries_Fill");
+			CHECK_GL_ERROR(glUseProgram(instancingTex.id));
+			// Bind the background texture
+			glActiveTexture(GL_TEXTURE0);
+			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, instancingTex.id));
+			glUniform1i(glGetUniformLocation(instancingTex.id, "instTex"), 0);
 			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLint>(entityCount));
 			while ((err = glGetError()) != GL_NO_ERROR) {
 				//std::cerr << "OpenGL error: " << err << std::endl;

@@ -167,6 +167,8 @@ namespace png {
 
 	//Overload function for unloading asset
 	
+
+
 	template<typename T>
 	void unloadAsset(T&){
 		throw("dont have the unload function for this asset type");

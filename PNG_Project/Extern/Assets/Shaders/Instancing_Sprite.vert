@@ -2,7 +2,7 @@
     layout (location=8) in vec2 aVertexPosition;
 	layout (location=9) in vec2 aTexCoord;
 	//layout (location=1) in vec2 aTexCoord;
-	//out vec2 TexCoord;
+	out vec2 TexCoord;
 	struct xformObj {
 		mat4 transform;      // 3x3 transformation matrix       
 		float r, g, b;    
@@ -32,5 +32,5 @@
 		// Set color from the instance data
 		vColor = vec3(translations[gl_InstanceID].r, translations[gl_InstanceID].g, translations[gl_InstanceID].b);
 
-		//TexCoord = aTexCoord;
+		TexCoord = aTexCoord;
     }
