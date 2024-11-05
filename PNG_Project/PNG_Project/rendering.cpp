@@ -321,6 +321,8 @@ namespace png {
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
 		render();
+		RenderText("ilovegam", 0.0f, 0.0f, 50.0f, glm::vec3(0.0f, 1.0f, 1.0f), 0);
+
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	}
 
@@ -401,7 +403,6 @@ namespace png {
 				pngDebug::output("OpenGL error when rendering");
 
 			}
-
 		}
 
 		engineType::setTextureID(frameBufferTexture);
@@ -410,6 +411,47 @@ namespace png {
 		glBindVertexArray(0);
 	}
 
+	void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
+	{
+		// Assumes you have a shader active and a color uniform set up in the shader
+		shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
+		glUseProgram(bgShader.id);
+
+
+		glUniform3f(glGetUniformLocation(bgShader.id, "textColor"), color.x, color.y, color.z); // Replace '0' with the actual shader program ID
+		glActiveTexture(GL_TEXTURE0);
+		glBindVertexArray(FontRenderer::VAO);
+
+		for (const char& c : text)
+		{
+			Character ch = FontRenderer::CharMapList[index][c];
+
+			float xpos = x + ch.Bearing.x * scale;
+			float ypos = y - (ch.Size.y - ch.Bearing.y) * scale;
+			float w = ch.Size.x * scale;
+			float h = ch.Size.y * scale;
+
+			float vertices[6][4] = {
+				{xpos, ypos + h, 0.0f, 0.0f},
+				{xpos, ypos, 0.0f, 1.0f},
+				{xpos + w, ypos, 1.0f, 1.0f},
+
+				{xpos, ypos + h, 0.0f, 0.0f},
+				{xpos + w, ypos, 1.0f, 1.0f},
+				{xpos + w, ypos + h, 1.0f, 0.0f} };
+
+			glBindTexture(GL_TEXTURE_2D, ch.TextureID);
+			glBindTextureUnit(0, ch.TextureID);
+			glBindBuffer(GL_ARRAY_BUFFER, FontRenderer::VBO);
+			glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+			glDrawArrays(GL_TRIANGLES, 0, 6);
+
+			x += (ch.Advance >> 6) * scale; // Advance cursor by 1/64th pixels
+		}
+
+		glBindVertexArray(0);
+		glBindTexture(GL_TEXTURE_2D, 0);
+	}
 
 	
     void renderingSystemType::createSquareMesh() {

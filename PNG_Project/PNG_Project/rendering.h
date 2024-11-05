@@ -27,6 +27,7 @@
 #pragma once
 
 #include "GraphicsInclude.h"
+#include "Font.h"
 #include "Factory.h"
 #include "Assets.h"
 #include "System.h"
@@ -44,6 +45,9 @@ namespace png {
 
 
 		};
+
+		void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
+
 		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf }
 			, colShader{}, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, texShader{}, projection{}, frameBuffer{}, frameBufferTexture{} {}
 		void init() override;
