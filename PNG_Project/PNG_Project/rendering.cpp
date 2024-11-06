@@ -34,6 +34,7 @@
 #include "Maths.h"
 #include "NewInputHandler.h"
 #include "Assets.h"
+#include "Font.h"
 
 
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
@@ -321,6 +322,7 @@ namespace png {
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
 		render();
+		//FontRenderer::SetupRenderData();
 		RenderText("ilovegam", 0.0f, 0.0f, 50.0f, glm::vec3(0.0f, 1.0f, 1.0f), 0);
 
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -417,9 +419,12 @@ namespace png {
 		shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
 		glUseProgram(bgShader.id);
 
+		std::cout << "Shader Program ID: " << bgShader.id << std::endl;
+
 
 		glUniform3f(glGetUniformLocation(bgShader.id, "textColor"), color.x, color.y, color.z); // Replace '0' with the actual shader program ID
 		glActiveTexture(GL_TEXTURE0);
+
 		glBindVertexArray(FontRenderer::VAO);
 
 		for (const char& c : text)
@@ -440,13 +445,19 @@ namespace png {
 				{xpos + w, ypos, 1.0f, 1.0f},
 				{xpos + w, ypos + h, 1.0f, 0.0f} };
 
+			// Blind the character texture and upload vertex data
 			glBindTexture(GL_TEXTURE_2D, ch.TextureID);
-			glBindTextureUnit(0, ch.TextureID);
+			//glBindTextureUnit(0, ch.TextureID);
 			glBindBuffer(GL_ARRAY_BUFFER, FontRenderer::VBO);
 			glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+
+			// Draw character quad
 			glDrawArrays(GL_TRIANGLES, 0, 6);
 
+			// Advance position for the next glyph
 			x += (ch.Advance >> 6) * scale; // Advance cursor by 1/64th pixels
+			std::cout << "Texture ID for '" << c << "': " << ch.TextureID << std::endl;
+
 		}
 
 		glBindVertexArray(0);

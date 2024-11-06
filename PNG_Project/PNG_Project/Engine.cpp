@@ -105,6 +105,7 @@ namespace png {
 
 		FontRenderer::Init();
 		FontRenderer::LoadFont("../BrawlerRegular.ttf", 48);
+		FontRenderer::SetupRenderData();
 
 		return kOk;
 	}
