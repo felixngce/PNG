@@ -3,6 +3,7 @@
 #include <GLFW/glfw3.h>
 #include <typeindex>
 #include <iostream>
+#include "engine.h"
 
 // Static member initialization
 InputEvents::Dispatcher InputHandler::dispatcher;
@@ -144,12 +145,13 @@ void InputHandler::getMousePosition(double& x, double& y) {
 // Listener function for MouseMoveEvent
 void onMouseMove(const InputEvents::Event& event) {
     const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+    /*pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
 
-    std::string mousePositionOutput;
-    mousePositionOutput = "Current mouse Position: (" + std::to_string(moveEvent.getX())
-                        + ", " + std::to_string(moveEvent.getY()) + ")" + "\n";
-    debug.addOutput(mousePositionOutput);
+        std::string mousePositionOutput;
+        mousePositionOutput = "Current mouse Position: (" + std::to_string(moveEvent.getX())
+            + ", " + std::to_string(moveEvent.getY()) + ")" + "\n";
+        debug.addOutput(mousePositionOutput);*/
+
 }
 
 

@@ -82,7 +82,7 @@ public:
     static InputEvents::Dispatcher dispatcher;
     // Function to get the current mouse position
 
-    void getMousePosition(double& x, double& y);
+    static void getMousePosition(double& x, double& y);
     static bool spawning;
 
 
@@ -101,4 +101,5 @@ private:
 void onMouseButtonPress(const InputEvents::Event& event);
 void onKeyPress(const InputEvents::Event& event);
 void onMouseMove(const InputEvents::Event& event);
+void onMouseMoveDebug(const InputEvents::Event& event);
 void onObjectSpawn(const InputEvents::Event& event);

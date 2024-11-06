@@ -71,6 +71,8 @@ namespace png {
 	static double totalDeltaTime = 0;
 	static double FPS = 0;
 	static double totalElapsed = 0;
+	ImVec2 engineType::windowPos{ 0,0 };
+	ImVec2 engineType::windowSize{ 0,0 };
 
 	engineStateType engineType::init() {
 		////test output is here
@@ -84,6 +86,7 @@ namespace png {
 		componentFactory.init();
 		assetsManager.init();
 		systemManager.init();
+		
 
 		//input handling
 		InputHandler::init(window->ptr_window);
@@ -92,6 +95,7 @@ namespace png {
 		// Register onMouseButtonEvent as a listener for MouseButtonEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
 
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
 
 		gui::init(window->ptr_window);
 		/*****************************/
@@ -142,24 +146,31 @@ namespace png {
 		ImTextureID texID = (void*)(intptr_t)gameTextureID;
 		ImGui::Image(texID, availableSize);
 
+		
 		// Get the window position and size
-		ImVec2 windowPos = ImGui::GetCursorScreenPos();
-		ImVec2 windowSize = availableSize; // Size of the image
+		windowPos = ImGui::GetCursorScreenPos();
+		windowSize = availableSize; // Size of the image
 
 		// Get the current mouse position
-		ImVec2 mousePos = ImGui::GetMousePos();
+		double mousePosx;
+		double mousePosy;
+		InputHandler::getMousePosition(mousePosx, mousePosy);
 
 		// Check if the mouse is inside the image area
 		// windowPos is bottomleft
-		bool isMouseInside = (mousePos.x >= windowPos.x && mousePos.x <= windowPos.x + windowSize.x &&
-			mousePos.y <= windowPos.y && mousePos.y >= windowPos.y - windowSize.y);
+		bool isMouseInside = (mousePosx >= windowPos.x && mousePosx <= windowPos.x + windowSize.x &&
+			mousePosy <= windowPos.y && mousePosy >= windowPos.y - windowSize.y);
 
 		// Handle mouse input if inside
 		if (isMouseInside) {
-			// Register onMouseMove as a listener for MouseMoveEvent
-			InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
-		}
+			pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+			std::string mousePositionOutput;
+			mousePositionOutput = "Current mouse Position: (" + std::to_string(mousePosx)
+				+ ", " + std::to_string(mousePosy) + ")" + "\n";
+			debug.addOutput(mousePositionOutput);
 
+		}
+		
 
 		gui::end();
 		//ImGui Start, all codes and system calls should be between this and 
