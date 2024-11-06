@@ -108,6 +108,7 @@ void gui::begin(const char * windowName){ // Define the start of a window with w
     /* ImGui code here -
     To create a new window and output text
     */
+    //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
     ImGui::Begin(windowName);
 
 }
@@ -116,7 +117,8 @@ void gui::beginWMenu(const char* windowName) { // Define the start of a window w
     /* ImGui code here -
     To create a new window and output text
     */
-    ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar);
+    //ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove);
+    ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar );
 
 }
     

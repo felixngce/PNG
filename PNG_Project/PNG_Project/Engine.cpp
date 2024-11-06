@@ -426,6 +426,14 @@ namespace png {
 		/* Poll for and process events */
 		glfwPollEvents();
 		eventManager.dispatchEvent();
+		GLint w{ GLHelper::width }, h{ GLHelper::height };
+		static GLint old_w{}, old_h{};
+		// update viewport settings in vps only if window's dimension change
+		if (w != old_w || h != old_h) {
+			
+			old_w = w;
+			old_h = h;
+		}
 
 		//Check for whether engine continue
 		if (glfwWindowShouldClose(window->ptr_window)) {
