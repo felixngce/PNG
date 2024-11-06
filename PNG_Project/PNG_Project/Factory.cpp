@@ -204,9 +204,9 @@ namespace png {
 		rapidjson::Document document{};
 		fileManagerType::getInstance().readJSON(filename, document);
 		if (document.HasMember("entities list") && document["entities list"].IsArray()) {
-			rapidjson::Value& entityesArray = document["entities list"];
-			for (rapidjson::SizeType i = 0; i < entityesArray.Size(); ++i) {
-				rapidjson::Value& entityData = entityesArray[i];
+			rapidjson::Value& entitesArray = document["entities list"];
+			for (rapidjson::SizeType i = 0; i < entitesArray.Size(); ++i) {
+				rapidjson::Value& entityData = entitesArray[i];
 				deserializeEntity(entityData);
 			}
 		}

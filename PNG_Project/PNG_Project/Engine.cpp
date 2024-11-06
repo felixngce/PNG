@@ -64,10 +64,7 @@ namespace png {
 	GLuint engineType::gameTextureID{};
 	entityType engineType::selectedEntity = SIZE_MAX;
 
-	//Temp For M1
-	int r = 255;
-	int g = 0;
-	int blue = 255;
+
 	std::string MatrixTests;
 	std::string VectorTests;
 	static int frameCount = 0;
@@ -186,8 +183,11 @@ namespace png {
 			ImGui::EndMenuBar();
 
 		}
-		ImGui::InputText("filename", buf, 64);
-		ImGui::Text("Default Filename will be DefaultScene.json. File will be overwritten if existing file name is given.");
+		ImGui::InputTextWithHint("Filename", "Filename to save to", buf, 64);
+		
+		ImGui::Text("Default Filename will be DefaultScene.json.");
+		ImGui::Text("File will be overwritten if an ");
+		ImGui::Text("existing file name is given.");
 		gui::end();
 		gui::begin("Inspector");
 
@@ -214,6 +214,25 @@ namespace png {
 			//eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
 			componentFactory.addSquareEntity();
 			pngDebug::output("Object Added");
+
+			/*std::string prefabName = eventManager.executeQuery(baseQueryType<std::string>([&]() ->
+			const std::string& {
+				return componentFactory.getPrefabName();
+			}));*/
+			//std::cerr << "prefabName: " << prefabName << std::endl;
+
+		}
+		if (ImGui::Button("Clone Game Object")) {
+			//eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
+			if (selectedEntity != -1) {
+				componentFactory.cloneEntity(selectedEntity);
+				pngDebug::output("Object Cloned");
+
+			}
+			else {
+				pngDebug::output("Select a valid object!");
+			}
+
 
 			/*std::string prefabName = eventManager.executeQuery(baseQueryType<std::string>([&]() ->
 			const std::string& {
@@ -267,7 +286,6 @@ namespace png {
 			for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
 				std::string name = prefabArrayRf[i].prefabName;
 				pngDebug::output(name, 100, 100, 0);
-				std::cout << name << std::endl;
 			}
 
 		}
@@ -445,7 +463,7 @@ namespace png {
 
 
 
-		pngDebug::output(str, r, 100, 0);
+		pngDebug::output(str, 180, 180, 0);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
 		totalDeltaTime += fpsControl.getCurrentTime();
 		/* ImGui Mouse Cursor Output Delete */
@@ -475,14 +493,14 @@ namespace png {
 		/* Poll for and process events */
 		glfwPollEvents();
 		eventManager.dispatchEvent();
-		GLint w{ GLHelper::width }, h{ GLHelper::height };
-		static GLint old_w{}, old_h{};
-		// update viewport settings in vps only if window's dimension change
-		if (w != old_w || h != old_h) {
-			
-			old_w = w;
-			old_h = h;
-		}
+		//GLint w{ GLHelper::width }, h{ GLHelper::height };
+		////static GLint old_w{}, old_h{};
+		////// update viewport settings in vps only if window's dimension change
+		////if (w != old_w || h != old_h) {
+		////	
+		////	old_w = w;
+		////	old_h = h;
+		////}
 
 		//Check for whether engine continue
 		if (glfwWindowShouldClose(window->ptr_window)) {
