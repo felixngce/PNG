@@ -298,7 +298,7 @@ namespace png {
 		matchingEntities.clear();
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if (!componentFactory.isPrefab(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
 				matchingEntities.push_back(i);
 			}
@@ -369,6 +369,7 @@ namespace png {
 			CHECK_GL_ERROR(glUseProgram(bgShader.id));
 			// Bind the background texture
 			glActiveTexture(GL_TEXTURE0);
+			
 			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
 
 			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
@@ -456,6 +457,7 @@ namespace png {
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
 
 				glActiveTexture(GL_TEXTURE0);
+				
 				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
