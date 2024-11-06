@@ -32,7 +32,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "File.h"
 #include "Serialization.h"
 #include "Window.h"
-#include "InputHandler.h"
+#include "NewInputHandler.h"
 #include "Assets.h"
 #include "Events.h"
 #include "SystemManager.h"

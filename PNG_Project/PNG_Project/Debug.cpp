@@ -185,6 +185,24 @@ void pngDebug::output(std::string string, double integerInput, int r, int g, int
 //
 //}
 
+std::string getCurrentTime() {
+    // Get current time as a time_point
+    auto now = std::chrono::system_clock::now();
+
+    // Convert to time_t for easier formatting
+    std::time_t now_c = std::chrono::system_clock::to_time_t(now);
+
+    // Buffer for the time string
+    char buffer[26]; // Sufficient size for ctime_s
+
+    // Use ctime_s to safely convert time_t to a string
+    if (ctime_s(buffer, sizeof(buffer), &now_c) == 0) {
+        return std::string(buffer); // ctime_s does not add a newline
+    }
+    else {
+        return "Error getting current time.";
+    }
+}
 
 void pngDebug::catching(){
     try {
@@ -250,9 +268,9 @@ void pngDebug::catching(){
         // Create and open a text file
         std::ofstream MyLogger("Logs.txt", std::ios_base::app);
         // Write to the file
+        MyLogger << getCurrentTime();
         MyLogger << e;
         MyLogger << std::endl;
-
         // Close the file
         MyLogger.close();
     }

@@ -68,7 +68,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <stdlib.h>
 #include <string.h>
 
-
 // for rad
 constexpr float PIOVER180 = 0.0174532925199432f;
 
@@ -223,6 +222,45 @@ namespace png {
         result.m[15] = lhs.m[12] * rhs.m[3] + lhs.m[13] * rhs.m[7] + lhs.m[14] * rhs.m[11] + lhs.m[15] * rhs.m[15];
 
         return result;
+    }
+
+    /**************************************************************************/
+        /*!
+            \brief
+            Creates a translation matrix that moves points by a specified amount in x and y.
+
+            \param pResult
+            Reference to the matrix that will store the translation matrix.
+
+            \param x
+            The amount of translation along the x-axis.
+
+            \param y
+            The amount of translation along the y-axis.
+        */
+	/**************************************************************************/
+    void Matrix4x4::convertToGLM(const Matrix4x4& customMatrix, glm::mat4& glmMatrix) {
+        // GLM is column-major, so we need to rearrange the data accordingly
+
+        glmMatrix[0][0] = customMatrix.m[0];   // First column
+        glmMatrix[1][0] = customMatrix.m[4];
+        glmMatrix[2][0] = customMatrix.m[8];
+        glmMatrix[3][0] = customMatrix.m[12];
+
+        glmMatrix[0][1] = customMatrix.m[1];   // Second column
+        glmMatrix[1][1] = customMatrix.m[5];
+        glmMatrix[2][1] = customMatrix.m[9];
+        glmMatrix[3][1] = customMatrix.m[13];
+
+        glmMatrix[0][2] = customMatrix.m[2];   // Third column
+        glmMatrix[1][2] = customMatrix.m[6];
+        glmMatrix[2][2] = customMatrix.m[10];
+        glmMatrix[3][2] = customMatrix.m[14];
+
+        glmMatrix[0][3] = customMatrix.m[3];   // Fourth column (translation)
+        glmMatrix[1][3] = customMatrix.m[7];
+        glmMatrix[2][3] = customMatrix.m[11];
+        glmMatrix[3][3] = customMatrix.m[15];
     }
 
     /**************************************************************************/

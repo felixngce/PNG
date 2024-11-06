@@ -61,7 +61,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <iostream>
 #include "Vector2D.h"
 #include <string>
-
+#include "GraphicsInclude.h"
 namespace png {
 
     class Matrix4x4 {
@@ -149,6 +149,21 @@ namespace png {
         */
         /**************************************************************************/
         friend Matrix4x4 operator*(const Matrix4x4& lhs, const Matrix4x4& rhs);
+
+        /**************************************************************************/
+        /*!
+            \brief
+            Converts the 4x4Matrix to a glm::mat4 matrix for graphics.
+
+            \param customMatrix
+            Reference to the matrix to be converted to a glm::mat4.
+
+            \param glmMatrix
+            Reference to the matrix that is being converted
+
+        */
+        /**************************************************************************/
+        static void convertToGLM(const Matrix4x4& customMatrix, glm::mat4& glmMatrix);
 
         /**************************************************************************/
         /*!

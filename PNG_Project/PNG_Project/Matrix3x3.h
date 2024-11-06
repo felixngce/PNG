@@ -61,6 +61,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <iostream>
 #include <string>
 #include "Vector2D.h"
+#include "GraphicsInclude.h"
 
 namespace png {
 
@@ -147,8 +148,21 @@ namespace png {
         */
         /**************************************************************************/
         friend Matrix3x3 operator*(const Matrix3x3& lhs, const Matrix3x3& rhs);
+        /**************************************************************************/
+        /*!
+            \brief
+            Converts the 3x3Matrix to a glm::mat3 matrix for graphics.
 
-        
+            \param customMatrix
+            Reference to the matrix to be converted to a glm::mat3.
+
+            \param glmMatrix
+            Reference to the matrix that is being converted
+
+        */
+        /**************************************************************************/
+        static void convertToGLM(const Matrix3x3& customMatrix, glm::mat3& glmMatrix);
+
 
         /**************************************************************************/
         /*!

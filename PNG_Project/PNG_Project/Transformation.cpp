@@ -1,6 +1,7 @@
 #include "Transformation.h"
-#include "InputHandler.h"
+#include "NewInputHandler.h"
 #include "Engine.h"
+#include "Assets.h"
 
 namespace png {
     void transformationSystemType::init(){
@@ -10,7 +11,53 @@ namespace png {
     }
 
     void transformationSystemType::update(){
-		entityType selectedEntity = engineType::getSelectedEntity();
+
+		int entityCount = 0;
+		const static float width = 300.f;
+		const static float height = 300.f;
+		size_t maxEntity = componentFactory.getMaxEntity();
+		for (std::size_t i{}; i < maxEntity; ++i) {
+			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+
+				
+
+				xformMatrixComponentType xformMatrixData{};
+
+				Matrix4x4::Mtx44Identity(xformMatrixData.xformMatrix);
+
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
+				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
+				//if (componentFactory.getSignature(i) & static_cast<std::bitset<32>>(componentFactory.getComponentID<textureComponentType>())) {
+
+				//}
+				//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
+				//assetsManager.
+				float posX = posData.pos.x / (GLHelper::width / 2);
+				float posY = posData.pos.y / (GLHelper::height / 2);
+				//float scaleX = xformData.scale.x * (width / GLHelper::width);  // Scale relative to the width
+				//float scaleY = xformData.scale.y * (height / GLHelper::height); // Scale relative to the height
+
+
+				//float scaleX = width / (GLHelper::width / 2) * xformData.scale.x;
+				//float scaleY = height / (GLHelper::height / 2) * xformData.scale.y;
+
+				float scaleX = 1, scaleY = 1;
+
+				Matrix4x4 scaleMatrix, rotMatrix, transMatrix;
+				Matrix4x4::Mtx44Scale(scaleMatrix, scaleX, scaleY,1);
+				Matrix4x4::Mtx44RotRad(rotMatrix, xformData.rotation);
+				Matrix4x4::Mtx44Translate(transMatrix, posX, posY,0);
+
+				//xformMatrixData.xformMatrix = scaleMatrix * rotMatrix * transMatrix;
+				xformMatrixData.xformMatrix = transMatrix * rotMatrix * scaleMatrix;
+
+
+				componentFactory.setComponent<xformMatrixComponentType>(i, xformMatrixData);
+
+			}
+		}
+		/*entityType selectedEntity = engineType::getSelectedEntity();
 		double dt = FPSControlType::getInstance().getElapsedTime();
 		//Scale selectedEntity larger
 		if (InputHandler::getInstance().isKeyPressed(GLFW_KEY_UP)) {
@@ -88,9 +135,84 @@ namespace png {
 				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 			}
 		}
+		*/
     }
 
     void transformationSystemType::terminate(){
 
     }
+	/*
+	void transformationSystemType::transformationScalingInput(const InputEvents::Event& event) {
+		const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
+		png::entityType selectedEntity = png::engineType::getSelectedEntity();
+		double dt = png::FPSControlType::getInstance().getElapsedTime();
+
+		if (selectedEntity < componentFactory.getEntityCount()) {
+			// Check for key presses using a switch statement
+			switch (keyEvent.key) {
+				// Scale selected entity larger
+			case GLFW_KEY_UP: {
+				png::xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.scale.x += 2.f * static_cast<float>(dt);
+				xformData.scale.y += 2.f * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+				break;
+			}
+							// Scale selected entity smaller
+			case GLFW_KEY_DOWN: {
+				png::xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.scale.x -= 2.f * static_cast<float>(dt);
+				xformData.scale.y -= 2.f * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+				break;
+			}
+							  // Rotate selected entity clockwise
+			case GLFW_KEY_LEFT: {
+				png::xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.rotation += M_PI_2D * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+				break;
+			}
+							  // Rotate selected entity counter-clockwise
+			case GLFW_KEY_RIGHT: {
+				png::xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
+				xformData.rotation -= M_PI_2D * static_cast<float>(dt);
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+				break;
+			}
+							   // Move selected entity up
+			case GLFW_KEY_W: {
+				png::positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+				posData.pos.y += 3.f * static_cast<float>(dt);
+				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+				break;
+			}
+						   // Move selected entity down
+			case GLFW_KEY_S: {
+				png::positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+				posData.pos.y -= 3.f * static_cast<float>(dt);
+				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+				break;
+			}
+						   // Move selected entity left
+			case GLFW_KEY_A: {
+				png::positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+				posData.pos.x -= 3.f * static_cast<float>(dt);
+				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+				break;
+			}
+						   // Move selected entity right
+			case GLFW_KEY_D: {
+				png::positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+				posData.pos.x += 3.f * static_cast<float>(dt);
+				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+				break;
+			}
+			default:
+				break;
+			}
+		}
+		*/
 }
+
+

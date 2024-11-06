@@ -1,8 +1,17 @@
 #include "SystemManager.h"
-
+#include <chrono>
+using Clock = std::chrono::high_resolution_clock;
+using TimePoint = std::chrono::time_point<Clock>;
 namespace png {
-	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : renderingSystem{ factoryRf, assetsManagerRf }, transformationSystem{factoryRf} {}
-
+	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : renderingSystem{ factoryRf, assetsManagerRf }, transformationSystem{factoryRf, assetsManagerRf} {}
+	double measureTime(std::function<void()> systemFunction) {
+		
+		auto start = Clock::now();
+		systemFunction(); // Run the system's function
+		auto end = Clock::now();
+		std::chrono::duration<double, std::milli> duration = end - start;
+		return duration.count(); // Time in milliseconds
+	}
 	void systemManagerType::init() {
 		/*physicsSystem.init();
 		logicSystem.init();

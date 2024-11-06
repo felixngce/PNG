@@ -21,6 +21,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <string>
 #include <fstream>
 #include <sstream>
+#include <filesystem>
 #include <rapidjson/document.h>
 
 namespace png {
@@ -30,8 +31,11 @@ namespace png {
 
         std::string readFile(const std::string&);
         bool writeFile(const std::string&, const std::string&);
+        std::vector<std::filesystem::path> getFilesByExtension(const std::string& dirPath, const std::string& extension);
+        std::filesystem::path findFileInDirectory(const std::string& dirPath, const std::string& targetFileName);
         bool writeJSON(const std::string&, const rapidjson::Document&);
         bool readJSON(const std::string&, rapidjson::Document&);
+        bool readShaderFile(const std::string& filePath, std::string& shader);
     private:
         fileManagerType() = default;
     };

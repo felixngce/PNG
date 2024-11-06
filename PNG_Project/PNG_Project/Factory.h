@@ -66,7 +66,7 @@ namespace png {
 		const std::bitset<32>& getSignature(entityType);
 
 
-		//Get component ID to for settting singature
+		//Get component ID to for setting singature
 		template <typename T>
 		componentIDType getComponentID() {
 			return componentManager.getID<T>();
