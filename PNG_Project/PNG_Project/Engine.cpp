@@ -25,20 +25,22 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Engine.h"
 
 #include <thread>
-#include <chrono>
+
+
 
 #include "GraphicsInclude.h"
 #include "Factory.h"
 #include "Entity.h"
 #include "Debug.h"
 #include "GuiFile.h"
-#include "InputHandler.h"
+#include "NewInputHandler.h"
 #include "HUDSystem.h"
 #include "Assets.h"
 #include "System.h"
 #include <limits>
 //temp
 #include <iostream>
+#include <chrono>
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
@@ -80,10 +82,22 @@ namespace png {
 
 		/****Engine component Init****/
 		window->init();
+		glfwMakeContextCurrent(window->ptr_window);
 		componentFactory.init();
 		assetsManager.init();
 		systemManager.init();
-		InputHandler::getInstance().init(window->ptr_window);
+
+		//input handling
+		InputHandler::init(window->ptr_window);
+		// Register onKeyPress as a listener for KeyEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onKeyPress);
+		// Register onMouseButtonEvent as a listener for MouseButtonEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
+
+
+		// Register onMouseMove as a listener for MouseMoveEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
+
 		gui::init(window->ptr_window);
 		/*****************************/
 
@@ -118,6 +132,8 @@ namespace png {
 		if (ImGui::MenuItem("Save", "Ctrl+S")) { }
 		if (ImGui::MenuItem("Save As..")) {}
 	}
+
+
 	void engineType::run() {
 
 		glfwMakeContextCurrent(window->ptr_window);
@@ -132,6 +148,24 @@ namespace png {
 
 		ImTextureID texID = (void*)(intptr_t)gameTextureID;
 		ImGui::Image(texID, availableSize);
+
+		// Get the window position and size
+		ImVec2 windowPos = ImGui::GetCursorScreenPos();
+		ImVec2 windowSize = availableSize; // Size of the image
+
+		// Get the current mouse position
+		ImVec2 mousePos = ImGui::GetMousePos();
+
+		// Check if the mouse is inside the image area
+		// windowPos is bottomleft
+		bool isMouseInside = (mousePos.x >= windowPos.x && mousePos.x <= windowPos.x + windowSize.x &&
+			mousePos.y <= windowPos.y && mousePos.y >= windowPos.y - windowSize.y);
+
+		// Handle mouse input if inside
+		/*if (isMouseInside) {
+		}*/
+
+
 		gui::end();
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
@@ -391,9 +425,6 @@ namespace png {
 			//str += "\n";
 		}
 
-
-
-
 		pngDebug::output(str, r, 100, 0);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
 		totalDeltaTime += fpsControl.getCurrentTime();
@@ -410,8 +441,69 @@ namespace png {
 		//phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
 		systemManager.update();
 
+		gui::end();
 
-		/******** Render here *******/
+		/******** Start of ImGui Left Side Dock (Tabs) *******/
+		gui::beginWMenu("Tabs");
+		if (ImGui::BeginMenuBar())
+		{
+			if (ImGui::BeginMenu("Menu"))
+			{
+				TestImGuiMenu();
+				ImGui::EndMenu();
+			}
+			ImGui::EndMenuBar();
+		}
+
+		gui::end();
+		gui::begin("Background");
+		
+		ImGui::ColorPicker3("Pick Color", bg);
+		
+		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+		ImGui::Checkbox("Render Background", &setBackground);
+		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+
+		if (ImGui::Button("Add Game Object")) {
+			//eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
+			componentFactory.addSquareEntity();
+
+			/*std::string prefabName = eventManager.executeQuery(baseQueryType<std::string>([&]() ->
+				const std::string& {
+					return componentFactory.getPrefabName();
+				}));
+			std::cerr << "prefabName: " << prefabName << std::endl;*/
+		}
+		if (ImGui::Button("Delete Game Object")) {
+			eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
+		}
+		if (ImGui::Button("Serialize Game Object")) {
+			eventManager.queueEvent(baseEventType(eventType::kSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
+		}
+		if (ImGui::Button("DeSerialize Game Object")) {
+			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
+		}
+
+		static int currItemIndex = -1;
+		std::string objectName = "GameObject";
+		// Create the ImGui Combo dropdown list
+		if (ImGui::BeginCombo(" ", "Select object")){
+		/*if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entitiesArr.size()) ? (objectName + std::to_string(selectedEntity)).c_str() : "Select Obj")) {*/
+			//for (int i = 0; i < entitiesArr.size(); i++) {
+			//	bool isSelected = (currItemIndex == i);
+			//	if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
+			//		currItemIndex = i;  // Update the selected item
+			//		selectedEntity = entitiesArr[i];  // Save the selected item
+			//	}
+			//	if (isSelected) {
+			//		ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+			//	}
+			//}
+			ImGui::EndCombo();
+		}
+
+		gui::end();
+		gui::begin("File Space");
 		gui::end();
 
 		gui::render();

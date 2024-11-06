@@ -56,3 +56,75 @@ Failed to initialize GLAD
 Failed to initialize GLAD
 Failed to initialize GLAD
 Failed to initialize GLAD
+Attempt to getData to asset
+Attempt to getData to asset
+Attempt to getData to asset
+Max entity reached
+Max entity reached
+Max entity reached
+Accessing invalid Component
+Accessing invalid Component
+Accessing invalid Component
+Accessing invalid Component
+Accessing invalid Component
+Accessing invalid Component
+Mon Nov  4 18:16:29 2024
+Accessing invalid Component
+Mon Nov  4 19:44:33 2024
+Accessing invalid Component
+Mon Nov  4 19:44:42 2024
+Accessing invalid Component
+Tue Nov  5 01:08:09 2024
+Accessing invalid Component
+Tue Nov  5 01:18:36 2024
+Accessing invalid Component
+Tue Nov  5 04:37:20 2024
+Accessing invalid Component
+Tue Nov  5 04:40:08 2024
+Accessing invalid Component
+Tue Nov  5 04:54:49 2024
+Accessing invalid Component
+Tue Nov  5 06:42:33 2024
+Accessing invalid Component
+No component found
+No component found
+No component found
+No component found
+No component found
+No component found
+No component found
+No component found
+No component found
+No component found
+Wed Nov  6 04:25:36 2024
+Attempt to getData to asset
+Wed Nov  6 04:26:56 2024
+Attempt to getData to asset
+Wed Nov  6 04:27:57 2024
+Attempt to getData to asset
+Wed Nov  6 04:28:50 2024
+Attempt to getData to asset
+Wed Nov  6 04:30:12 2024
+Attempt to getData to asset
+Wed Nov  6 05:26:48 2024
+Accessing invalid Component
+Wed Nov  6 05:26:53 2024
+Accessing invalid Component
+Wed Nov  6 07:12:31 2024
+Accessing invalid Component
+Wed Nov  6 09:35:45 2024
+Attempt to getData to asset
+Wed Nov  6 09:36:05 2024
+Attempt to getData to asset
+Wed Nov  6 09:38:56 2024
+Attempt to getData to asset
+Wed Nov  6 10:32:50 2024
+Accessing invalid Component
+Wed Nov  6 16:09:56 2024
+Accessing invalid Component
+Wed Nov  6 16:10:18 2024
+Accessing invalid Component
+Wed Nov  6 16:19:07 2024
+Accessing invalid Component
+Wed Nov  6 16:31:52 2024
+Accessing invalid Component

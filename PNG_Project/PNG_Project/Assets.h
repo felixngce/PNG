@@ -25,6 +25,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "GraphicsInclude.h"
 #include "Debug.h"
 #include "stb_image.h"
+#include "File.h"
 
 namespace png {
 
@@ -47,6 +48,8 @@ namespace png {
 	struct textureType {
 		GLuint id;
 		GLuint quadVAO;
+		int width;
+		int height;
 	};
 
 	struct audioType {
@@ -107,6 +110,15 @@ namespace png {
 		bool haveAsset(std::string key) {
 			return nameToAssetDataMap.find(key) != nameToAssetDataMap.end();
 		}
+
+		int getAssetCount()const {
+			return nameToAssetDataMap.size();
+		}
+
+		const std::unordered_map<std::string, T>& getAllAssets() const {
+			return nameToAssetDataMap;
+		}
+
 	private:
 		std::unordered_map<std::string, T> nameToAssetDataMap;
 	};
@@ -172,6 +184,23 @@ namespace png {
 			}
 		}
 
+		template <typename T>
+		void addAsset(std::string key, std::string fileName1, std::string fileName2) {
+			assetsIDType assetsID = getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			if (typedAsset == nullptr) {
+				throw("Fail d_casting for asset");
+			}
+			else {
+				if (!typedAsset->haveAsset(key)) {
+					T assetItem{};
+					loadAsset<T>(assetItem, fileName1, fileName2);
+					typedAsset->pushAsset(key, std::move(assetItem));
+				}
+			}
+		}
+
 		/*
 			for assets that create internally in the engine like mesh and shader
 			call the function of individual asset type to add assets to the map
@@ -190,6 +219,37 @@ namespace png {
 			}
 		}
 
+
+		template <typename T>
+		const std::unordered_map<std::string, T>& getAllAssets() {
+			assetsIDType assetsID = getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+			if (typedAsset == nullptr) {
+				throw std::runtime_error("Failed dynamic_cast for asset type");
+			}
+			else {
+				return typedAsset->getAllAssets();
+			}
+		}
+
+		/*
+			Gets no. of loaded assets for the specified type.
+			Get using assetsManager.getAssetCount<type>();
+		*/
+		template <typename T>
+		int getAssetCount() {
+			assetsIDType assetsID = getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+
+			if (typedAsset == nullptr) {
+				throw("Failed dynamic_cast for asset type");
+			}
+			else {
+				return typedAsset->getAssetCount();
+			}
+		}
 		/*
 			Unload all the assets
 		*/
@@ -213,6 +273,11 @@ namespace png {
 		*/
 		template<typename T>
 		void loadAsset(T& asset, std::string fileName) {
+			throw("No loadAsset Function for assets type");
+		}
+
+		template<typename T>
+		void loadAsset(T& asset, std::string fileName1, std::string fileName2) {
 			throw("No loadAsset Function for assets type");
 		}
 
