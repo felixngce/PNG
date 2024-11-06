@@ -118,3 +118,13 @@ Wed Nov  6 09:36:05 2024
 Attempt to getData to asset
 Wed Nov  6 09:38:56 2024
 Attempt to getData to asset
+Wed Nov  6 10:32:50 2024
+Accessing invalid Component
+Wed Nov  6 16:09:56 2024
+Accessing invalid Component
+Wed Nov  6 16:10:18 2024
+Accessing invalid Component
+Wed Nov  6 16:19:07 2024
+Accessing invalid Component
+Wed Nov  6 16:31:52 2024
+Accessing invalid Component

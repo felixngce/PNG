@@ -6,7 +6,7 @@
 namespace png {
 	class transformationSystemType : public baseSystemType {
 	public:
-		transformationSystemType(factoryType& factoryRf) : componentFactory{factoryRf}{}
+		transformationSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{assetsManagerRf} {}
 
 		void init() override;
 		void update() override;
@@ -14,5 +14,7 @@ namespace png {
 		//static void transformationScalingInput(const InputEvents::Event& event);
 	private:
 		factoryType& componentFactory;
+		assetsManagerType& assetsManager;
+
 	};
 }

@@ -326,7 +326,7 @@ namespace png {
 		setComponent<xformMatrixComponentType>(sqrEntityId, xformMatrix);		
 
 		textureComponentType texture{};
-		texture.textureName = "Tile_Aries_Fill";
+		texture.textureName = "Tile_Cracked_Star_Fill";
 		setComponent<textureComponentType>(sqrEntityId, texture);
 	}
 

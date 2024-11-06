@@ -449,16 +449,6 @@ namespace png {
 				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
 				positionData += " Rotation: " + std::to_string(xformData.rotation);
 				pngDebug::output(positionData, true);
-
-				if (modelLocation == -1) {
-					std::cout << "Model not being used" << std::endl;
-				}
-				if (textureLocation == -1) {
-					std::cout << "Texture not being used" << std::endl;
-				}
-				if (projLocation == -1) {
-					std::cout << "Projection not being used" << std::endl;
-				}
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
 
 				glActiveTexture(GL_TEXTURE0);
