@@ -1,7 +1,6 @@
  #version 450 core
     layout (location=8) in vec2 aVertexPosition;
 	layout (location=9) in vec2 aTexCoord;
-	//layout (location=1) in vec2 aTexCoord;
 	out vec2 TexCoord;
 	struct xformObj {
 		mat4 transform;      // 3x3 transformation matrix       

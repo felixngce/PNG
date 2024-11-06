@@ -1,8 +1,13 @@
 #version 450 core
-layout(location = 0) in vec2 aPos;
-layout(location = 1) in vec2 aTexCoord;
+layout(location = 8) in vec2 aVertexPosition;
+layout(location = 9) in vec2 aTexCoord;
 out vec2 TexCoord;
+
+uniform mat4 projection; // Projection matrix
+uniform mat4 model; // Model matrix
+
 void main(){
-gl_Position = vec4(aPos, 0.0, 1.0);
+vec4 transformedPosition = model * vec4(aVertexPosition, 0.0, 1.0);
+gl_Position = projection * transformedPosition;
 TexCoord = aTexCoord;
 }

@@ -38,7 +38,7 @@
 
 
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
-#define COUNT_TO_SWITCH_TO_INSTANCING 1
+#define COUNT_TO_SWITCH_TO_INSTANCING 10
 #include "stb_image.h"
 
 #include "ext/matrix_transform.hpp"
@@ -72,7 +72,7 @@ namespace png {
 		setSignature(componentIDType::kColor);
 		setSignature(componentIDType::kPosition);
 		setSignature(componentIDType::kXForm);
-		//setSignature(componentIDType::kTexture);
+		setSignature(componentIDType::kTexture);
 
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
@@ -271,7 +271,7 @@ namespace png {
 
 	static bool testRendering = false;
 	std::vector<renderingSystemType::xformObj> shaderDataArr{}; // Whole data 
-
+	std::vector<std::size_t> matchingEntities{};
 	void renderingSystemType::update() {
 
 		// Necessary to switch context from main window to frame buffer
@@ -294,11 +294,12 @@ namespace png {
 
 		//System gets each entity's data based on matching signature
 		entityCount = 0;
+		matchingEntities.clear();
 		size_t maxEntity = componentFactory.getMaxEntity();
-
 		for (std::size_t i{}; i < maxEntity; ++i) {
 			if (!componentFactory.isPrefab(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
+				matchingEntities.push_back(i);
 			}
 			if (entityCount == componentFactory.getEntityCount()) {
 				break;
@@ -307,13 +308,13 @@ namespace png {
 
 		if (entityCount >= COUNT_TO_SWITCH_TO_INSTANCING) {
 			shaderDataArr.clear();
-			for (std::size_t i{}; i < maxEntity; ++i) {
-				if (!componentFactory.isPrefab(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+			for (std::size_t i{}; i < matchingEntities.size(); ++i) {
+				size_t index = matchingEntities[i];
 					xformObj objData;
-					xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
-					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
-					colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
-					xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(i);
+					xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
+					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
+					colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
+					xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
 					//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
 
 					//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
@@ -323,7 +324,7 @@ namespace png {
 					//printMatrix(glmXformData);
 					objData.transform = glm::transpose(glmXformData);
 
-					std::string positionData = "For " + std::to_string(i) + " Position: " + std::to_string(posData.pos.x);
+					std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
 					positionData += ", " + std::to_string(posData.pos.y);
 					positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
 					positionData += " Rotation: " + std::to_string(xformData.rotation);
@@ -336,7 +337,7 @@ namespace png {
 					shaderDataArr.push_back(objData);
 					
 
-				}
+				
 
 			}
 		}
@@ -360,7 +361,7 @@ namespace png {
 		// Render the fullscreen quad
 		glBindVertexArray(baseQuadVAO);
 		if (engineType::isBackgroundSet()) {
-			shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
+			shaderType bgShader = assetsManager.getAsset<shaderType>("Background");
 			CHECK_GL_ERROR(glUseProgram(bgShader.id));
 			// Bind the background texture
 			glActiveTexture(GL_TEXTURE0);
@@ -371,7 +372,7 @@ namespace png {
 
 		}
 
-		shaderType& InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite");
+		shaderType& InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite"); //For basic solo draw calls
 		glUseProgram(InstShader.id);  // Activate the shader program before rendering
 		// Update the maxInstance uniform every frame
 		GLint maxInstanceLocation = glGetUniformLocation(InstShader.id, "maxInstance");
@@ -394,7 +395,7 @@ namespace png {
 		}
 		//Draw squareMesh
 		glBindVertexArray(squareMesh.vao);
-		//componentFactory.
+		//Use instancing if entityCount is high enough
 		if (entityCount >= COUNT_TO_SWITCH_TO_INSTANCING) {
 			textureType instancingTex = assetsManager.getAsset<textureType>("Tile_Aries_Fill");
 			CHECK_GL_ERROR(glUseProgram(InstShader.id));
@@ -409,16 +410,71 @@ namespace png {
 			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind texture
 
 		}
+		//Use standard glDrawElements if entityCount is low enough
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
-			for (int i = 0; i < entityCount; i++) {
+			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
+
+			glUseProgram(basicShader.id);  // Activate the shader program before rendering
+
+			glBindVertexArray(squareMesh.vao);
+
+			// Set uniform locations once
+			GLint projLocation = glGetUniformLocation(basicShader.id, "projection");
+			GLint modelLocation = glGetUniformLocation(basicShader.id, "model");
+			GLint textureLocation = glGetUniformLocation(basicShader.id, "instTex");
+
+			glUniform1i(textureLocation, 0); // Texture unit 0
+
+			glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
+
+			for (size_t i = 0; i < matchingEntities.size(); i++) {
+
+				size_t index = matchingEntities[i];
+				xformObj objData;
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
+				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
+				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
+				textureComponentType textureData = componentFactory.getComponentData<textureComponentType>(index);
+				if (textureData.textureName == "") {
+					continue;
+				}
+				textureType spriteTex = assetsManager.getAsset<textureType>(textureData.textureName);
+
+				glm::mat4 glmXformData{};
+				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+				glmXformData = glm::transpose(glmXformData);
+				std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
+				positionData += ", " + std::to_string(posData.pos.y);
+				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
+				positionData += " Rotation: " + std::to_string(xformData.rotation);
+				pngDebug::output(positionData, true);
+
+				if (modelLocation == -1) {
+					std::cout << "Model not being used" << std::endl;
+				}
+				if (textureLocation == -1) {
+					std::cout << "Texture not being used" << std::endl;
+				}
+				if (projLocation == -1) {
+					std::cout << "Projection not being used" << std::endl;
+				}
+				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
+
+				glActiveTexture(GL_TEXTURE0);
+				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
+
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+
 			}
 			while ((err = glGetError()) != GL_NO_ERROR) {
 				//std::cerr << "OpenGL error: " << err << std::endl;
 				pngDebug::output("OpenGL error when rendering");
 
 			}
-
+			// Unbinded the VAO and texture after rendering
+			glBindVertexArray(0);
+			glBindTexture(GL_TEXTURE_2D, 0);
 		}
 		// Sends game frame to imgui to render as texture
 		engineType::setTextureID(frameBufferTexture);
