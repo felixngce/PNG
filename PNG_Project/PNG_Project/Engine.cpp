@@ -107,7 +107,7 @@ namespace png {
 	void TestImGuiMenu() {
 		//IMGUI_DEMO_MARKER("Examples/Menu");
 		//ImGui::MenuItem("(demo menu)", NULL, false, false);
-		if (ImGui::MenuItem("New")) {}
+		/*if (ImGui::MenuItem("New")) {}
 		if (ImGui::MenuItem("Open", "Ctrl+O")) {}
 		if (ImGui::BeginMenu("Open Recent"))
 		{
@@ -126,9 +126,11 @@ namespace png {
 				ImGui::EndMenu();
 			}
 			ImGui::EndMenu();
-		}
-		if (ImGui::MenuItem("Save", "Ctrl+S")) { }
-		if (ImGui::MenuItem("Save As..")) {}
+		}*/
+		//if (ImGui::MenuItem("Save", "Ctrl+S")) { }
+		/*if (ImGui::MenuItem("Save As..")) { 
+			componentFactory.saveFile()
+		}*/
 	}
 
 
@@ -171,16 +173,21 @@ namespace png {
 		// the gui::end to output to the gui debugging window
 
 		gui::beginWMenu("Tabs");
+		static char buf[64] = "DefaultScene.json";
 		if (ImGui::BeginMenuBar())
 		{
 			if (ImGui::BeginMenu("Menu"))
 			{
-				TestImGuiMenu();
+				if (ImGui::MenuItem("Save As..", "DefaultScene.json")) {
+					componentFactory.saveFile(buf);
+				}
 				ImGui::EndMenu();
 			}
 			ImGui::EndMenuBar();
 
 		}
+		ImGui::InputText("filename", buf, 64);
+		ImGui::Text("Default Filename will be DefaultScene.json. File will be overwritten if existing file name is given.");
 		gui::end();
 		gui::begin("Inspector");
 
