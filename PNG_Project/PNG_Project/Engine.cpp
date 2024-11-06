@@ -95,6 +95,9 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
 
 
+		// Register onMouseMove as a listener for MouseMoveEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
+
 		gui::init(window->ptr_window);
 		/*****************************/
 
@@ -159,10 +162,8 @@ namespace png {
 			mousePos.y <= windowPos.y && mousePos.y >= windowPos.y - windowSize.y);
 
 		// Handle mouse input if inside
-		if (isMouseInside) {
-			// Register onMouseMove as a listener for MouseMoveEvent
-			//InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
-		}
+		/*if (isMouseInside) {
+		}*/
 
 
 		gui::end();
