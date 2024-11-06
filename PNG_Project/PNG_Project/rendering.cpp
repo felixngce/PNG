@@ -297,7 +297,7 @@ namespace png {
 		matchingEntities.clear();
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if (!componentFactory.isPrefab(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+			if (componentFactory.getEntityStatus(i) == entityStatus::kIsActive && (getSignature()& componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
 				matchingEntities.push_back(i);
 			}
