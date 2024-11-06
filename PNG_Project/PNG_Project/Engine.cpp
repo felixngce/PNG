@@ -45,6 +45,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
 
+
 #include "Vector3D.h"
 #include "Matrix3x3.h"
 #include "Matrix4x4.h"
@@ -263,7 +264,7 @@ namespace png {
 			}
 
 		}
-
+		static std::vector<int> extremeSizes = gui::getWindowSize();
 		//ImGuiSliderFlags s = 3;
 		static float scale[2] = { 0, 0 };
 		static float rot[1] = { 0 };
@@ -307,7 +308,7 @@ namespace png {
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
 		}
-		if (ImGui::SliderFloat2("Position", pos, -4.50, 4.50, "%.2f")) {
+		if (ImGui::SliderFloat2("Position", pos, extremeSizes[1], extremeSizes[0], "%.2f")) {
 			if (selectedEntity != -1) {
 				positionComponentType posData;
 
@@ -328,12 +329,12 @@ namespace png {
 			
 		}
 		else {
-			colorComponentType lala{};
-			lala.r = color[0];
-			lala.g = color[1];
-			lala.b = color[2];
-			lala.a = color[3];
-			componentFactory.setComponent<colorComponentType>(selectedEntity, lala);
+			colorComponentType clr{};
+			clr.r = color[0];
+			clr.g = color[1];
+			clr.b = color[2];
+			clr.a = color[3];
+			componentFactory.setComponent<colorComponentType>(selectedEntity, clr);
 		}
 		std::string objectName = "GameObject";
 		size_t maxEntity = componentFactory.getMaxEntity();
