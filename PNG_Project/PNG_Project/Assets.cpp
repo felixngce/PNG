@@ -2,7 +2,8 @@
 *****************************************************************/
 /*!
 \file Assets.cpp
-\author Felix Ng Chin Ee, f.ng@digipen.edu, 2301432 (100%)
+\author Yuen Harriman, harriman.yuen@digipen.edu (70%)
+		Felix Ng Chin Ee, f.ng@digipen.edu, 2301432 (30%)
 \par f.ng@digipen.edu
 \date Sept 20, 2024
 \brief This contains implementations of functions required for

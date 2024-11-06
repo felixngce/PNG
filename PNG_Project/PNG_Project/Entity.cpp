@@ -67,18 +67,25 @@ namespace png {
 		return;
 	}
 
-	bool entityManagerType::validEntity(entityType entityID) {
-		return entityIDArray[entityID] == entityStatus::kIsActive;
+	entityStatus entityManagerType::getEntityStatus(entityType entityID) {
+		return entityIDArray[entityID];
 	}
 
 	void entityManagerType::setPrefab(entityType entityID, std::string prefabName) {
 		/*prefabArray[entityID].isPrefab = true;
-		prefabArray[entityID].prefabName = prefabName;
-		++prefabCount;*/
+		prefabArray[entityID].prefabName = prefabName;*/
+		//++prefabCount;
+		/*prefabInfoType newPrefabInfo{ true, prefabName, entityID };
+		prefabArray.emplace_back(std::move(newPrefabInfo));
+		entityIDArray[entityID] = false;
+		prefabArray[entityID].prefabName = prefabName;*/
+
+		//++prefabCount;
 		prefabInfoType newPrefab{ prefabName, entityID };
 		prefabArray.push_back(std::move(newPrefab));
 		entityIDArray[entityID] = entityStatus::kIsPrefab;
-		--entityCount;
+		--entityCount;/*
+		*/
 		return;
 	}
 
@@ -86,14 +93,27 @@ namespace png {
 		/*prefabArray[entityID].isPrefab = false;
 		prefabArray[entityID].prefabName = "";
 		--prefabCount;*/
-		entityIDArray[prefabArray[prefabID].entityID] = entityStatus::kInactive;
 		prefabArray.erase(prefabArray.begin() + prefabID);
-
 	}
 
-	bool entityManagerType::isPrefab(entityType entityID) {
-		return entityIDArray[entityID] == entityStatus::kIsPrefab;
-	}
+	//bool entityManagerType::isPrefab(entityType entityID) {
+	//	for (std::size_t i{}; i < getPrefabCount(); ++i) {
+	//		if (prefabArray[i].entityID == entityID) {
+	//			return true;
+	//		}
+	//	}
+	//	return false;
+	//	/*entityIDArray[prefabArray[prefabID].entityID] = entityStatus::kInactive;
+	//	prefabArray.erase(prefabArray.begin() + prefabID);*/
+
+	//}
+	//bool entityManagerType::isPrefab(entityType entityID) {
+	//	return entityIDArray[entityID] == entityStatus::kIsPrefab;
+	//}
+
+	// bool entityManagerType::isPrefab(entityType entityID) {
+	// 	return entityIDArray[entityID] == entityStatus::kIsPrefab;
+	// }
 
 	std::string entityManagerType::getPrefabName(prefabIDType prefabID) {
 		return prefabArray[prefabID].prefabName;

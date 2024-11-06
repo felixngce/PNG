@@ -88,9 +88,9 @@ namespace png {
 		*/
 		void destroyEntity(entityType entityID);
 		/*
-			check whether the entity is active
+			check whether the entity is prefab or active object
 		*/
-		bool validEntity(entityType entityID);
+		entityStatus getEntityStatus(entityType entityID);
 
 		/*
 			set the current active entity to be prefab
@@ -100,10 +100,6 @@ namespace png {
 			remove the selected prefab
 		*/
 		void deletePrefab(prefabIDType prefabID);
-		/*
-			Check whether entity is prefab
-		*/
-		bool isPrefab(entityType entityID);
 		/*
 			Accessor to the prefab name 
 		*/
