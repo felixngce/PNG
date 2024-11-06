@@ -51,3 +51,8 @@ dont have the unload function for this asset type
 dont have the unload function for this asset type
 dont have the unload function for this asset type
 dont have the unload function for this asset type
+Failed to initialize GLAD
+Failed to initialize GLAD
+Failed to initialize GLAD
+Failed to initialize GLAD
+Failed to initialize GLAD

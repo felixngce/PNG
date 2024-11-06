@@ -43,6 +43,8 @@
 #include "gtc/matrix_transform.hpp"
 #include "gtc/type_ptr.hpp"
 namespace png {
+
+	//Attach CHECK_GL_ERROR(func) to any OpenGL function to debug
 	void checkOpenGLError(const char* stmt, const char* fname, int line) {
 		GLenum err = glGetError();
 		if (err != GL_NO_ERROR) {
@@ -60,7 +62,7 @@ namespace png {
 	#define CHECK_GL_ERROR(stmt) do { \
 			stmt; \
 			checkOpenGLError(#stmt, __FILE__, __LINE__); \
-		} while (0)
+	} while (0)
 
 
 
@@ -96,43 +98,47 @@ namespace png {
 	//}
 
 	void renderingSystemType::init() {
-		//set the signature
-		//setSignature(componentIDType::kTexture);
+		//The system will only interact with entities that have at least the following components
 		setSignature(componentIDType::kColor);
 		setSignature(componentIDType::kPosition);
 		setSignature(componentIDType::kXForm);
-		
+		//setSignature(componentIDType::kTexture);
+
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
-		GLint w = GLHelper::width, h = GLHelper::height;
 
-		glViewport(0, 0, w, h);
+		setupFrameBuffer();
 		createDebuggingLinesMesh();
 		setupShader();
+
+		// I assume this is for the instancing buffer?
 		glCreateBuffers(1, &shaderDataBuffer);
 		glNamedBufferStorage(shaderDataBuffer, shaderDataBufferSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
+
+
 		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
-			//std::cerr << "OpenGL error: " << err << std::endl;
 			pngDebug::output("OpenGL error when rendering");
 		}
 		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, shaderDataBuffer);
 
 
 		createSquareMesh();
-		setupShader();
+		setupQuadGeometry();
 
-		glCreateBuffers(1, &shaderDataBuffer);
-		glNamedBufferStorage(shaderDataBuffer, shaderDataBufferSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
-		while ((err = glGetError()) != GL_NO_ERROR) {
-			//std::cerr << "OpenGL error: " << err << std::endl;
-			pngDebug::output("OpenGL error when rendering");
-		}
-		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, shaderDataBuffer);
+		
+		GLint w = GLHelper::width, h = GLHelper::height;
+		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
+		projection = glm::ortho(-aspectRatio, aspectRatio, -1.0f, 1.0f, -1.0f, 1.0f); // Passed into shader
 
-		textureType& texture = assetsManager.getAsset<textureType>("bg_texture");
+	}
 
-		// Set up background texture buffer
+	/*
+	* Base quad geometry that most (if not all) sprites will use.
+	* 
+	*/
+	void renderingSystemType::setupQuadGeometry() {
+
 		float quadVertices[] = {
 			// positions   // texCoords
 			-1.0f,  1.0f,  0.0f, 1.0f,   // top-left
@@ -146,15 +152,15 @@ namespace png {
 			2, 3, 0
 		};
 
-		GLuint VBO, EBO;
-		glGenVertexArrays(1, &texture.quadVAO);
-		glGenBuffers(1, &VBO);
+		GLuint EBO;
+		glGenVertexArrays(1, &baseQuadVAO);
+		glGenBuffers(1, &baseQuadVBO);
 		glGenBuffers(1, &EBO);
 		// bind VAO
-		glBindVertexArray(texture.quadVAO);
+		glBindVertexArray(baseQuadVAO);
 
 		//bind VBO
-		glBindBuffer(GL_ARRAY_BUFFER, VBO);
+		glBindBuffer(GL_ARRAY_BUFFER, baseQuadVBO);
 		glBufferData(GL_ARRAY_BUFFER, sizeof(quadVertices), quadVertices, GL_STATIC_DRAW);
 
 		//bind EBO
@@ -169,23 +175,47 @@ namespace png {
 		glEnableVertexAttribArray(1);
 
 		glBindVertexArray(0);
-
 	}
 
+	//Main frame buffer that all game-related rendering will target
+	void renderingSystemType::setupFrameBuffer() {
 
+		glGenFramebuffers(1, &frameBuffer);
+
+		// Makes any opengl calls automatically redirect to the frame buffer
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
+
+		// Create a texture to attach to the framebuffer
+		glGenTextures(1, &frameBufferTexture);
+		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
+
+		GLint w = GLHelper::width, h = GLHelper::height;
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, w, h, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+		// Attach the texture to the framebuffer
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
+
+		// Passes the texture ID to the engine for imgui display
+		engineType::setTextureID(frameBufferTexture);
+
+		// Check for completeness
+		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+			pngDebug::output("OpenGL frame buffer failed");
+		}
+		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
+	}
 
 	void renderingSystemType::update() {
-		GLint w = GLHelper::width, h = GLHelper::height;
-		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
 
-		glViewport(0, 0, w, h);
+		// Necessary to switch context from main window to frame buffer
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
 
-		projection = glm::ortho(-aspectRatio, aspectRatio, -1.0f, 1.0f, -1.0f, 1.0f);
 
 		/*entityType selectedEntity = engineType::getSelectedEntity();*/
 		//double dt = FPSControlType::getInstance().getElapsedTime();
-		std::vector<xformObj> shaderDataArr{};
 
 
 
@@ -270,13 +300,14 @@ namespace png {
 			InputHandler::getInstance(). setKeyPressed(GLFW_KEY_B, false);
 		}
 
+		std::vector<xformObj> shaderDataArr{}; // Whole data 
 
 
 		//System gets each entity's data based on matching signature
 		entityCount = 0;
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if (!componentFactory.isPrefab(i) && (getSignature()& componentFactory.getSignature(i)) == getSignature()) {
+			if (componentFactory.getEntityStatus(i) == entityStatus::kIsActive && (getSignature()& componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
 				xformObj objData;
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
@@ -310,7 +341,7 @@ namespace png {
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
 		render();
-
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	}
 
 	
@@ -321,7 +352,7 @@ namespace png {
 		textureType& texture = assetsManager.getAsset<textureType>("bg_texture");
 
 		// Render the fullscreen quad
-		glBindVertexArray(texture.quadVAO);
+		glBindVertexArray(baseQuadVAO);
 		if (engineType::isBackgroundSet()) {
 			CHECK_GL_ERROR(glUseProgram(texShader.id));
 			// Bind the background texture
@@ -390,6 +421,9 @@ namespace png {
 			}
 
 		}
+
+		engineType::setTextureID(frameBufferTexture);
+
 		glUseProgram(0);
 		glBindVertexArray(0);
 	}
@@ -725,6 +759,9 @@ namespace png {
 			glDetachShader(texture.id, texShader.fragId);
 			glDeleteShader(texShader.vertId);
 			glDeleteShader(texShader.fragId);
+
+			// Detach and delete frame buffer
+			
 		}
 
 		glBindVertexArray(0);

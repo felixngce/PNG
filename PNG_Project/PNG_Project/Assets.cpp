@@ -2,7 +2,8 @@
 *****************************************************************/
 /*!
 \file Assets.cpp
-\author Felix Ng Chin Ee, f.ng@digipen.edu, 2301432 (100%)
+\author Yuen Harriman, harriman.yuen@digipen.edu (70%)
+		Felix Ng Chin Ee, f.ng@digipen.edu, 2301432 (30%)
 \par f.ng@digipen.edu
 \date Sept 20, 2024
 \brief This contains implementations of functions required for
@@ -16,7 +17,21 @@ prior written consent of DigiPen Institute of Technology is prohibited
 *****************************************************************/
 #include "Assets.h"
 #include "Rendering.h"
+
 namespace png {
+	namespace fs = std::filesystem;
+	std::vector<fs::path> getJsonFiles(const std::string& directoryPath) {
+		std::vector<fs::path> jsonFiles;
+
+		for (const auto& entry : fs::directory_iterator(directoryPath)) {
+			if (fs::is_regular_file(entry) && entry.path().extension() == ".png") {
+				std::cout << entry.path() << std::endl;
+				jsonFiles.push_back(entry.path());
+			}
+		}
+
+		return  jsonFiles;
+	}
 	void assetsBaseType::setID(assetsIDType newID) {
 		assetsID = newID;
 		return;
@@ -32,12 +47,15 @@ namespace png {
 		this->createAssetsType<assetsType<shaderType>>();
 		this->createAssetsType<assetsType<textureType>>();
 
+		std::vector<fs::path> jsonFiles = getJsonFiles("../Extern/Assets/Sprites");
 		//Load the assets from file
-		this->addAsset<textureType>("bg_texture", "../Extern/Assets/Libra_Logo_00000.png");
+		this->addAsset<textureType>("bg_texture", "../Extern/Assets/Sprites/Libra_Logo.png");
 
 		//this->setAsset<meshType>("squareMesh", renderingSystemType::createSquareMesh());
 		return;
 	}
+
+
 
 	void assetsManagerType::terminate(){
 		for (std::unique_ptr<assetsBaseType>& map : assetsTypeArray) {
@@ -54,7 +72,7 @@ namespace png {
 		glBindTexture(GL_TEXTURE_2D, textureID);
 
 		int width, height, nrChannels;
-		stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
+		//stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
 
 		unsigned char* data = stbi_load(fileName.c_str(), &width, &height, &nrChannels, 0);
 		if (data) {

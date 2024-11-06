@@ -45,19 +45,25 @@ namespace png {
 
 		};
 		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf }
-			, colShader{}, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, texShader{}, projection{}{}
+			, colShader{}, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, texShader{}, projection{}, frameBuffer{}, frameBufferTexture{} {}
 		void init() override;
 		void update() override;
 		void terminate() override;
-		void render();
-		void spawn2500Entities();
-		void toRenderBackground(bool toRender) { renderBackground = toRender; }
-		//GLuint loadTexture(const std::string& filename);
+
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
 		void setupShader();
+		void setupQuadGeometry();
+		void setupFrameBuffer();
+
+		void toRenderBackground(bool toRender) { renderBackground = toRender; }
+		void render();
+		void spawn2500Entities();
+
 		void cleanup();
 	private:
+		GLuint frameBuffer;
+		GLuint frameBufferTexture;
 		meshType squareMesh;
 		meshType debugSquareMesh;
 		shaderType colShader;
@@ -69,6 +75,9 @@ namespace png {
 
 		GLsizeiptr shaderDataBufferSize = 2550 * sizeof(xformObj);
 		GLuint shaderDataBuffer = 0;
+
+		GLuint baseQuadVAO{};
+		GLuint baseQuadVBO{};
 
 		bool renderBackground = false;
 	protected:

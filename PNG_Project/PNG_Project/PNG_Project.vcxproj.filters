@@ -52,7 +52,6 @@
     <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
       <Filter>Imgui</Filter>
     </ClCompile>
-    <ClCompile Include="GuiFile.cpp" />
     <ClCompile Include="Vector3D.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
@@ -65,6 +64,9 @@
     <ClCompile Include="System.cpp" />
     <ClCompile Include="SystemManager.cpp" />
     <ClCompile Include="Transformation.cpp" />
+    <ClCompile Include="GuiFile.cpp">
+      <Filter>Imgui</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -161,7 +163,7 @@
     </ClInclude>
     <ClInclude Include="Matrix4x4.h" />
     <ClInclude Include="stb_image.h" />
-    <ClInclude Include="rendering.h" />
+    <ClInclude Include="Rendering.h" />
     <ClInclude Include="System.h" />
     <ClInclude Include="SystemManager.h" />
     <ClInclude Include="Transformation.h" />
