@@ -39,9 +39,13 @@ namespace png {
 	public:
 
 		struct xformObj {
-			glm::vec4 positionScale;
-			float rotation;
-			float r, g, b;        // Add padding to match 16-byte alignment
+			//glm::vec4 positionScale;
+			glm::mat4 transform;
+			//float rotation;
+			glm::vec4 color;     // 16 bytes
+			//float r, g, b;        // Add padding to match 16-byte alignment
+			//int padding; // To align struct to 16-byte boundaries (optional depending on padding)
+			//GLuint textureID;
 
 
 		};
@@ -82,6 +86,8 @@ namespace png {
 
 		GLuint baseQuadVAO{};
 		GLuint baseQuadVBO{};
+
+		GLuint textureArray{};
 
 		bool renderBackground = false;
 	protected:
