@@ -1,10 +1,11 @@
  #version 450 core
     layout (location=8) in vec2 aVertexPosition;
-    layout (location=9) in vec3 aVertexColor;
+	layout (location=9) in vec2 aTexCoord;
+	out vec2 TexCoord;
 	struct xformObj {
 		mat4 transform;      // 3x3 transformation matrix       
-		float r, g, b;       
-		float padding;       // Padding to align to 16 bytes
+		float r, g, b;    
+		//int textureID;
 	};
 	layout(std430, binding = 0) buffer TranslationBuffer {
 
@@ -29,4 +30,6 @@
 
 		// Set color from the instance data
 		vColor = vec3(translations[gl_InstanceID].r, translations[gl_InstanceID].g, translations[gl_InstanceID].b);
+
+		TexCoord = aTexCoord;
     }

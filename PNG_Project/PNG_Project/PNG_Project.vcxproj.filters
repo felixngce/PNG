@@ -268,4 +268,12 @@
       <UniqueIdentifier>{a0b8f4ff-be20-4fab-9a6f-280e14474222}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite.frag" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite.vert" />
+    <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag" />
+    <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert" />
+    <None Include="..\Extern\Assets\Shaders\Background.vert" />
+    <None Include="..\Extern\Assets\Shaders\Background.frag" />
+  </ItemGroup>
 </Project>

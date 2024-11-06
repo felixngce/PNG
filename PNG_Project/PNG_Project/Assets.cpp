@@ -127,6 +127,8 @@ namespace png {
 		stbi_image_free(data);  // Free the loaded image
 
 		texture.id = textureID;
+		texture.width = width;
+		texture.height = height;
 		return;
 	}
 
@@ -165,6 +167,8 @@ namespace png {
 
 	//Overload function for unloading asset
 	
+
+
 	template<typename T>
 	void unloadAsset(T&){
 		throw("dont have the unload function for this asset type");

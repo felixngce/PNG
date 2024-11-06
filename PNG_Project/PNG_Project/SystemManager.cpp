@@ -3,7 +3,7 @@
 using Clock = std::chrono::high_resolution_clock;
 using TimePoint = std::chrono::time_point<Clock>;
 namespace png {
-	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : renderingSystem{ factoryRf, assetsManagerRf }, transformationSystem{factoryRf} {}
+	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : renderingSystem{ factoryRf, assetsManagerRf }, transformationSystem{factoryRf, assetsManagerRf} {}
 	double measureTime(std::function<void()> systemFunction) {
 		
 		auto start = Clock::now();

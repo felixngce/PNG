@@ -28,15 +28,22 @@ namespace png {
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
+				//if (componentFactory.getSignature(i) & static_cast<std::bitset<32>>(componentFactory.getComponentID<textureComponentType>())) {
 
+				//}
+				//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
+				//assetsManager.
 				float posX = posData.pos.x / (GLHelper::width / 2);
 				float posY = posData.pos.y / (GLHelper::height / 2);
 				//float scaleX = xformData.scale.x * (width / GLHelper::width);  // Scale relative to the width
 				//float scaleY = xformData.scale.y * (height / GLHelper::height); // Scale relative to the height
 
 
-				float scaleX = width / (GLHelper::width / 2) * xformData.scale.x;
-				float scaleY = height / (GLHelper::height / 2) * xformData.scale.y;
+				//float scaleX = width / (GLHelper::width / 2) * xformData.scale.x;
+				//float scaleY = height / (GLHelper::height / 2) * xformData.scale.y;
+
+				float scaleX = 1, scaleY = 1;
+
 				Matrix4x4 scaleMatrix, rotMatrix, transMatrix;
 				Matrix4x4::Mtx44Scale(scaleMatrix, scaleX, scaleY,1);
 				Matrix4x4::Mtx44RotRad(rotMatrix, xformData.rotation);
