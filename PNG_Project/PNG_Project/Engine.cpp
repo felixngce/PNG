@@ -221,7 +221,7 @@ namespace png {
 			
 		}
 		/////Test usage to get prefab name or ID///////
-		if (ImGui::Button("test print prefab name")) {
+		if (ImGui::Button("Edit Prefab")) {
 			//const std::vector<prefabInfoType>& prefabArrayRf = componentFactory.getPrefabArray();
 			for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
 				std::string name = prefabArrayRf[i].prefabName;
@@ -283,17 +283,20 @@ namespace png {
 		}
 
 		if (selectedEntity == -1) { //Change the color for background only when nothing is selected
-			for (int i = 0; i < 3; i++) {
-				bg[i] = color[i];
+			if (currItemIndex == -2) {
+				for (int i = 0; i < 3; i++) {
+					bg[i] = color[i];
+				}
 			}
+			
 		}
 		else {
-			colorComponentType lala{};
-			lala.r = color[0];
-			lala.g = color[1];
-			lala.b = color[2];
-			lala.a = color[3];
-			componentFactory.setComponent<colorComponentType>(selectedEntity, lala);
+			colorComponentType clr{};
+			clr.r = color[0];
+			clr.g = color[1];
+			clr.b = color[2];
+			clr.a = color[3];
+			componentFactory.setComponent<colorComponentType>(selectedEntity, clr);
 		}
 		std::string objectName = "GameObject";
 		size_t maxEntity = componentFactory.getMaxEntity();
