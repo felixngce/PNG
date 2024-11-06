@@ -260,17 +260,21 @@ namespace png {
 				xformComponentType xformData;
 				xformData.scale.x = scale[0];
 				xformData.scale.y = scale[1];
+				xformData.rotation = rot[0];
+
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
 		}
-		if (ImGui::SliderFloat("Rotation", rot, -1.0, 1.0, "%.2f")) {
+		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
 			if (selectedEntity != -1) {
 				xformComponentType xformData;
 				xformData.rotation = rot[0];
+				xformData.scale.x = scale[0];
+				xformData.scale.y = scale[1];
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
 		}
-		if (ImGui::SliderFloat2("Position", pos, -5.0, 5.0, "%.2f")) {
+		if (ImGui::SliderFloat2("Position", pos, -4.50, 4.50, "%.2f")) {
 			if (selectedEntity != -1) {
 				positionComponentType posData;
 
@@ -283,9 +287,12 @@ namespace png {
 		}
 
 		if (selectedEntity == -1) { //Change the color for background only when nothing is selected
-			for (int i = 0; i < 3; i++) {
-				bg[i] = color[i];
+			if (currItemIndex == -2) {
+				for (int i = 0; i < 3; i++) {
+					bg[i] = color[i];
+				}
 			}
+			
 		}
 		else {
 			colorComponentType lala{};
@@ -319,6 +326,9 @@ namespace png {
 				currItemIndex = -2;
 				selectedEntity = -1;
 				ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				for (int i = 0; i < 3; i++) {
+					color[i] = bg[i];
+				}
 			}
 			else {
 				for (int i = 0; i < entitiesArr.size(); i++) {
