@@ -175,4 +175,16 @@ namespace png {
         return wordTexture; // Return the texture ID containing the whole word
     }
 
+    void FontRenderer::RenderTextAsQuad(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color) {
+        // Generate texture for the text
+        GLuint wordTexture = FontRenderer::DrawText(text, 50, color); // Example font size and color
+
+        // Bind texture to a slot in the texture array
+        int textureIndex = 1;  // Assume this slot is available and set up in the shader (e.g., slot 1 for the text)
+        glBindTextureUnit(textureIndex, wordTexture);
+
+        // Call DrawQuad with the text's texture index
+        RenderBatch::DrawQuad(position, size, color, textureIndex);
+    }
+
 }

@@ -24,6 +24,7 @@ namespace png {
 	
 		static void SetupRenderData();
 		static GLuint DrawText(const std::string& word, int fontSize, const glm::vec4 color);
+		static void RenderTextAsQuad(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color);
 
 		static std::vector<FT_Face> faceList;
 		static FT_Library ft;
