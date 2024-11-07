@@ -411,6 +411,10 @@ namespace png {
 
 				if (isSelected) {
 					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+
+					textureComponentType texData; 
+					texData.textureName = selectedTex;
+					componentFactory.setComponent<textureComponentType>(selectedEntity, texData);
 				}
 			}
 
@@ -443,9 +447,9 @@ namespace png {
 			}
 			else {
 				for (int i = 0; i < entitiesArr.size(); i++) {
-					bool isSelected = (currItemIndex == entitiesArr[i]);
+					bool isSelected = (currItemIndex == i);
 					if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
-						currItemIndex = entitiesArr[i];  // Update the selected item
+						currItemIndex = i;  // Update the selected item
 						selectedEntity = entitiesArr[i];  // Save the selected item
 					}
 					if (isSelected) {
