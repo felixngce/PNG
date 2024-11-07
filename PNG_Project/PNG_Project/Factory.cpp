@@ -383,8 +383,8 @@ namespace png {
 		//float scaley = getRandomFloat(0.1f, 0.5f);
 
 
-		float scalex = getRandomFloat(0.5f, 2.f);
-		float scaley = getRandomFloat(0.5f, 2.f);
+		float scalex = 1.f;
+		float scaley = 1.f;
 
 
 		//xform component
