@@ -195,6 +195,7 @@ namespace png {
 
 		static int entityCount3 = 0;
 		static int currItemIndex = -1;
+		static int texItemIndex = -1;
 
 		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		//ImGui::DebugStartItemPicker();
@@ -297,10 +298,15 @@ namespace png {
 		static float pos[2] = { 0 , 0};
 		static float color[4] = { 0, 0, 0, 0 };
 
+		static std::vector<std::string> texKeys;
+		static int texCount = 0;
+		static int selectedTex = 0;
+
 		if (selectedEntity != -1) {
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
 			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
 			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(selectedEntity);
+			textureComponentType texData = componentFactory.getComponentData<textureComponentType>(selectedEntity);
 			scale[0] = xformData.scale.x;
 			scale[1] = xformData.scale.y;
 			rot[0] = xformData.rotation;
@@ -310,6 +316,7 @@ namespace png {
 			color[1] = colorData.g;
 			color[2] = colorData.b;
 			color[3] = colorData.a;
+			selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
 
 		}
 		ImGui::ColorPicker4("Color Picker", color);
@@ -364,20 +371,41 @@ namespace png {
 		}
 		std::string objectName = "GameObject";
 		size_t maxEntity = componentFactory.getMaxEntity();
-		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < maxEntity; ++i) {
-			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
-			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.getEntityStatus(i) == entityStatus::kIsActive) {
-				//(componentFactory.isEntity(i))
-				entityCount3++;
-				entitiesArr.emplace_back(i);
+		// Load all texture assets for material
 
-			}
-			if (entityCount3 == componentFactory.getEntityCount() - componentFactory.getPrefabCount()) {
-				break;
-			}
+		//
+
+		auto texMap = assetsManager.getAllAssets<textureType>();
+		for (std::unordered_map<std::string, textureType>::iterator i = texMap.begin(); i != texMap.end(); ++i) {
+			texKeys.emplace_back(i->first);
+			//texCount = 0;
 		}
+		if (texCount >= assetsManager.getAssetCount<textureType>()) texCount = 0;
+		if (ImGui::BeginCombo("Material", ( (texItemIndex >= 0) && (assetsManager.getAssetCount<textureType>() > 0) ? (texKeys[selectedTex]).c_str()  : "Select Object") ) )  {
+			//if (ImGui::Selectable("", true)) {
+			//	currItemIndex = -2;
+			//	selectedEntity = -1;
+			//	ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+			//}
+			//else {
+			//for (int i = 0; i < entitiesArr.size(); i++) {
+			//for (std::size_t i{}; i < assetsManager.getAssetCount<textureType>(); ++i) {
+			for (std::unordered_map<std::string, textureType>::iterator i = texMap.begin(); i != texMap.end(); ++i) {
 
+				bool isSelected = (texItemIndex == texCount);
+				if (ImGui::Selectable((i->first).c_str(), isSelected)) {
+					texItemIndex = texCount;  // Update the selected item	
+					selectedTex = texCount;  // Save the selected item
+				}
+				texCount++;
 
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				}
+			}
+
+			ImGui::EndCombo();
+		}
 		//System gets each entity's data based on matching signature
 
 		// Create the ImGui Combo dropdown list
