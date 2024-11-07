@@ -52,7 +52,6 @@ namespace png {
 				//xformMatrixData.xformMatrix = scaleMatrix * rotMatrix * transMatrix;
 				xformMatrixData.xformMatrix = transMatrix * rotMatrix * scaleMatrix;
 
-
 				componentFactory.setComponent<xformMatrixComponentType>(i, xformMatrixData);
 
 			}
