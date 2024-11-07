@@ -34,6 +34,7 @@ namespace png {
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
 		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
 		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
+		createComponent<componentDataType<boxCollider2DComponentType>>(componentIDType::kBoxCollider2D);
 
 		loadPrefab();
 
@@ -142,6 +143,35 @@ namespace png {
 		return entityManager.getSignature(entityID);
 	}
 
+	void factoryType::saveFile(std::string fileName) {
+		std::size_t sceneEntityCount{};
+
+		rapidjson::Document document;
+		document.SetObject();
+		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+
+		rapidjson::Value entitiesArray(rapidjson::kArrayType);
+
+		for (int i{}; i < entityManager.getMaxEntity(); ++i) {
+			if (sceneEntityCount == entityManager.getEntityCount()) {
+				break;
+			}
+
+			if (entityManager.getEntityStatus(i) == entityStatus::kIsActive) {
+				rapidjson::Value entity(rapidjson::kObjectType);
+				serializeEntity(entity, allocator, i, false);
+				entitiesArray.PushBack(entity, allocator);
+				sceneEntityCount++;
+			}
+		}
+
+		rapidjson::Value entityCountVal;
+		entityCountVal.SetUint64(sceneEntityCount);
+		document.AddMember("entities list", entitiesArray, allocator);
+		std::string filepath = "./" + fileName;
+		fileManagerType::getInstance().writeJSON( fileName, document);
+	
+	}
 
 	void factoryType::serializeAllEntity() {
 		std::size_t sceneEntityCount{};
@@ -175,9 +205,9 @@ namespace png {
 		rapidjson::Document document{};
 		fileManagerType::getInstance().readJSON(filename, document);
 		if (document.HasMember("entities list") && document["entities list"].IsArray()) {
-			rapidjson::Value& entityesArray = document["entities list"];
-			for (rapidjson::SizeType i = 0; i < entityesArray.Size(); ++i) {
-				rapidjson::Value& entityData = entityesArray[i];
+			rapidjson::Value& entitesArray = document["entities list"];
+			for (rapidjson::SizeType i = 0; i < entitesArray.Size(); ++i) {
+				rapidjson::Value& entityData = entitesArray[i];
 				deserializeEntity(entityData);
 			}
 		}
@@ -323,6 +353,12 @@ namespace png {
 		
 		//float posX = getRandomFloat(-0.95f,0.95f);
 		//float posY = getRandomFloat(-0.95f, 0.95f);
+		
+		boxCollider2DComponentType box;
+		//Initialise values
+		box.width = 0.0f;
+		box.height = 0.0f;
+		box.isGrid = false;
 
 		float posX = getRandomFloat(-GLHelper::width / 2.f, GLHelper::width / 2.f);
 		float posY = getRandomFloat(-GLHelper::height / 2.f, GLHelper::height / 2.f);
@@ -364,5 +400,6 @@ namespace png {
 		texture.textureName = "Tile_Cracked_Star_Fill";
 		setComponent<textureComponentType>(sqrEntityId, texture);
 	}
+
 
 }

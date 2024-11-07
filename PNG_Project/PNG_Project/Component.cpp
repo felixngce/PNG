@@ -28,7 +28,7 @@ namespace png {
 	const componentIDType& componentDataBaseType::getID() {
 		return componentID;
 	}
-
+	
 	void componentManagerType::cloneData(componentIDType componentID, entityType dstEntityID, entityType srcEntityID) {
 		std::size_t castedComponentID = static_cast<std::size_t>(componentID);
 		std::unique_ptr<componentDataBaseType>& component = componentArray[castedComponentID - 1];

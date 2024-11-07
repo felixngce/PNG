@@ -1,3 +1,16 @@
+/*
+TODO
+create more component for force, velocity and force
+apply force
+adding more component meaning adding parameters
+
+
+// for force
+
+
+*/
+
+
 /*!************************************************************************
 \file   Physics.cpp
 \author Yu XiaoTing, xiaoting.yu, 2301512
@@ -43,12 +56,15 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <iostream>
 #include "Window.h"
 #include "Engine.h"
+#include "rendering.h"
 
 // Constants for collision detection
 #define COLLISION_LEFT 0x01
 #define COLLISION_RIGHT 0x02
 #define COLLISION_TOP 0x04
 #define COLLISION_BOTTOM 0x08
+
+//extern bool itemSelected;
 
 namespace png {
 	physicsSystem::physicsSystem(factoryType& factoryRf) : componentFactory(factoryRf) {
@@ -87,6 +103,34 @@ namespace png {
 				componentFactory.setComponent<positionComponentType>(currentEntity, { currEntityPos });
 			}
 		}
+
+		// need create a grid object
+
+		// find pos 
+
+
+		// plant 4 images that looks like a grid
+
+		RenderBatch::BeginBatch();
+
+		RenderBatch::DrawQuad(glm::vec2(0.5f, 0.5f), glm::vec2(0.5f, 0.5f), glm::vec4(1.f, 0.f, 1.f, 1.f), 1.f);
+
+
+		RenderBatch::EndBatch();
+		RenderBatch::Flush();
+		
+
+
+
+
+		// force
+		// point to current entity
+		/*if (itemSelected) {
+			std::cout << "its selected!!";
+		}*/
+
+		
+
 
 	}
 

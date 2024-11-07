@@ -35,6 +35,7 @@
 #include "Maths.h"
 #include "NewInputHandler.h"
 #include "Assets.h"
+#include "Font.h"
 
 
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
@@ -390,7 +391,7 @@ namespace png {
 		matchingEntities.clear();
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if (componentFactory.getEntityStatus(i) == entityStatus::kIsActive && (getSignature()& componentFactory.getSignature(i)) == getSignature()) {
+			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
 				matchingEntities.push_back(i);
 			}
@@ -436,6 +437,20 @@ namespace png {
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
 		render();
+
+		//================ BATCH RENDERING ================//
+		RenderBatch::BeginBatch(); 
+
+		/*RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);
+		RenderBatch::DrawQuad(glm::vec2(0.5f, 0.5f), glm::vec2(0.5f, 0.5f), glm::vec4(1.f, 0.f, 1.f, 1.f), 1.f);*/
+		
+
+
+		RenderBatch::EndBatch();
+		RenderBatch::Flush();
+
+		//================ BATCH RENDERING ================//
+
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	}
 
@@ -445,6 +460,7 @@ namespace png {
 		
 		//temp
 		textureType& texture = assetsManager.getAsset<textureType>("Tile_Cracked_Star_Fill");
+		glBindTextureUnit(1, texture.id); // whenever u load a texture, you slot the texture.id into a texture unit slot ( ranges from 0 - 31)
 		GLenum err;
 		// Render the fullscreen quad
 		glBindVertexArray(baseQuadVAO);
@@ -453,6 +469,7 @@ namespace png {
 			CHECK_GL_ERROR(glUseProgram(bgShader.id));
 			// Bind the background texture
 			glActiveTexture(GL_TEXTURE0);
+			
 			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
 
 			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
@@ -534,6 +551,7 @@ namespace png {
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
 
 				glActiveTexture(GL_TEXTURE0);
+				
 				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
@@ -574,6 +592,57 @@ namespace png {
 		glBindVertexArray(0);
 	}
 
+	void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
+	{
+		
+		// Assumes you have a shader active and a color uniform set up in the shader
+		//shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
+		//glUseProgram(bgShader);
+
+		//std::cout << "Shader Program ID: " << bgShader.id << std::endl;
+
+
+		//glUniform3f(glGetUniformLocation(bgShader.id, "textColor"), color.x, color.y, color.z); // Replace '0' with the actual shader program ID
+		//glActiveTexture(GL_TEXTURE0);
+
+		//glBindVertexArray(FontRenderer::VAO);
+
+		//for (const char& c : text)
+		//{
+		//	Character ch = FontRenderer::CharMapList[index][c];
+
+		//	float xpos = x + ch.Bearing.x * scale;
+		//	float ypos = y - (ch.Size.y - ch.Bearing.y) * scale;
+		//	float w = ch.Size.x * scale;
+		//	float h = ch.Size.y * scale;
+
+		//	float vertices[6][4] = {
+		//		{xpos, ypos + h, 0.0f, 0.0f},
+		//		{xpos, ypos, 0.0f, 1.0f},
+		//		{xpos + w, ypos, 1.0f, 1.0f},
+
+		//		{xpos, ypos + h, 0.0f, 0.0f},
+		//		{xpos + w, ypos, 1.0f, 1.0f},
+		//		{xpos + w, ypos + h, 1.0f, 0.0f} };
+
+		//	// Blind the character texture and upload vertex data
+		//	glBindTexture(GL_TEXTURE_2D, ch.TextureID);
+		//	//glBindTextureUnit(0, ch.TextureID);
+		//	glBindBuffer(GL_ARRAY_BUFFER, FontRenderer::VBO);
+		//	glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+
+		//	// Draw character quad
+		//	glDrawArrays(GL_TRIANGLES, 0, 6);
+
+		//	// Advance position for the next glyph
+		//	x += (ch.Advance >> 6) * scale; // Advance cursor by 1/64th pixels
+		//	//std::cout << "Texture ID for '" << c << "': " << ch.TextureID << std::endl;
+
+		//}
+
+		//glBindVertexArray(0);
+		//glBindTexture(GL_TEXTURE_2D, 0);
+	}
 
 	
 

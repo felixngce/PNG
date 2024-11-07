@@ -43,6 +43,7 @@ namespace png {
 		kVelocity,
 		kXFormMatrix,
 		kTexture,
+		kBoxCollider2D,
 	};
 
 	//struct textureComponentType {
@@ -80,7 +81,10 @@ namespace png {
 		std::string textureName;
 	};
 	
-
+	struct boxCollider2DComponentType {
+		float width, height;
+		bool isGrid;
+	};
 	////////////
 	
 	/*
