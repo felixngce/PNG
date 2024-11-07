@@ -399,6 +399,9 @@ namespace png {
 		textureComponentType texture{};
 		texture.textureName = "Tile_Cracked_Star_Fill";
 		setComponent<textureComponentType>(sqrEntityId, texture);
+
+		boxCollider2DComponentType boxCollider{};
+		setComponent<boxCollider2DComponentType>(sqrEntityId, boxCollider);
 	}
 
 
