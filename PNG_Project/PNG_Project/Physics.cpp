@@ -97,6 +97,15 @@ namespace png {
 			}
 		}
 
+		// need create a grid object
+
+		// find pos 
+
+
+		// plant 4 images that looks like a grid
+		
+
+
 	}
 
 	/**************************************************************************/

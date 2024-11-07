@@ -176,6 +176,8 @@ namespace png {
 			component.AddMember("y", yValue, allocator);
 
 			entityObject.AddMember("Velocity Component", component, allocator);
+
+
 			return;
 		}
 		void deserializeComponentData(velocityComponentType& dataRef, rapidjson::Value& entityObject) {
@@ -203,6 +205,9 @@ namespace png {
 		void serializeComponentData(const xformMatrixComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&){}
 		void deserializeComponentData(xformMatrixComponentType&, rapidjson::Value&){}
 
+		void serializeComponentData(const boxCollider2DComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) {}
+		void deserializeComponentData(boxCollider2DComponentType&, rapidjson::Value&) {}
+
 		void serializeComponentData(const textureComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
@@ -226,5 +231,7 @@ namespace png {
 			dataRef.textureName = component["texture Name"].GetString();
 		}
 	}
+
+
 
 }

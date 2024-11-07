@@ -34,6 +34,7 @@ namespace png {
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
 		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
 		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
+		createComponent<componentDataType<textureComponentType>>(componentIDType::kBoxCollider2D);
 
 		loadPrefab();
 
@@ -323,6 +324,12 @@ namespace png {
 		
 		//float posX = getRandomFloat(-0.95f,0.95f);
 		//float posY = getRandomFloat(-0.95f, 0.95f);
+		
+		boxCollider2DComponentType box;
+		//Initialise values
+		box.width = 0.0f;
+		box.height = 0.0f;
+		box.isGrid = false;
 
 		float posX = getRandomFloat(-GLHelper::width / 2.f, GLHelper::width / 2.f);
 		float posY = getRandomFloat(-GLHelper::height / 2.f, GLHelper::height / 2.f);
@@ -364,5 +371,6 @@ namespace png {
 		texture.textureName = "Tile_Cracked_Star_Fill";
 		setComponent<textureComponentType>(sqrEntityId, texture);
 	}
+
 
 }
