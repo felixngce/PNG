@@ -114,6 +114,7 @@
     <ClCompile Include="NewInputHandlercpp.cpp" />
     <ClCompile Include="Physics.cpp" />
     <ClCompile Include="Factory.cpp" />
+    <ClCompile Include="RenderBatch.cpp" />
     <ClCompile Include="Rendering.cpp" />
     <ClCompile Include="Serialization.cpp" />
     <ClCompile Include="Shader.cpp" />
@@ -152,6 +153,7 @@
     <ClInclude Include="Matrix4x4.h" />
     <ClInclude Include="NewInputHandler.h" />
     <ClInclude Include="Physics.h" />
+    <ClInclude Include="RenderBatch.h" />
     <ClInclude Include="Rendering.h" />
     <ClInclude Include="Serialization.h" />
     <ClInclude Include="Shader.h" />
@@ -168,6 +170,8 @@
     <None Include="..\Extern\Assets\Shaders\Background.vert" />
     <None Include="..\Extern\Assets\Shaders\Basic_Sprite.frag" />
     <None Include="..\Extern\Assets\Shaders\Basic_Sprite.vert" />
+    <None Include="..\Extern\Assets\Shaders\BatchShader.frag" />
+    <None Include="..\Extern\Assets\Shaders\BatchShader.vert" />
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag" />
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert" />
   </ItemGroup>

@@ -485,7 +485,7 @@ namespace png {
 		shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
 		glUseProgram(bgShader.id);
 
-		std::cout << "Shader Program ID: " << bgShader.id << std::endl;
+		//std::cout << "Shader Program ID: " << bgShader.id << std::endl;
 
 
 		glUniform3f(glGetUniformLocation(bgShader.id, "textColor"), color.x, color.y, color.z); // Replace '0' with the actual shader program ID
@@ -522,7 +522,7 @@ namespace png {
 
 			// Advance position for the next glyph
 			x += (ch.Advance >> 6) * scale; // Advance cursor by 1/64th pixels
-			std::cout << "Texture ID for '" << c << "': " << ch.TextureID << std::endl;
+			//std::cout << "Texture ID for '" << c << "': " << ch.TextureID << std::endl;
 
 		}
 

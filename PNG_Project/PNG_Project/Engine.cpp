@@ -52,6 +52,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Rendering.h"
 #include "Physics.h"
 #include "Font.h"
+#include "RenderBatch.h"
 
 
 
@@ -107,9 +108,7 @@ namespace png {
 		running = true;
 		/*************/
 
-		FontRenderer::Init();
-		FontRenderer::LoadFont("../BrawlerRegular.ttf", 48);
-		FontRenderer::SetupRenderData();
+		RenderBatch::Init();
 
 		return kOk;
 	}
