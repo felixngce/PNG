@@ -105,6 +105,7 @@ namespace png {
 
 		// Register onMouseMove as a listener for MouseMoveEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
+		audioEngine::init();
 
 		gui::init(window->ptr_window);
 		/*****************************/
@@ -153,6 +154,17 @@ namespace png {
 
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
+
+		
+/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
+
+
+//std::string audioFilePath = "../Extern/Assets/Mini-Level-Starting-Breath_1.wav";
+
+
+
+/*------------------------------------------- end of audio FMOD code ------------------------------------*/
+
 
 		gui::load();
 		gui::begin("Dockspace");
@@ -366,178 +378,8 @@ namespace png {
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of ImGui code chunk*/
 
+		
 
-/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
-
-		FMOD_RESULT result;
-		FMOD::System* pSystem = nullptr;
-
-		result = FMOD::System_Create(&pSystem);
-
-		if (result != FMOD_OK) {
-			std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
-			exit(-1);
-		}
-
-		pSystem->init(32, FMOD_INIT_NORMAL, nullptr);
-		if (result != FMOD_OK) {
-			std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
-			exit(-1);
-		}
-
-		std::string audioFilePath = "../Extern/Assets/Mini-Level-Starting-Breath_1.wav";
-
-		FMOD::Sound* pSound = nullptr;
-		// directory load sound
-
-
-
-		// Load sound from the relative path
-		result = pSystem->createSound(audioFilePath.c_str(), FMOD_DEFAULT, nullptr, &pSound);
-		if (result != FMOD_OK) {
-			std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
-			exit(-1);
-		}
-
-		FMOD::Channel* pChannel = nullptr;
-
-		if (png::audioEngine::audioSound == 1) {
-			result = pSystem->playSound(pSound, nullptr, false, &pChannel);
-
-			if (result == FMOD_OK)
-			{
-				std::cout << "Sound is Playing" << std::endl;
-				png::audioEngine::audioSound == 0;
-			}
-		}
-
-		bool bIsPlaying = true;
-
-		while (bIsPlaying)
-		{
-			pChannel->isPlaying(&bIsPlaying);
-			pSystem->update();
-		}
-
-		std::cout << result << std::endl;
-
-		// if key is pressed, play the audio
-
-
-		/*InputEvents::Event keyPressEvent;
-		keyPressEvent.key = GLFW_KEY_5;
-		keyPressEvent.action = InputEvents::Action::PRESS;
-		audioEngine::soundKeyPress(keyPressEvent);*/
-
-		//InputEvents::Event event;
-		//if (getNextEvent(event)) {  // getNextEvent should fetch the latest key event
-		//	audioEngine::processKeyEvents(event); // Call your key processing function
-		//}
-
-
-
-
-		// --------------------working with own system --------------------// 
-
-		// initialise audioEngine
-		//png::audioEngine::init();
-
-		//// load the audio file
-		//                               // path     // 3d  // looping  // loaded into mem
-		//png::audioEngine::loadSound("testaudio.wav", false, false, false);
-		//
-
-		//std::cout << "Press 5, 6, 7, or 8 to play audio.\n";
-
-		//char input;
-		//bool running = true;
-
-		//while (running) {
-		//	std::cin >> input; // input handling
-
-		//	switch (input) {
-		//	case '5':
-		//		png::audioEngine::playSound("testaudio.wav", { 0, 0, 0 }, 0.0f);
-		//		std::cout << "5 ispressed" << std::endl;
-		//		break;
-		//	/*case '6':
-		//		png::audioEngine::playSound("audio2.mp3", { 0, 0, 0 }, 0.0f);
-		//		std::cout << "6 ispressed" << std::endl;
-		//		break;
-		//	case '7':
-		//		png::audioEngine::playSound("audio3.mp3", { 0, 0, 0 }, 0.0f);
-		//		std::cout << "7 ispressed" << std::endl;
-		//		break;
-		//	case '8':
-		//		png::audioEngine::playSound("audio4.mp3", { 0, 0, 0 }, 0.0f);
-		//		std::cout << "8 ispressed" << std::endl;
-		//		break;*/
-		//	
-		//	default:
-		//		std::cout << "Invalid input. Press 5, 6, 7, or 8 to play audio.\n";
-		//		break;
-		//	}
-
-		//	// Update the audio engine
-		//	png::audioEngine::update();
-		//}
-
-		//png::audioEngine::terminate();
-
-		//------------------------------------------------------------------------------------------------//
-
-		//png::audioEngine::loadSound("Extern/Assets/Mini-Level-Starting-Breath_1.wav");
-
-		// create instance and create path
-		//png::audioEngine audio;
-		//std::string sfx_01 = R"(C:\github\team_png_f24\PNG_Project\Extern\Assets\Mini-Level-Starting-Breath_1.wav)";
-		//std::string sfx_01 = "Extern/Assets/Mini-Level-Starting-Breath_1.wav";
-
-		//std::cout << "Loading sound from: " << sfx_01 << std::endl;
-
-
-		// loading
-		//audio.loadSound(sfx_01, true, false, false); // 2D, non-looping, non-stream
-
-
-
-		// Play audio and check result
-		//if (!audio.playSound(sfx_01, { 0, 0, 0 }, 0.5f)) {
-		//	std::cerr << "Failed to play sound: " << sfx_01 << std::endl;
-		//}
-
-		//int channelId = png::audioEngine::playSound("Extern/Assets/Mini-Level-Starting-Breath_1.wav", { 0.0f, 0.0f, 0.0f }, 1.0f);
-
-
-		// music
-		//audio.loadSound("path/to/your/audio1.wav", true, false, false);
-		// sfx01
-		//audio.loadSound("Extern/Assets/Mini-Level-Starting-Breath_1.wav", true, false, false);
-
-
-		// sfx02
-		//audio.loadSound("path/to/your/audio3.wav", true, false, false);
-		// sfx03
-		//audio.loadSound("path/to/your/audio3.wav", true, false, false);
-
-
-
-
-		// Run the audio update loop to keep audio playing
-
-		while (true) {
-			png::audioEngine::update();
-
-			// Stop loop condition to be added here
-			//
-			/*
-			if (//some stop condition that i hvnt do//) {
-				isRunning = false;
-			}
-			*/
-		}
-
-		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
 
 	
 

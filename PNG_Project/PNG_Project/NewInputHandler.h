@@ -102,3 +102,4 @@ void onMouseButtonPress(const InputEvents::Event& event);
 void onKeyPress(const InputEvents::Event& event);
 void onMouseMove(const InputEvents::Event& event);
 void onObjectSpawn(const InputEvents::Event& event);
+void audioKeyPress(const InputEvents::Event& event);

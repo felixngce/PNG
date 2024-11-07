@@ -53,7 +53,8 @@ namespace png {
 		static void init();
 		static void update();
 		static void terminate();
-		static int errorCheck(FMOD_RESULT result);
+
+		static int errorCheck(FMOD_RESULT result); // function for checking the error
 
 		static void loadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);
 		static void loadEvent(const std::string& strEventName);
@@ -69,9 +70,13 @@ namespace png {
 		static void setChannel3dPosition(int nChannelId, const vector3& vPosition);
 		static void setChannelVolume(int nChannelId, float fVolumedB);
 		static bool isEventPlaying(const std::string& strEventName);
+
+		// volume
 		static float dBToVolume(float db);
 		static float volumeTodB(float volume);
+
 		static FMOD_VECTOR vectorToFmod(const vector3& vPosition);
+
 		static bool audioSound;
 
 	};

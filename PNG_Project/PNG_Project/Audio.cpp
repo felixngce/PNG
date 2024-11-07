@@ -83,7 +83,8 @@ namespace png {
             std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
             exit(-1);
         }*/
-
+        InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
+        audioEngine::loadSound("../Extern/Assets/Mini-Level-Starting-Breath_1.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
 
     }
 

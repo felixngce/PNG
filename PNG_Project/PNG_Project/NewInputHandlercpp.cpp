@@ -185,6 +185,21 @@ void onObjectSpawn(const InputEvents::Event& event) {
     }
 
 }
+void audioKeyPress(const InputEvents::Event& event) {
+
+    const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+
+    //Check if the key is a printable character
+    std::string output;
+    if (keyEvent.key == GLFW_KEY_5) {
+        std::cout << "5 is pressed";
+        output = "MUSIC";
+        debug.addOutput(output);
+
+    }
+
+}
 
 
 
