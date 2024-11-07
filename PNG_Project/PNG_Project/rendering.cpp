@@ -272,6 +272,96 @@ namespace png {
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
 
+	void renderingSystemType::createDebuggingLinesMesh() {
+		// Define vertex position and color attributes
+
+		std::array<glm::vec2, 4>debugOuterPos{
+			glm::vec2(0.51f, -0.51f), glm::vec2(0.51f, 0.51f),
+			glm::vec2(-0.51f, 0.51f), glm::vec2(-0.51f, -0.51f)
+		};
+
+		std::array<glm::vec3, 4> debugClr = {
+			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f),
+			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f)
+		};
+		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
+
+		debugSquareMesh.idxCount = 6;
+
+		/*glCreateBuffers(1, &debugSquareMesh.vbo);
+		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugInnerPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);*/
+
+		glCreateBuffers(1, &debugSquareMesh.vbo);
+		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugOuterPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
+
+		glNamedBufferSubData(debugSquareMesh.vbo, 0, debugOuterPos.size() * sizeof(glm::vec2), debugOuterPos.data());
+		glNamedBufferSubData(debugSquareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec3) * debugClr.size(), debugClr.data());
+
+
+		// encapsulate information about contents of VBO and VBO handle
+		// to another object called VAO
+		glCreateVertexArrays(1, &debugSquareMesh.vao);
+
+		// for vertex position array, we use vertex attribute index 8
+		// and vertex buffer binding point 3
+		glEnableVertexArrayAttrib(debugSquareMesh.vao, 8);
+		glVertexArrayVertexBuffer(debugSquareMesh.vao, 3, debugSquareMesh.vbo, 0, sizeof(glm::vec2));
+
+		glVertexArrayAttribFormat(debugSquareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(debugSquareMesh.vao, 8, 3);
+		// for vertex color array, we use vertex attribute index 9
+		// and vertex buffer binding point 4
+		glEnableVertexArrayAttrib(debugSquareMesh.vao, 9);
+		glVertexArrayVertexBuffer(debugSquareMesh.vao, 4, debugSquareMesh.vbo, sizeof(glm::vec2) * debugOuterPos.size(), sizeof(glm::vec3));
+		glVertexArrayAttribFormat(debugSquareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
+
+		glCreateBuffers(1, &debugSquareMesh.ebo);
+		glNamedBufferStorage(debugSquareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
+
+		glVertexArrayElementBuffer(debugSquareMesh.vao, debugSquareMesh.ebo);
+		glBindVertexArray(0);
+
+
+
+
+
+
+		//////////////////////////////////////////////////////////////////////////
+
+		//glCreateBuffers(1, &squareMesh.vbo);
+		//glNamedBufferStorage(squareMesh.vbo, (sizeof(glm::vec2) * pos.size()) + (sizeof(glm::vec2) * clr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
+
+
+		//glNamedBufferSubData(squareMesh.vbo, 0, pos.size() * sizeof(glm::vec2), pos.data());
+		//glNamedBufferSubData(squareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec2) * clr.size(), clr.data());
+
+
+		//// encapsulate information about contents of VBO and VBO handle
+		//// to another object called VAO
+		//glCreateVertexArrays(1, &squareMesh.vao);
+
+		//// for vertex position array, we use vertex attribute index 8
+		//// and vertex buffer binding point 3
+		//glEnableVertexArrayAttrib(squareMesh.vao, 8);
+		//glVertexArrayVertexBuffer(squareMesh.vao, 3, squareMesh.vbo, 0, sizeof(glm::vec2));
+
+		//glVertexArrayAttribFormat(squareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
+		//glVertexArrayAttribBinding(squareMesh.vao, 8, 3);
+		//// for vertex color array, we use vertex attribute index 9
+		//// and vertex buffer binding point 4
+		//glEnableVertexArrayAttrib(squareMesh.vao, 9);
+		//glVertexArrayVertexBuffer(squareMesh.vao, 4, squareMesh.vbo, sizeof(glm::vec2) * pos.size(), sizeof(glm::vec2));
+		//glVertexArrayAttribFormat(squareMesh.vao, 9, 2, GL_FLOAT, GL_FALSE, 0);
+		//glVertexArrayAttribBinding(squareMesh.vao, 9, 4);
+
+		//glCreateBuffers(1, &squareMesh.ebo);
+		//glNamedBufferStorage(squareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
+
+		//glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);
+		//glBindVertexArray(0);
+	}
+
 	static bool testRendering = false;
 	std::vector<renderingSystemType::xformObj> shaderDataArr{}; // Whole data 
 	std::vector<std::size_t> matchingEntities{};
@@ -285,9 +375,9 @@ namespace png {
 
 
 
-		//int s = componentFactory.getMaxEntity();
-		//int f = 5;
-
+		// Register onKeyPress as a listener for KeyEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
+		std::cout << componentFactory.getMaxEntity() << std::endl;
 		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
 			spawn2500Entities();
 			std::cout << "Now event is: " << std::to_string(InputHandler::spawning) << "\n";
@@ -384,19 +474,7 @@ namespace png {
 
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(entityCount));
 		glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
-		if (engineType::isDebug()) {
-			//Draw debug lines
-			glBindVertexArray(debugSquareMesh.vao);
-			//componentFactory.
-			if (entityCount > 1) {
-				glDrawElementsInstanced(GL_LINE_LOOP, static_cast<GLsizei>(debugSquareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLsizei>(entityCount));
 
-			}
-			else {
-				glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-
-			}
-		}
 		//Draw squareMesh
 		glBindVertexArray(squareMesh.vao);
 		//Use instancing if entityCount is high enough
@@ -460,6 +538,23 @@ namespace png {
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 
+				if (engineType::isDebug()) {
+					//Draw debug lines
+					shaderType& basicColored = assetsManager.getAsset<shaderType>("Basic_Colored"); //For basic solo draw calls
+
+					glUseProgram(basicColored.id);  // Activate the shader program before rendering
+
+					glBindVertexArray(debugSquareMesh.vao);
+					glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
+					glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
+
+
+
+					glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+
+					
+				}
+
 			}
 			while ((err = glGetError()) != GL_NO_ERROR) {
 				//std::cerr << "OpenGL error: " << err << std::endl;
@@ -470,6 +565,7 @@ namespace png {
 			glBindVertexArray(0);
 			glBindTexture(GL_TEXTURE_2D, 0);
 		}
+
 		// Sends game frame to imgui to render as texture
 		engineType::setTextureID(frameBufferTexture);
 
@@ -480,57 +576,7 @@ namespace png {
 
 	
 
-	void renderingSystemType::createDebuggingLinesMesh() {
-		// Define vertex position and color attributes
 
-		std::array<glm::vec2, 4>debugOuterPos{
-			glm::vec2(0.51f, -0.51f), glm::vec2(0.51f, 0.51f),
-			glm::vec2(-0.51f, 0.51f), glm::vec2(-0.51f, -0.51f)
-		};
-
-		std::array<glm::vec3, 4> debugClr = {
-			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f),
-			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f)
-		};
-		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
-
-		debugSquareMesh.idxCount = 6;
-
-		/*glCreateBuffers(1, &debugSquareMesh.vbo);
-		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugInnerPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);*/
-
-		glCreateBuffers(1, &debugSquareMesh.vbo);
-		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugOuterPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
-
-		glNamedBufferSubData(debugSquareMesh.vbo, 0, debugOuterPos.size() * sizeof(glm::vec2), debugOuterPos.data());
-		glNamedBufferSubData(debugSquareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec3) * debugClr.size(), debugClr.data());
-
-
-		// encapsulate information about contents of VBO and VBO handle
-		// to another object called VAO
-		glCreateVertexArrays(1, &debugSquareMesh.vao);
-
-		// for vertex position array, we use vertex attribute index 8
-		// and vertex buffer binding point 3
-		glEnableVertexArrayAttrib(debugSquareMesh.vao, 8);
-		glVertexArrayVertexBuffer(debugSquareMesh.vao, 3, debugSquareMesh.vbo, 0, sizeof(glm::vec2));
-
-		glVertexArrayAttribFormat(debugSquareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(debugSquareMesh.vao, 8, 3);
-		// for vertex color array, we use vertex attribute index 9
-		// and vertex buffer binding point 4
-		glEnableVertexArrayAttrib(debugSquareMesh.vao, 9);
-		glVertexArrayVertexBuffer(debugSquareMesh.vao, 4, debugSquareMesh.vbo, sizeof(glm::vec2) * debugOuterPos.size(), sizeof(glm::vec3));
-		glVertexArrayAttribFormat(debugSquareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
-
-		glCreateBuffers(1, &debugSquareMesh.ebo);
-		glNamedBufferStorage(debugSquareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
-
-		glVertexArrayElementBuffer(debugSquareMesh.vao, debugSquareMesh.ebo);
-		glBindVertexArray(0);
-
-	}
 	
 	void renderingSystemType::setupShader() {
 

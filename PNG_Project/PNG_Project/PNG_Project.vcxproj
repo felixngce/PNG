@@ -166,6 +166,8 @@
   <ItemGroup>
     <None Include="..\Extern\Assets\Shaders\Background.frag" />
     <None Include="..\Extern\Assets\Shaders\Background.vert" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Colored.frag" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Colored.vert" />
     <None Include="..\Extern\Assets\Shaders\Basic_Sprite.frag" />
     <None Include="..\Extern\Assets\Shaders\Basic_Sprite.vert" />
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag" />
