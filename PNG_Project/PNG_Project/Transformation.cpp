@@ -8,6 +8,7 @@ namespace png {
         //Set the system signature
         setSignature(componentIDType::kPosition);
         setSignature(componentIDType::kXForm);
+		setSignature(componentIDType::kBoxCollider2D);
     }
 
     void transformationSystemType::update(){
@@ -52,6 +53,10 @@ namespace png {
 				xformMatrixData.xformMatrix = transMatrix * rotMatrix * scaleMatrix;
 				// M V P
 				// Camera x (xformMatrixData)
+				boxCollider2DComponentType boxColliderData = componentFactory.getComponentData<boxCollider2DComponentType>(i);
+				boxColliderData.height = scaleY;
+				boxColliderData.width = scaleX;
+				componentFactory.setComponent<boxCollider2DComponentType>(i, boxColliderData);
 				componentFactory.setComponent<xformMatrixComponentType>(i, xformMatrixData);
 
 			}

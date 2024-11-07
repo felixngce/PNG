@@ -431,6 +431,11 @@ namespace png {
 
 
 		}
+		else if (!checkBox && selectedEntity != -1) {
+			boxCollider2DComponentType xBoxData;
+			xBoxData.isGrid = checkBox;
+			componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
+		}
 		if (texCount >= assetsManager.getAssetCount<textureType>() - 1) texCount = 0;
 		//System gets each entity's data based on matching signature
 		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < maxEntity; ++i) {
