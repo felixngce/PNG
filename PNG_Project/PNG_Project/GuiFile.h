@@ -26,6 +26,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 #include <iostream>
+#include <vector>
+#include <string>
 /* Assertion Code */
 // uncomment to disable assert()
 // #define NDEBUG
@@ -45,5 +47,6 @@ namespace gui {
     void end();
     void render();
     void unload();
-
+    std::vector<int> getWindowSize();
+     
 }

@@ -74,8 +74,7 @@ void onKeyPress(const InputEvents::Event& event) {
     keyOutput = "Key Event - Key: " + keyChar
         + ", Action: "
         + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
-            keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
-        + "\n";
+            keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat");
     debug.addOutput(keyOutput);
 }
 
@@ -110,8 +109,7 @@ void onMouseButtonPress(const InputEvents::Event& event) {
    mouseOutput = "Mouse Button Event - Button: " + mouseButtonName
         + ", Action: "
         + (mouseEvent.action == InputEvents::Action::PRESS ? "Press" :
-            mouseEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
-       + "\n";
+            mouseEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat");
    debug.addOutput(mouseOutput);
 }
 
@@ -148,7 +146,7 @@ void onMouseMove(const InputEvents::Event& event) {
 
     std::string mousePositionOutput;
     mousePositionOutput = "Current mouse Position: (" + std::to_string(moveEvent.getX())
-                        + ", " + std::to_string(moveEvent.getY()) + ")" + "\n";
+                        + ", " + std::to_string(moveEvent.getY()) + ")";
     debug.addOutput(mousePositionOutput);
 }
 
@@ -180,7 +178,7 @@ void onObjectSpawn(const InputEvents::Event& event) {
             + ", Action: "
             + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
                 keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
-            + ", event is: " + std::to_string(InputHandler::spawning) + "\n";
+            + ", event is: " + std::to_string(InputHandler::spawning);
 
     }
 
