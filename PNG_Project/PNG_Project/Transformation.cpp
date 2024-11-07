@@ -50,7 +50,8 @@ namespace png {
 
 				//xformMatrixData.xformMatrix = scaleMatrix * rotMatrix * transMatrix;
 				xformMatrixData.xformMatrix = transMatrix * rotMatrix * scaleMatrix;
-
+				// M V P
+				// Camera x (xformMatrixData)
 				componentFactory.setComponent<xformMatrixComponentType>(i, xformMatrixData);
 
 			}

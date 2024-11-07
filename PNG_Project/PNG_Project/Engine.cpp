@@ -309,7 +309,7 @@ namespace png {
 		static float rot[1] = { 0 };
 		static float pos[2] = { 0 , 0 };
 		static float color[4] = { 0, 0, 0, 0 };
-
+		static bool checkBox = false;
 
 		if (selectedEntity != -1) {
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
@@ -328,6 +328,8 @@ namespace png {
 			color[3] = colorData.a;
 			selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
 			texItemIndex++;
+			checkBox = colliData.isGrid;
+
 
 		}
 		ImGui::ColorPicker4("Color Picker", color);
@@ -390,8 +392,6 @@ namespace png {
 				//texCount = 0;
 			}
 		}
-		
-
 		if (ImGui::BeginCombo("Material", ( (texItemIndex >= 0) && (assetsManager.getAssetCount<textureType>() > 0) ? (texKeys[selectedTex]).c_str()  : "Select Object") ) )  {
 			//if (ImGui::Selectable("", true)) {
 			//	currItemIndex = -2;
@@ -406,6 +406,9 @@ namespace png {
 				if (ImGui::Selectable((i->first).c_str(), isSelected)) {
 					texItemIndex = texCount;  // Update the selected item	
 					selectedTex = texCount;  // Save the selected item
+					textureComponentType texComponentData{};
+					texComponentData.textureName = i->first;
+					componentFactory.setComponent<textureComponentType>(selectedEntity, texComponentData);
 				}
 				texCount++;
 
@@ -417,7 +420,17 @@ namespace png {
 
 			ImGui::EndCombo();
 		}
+		ImGui::Checkbox("Render Background", &setBackground);
+		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+		ImGui::Checkbox("is Grid?", &checkBox);
 
+		if (checkBox && selectedEntity != -1) {
+			boxCollider2DComponentType xBoxData;
+			xBoxData.isGrid = checkBox;
+			componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
+
+
+		}
 		if (texCount >= assetsManager.getAssetCount<textureType>() - 1) texCount = 0;
 		//System gets each entity's data based on matching signature
 		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < maxEntity; ++i) {
@@ -462,22 +475,7 @@ namespace png {
 		}
 
 
-		static bool checkBox = false;
 
-		ImGui::Checkbox("Render Background", &setBackground);
-		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
-		ImGui::Checkbox("is Grid?", &checkBox);
-
-		if (checkBox && selectedEntity!= -1) {
-			ImGui::Text("IS GRID BOOL IS CALLED CHECKBOX, USE IT PLS");
-			boxCollider2DComponentType xBoxData;
-			xBoxData.isGrid = checkBox;
-			xBoxData.width = 10.f; //IDK WHERE TO GET YET
-			xBoxData.height = 10.f; //IDK WHERE TO GET
-			componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
-
-
-		}
 
 
 

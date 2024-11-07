@@ -176,7 +176,9 @@ namespace png {
 		glDeleteBuffers(1, &s_Data.QUadIB);
 
 		delete[] s_Data.QuadBuffer;
+		s_Data.QuadBuffer = nullptr;
 		delete[] sampler2d;
+		sampler2d = nullptr;
 	}
 
 	void RenderBatch::BeginBatch() {

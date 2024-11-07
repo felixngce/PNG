@@ -734,6 +734,8 @@ namespace png {
 	}
 
 	void renderingSystemType::terminate() {
+
+		RenderBatch::Shutdown();
 		//Terminate the rendering system
 				// Clean up shader.
 
