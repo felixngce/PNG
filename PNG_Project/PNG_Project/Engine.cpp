@@ -611,10 +611,10 @@ namespace png {
 	void FPSControlType::end() {
 		endTime = glfwGetTime();
 		elapsedTime = endTime - startTime;
-		if (elapsedTime < targetFrameTime) {
-			double sleepTime = (targetFrameTime - elapsedTime) / 2;
-			std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
-		}
+		//if (elapsedTime < targetFrameTime) {
+		//	double sleepTime = (targetFrameTime - elapsedTime) / 2;
+		//	std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
+		//}
 		elapsedTime = glfwGetTime() - startTime;
 		totalElapsedTime += elapsedTime;
 		++frameCount;
