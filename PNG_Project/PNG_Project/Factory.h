@@ -56,6 +56,8 @@ namespace png {
 		entityType cloneEntity(entityType);
 		//Delete and free up entity
 		void removeEntity(entityType);
+		//Check whether is inactive, active entity or prefab
+		entityStatus getEntityStatus(entityType entityID);
 		//Get the current entity count
 		std::size_t getEntityCount();
 		//Get Max entity possible
@@ -64,7 +66,7 @@ namespace png {
 		const std::bitset<32>& getSignature(entityType);
 
 
-		//Get component ID to for settting singature
+		//Get component ID to for setting singature
 		template <typename T>
 		componentIDType getComponentID() {
 			return componentManager.getID<T>();
@@ -75,7 +77,7 @@ namespace png {
 		//Set the data/ value for the specific entity, T is the type of component. in the testing, test1Type and test2Type = T
 		template<typename T>
 		void setComponent(entityType entityID, T data) {
-			if (entityManager.validEntity(entityID) || entityManager.isPrefab(entityID)) {
+			if (entityManager.getEntityStatus(entityID) != entityStatus::kInactive) {
 				componentManager.setData<T>(entityID, std::move(data));
 				entityManager.setSignature(entityID, componentManager.getID<T>(), true);
 			}
@@ -108,9 +110,19 @@ namespace png {
 		//clone active entity to prefab
 		void addPrefab(entityType, std::string);
 		//remove prefab
-		void removePrefab(prefabIDType prefabID);
+		void removePrefab(prefabIDType);
 		//Check whether that is the prefab
-		bool isPrefab(entityType);
+		// bool isPrefab(entityType);
+		// ////get prefab name (temp)
+		// //std::string getPrefabName(entityType);
+		// //get the number of prefab
+		std::size_t getPrefabCount();
+		//Get the prefab array
+		
+		// void removePrefab(prefabIDType prefabID);
+		// //Check whether that is the prefab
+		// bool isPrefab(entityType);
+
 		//get prefab name (temp)
 		std::string getPrefabName(prefabIDType prefabID);
 		//Access to the reference of prefab array

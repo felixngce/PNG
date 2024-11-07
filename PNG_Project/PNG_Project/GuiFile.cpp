@@ -38,6 +38,8 @@ void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should 
 
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    io.ConfigDebugIsDebuggerPresent = true;
+  
     io.FontGlobalScale = 1.0f;
     gui::styles();
     
@@ -45,6 +47,14 @@ void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should 
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 450");
     /*************/
+
+}
+#include <vector>
+void gui::run() {
+
+
+
+
 
 }
 void gui::font() {

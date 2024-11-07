@@ -29,7 +29,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 #include "Matrix3x3.h"
-
+#include "Matrix4x4.h"
 //debug
 #include <iostream>
 
@@ -40,7 +40,9 @@ namespace png {
 		kColor,
 		kPosition,
 		kXForm,
-		kVelocity
+		kVelocity,
+		kXFormMatrix,
+		kTexture,
 	};
 
 	//struct textureComponentType {
@@ -68,6 +70,14 @@ namespace png {
 
 	struct velocityComponentType {
 		Vector2DType velocity;
+	};
+
+	struct xformMatrixComponentType {
+		Matrix4x4 xformMatrix;
+	};
+
+	struct textureComponentType {
+		std::string textureName;
 	};
 	
 

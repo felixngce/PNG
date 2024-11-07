@@ -2,7 +2,8 @@
 *****************************************************************/
 /*!
 \file Assets.cpp
-\author Felix Ng Chin Ee, f.ng@digipen.edu, 2301432 (100%)
+\author Yuen Harriman, harriman.yuen@digipen.edu (70%)
+		Felix Ng Chin Ee, f.ng@digipen.edu, 2301432 (30%)
 \par f.ng@digipen.edu
 \date Sept 20, 2024
 \brief This contains implementations of functions required for
@@ -127,6 +128,8 @@ namespace png {
 		stbi_image_free(data);  // Free the loaded image
 
 		texture.id = textureID;
+		texture.width = width;
+		texture.height = height;
 		return;
 	}
 
@@ -165,6 +168,8 @@ namespace png {
 
 	//Overload function for unloading asset
 	
+
+
 	template<typename T>
 	void unloadAsset(T&){
 		throw("dont have the unload function for this asset type");
@@ -189,5 +194,5 @@ namespace png {
 		glDeleteShader(shader.vertId);
 		glDeleteShader(shader.fragId);
 		//TODO: fill in the unload function
-	}
+	} 
 }
