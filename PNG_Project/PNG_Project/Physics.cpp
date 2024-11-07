@@ -56,6 +56,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <iostream>
 #include "Window.h"
 #include "Engine.h"
+#include "rendering.h"
 
 // Constants for collision detection
 #define COLLISION_LEFT 0x01
@@ -109,6 +110,15 @@ namespace png {
 
 
 		// plant 4 images that looks like a grid
+
+		RenderBatch::BeginBatch();
+
+		RenderBatch::DrawQuad(glm::vec2(0.5f, 0.5f), glm::vec2(0.5f, 0.5f), glm::vec4(1.f, 0.f, 1.f, 1.f), 1.f);
+
+
+		RenderBatch::EndBatch();
+		RenderBatch::Flush();
+		
 
 
 
