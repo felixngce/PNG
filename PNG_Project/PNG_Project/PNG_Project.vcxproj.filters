@@ -52,7 +52,6 @@
     <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
       <Filter>Imgui</Filter>
     </ClCompile>
-    <ClCompile Include="GuiFile.cpp" />
     <ClCompile Include="Vector3D.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
@@ -65,6 +64,9 @@
     <ClCompile Include="System.cpp" />
     <ClCompile Include="SystemManager.cpp" />
     <ClCompile Include="Transformation.cpp" />
+    <ClCompile Include="GuiFile.cpp">
+      <Filter>Imgui</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -152,7 +154,6 @@
       <Filter>File</Filter>
     </ClCompile>
     <ClCompile Include="GuiFile.cpp" />
-    <ClCompile Include="InputHandler.cpp" />
     <ClCompile Include="Vector2D.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
@@ -161,10 +162,11 @@
     </ClInclude>
     <ClInclude Include="Matrix4x4.h" />
     <ClInclude Include="stb_image.h" />
-    <ClInclude Include="rendering.h" />
+    <ClInclude Include="Rendering.h" />
     <ClInclude Include="System.h" />
     <ClInclude Include="SystemManager.h" />
     <ClInclude Include="Transformation.h" />
+    <ClInclude Include="NewInputHandler.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -237,7 +239,6 @@
     <ClInclude Include="Assets.h">
       <Filter>File</Filter>
     </ClInclude>
-    <ClInclude Include="InputHandler.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -267,5 +268,13 @@
     <Filter Include="Main">
       <UniqueIdentifier>{a0b8f4ff-be20-4fab-9a6f-280e14474222}</UniqueIdentifier>
     </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite.frag" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite.vert" />
+    <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag" />
+    <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert" />
+    <None Include="..\Extern\Assets\Shaders\Background.vert" />
+    <None Include="..\Extern\Assets\Shaders\Background.frag" />
   </ItemGroup>
 </Project>

@@ -245,7 +245,7 @@ namespace png {
 		*/
 		const std::vector<prefabInfoType>& getPrefabArray();
 
-		//void addSquareEntity();
+		void addSquareEntity();
 	private:
 		/*********************************Helper************************************/
 		/*

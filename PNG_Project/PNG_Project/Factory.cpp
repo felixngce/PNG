@@ -17,7 +17,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 *****************************************************************/
 #include "Factory.h"
 
-#include "memory"
+#include <memory>
 
 #include "File.h"
 
@@ -32,6 +32,8 @@ namespace png {
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
+		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
+		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
 
 		loadPrefab();
 
@@ -119,6 +121,7 @@ namespace png {
 	}
 
 	entityStatus factoryType::getEntityStatus(entityType entityID) {
+		//if (entityManager.isEntity)
 		return entityManager.getEntityStatus(entityID);
 	}
 
@@ -139,6 +142,35 @@ namespace png {
 		return entityManager.getSignature(entityID);
 	}
 
+	void factoryType::saveFile(std::string fileName) {
+		std::size_t sceneEntityCount{};
+
+		rapidjson::Document document;
+		document.SetObject();
+		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+
+		rapidjson::Value entitiesArray(rapidjson::kArrayType);
+
+		for (int i{}; i < entityManager.getMaxEntity(); ++i) {
+			if (sceneEntityCount == entityManager.getEntityCount()) {
+				break;
+			}
+
+			if (entityManager.getEntityStatus(i) == entityStatus::kIsActive) {
+				rapidjson::Value entity(rapidjson::kObjectType);
+				serializeEntity(entity, allocator, i, false);
+				entitiesArray.PushBack(entity, allocator);
+				sceneEntityCount++;
+			}
+		}
+
+		rapidjson::Value entityCountVal;
+		entityCountVal.SetUint64(sceneEntityCount);
+		document.AddMember("entities list", entitiesArray, allocator);
+		std::string filepath = "./" + fileName;
+		fileManagerType::getInstance().writeJSON( fileName, document);
+	
+	}
 
 	void factoryType::serializeAllEntity() {
 		std::size_t sceneEntityCount{};
@@ -172,9 +204,9 @@ namespace png {
 		rapidjson::Document document{};
 		fileManagerType::getInstance().readJSON(filename, document);
 		if (document.HasMember("entities list") && document["entities list"].IsArray()) {
-			rapidjson::Value& entityesArray = document["entities list"];
-			for (rapidjson::SizeType i = 0; i < entityesArray.Size(); ++i) {
-				rapidjson::Value& entityData = entityesArray[i];
+			rapidjson::Value& entitesArray = document["entities list"];
+			for (rapidjson::SizeType i = 0; i < entitesArray.Size(); ++i) {
+				rapidjson::Value& entityData = entitesArray[i];
 				deserializeEntity(entityData);
 			}
 		}
@@ -196,6 +228,24 @@ namespace png {
 	void factoryType::savePrefab() {
 		std::string fullPrefabList{};
 
+		//std::size_t currentPrefabCount{};
+		//for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
+		//	if (currentPrefabCount == entityManager.getPrefabCount()) {
+		//		break;
+		//	}
+		//	if (entityManager.isPrefab(i)) {
+		//		std::string fullFileName = "./" + entityManager.getPrefabName(i) + ".json";
+		//		rapidjson::Document document{};
+		//		document.SetObject();
+		//		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+		//		serializeEntity(document, allocator, i, true);
+		//		fileManagerType::getInstance().writeJSON(fullFileName, document);
+		//		fullPrefabList += fullFileName + "\n";
+		//	}
+		//}
+		const std::vector<prefabInfoType>& prefabArrayRf = getPrefabArray();
+		for (std::size_t i{}; i < getPrefabCount(); ++i) {
+			std::string fullFileName = "./" + entityManager.getPrefabName(i) + ".json";
 		/*std::size_t currentPrefabCount{};
 		for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
 			if (currentPrefabCount == entityManager.getPrefabCount()) {
@@ -211,9 +261,9 @@ namespace png {
 				fullPrefabList += fullFileName + "\n";
 			}
 		}*/
-		const std::vector<prefabInfoType>& prefabArrayRf = getPrefabArray();
-		for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
-			std::string fullFileName = "./" + getPrefabName(i) + ".json";
+		// const std::vector<prefabInfoType>& prefabArrayRf = getPrefabArray();
+		// for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
+		// 	std::string fullFileName = "./" + getPrefabName(i) + ".json";
 			rapidjson::Document document{};
 			document.SetObject();
 			rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
@@ -227,6 +277,7 @@ namespace png {
 	}
 
 	entityType factoryType::usePrefab(prefabIDType prefabID) {
+		getPrefabArray()[prefabID].entityID;
 		entityType entityID = cloneEntity(getPrefabArray()[prefabID].entityID);
 		return entityID;
 	}
@@ -251,6 +302,17 @@ namespace png {
 	//	return entityManager.isPrefab(entityID);
 	//}
 
+	//std::string factoryType::getPrefabName(entityType entityID) {
+	//	if (isPrefab(entityID)) {
+	//		return entityManager.getPrefabName(entityID);
+	//	}
+	//	return "";
+	//}
+
+	std::size_t factoryType::getPrefabCount() {
+		return entityManager.getPrefabCount();
+	}
+	
 	std::string factoryType::getPrefabName(prefabIDType prefabID) {
 		return entityManager.getPrefabName(prefabID);
 	}
@@ -281,44 +343,55 @@ namespace png {
 		return entityID;
 	}
 
-	//void factoryType::addSquareEntity() {
-	//	entityType sqrEntityId{};
-	//	sqrEntityId = addEntity();
+	void factoryType::addSquareEntity() {
+		entityType sqrEntityId{};
+		sqrEntityId = addEntity();
 
-	//	//Randomly generate pos for square	
-	//	// 
-	//	
-	//	float posX = getRandomFloat(-0.95f,0.95f);
-	//	float posY = getRandomFloat(-0.95f, 0.95f);
+		//Randomly generate pos for square	
+		// 
+		
+		//float posX = getRandomFloat(-0.95f,0.95f);
+		//float posY = getRandomFloat(-0.95f, 0.95f);
 
-	//	float r = getRandomFloat(0.0f, 1.0f);
-	//	float g = getRandomFloat(0.0f, 1.0f);
-	//	float b = getRandomFloat(0.0f, 1.0f);
-
-	//	Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
-	//	positionComponentType pos{ posVec };
-	//	setComponent<positionComponentType>(sqrEntityId, pos);
-
-	//	//Color component
-	//	colorComponentType color{ r, g, b, 1.0f };
-	//	setComponent<colorComponentType>(sqrEntityId, color);
-
-	//	//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
-	//	//setComponent<velocityComponentType>(sqrEntityId, velocity);
-
-	//	float scalex = getRandomFloat(0.1f, 0.5f);
-	//	float scaley = getRandomFloat(0.1f, 0.5f);
-	//	//xform component
-	//	Vector2DType scaleVec{ scalex, scaley };
-	//	float rotation = 0.0f;
-	//	xformComponentType xform{ scaleVec,rotation };
-	//	setComponent<xformComponentType>(sqrEntityId, xform);
+		float posX = getRandomFloat(-GLHelper::width / 2, GLHelper::width / 2);
+		float posY = getRandomFloat(-GLHelper::height / 2, GLHelper::height / 2);
 
 
+		float r = getRandomFloat(0.0f, 1.0f);
+		float g = getRandomFloat(0.0f, 1.0f);
+		float b = getRandomFloat(0.0f, 1.0f);
+
+		Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+		positionComponentType pos{ posVec };
+		setComponent<positionComponentType>(sqrEntityId, pos);
+
+		//Color component
+		colorComponentType color{ r, g, b, 1.0f };
+		setComponent<colorComponentType>(sqrEntityId, color);
+
+		//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
+		//setComponent<velocityComponentType>(sqrEntityId, velocity);
+
+		//float scalex = getRandomFloat(0.1f, 0.5f);
+		//float scaley = getRandomFloat(0.1f, 0.5f);
 
 
+		float scalex = getRandomFloat(0.5f, 2.f);
+		float scaley = getRandomFloat(0.5f, 2.f);
 
-	//	
-	//}
+
+		//xform component
+		Vector2DType scaleVec{ scalex, scaley };
+		float rotation = 0.0f;
+		xformComponentType xform{ scaleVec,rotation };
+		setComponent<xformComponentType>(sqrEntityId, xform);
+
+		xformMatrixComponentType xformMatrix{};
+		setComponent<xformMatrixComponentType>(sqrEntityId, xformMatrix);		
+
+		textureComponentType texture{};
+		texture.textureName = "Tile_Cracked_Star_Fill";
+		setComponent<textureComponentType>(sqrEntityId, texture);
+	}
 
 }

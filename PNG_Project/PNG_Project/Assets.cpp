@@ -2,7 +2,8 @@
 *****************************************************************/
 /*!
 \file Assets.cpp
-\author Felix Ng Chin Ee, f.ng@digipen.edu, 2301432 (100%)
+\author Yuen Harriman, harriman.yuen@digipen.edu (70%)
+		Felix Ng Chin Ee, f.ng@digipen.edu, 2301432 (30%)
 \par f.ng@digipen.edu
 \date Sept 20, 2024
 \brief This contains implementations of functions required for
@@ -16,7 +17,43 @@ prior written consent of DigiPen Institute of Technology is prohibited
 *****************************************************************/
 #include "Assets.h"
 #include "Rendering.h"
+
 namespace png {
+	namespace fs = std::filesystem;
+	std::string readShaderFile(const std::string& filePath) {
+		std::ifstream fileStream(filePath, std::ios::in | std::ios::binary);
+		if (!fileStream) {
+			throw std::runtime_error("Failed to open file: " + filePath);
+		}
+
+		std::stringstream buffer;
+		buffer << fileStream.rdbuf();
+		return buffer.str();
+	}
+	void checkShaderCompilation(GLuint shader) {
+		GLint success;
+		glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
+		if (!success) {
+			char infoLog[512];
+			glGetShaderInfoLog(shader, 512, nullptr, infoLog);
+			std::cerr << "ERROR: Shader Compilation Failed\n" << infoLog << std::endl;
+			//pngDebug::output("ERROR: Shader Compilation Failed");
+
+		}
+	}
+
+	void checkProgramLinking(GLuint program) {
+		GLint success;
+		glGetProgramiv(program, GL_LINK_STATUS, &success);
+		if (!success) {
+			char infoLog[512];
+			glGetProgramInfoLog(program, 512, nullptr, infoLog);
+			//std::cerr << "ERROR: Program Linking Failed\n" << infoLog << std::endl;
+			//pngDebug::output("ERROR: Program Linking Failed");
+
+		}
+	}
+
 	void assetsBaseType::setID(assetsIDType newID) {
 		assetsID = newID;
 		return;
@@ -31,13 +68,26 @@ namespace png {
 		this->createAssetsType<assetsType<meshType>>();
 		this->createAssetsType<assetsType<shaderType>>();
 		this->createAssetsType<assetsType<textureType>>();
+		// Load Shaders from file
+		std::vector<fs::path> shaderFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Shaders", ".vert");
+		for (const fs::path& file : shaderFiles) {
+			fs::path fragPath = fileManagerType::getInstance().findFileInDirectory("../Extern/Assets/Shaders", file.stem().string() + ".frag");
+			this->addAsset<shaderType>(file.stem().string(), file.string(), fragPath.string());
+		}
 
-		//Load the assets from file
-		this->addAsset<textureType>("bg_texture", "../Extern/Assets/Libra_Logo_00000.png");
+
+		// Load textures from file
+		std::vector<fs::path> spriteFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Sprites", ".png");
+		for (const fs::path& file : spriteFiles) {
+			this->addAsset<textureType>(file.stem().string(), file.string());
+		}
+
+
 
 		//this->setAsset<meshType>("squareMesh", renderingSystemType::createSquareMesh());
 		return;
 	}
+
 
 	void assetsManagerType::terminate(){
 		for (std::unique_ptr<assetsBaseType>& map : assetsTypeArray) {
@@ -54,7 +104,7 @@ namespace png {
 		glBindTexture(GL_TEXTURE_2D, textureID);
 
 		int width, height, nrChannels;
-		stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
+		//stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
 
 		unsigned char* data = stbi_load(fileName.c_str(), &width, &height, &nrChannels, 0);
 		if (data) {
@@ -78,11 +128,48 @@ namespace png {
 		stbi_image_free(data);  // Free the loaded image
 
 		texture.id = textureID;
+		texture.width = width;
+		texture.height = height;
+		return;
+	}
+
+	// Load shaders
+	template<>
+	void assetsManagerType::loadAsset<shaderType>(shaderType& shader, const std::string vertFile,const std::string fragFile) {
+
+
+		auto vertShaderSource = readShaderFile(vertFile);
+		auto fragShaderSource = readShaderFile(fragFile);
+
+		const char* vertShader = vertShaderSource.c_str();
+		const char* fragShader = fragShaderSource.c_str();
+		
+
+		shader.id = glCreateProgram();
+		shader.vertId = glCreateShader(GL_VERTEX_SHADER);
+		shader.fragId = glCreateShader(GL_FRAGMENT_SHADER);
+
+
+		glShaderSource(shader.vertId, 1, &vertShader, nullptr);
+		glCompileShader(shader.vertId);
+		checkShaderCompilation(shader.vertId);
+
+		glShaderSource(shader.fragId, 1, &fragShader, nullptr);
+		glCompileShader(shader.fragId);
+		checkShaderCompilation(shader.fragId);
+
+		glAttachShader(shader.id, shader.vertId);
+		glAttachShader(shader.id, shader.fragId);
+		glLinkProgram(shader.id);
+		checkProgramLinking(shader.id);
+
 		return;
 	}
 
 	//Overload function for unloading asset
 	
+
+
 	template<typename T>
 	void unloadAsset(T&){
 		throw("dont have the unload function for this asset type");
@@ -91,6 +178,7 @@ namespace png {
 	//GPU auto clean up texture so there is no explicit unload needed
 	template <>
 	void unloadAsset(textureType&) {
+
 		return;
 	}
 
@@ -101,6 +189,10 @@ namespace png {
 
 	template <>
 	void unloadAsset(shaderType& shader){
+		glUseProgram(0);
+		glDeleteProgram(shader.id);
+		glDeleteShader(shader.vertId);
+		glDeleteShader(shader.fragId);
 		//TODO: fill in the unload function
 	}
 }

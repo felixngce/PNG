@@ -23,6 +23,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // uncomment to disable assert()
 // #define NDEBUG
 #include <cassert>
+#include "File.h"
+#include <rapidjson/document.h>
 // Use (void) to silence unused warnings.
 #define assertm(exp, msg) assert(((void)msg, exp))
 
@@ -38,6 +40,8 @@ void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should 
 
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    io.ConfigDebugIsDebuggerPresent = true;
+  
     io.FontGlobalScale = 1.0f;
     gui::styles();
     
@@ -45,6 +49,14 @@ void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should 
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 450");
     /*************/
+
+}
+#include <vector>
+void gui::run() {
+
+
+
+
 
 }
 void gui::font() {
@@ -98,7 +110,8 @@ void gui::begin(const char * windowName){ // Define the start of a window with w
     /* ImGui code here -
     To create a new window and output text
     */
-    ImGui::Begin(windowName);
+    //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
+    ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove);
 
 }
 
@@ -106,7 +119,8 @@ void gui::beginWMenu(const char* windowName) { // Define the start of a window w
     /* ImGui code here -
     To create a new window and output text
     */
-    ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar);
+    //ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove);
+    ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoMove);
 
 }
     
@@ -123,4 +137,15 @@ void gui::unload() { //Unload the ImGui //ImGui Functions should not be called a
     ImGui_ImplGlfw_Shutdown();
     ImGui_ImplOpenGL3_Shutdown();
     ImGui::DestroyContext();
+}
+
+std::vector<int> gui::getWindowSize() {
+    std::string filePath = "";
+    rapidjson::Document data; 
+    
+    if (png::fileManagerType::getInstance().readJSON(filePath, data)) {
+        std::vector<int> sizes{ data["max_width"].GetInt() > data["max_height"].GetInt() ? data["max_width"].GetInt(): data["max_height"].GetInt() , data["min_width"].GetInt() < data["min_height"].GetInt() ? data["min_width"].GetInt() : data["min_height"].GetInt() };
+        return sizes;
+    }
+    else return std::vector<int>{ 1600, -1600};
 }

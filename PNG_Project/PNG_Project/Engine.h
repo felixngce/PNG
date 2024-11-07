@@ -32,7 +32,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "File.h"
 #include "Serialization.h"
 #include "Window.h"
-#include "InputHandler.h"
+#include "NewInputHandler.h"
 #include "Assets.h"
 #include "Events.h"
 #include "SystemManager.h"
@@ -63,8 +63,10 @@ namespace png {
 
 		static entityType getSelectedEntity() { return selectedEntity; }
 		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
+		//Temporary M2
 		static bool isBackgroundSet() { return setBackground; }
 		static bool isDebug() { return setDrawDebug; }
+		static void setTextureID(GLuint textureID) { gameTextureID = textureID; }
 		
 
 	private:
@@ -72,6 +74,9 @@ namespace png {
 		static entityType selectedEntity;
 		static bool setBackground;
 		static bool setDrawDebug;
+		//Temporary
+		static GLuint gameTextureID;
+
 		GLHelper* window;
 		factoryType componentFactory;
 		//HUDSystem levelEditor;
