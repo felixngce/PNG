@@ -154,12 +154,14 @@ namespace png {
 		// Check if mouse is in the screen, print the x and y coordinates
 		ImVec2 screenPos = engineType::getWindowPosition();
 		ImVec2 screenSize = availableSize;
+		//std::cout << "screensize.y engine = " << screenSize.y;
+		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
 		InputHandler::isMouseInScreen(screenPos, screenSize);
 		// Get the current mouse position
-		double mousePosx;
-		double mousePosy;
-		InputHandler::getMousePosition(mousePosx, mousePosy);
-		std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
+		//double mousePosx;
+		//double mousePosy;
+		//InputHandler::getMousePosition(mousePosx, mousePosy);
+		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
 		
 		
 
@@ -425,7 +427,7 @@ namespace png {
 
 
 
-		pngDebug::output(str, r, 100, 0);
+		pngDebug::output(str, r, 100, 255);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
 		totalDeltaTime += fpsControl.getCurrentTime();
 		/* ImGui Mouse Cursor Output Delete */
