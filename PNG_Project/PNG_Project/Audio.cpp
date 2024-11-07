@@ -105,10 +105,10 @@ namespace png {
 
 
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
-        loadSound("../Extern/Assets/Mini-Level-Starting-Breath_1.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
+        loadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/FMOD_LOOP_NORMAL, /*Streaming=*/false);
         //std::cout << "audio is loaded";
 
-        if (!audioEngine::loadSound("../Extern/Assets/Mini-Level-Starting-Breath_1.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false)) {
+        if (!audioEngine::loadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false)) {
             std::cerr << "failed to load sound " << std::endl;
             exit (-1);
         }
@@ -129,18 +129,30 @@ namespace png {
             float volume = -10.0f;
             FMOD::Channel* pChannel = nullptr;
             if (!isSoundPlaying) {
-                FMOD_RESULT result = sgpImplementation->mpSystem->playSound(sgpImplementation->mSounds[R"(../Extern/Assets/Mini-Level-Starting-Breath_1.wav)"], nullptr, false, &pChannel);
+                FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
+                    sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav)"],
+                    nullptr,
+                    false,
+                    &pChannel);
                 if (result != FMOD_OK) {
                     std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
                 }
-                else if (isSoundPlaying) {
-                    std::cout << "sound is playing" << std::endl;
+                else if (pChannel) {
+                    pChannel->setVolume(0.2f); // Volume range: 0.0f to 1.0f
+                    pChannel->setMode(FMOD_LOOP_NORMAL); // Enables looping
+                    pChannel->setLoopCount(-1); // 0 = infinite loop
+                    pChannel->isPlaying(&isSoundPlaying);
+                }
+                sgpImplementation->mpSystem->update();
+
+            }
+            else {
+                if (pChannel) {
+                    pChannel->isPlaying(&isSoundPlaying);
                 }
             }
 
-            if (pChannel) {
-				pChannel->isPlaying(&isSoundPlaying);
-            }
+
 
             //if (!audioEngine::playSound("../Extern/Assets/Mini-Level-Starting-Breath_1.wav", soundPosition, volume)) {
             //    std::cerr << "failed to play sound " << std::endl;

@@ -243,8 +243,8 @@ namespace png {
 			str += s;
 			//str += "\n";
 		}
-
-		pngDebug::output(str, r, 100, 0);
+		//pngDebug::output(str,r,100,0);
+		pngDebug::output(str, r, 100, 255);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
 		totalDeltaTime += fpsControl.getCurrentTime();
 		/* ImGui Mouse Cursor Output Delete */
