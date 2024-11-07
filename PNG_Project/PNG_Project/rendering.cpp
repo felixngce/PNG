@@ -138,7 +138,7 @@ namespace png {
 		//int layers = texMap.size();																			//No. of textures in the texArray
 		//int mipLevels = static_cast<int>(std::floor(std::log2(std::max(texArrWidth, texArrHeight))) + 1);
 		//glTexStorage3D(GL_TEXTURE_2D_ARRAY, mipLevels, GL_RGBA8, texArrWidth, texArrHeight, layers);
-		
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 
 	}
 
@@ -272,10 +272,11 @@ namespace png {
 		// Define vertex position and color attributes
 
 		std::array<glm::vec2, 4>debugOuterPos{
-			glm::vec2(0.51f, -0.51f), glm::vec2(0.51f, 0.51f),
-			glm::vec2(-0.51f, 0.51f), glm::vec2(-0.51f, -0.51f)
+			//glm::vec2(-1.0f, 1.0f), glm::vec2(-0.5f, -1.0f),
+			//glm::vec2(1.0f, -1.0f), glm::vec2(1.0f,1.0f)
+			glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
+			glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
 		};
-
 		std::array<glm::vec3, 4> debugClr = {
 			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f),
 			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f)
@@ -372,7 +373,7 @@ namespace png {
 
 
 		// Register onKeyPress as a listener for KeyEvent
-		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
+		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 		std::cout << componentFactory.getMaxEntity() << std::endl;
 		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
 			spawn2500Entities();
@@ -381,7 +382,7 @@ namespace png {
 		}
 		else {
 			InputHandler::spawning = false;
-		}
+		} 
 
 
 		//System gets each entity's data based on matching signature
@@ -488,7 +489,10 @@ namespace png {
 		//Use standard glDrawElements if entityCount is low enough
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
 			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
-
+			// Configure OpenGL states for line rendering
+			glLineWidth(2.0f);            // Set a visible line width
+			glDisable(GL_CULL_FACE);      // Disable face culling to ensure lines are visible
+			glEnable(GL_DEPTH_TEST);       // Enable depth testing if not already enabled
 			glUseProgram(basicShader.id);  // Activate the shader program before rendering
 
 			glBindVertexArray(squareMesh.vao);
@@ -497,10 +501,13 @@ namespace png {
 			GLint projLocation = glGetUniformLocation(basicShader.id, "projection");
 			GLint modelLocation = glGetUniformLocation(basicShader.id, "model");
 			GLint textureLocation = glGetUniformLocation(basicShader.id, "instTex");
-
 			glUniform1i(textureLocation, 0); // Texture unit 0
-
 			glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
+
+			shaderType& basicColored = assetsManager.getAsset<shaderType>("Basic_Colored"); //For debug solo draw calls
+			GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");
+			GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
+
 
 			for (size_t i = 0; i < matchingEntities.size(); i++) {
 
@@ -533,18 +540,19 @@ namespace png {
 
 				if (engineType::isDebug()) {
 					//Draw debug lines
-					shaderType& basicColored = assetsManager.getAsset<shaderType>("Basic_Colored"); //For basic solo draw calls
 
 					glUseProgram(basicColored.id);  // Activate the shader program before rendering
 
 					glBindVertexArray(debugSquareMesh.vao);
-					glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
-					glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
+
+					glUniformMatrix4fv(modelColoredLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
+					glUniformMatrix4fv(projColoredLocation, 1, GL_FALSE, glm::value_ptr(projection));
 
 
 
 					glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-
+					glUseProgram(basicShader.id);
+					glBindVertexArray(squareMesh.vao);
 					
 				}
 

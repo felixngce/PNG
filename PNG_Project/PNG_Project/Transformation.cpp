@@ -13,8 +13,8 @@ namespace png {
     void transformationSystemType::update(){
 
 		int entityCount = 0;
-		const static float width = 300.f;
-		const static float height = 300.f;
+		const static float width = 100.f;
+		const static float height = 100.f;
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
@@ -39,10 +39,9 @@ namespace png {
 				//float scaleY = xformData.scale.y * (height / GLHelper::height); // Scale relative to the height
 
 
-				//float scaleX = width / (GLHelper::width / 2) * xformData.scale.x;
-				//float scaleY = height / (GLHelper::height / 2) * xformData.scale.y;
+				float scaleX = width / (GLHelper::width / 2) * xformData.scale.x;
+				float scaleY = height / (GLHelper::height / 2) * xformData.scale.y;
 
-				float scaleX = 1, scaleY = 1;
 
 				Matrix4x4 scaleMatrix, rotMatrix, transMatrix;
 				Matrix4x4::Mtx44Scale(scaleMatrix, scaleX, scaleY,1);
