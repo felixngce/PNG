@@ -155,6 +155,11 @@ namespace png {
 		ImVec2 screenPos = engineType::getWindowPosition();
 		ImVec2 screenSize = availableSize;
 		InputHandler::isMouseInScreen(screenPos, screenSize);
+		// Get the current mouse position
+		double mousePosx;
+		double mousePosy;
+		InputHandler::getMousePosition(mousePosx, mousePosy);
+		std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
 		
 		
 

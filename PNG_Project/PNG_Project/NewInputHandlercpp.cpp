@@ -139,6 +139,12 @@ void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, doubl
 void InputHandler::getMousePosition(double& x, double& y) {
     x = m_mouseX;
     y = m_mouseY;
+    ImVec2 screenPos = png::engineType::getWindowPosition();
+
+    x -= screenPos.x;
+    y -= screenPos.y + 5;
+    std::cout << "screenpos.y = " << screenPos.y;
+ 
 }
 
 void InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
@@ -150,8 +156,8 @@ void InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
     // Check if the mouse is inside the image area
     // windowPos is bottomleft
-    bool isMouseInside = (mousePosx >= screenPos.x && mousePosx <= screenPos.x + screenSize.x &&
-        mousePosy <= screenPos.y && mousePosy >= screenPos.y - screenSize.y);
+    bool isMouseInside = (mousePosx + screenPos.x >= screenPos.x && mousePosx+ screenPos.x <= screenPos.x + screenSize.x &&
+        mousePosy + screenPos.y <= screenPos.y && mousePosy >= screenPos.y + screenPos.x - screenSize.y);
 
     // Handle mouse input if inside
     if (isMouseInside) {

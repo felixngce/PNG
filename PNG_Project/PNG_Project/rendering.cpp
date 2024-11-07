@@ -374,18 +374,15 @@ namespace png {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
 
-
-		// Register onKeyPress as a listener for KeyEvent
-		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 		std::cout << componentFactory.getMaxEntity() << std::endl;
 		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
 			spawn2500Entities();
-			std::cout << "Now event is: " << std::to_string(InputHandler::spawning) << "\n";
+			//std::cout << "Now event is: " << std::to_string(InputHandler::spawning) << "\n";
 			InputHandler::spawning = false;
 			
 		}
 		else {
-			std::cout << "Now event is: " << InputHandler::spawning << "\n";
+			//std::cout << "Now event is: " << InputHandler::spawning << "\n";
 			InputHandler::spawning = false;
 
 		}
