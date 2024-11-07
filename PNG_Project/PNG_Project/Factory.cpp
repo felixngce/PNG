@@ -34,7 +34,7 @@ namespace png {
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
 		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
 		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
-		createComponent<componentDataType<textureComponentType>>(componentIDType::kBoxCollider2D);
+		createComponent<componentDataType<boxCollider2DComponentType>>(componentIDType::kBoxCollider2D);
 
 		loadPrefab();
 

@@ -34,6 +34,8 @@ namespace png {
 	struct velocityComponentType;
 	struct xformMatrixComponentType;
 	struct textureComponentType;
+	struct boxCollider2DComponentType;
+
 
 	namespace serialization {
 		void serializeComponentData(const positionComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
@@ -53,5 +55,9 @@ namespace png {
 
 		void serializeComponentData(const textureComponentType& data, rapidjson::Value& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeComponentData(textureComponentType& data, rapidjson::Value& document);
+
+
+		void serializeComponentData(const boxCollider2DComponentType& data, rapidjson::Value& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(boxCollider2DComponentType& data, rapidjson::Value& document);
 	}
 }
