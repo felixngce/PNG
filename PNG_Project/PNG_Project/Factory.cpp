@@ -135,7 +135,7 @@ namespace png {
 		return entityManager.getEntityCount();
 	}
 
-	const std::bitset<32>& factoryType::getSignature(entityType entityID) {
+	const signatureType& factoryType::getSignature(entityType entityID) {
 		return entityManager.getSignature(entityID);
 	}
 

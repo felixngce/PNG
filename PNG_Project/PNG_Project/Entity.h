@@ -62,7 +62,9 @@ namespace png {
 	*/
 	typedef std::bitset<32> signatureType;
 
-	//Class that manage the signature of every entity and their respective ID
+	/*
+		Class that manage the signature of every entity and prefab and their respective ID.
+	*/
 	class entityManagerType {
 	public:
 		/*
