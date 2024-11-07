@@ -132,3 +132,5 @@ Wed Nov  6 22:15:50 2024
 Accessing invalid Component
 Thu Nov  7 15:34:20 2024
 Accessing invalid Component
+Thu Nov  7 20:16:39 2024
+Max entity reached

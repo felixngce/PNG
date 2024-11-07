@@ -5,6 +5,7 @@
 #include <vector>
 #include <memory>
 #include <typeindex>
+#include "ImGui/imgui.h"
 
 
 // Forward declare GLFW
@@ -84,7 +85,7 @@ public:
 
     static void getMousePosition(double& x, double& y);
     static bool spawning;
-
+    static void isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
 
 
 private:
@@ -101,5 +102,4 @@ private:
 void onMouseButtonPress(const InputEvents::Event& event);
 void onKeyPress(const InputEvents::Event& event);
 void onMouseMove(const InputEvents::Event& event);
-void onMouseMoveDebug(const InputEvents::Event& event);
 void onObjectSpawn(const InputEvents::Event& event);

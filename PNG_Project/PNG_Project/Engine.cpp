@@ -145,35 +145,17 @@ namespace png {
 
 		gui::load();
 		gui::begin("Dockspace");
-		ImVec2 availableSize = ImGui::GetContentRegionAvail();
+		ImVec2 availableSize = engineType::getAvailableSize();
 
 		ImTextureID texID = (void*)(intptr_t)gameTextureID;
 		ImGui::Image(texID, availableSize);
 
 		
-		// Get the window position and size
-		windowPos = ImGui::GetCursorScreenPos();
-		windowSize = availableSize; // Size of the image
-
-		// Get the current mouse position
-		double mousePosx;
-		double mousePosy;
-		InputHandler::getMousePosition(mousePosx, mousePosy);
-
-		// Check if the mouse is inside the image area
-		// windowPos is bottomleft
-		bool isMouseInside = (mousePosx >= windowPos.x && mousePosx <= windowPos.x + windowSize.x &&
-			mousePosy <= windowPos.y && mousePosy >= windowPos.y - windowSize.y);
-
-		// Handle mouse input if inside
-		if (isMouseInside) {
-			pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
-			std::string mousePositionOutput;
-			mousePositionOutput = "Current mouse Position: (" + std::to_string(mousePosx)
-				+ ", " + std::to_string(mousePosy) + ")" + "\n";
-			debug.addOutput(mousePositionOutput);
-
-		}
+		// Check if mouse is in the screen, print the x and y coordinates
+		ImVec2 screenPos = engineType::getWindowPosition();
+		ImVec2 screenSize = availableSize;
+		InputHandler::isMouseInScreen(screenPos, screenSize);
+		
 		
 
 		gui::end();

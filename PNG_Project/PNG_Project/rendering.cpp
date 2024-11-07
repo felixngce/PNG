@@ -44,6 +44,7 @@
 #include "ext/matrix_transform.hpp"
 #include "gtc/matrix_transform.hpp"
 #include "gtc/type_ptr.hpp"
+
 namespace png {
 
 	//Attach CHECK_GL_ERROR(func) to any OpenGL function to debug
@@ -129,6 +130,9 @@ namespace png {
 		size_t maxInstance = entityCount;
 		glUseProgram(InstShader.id);
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(maxInstance));
+
+		// Register onKeyPress as a listener for KeyEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 
 		//glGenTextures(1, &textureArray);
 		//glBindTexture(GL_TEXTURE_2D_ARRAY, textureArray);
@@ -281,16 +285,19 @@ namespace png {
 
 
 
-		// Register onKeyPress as a listener for KeyEvent
-		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
+		//int s = componentFactory.getMaxEntity();
+		//int f = 5;
 
 		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
 			spawn2500Entities();
+			std::cout << "Now event is: " << std::to_string(InputHandler::spawning) << "\n";
 			InputHandler::spawning = false;
-			std::cout << "Now event is: " + std::to_string(InputHandler::spawning) + "\n";
+			
 		}
 		else {
+			std::cout << "Now event is: " << InputHandler::spawning << "\n";
 			InputHandler::spawning = false;
+
 		}
 
 
@@ -546,30 +553,48 @@ namespace png {
 				//Randomly generate pos for square	
 				// 
 
-				float posX = getRandomFloat(-1.5f, 1.5f);
-				float posY = getRandomFloat(-1.f, 1.f);
+				//float posX = getRandomFloat(-0.95f,0.95f);
+				//float posY = getRandomFloat(-0.95f, 0.95f);
+
+				float posX = getRandomFloat(-GLHelper::width / 2.f, GLHelper::width / 2.f);
+				float posY = getRandomFloat(-GLHelper::height / 2.f, GLHelper::height / 2.f);
+
 
 				float r = getRandomFloat(0.0f, 1.0f);
 				float g = getRandomFloat(0.0f, 1.0f);
 				float b = getRandomFloat(0.0f, 1.0f);
+
 				Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
 				positionComponentType pos{ posVec };
 				componentFactory.setComponent<positionComponentType>(sqrEntityId, pos);
+
 				//Color component
 				colorComponentType color{ r, g, b, 1.0f };
 				componentFactory.setComponent<colorComponentType>(sqrEntityId, color);
 
-				//velocityComponentType velocity{ Vec2{0.0f, 0.0f} };
+				//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
 				//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
+				//float scalex = getRandomFloat(0.1f, 0.5f);
+				//float scaley = getRandomFloat(0.1f, 0.5f);
+
+
+				float scalex = getRandomFloat(0.5f, 2.f);
+				float scaley = getRandomFloat(0.5f, 2.f);
+
+
 				//xform component
-				float scalex = getRandomFloat(0.1f, 0.5f);
-				float scaley = getRandomFloat(0.1f, 0.5f);
-				float rotation = getRandomFloat(0.0f, 2 * M_PI_2D);
 				Vector2DType scaleVec{ scalex, scaley };
-				//float rotation = 0.0f;
+				float rotation = 0.0f;
 				xformComponentType xform{ scaleVec,rotation };
 				componentFactory.setComponent<xformComponentType>(sqrEntityId, xform);
+
+				xformMatrixComponentType xformMatrix{};
+				componentFactory.setComponent<xformMatrixComponentType>(sqrEntityId, xformMatrix);
+
+				textureComponentType texture{};
+				texture.textureName = "Tile_Cracked_Star_Fill";
+				componentFactory.setComponent<textureComponentType>(sqrEntityId, texture);
 			}
 			entitiesSpawned = true;
 		}

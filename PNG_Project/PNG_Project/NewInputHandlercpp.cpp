@@ -141,7 +141,28 @@ void InputHandler::getMousePosition(double& x, double& y) {
     y = m_mouseY;
 }
 
+void InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
+    // Get the current mouse position
+    double mousePosx;
+    double mousePosy;
+    InputHandler::getMousePosition(mousePosx, mousePosy);
+
+    // Check if the mouse is inside the image area
+    // windowPos is bottomleft
+    bool isMouseInside = (mousePosx >= screenPos.x && mousePosx <= screenPos.x + screenSize.x &&
+        mousePosy <= screenPos.y && mousePosy >= screenPos.y - screenSize.y);
+
+    // Handle mouse input if inside
+    if (isMouseInside) {
+        pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+        std::string mousePositionOutput;
+        mousePositionOutput = "Current mouse Position: (" + std::to_string(mousePosx)
+            + ", " + std::to_string(mousePosy) + ")" + "\n";
+        debug.addOutput(mousePositionOutput);
+
+    }
+}
 // Listener function for MouseMoveEvent
 void onMouseMove(const InputEvents::Event& event) {
     const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
@@ -184,7 +205,7 @@ void onObjectSpawn(const InputEvents::Event& event) {
                             + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
                                keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
                             + ", Objects Spawning = " + std::to_string(InputHandler::spawning) + "\n";
-
+        debug.addOutput(objectSpawnOutput);
     }
 
 }
