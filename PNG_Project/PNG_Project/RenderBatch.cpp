@@ -244,5 +244,50 @@ namespace png {
 
 		s_Data.IndexCount += 6;
 	}
+
+	void RenderBatch::DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index,
+		float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) {
+		if (s_Data.IndexCount >= MaxIndexCount) {
+			EndBatch();
+			Flush();
+			BeginBatch();
+		}
+		float textureIndex = tex_index;
+		glm::vec2 halfSize = size / 2.0f;
+
+		// bottom left
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x - halfSize.x, position.y - halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(x0, y0);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+
+		s_Data.QuadBufferPtr++;
+
+		// bottom right
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x + halfSize.x, position.y - halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(x1, y1);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+
+		// top right
+		s_Data.QuadBufferPtr++;
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x + halfSize.x, position.y + halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(x3, y3);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+
+		s_Data.QuadBufferPtr++;
+
+		// top left
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x - halfSize.x, position.y + halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(x2, y2);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+
+		s_Data.QuadBufferPtr++;
+
+
+		s_Data.IndexCount += 6;
+	}
 }
 

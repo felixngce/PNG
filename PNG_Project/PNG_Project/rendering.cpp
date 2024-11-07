@@ -348,7 +348,11 @@ namespace png {
 		//================ BATCH RENDERING ================//
 		RenderBatch::BeginBatch(); 
 
-		RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(2.f, 2.f), glm::vec4(0.f, 1.f, 1.f, 1.f), 27.f);
+		Character letterA = FontRenderer::CharMapList[0]['A'];
+
+		RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(2.f, 2.f), glm::vec4(0.f, 1.f, 1.f, 1.f), 27.f,
+			letterA.TexCoordX1, letterA.TexCoordY2, letterA.TexCoordX2, letterA.TexCoordY2, letterA.TexCoordX1, letterA.TexCoordY1
+		,letterA.TexCoordX2, letterA.TexCoordY1);
 
 
 		//RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);

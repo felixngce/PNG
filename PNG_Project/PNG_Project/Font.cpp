@@ -33,6 +33,8 @@ namespace png {
 #include <ft2build.h>
 #include FT_FREETYPE_H
 
+
+
     bool FontRenderer::LoadFont(const std::string& fontPath, int fontSize, int texture_slot) {
         // Initialize FreeType library
         FT_Library ft;
