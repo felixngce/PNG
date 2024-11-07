@@ -73,6 +73,8 @@ namespace png {
 	static double totalDeltaTime = 0;
 	static double FPS = 0;
 	static double totalElapsed = 0;
+	ImVec2 engineType::windowPos{ 0,0 };
+	ImVec2 engineType::windowSize{ 0,0 };
 
 	//bool itemSelected;
 
@@ -88,6 +90,7 @@ namespace png {
 		componentFactory.init();
 		assetsManager.init();
 		systemManager.init();
+		
 
 		//input handling
 		InputHandler::init(window->ptr_window);
@@ -96,9 +99,9 @@ namespace png {
 		// Register onMouseButtonEvent as a listener for MouseButtonEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
 
-
-		// Register onMouseMove as a listener for MouseMoveEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
+
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
 
 		gui::init(window->ptr_window);
 		/*****************************/
@@ -150,27 +153,25 @@ namespace png {
 
 		gui::load();
 		gui::begin("Dockspace");
-		ImVec2 availableSize = ImGui::GetContentRegionAvail();
+		ImVec2 availableSize = engineType::getAvailableSize();
 
 		ImTextureID texID = (void*)(intptr_t)gameTextureID;
 		ImGui::Image(texID, availableSize);
 
-		// Get the window position and size
-		ImVec2 windowPos = ImGui::GetCursorScreenPos();
-		ImVec2 windowSize = availableSize; // Size of the image
-
+		
+		// Check if mouse is in the screen, print the x and y coordinates
+		ImVec2 screenPos = engineType::getWindowPosition();
+		ImVec2 screenSize = availableSize;
+		//std::cout << "screensize.y engine = " << screenSize.y;
+		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
+		InputHandler::isMouseInScreen(screenPos, screenSize);
 		// Get the current mouse position
-		ImVec2 mousePos = ImGui::GetMousePos();
-
-		// Check if the mouse is inside the image area
-		// windowPos is bottomleft
-		bool isMouseInside = (mousePos.x >= windowPos.x && mousePos.x <= windowPos.x + windowSize.x &&
-			mousePos.y <= windowPos.y && mousePos.y >= windowPos.y - windowSize.y);
-
-		// Handle mouse input if inside
-		/*if (isMouseInside) {
-		}*/
-
+		//double mousePosx;
+		//double mousePosy;
+		//InputHandler::getMousePosition(mousePosx, mousePosy);
+		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
+		
+		
 
 		gui::end();
 		//ImGui Start, all codes and system calls should be between this and 
@@ -533,7 +534,7 @@ namespace png {
 
 
 
-		pngDebug::output(str, 180, 180, 0);
+		pngDebug::output(str, 255, 100, 255);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
 		totalDeltaTime += fpsControl.getCurrentTime();
 		/* ImGui Mouse Cursor Output Delete */

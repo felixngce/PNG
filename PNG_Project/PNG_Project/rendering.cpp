@@ -45,6 +45,7 @@
 #include "ext/matrix_transform.hpp"
 #include "gtc/matrix_transform.hpp"
 #include "gtc/type_ptr.hpp"
+
 namespace png {
 
 	//Attach CHECK_GL_ERROR(func) to any OpenGL function to debug
@@ -130,6 +131,9 @@ namespace png {
 		size_t maxInstance = entityCount;
 		glUseProgram(InstShader.id);
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(maxInstance));
+
+		// Register onKeyPress as a listener for KeyEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 
 		//glGenTextures(1, &textureArray);
 		//glBindTexture(GL_TEXTURE_2D_ARRAY, textureArray);
@@ -372,18 +376,18 @@ namespace png {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
 
-
-		// Register onKeyPress as a listener for KeyEvent
-		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 		std::cout << componentFactory.getMaxEntity() << std::endl;
 		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
 			spawn2500Entities();
+			//std::cout << "Now event is: " << std::to_string(InputHandler::spawning) << "\n";
 			InputHandler::spawning = false;
-			std::cout << "Now event is: " + std::to_string(InputHandler::spawning) + "\n";
+			
 		}
 		else {
+			//std::cout << "Now event is: " << InputHandler::spawning << "\n";
 			InputHandler::spawning = false;
-		} 
+
+		}
 
 
 		//System gets each entity's data based on matching signature

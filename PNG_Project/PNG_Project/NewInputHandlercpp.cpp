@@ -3,6 +3,7 @@
 #include <GLFW/glfw3.h>
 #include <typeindex>
 #include <iostream>
+#include "engine.h"
 
 // Static member initialization
 InputEvents::Dispatcher InputHandler::dispatcher;
@@ -134,20 +135,52 @@ void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, doubl
 }
 // Function to get the current mouse position
 void InputHandler::getMousePosition(double& x, double& y) {
+    
     x = m_mouseX;
     y = m_mouseY;
+    ImVec2 screenPos = png::engineType::getWindowPosition();
+    ImVec2 screenSize = png::engineType::getAvailableSize();
+    //std::cout << "screensize.y input = " << screenSize.y;
+    //std::cout << ", screensize.x input = " << screenSize.x << "\n";
+    x -= screenPos.x;
+    y -= screenPos.y;
+    //mouse position will start from 0,0 in the screen.
+ 
+ 
 }
 
+void InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
+    // Get the current mouse position
+    double mousePosx;
+    double mousePosy;
+    InputHandler::getMousePosition(mousePosx, mousePosy);
+
+    // Check if the mouse is inside the image area
+    // windowPos is bottomleft
+    bool isMouseInside = (mousePosx + screenPos.x >= screenPos.x && mousePosx + screenPos.x <= screenPos.x + screenSize.x &&
+        mousePosy + screenPos.y  <= screenPos.y && mousePosy + screenPos.y  >= screenPos.y - screenSize.y);
+
+    // Handle mouse input if inside
+    if (isMouseInside) {
+        pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+        std::string mousePositionOutput;
+        mousePositionOutput = "Current mouse Position: (" + std::to_string(mousePosx)
+            + ", " + std::to_string(mousePosy) + ")" + "\n";
+        debug.addOutput(mousePositionOutput);
+
+    }
+}
 // Listener function for MouseMoveEvent
 void onMouseMove(const InputEvents::Event& event) {
     const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+    /*pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
 
-    std::string mousePositionOutput;
-    mousePositionOutput = "Current mouse Position: (" + std::to_string(moveEvent.getX())
-                        + ", " + std::to_string(moveEvent.getY()) + ")";
-    debug.addOutput(mousePositionOutput);
+        std::string mousePositionOutput;
+        mousePositionOutput = "Current mouse Position: (" + std::to_string(moveEvent.getX())
+            + ", " + std::to_string(moveEvent.getY()) + ")" + "\n";
+        debug.addOutput(mousePositionOutput);*/
+
 }
 
 
@@ -171,17 +204,27 @@ void onObjectSpawn(const InputEvents::Event& event) {
 
     // Check if the key is a printable character
     std::string keyChar;
+    std::string objectSpawnOutput;
     if (keyEvent.key == GLFW_KEY_B) {
         InputHandler::spawning = true;
         keyChar = static_cast<char>(keyEvent.key);
-        std::cout << "Object Spawn - Key: " + keyChar
-            + ", Action: "
-            + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
-                keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
-            + ", event is: " + std::to_string(InputHandler::spawning);
-
+        objectSpawnOutput = "Object Spawn - Key: " + keyChar
+                            + ", Action: "
+                            + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
+                               keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
+                            + ", Objects Spawning = " + std::to_string(InputHandler::spawning) + "\n";
+        debug.addOutput(objectSpawnOutput);
     }
 
+}
+void onScroll(const InputEvents::Event& event) {
+    const auto& scrollEvent = static_cast<const InputEvents::MouseScrollEvent&>(event);
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+    std::string scrollOutput;
+    // Use debug to output the scroll offsets (xoffset and yoffset)
+    scrollOutput = "Scroll Event - X Offset: " + std::to_string(scrollEvent.xoffset)
+                 + ", Scroll Event - Y Offset: " + std::to_string(scrollEvent.yoffset);
+    debug.addOutput(scrollOutput);
 }
 
 
