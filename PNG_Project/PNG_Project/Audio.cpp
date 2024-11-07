@@ -14,7 +14,7 @@
 
 #include <map>
 #include <string>
-
+#define AUDIO_PATH "../Extern/Assets/Audio/"
 
 
 namespace png {
@@ -30,6 +30,9 @@ namespace png {
         audioEngine::errorCheck(FMOD::Studio::System::create(&mpStudioSystem));
         // initialising fmod with 32 channels
         audioEngine::errorCheck(mpStudioSystem->initialize(32, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, nullptr));
+        audioEngine::errorCheck(FMOD::System_Create(&mpSystem));
+        audioEngine::errorCheck(mpSystem->init(32, FMOD_INIT_NORMAL, nullptr));
+
 
     }
 
@@ -71,6 +74,15 @@ namespace png {
     // create an instance implementation*
     implementation* sgpImplementation = nullptr;
 
+
+
+
+
+
+
+
+
+
     // initialise audio engine and fmod system
     void audioEngine::init() {
         //FMOD::Debug_Initialize(FMOD_DEBUG_LEVEL_ALL);
@@ -78,8 +90,8 @@ namespace png {
         sgpImplementation = new implementation;
 
         FMOD_RESULT result;
-
         result = FMOD::System_Create(&pSystem);
+        
         if (result != FMOD_OK) {
             std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
             exit(-1);
@@ -103,21 +115,6 @@ namespace png {
         else {
             std::cout << "loading sound" << std::endl;
         }
-
-
-
-
-        /*FMOD_RESULT result = FMOD::System_Create(&pSystem);
-        if (result != FMOD_OK) {
-            std::cerr << "FMOD system creation failed!" << std::endl;
-            return;
-        }
-        result = pSystem->init(32, FMOD_INIT_NORMAL, nullptr);
-        if (result != FMOD_OK) {
-            std::cerr << "FMOD system initialization failed!" << std::endl;
-        }*/
-
-
     }
 
     bool isSoundPlaying = false;
@@ -130,31 +127,39 @@ namespace png {
             //std::cout << "audio is updating" << std::endl;
             vector3 soundPosition(10.0f, 5.0f, 0.0f); // Set the position in 3D space
             float volume = -10.0f;
-            if (!audioEngine::playSound("../Extern/Assets/Mini-Level-Starting-Breath_1.wav", soundPosition, volume)) {
-                std::cerr << "failed to play sound " << std::endl;
-                exit(-1);
+            FMOD::Channel* pChannel = nullptr;
+            if (!isSoundPlaying) {
+                FMOD_RESULT result = sgpImplementation->mpSystem->playSound(sgpImplementation->mSounds[R"(../Extern/Assets/Mini-Level-Starting-Breath_1.wav)"], nullptr, false, &pChannel);
+                if (result != FMOD_OK) {
+                    std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+                }
+                else if (isSoundPlaying) {
+                    std::cout << "sound is playing" << std::endl;
+                }
             }
-            else {
 
-                isSoundPlaying = true;
-
-                std::cout << "sound is playing" << std::endl;
+            if (pChannel) {
+				pChannel->isPlaying(&isSoundPlaying);
             }
+
+            //if (!audioEngine::playSound("../Extern/Assets/Mini-Level-Starting-Breath_1.wav", soundPosition, volume)) {
+            //    std::cerr << "failed to play sound " << std::endl;
+            //    exit(-1);
+            //}
+
             
         }
 
-        if (pSystem) {
-            pSystem->update();
-        }
     }
 
     // load sound and store in soundmap
     bool audioEngine::loadSound(const std::string& strSoundName, bool b3d, bool bLooping, bool bStream)
     {
         // check if audio is loaded already
-        if (sgpImplementation->mSounds.find(strSoundName) != sgpImplementation->mSounds.end())
+        if (sgpImplementation->mSounds.find(strSoundName) != sgpImplementation->mSounds.end()) {
             std::cout << "loadsound says my sound loaded";
             return true; // sound loaded
+        }
 
         // configure fmod mode based on the provided parameters
         FMOD_MODE mode = FMOD_DEFAULT;
@@ -171,7 +176,8 @@ namespace png {
 
         // Load the audio into FMOD
         FMOD::Sound* pSound = nullptr;
-        FMOD_RESULT result = sgpImplementation->mpSystem->createSound(strSoundName.c_str(), mode, nullptr, &pSound);
+        FMOD_RESULT result = sgpImplementation->mpSystem->createSound(strSoundName.c_str(), FMOD_DEFAULT, nullptr, &pSound);
+		std::cout << strSoundName << std::endl;
         if (audioEngine::errorCheck(result) != 0 || !pSound) {
             std::cerr << "Failed to load sound: " << strSoundName << std::endl;
             return false; // Failed to load

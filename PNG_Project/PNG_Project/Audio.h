@@ -86,6 +86,9 @@ namespace png {
 
 		static bool audioSound;
 
+	private:
+		//FMOD::System* pSystem;
+
 	};
 
 
