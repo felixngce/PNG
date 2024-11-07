@@ -109,5 +109,7 @@ namespace png {
 	{
 		return ptr_window;
 	}
+
+
 }
 
