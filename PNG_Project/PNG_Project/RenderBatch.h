@@ -49,18 +49,18 @@ namespace png {
 
 		static RenderData s_Data;
 		static Stats RenderStats;
-		assetsManagerType& assetsManager;
+		static GLuint ShaderProgam;
+		static int* sampler2d;
 
 
 		static void Init();
 		static void Shutdown();
-		static GLuint ShaderProgam;
 
 		static void BeginBatch();
 		static void EndBatch();
 		static void Flush();
 
-		static void DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color);
+		static void DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index);
 		static void DrawQuad(const glm::vec2& position, const glm::vec2& size, uint32_t textureID);
 
 

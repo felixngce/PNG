@@ -31,6 +31,7 @@
 #include "Factory.h"
 #include "Assets.h"
 #include "System.h"
+#include "RenderBatch.h"
 
 namespace png {
 	class renderingSystemType : public baseSystemType {

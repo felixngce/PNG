@@ -8,6 +8,7 @@ namespace png {
 	RenderData RenderBatch::s_Data;
 	Stats RenderBatch::RenderStats;
 	GLuint RenderBatch::ShaderProgam;
+	int* RenderBatch::sampler2d;
 
 
 	// Function to read shader code from a file
@@ -21,7 +22,7 @@ namespace png {
 			return shaderStream.str();
 		}
 		else {
-			std::cerr << "Failed to open shader file: " << filePath << std::endl;
+			std::cerr << "BR: Failed to open shader file: " << filePath << std::endl;
 			return "";
 		}
 	}
@@ -41,7 +42,7 @@ namespace png {
 			glGetShaderiv(shaderID, GL_INFO_LOG_LENGTH, &logLength);
 			std::string log(logLength, ' ');
 			glGetShaderInfoLog(shaderID, logLength, nullptr, &log[0]);
-			std::cerr << "Shader compilation error (" << shaderType << "): " << log << std::endl;
+			std::cerr << "BR: Shader compilation error (" << shaderType << "): " << log << std::endl;
 			glDeleteShader(shaderID);
 			return 0;
 		}
@@ -64,7 +65,7 @@ namespace png {
 			glGetProgramiv(programID, GL_INFO_LOG_LENGTH, &logLength);
 			std::string log(logLength, ' ');
 			glGetProgramInfoLog(programID, logLength, nullptr, &log[0]);
-			std::cerr << "Program linking error: " << log << std::endl;
+			std::cerr << "BR: Program linking error: " << log << std::endl;
 			glDeleteProgram(programID);
 			return 0;
 		}
@@ -83,7 +84,7 @@ namespace png {
 		std::string fragmentCode = ReadShaderCode(fragmentFilePath);
 
 		if (vertexCode.empty() || fragmentCode.empty()) {
-			std::cerr << "Failed to load shader files." << std::endl;
+			std::cerr << "BR: Failed to load shader files." << std::endl;
 			return 0;
 		}
 
@@ -92,7 +93,7 @@ namespace png {
 		GLuint fragmentShaderID = CompileShader(GL_FRAGMENT_SHADER, fragmentCode);
 
 		if (vertexShaderID == 0 || fragmentShaderID == 0) {
-			std::cerr << "Shader compilation failed." << std::endl;
+			std::cerr << "BR: Shader compilation failed." << std::endl;
 			return 0;
 		}
 
@@ -107,6 +108,10 @@ namespace png {
 	}
 
 	void RenderBatch::Init() {
+		sampler2d = new int[32];
+		for (int i = 0; i < 32; i++)
+			sampler2d[i] = i;
+
 		ShaderProgam = CreateShaderProgram("../Extern/Assets/Shaders/BatchShader.vert", "../Extern/Assets/Shaders/BatchShader.frag");
 		
 		s_Data.QuadBuffer = new Vertex[MaxVertexCount];
@@ -161,11 +166,8 @@ namespace png {
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 		uint32_t color = 0xffffffff;
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, &color);
+		
 
-		s_Data.TextureSlots[0] = s_Data.WhiteTexture;
-		for (size_t i = 1; i < MaxTextures; i++) {
-			s_Data.TextureSlots[i] = 0;
-		}
 	}
 
 	void RenderBatch::Shutdown() {
@@ -173,9 +175,8 @@ namespace png {
 		glDeleteBuffers(1, &s_Data.QuadVB);
 		glDeleteBuffers(1, &s_Data.QUadIB);
 
-		glDeleteTextures(1, &s_Data.WhiteTexture);
-		// free the memory allocated above in Init();
 		delete[] s_Data.QuadBuffer;
+		delete[] sampler2d;
 	}
 
 	void RenderBatch::BeginBatch() {
@@ -190,10 +191,10 @@ namespace png {
 
 	void RenderBatch::Flush() {
 		glUseProgram(ShaderProgam);
-		
-		for (uint32_t i = 0; i < s_Data.TextureSlotIndex; i++) {
-			glBindTextureUnit(i, s_Data.TextureSlots[i]);
-		}
+
+		GLint texture = glGetUniformLocation(ShaderProgam, "u_Textures");
+		glUniform1iv(texture, 32, sampler2d);
+
 		glBindVertexArray(s_Data.QuadVA);
 		glDrawElements(GL_TRIANGLES, s_Data.IndexCount, GL_UNSIGNED_INT, nullptr);
 		RenderStats.DrawCount++;
@@ -202,15 +203,16 @@ namespace png {
 		s_Data.TextureSlotIndex = 1;
 	}
 
-	void RenderBatch::DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color) {
+	void RenderBatch::DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index) {
 		if (s_Data.IndexCount >= MaxIndexCount) {
 			EndBatch();
 			Flush();
 			BeginBatch();
 		}
-		float textureIndex = 0.0f;
+		float textureIndex = tex_index;
 		glm::vec2 halfSize = size / 2.0f;
 
+		// bottom left
 		s_Data.QuadBufferPtr->Position = glm::vec3(position.x - halfSize.x, position.y - halfSize.y, 0.0f);
 		s_Data.QuadBufferPtr->Color = color;
 		s_Data.QuadBufferPtr->TexCoords = glm::vec2(0.0f, 0.0f);
@@ -218,9 +220,16 @@ namespace png {
 
 		s_Data.QuadBufferPtr++;
 
+		// bottom right
 		s_Data.QuadBufferPtr->Position = glm::vec3(position.x + halfSize.x, position.y - halfSize.y, 0.0f);
 		s_Data.QuadBufferPtr->Color = color;
 		s_Data.QuadBufferPtr->TexCoords = glm::vec2(1.0f, 0.0f);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+
+		s_Data.QuadBufferPtr++;
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x + halfSize.x, position.y + halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(1.0f, 1.0f);
 		s_Data.QuadBufferPtr->TexIndex = textureIndex;
 
 		s_Data.QuadBufferPtr++;
@@ -232,12 +241,6 @@ namespace png {
 
 		s_Data.QuadBufferPtr++;
 
-		s_Data.QuadBufferPtr->Position = glm::vec3(position.x + halfSize.x, position.y + halfSize.y, 0.0f);
-		s_Data.QuadBufferPtr->Color = color;
-		s_Data.QuadBufferPtr->TexCoords = glm::vec2(1.0f, 1.0f);
-		s_Data.QuadBufferPtr->TexIndex = textureIndex;
-
-		s_Data.QuadBufferPtr++;
 
 		s_Data.IndexCount += 6;
 	}

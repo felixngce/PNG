@@ -9,7 +9,7 @@ layout (location = 3) in float a_TexIndex;
 
 out vec4 v_Color;
 out vec2 v_TexCoord;
-out float v_TexCoord;
+out float v_TexIndex;
 
 void main(){
 	v_Color = a_Color;
