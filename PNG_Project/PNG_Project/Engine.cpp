@@ -447,9 +447,9 @@ namespace png {
 			}
 			else {
 				for (int i = 0; i < entitiesArr.size(); i++) {
-					bool isSelected = (currItemIndex == i);
+					bool isSelected = (currItemIndex == entitiesArr[i]);
 					if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
-						currItemIndex = i;  // Update the selected item
+						currItemIndex = entitiesArr[i];  // Update the selected item
 						selectedEntity = entitiesArr[i];  // Save the selected item
 					}
 					if (isSelected) {
