@@ -74,6 +74,8 @@ namespace png {
 	static double FPS = 0;
 	static double totalElapsed = 0;
 
+	//bool itemSelected;
+
 	engineStateType engineType::init() {
 		////test output is here
 		///* Create object for math vector3d testing */
@@ -364,6 +366,8 @@ namespace png {
 					if (isSelected) {
 						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 					}
+
+					 //itemSelected = true;
 				}
 			}
 			

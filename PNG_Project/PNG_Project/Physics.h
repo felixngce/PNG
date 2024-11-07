@@ -152,5 +152,3 @@ namespace png {
 }
 
 
-
-

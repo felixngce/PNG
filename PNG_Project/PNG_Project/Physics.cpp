@@ -4,6 +4,10 @@ create more component for force, velocity and force
 apply force
 adding more component meaning adding parameters
 
+
+// for force
+
+
 */
 
 
@@ -59,6 +63,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #define COLLISION_TOP 0x04
 #define COLLISION_BOTTOM 0x08
 
+//extern bool itemSelected;
+
 namespace png {
 	physicsSystem::physicsSystem(factoryType& factoryRf) : componentFactory(factoryRf) {
 	}
@@ -103,6 +109,16 @@ namespace png {
 
 
 		// plant 4 images that looks like a grid
+
+
+
+
+		// force
+		// point to current entity
+		/*if (itemSelected) {
+			std::cout << "its selected!!";
+		}*/
+
 		
 
 
