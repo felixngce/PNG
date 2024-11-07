@@ -106,6 +106,11 @@ namespace png {
 
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
         loadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/FMOD_LOOP_NORMAL, /*Streaming=*/false);
+
+        loadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_1.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
+        loadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_2.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
+        loadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_3.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
+
         //std::cout << "audio is loaded";
 
         if (!audioEngine::loadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false)) {
@@ -118,6 +123,7 @@ namespace png {
     }
 
     bool isSoundPlaying = false;
+    bool isSubSoundPlaying = false;
     // update implemenation instance
 
     void audioEngine::update() {
@@ -127,30 +133,95 @@ namespace png {
             //std::cout << "audio is updating" << std::endl;
             vector3 soundPosition(10.0f, 5.0f, 0.0f); // Set the position in 3D space
             float volume = -10.0f;
-            FMOD::Channel* pChannel = nullptr;
+            FMOD::Channel* mainChannel = nullptr;
             if (!isSoundPlaying) {
                 FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
                     sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav)"],
                     nullptr,
                     false,
-                    &pChannel);
+                    &mainChannel);
                 if (result != FMOD_OK) {
                     std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
                 }
-                else if (pChannel) {
-                    pChannel->setVolume(0.2f); // Volume range: 0.0f to 1.0f
-                    pChannel->setMode(FMOD_LOOP_NORMAL); // Enables looping
-                    pChannel->setLoopCount(-1); // 0 = infinite loop
-                    pChannel->isPlaying(&isSoundPlaying);
+                else if (mainChannel) {
+                    mainChannel->setVolume(0.2f); // Volume range: 0.0f to 1.0f
+                    mainChannel->setMode(FMOD_LOOP_NORMAL); // Enables looping
+                    mainChannel->setLoopCount(-1); // 0 = infinite loop
+                    mainChannel->isPlaying(&isSoundPlaying);
                 }
                 sgpImplementation->mpSystem->update();
 
             }
             else {
-                if (pChannel) {
-                    pChannel->isPlaying(&isSoundPlaying);
+                if (mainChannel) {
+                    mainChannel->isPlaying(&isSoundPlaying);
                 }
             }
+
+            if (InputHandler::audio5) {
+                InputHandler::audio7 = false;
+                InputHandler::audio6 = false;
+                FMOD::Channel* breath1Channel = nullptr;
+                    FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
+                        sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Mini-Level-Starting-Breath_1.wav)"],
+                        nullptr,
+                        false,
+                        &breath1Channel);
+                    if (result != FMOD_OK) {
+                        std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+                    }
+                    else{
+                        breath1Channel->setVolume(0.5f); // Volume range: 0.0f to 1.0f
+                    }
+					InputHandler::audio5 = false;
+            }
+            
+            if (InputHandler::audio6) {
+                InputHandler::audio5 = false;
+                InputHandler::audio7 = false;
+                FMOD::Channel* breath1Channel = nullptr;
+                FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
+                    sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Mini-Level-Starting-Breath_2.wav)"],
+                    nullptr,
+                    false,
+                    &breath1Channel);
+                if (result != FMOD_OK) {
+                    std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+                }
+                else {
+                    breath1Channel->setVolume(0.5f); // Volume range: 0.0f to 1.0f
+                }
+                InputHandler::audio6 = false;
+
+            }
+            if (InputHandler::audio7) {
+                InputHandler::audio5 = false;
+                InputHandler::audio6 = false;
+
+                FMOD::Channel* breath1Channel = nullptr;
+                FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
+                    sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Mini-Level-Starting-Breath_3.wav)"],
+                    nullptr,
+                    false,
+                    &breath1Channel);
+                if (result != FMOD_OK) {
+                    std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+                }
+                else {
+                    breath1Channel->setVolume(0.5f); // Volume range: 0.0f to 1.0f
+                }
+                InputHandler::audio7 = false;
+
+            }
+
+            //for (size_t i = 0; i < sgpImplementation->mSounds.size(); i++) {
+            //    FMOD::Channel* pChannel = nullptr;
+            //    FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
+            //        sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav)"],
+            //        nullptr,
+            //        false,
+            //        &mainChannel);
+            //}
 
 
 
@@ -437,13 +508,19 @@ namespace png {
 
     // terminate
     void audioEngine::terminate() {
-        delete sgpImplementation;
-        sgpImplementation = nullptr;
 
+		unloadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav");
+		unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_1.wav");
+		unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_2.wav");
+		unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_3.wav");
         if (pSystem) {
             pSystem->release();
             pSystem = nullptr;
         }
+        delete sgpImplementation;
+        sgpImplementation = nullptr;
+
+
     }
     
 

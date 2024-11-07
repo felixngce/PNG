@@ -84,6 +84,9 @@ public:
 
     void getMousePosition(double& x, double& y);
     static bool spawning;
+    static bool audio5;
+    static bool audio6;
+    static bool audio7;
 
 
 

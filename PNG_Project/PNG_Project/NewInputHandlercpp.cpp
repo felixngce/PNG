@@ -10,6 +10,10 @@ InputEvents::Dispatcher InputHandler::dispatcher;
 double InputHandler::m_mouseX = 0.0;
 double InputHandler::m_mouseY = 0.0;
 bool InputHandler::spawning = false;
+bool InputHandler::audio5 = false;
+bool InputHandler::audio6 = false;
+bool InputHandler::audio7 = false;
+
 
 void InputHandler::init(GLFWwindow* window) {
     glfwSetKeyCallback(window, keyCallback);
@@ -189,15 +193,27 @@ void audioKeyPress(const InputEvents::Event& event) {
 
     const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
     pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
-
     //Check if the key is a printable character
     std::string output;
     if (keyEvent.key == GLFW_KEY_5) {
+		InputHandler::audio5 = true;
         std::cout << "5 is pressed";
         output = "MUSIC";
         debug.addOutput(output);
 
     }
+	if (keyEvent.key == GLFW_KEY_6) {
+		InputHandler::audio6 = true;
+		std::cout << "6 is pressed";
+		output = "SFX";
+		debug.addOutput(output);
+	}
+	if (keyEvent.key == GLFW_KEY_7) {
+		InputHandler::audio7 = true;
+		std::cout << "7 is pressed";
+		output = "MUTE";
+		debug.addOutput(output);
+	}
 
 }
 
