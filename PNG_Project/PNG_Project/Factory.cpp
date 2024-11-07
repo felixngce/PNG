@@ -324,8 +324,8 @@ namespace png {
 		//float posX = getRandomFloat(-0.95f,0.95f);
 		//float posY = getRandomFloat(-0.95f, 0.95f);
 
-		float posX = getRandomFloat(-GLHelper::width / 2, GLHelper::width / 2);
-		float posY = getRandomFloat(-GLHelper::height / 2, GLHelper::height / 2);
+		float posX = getRandomFloat(-GLHelper::width / 2.f, GLHelper::width / 2.f);
+		float posY = getRandomFloat(-GLHelper::height / 2.f, GLHelper::height / 2.f);
 
 
 		float r = getRandomFloat(0.0f, 1.0f);
