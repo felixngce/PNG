@@ -38,7 +38,7 @@
 
 
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
-#define COUNT_TO_SWITCH_TO_INSTANCING 10
+#define COUNT_TO_SWITCH_TO_INSTANCING 100
 #include "stb_image.h"
 
 #include "ext/matrix_transform.hpp"
@@ -66,6 +66,28 @@ namespace png {
 			checkOpenGLError(#stmt, __FILE__, __LINE__); \
 	} while (0)
 
+	void printMatrix(const glm::mat4& matrix) {
+		int rows = matrix.length();       // Number of columns (mat3: 3, mat4: 4)
+		int cols = matrix[0].length();    // Number of rows (mat3: 3, mat4: 4)
+
+		for (int row = 0; row < cols; ++row) {
+			for (int col = 0; col < rows; ++col) {
+				std::cout << matrix[col][row] << " ";
+			}
+			std::cout << std::endl;
+		}
+	}
+
+	void printGLMMatrix(const glm::mat4& matrix) {
+		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
+		for (int i = 0; i < 4; ++i) {
+			std::cout << "| ";
+			for (int j = 0; j < 4; ++j) {
+				std::cout << matrix[i][j] << " ";
+			}
+			std::cout << "|" << std::endl;
+		}
+	}
 
 	void renderingSystemType::init() {
 		//The system will only interact with entities that have at least the following components
@@ -117,7 +139,6 @@ namespace png {
 		//int mipLevels = static_cast<int>(std::floor(std::log2(std::max(texArrWidth, texArrHeight))) + 1);
 		//glTexStorage3D(GL_TEXTURE_2D_ARRAY, mipLevels, GL_RGBA8, texArrWidth, texArrHeight, layers);
 		
-
 
 	}
 
@@ -246,32 +267,13 @@ namespace png {
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
-	void printMatrix(const glm::mat4& matrix) {
-		int rows = matrix.length();       // Number of columns (mat3: 3, mat4: 4)
-		int cols = matrix[0].length();    // Number of rows (mat3: 3, mat4: 4)
-
-		for (int row = 0; row < cols; ++row) {
-			for (int col = 0; col < rows; ++col) {
-				std::cout << matrix[col][row] << " ";
-			}
-			std::cout << std::endl;
-		}
-	}
-
-	void printGLMMatrix(const glm::mat4& matrix) {
-		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
-		for (int i = 0; i < 4; ++i) {
-			std::cout << "| ";
-			for (int j = 0; j < 4; ++j) {
-				std::cout << matrix[i][j] << " ";
-			}
-			std::cout << "|" << std::endl;
-		}
-	}
 
 	static bool testRendering = false;
 	std::vector<renderingSystemType::xformObj> shaderDataArr{}; // Whole data 
 	std::vector<std::size_t> matchingEntities{};
+
+
+	
 	void renderingSystemType::update() {
 
 		// Necessary to switch context from main window to frame buffer
@@ -310,39 +312,34 @@ namespace png {
 			shaderDataArr.clear();
 			for (std::size_t i{}; i < matchingEntities.size(); ++i) {
 				size_t index = matchingEntities[i];
-					xformObj objData;
-					xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
-					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
-					colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
-					xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
-					//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
+				xformObj objData;
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
+				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
+				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
+				//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
 
-					//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
+				//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
 
-					glm::mat4 glmXformData{};
-					Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
-					//printMatrix(glmXformData);
-					objData.transform = glm::transpose(glmXformData);
+				glm::mat4 glmXformData{};
+				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+				//printMatrix(glmXformData);
+				objData.transform = glm::transpose(glmXformData);
 
-					std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
-					positionData += ", " + std::to_string(posData.pos.y);
-					positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
-					positionData += " Rotation: " + std::to_string(xformData.rotation);
-					pngDebug::output(positionData, true);
+				std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
+				positionData += ", " + std::to_string(posData.pos.y);
+				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
+				positionData += " Rotation: " + std::to_string(xformData.rotation);
+				pngDebug::output(positionData, true);
 
-					objData.color = glm::vec4(colorData.r, colorData.g, colorData.b, 1.0f);
+				objData.color = glm::vec4(colorData.r, colorData.g, colorData.b, 1.0f);
 
-					//objData.textureID = texture.id;
+				//objData.textureID = texture.id;
 
-					shaderDataArr.push_back(objData);
+				shaderDataArr.push_back(objData);
 					
-
-				
-
 			}
-		}
-			
-		
+		}		
 		if (entityCount > 0) {
 			// Update the buffer data for adding / removing entities
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
@@ -527,29 +524,7 @@ namespace png {
 		glBindVertexArray(0);
 
 	}
-	void checkShaderCompilationn(GLuint shader) {
-		GLint success;
-		glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-		if (!success) {
-			char infoLog[512];
-			glGetShaderInfoLog(shader, 512, nullptr, infoLog);
-			//std::cerr << "ERROR: Shader Compilation Failed\n" << infoLog << std::endl;
-			pngDebug::output("ERROR: Shader Compilation Failed");
-
-		}
-	}
-
-	void checkProgramLinkingg(GLuint program) {
-		GLint success;
-		glGetProgramiv(program, GL_LINK_STATUS, &success);
-		if (!success) {
-			char infoLog[512];
-			glGetProgramInfoLog(program, 512, nullptr, infoLog);
-			//std::cerr << "ERROR: Program Linking Failed\n" << infoLog << std::endl;
-			pngDebug::output("ERROR: Program Linking Failed");
-
-		}
-	}	
+	
 	void renderingSystemType::setupShader() {
 
 		

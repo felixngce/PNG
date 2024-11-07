@@ -194,5 +194,5 @@ namespace png {
 		glDeleteShader(shader.vertId);
 		glDeleteShader(shader.fragId);
 		//TODO: fill in the unload function
-	}
+	} 
 }
