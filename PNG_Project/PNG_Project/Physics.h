@@ -67,7 +67,7 @@ namespace png {
 	public:
 		physicsSystem(factoryType& factoryRf);
 
-		void update(std::vector<entityType> gameObjs);
+		void update();
 	private:
 		factoryType& componentFactory;
 

@@ -54,7 +54,8 @@ namespace png {
 
 	public:
 		
-		engineType() : running{}, window{}, componentFactory{}, systemManager{componentFactory, assetsManager}, eventManager{componentFactory} {}
+		engineType() : running{}, window{}, componentFactory{}, systemManager{componentFactory, assetsManager}, eventManager{componentFactory},
+			phySystemInstance{ componentFactory } {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -81,7 +82,7 @@ namespace png {
 		static bool setDrawDebug;
 		//Temporary
 		static GLuint gameTextureID;
-
+		physicsSystem phySystemInstance;
 		GLHelper* window;
 		factoryType componentFactory;
 		//HUDSystem levelEditor;

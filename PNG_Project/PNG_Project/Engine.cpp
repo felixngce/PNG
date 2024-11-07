@@ -89,6 +89,7 @@ namespace png {
 		glfwMakeContextCurrent(window->ptr_window);
 		componentFactory.init();
 		assetsManager.init();
+		png::physicsSystem phySystemInstance(componentFactory);
 		systemManager.init();
 		
 
@@ -547,10 +548,12 @@ namespace png {
 		}
 
 		// update physics system
-		png::physicsSystem phySystemInstance(componentFactory);
 		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
+
+		phySystemInstance.update();
+
 		systemManager.update();
 
 		gui::end();

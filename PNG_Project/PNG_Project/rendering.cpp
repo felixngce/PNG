@@ -376,7 +376,6 @@ namespace png {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
 
-		std::cout << componentFactory.getMaxEntity() << std::endl;
 		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
 			spawn2500Entities();
 			//std::cout << "Now event is: " << std::to_string(InputHandler::spawning) << "\n";
