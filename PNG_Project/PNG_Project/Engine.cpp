@@ -362,20 +362,6 @@ namespace png {
 			ImGui::EndCombo();
 		}
 
-		//================ FONT RENDERING ================//
-		//glm::vec4 color(1.f, 1.f, 1.f, 1.f);
-		//GLuint wordTexture = FontRenderer::DrawText("Hello", fontSize, color);
-
-		//glBindTexture(GL_TEXTURE_2D, wordTexture);
-
-		//RenderBatch::BeginBatch();
-
-		//FontRenderer::RenderTextAsQuad("ilovegam", glm::vec2(100, 100), glm::vec2(200, 50), glm::vec4(1.0, 1.0, 1.0, 1.0));
-
-		//RenderBatch::EndBatch();
-		//RenderBatch::Flush();
-		//================ FONT RENDERING ================//
-
 
 		gui::end();
 		gui::begin("File Space");

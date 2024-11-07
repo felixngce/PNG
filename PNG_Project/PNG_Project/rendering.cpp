@@ -357,7 +357,7 @@ namespace png {
 
 		//RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);
 		//RenderBatch::DrawQuad(glm::vec2(0.5f, 0.5f), glm::vec2(0.5f, 0.5f), glm::vec4(1.f, 0.f, 1.f, 1.f), 1.f);
-		//FontRenderer::DrawText("asdghjk", 50, glm::vec4(1.0, 1.0, 1.0, 1.0));
+
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
 
