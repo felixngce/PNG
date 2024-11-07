@@ -105,7 +105,8 @@ namespace png {
 
 		// Register onMouseMove as a listener for MouseMoveEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
-		audioEngine::init();
+
+	
 
 		gui::init(window->ptr_window);
 		/*****************************/
@@ -148,6 +149,8 @@ namespace png {
 
 
 	void engineType::run() {
+
+		
 
 		glfwMakeContextCurrent(window->ptr_window);
 
@@ -255,6 +258,10 @@ namespace png {
 		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
+
+		// audio update
+		//audioEngine::update();
+
 		systemManager.update();
 
 		gui::end();
@@ -407,6 +414,7 @@ namespace png {
 		glfwDestroyWindow(window->ptr_window);
 		window->cleanup();
 		FontRenderer::Exit();
+
 	}
 
 	void engineType::quit() {

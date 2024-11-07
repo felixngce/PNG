@@ -1,5 +1,7 @@
 #include "SystemManager.h"
 #include <chrono>
+
+#include "Audio.h"
 using Clock = std::chrono::high_resolution_clock;
 using TimePoint = std::chrono::time_point<Clock>;
 namespace png {
@@ -18,9 +20,13 @@ namespace png {
 		animationSystem.init();*/
 		renderingSystem.init();
 		transformationSystem.init();
+		// audio init
+		audioEngine::init();
 	}
 
 	void systemManagerType::update() {
+		audioEngine::update();
+
 		//physicsSystem.update();
 		//logicSystem.update();
 		//animationSystem.update();
@@ -39,6 +45,8 @@ namespace png {
 		//animtationSystem.terminate();
 		//logicSystem.terminate();
 		//physicsSystem.terminate();
+
+		audioEngine::terminate();
 		return;
 	}
 

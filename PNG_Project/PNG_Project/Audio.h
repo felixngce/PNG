@@ -21,8 +21,15 @@
 
 namespace png {
 
+	/*struct vector3 {
+		float x, y, z;
+	};*/
+
 	struct vector3 {
 		float x, y, z;
+
+		vector3(float x = 0.0f, float y = 0.0f, float z = 0.0f)
+			: x(x), y(y), z(z) {}
 	};
 
 	class implementation {
@@ -58,7 +65,7 @@ namespace png {
 
 		static void loadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);
 		static void loadEvent(const std::string& strEventName);
-		static void loadSound(const std::string& strSoundName, bool b3d = true, bool bLooping = false, bool bStream = false);
+		static bool loadSound(const std::string& strSoundName, bool b3d = true, bool bLooping = false, bool bStream = false);
 		static void unloadSound(const std::string& strSoundName);
 		static int playSound(const std::string& strSoundName, const vector3& vPos = { 0, 0, 0 }, float fVolumedB = 0.0f);
 		static void playEvent(const std::string& strEventName);
