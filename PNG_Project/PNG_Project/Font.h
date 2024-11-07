@@ -5,7 +5,7 @@
 #include <map>
 #include <string>
 #include <iostream>
-#include "Assets.h"
+#include "RenderBatch.h"
 
 namespace png {
 	struct Character {
@@ -23,6 +23,7 @@ namespace png {
 		static bool LoadFont(const std::string& fontPath, int fontSize);
 	
 		static void SetupRenderData();
+		static GLuint DrawText(const std::string& word, int fontSize, const glm::vec4 color);
 
 		static std::vector<FT_Face> faceList;
 		static FT_Library ft;

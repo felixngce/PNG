@@ -492,7 +492,7 @@ namespace png {
 	void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
 	{
 		
-		// Assumes you have a shader active and a color uniform set up in the shader
+		////Assumes you have a shader active and a color uniform set up in the shader
 		//shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
 		//glUseProgram(bgShader);
 

@@ -244,7 +244,5 @@ namespace png {
 
 		s_Data.IndexCount += 6;
 	}
-
-
 }
 

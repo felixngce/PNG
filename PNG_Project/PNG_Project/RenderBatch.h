@@ -44,9 +44,7 @@ namespace png {
 
 	class RenderBatch {
 	public:
-
 		// stats
-
 		static RenderData s_Data;
 		static Stats RenderStats;
 		static GLuint ShaderProgam;
@@ -66,7 +64,5 @@ namespace png {
 
 		static const Stats& GetStats();
 		static void ResetStats();
-
-
 	};
 }
