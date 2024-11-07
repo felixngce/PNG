@@ -116,7 +116,7 @@ namespace png {
 		FontRenderer::Init();
 
 
-		if (!FontRenderer::LoadFont(fontPath, fontSize)) {
+		if (!FontRenderer::LoadFont(fontPath, fontSize, 27)) {
 			std::cerr << "Failed" << std::endl;
 		}
 		//================ FONT RENDERING ================//
@@ -368,12 +368,12 @@ namespace png {
 
 		//glBindTexture(GL_TEXTURE_2D, wordTexture);
 
-		RenderBatch::BeginBatch();
+		//RenderBatch::BeginBatch();
 
-		FontRenderer::RenderTextAsQuad("ilovegam", glm::vec2(100, 100), glm::vec2(200, 50), glm::vec4(1.0, 1.0, 1.0, 1.0));
+		//FontRenderer::RenderTextAsQuad("ilovegam", glm::vec2(100, 100), glm::vec2(200, 50), glm::vec4(1.0, 1.0, 1.0, 1.0));
 
-		RenderBatch::EndBatch();
-		RenderBatch::Flush();
+		//RenderBatch::EndBatch();
+		//RenderBatch::Flush();
 		//================ FONT RENDERING ================//
 
 

@@ -30,64 +30,111 @@ namespace png {
     }
 
 
-    bool FontRenderer::LoadFont(const std::string& fontPath, int fontSize)
-    {
-        FT_Face face;
-        std::map<GLchar, Character> charmap;
+#include <ft2build.h>
+#include FT_FREETYPE_H
 
-
-        FT_Error error = FT_New_Face(ft, fontPath.c_str(), 0, &face);
-        if (error)
-        {
-            std::cout << "Failed to load font: " << fontPath << " error code: " << error << std::endl;
+    bool FontRenderer::LoadFont(const std::string& fontPath, int fontSize, int texture_slot) {
+        // Initialize FreeType library
+        FT_Library ft;
+        if (FT_Init_FreeType(&ft)) {
+            std::cerr << "ERROR: Could not initialize FreeType Library" << std::endl;
             return false;
         }
 
-        FT_Set_Pixel_Sizes(face, 0, fontSize);
-        glPixelStorei(GL_UNPACK_ALIGNMENT, 1); // Disable byte-alignment restriction
+        // Load the font face
+        FT_Face face;
+        if (FT_New_Face(ft, fontPath.c_str(), 0, &face)) {
+            std::cerr << "ERROR: Failed to load font: " << fontPath << std::endl;
+            FT_Done_FreeType(ft);
+            return false;
+        }
 
-        for (unsigned char c = 32; c < 128; c++) // Load ASCII Characters
-        {
-            if (FT_Load_Char(face, c, FT_LOAD_RENDER))
-            {
-                std::cerr << "ERROR::FREETYPE: Failed to load Glyph for character " << c << std::endl;
+        // Set the font size
+        FT_Set_Pixel_Sizes(face, 0, fontSize);
+
+        // Create a texture atlas
+        GLuint textureAtlas;
+        glGenTextures(1, &textureAtlas);
+        glActiveTexture(GL_TEXTURE0 + texture_slot);
+        glBindTexture(GL_TEXTURE_2D, textureAtlas);
+
+        // Set texture parameters
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+        // Allocate space for the texture atlas (assuming a maximum size of 1024x1024 pixels)
+        int atlasWidth = 1024;
+        int atlasHeight = 1024;
+        std::vector<unsigned char> atlasData(atlasWidth * atlasHeight, 0);
+
+        int xOffset = 0;
+        int yOffset = 0;
+        int rowHeight = 0;
+        std::map<char, Character> characters;
+
+        for (unsigned char c = 32; c < 127; ++c) {
+            // Load the character glyph
+            if (FT_Load_Char(face, c, FT_LOAD_RENDER)) {
+                std::cerr << "ERROR: Failed to load glyph for character: " << c << std::endl;
                 continue;
             }
 
-            // Generating texture for each character
-            GLuint texture;
-            glGenTextures(1, &texture);
-            glBindTexture(GL_TEXTURE_2D, texture);
-            glTexImage2D(
-                GL_TEXTURE_2D,
-                0,
-                GL_RED,
-                face->glyph->bitmap.width,
-                face->glyph->bitmap.rows,
-                0,
-                GL_RED,
-                GL_UNSIGNED_BYTE,
-                face->glyph->bitmap.buffer);
+            // Check if we need to move to the next row
+            if (xOffset + face->glyph->bitmap.width >= atlasWidth) {
+                xOffset = 0;
+                yOffset += rowHeight;
+                rowHeight = 0;
+            }
 
-            // Texture options
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            // Update the row height
+            rowHeight = (rowHeight > face->glyph->bitmap.rows) ? rowHeight : face->glyph->bitmap.rows;
 
-            // Store character and its properties
+            // Copy the glyph bitmap data into the texture atlas
+            for (int y = 0; y < face->glyph->bitmap.rows; ++y) {
+                for (int x = 0; x < face->glyph->bitmap.width; ++x) {
+                    atlasData[(yOffset + y) * atlasWidth + (xOffset + x)] = face->glyph->bitmap.buffer[y * face->glyph->bitmap.width + x];
+                }
+            }
+
+            // Calculate texture coordinates for the character
+            float texCoordX1 = static_cast<float>(xOffset) / atlasWidth;
+            float texCoordY1 = static_cast<float>(yOffset) / atlasHeight;
+            float texCoordX2 = static_cast<float>(xOffset + face->glyph->bitmap.width) / atlasWidth;
+            float texCoordY2 = static_cast<float>(yOffset + face->glyph->bitmap.rows) / atlasHeight;
+
+            // Create a Character structure and store it
             Character character = {
-                texture,
+                textureAtlas,
                 glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),
                 glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top),
-                face->glyph->advance.x};
-            charmap[c] = character;
+                static_cast<GLuint>(face->glyph->advance.x),
+                texCoordX1,
+                texCoordY1,
+                texCoordX2,
+                texCoordY2
+            };
+            characters[c] = character;
+
+            // Move to the next position in the atlas
+            xOffset += face->glyph->bitmap.width;
         }
-    
-        faceList.push_back(face);
-        CharMapList.push_back(charmap);
+
+        // Upload the texture atlas data to OpenGL
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RED, atlasWidth, atlasHeight, 0, GL_RED, GL_UNSIGNED_BYTE, atlasData.data());
+
+        CharMapList.push_back(characters);
+        glBindTextureUnit(texture_slot, textureAtlas);
+        // Clean up
+        FT_Done_Face(face);
+        FT_Done_FreeType(ft);
+
         return true;
     }
+
+
+
 
     void FontRenderer::SetupRenderData()
     {

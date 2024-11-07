@@ -9,10 +9,20 @@
 
 namespace png {
 	struct Character {
-		GLuint TextureID;   // Texture ID for the glyph
-		glm::ivec2 Size;    // Size of the glyph
-		glm::ivec2 Bearing; // Offset from baseline to left/top of the glyph
-		GLuint Advance;     // Horizontal offset to advance to next glyph
+		GLuint TextureID;       // Texture ID of the glyph atlas (not needed if the atlas is handled separately)
+		glm::ivec2 Size;        // Size of the glyph in pixels
+		glm::ivec2 Bearing;     // Offset from baseline to left/top of the glyph
+		GLuint Advance;         // Horizontal offset to advance to the next glyph
+		float TexCoordX1;       // Texture coordinate for the top-left x
+		float TexCoordY1;       // Texture coordinate for the top-left y
+		float TexCoordX2;       // Texture coordinate for the bottom-right x
+		float TexCoordY2;       // Texture coordinate for the bottom-right y
+	};
+
+	struct TexCoord
+	{
+		float x0, x1, x2, x3;
+		float y0, y1, y2, y3;
 	};
 
 	class FontRenderer {
@@ -20,7 +30,7 @@ namespace png {
 
 		static void Init();
 		static void Exit();
-		static bool LoadFont(const std::string& fontPath, int fontSize);
+		static bool LoadFont(const std::string& fontPath, int fontSize, int texture_slot);
 	
 		static void SetupRenderData();
 		static GLuint DrawText(const std::string& word, int fontSize, const glm::vec4 color);
