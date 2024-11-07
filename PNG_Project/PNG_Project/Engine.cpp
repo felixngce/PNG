@@ -99,6 +99,8 @@ namespace png {
 
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
 
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
+
 		gui::init(window->ptr_window);
 		/*****************************/
 

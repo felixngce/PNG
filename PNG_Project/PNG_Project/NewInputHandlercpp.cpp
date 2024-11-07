@@ -219,6 +219,15 @@ void onObjectSpawn(const InputEvents::Event& event) {
     }
 
 }
+void onScroll(const InputEvents::Event& event) {
+    const auto& scrollEvent = static_cast<const InputEvents::MouseScrollEvent&>(event);
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+    std::string scrollOutput;
+    // Use debug to output the scroll offsets (xoffset and yoffset)
+    scrollOutput = "Scroll Event - X Offset: " + std::to_string(scrollEvent.xoffset)
+                 + ", Scroll Event - Y Offset: " + std::to_string(scrollEvent.yoffset);
+    debug.addOutput(scrollOutput);
+}
 
 
 

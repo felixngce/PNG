@@ -47,6 +47,7 @@ namespace InputEvents {
         double xoffset;
         double yoffset;
         MouseScrollEvent(double x, double y) : xoffset(x), yoffset(y) {}
+ 
     };
 
     class MouseMoveEvent : public Event {
@@ -103,3 +104,4 @@ void onMouseButtonPress(const InputEvents::Event& event);
 void onKeyPress(const InputEvents::Event& event);
 void onMouseMove(const InputEvents::Event& event);
 void onObjectSpawn(const InputEvents::Event& event);
+void onScroll(const InputEvents::Event& event);
