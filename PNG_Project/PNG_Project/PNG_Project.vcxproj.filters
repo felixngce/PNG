@@ -66,6 +66,8 @@
     <ClCompile Include="SystemManager.cpp" />
     <ClCompile Include="Transformation.cpp" />
     <ClCompile Include="NewInputHandlercpp.cpp" />
+    <ClCompile Include="Font.cpp" />
+    <ClCompile Include="Audio.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -166,6 +168,8 @@
     <ClInclude Include="SystemManager.h" />
     <ClInclude Include="Transformation.h" />
     <ClInclude Include="NewInputHandler.h" />
+    <ClInclude Include="Font.h" />
+    <ClInclude Include="Audio.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
