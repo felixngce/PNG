@@ -1,0 +1,250 @@
+#include "RenderBatch.h"
+
+
+
+namespace png {
+	
+
+	RenderData RenderBatch::s_Data;
+	Stats RenderBatch::RenderStats;
+	GLuint RenderBatch::ShaderProgam;
+	int* RenderBatch::sampler2d;
+
+
+	// Function to read shader code from a file
+	std::string ReadShaderCode(const char* filePath) {
+		std::ifstream shaderFile(filePath);
+		std::stringstream shaderStream;
+
+		if (shaderFile.is_open()) {
+			shaderStream << shaderFile.rdbuf();
+			shaderFile.close();
+			return shaderStream.str();
+		}
+		else {
+			std::cerr << "BR: Failed to open shader file: " << filePath << std::endl;
+			return "";
+		}
+	}
+
+	// Function to compile a shader and check for errors
+	GLuint CompileShader(GLenum shaderType, const std::string& source) {
+		GLuint shaderID = glCreateShader(shaderType);
+		const char* src = source.c_str();
+		glShaderSource(shaderID, 1, &src, nullptr);
+		glCompileShader(shaderID);
+
+		// Check for compilation errors
+		GLint success;
+		glGetShaderiv(shaderID, GL_COMPILE_STATUS, &success);
+		if (!success) {
+			GLint logLength;
+			glGetShaderiv(shaderID, GL_INFO_LOG_LENGTH, &logLength);
+			std::string log(logLength, ' ');
+			glGetShaderInfoLog(shaderID, logLength, nullptr, &log[0]);
+			std::cerr << "BR: Shader compilation error (" << shaderType << "): " << log << std::endl;
+			glDeleteShader(shaderID);
+			return 0;
+		}
+
+		return shaderID;
+	}
+
+	// Function to link shaders into a program and check for errors
+	GLuint LinkProgram(GLuint vertexShaderID, GLuint fragmentShaderID) {
+		GLuint programID = glCreateProgram();
+		glAttachShader(programID, vertexShaderID);
+		glAttachShader(programID, fragmentShaderID);
+		glLinkProgram(programID);
+
+		// Check for linking errors
+		GLint success;
+		glGetProgramiv(programID, GL_LINK_STATUS, &success);
+		if (!success) {
+			GLint logLength;
+			glGetProgramiv(programID, GL_INFO_LOG_LENGTH, &logLength);
+			std::string log(logLength, ' ');
+			glGetProgramInfoLog(programID, logLength, nullptr, &log[0]);
+			std::cerr << "BR: Program linking error: " << log << std::endl;
+			glDeleteProgram(programID);
+			return 0;
+		}
+
+		// Detach shaders after linking (optional but good practice)
+		glDetachShader(programID, vertexShaderID);
+		glDetachShader(programID, fragmentShaderID);
+
+		return programID;
+	}
+
+	// Function to create a shader program from vertex and fragment shader files
+	GLuint CreateShaderProgram(const char* vertexFilePath, const char* fragmentFilePath) {
+		// Read shader source code from files
+		std::string vertexCode = ReadShaderCode(vertexFilePath);
+		std::string fragmentCode = ReadShaderCode(fragmentFilePath);
+
+		if (vertexCode.empty() || fragmentCode.empty()) {
+			std::cerr << "BR: Failed to load shader files." << std::endl;
+			return 0;
+		}
+
+		// Compile shaders
+		GLuint vertexShaderID = CompileShader(GL_VERTEX_SHADER, vertexCode);
+		GLuint fragmentShaderID = CompileShader(GL_FRAGMENT_SHADER, fragmentCode);
+
+		if (vertexShaderID == 0 || fragmentShaderID == 0) {
+			std::cerr << "BR: Shader compilation failed." << std::endl;
+			return 0;
+		}
+
+		// Link shaders into a program
+		GLuint programID = LinkProgram(vertexShaderID, fragmentShaderID);
+
+		//// Cleanup
+		//glDeleteShader(vertexShaderID);
+		//glDeleteShader(fragmentShaderID);
+
+		return programID;
+	}
+
+	void RenderBatch::Init() {
+		sampler2d = new int[32];
+		for (int i = 0; i < 32; i++)
+			sampler2d[i] = i;
+
+		ShaderProgam = CreateShaderProgram("../Extern/Assets/Shaders/BatchShader.vert", "../Extern/Assets/Shaders/BatchShader.frag");
+		
+		s_Data.QuadBuffer = new Vertex[MaxVertexCount];
+
+		glCreateVertexArrays(1, &s_Data.QuadVA);
+		glBindVertexArray(s_Data.QuadVA);
+
+		glCreateBuffers(1, &s_Data.QuadVB);
+		glBindBuffer(GL_ARRAY_BUFFER, s_Data.QuadVB);
+		glBufferData(GL_ARRAY_BUFFER, MaxVertexCount * sizeof(Vertex), nullptr, GL_DYNAMIC_DRAW);
+
+		// attrib for postion
+		glEnableVertexArrayAttrib(s_Data.QuadVA, 0);
+		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (const void*)offsetof(Vertex, Position));
+
+		// attrib for color
+		glEnableVertexArrayAttrib(s_Data.QuadVA, 1);
+		glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), (const void*)offsetof(Vertex, Color));
+
+		// attrib texCoord
+		glEnableVertexArrayAttrib(s_Data.QuadVA, 2);
+		glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (const void*)offsetof(Vertex, TexCoords));
+
+		// attrib texture
+		glEnableVertexArrayAttrib(s_Data.QuadVA, 3);
+		glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, sizeof(Vertex), (const void*)offsetof(Vertex, TexIndex));
+
+		uint32_t indices[MaxIndexCount];
+		uint32_t offset = 0;
+		for (int i = 0; i < MaxIndexCount; i += 6) {
+			indices[i + 0] = 0 + offset;
+			indices[i + 1] = 1 + offset;
+			indices[i + 2] = 2 + offset;
+
+			indices[i + 3] = 2 + offset;
+			indices[i + 4] = 3 + offset;
+			indices[i + 5] = 0 + offset;
+
+			offset += 4;
+		}
+
+		glCreateBuffers(1, &s_Data.QUadIB);
+		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, s_Data.QUadIB);
+		glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+
+		// draw 1x1 white texture quad
+		glCreateTextures(GL_TEXTURE_2D, 1, &s_Data.WhiteTexture);
+		glBindTexture(GL_TEXTURE_2D, s_Data.WhiteTexture);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+		uint32_t color = 0xffffffff;
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, &color);
+		
+
+	}
+
+	void RenderBatch::Shutdown() {
+		glDeleteVertexArrays(1, &s_Data.QuadVA);
+		glDeleteBuffers(1, &s_Data.QuadVB);
+		glDeleteBuffers(1, &s_Data.QUadIB);
+
+		delete[] s_Data.QuadBuffer;
+		delete[] sampler2d;
+	}
+
+	void RenderBatch::BeginBatch() {
+		s_Data.QuadBufferPtr = s_Data.QuadBuffer;
+	}
+	
+	void RenderBatch::EndBatch() {
+		GLsizeiptr size = (uint8_t*)s_Data.QuadBufferPtr - (uint8_t*)s_Data.QuadBuffer;
+		glBindBuffer(GL_ARRAY_BUFFER, s_Data.QuadVB);
+		glBufferSubData(GL_ARRAY_BUFFER, 0, size, s_Data.QuadBuffer);
+	}
+
+	void RenderBatch::Flush() {
+		glUseProgram(ShaderProgam);
+
+		GLint texture = glGetUniformLocation(ShaderProgam, "u_Textures");
+		glUniform1iv(texture, 32, sampler2d);
+
+		glBindVertexArray(s_Data.QuadVA);
+		glDrawElements(GL_TRIANGLES, s_Data.IndexCount, GL_UNSIGNED_INT, nullptr);
+		RenderStats.DrawCount++;
+
+		s_Data.IndexCount = 0;
+		s_Data.TextureSlotIndex = 1;
+	}
+
+	void RenderBatch::DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index) {
+		if (s_Data.IndexCount >= MaxIndexCount) {
+			EndBatch();
+			Flush();
+			BeginBatch();
+		}
+		float textureIndex = tex_index;
+		glm::vec2 halfSize = size / 2.0f;
+
+		// bottom left
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x - halfSize.x, position.y - halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(0.0f, 0.0f);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+
+		s_Data.QuadBufferPtr++;
+
+		// bottom right
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x + halfSize.x, position.y - halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(1.0f, 0.0f);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+
+		s_Data.QuadBufferPtr++;
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x + halfSize.x, position.y + halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(1.0f, 1.0f);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+
+		s_Data.QuadBufferPtr++;
+
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x - halfSize.x, position.y + halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(0.0f, 1.0f);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+
+		s_Data.QuadBufferPtr++;
+
+
+		s_Data.IndexCount += 6;
+	}
+
+
+}
+

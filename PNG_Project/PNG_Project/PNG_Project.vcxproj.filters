@@ -65,6 +65,8 @@
     <ClCompile Include="SystemManager.cpp" />
     <ClCompile Include="Transformation.cpp" />
     <ClCompile Include="NewInputHandlercpp.cpp" />
+    <ClCompile Include="Font.cpp" />
+    <ClCompile Include="RenderBatch.cpp" />
     <ClCompile Include="GuiFile.cpp">
       <Filter>Imgui</Filter>
     </ClCompile>
@@ -168,6 +170,8 @@
     <ClInclude Include="SystemManager.h" />
     <ClInclude Include="Transformation.h" />
     <ClInclude Include="NewInputHandler.h" />
+    <ClInclude Include="Font.h" />
+    <ClInclude Include="RenderBatch.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -277,5 +281,7 @@
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert" />
     <None Include="..\Extern\Assets\Shaders\Background.vert" />
     <None Include="..\Extern\Assets\Shaders\Background.frag" />
+    <None Include="..\Extern\Assets\Shaders\BatchShader.frag" />
+    <None Include="..\Extern\Assets\Shaders\BatchShader.vert" />
   </ItemGroup>
 </Project>
