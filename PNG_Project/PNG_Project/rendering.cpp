@@ -444,10 +444,15 @@ namespace png {
 		//================ BATCH RENDERING ================//
 		RenderBatch::BeginBatch(); 
 
-		/*RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);
-		RenderBatch::DrawQuad(glm::vec2(0.5f, 0.5f), glm::vec2(0.5f, 0.5f), glm::vec4(1.f, 0.f, 1.f, 1.f), 1.f);*/
-		
+		//Character letterA = FontRenderer::CharMapList[0]['G'];
 
+
+		RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.9f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
+		//RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.7f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 28);
+
+
+		//RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);
+		//RenderBatch::DrawQuad(glm::vec2(0.5f, 0.5f), glm::vec2(0.5f, 0.5f), glm::vec4(1.f, 0.f, 1.f, 1.f), 1.f);
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
@@ -612,7 +617,7 @@ namespace png {
 	void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
 	{
 		
-		// Assumes you have a shader active and a color uniform set up in the shader
+		////Assumes you have a shader active and a color uniform set up in the shader
 		//shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
 		//glUseProgram(bgShader);
 

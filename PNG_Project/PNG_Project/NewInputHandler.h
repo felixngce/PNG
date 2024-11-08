@@ -86,6 +86,10 @@ public:
 
     static void getMousePosition(double& x, double& y);
     static bool spawning;
+    static bool audio5;
+    static bool audio6;
+    static bool audio7;
+
     static void isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
 
 
@@ -105,3 +109,4 @@ void onKeyPress(const InputEvents::Event& event);
 void onMouseMove(const InputEvents::Event& event);
 void onObjectSpawn(const InputEvents::Event& event);
 void onScroll(const InputEvents::Event& event);
+void audioKeyPress(const InputEvents::Event& event);

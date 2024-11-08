@@ -248,6 +248,77 @@ namespace png {
 		s_Data.IndexCount += 6;
 	}
 
+	void RenderBatch::DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index,
+								float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) {
+		if (s_Data.IndexCount >= MaxIndexCount) {
+			EndBatch();
+			Flush();
+			BeginBatch();
+		}
+		float textureIndex = tex_index;
+		glm::vec2 halfSize = size / 2.0f;
+
+		// Bottom-left
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x - halfSize.x, position.y - halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(x2, y2);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+		s_Data.QuadBufferPtr++;
+
+		// Bottom-right
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x + halfSize.x, position.y - halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(x3, y3);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+		s_Data.QuadBufferPtr++;
+
+		// Top-right
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x + halfSize.x, position.y + halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(x1, y1);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+		s_Data.QuadBufferPtr++;
+
+		// Top-left
+		s_Data.QuadBufferPtr->Position = glm::vec3(position.x - halfSize.x, position.y + halfSize.y, 0.0f);
+		s_Data.QuadBufferPtr->Color = color;
+		s_Data.QuadBufferPtr->TexCoords = glm::vec2(x0, y0);
+		s_Data.QuadBufferPtr->TexIndex = textureIndex;
+		s_Data.QuadBufferPtr++;
+
+		s_Data.IndexCount += 6;
+	}
+
+	void RenderBatch::DrawString(const std::string& text, const glm::vec2& startPosition, const glm::vec2& size, const glm::vec4& color, int tex_index) {
+
+		float startX = startPosition.x;
+		float startY = startPosition.y;
+
+		float scalingFactor = size.y/10;
+		for (char c : text) {
+			// Retrieve the character data for the current character
+			if (s_Data.IndexCount >= MaxIndexCount) {
+				EndBatch();
+				Flush();
+				BeginBatch();
+			}
+
+			if (FontRenderer::CharMapList[0].find(c) != FontRenderer::CharMapList[0].end()) {
+
+				Character ch = FontRenderer::CharMapList[0][c];
+
+				//float glyphY = startY - (ch.Bearing.y * scalingFactor);    // Adjust y position using BearingY
+
+				DrawQuad(glm::vec2(startX, startY), glm::vec2(size.x, size.y), glm::vec4(1.0f,1.0f,1.0f,1.0f), 27, 
+							ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
+							ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
+
+
+				// Advance the position for the next character
+				startX += size.x; // Adjust spacing if necessary
+			}
+		}
+	}
 
 }
 

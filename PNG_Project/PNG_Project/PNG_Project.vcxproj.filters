@@ -66,6 +66,7 @@
     <ClCompile Include="Transformation.cpp" />
     <ClCompile Include="NewInputHandlercpp.cpp" />
     <ClCompile Include="Font.cpp" />
+    <ClCompile Include="Audio.cpp" />
     <ClCompile Include="RenderBatch.cpp" />
     <ClCompile Include="GuiFile.cpp">
       <Filter>Imgui</Filter>
@@ -172,6 +173,7 @@
     <ClInclude Include="NewInputHandler.h" />
     <ClInclude Include="Font.h" />
     <ClInclude Include="RenderBatch.h" />
+    <ClInclude Include="Audio.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">

@@ -25,7 +25,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Engine.h"
 
 #include <thread>
-
+#include <chrono>
+#include <filesystem>
 
 
 #include "GraphicsInclude.h"
@@ -44,6 +45,9 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
+#include "fmod.hpp"
+#include "fmod_studio.hpp"
+#include "fmod_errors.h"
 
 
 #include "Vector3D.h"
@@ -54,6 +58,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Physics.h"
 #include "Font.h"
 #include "RenderBatch.h"
+#include "Audio.h"
 
 
 
@@ -77,6 +82,11 @@ namespace png {
 	ImVec2 engineType::windowSize{ 0,0 };
 
 	//bool itemSelected;
+
+	std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
+	int fontSize = 48;
+	
+	std::string fontPath1 = "../Extern/Assets/Font/OpenSans-Regular.ttf";
 
 	engineStateType engineType::init() {
 		////test output is here
@@ -110,7 +120,15 @@ namespace png {
 		running = true;
 		/*************/
 
+		//================ FONT RENDERING ================//
 		RenderBatch::Init();
+		FontRenderer::Init();
+
+
+		if (!FontRenderer::LoadFont(fontPath, fontSize, 27)) {
+			std::cerr << "Failed" << std::endl;
+		}
+		//================ FONT RENDERING ================//
 
 		return kOk;
 	}
@@ -119,11 +137,24 @@ namespace png {
 
 	void engineType::run() {
 
+		
+
 		glfwMakeContextCurrent(window->ptr_window);
 
 
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
+
+		
+/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
+
+
+//std::string audioFilePath = "../Extern/Assets/Mini-Level-Starting-Breath_1.wav";
+
+
+
+/*------------------------------------------- end of audio FMOD code ------------------------------------*/
+
 
 		gui::load();
 		gui::begin("Dockspace");
@@ -687,6 +718,10 @@ namespace png {
 		gui::render();
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		/* End of ImGui code chunk*/
+
+		
+
+
 	
 
 		/* Swap front and back buffers */
@@ -722,6 +757,7 @@ namespace png {
 		glfwDestroyWindow(window->ptr_window);
 		window->cleanup();
 		FontRenderer::Exit();
+
 	}
 
 	void engineType::quit() {
