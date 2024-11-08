@@ -32,49 +32,115 @@ namespace png {
 	class baseEventType;
 	class fileManagerType;
 
+	/*
+		Interface for get, change, create, destroy, manage component data of both active and prefab.
+		It encapsulate the function of both component manager and entity manager.
+		Programmer only need to access this factory to operate with entity and component
+	*/
 	class factoryType {
 	public:
-		//Create new component and its manager
-		template <typename T>
-		void createComponent(componentIDType componentID) {
-			componentManager.createComponent<T>(entityManager.getMaxEntity(), componentID);
-			return;
-		}
-		
-		//init function for factory
+		/*********************************Factory basic operation************************************
+		/*
+		\brief
+			init function for factory. It load create component Manager, loading prefab and current scene data
+		*/
 		void init();
 		/*
+		\brief
+			To receive event from imgui and process respective event
+		\param event
+			The info about the imgui event
+		*/
+		void processEvent(baseEventType);
+		/*
+		\brief
 			terminate function for component factory
 			Serialize the current scene
 		*/
 		void terminate();
-		//To process event from imgui
-		void processEvent(baseEventType);
-		//Find the avalible ID for new entity
+
+		/*********************************Entity************************************
+		/*
+		\brief
+			Find the avalible ID for new entity
+		\return
+			the Id of the new entity
+		*/
 		entityType addEntity();
-		//Clone Entity from existing entity
+		/*
+		\brief
+			Clone Entity from existing entity
+		\param entityID
+			ID of the entity to be cloned
+		\return 
+			ID of the new entity
+		*/
 		entityType cloneEntity(entityType);
-		//Delete and free up entity
+		/*
+		\brief
+			Disable the entity and reset the signature of the entity
+		\param entityId
+			Id of the entity to be deleted
+		*/
 		void removeEntity(entityType);
-		//Check whether is inactive, active entity or prefab
+		/*
+		\brief
+			Check whether is inactive, active entity or prefab
+		\param entityID
+			the status of the entity or prefab
+		\return
+			the status of the entity
+		*/
 		entityStatus getEntityStatus(entityType entityID);
-		//Get the current entity count
+		/*
+		\brief
+			Get the current active entity count
+		\return
+			the current active entity count
+		*/
 		std::size_t getEntityCount();
-		//Get Max entity possible
+		/*
+		\brief
+			Get Max entity possible
+		\return
+			Max entity possible
+		*/
 		std::size_t getMaxEntity();
-		//Check Signature
-		const std::bitset<32>& getSignature(entityType);
+		/*
+		\brief
+			get the signature of the entity
+		\param entityID
+			Id of the entity
+		\return
+			the signature of the entity
+		*/
+		const signatureType& getSignature(entityType);
 
+		void saveFile(std::string fileName);
 
-		//Get component ID to for setting singature
+		/*********************************Component Data************************************/
+
+		/*
+		\brief
+			Get component ID to for setting singature
+			template type is the component type
+		\return
+			Component ID
+		*/
 		template <typename T>
 		componentIDType getComponentID() {
 			return componentManager.getID<T>();
 		}
-		////Get all the entity with the specific signature
-		//std::vector<entityType>getEntitiesWithSignature(signatureType);
 
-		//Set the data/ value for the specific entity, T is the type of component. in the testing, test1Type and test2Type = T
+		/*
+		\brief
+			Set the data / value for the specific entity, 
+			Template type is the type of component
+		\param entityID
+			entity ID
+		\param data
+			the data to be set in the entity
+		*/
 		template<typename T>
 		void setComponent(entityType entityID, T data) {
 			if (entityManager.getEntityStatus(entityID) != entityStatus::kInactive) {
@@ -84,12 +150,27 @@ namespace png {
 			return;
 		}
 		//remove the component of entity, T is the type of component. In the testing, test1Type and test2Type = T
+		/*
+		\brief
+			Disable the component of entity by resetting the signature bit
+			Template type is the type of component
+		\param entityID
+			entity ID
+		*/
 		template<typename T>
 		void removeComponent(entityType entityID) {
 			entityManager.setSignature(entityID, componentManager.getID<T>(), false);
 			return;
 		}
-		//Obtain component data of the entity,  T is the type of component. In the testing, test1Type and test2Type = T
+		/*
+		\brief
+			Obtain component data of the entity
+			Template type is the type of component
+		\param entityID
+			entity ID
+		\return
+			the data of the component of the entity
+		*/
 		template<typename T>
 		const T& getComponentData(entityType entityID) {
 			if (entityManager.getSignature(entityID).test(static_cast<std::size_t>(componentManager.getID<T>()))) {
@@ -98,41 +179,117 @@ namespace png {
 			throw("Accessing invalid Component");
 		}
 
+		/*********************************Scene/ Serialization************************************/
+		/*
+		\brief
+			Save all current entity into scene json file. Serializing scene will disable all active entity
+		*/
 		void serializeAllEntity();
-		//Save a scenejson file from ImGui Menu
-		void saveFile(std::string fileName);
+		/*
+		\brief
+			Load the scene and enable all the entity in the scene
+		\param fileName
+			the file name of the json file
+		*/
 		void deserializeAllEntity(std::string);
 
-		//Load all the template from json
-		void loadPrefab();
-		//save all the prefab to different json
-		void savePrefab();
-		//clone the prefab to active entity
-		entityType usePrefab(prefabIDType);
-		//clone active entity to prefab
-		void addPrefab(entityType, std::string);
-		//remove prefab
-		void removePrefab(prefabIDType);
-		//Check whether that is the prefab
-		// bool isPrefab(entityType);
-		// ////get prefab name (temp)
-		// //std::string getPrefabName(entityType);
-		// //get the number of prefab
-		std::size_t getPrefabCount();
-		//Get the prefab array
-		
-		// void removePrefab(prefabIDType prefabID);
-		// //Check whether that is the prefab
-		// bool isPrefab(entityType);
+		/*********************************Prefab************************************/
 
-		//get prefab name (temp)
+		/*
+		\brief
+			Load all the template from json and save into the prefab array
+		*/
+		void loadPrefab();
+		/*
+		\brief
+			save all the prefab in the prefaba array to seperate json
+		*/
+		void savePrefab();
+		/*
+		\brief
+			clone the prefab to active entity
+		\param prefabID
+			Id of the prefab
+		\return
+			Id of the new entity
+		*/
+		entityType usePrefab(prefabIDType);
+		/*
+		\brief
+			clone active entity to prefab
+		\param prefabID
+			Id of the prefab
+		\param prefabName
+			the name for the prefab
+		*/
+		void addPrefab(entityType, std::string);
+		/*
+		\brief
+			remove prefab
+		\param prefabID
+			Id of the prefab
+		*/
+		void removePrefab(prefabIDType prefabID);
+		/*
+		\brief
+			get the current count of the prefab
+		\return
+			count of the prefab
+		*/
+		std::size_t getPrefabCount();
+		/*
+		\brief
+			get the name of the prefab
+		\param prefabID
+			Id of the prefab
+		\return
+			name of the prefab
+		*/
 		std::string getPrefabName(prefabIDType prefabID);
-		//Access to the reference of prefab array
+		/*
+		\brief
+			Access to the reference of prefab array
+		\return
+			reference to the prefab array
+		*/
 		const std::vector<prefabInfoType>& getPrefabArray();
 
 		void addSquareEntity();
 	private:
+		/*********************************Helper************************************/
+		/*
+		\brief
+			Helper function to create new component type and its manager
+		\param componentID
+			The Id of component type
+		*/
+		template <typename T>
+		void createComponent(componentIDType componentID) {
+			componentManager.createComponent<T>(entityManager.getMaxEntity(), componentID);
+			return;
+		}
+
+		/*
+		\brief
+			Helper function to serialize 1 entity or prefab
+		\param entityObject
+			the JSON object that is going to hold the data of the entity
+		\param document
+			JSON memory allocator to store the data
+		\param entityID
+			entity ID
+		\param isPrefab
+			true if the object is prefab and false if other wise
+		*/
 		void serializeEntity(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, bool);
+		/*
+		\brief
+			Helper function todeserialize 1 entity or prefab
+		\param document
+			JSON memory allocator that store the data
+		\return
+			entity ID
+		*/
 		entityType deserializeEntity(rapidjson::Value& document);
 	private:
 		//Entity Manager hold the id of the entity and their component signature
