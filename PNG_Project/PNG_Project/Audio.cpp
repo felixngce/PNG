@@ -126,7 +126,7 @@ namespace png {
         if (sgpImplementation) {
             sgpImplementation->update();
 
-            std::cout << "audio is updating" << std::endl;
+            //std::cout << "audio is updating" << std::endl;
             vector3 soundPosition(10.0f, 5.0f, 0.0f); // Set the position in 3D space
             float volume = -10.0f;
             FMOD::Channel* mainChannel = nullptr;
