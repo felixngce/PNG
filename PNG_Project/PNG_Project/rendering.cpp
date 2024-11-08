@@ -451,7 +451,6 @@ namespace png {
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
-
 		//================ BATCH RENDERING ================//
 
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -502,10 +501,11 @@ namespace png {
 
 			glUniform1i(glGetUniformLocation(InstShader.id, "instTex"), 0);
 			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLint>(entityCount));
-
+	
 			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind texture
 
 		}
+
 		//Use standard glDrawElements if entityCount is low enough
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
 			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
@@ -561,7 +561,11 @@ namespace png {
 
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-
+				while (((err = glGetError())) != GL_NO_ERROR) {
+					//std::cerr << "OpenGL error: " << err << std::endl;
+					pngDebug::output("OpenGL error when rendering TRIANGLES");
+					//std::cout << glGetError();
+				}
 				while ((err = glGetError()) != GL_NO_ERROR) {
 					//std::cerr << "OpenGL error: " << err << std::endl;
 					pngDebug::output("OpenGL error afterwards");
@@ -585,7 +589,7 @@ namespace png {
 					glUseProgram(basicShader.id);
 					glBindVertexArray(squareMesh.vao);
 					
-				}
+				}	
 
 			}
 			while ((err = glGetError()) != GL_NO_ERROR) {
@@ -747,6 +751,8 @@ namespace png {
 		RenderBatch::Shutdown();
 		//Terminate the rendering system
 				// Clean up shader.
+
+		//RenderBatch::Shutdown();
 
 		//temp
 
