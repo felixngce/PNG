@@ -1,5 +1,26 @@
-#include "RenderBatch.h"
+/* Start Header
+*****************************************************************/
+/*!
+\file RenderBatch.cpp
+\author Peh Jun Wei Gabriel, 2301454, peh.j
+\par peh.j@digipen.edu
+\date November 8, 2024
+\brief This file contains the implementations for the RenderBatch class functions,
+	   including shader management, batch handling, and rendering functions for quads and strings.
 
+The RenderBatch class is responsible for managing OpenGL rendering batches, compiling and
+linking shaders, and drawing textured quads and text strings on the screen. This file also
+includes functions for reading shader source code, compiling shaders, and linking them into
+a shader program.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited.
+*/
+/* End Header
+*****************************************************************/
+
+#include "RenderBatch.h"
 
 
 namespace png {
