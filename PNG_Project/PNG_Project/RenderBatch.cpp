@@ -1,3 +1,14 @@
+/*!************************************************************************
+\file   RenderBatch.cpp
+\author Peh Jun Wei Gabriel, peh.j, 2301454
+\par    peh.j@digipen.edu
+\date   04/11/2024
+
+\brief
+This file implements the batch rendering
+
+**************************************************************************/
+
 #include "RenderBatch.h"
 
 
