@@ -306,9 +306,9 @@ namespace png {
 
 				Character ch = FontRenderer::CharMapList[0][c];
 
-				float glyphY = startY - (ch.Bearing.y * scalingFactor);    // Adjust y position using BearingY
+				//float glyphY = startY - (ch.Bearing.y * scalingFactor);    // Adjust y position using BearingY
 
-				DrawQuad(glm::vec2(startX, glyphY), glm::vec2(size.x, size.y), glm::vec4(1.0f,1.0f,1.0f,1.0f), 27, 
+				DrawQuad(glm::vec2(startX, startY), glm::vec2(size.x, size.y), glm::vec4(1.0f,1.0f,1.0f,1.0f), 27, 
 							ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
 							ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
 

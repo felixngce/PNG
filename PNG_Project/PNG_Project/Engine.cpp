@@ -83,8 +83,10 @@ namespace png {
 
 	//bool itemSelected;
 
-	std::string fontPath = "../BrawlerRegular.ttf";
+	std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
 	int fontSize = 48;
+	
+	std::string fontPath1 = "../Extern/Assets/Font/OpenSans-Regular.ttf";
 
 	engineStateType engineType::init() {
 		////test output is here
