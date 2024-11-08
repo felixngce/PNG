@@ -101,44 +101,94 @@ namespace png {
 		virtual void setID(componentIDType) final;
 
 		/*
+		\brief
 			Accessor for component ID
+		\return
+			component ID
 		*/
 		virtual const componentIDType& getID() final;
 
 		/*
+		\brief
 			To get the type of the specific compoennt. Can be used for matching the template type of the data
+		\return 
+			type of the component
 		*/
 		virtual std::type_index getType() const = 0;
 
 		/*
+		\brief
 			serialize the data of the component of one entity to the json file
+		\param EntityObject
+			rapidjson object that holds the entire entity
+		\param document
+			JSON memory allocator to store the data
+		\param entityID
+			entity ID
 		*/
 		virtual void serializeComponent(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType) = 0;
 
 		/*
+		\brief
 			deserialize the data of the component from json file and set the data to the data array
+		\param entityObject
+			rapidjson object that holds the entire entity
+		\param entityID
+			entity ID
 		*/
 		virtual void deserializeComponent(rapidjson::Value&, entityType) = 0;
 
 		/*
+		\brief
 			clone the component data from one existing entity to another
+		\param dstEntityID
+			the entity ID of the new entity
+		\param srcEntityID
+			entity Id of entity to be cloned
 		*/
 		virtual void cloneData(entityType, entityType) = 0;
 	private:
 		componentIDType componentID{};
 	};
 
+	/*
+		Class contain the data array for each type of component. Index in the component array should and will
+		align with the entity ID.
+		template type is different component type
+	*/
 	template <typename T>
 	class componentDataType : public componentDataBaseType {
 	public:
+		/*
+		\brief
+			To initialize the data array
+		\param maxSize
+			max number of entity
+		*/
 		void dataArrayInit(std::size_t maxSize) {
 			dataArray.resize(maxSize);
 			return;
 		}
+		/*
+		\brief
+			To Set the data to specific index in the data array
+		\param entityID
+			entity ID of the target
+		\param data
+			data, data to be stored into the array
+		*/
 		void setData(entityType entityID, T&& data) {
 			dataArray[entityID] = std::move(data);
 			return;
 		}
+		/*
+		\brief
+			To Set the data to specific index in the data array
+		\param entityID
+			entity ID of the target
+		\return 
+			the compoennt data of the entity
+		*/
 		const T& getData(entityType entityID) {
 			return dataArray[entityID];
 		}
@@ -165,8 +215,20 @@ namespace png {
 		//std::vector<T> prefabDataArray;
 	};
 	
+	/*
+		Class manage different type of component. It manage the request from factory to process the respective component .
+	*/
 	class componentManagerType {
 	public:
+		/*
+		\brief
+			To initialize the template class for the component data array
+			Template type is different component type
+		\param maxSize
+			the max entity allowed
+		\param componentID
+			component ID
+		*/
 		template<typename T>
 		void createComponent(std::size_t maxSize, componentIDType componentID) {
 			std::unique_ptr<T> componentPointer = std::make_unique<T>();
@@ -176,6 +238,13 @@ namespace png {
 			return;
 		}
 
+		/*
+		\brief
+			To get component ID base on the template class type
+			Template type is different component type
+		\return 
+			component ID
+		*/
 		template<typename T>
 		const componentIDType& getID() {
 			for (std::unique_ptr<componentDataBaseType>& component : componentArray) {
@@ -186,6 +255,15 @@ namespace png {
 			throw std::exception("No component found");
 		}
 		
+		/*
+		\brief
+			To set component data to the type of component array
+			Template type is different component type
+		\param entityID
+			entity ID of the target
+		\param data
+			the component data
+		*/
 		template <typename T>
 		void setData(entityType entityID, T&& data) {
 			std::size_t componentID = static_cast<std::size_t>(this->getID<T>());
@@ -199,6 +277,15 @@ namespace png {
 			return;
 		}
 
+		/*
+		\brief
+			To get component data from the respective component array
+			Template type is different component type
+		\param entityID
+			entity ID of the target
+		\return 
+			the component data
+		*/
 		template <typename T>
 		const T& getData(entityType entityID) {
 			std::size_t componentID = static_cast<std::size_t>(this->getID<T>());
@@ -210,9 +297,42 @@ namespace png {
 			return typedComponent->getData(entityID);
 		}
 
+		/*
+		\brief
+			clone the selected component data from one existing entity to another
+		\param componentID
+			the component ID 
+		\param dstEntityID
+			the entity ID of the new entity
+		\param srcEntityID
+			entity Id of entity to be cloned
+		*/
 		void cloneData(componentIDType, entityType dstEntityID, entityType srcEntityID);
 
+		/*
+		\brief
+			serialize the data of one component of one entity to the json file using the component ID
+		\param EntityObject
+			rapidjson object that holds the entire entity
+		\param document
+			JSON memory allocator to store the data
+		\param entityID
+			entity ID
+		\param componentID
+			compoennt ID
+		*/
 		void serilaizeComponent(rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&, entityType, componentIDType);
+
+		/*
+		\brief
+			deserialize the data of 1 component from json file and set the data to the data array using the component ID
+		\param entityObject
+			rapidjson object that holds the entire entity
+		\param entityID
+			entity ID
+		\param componentID
+			component ID
+		*/
 		void deserializeComponent(rapidjson::Value& document, entityType ID, componentIDType componentID);
 
 	private:

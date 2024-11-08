@@ -116,6 +116,8 @@ namespace png {
 		*/
 		const signatureType& getSignature(entityType);
 
+		void saveFile(std::string fileName);
+
 		/*********************************Component Data************************************/
 
 		/*
@@ -228,6 +230,13 @@ namespace png {
 			Id of the prefab
 		*/
 		void removePrefab(prefabIDType prefabID);
+		/*
+		\brief
+			get the current count of the prefab
+		\return
+			count of the prefab
+		*/
+		std::size_t getPrefabCount();
 		/*
 		\brief
 			get the name of the prefab
