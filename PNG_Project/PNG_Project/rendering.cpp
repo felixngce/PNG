@@ -447,7 +447,7 @@ namespace png {
 		//Character letterA = FontRenderer::CharMapList[0]['G'];
 
 
-		RenderBatch::DrawString("SMOKEBREAK", glm::vec2(-0.9f, 0.8f), glm::vec2(0.1, 0.2), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
+		RenderBatch::DrawString("SHERRAYNE IS WEIRD", glm::vec2(-0.9f, 0.8f), glm::vec2(0.1, 0.2), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
 
 
 		//RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);
