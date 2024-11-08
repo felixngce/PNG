@@ -47,6 +47,6 @@ namespace gui {
     void end();
     void render();
     void unload();
-    std::vector<int> getWindowSize();
+    std::vector<float> getWindowSize();
      
 }

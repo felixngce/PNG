@@ -136,8 +136,9 @@ namespace png {
 
 
 	std::size_t factoryType::getMaxEntity() {
-		return entityManager.getEntityCount();
+		return entityManager.getMaxEntity();
 	}
+
 
 	const std::bitset<32>& factoryType::getSignature(entityType entityID) {
 		return entityManager.getSignature(entityID);

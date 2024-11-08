@@ -1,0 +1,23 @@
+{
+    "prefab": {
+        "signature": "00000000000000000000000000101110",
+        "name": "prefab2"
+    },
+    "Color Component": {
+        "r": 0.0,
+        "g": 255.0,
+        "b": 0.0,
+        "a": 0.5
+    },
+    "Position Component": {
+        "x": -225.4195556640625,
+        "y": -469.57171630859375
+    },
+    "Transform Matrix": {
+        "Scale": {
+            "x": 0.25,
+            "y": 0.25
+        },
+        "Rotation": 0.0
+    }
+}

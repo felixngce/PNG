@@ -375,7 +375,7 @@ namespace png {
 
 		// Register onKeyPress as a listener for KeyEvent
 		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
-		std::cout << componentFactory.getMaxEntity() << std::endl;
+		//std::cout << componentFactory.getMaxEntity() << std::endl;
 		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
 			spawn2500Entities();
 			InputHandler::spawning = false;
@@ -448,7 +448,6 @@ namespace png {
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
-
 		//================ BATCH RENDERING ================//
 
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -499,10 +498,11 @@ namespace png {
 
 			glUniform1i(glGetUniformLocation(InstShader.id, "instTex"), 0);
 			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLint>(entityCount));
-
+	
 			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind texture
 
 		}
+
 		//Use standard glDrawElements if entityCount is low enough
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
 			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
@@ -555,6 +555,12 @@ namespace png {
 				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+				while (((err = glGetError())) != GL_NO_ERROR) {
+					//std::cerr << "OpenGL error: " << err << std::endl;
+					pngDebug::output("OpenGL error when rendering TRIANGLES");
+					//std::cout << glGetError();
+
+				}
 
 				if (engineType::isDebug()) {
 					//Draw debug lines
@@ -569,10 +575,15 @@ namespace png {
 
 
 					glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+					while ((err = glGetError()) != GL_NO_ERROR) {
+						//std::cerr << "OpenGL error: " << err << std::endl;
+						pngDebug::output("OpenGL error when rendering LINE LOOP");
+
+					}
 					glUseProgram(basicShader.id);
 					glBindVertexArray(squareMesh.vao);
 					
-				}
+				}	
 
 			}
 			while ((err = glGetError()) != GL_NO_ERROR) {
@@ -732,6 +743,8 @@ namespace png {
 	void renderingSystemType::terminate() {
 		//Terminate the rendering system
 				// Clean up shader.
+
+		//RenderBatch::Shutdown();
 
 		//temp
 
