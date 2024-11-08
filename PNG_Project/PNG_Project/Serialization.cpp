@@ -176,6 +176,8 @@ namespace png {
 			component.AddMember("y", yValue, allocator);
 
 			entityObject.AddMember("Velocity Component", component, allocator);
+
+
 			return;
 		}
 		void deserializeComponentData(velocityComponentType& dataRef, rapidjson::Value& entityObject) {
@@ -200,19 +202,36 @@ namespace png {
 			return;
 		}
 
-		void serializeComponentData(const xformMatrixComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+		void serializeComponentData(const xformMatrixComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&){}
+		void deserializeComponentData(xformMatrixComponentType&, rapidjson::Value&){}
 
-		}
-		void deserializeComponentData(xformMatrixComponentType& dataRef, rapidjson::Value& entityObject) {
-
-		}
+		void serializeComponentData(const boxCollider2DComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) {}
+		void deserializeComponentData(boxCollider2DComponentType&, rapidjson::Value&) {}
 
 		void serializeComponentData(const textureComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
 
+			rapidjson::Value value;
+			value.SetString(rapidjson::StringRef(data.textureName.c_str(), data.textureName.size()));
+			component.AddMember("texture Name", value, allocator);
+
+			entityObject.AddMember("Texture Component", component, allocator);
 		}
 		void deserializeComponentData(textureComponentType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("Texture Component") || !entityObject["Texture Component"].IsObject()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& component = entityObject["Texture Component"];
 
+			if (!component.HasMember("texture Name") || !component["texture Name"].IsString()) {
+				std::cerr << "No member texture Name " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.textureName = component["texture Name"].GetString();
 		}
 	}
+
+
 
 }

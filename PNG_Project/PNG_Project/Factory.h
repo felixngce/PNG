@@ -99,6 +99,8 @@ namespace png {
 		}
 
 		void serializeAllEntity();
+		//Save a scenejson file from ImGui Menu
+		void saveFile(std::string fileName);
 		void deserializeAllEntity(std::string);
 
 		//Load all the template from json

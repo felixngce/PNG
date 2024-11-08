@@ -5,6 +5,7 @@
 #include <vector>
 #include <memory>
 #include <typeindex>
+#include "ImGui/imgui.h"
 
 
 // Forward declare GLFW
@@ -46,6 +47,7 @@ namespace InputEvents {
         double xoffset;
         double yoffset;
         MouseScrollEvent(double x, double y) : xoffset(x), yoffset(y) {}
+ 
     };
 
     class MouseMoveEvent : public Event {
@@ -82,9 +84,9 @@ public:
     static InputEvents::Dispatcher dispatcher;
     // Function to get the current mouse position
 
-    void getMousePosition(double& x, double& y);
+    static void getMousePosition(double& x, double& y);
     static bool spawning;
-
+    static void isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
 
 
 private:
@@ -102,3 +104,4 @@ void onMouseButtonPress(const InputEvents::Event& event);
 void onKeyPress(const InputEvents::Event& event);
 void onMouseMove(const InputEvents::Event& event);
 void onObjectSpawn(const InputEvents::Event& event);
+void onScroll(const InputEvents::Event& event);

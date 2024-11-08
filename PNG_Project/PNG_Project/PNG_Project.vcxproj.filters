@@ -52,7 +52,6 @@
     <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
       <Filter>Imgui</Filter>
     </ClCompile>
-    <ClCompile Include="GuiFile.cpp" />
     <ClCompile Include="Vector3D.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
@@ -68,6 +67,9 @@
     <ClCompile Include="NewInputHandlercpp.cpp" />
     <ClCompile Include="Font.cpp" />
     <ClCompile Include="RenderBatch.cpp" />
+    <ClCompile Include="GuiFile.cpp">
+      <Filter>Imgui</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">

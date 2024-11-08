@@ -39,12 +39,13 @@
 
 
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
-#define COUNT_TO_SWITCH_TO_INSTANCING 10
+#define COUNT_TO_SWITCH_TO_INSTANCING 100
 #include "stb_image.h"
 
 #include "ext/matrix_transform.hpp"
 #include "gtc/matrix_transform.hpp"
 #include "gtc/type_ptr.hpp"
+
 namespace png {
 
 	//Attach CHECK_GL_ERROR(func) to any OpenGL function to debug
@@ -67,6 +68,28 @@ namespace png {
 			checkOpenGLError(#stmt, __FILE__, __LINE__); \
 	} while (0)
 
+	void printMatrix(const glm::mat4& matrix) {
+		int rows = matrix.length();       // Number of columns (mat3: 3, mat4: 4)
+		int cols = matrix[0].length();    // Number of rows (mat3: 3, mat4: 4)
+
+		for (int row = 0; row < cols; ++row) {
+			for (int col = 0; col < rows; ++col) {
+				std::cout << matrix[col][row] << " ";
+			}
+			std::cout << std::endl;
+		}
+	}
+
+	void printGLMMatrix(const glm::mat4& matrix) {
+		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
+		for (int i = 0; i < 4; ++i) {
+			std::cout << "| ";
+			for (int j = 0; j < 4; ++j) {
+				std::cout << matrix[i][j] << " ";
+			}
+			std::cout << "|" << std::endl;
+		}
+	}
 
 	void renderingSystemType::init() {
 		//The system will only interact with entities that have at least the following components
@@ -109,6 +132,9 @@ namespace png {
 		glUseProgram(InstShader.id);
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(maxInstance));
 
+		// Register onKeyPress as a listener for KeyEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
+
 		//glGenTextures(1, &textureArray);
 		//glBindTexture(GL_TEXTURE_2D_ARRAY, textureArray);
 		//int texArrWidth = assetsManager.getAsset<textureType>("Tile_Aries_Fill").width;
@@ -117,8 +143,7 @@ namespace png {
 		//int layers = texMap.size();																			//No. of textures in the texArray
 		//int mipLevels = static_cast<int>(std::floor(std::log2(std::max(texArrWidth, texArrHeight))) + 1);
 		//glTexStorage3D(GL_TEXTURE_2D_ARRAY, mipLevels, GL_RGBA8, texArrWidth, texArrHeight, layers);
-		
-
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 
 	}
 
@@ -247,49 +272,120 @@ namespace png {
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
-	void printMatrix(const glm::mat4& matrix) {
-		int rows = matrix.length();       // Number of columns (mat3: 3, mat4: 4)
-		int cols = matrix[0].length();    // Number of rows (mat3: 3, mat4: 4)
 
-		for (int row = 0; row < cols; ++row) {
-			for (int col = 0; col < rows; ++col) {
-				std::cout << matrix[col][row] << " ";
-			}
-			std::cout << std::endl;
-		}
-	}
+	void renderingSystemType::createDebuggingLinesMesh() {
+		// Define vertex position and color attributes
 
-	void printGLMMatrix(const glm::mat4& matrix) {
-		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
-		for (int i = 0; i < 4; ++i) {
-			std::cout << "| ";
-			for (int j = 0; j < 4; ++j) {
-				std::cout << matrix[i][j] << " ";
-			}
-			std::cout << "|" << std::endl;
-		}
+		std::array<glm::vec2, 4>debugOuterPos{
+			//glm::vec2(-1.0f, 1.0f), glm::vec2(-0.5f, -1.0f),
+			//glm::vec2(1.0f, -1.0f), glm::vec2(1.0f,1.0f)
+			glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
+			glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
+		};
+		std::array<glm::vec3, 4> debugClr = {
+			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f),
+			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f)
+		};
+		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
+
+		debugSquareMesh.idxCount = 6;
+
+		/*glCreateBuffers(1, &debugSquareMesh.vbo);
+		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugInnerPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);*/
+
+		glCreateBuffers(1, &debugSquareMesh.vbo);
+		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugOuterPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
+
+		glNamedBufferSubData(debugSquareMesh.vbo, 0, debugOuterPos.size() * sizeof(glm::vec2), debugOuterPos.data());
+		glNamedBufferSubData(debugSquareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec3) * debugClr.size(), debugClr.data());
+
+
+		// encapsulate information about contents of VBO and VBO handle
+		// to another object called VAO
+		glCreateVertexArrays(1, &debugSquareMesh.vao);
+
+		// for vertex position array, we use vertex attribute index 8
+		// and vertex buffer binding point 3
+		glEnableVertexArrayAttrib(debugSquareMesh.vao, 8);
+		glVertexArrayVertexBuffer(debugSquareMesh.vao, 3, debugSquareMesh.vbo, 0, sizeof(glm::vec2));
+
+		glVertexArrayAttribFormat(debugSquareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(debugSquareMesh.vao, 8, 3);
+		// for vertex color array, we use vertex attribute index 9
+		// and vertex buffer binding point 4
+		glEnableVertexArrayAttrib(debugSquareMesh.vao, 9);
+		glVertexArrayVertexBuffer(debugSquareMesh.vao, 4, debugSquareMesh.vbo, sizeof(glm::vec2) * debugOuterPos.size(), sizeof(glm::vec3));
+		glVertexArrayAttribFormat(debugSquareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
+
+		glCreateBuffers(1, &debugSquareMesh.ebo);
+		glNamedBufferStorage(debugSquareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
+
+		glVertexArrayElementBuffer(debugSquareMesh.vao, debugSquareMesh.ebo);
+		glBindVertexArray(0);
+
+
+
+
+
+
+		//////////////////////////////////////////////////////////////////////////
+
+		//glCreateBuffers(1, &squareMesh.vbo);
+		//glNamedBufferStorage(squareMesh.vbo, (sizeof(glm::vec2) * pos.size()) + (sizeof(glm::vec2) * clr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
+
+
+		//glNamedBufferSubData(squareMesh.vbo, 0, pos.size() * sizeof(glm::vec2), pos.data());
+		//glNamedBufferSubData(squareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec2) * clr.size(), clr.data());
+
+
+		//// encapsulate information about contents of VBO and VBO handle
+		//// to another object called VAO
+		//glCreateVertexArrays(1, &squareMesh.vao);
+
+		//// for vertex position array, we use vertex attribute index 8
+		//// and vertex buffer binding point 3
+		//glEnableVertexArrayAttrib(squareMesh.vao, 8);
+		//glVertexArrayVertexBuffer(squareMesh.vao, 3, squareMesh.vbo, 0, sizeof(glm::vec2));
+
+		//glVertexArrayAttribFormat(squareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
+		//glVertexArrayAttribBinding(squareMesh.vao, 8, 3);
+		//// for vertex color array, we use vertex attribute index 9
+		//// and vertex buffer binding point 4
+		//glEnableVertexArrayAttrib(squareMesh.vao, 9);
+		//glVertexArrayVertexBuffer(squareMesh.vao, 4, squareMesh.vbo, sizeof(glm::vec2) * pos.size(), sizeof(glm::vec2));
+		//glVertexArrayAttribFormat(squareMesh.vao, 9, 2, GL_FLOAT, GL_FALSE, 0);
+		//glVertexArrayAttribBinding(squareMesh.vao, 9, 4);
+
+		//glCreateBuffers(1, &squareMesh.ebo);
+		//glNamedBufferStorage(squareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
+
+		//glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);
+		//glBindVertexArray(0);
 	}
 
 	static bool testRendering = false;
 	std::vector<renderingSystemType::xformObj> shaderDataArr{}; // Whole data 
 	std::vector<std::size_t> matchingEntities{};
+
+
+	
 	void renderingSystemType::update() {
 
 		// Necessary to switch context from main window to frame buffer
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
 
-
-		// Register onKeyPress as a listener for KeyEvent
-		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
-
 		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
 			spawn2500Entities();
+			//std::cout << "Now event is: " << std::to_string(InputHandler::spawning) << "\n";
 			InputHandler::spawning = false;
-			std::cout << "Now event is: " + std::to_string(InputHandler::spawning) + "\n";
+			
 		}
 		else {
+			//std::cout << "Now event is: " << InputHandler::spawning << "\n";
 			InputHandler::spawning = false;
+
 		}
 
 
@@ -311,34 +407,34 @@ namespace png {
 			shaderDataArr.clear();
 			for (std::size_t i{}; i < matchingEntities.size(); ++i) {
 				size_t index = matchingEntities[i];
-					xformObj objData;
-					xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
-					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
-					colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
-					xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
-					//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
+				xformObj objData;
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
+				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
+				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
+				//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
 
-					//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
+				//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
 
-					glm::mat4 glmXformData{};
-					Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
-					//printMatrix(glmXformData);
-					objData.transform = glm::transpose(glmXformData);
+				glm::mat4 glmXformData{};
+				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+				//printMatrix(glmXformData);
+				objData.transform = glm::transpose(glmXformData);
 
-					std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
-					positionData += ", " + std::to_string(posData.pos.y);
-					positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
-					positionData += " Rotation: " + std::to_string(xformData.rotation);
-					pngDebug::output(positionData, true);
+				std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
+				positionData += ", " + std::to_string(posData.pos.y);
+				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
+				positionData += " Rotation: " + std::to_string(xformData.rotation);
+				pngDebug::output(positionData, true);
 
-					objData.color = glm::vec4(colorData.r, colorData.g, colorData.b, 1.0f);
+				objData.color = glm::vec4(colorData.r, colorData.g, colorData.b, 1.0f);
 
-					//objData.textureID = texture.id;
+				//objData.textureID = texture.id;
 
-					shaderDataArr.push_back(objData);
+				shaderDataArr.push_back(objData);
+					
 			}
-		}
-		
+		}		
 		if (entityCount > 0) {
 			// Update the buffer data for adding / removing entities
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
@@ -396,19 +492,7 @@ namespace png {
 
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(entityCount));
 		glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
-		if (engineType::isDebug()) {
-			//Draw debug lines
-			glBindVertexArray(debugSquareMesh.vao);
-			//componentFactory.
-			if (entityCount > 1) {
-				glDrawElementsInstanced(GL_LINE_LOOP, static_cast<GLsizei>(debugSquareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLsizei>(entityCount));
 
-			}
-			else {
-				glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-
-			}
-		}
 		//Draw squareMesh
 		glBindVertexArray(squareMesh.vao);
 		//Use instancing if entityCount is high enough
@@ -429,7 +513,11 @@ namespace png {
 		//Use standard glDrawElements if entityCount is low enough
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
 			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
+			// Configure OpenGL states for line rendering
 
+			//glLineWidth(2.0f);            // Set a visible line width
+			glDisable(GL_CULL_FACE);      // Disable face culling to ensure lines are visible
+			glEnable(GL_DEPTH_TEST);       // Enable depth testing if not already enabled
 			glUseProgram(basicShader.id);  // Activate the shader program before rendering
 
 			glBindVertexArray(squareMesh.vao);
@@ -438,10 +526,13 @@ namespace png {
 			GLint projLocation = glGetUniformLocation(basicShader.id, "projection");
 			GLint modelLocation = glGetUniformLocation(basicShader.id, "model");
 			GLint textureLocation = glGetUniformLocation(basicShader.id, "instTex");
-
 			glUniform1i(textureLocation, 0); // Texture unit 0
-
 			glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
+
+			shaderType& basicColored = assetsManager.getAsset<shaderType>("Basic_Colored"); //For debug solo draw calls
+			GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");
+			GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
+
 
 			for (size_t i = 0; i < matchingEntities.size(); i++) {
 
@@ -465,13 +556,40 @@ namespace png {
 				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
 				positionData += " Rotation: " + std::to_string(xformData.rotation);
 				pngDebug::output(positionData, true);
+
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
 
 				glActiveTexture(GL_TEXTURE0);
 				
 				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
 
+
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+
+				while ((err = glGetError()) != GL_NO_ERROR) {
+					//std::cerr << "OpenGL error: " << err << std::endl;
+					pngDebug::output("OpenGL error afterwards");
+
+				}
+
+				if (engineType::isDebug()) {
+					//Draw debug lines
+
+					glUseProgram(basicColored.id);  // Activate the shader program before rendering
+
+					glBindVertexArray(debugSquareMesh.vao);
+
+					glUniformMatrix4fv(modelColoredLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
+					glUniformMatrix4fv(projColoredLocation, 1, GL_FALSE, glm::value_ptr(projection));
+
+
+
+					glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+
+					glUseProgram(basicShader.id);
+					glBindVertexArray(squareMesh.vao);
+					
+				}
 
 			}
 			while ((err = glGetError()) != GL_NO_ERROR) {
@@ -483,6 +601,7 @@ namespace png {
 			glBindVertexArray(0);
 			glBindTexture(GL_TEXTURE_2D, 0);
 		}
+
 		// Sends game frame to imgui to render as texture
 		engineType::setTextureID(frameBufferTexture);
 
@@ -544,80 +663,8 @@ namespace png {
 
 	
 
-	void renderingSystemType::createDebuggingLinesMesh() {
-		// Define vertex position and color attributes
 
-		std::array<glm::vec2, 4>debugOuterPos{
-			glm::vec2(0.51f, -0.51f), glm::vec2(0.51f, 0.51f),
-			glm::vec2(-0.51f, 0.51f), glm::vec2(-0.51f, -0.51f)
-		};
-
-		std::array<glm::vec3, 4> debugClr = {
-			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f),
-			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f)
-		};
-		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
-
-		debugSquareMesh.idxCount = 6;
-
-		/*glCreateBuffers(1, &debugSquareMesh.vbo);
-		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugInnerPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);*/
-
-		glCreateBuffers(1, &debugSquareMesh.vbo);
-		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugOuterPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
-
-		glNamedBufferSubData(debugSquareMesh.vbo, 0, debugOuterPos.size() * sizeof(glm::vec2), debugOuterPos.data());
-		glNamedBufferSubData(debugSquareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec3) * debugClr.size(), debugClr.data());
-
-
-		// encapsulate information about contents of VBO and VBO handle
-		// to another object called VAO
-		glCreateVertexArrays(1, &debugSquareMesh.vao);
-
-		// for vertex position array, we use vertex attribute index 8
-		// and vertex buffer binding point 3
-		glEnableVertexArrayAttrib(debugSquareMesh.vao, 8);
-		glVertexArrayVertexBuffer(debugSquareMesh.vao, 3, debugSquareMesh.vbo, 0, sizeof(glm::vec2));
-
-		glVertexArrayAttribFormat(debugSquareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(debugSquareMesh.vao, 8, 3);
-		// for vertex color array, we use vertex attribute index 9
-		// and vertex buffer binding point 4
-		glEnableVertexArrayAttrib(debugSquareMesh.vao, 9);
-		glVertexArrayVertexBuffer(debugSquareMesh.vao, 4, debugSquareMesh.vbo, sizeof(glm::vec2) * debugOuterPos.size(), sizeof(glm::vec3));
-		glVertexArrayAttribFormat(debugSquareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
-
-		glCreateBuffers(1, &debugSquareMesh.ebo);
-		glNamedBufferStorage(debugSquareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
-
-		glVertexArrayElementBuffer(debugSquareMesh.vao, debugSquareMesh.ebo);
-		glBindVertexArray(0);
-
-	}
-	void checkShaderCompilationn(GLuint shader) {
-		GLint success;
-		glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-		if (!success) {
-			char infoLog[512];
-			glGetShaderInfoLog(shader, 512, nullptr, infoLog);
-			//std::cerr << "ERROR: Shader Compilation Failed\n" << infoLog << std::endl;
-			pngDebug::output("ERROR: Shader Compilation Failed");
-
-		}
-	}
-
-	void checkProgramLinkingg(GLuint program) {
-		GLint success;
-		glGetProgramiv(program, GL_LINK_STATUS, &success);
-		if (!success) {
-			char infoLog[512];
-			glGetProgramInfoLog(program, 512, nullptr, infoLog);
-			//std::cerr << "ERROR: Program Linking Failed\n" << infoLog << std::endl;
-			pngDebug::output("ERROR: Program Linking Failed");
-
-		}
-	}	
+	
 	void renderingSystemType::setupShader() {
 
 		
@@ -639,30 +686,51 @@ namespace png {
 				//Randomly generate pos for square	
 				// 
 
-				float posX = getRandomFloat(-1.5f, 1.5f);
-				float posY = getRandomFloat(-1.f, 1.f);
+				//float posX = getRandomFloat(-0.95f,0.95f);
+				//float posY = getRandomFloat(-0.95f, 0.95f);
+
+				float posX = getRandomFloat(-GLHelper::width / 2.f, GLHelper::width / 2.f);
+				float posY = getRandomFloat(-GLHelper::height / 2.f, GLHelper::height / 2.f);
+
 
 				float r = getRandomFloat(0.0f, 1.0f);
 				float g = getRandomFloat(0.0f, 1.0f);
 				float b = getRandomFloat(0.0f, 1.0f);
+
 				Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
 				positionComponentType pos{ posVec };
 				componentFactory.setComponent<positionComponentType>(sqrEntityId, pos);
+
 				//Color component
 				colorComponentType color{ r, g, b, 1.0f };
 				componentFactory.setComponent<colorComponentType>(sqrEntityId, color);
 
-				//velocityComponentType velocity{ Vec2{0.0f, 0.0f} };
+				//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
 				//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
+				//float scalex = getRandomFloat(0.1f, 0.5f);
+				//float scaley = getRandomFloat(0.1f, 0.5f);
+
+
+				float scalex = getRandomFloat(0.5f, 2.f);
+				float scaley = getRandomFloat(0.5f, 2.f);
+
+
 				//xform component
-				float scalex = getRandomFloat(0.1f, 0.5f);
-				float scaley = getRandomFloat(0.1f, 0.5f);
-				float rotation = getRandomFloat(0.0f, 2 * M_PI_2D);
 				Vector2DType scaleVec{ scalex, scaley };
-				//float rotation = 0.0f;
+				float rotation = 0.0f;
 				xformComponentType xform{ scaleVec,rotation };
 				componentFactory.setComponent<xformComponentType>(sqrEntityId, xform);
+
+				xformMatrixComponentType xformMatrix{};
+				componentFactory.setComponent<xformMatrixComponentType>(sqrEntityId, xformMatrix);
+
+				textureComponentType texture{};
+				texture.textureName = "Tile_Cracked_Star_Fill";
+				componentFactory.setComponent<textureComponentType>(sqrEntityId, texture);
+
+				boxCollider2DComponentType boxCollider{};
+				componentFactory.setComponent<boxCollider2DComponentType>(sqrEntityId, boxCollider);
 			}
 			entitiesSpawned = true;
 		}
@@ -679,6 +747,8 @@ namespace png {
 	}
 
 	void renderingSystemType::terminate() {
+
+		RenderBatch::Shutdown();
 		//Terminate the rendering system
 				// Clean up shader.
 

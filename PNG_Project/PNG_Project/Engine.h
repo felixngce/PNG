@@ -36,6 +36,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Assets.h"
 #include "Events.h"
 #include "SystemManager.h"
+#include "GuiFile.h"
 
 
 
@@ -53,7 +54,8 @@ namespace png {
 
 	public:
 		
-		engineType() : running{}, window{}, componentFactory{}, systemManager{componentFactory, assetsManager}, eventManager{componentFactory} {}
+		engineType() : running{}, window{}, componentFactory{}, systemManager{componentFactory, assetsManager}, eventManager{componentFactory},
+			phySystemInstance{ componentFactory } {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -67,6 +69,10 @@ namespace png {
 		static bool isBackgroundSet() { return setBackground; }
 		static bool isDebug() { return setDrawDebug; }
 		static void setTextureID(GLuint textureID) { gameTextureID = textureID; }
+		static ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail();}
+		static ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }
+		static ImVec2 windowPos;
+		static ImVec2 windowSize;
 		
 
 	private:
@@ -76,7 +82,7 @@ namespace png {
 		static bool setDrawDebug;
 		//Temporary
 		static GLuint gameTextureID;
-
+		physicsSystem phySystemInstance;
 		GLHelper* window;
 		factoryType componentFactory;
 		//HUDSystem levelEditor;

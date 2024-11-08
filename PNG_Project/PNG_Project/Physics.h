@@ -67,7 +67,7 @@ namespace png {
 	public:
 		physicsSystem(factoryType& factoryRf);
 
-		void update(std::vector<entityType> gameObjs);
+		void update();
 	private:
 		factoryType& componentFactory;
 
@@ -150,3 +150,5 @@ namespace png {
 	/**************************************************************************/
 	void SnapToNearestCell(Vector2DType& blueSquarePos);
 }
+
+
