@@ -231,7 +231,6 @@ void onScroll(const InputEvents::Event& event) {
     debug.addOutput(scrollOutput);
     }
 
-}
 void audioKeyPress(const InputEvents::Event& event) {
 
     const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
