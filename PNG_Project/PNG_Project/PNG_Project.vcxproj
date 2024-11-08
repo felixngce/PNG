@@ -120,7 +120,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClCompile Include="Maths.cpp" />
     <ClCompile Include="Matrix3x3.cpp" />
     <ClCompile Include="Matrix4x4.cpp" />
-    <ClCompile Include="NewInputHandlercpp.cpp" />
+    <ClCompile Include="NewInputHandler.cpp" />
     <ClCompile Include="Physics.cpp" />
     <ClCompile Include="Factory.cpp" />
     <ClCompile Include="RenderBatch.cpp" />
