@@ -1,3 +1,82 @@
 {
-    "entities list": []
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 0.4872739613056183,
+                "g": 0.5569972395896912,
+                "b": 0.8604418635368347,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 105.8565673828125,
+                "y": -200.87359619140625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 3.9100000858306885,
+                    "y": 3.880000114440918
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 3
+            },
+            "Color Component": {
+                "r": 0.7059842348098755,
+                "g": 0.424658864736557,
+                "b": 0.5776830315589905,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 692.593505859375,
+                "y": 288.00531005859375
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 4
+            },
+            "Color Component": {
+                "r": 0.8603340983390808,
+                "g": 0.5403197407722473,
+                "b": 0.3440222144126892,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -490.70501708984375,
+                "y": -480.6847839355469
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            }
+        }
+    ]
 }

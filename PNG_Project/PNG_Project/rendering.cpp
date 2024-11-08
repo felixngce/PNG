@@ -510,7 +510,8 @@ namespace png {
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
 			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
 			// Configure OpenGL states for line rendering
-			glLineWidth(2.0f);            // Set a visible line width
+
+			//glLineWidth(2.0f);            // Set a visible line width
 			glDisable(GL_CULL_FACE);      // Disable face culling to ensure lines are visible
 			glEnable(GL_DEPTH_TEST);       // Enable depth testing if not already enabled
 			glUseProgram(basicShader.id);  // Activate the shader program before rendering
@@ -551,13 +552,21 @@ namespace png {
 				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
 				positionData += " Rotation: " + std::to_string(xformData.rotation);
 				pngDebug::output(positionData, true);
+
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
 
 				glActiveTexture(GL_TEXTURE0);
 				
 				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
 
+
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+
+				while ((err = glGetError()) != GL_NO_ERROR) {
+					//std::cerr << "OpenGL error: " << err << std::endl;
+					pngDebug::output("OpenGL error afterwards");
+
+				}
 
 				if (engineType::isDebug()) {
 					//Draw debug lines
@@ -572,6 +581,7 @@ namespace png {
 
 
 					glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+
 					glUseProgram(basicShader.id);
 					glBindVertexArray(squareMesh.vao);
 					

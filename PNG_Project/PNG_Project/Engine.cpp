@@ -552,7 +552,7 @@ namespace png {
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
 
-		phySystemInstance.update();
+		//phySystemInstance.update();
 
 		systemManager.update();
 
