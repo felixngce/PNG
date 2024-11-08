@@ -466,7 +466,7 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		
 		//temp
-		textureType& texture = assetsManager.getAsset<textureType>("Tile_Cracked_Star_Fill");
+		textureType& texture = assetsManager.getAsset<textureType>("WorldMap");
 		glBindTextureUnit(1, texture.id); // whenever u load a texture, you slot the texture.id into a texture unit slot ( ranges from 0 - 31)
 		GLenum err;
 		// Render the fullscreen quad
