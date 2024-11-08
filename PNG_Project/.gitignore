@@ -361,3 +361,22 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Fmod
+!Extern/
+!Extern/FMOD_API/
+!Extern/FMOD_API/core/
+!Extern/FMOD_API/fsbank/
+!Extern/FMOD_API/studio/
+
+!Extern/FMOD_API/core/lib/
+!Extern/FMOD_API/core/lib/x64/
+!Extern/FMOD_API/core/lib/x64/**
+
+!Extern/FMOD_API/fsbank/lib/
+!Extern/FMOD_API/fsbank/lib/x64/
+!Extern/FMOD_API/fsbank/lib/x64/**
+
+!Extern/FMOD_API/studio/lib/
+!Extern/FMOD_API/studio/lib/x64/
+!Extern/FMOD_API/studio/lib/x64/**
