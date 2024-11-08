@@ -1,11 +1,21 @@
-// audio.h
-
 #pragma once
 
-// system manager add init terminate update
-// refer system.h there
+/*!************************************************************************
+\file   Audio.h
+\author Yu XiaoTing, xiaoting.yu, 2301512
+\para xiaoting.yu@digipen.edu
+\date   01/11/2024
 
-// refer to redering for implementation
+\brief
+This file declares the audio.
+it contains initialisation of audio, loading of audio files,
+playing of audio files, changing the volume, as well as
+terminating the files loaded.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+**************************************************************************/
 
 #ifndef _AUDIO_H_
 #define _AUDIO_H_
@@ -21,10 +31,7 @@
 
 namespace png {
 
-	/*struct vector3 {
-		float x, y, z;
-	};*/
-
+	
 	struct vector3 {
 		float x, y, z;
 
@@ -70,8 +77,6 @@ namespace png {
 		static int playSound(const std::string& strSoundName, const vector3& vPos = { 0, 0, 0 }, float fVolumedB = 0.0f);
 		static void playEvent(const std::string& strEventName);
 		//void playsound(FMOD::Sound* sound)
-		//static void soundKeyPress(const InputEvents::Event& event);
-		//static void processKeyEvents(const InputEvents::Event& event);
 		static void stopChannel(int nChannelId);
 		static void stopEvent(const std::string& strEventName, bool bImmediate = false);
 		static void setChannel3dPosition(int nChannelId, const vector3& vPosition);

@@ -1,9 +1,20 @@
-// audio.cpp
+/*!************************************************************************
+\file   Audio.cpp
+\author Yu XiaoTing, xiaoting.yu, 2301512
+\para xiaoting.yu@digipen.edu
+\date   01/11/2024
 
+\brief
+This file defines the audio.
+it contains initialisation of audio, loading of audio files,
+playing of audio files, changing the volume, as well as 
+terminating the files loaded.
 
-// xiaoting TODO
-// audio
-// make it work alr then add inside system manager
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+**************************************************************************/
+
 #include "Audio.h"
 #include "fmod.hpp"
 #include "fmod_studio.hpp"
@@ -23,7 +34,6 @@ namespace png {
     FMOD::System* pSystem = nullptr;
     std::map<std::string, FMOD::Sound*> sounds;
 
-
     // constructor initialise whats in fmod system to allow the playing of sound
     implementation::implementation() : mpStudioSystem(nullptr), mpSystem(nullptr), mnNextChannelId(0) {
         // error check for if fmod calls are successful
@@ -32,8 +42,6 @@ namespace png {
         audioEngine::errorCheck(mpStudioSystem->initialize(32, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, nullptr));
         audioEngine::errorCheck(FMOD::System_Create(&mpSystem));
         audioEngine::errorCheck(mpSystem->init(32, FMOD_INIT_NORMAL, nullptr));
-
-
     }
 
     // destructor fmod to unload fmod system
@@ -41,9 +49,6 @@ namespace png {
         audioEngine::errorCheck(mpStudioSystem->unloadAll());
         audioEngine::errorCheck(mpStudioSystem->release());
     }
-
-    /*FMOD::System* pSystem = nullptr;
-    FMOD::Sound* pSound1 = nullptr;*/
 
 
     /*
@@ -75,18 +80,9 @@ namespace png {
     implementation* sgpImplementation = nullptr;
 
 
-
-
-
-
-
-
-
-
     // initialise audio engine and fmod system
     void audioEngine::init() {
-        //FMOD::Debug_Initialize(FMOD_DEBUG_LEVEL_ALL);
-
+      
         sgpImplementation = new implementation;
 
         FMOD_RESULT result;
@@ -103,10 +99,10 @@ namespace png {
             exit(-1);
         }
 
-
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
+        // music loading
         loadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/FMOD_LOOP_NORMAL, /*Streaming=*/false);
-
+        // sfx loading
         loadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_1.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
         loadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_2.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
         loadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_3.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
@@ -130,7 +126,7 @@ namespace png {
         if (sgpImplementation) {
             sgpImplementation->update();
 
-            //std::cout << "audio is updating" << std::endl;
+            std::cout << "audio is updating" << std::endl;
             vector3 soundPosition(10.0f, 5.0f, 0.0f); // Set the position in 3D space
             float volume = -10.0f;
             FMOD::Channel* mainChannel = nullptr;
@@ -213,24 +209,6 @@ namespace png {
                 InputHandler::audio7 = false;
 
             }
-
-            //for (size_t i = 0; i < sgpImplementation->mSounds.size(); i++) {
-            //    FMOD::Channel* pChannel = nullptr;
-            //    FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
-            //        sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav)"],
-            //        nullptr,
-            //        false,
-            //        &mainChannel);
-            //}
-
-
-
-            //if (!audioEngine::playSound("../Extern/Assets/Mini-Level-Starting-Breath_1.wav", soundPosition, volume)) {
-            //    std::cerr << "failed to play sound " << std::endl;
-            //    exit(-1);
-            //}
-
-            
         }
 
     }
@@ -240,7 +218,7 @@ namespace png {
     {
         // check if audio is loaded already
         if (sgpImplementation->mSounds.find(strSoundName) != sgpImplementation->mSounds.end()) {
-            std::cout << "loadsound says my sound loaded";
+            std::cout << " my sound loaded";
             return true; // sound loaded
         }
 
@@ -271,13 +249,8 @@ namespace png {
         std::cout << "Sound loaded successfully: " << strSoundName << std::endl;
         return true;
 
-        //pSystem->createSound("../Extern/Assets/Mini-Level-Starting-Breath_1.wav", FMOD_DEFAULT, nullptr, &pSound1);
-
-
+        
     }
-
-
-
 
     // unload sound
     void audioEngine::unloadSound(const std::string& strSoundName)
@@ -288,6 +261,7 @@ namespace png {
 
         audioEngine::errorCheck(it->second->release());
         sgpImplementation->mSounds.erase(it);
+        std::cout << "call unloaded";
     }
 
     // playsound
@@ -318,6 +292,7 @@ namespace png {
             if (it == sgpImplementation->mSounds.end())
             {
                 return nChannelId; // sound not found
+                std::cout << "sound not found";
             }
         }
 
@@ -460,18 +435,12 @@ namespace png {
     // Stops channels and clears the channel map
     void audioEngine::stopChannel(int nChannelId) {
         auto it = sgpImplementation->mChannels.find(nChannelId);
-        /*if (it == sgpImplementation->mChannels.end())
-            return;
-
-        audioEngine::errorCheck(it->second->stop());
-        sgpImplementation->mChannels.erase(it);*/
+        
         if (it != sgpImplementation->mChannels.end()) {
             audioEngine::errorCheck(it->second->stop());
             sgpImplementation->mChannels.erase(it);
         }
     }
-
-
 
     // convert from linear volume to dBs
     // Maps a vector3 to an FMOD_VECTOR for 3D spatial positioning
@@ -520,6 +489,7 @@ namespace png {
         delete sgpImplementation;
         sgpImplementation = nullptr;
 
+        std::cout << "audio is terminated";
 
     }
     
