@@ -60,7 +60,9 @@ namespace png {
 
 		static void DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index);
 		static void DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index,
-				float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3);
+							float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3);
+		static void DrawString(const std::string& text, const glm::vec2& startPosition, const glm::vec2& size, const glm::vec4& color, int tex_index);
+
 		static const Stats& GetStats();
 		static void ResetStats();
 	};

@@ -348,11 +348,10 @@ namespace png {
 		//================ BATCH RENDERING ================//
 		RenderBatch::BeginBatch(); 
 
-		Character letterA = FontRenderer::CharMapList[0]['A'];
+		//Character letterA = FontRenderer::CharMapList[0]['G'];
 
-		RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(2.f, 2.f), glm::vec4(0.f, 1.f, 1.f, 1.f), 27.f,
-			letterA.TexCoordX1, letterA.TexCoordY2, letterA.TexCoordX2, letterA.TexCoordY2, letterA.TexCoordX1, letterA.TexCoordY1
-		,letterA.TexCoordX2, letterA.TexCoordY1);
+
+		RenderBatch::DrawString("SMOKEBREAK", glm::vec2(-0.9f, 0.8f), glm::vec2(0.1, 0.2), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
 
 
 		//RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);
