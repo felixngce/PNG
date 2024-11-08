@@ -1,16 +1,3 @@
-/*
-TODO
-create more component for force, velocity and force
-apply force
-adding more component meaning adding parameters
-
-
-// for force
-
-
-*/
-
-
 /*!************************************************************************
 \file   Physics.cpp
 \author Yu XiaoTing, xiaoting.yu, 2301512
@@ -257,16 +244,17 @@ namespace png {
 
 		// plant 4 images that looks like a grid
 
-		
+		/*
+		TODO
+		create more component for force, velocity and force
+		apply force
+		adding more component meaning adding parameters
 
 
+		// for force
 
 
-		// force
-		// point to current entity
-		/*if (itemSelected) {
-			std::cout << "its selected!!";
-		}*/
+		*/
 
 		
 
