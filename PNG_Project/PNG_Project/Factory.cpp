@@ -43,7 +43,7 @@ namespace png {
 	}
 
 	void factoryType::terminate() {
-		serializeAllEntity();
+		//serializeAllEntity();
 	}
 
 	void factoryType::processEvent(baseEventType event) {
@@ -135,7 +135,7 @@ namespace png {
 
 
 	std::size_t factoryType::getMaxEntity() {
-		return entityManager.getEntityCount();
+		return entityManager.getMaxEntity();
 	}
 
 	const signatureType& factoryType::getSignature(entityType entityID) {
@@ -233,8 +233,7 @@ namespace png {
 			deserializeEntity(document);
 			});*/
 		for (const std::filesystem::directory_entry& file : std::filesystem::directory_iterator("../Extern/Assets/Prefab")) {
-			std::string prefabFileName = file.path().filename().string();
-			prefabFileName = "./" + prefabFileName;
+			std::string prefabFileName = file.path().string();
 			fileManagerType::getInstance().readJSON(prefabFileName, document);
 			deserializeEntity(document);
 		}

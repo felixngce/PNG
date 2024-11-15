@@ -78,6 +78,8 @@ namespace png {
 	static double totalDeltaTime = 0;
 	static double FPS = 0;
 	static double totalElapsed = 0;
+	static std::vector<std::size_t> entitiesArr{};
+	static std::vector<prefabIDType> prefabArr{};
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
 
@@ -221,9 +223,6 @@ namespace png {
 		// 	eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
 		// }
 		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
-		
-		std::vector<std::size_t> entitiesArr{};
-		std::vector<prefabIDType> prefabArr{};
 
 		//System gets each entity's data based on matching signature
 		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < componentFactory.getMaxEntity(); ++i) {
@@ -239,7 +238,7 @@ namespace png {
 			//	prefabArr.emplace_back(i);
 			//}
 		
-			if (entityCount == componentFactory.getEntityCount() - componentFactory.getPrefabCount() && prefabCount == componentFactory.getPrefabCount()) {
+			if (entityCount == componentFactory.getEntityCount()) {
 				break;
 			}
 		}

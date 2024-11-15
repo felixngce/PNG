@@ -3,52 +3,21 @@
         {
             "entity": {
                 "signature": "00000000000000000000000011101110",
-                "id": 0
-            },
-            "Color Component": {
-                "r": 0.4414893388748169,
-                "g": 0.34872087836265564,
-                "b": 0.30998188257217407,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -492.1421203613281,
-                "y": -220.754150390625
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 6.059999942779541,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 0.7390244007110596,
-                "Height": 0.20408163964748383
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000011101110",
                 "id": 1
             },
             "Color Component": {
-                "r": 0.11897826939821243,
-                "g": 0.4675731658935547,
-                "b": 0.9712678790092468,
+                "r": 0.5698422193527222,
+                "g": 0.07844211906194687,
+                "b": 0.9691411256790161,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 551.5010986328125,
-                "y": -364.8174133300781
+                "x": -616.011474609375,
+                "y": -40.505706787109375
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 3.809999942779541,
+                    "x": 1.0,
                     "y": 1.0
                 },
                 "Rotation": 0.0
@@ -58,7 +27,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 0.46463415026664734,
+                "Width": 0.12195122241973877,
                 "Height": 0.20408163964748383
             }
         },
@@ -68,245 +37,28 @@
                 "id": 2
             },
             "Color Component": {
-                "r": 0.905713677406311,
-                "g": 0.9347118139266968,
-                "b": 0.28752201795578003,
+                "r": 0.03865943104028702,
+                "g": 0.9384423494338989,
+                "b": 0.002046793233603239,
                 "a": 1.0
             },
             "Position Component": {
-                "x": -400.0,
-                "y": 109.08999633789063
+                "x": 211.5045166015625,
+                "y": 147.59515380859375
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 6.400000095367432,
-                    "y": 4.039999961853027
+                    "x": 6.619999885559082,
+                    "y": 1.0
                 },
-                "Rotation": -5.869999885559082
+                "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Libra_Logo"
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 0.7804878354072571,
-                "Height": 0.8244898319244385
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000011101110",
-                "id": 3
-            },
-            "Color Component": {
-                "r": 0.3460986614227295,
-                "g": 0.023498287424445152,
-                "b": 0.42341962456703186,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 611.4525146484375,
-                "y": 169.94329833984375
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 6.400000095367432,
-                    "y": 1.0
-                },
-                "Rotation": -3.859999895095825
-            },
-            "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 0.7804878354072571,
-                "Height": 0.20408163964748383
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000011101110",
-                "id": 4
-            },
-            "Color Component": {
-                "r": 0.26635897159576416,
-                "g": 0.851268470287323,
-                "b": 0.9291059374809265,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 488.2344970703125,
-                "y": -163.1446533203125
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 5.159999847412109,
-                    "y": 1.0
-                },
-                "Rotation": -6.059999942779541
-            },
-            "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 0.6292682886123657,
-                "Height": 0.20408163964748383
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000011101110",
-                "id": 5
-            },
-            "Color Component": {
-                "r": 0.26918503642082214,
-                "g": 0.24143986403942108,
-                "b": 0.8623068332672119,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -760.624755859375,
-                "y": 144.70184326171875
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": -8.819999694824219
-            },
-            "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 0.12195122241973877,
-                "Height": 0.20408163964748383
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000011101110",
-                "id": 6
-            },
-            "Color Component": {
-                "r": 0.007344682700932026,
-                "g": 0.2405269891023636,
-                "b": 0.37347412109375,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -493.2230529785156,
-                "y": -331.0105285644531
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 2.4600000381469727,
-                    "y": 1.0
-                },
-                "Rotation": -0.3700000047683716
-            },
-            "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 0.30000001192092896,
-                "Height": 0.20408163964748383
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000011101110",
-                "id": 7
-            },
-            "Color Component": {
-                "r": 0.9310528635978699,
-                "g": 0.10116402059793472,
-                "b": 0.27180081605911255,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -184.75384521484375,
-                "y": -345.4874267578125
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": -9.0
-            },
-            "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 0.12195122241973877,
-                "Height": 0.20408163964748383
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000011101110",
-                "id": 8
-            },
-            "Color Component": {
-                "r": 0.7421063780784607,
-                "g": 0.6301943063735962,
-                "b": 0.7850924730300903,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 134.22216796875,
-                "y": 57.77679443359375
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": -0.18000000715255737
-            },
-            "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 0.12195122241973877,
-                "Height": 0.20408163964748383
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000011101110",
-                "id": 9
-            },
-            "Color Component": {
-                "r": 0.1807417869567871,
-                "g": 0.8328174352645874,
-                "b": 0.7912586331367493,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -364.94036865234375,
-                "y": -320.3765869140625
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 4.940000057220459,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 0.6024390459060669,
+                "Width": 0.8073170781135559,
                 "Height": 0.20408163964748383
             }
         }
