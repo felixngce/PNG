@@ -99,6 +99,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClCompile Include="..\Extern\glad\src\glad.c" />
     <ClCompile Include="Assets.cpp" />
     <ClCompile Include="Audio.cpp" />
+    <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Debug.cpp" />
     <ClCompile Include="Events.cpp" />
     <ClCompile Include="Font.cpp" />
@@ -137,6 +138,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
   <ItemGroup>
     <ClInclude Include="Assets.h" />
     <ClInclude Include="Audio.h" />
+    <ClInclude Include="Camera.h" />
     <ClInclude Include="Debug.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="Engine.h" />
