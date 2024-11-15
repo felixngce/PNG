@@ -1,23 +1,31 @@
 {
     "prefab": {
-        "signature": "00000000000000000000000000101110",
-        "name": "Prefab3"
+        "signature": "00000000000000000000000011101110",
+        "name": "prefab1"
     },
     "Color Component": {
-        "r": 255.0,
-        "g": 0.0,
-        "b": 0.0,
-        "a": 0.5
+        "r": 0.4414893388748169,
+        "g": 0.34872087836265564,
+        "b": 0.30998188257217407,
+        "a": 1.0
     },
     "Position Component": {
-        "x": -510.80908203125,
-        "y": -364.16259765625
+        "x": -492.1421203613281,
+        "y": -220.754150390625
     },
     "Transform Matrix": {
         "Scale": {
-            "x": 0.20000000298023224,
-            "y": 0.5
+            "x": 6.059999942779541,
+            "y": 1.0
         },
         "Rotation": 0.0
+    },
+    "Texture Component": {
+        "texture Name": "Tile_Cracked_Star_Fill"
+    },
+    "Box Collider Component": {
+        "isGrid": false,
+        "Width": 0.7390244007110596,
+        "Height": 0.20408163964748383
     }
 }

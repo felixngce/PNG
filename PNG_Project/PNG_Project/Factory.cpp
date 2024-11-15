@@ -20,7 +20,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <memory>
 
 #include "File.h"
-
 #include "Maths.h"
 #include "Window.h"
 #include "Matrix3x3.h"
@@ -121,9 +120,9 @@ namespace png {
 		return;
 	}
 
-	entityStatus factoryType::getEntityStatus(entityType entityID) {
+	bool factoryType::entityIsActive(entityType entityID) {
 		//if (entityManager.isEntity)
-		return entityManager.getEntityStatus(entityID);
+		return entityManager.getEntityStatus(entityID) == entityStatus::kIsActive;
 	}
 
 	std::size_t factoryType::getEntityCount() {
@@ -215,11 +214,27 @@ namespace png {
 	}
 
 	void factoryType::loadPrefab() {
-		std::string prefabList = fileManagerType::getInstance().readFile("./PrefabList.txt");
+		/*std::string prefabList = fileManagerType::getInstance().readFile("./PrefabList.txt");
 		std::istringstream ss{ prefabList };
 		std::string prefabFileName{};
 		rapidjson::Document document;
 		while (std::getline(ss, prefabFileName)){
+			fileManagerType::getInstance().readJSON(prefabFileName, document);
+			deserializeEntity(document);
+		}*/
+
+		
+		rapidjson::Document document;
+		/*fileManagerType& fileManagerRf = fileManagerType::getInstance();
+		fileManagerRf.forEachFileInDirectory("../Extern/Assets/Prefab", [&document, this, &fileManagerRf](const std::filesystem::directory_entry& file) {
+			std::string prefabFileName = file.path().filename().string();
+			prefabFileName = "./" + prefabFileName;
+			fileManagerRf.readJSON(prefabFileName, document);
+			deserializeEntity(document);
+			});*/
+		for (const std::filesystem::directory_entry& file : std::filesystem::directory_iterator("../Extern/Assets/Prefab")) {
+			std::string prefabFileName = file.path().filename().string();
+			prefabFileName = "./" + prefabFileName;
 			fileManagerType::getInstance().readJSON(prefabFileName, document);
 			deserializeEntity(document);
 		}
@@ -228,43 +243,9 @@ namespace png {
 
 	void factoryType::savePrefab() {
 		std::string fullPrefabList{};
-
-		//std::size_t currentPrefabCount{};
-		//for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
-		//	if (currentPrefabCount == entityManager.getPrefabCount()) {
-		//		break;
-		//	}
-		//	if (entityManager.isPrefab(i)) {
-		//		std::string fullFileName = "./" + entityManager.getPrefabName(i) + ".json";
-		//		rapidjson::Document document{};
-		//		document.SetObject();
-		//		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
-		//		serializeEntity(document, allocator, i, true);
-		//		fileManagerType::getInstance().writeJSON(fullFileName, document);
-		//		fullPrefabList += fullFileName + "\n";
-		//	}
-		//}
-		const std::vector<prefabInfoType>& prefabArrayRf = getPrefabArray();
+		const std::vector<prefabInfoType>& prefabArrayRf = entityManager.getPrefabArray();
 		for (std::size_t i{}; i < getPrefabCount(); ++i) {
-			std::string fullFileName = "./" + entityManager.getPrefabName(i) + ".json";
-		/*std::size_t currentPrefabCount{};
-		for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
-			if (currentPrefabCount == entityManager.getPrefabCount()) {
-				break;
-			}
-			if (entityManager.isPrefab(i)) {
-				std::string fullFileName = "./" + entityManager.getPrefabName(i) + ".json";
-				rapidjson::Document document{};
-				document.SetObject();
-				rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
-				serializeEntity(document, allocator, i, true);
-				fileManagerType::getInstance().writeJSON(fullFileName, document);
-				fullPrefabList += fullFileName + "\n";
-			}
-		}*/
-		// const std::vector<prefabInfoType>& prefabArrayRf = getPrefabArray();
-		// for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
-		// 	std::string fullFileName = "./" + getPrefabName(i) + ".json";
+			std::string fullFileName = "../Extern/Assets/Prefab/" + entityManager.getPrefabName(i) + ".json";
 			rapidjson::Document document{};
 			document.SetObject();
 			rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
@@ -272,30 +253,25 @@ namespace png {
 			fileManagerType::getInstance().writeJSON(fullFileName, document);
 			fullPrefabList += fullFileName + "\n";
 		}
-		
 
-		fileManagerType::getInstance().writeFile("./PrefabList.txt", fullPrefabList);
+		//fileManagerType::getInstance().writeFile("./PrefabList.txt", fullPrefabList);
+
+
 	}
 
 	entityType factoryType::usePrefab(prefabIDType prefabID) {
-		getPrefabArray()[prefabID].entityID;
-		entityType entityID = cloneEntity(getPrefabArray()[prefabID].entityID);
+		entityManager.getPrefabArray()[prefabID].entityID;
+		entityType entityID = cloneEntity(entityManager.getPrefabArray()[prefabID].entityID);
 		return entityID;
 	}
 
-	void factoryType::addPrefab(entityType entityID, std::string prefabName) {
+	prefabIDType factoryType::addPrefab(entityType entityID, std::string prefabName) {
 		entityType prefabEntityID(cloneEntity(entityID));
-		entityManager.setPrefab(prefabEntityID, prefabName);
-		return;
+		prefabIDType newPrefabID = entityManager.setPrefab(prefabEntityID, prefabName);
+		return newPrefabID;
 	}
 
 	void factoryType::removePrefab(prefabIDType prefabID) {
-		/*for (std::size_t i{}; i < entityManager.getMaxEntity(); ++i) {
-			if (entityManager.isPrefab(i) && entityManager.getPrefabName(i) == prefabName) {
-				entityManager.deletePrefab(i);
-				break;
-			}
-		}*/
 		entityManager.deletePrefab(prefabID);
 	}
 
@@ -318,9 +294,9 @@ namespace png {
 		return entityManager.getPrefabName(prefabID);
 	}
 
-	const std::vector<prefabInfoType>& factoryType::getPrefabArray() {
+	/*const std::vector<prefabInfoType>& factoryType::getPrefabArray() {
 		return entityManager.getPrefabArray();
-	}
+	}*/
 
 
 	void factoryType::serializeEntity(rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID, bool isPrefab) {

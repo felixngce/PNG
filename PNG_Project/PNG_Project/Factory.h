@@ -85,13 +85,13 @@ namespace png {
 		void removeEntity(entityType);
 		/*
 		\brief
-			Check whether is inactive, active entity or prefab
+			Check whether is inactive or active entity
 		\param entityID
 			the status of the entity or prefab
 		\return
 			the status of the entity
 		*/
-		entityStatus getEntityStatus(entityType entityID);
+		bool entityIsActive(entityType entityID);
 		/*
 		\brief
 			Get the current active entity count
@@ -118,19 +118,9 @@ namespace png {
 
 		void saveFile(std::string fileName);
 
-		/*********************************Component Data************************************/
+		/*********************************Entity Component Data************************************/
 
-		/*
-		\brief
-			Get component ID to for setting singature
-			template type is the component type
-		\return
-			Component ID
-		*/
-		template <typename T>
-		componentIDType getComponentID() {
-			return componentManager.getID<T>();
-		}
+		
 
 		/*
 		\brief
@@ -221,8 +211,10 @@ namespace png {
 			Id of the prefab
 		\param prefabName
 			the name for the prefab
+		\return
+			new prefab ID
 		*/
-		void addPrefab(entityType, std::string);
+		prefabIDType addPrefab(entityType, std::string);
 		/*
 		\brief
 			remove prefab
@@ -246,13 +238,51 @@ namespace png {
 			name of the prefab
 		*/
 		std::string getPrefabName(prefabIDType prefabID);
+		///*
+		//\brief
+		//	Access to the reference of prefab array
+		//\return
+		//	reference to the prefab array
+		//*/
+		//const std::vector<prefabInfoType>& getPrefabArray();
+
 		/*
 		\brief
-			Access to the reference of prefab array
-		\return
-			reference to the prefab array
+			Set the data / value for the specific prefab,
+			Template type is the type of component
+		\param prefabID
+			prefab ID
+		\param data
+			the data to be set in the prefab
 		*/
-		const std::vector<prefabInfoType>& getPrefabArray();
+		template<typename T>
+		void setPrefabComponent(prefabIDType prefabID, T data) {
+			componentManager.setData<T>(entityManager.getPrefabArray()[prefabID].entityID, std::move(data));
+		}
+		/*
+		\brief
+			Obtain component data of the prefab
+			Template type is the type of component
+		\param prefabID
+			prefab ID
+		\return
+			the data of the component of the prefab
+		*/
+		template<typename T>
+		const T& getPrefabComponentData(prefabIDType prefabID) {
+			entityType prefabEntityID = entityManager.getPrefabArray()[prefabID].entityID;
+			if (entityManager.getSignature(prefabEntityID).test(static_cast<std::size_t>(componentManager.getID<T>()))) {
+				return componentManager.getData<T>(prefabEntityID);
+			}
+			throw("Accessing invalid Component");
+		}
+
+		template <typename T>
+		bool prefabHasComponent(prefabIDType prefabID) {
+			entityType prefabEntityID = entityManager.getPrefabArray()[prefabID].entityID;
+			return entityManager.getSignature(prefabEntityID).test(static_cast<std::size_t>(componentManager.getID<T>()));
+		}
+
 
 		void addSquareEntity();
 	private:
@@ -267,6 +297,18 @@ namespace png {
 		void createComponent(componentIDType componentID) {
 			componentManager.createComponent<T>(entityManager.getMaxEntity(), componentID);
 			return;
+		}
+
+		/*
+		\brief
+			Helper function to get component ID to for setting singature
+			template type is the component type
+		\return
+			Component ID
+		*/
+		template <typename T>
+		componentIDType getComponentID() {
+			return componentManager.getID<T>();
 		}
 
 		/*

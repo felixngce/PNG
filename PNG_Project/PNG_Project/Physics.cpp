@@ -162,7 +162,7 @@ namespace png {
 	
 
 		for (int i = 0; i < maxEntity; ++i) {
-			if (componentFactory.getEntityStatus(i) == entityStatus::kIsActive) continue;
+			if (!componentFactory.entityIsActive(i)) continue;
 			// Get the collider and position data for the entity at index i
 			positionComponentType position = componentFactory.getComponentData<positionComponentType>(i);
 			boxCollider2DComponentType tempColliderData = componentFactory.getComponentData<boxCollider2DComponentType>(i);
