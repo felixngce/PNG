@@ -19,5 +19,10 @@
             "y": 0.25
         },
         "Rotation": 0.0
+    },
+    "Box Collider Component": {
+        "Width": 2.0,
+        "Height": 2.0,
+        "isGrid": true
     }
 }

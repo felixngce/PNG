@@ -84,15 +84,17 @@ namespace png {
 		prefabInfoType newPrefab{ prefabName, entityID };
 		prefabArray.push_back(std::move(newPrefab));
 		entityIDArray[entityID] = entityStatus::kIsPrefab;
-		--entityCount;/*
+		--entityCount;
+		
+		/*
 		*/
 		return;
 	}
 
 	void entityManagerType::deletePrefab(prefabIDType prefabID) {
 		/*prefabArray[entityID].isPrefab = false;
-		prefabArray[entityID].prefabName = "";
-		--prefabCount;*/
+		prefabArray[entityID].prefabName = "";*/
+		//--prefabCount;
 		prefabArray.erase(prefabArray.begin() + prefabID);
 	}
 

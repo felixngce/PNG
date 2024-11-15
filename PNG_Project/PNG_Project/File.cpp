@@ -102,6 +102,7 @@ namespace png {
             document.Parse(content.c_str());
             if (document.HasParseError()) {
                 std::cerr << "JSON parsing error" << filePath << __FUNCSIG__ << std::endl;
+
             }
         }
 

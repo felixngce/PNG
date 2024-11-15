@@ -154,6 +154,7 @@ namespace png {
 		uint32_t offset = 0;
 		for (int i = 0; i < MaxIndexCount; i += 6) {
 			indices[i + 0] = 0 + offset;
+			indices[i + 0] = 0 + offset;
 			indices[i + 1] = 1 + offset;
 			indices[i + 2] = 2 + offset;
 
