@@ -129,11 +129,6 @@ namespace png {
 		return this->entityManager.getEntityCount();
 	}
 
-	//std::vector<entityType> factoryType::getEntitiesWithSignature(signatureType sig) {
-	//	return entityManager.getEntitiesWithSignature(sig);
-	//}
-
-
 	std::size_t factoryType::getMaxEntity() {
 		return entityManager.getMaxEntity();
 	}

@@ -236,13 +236,6 @@ namespace png {
 			name of the prefab
 		*/
 		std::string getPrefabName(prefabIDType prefabID);
-		///*
-		//\brief
-		//	Access to the reference of prefab array
-		//\return
-		//	reference to the prefab array
-		//*/
-		//const std::vector<prefabInfoType>& getPrefabArray();
 
 		/*
 		\brief
