@@ -120,8 +120,6 @@ namespace png {
 
 		/*********************************Entity Component Data************************************/
 
-		
-
 		/*
 		\brief
 			Set the data / value for the specific entity, 
@@ -277,6 +275,15 @@ namespace png {
 			throw("Accessing invalid Component");
 		}
 
+		/*
+		\brief
+			Check Whether the prefab have the component
+			Template Type is Component Type
+		\param prefabID
+			prefab ID
+		\return
+			true if there is component in the prefab
+		*/
 		template <typename T>
 		bool prefabHasComponent(prefabIDType prefabID) {
 			entityType prefabEntityID = entityManager.getPrefabArray()[prefabID].entityID;
