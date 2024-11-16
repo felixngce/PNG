@@ -55,7 +55,13 @@ namespace png {
 
 	struct audioType {
 		//temp object
+		enum soundType {
+			BGM,
+			SFX
+		};
 		std::string audioFileName;
+		FMOD::Sound* sound;
+		soundType type;
 		float volume;
 		
 	};
@@ -170,57 +176,57 @@ namespace png {
 			Prevent the asset with the same type and same name to replace to old asset (To avoid potential memory leak)
 			Template Type is assetsType
 		*/
-		template <typename T>
-		void addAsset(std::string key, std::string fileName) {
+		template <typename T, typename... Args>
+		void addAsset(std::string key, Args&&... args) {
 			assetsIDType assetsID = getID<T>();
 			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
 			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
 			if (typedAsset == nullptr) {
-				throw("Fail d_casting for asset");
+				throw std::runtime_error("Failed dynamic_cast for asset type");
 			}
 			else {
 				if (!typedAsset->haveAsset(key)) {
 					T assetItem{};
-					loadAsset<T>(assetItem, fileName);
+					loadAsset<T>(assetItem, std::forward<Args>(args)...);
 					typedAsset->pushAsset(key, std::move(assetItem));
 				}
 			}
 		}
 
-		template <typename T>
-		void addAsset(std::string key, std::string fileName1, std::string fileName2) {
-			assetsIDType assetsID = getID<T>();
-			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
-			if (typedAsset == nullptr) {
-				throw("Fail d_casting for asset");
-			}
-			else {
-				if (!typedAsset->haveAsset(key)) {
-					T assetItem{};
-					loadAsset<T>(assetItem, fileName1, fileName2);
-					typedAsset->pushAsset(key, std::move(assetItem));
-				}
-			}
-		}
+		//template <typename T>
+		//void addAsset(std::string key, std::string fileName1, std::string fileName2) {
+		//	assetsIDType assetsID = getID<T>();
+		//	std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+		//	assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+		//	if (typedAsset == nullptr) {
+		//		throw("Fail d_casting for asset");
+		//	}
+		//	else {
+		//		if (!typedAsset->haveAsset(key)) {
+		//			T assetItem{};
+		//			loadAsset<T>(assetItem, fileName1, fileName2);
+		//			typedAsset->pushAsset(key, std::move(assetItem));
+		//		}
+		//	}
+		//}
 
 		/*
 			for assets that create internally in the engine like mesh and shader
 			call the function of individual asset type to add assets to the map
 			Template Type is assetsType
 		*/
-		template <typename T>
-		void addAsset(std::string key, T&& assets) {
-			assetsIDType assetsID = getID<T>();
-			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
-			if (typedAsset == nullptr) {
-				throw("Fail d_casting for asset");
-			}
-			else {
-				typedAsset->pushAsset(key, std::move(assets));
-			}
-		}
+		//template <typename T>
+		//void addAsset(std::string key, T&& assets) {
+		//	assetsIDType assetsID = getID<T>();
+		//	std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+		//	assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+		//	if (typedAsset == nullptr) {
+		//		throw("Fail d_casting for asset");
+		//	}
+		//	else {
+		//		typedAsset->pushAsset(key, std::move(assets));
+		//	}
+		//}
 
 
 		template <typename T>
@@ -284,8 +290,15 @@ namespace png {
 			throw("No loadAsset Function for assets type");
 		}
 
+		template<typename T>
+		void loadAsset(T& asset, std::string fileName, audioType::soundType type) {
+			throw("No loadAsset Function for assets type");
+		}
+
 	private:
 		std::vector<std::unique_ptr<assetsBaseType>> assetsTypeArray;
+		FMOD::System* fmodSystem = nullptr;
+
 	};
 
 	//Template type specialization for loadAsset

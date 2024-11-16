@@ -85,31 +85,31 @@ namespace png {
         sgpImplementation = new implementation;
         implementation tempimplementation{};
 
-        FMOD_RESULT result;
-        result = FMOD::System_Create(&pSystem);
-        
-        if (result != FMOD_OK) {
-            std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
-            exit(-1);
-        }
+        //FMOD_RESULT result;
+        //result = FMOD::System_Create(&pSystem);
+        //
+        //if (result != FMOD_OK) {
+        //    std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+        //    exit(-1);
+        //}
 
-        result = pSystem->init(32, FMOD_INIT_NORMAL, nullptr);
-        if (result != FMOD_OK) {
-            std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
-            exit(-1);
-        }
+        //result = pSystem->init(32, FMOD_INIT_NORMAL, nullptr);
+        //if (result != FMOD_OK) {
+        //    std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+        //    exit(-1);
+        //}
 
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
         // music loading
-        loadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/FMOD_LOOP_NORMAL, /*Streaming=*/false);
+        loadSound("../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/FMOD_LOOP_NORMAL, /*Streaming=*/false);
         // sfx loading
-        loadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_1.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
-        loadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_2.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
-        loadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_3.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
+        loadSound("../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_1.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
+        loadSound("../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_2.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
+        loadSound("../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_3.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
 
         //std::cout << "audio is loaded";
 
-        if (!audioSystemType::loadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false)) {
+        if (!audioSystemType::loadSound("../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false)) {
             std::cerr << "failed to load sound " << std::endl;
             exit (-1);
         }
@@ -132,7 +132,8 @@ namespace png {
             FMOD::Channel* mainChannel = nullptr;
             if (!isSoundPlaying) {
                 FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
-                    sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav)"],
+                    assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm").sound,
+                    //sgpImplementation->mSounds[R"(../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav)"],
                     nullptr,
                     false,
                     &mainChannel);
@@ -159,7 +160,7 @@ namespace png {
                 InputHandler::audio6 = false;
                 FMOD::Channel* breath1Channel = nullptr;
                     FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
-                        sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Mini-Level-Starting-Breath_1.wav)"],
+                        sgpImplementation->mSounds[R"(../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_1.wav)"],
                         nullptr,
                         false,
                         &breath1Channel);
@@ -177,7 +178,7 @@ namespace png {
                 InputHandler::audio7 = false;
                 FMOD::Channel* breath1Channel = nullptr;
                 FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
-                    sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Mini-Level-Starting-Breath_2.wav)"],
+                    sgpImplementation->mSounds[R"(../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_2.wav)"],
                     nullptr,
                     false,
                     &breath1Channel);
@@ -196,7 +197,7 @@ namespace png {
 
                 FMOD::Channel* breath1Channel = nullptr;
                 FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
-                    sgpImplementation->mSounds[R"(../Extern/Assets/Audio/Mini-Level-Starting-Breath_3.wav)"],
+                    sgpImplementation->mSounds[R"(../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_3.wav)"],
                     nullptr,
                     false,
                     &breath1Channel);

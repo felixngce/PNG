@@ -89,6 +89,10 @@ namespace png {
 		this->createAssetsType<assetsType<shaderType>>();
 		this->createAssetsType<assetsType<textureType>>();
 		this->createAssetsType<assetsType<audioType>>();
+
+		audioCheck(FMOD::System_Create(&fmodSystem));
+		audioCheck(fmodSystem->init(32, FMOD_INIT_NORMAL, nullptr));
+
 		// Load Shaders from file
 		std::vector<fs::path> shaderFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Shaders", ".vert");
 		for (const fs::path& file : shaderFiles) {
@@ -106,18 +110,13 @@ namespace png {
 		// Load audio from file
 		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");
 		for (const fs::path& file : musicFiles) {
-			std::string filepath_name = "../Extern/Assets/Audio/BGM";
-			filepath_name += file.string();
-			this->addAsset<audioType>(file.stem().string(), filepath_name);
+			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::BGM);
 		
 		}
 		// Load audio from file
 		std::vector<fs::path> sfxFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
 		for (const fs::path& file : sfxFiles) {
-			std::string filepath_name = "../Extern/Assets/Audio/SFX";
-			filepath_name += file.string();
-			this->addAsset<audioType>(file.stem().string(), filepath_name);
-
+			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::SFX);
 		}
 
 
@@ -209,9 +208,17 @@ namespace png {
 
 
 	template<>
-	void assetsManagerType::loadAsset<audioType>(audioType& audio, std::string fileName) {
+	void assetsManagerType::loadAsset<audioType>(audioType& audio, std::string fileName, audioType::soundType type) {
 		
 		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
+
+		FMOD_RESULT result = fmodSystem->createSound(fileName.c_str(), FMOD_DEFAULT, nullptr, &audio.sound);
+		std::cout << fileName << std::endl;
+		if (audioSystemType::errorCheck(result) != 0 || !audio.sound) {
+			std::cerr << "Failed to load sound: " << fileName << std::endl;		
+		}
+		//Load volume 
+
 		return;
 	}
 	//Overload function for unloading asset
@@ -225,7 +232,8 @@ namespace png {
 
 	//GPU auto clean up texture so there is no explicit unload needed
 	template <>
-	void unloadAsset(audioType&) {
+	void unloadAsset(audioType& audio) {
+		audio.sound->release();
 
 		return;
 	}

@@ -69,7 +69,7 @@ namespace png {
 	class audioSystemType : public baseSystemType{
 	public:
 
-		audioSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{factoryRf}, assetsManagerRf { assetsManagerRf } {}
+		audioSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{factoryRf}, assetsManager{ assetsManagerRf } {}
 		void init()override;
 		void update()override;
 		void terminate()override;
@@ -100,7 +100,7 @@ namespace png {
 	private:
 		//FMOD::System* pSystem;
 		factoryType& componentFactory;
-		assetsManagerType& assetsManagerRf;
+		assetsManagerType& assetsManager;
 
 		
 	};
