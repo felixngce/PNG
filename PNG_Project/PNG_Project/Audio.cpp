@@ -34,13 +34,13 @@ namespace png {
     std::map<std::string, FMOD::Sound*> sounds;
 
     // constructor initialise whats in fmod system to allow the playing of sound
-    implementation::implementation() : mpStudioSystem(nullptr), mpSystem(nullptr), mnNextChannelId(0) {
+    implementation::implementation() : mpStudioSystem(nullptr), mnNextChannelId(0) {
         // error check for if fmod calls are successful
         audioSystemType::errorCheck(FMOD::Studio::System::create(&mpStudioSystem));
         // initialising fmod with 32 channels
         audioSystemType::errorCheck(mpStudioSystem->initialize(32, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, nullptr));
-        audioSystemType::errorCheck(FMOD::System_Create(&mpSystem));
-        audioSystemType::errorCheck(mpSystem->init(32, FMOD_INIT_NORMAL, nullptr));
+        //audioSystemType::errorCheck(FMOD::System_Create(&mpSystem));
+        //audioSystemType::errorCheck(mpSystem->init(32, FMOD_INIT_NORMAL, nullptr));
     }
 
     // destructor fmod to unload fmod system
@@ -101,21 +101,21 @@ namespace png {
 
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
         // music loading
-        loadSound("../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/FMOD_LOOP_NORMAL, /*Streaming=*/false);
-        // sfx loading
-        loadSound("../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_1.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
-        loadSound("../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_2.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
-        loadSound("../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_3.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
+        //loadSound("../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/FMOD_LOOP_NORMAL, /*Streaming=*/false);
+        //// sfx loading
+        //loadSound("../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_1.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
+        //loadSound("../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_2.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
+        //loadSound("../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_3.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false);
 
-        //std::cout << "audio is loaded";
+        ////std::cout << "audio is loaded";
 
-        if (!audioSystemType::loadSound("../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false)) {
-            std::cerr << "failed to load sound " << std::endl;
-            exit (-1);
-        }
-        else {
-            std::cout << "loading sound" << std::endl;
-        }
+        //if (!audioSystemType::loadSound("../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/false, /*Streaming=*/false)) {
+        //    std::cerr << "failed to load sound " << std::endl;
+        //    exit (-1);
+        //}
+        //else {
+        //    std::cout << "loading sound" << std::endl;
+        //}
     }
 
     bool isSoundPlaying = false;
@@ -131,7 +131,7 @@ namespace png {
             float volume = -10.0f;
             FMOD::Channel* mainChannel = nullptr;
             if (!isSoundPlaying) {
-                FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
+                FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
                     assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm").sound,
                     //sgpImplementation->mSounds[R"(../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav)"],
                     nullptr,
@@ -146,7 +146,7 @@ namespace png {
                     mainChannel->setLoopCount(-1); // 0 = infinite loop
                     mainChannel->isPlaying(&isSoundPlaying);
                 }
-                sgpImplementation->mpSystem->update();
+                assetsManager.getFMODSystem()->update();
 
             }
             else {
@@ -159,8 +159,8 @@ namespace png {
                 InputHandler::audio7 = false;
                 InputHandler::audio6 = false;
                 FMOD::Channel* breath1Channel = nullptr;
-                    FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
-                        sgpImplementation->mSounds[R"(../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_1.wav)"],
+                    FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+                        assetsManager.getAsset<audioType>("Mini-Level-Starting-Breath_1").sound,
                         nullptr,
                         false,
                         &breath1Channel);
@@ -177,8 +177,8 @@ namespace png {
                 InputHandler::audio5 = false;
                 InputHandler::audio7 = false;
                 FMOD::Channel* breath1Channel = nullptr;
-                FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
-                    sgpImplementation->mSounds[R"(../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_2.wav)"],
+                FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+                    assetsManager.getAsset<audioType>("Mini-Level-Starting-Breath_2").sound,
                     nullptr,
                     false,
                     &breath1Channel);
@@ -196,8 +196,8 @@ namespace png {
                 InputHandler::audio6 = false;
 
                 FMOD::Channel* breath1Channel = nullptr;
-                FMOD_RESULT result = sgpImplementation->mpSystem->playSound(
-                    sgpImplementation->mSounds[R"(../Extern/Assets/Audio/SFX/Mini-Level-Starting-Breath_3.wav)"],
+                FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+                    assetsManager.getAsset<audioType>("Mini-Level-Starting-Breath_3").sound,
                     nullptr,
                     false,
                     &breath1Channel);
@@ -215,55 +215,55 @@ namespace png {
     }
 
     // load sound and store in soundmap
-    bool audioSystemType::loadSound(const std::string& strSoundName, bool b3d, bool bLooping, bool bStream)
-    {
-        // check if audio is loaded already
-        if (sgpImplementation->mSounds.find(strSoundName) != sgpImplementation->mSounds.end()) {
-            std::cout << " my sound loaded";
-            return true; // sound loaded
-        }
+  //  bool audioSystemType::loadSound(const std::string& strSoundName, bool b3d, bool bLooping, bool bStream)
+  //  {
+  //      // check if audio is loaded already
+  //      //if (sgpImplementation->mSounds.find(strSoundName) != sgpImplementation->mSounds.end()) {
+  //      //    std::cout << " my sound loaded";
+  //      //    return true; // sound loaded
+  //      //}
 
-        // configure fmod mode based on the provided parameters
-        FMOD_MODE mode = FMOD_DEFAULT;
-        mode |= b3d ? FMOD_3D : FMOD_2D;
-        mode |= bLooping ? FMOD_LOOP_NORMAL : FMOD_LOOP_OFF;
-        mode |= bStream ? FMOD_CREATESTREAM : FMOD_CREATECOMPRESSEDSAMPLE;
+  //      // configure fmod mode based on the provided parameters
+  //      FMOD_MODE mode = FMOD_DEFAULT;
+  //      mode |= b3d ? FMOD_3D : FMOD_2D;
+  //      mode |= bLooping ? FMOD_LOOP_NORMAL : FMOD_LOOP_OFF;
+  //      mode |= bStream ? FMOD_CREATESTREAM : FMOD_CREATECOMPRESSEDSAMPLE;
 
-        // load audio into fmod
-        /*FMOD::Sound* pSound = nullptr;
-        audioSystemType::errorCheck(sgpImplementation->mpSystem->createSound(strSoundName.c_str(), mode, nullptr, &pSound));
-        if (pSound) {
-            sgpImplementation->mSounds[strSoundName] = pSound;
-        }*/
+  //      // load audio into fmod
+  //      /*FMOD::Sound* pSound = nullptr;
+  //      audioSystemType::errorCheck(sgpImplementation->mpSystem->createSound(strSoundName.c_str(), mode, nullptr, &pSound));
+  //      if (pSound) {
+  //          sgpImplementation->mSounds[strSoundName] = pSound;
+  //      }*/
 
-        // Load the audio into FMOD
-        FMOD::Sound* pSound = nullptr;
-        FMOD_RESULT result = sgpImplementation->mpSystem->createSound(strSoundName.c_str(), FMOD_DEFAULT, nullptr, &pSound);
-		std::cout << strSoundName << std::endl;
-        if (audioSystemType::errorCheck(result) != 0 || !pSound) {
-            std::cerr << "Failed to load sound: " << strSoundName << std::endl;
-            return false; // Failed to load
-        }
+  //      // Load the audio into FMOD
+  ////      FMOD::Sound* pSound = nullptr;
+  ////      FMOD_RESULT result = assetsManager.getFMODSystem()->createSound(strSoundName.c_str(), FMOD_DEFAULT, nullptr, &pSound);
+		////std::cout << strSoundName << std::endl;
+  ////      if (audioSystemType::errorCheck(result) != 0 || !pSound) {
+  ////          std::cerr << "Failed to load sound: " << strSoundName << std::endl;
+  ////          return false; // Failed to load
+  ////      }
 
-        // Store in the sound map
-        sgpImplementation->mSounds[strSoundName] = pSound;
-        std::cout << "Sound loaded successfully: " << strSoundName << std::endl;
-        return true;
+  ////      // Store in the sound map
+  ////      sgpImplementation->mSounds[strSoundName] = pSound;
+  ////      std::cout << "Sound loaded successfully: " << strSoundName << std::endl;
+  ////      return true;
 
-        
-    }
+  //      
+  //  }
 
     // unload sound
-    void audioSystemType::unloadSound(const std::string& strSoundName)
-    {
-        auto it = sgpImplementation->mSounds.find(strSoundName);
-        if (it == sgpImplementation->mSounds.end())
-            return; // sound not found
+    //void audioSystemType::unloadSound(const std::string& strSoundName)
+    //{
+        //auto it = sgpImplementation->mSounds.find(strSoundName);
+        //if (it == sgpImplementation->mSounds.end())
+        //    return; // sound not found
 
-        audioSystemType::errorCheck(it->second->release());
-        sgpImplementation->mSounds.erase(it);
-        std::cout << "call unloaded";
-    }
+        //audioSystemType::errorCheck(it->second->release());
+        //sgpImplementation->mSounds.erase(it);
+        //std::cout << "call unloaded";
+    //}
 
     // playsound
     /*
@@ -273,33 +273,33 @@ namespace png {
 
     this function plays a sound and returns the channel ID
     */
-    int audioSystemType::playSound(const std::string& strSoundName, const vector3& vPos, float fVolumedB)
-    {
+    //int audioSystemType::playSound(const std::string& strSoundName, const vector3& vPos, float fVolumedB)
+    //{
 
-        FMOD_RESULT result;
-        FMOD::System* pSystem = nullptr;
+        //FMOD_RESULT result;
+        //FMOD::System* pSystem = nullptr;
 
-        result = FMOD::System_Create(&pSystem);
+        //result = FMOD::System_Create(&pSystem);
         //Create pointer to Fmod system
 
 
-        int nChannelId = sgpImplementation->mnNextChannelId++;
-        auto it = sgpImplementation->mSounds.find(strSoundName);
+        //int nChannelId = sgpImplementation->mnNextChannelId++;
+        //auto it = sgpImplementation->mSounds.find(strSoundName);
 
-        if (it == sgpImplementation->mSounds.end())
-        {
-            //loadSound(strSoundName);
-            it = sgpImplementation->mSounds.find(strSoundName);
-            if (it == sgpImplementation->mSounds.end())
-            {
-                return nChannelId; // sound not found
-                std::cout << "sound not found";
-            }
-        }
+        //if (it == sgpImplementation->mSounds.end())
+        //{
+        //    //loadSound(strSoundName);
+        //    it = sgpImplementation->mSounds.find(strSoundName);
+        //    if (it == sgpImplementation->mSounds.end())
+        //    {
+        //        return nChannelId; // sound not found
+        //        std::cout << "sound not found";
+        //    }
+        //}
 
-        FMOD::Channel* pChannel = nullptr;
-        audioSystemType::errorCheck(sgpImplementation->mpSystem->playSound(it->second, nullptr, true, &pChannel));
-        if (pChannel)
+        //FMOD::Channel* pChannel = nullptr;
+        //audioSystemType::errorCheck(sgpImplementation->mpSystem->playSound(it->second, nullptr, true, &pChannel));
+       /* if (pChannel)
         {
             FMOD_MODE currMode;
             it->second->getMode(&currMode);
@@ -319,11 +319,13 @@ namespace png {
             std::cout << "Failed to create channel" << std::endl;
         }
 
-        return nChannelId;
+        return nChannelId;*/
+
+        
 
 
 
-    }
+    //}
 
     /*void playsound(FMOD::Sound* sound) {
         FMOD::Channel* pChannel = nullptr;
@@ -479,10 +481,10 @@ namespace png {
     // terminate
     void audioSystemType::terminate() {
 
-		unloadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav");
-		unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_1.wav");
-		unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_2.wav");
-		unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_3.wav");
+		//unloadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav");
+		//unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_1.wav");
+		//unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_2.wav");
+		//unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_3.wav");
         if (pSystem) {
             pSystem->release();
             pSystem = nullptr;

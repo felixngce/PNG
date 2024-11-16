@@ -259,6 +259,9 @@ namespace png {
 				return typedAsset->getAssetCount();
 			}
 		}
+		FMOD::System* getFMODSystem() const {
+			return fmodSystem;
+		}
 		/*
 			Unload all the assets
 		*/
@@ -294,6 +297,8 @@ namespace png {
 		void loadAsset(T& asset, std::string fileName, audioType::soundType type) {
 			throw("No loadAsset Function for assets type");
 		}
+
+
 
 	private:
 		std::vector<std::unique_ptr<assetsBaseType>> assetsTypeArray;

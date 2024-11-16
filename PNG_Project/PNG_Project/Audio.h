@@ -51,7 +51,7 @@ namespace png {
 		void update();
 
 		FMOD::Studio::System* mpStudioSystem;
-		FMOD::System* mpSystem;
+		//FMOD::System* mpSystem;
 
 		int mnNextChannelId;
 
@@ -62,7 +62,7 @@ namespace png {
 
 		BankMap mBanks;
 		EventMap mEvents;
-		SoundMap mSounds;
+		//SoundMap mSounds;
 		ChannelMap mChannels;
 	};
 
@@ -78,9 +78,9 @@ namespace png {
 
 		static void loadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);
 		static void loadEvent(const std::string& strEventName);
-		static bool loadSound(const std::string& strSoundName, bool b3d = true, bool bLooping = false, bool bStream = false);
-		static void unloadSound(const std::string& strSoundName);
-		static int playSound(const std::string& strSoundName, const vector3& vPos = { 0, 0, 0 }, float fVolumedB = 0.0f);
+		//static bool loadSound(const std::string& strSoundName, bool b3d = true, bool bLooping = false, bool bStream = false);
+		//static void unloadSound(const std::string& strSoundName);
+		//static int playSound(const std::string& strSoundName, const vector3& vPos = { 0, 0, 0 }, float fVolumedB = 0.0f);
 		static void playEvent(const std::string& strEventName);
 		//void playsound(FMOD::Sound* sound)
 		static void stopChannel(int nChannelId);
