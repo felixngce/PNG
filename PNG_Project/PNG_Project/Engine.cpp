@@ -27,7 +27,16 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <thread>
 #include <chrono>
 #include <filesystem>
+#include <limits>
+#include <iostream>
+#include <chrono>
 
+#include "ImGui/imgui.h"
+#include "ImGui/backends/imgui_impl_glfw.h"
+#include "ImGui/backends/imgui_impl_opengl3.h"
+#include "fmod.hpp"
+#include "fmod_studio.hpp"
+#include "fmod_errors.h"
 
 #include "GraphicsInclude.h"
 #include "Factory.h"
@@ -38,18 +47,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "HUDSystem.h"
 #include "Assets.h"
 #include "System.h"
-#include <limits>
-//temp
-#include <iostream>
-#include <chrono>
-#include "ImGui/imgui.h"
-#include "ImGui/backends/imgui_impl_glfw.h"
-#include "ImGui/backends/imgui_impl_opengl3.h"
-#include "fmod.hpp"
-#include "fmod_studio.hpp"
-#include "fmod_errors.h"
-
-
 #include "Vector3D.h"
 #include "Matrix3x3.h"
 #include "Matrix4x4.h"
@@ -59,6 +56,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Font.h"
 #include "RenderBatch.h"
 #include "Audio.h"
+#include "ScriptEngine.h"
+
 
 
 
@@ -147,6 +146,8 @@ namespace png {
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
 
+
+		scriptEngineType::getInstance().testRun();
 		
 /* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
