@@ -103,6 +103,7 @@ namespace png {
 		systemManager.init();
 		
 
+		
 		//input handling
 		InputHandler::init(window->ptr_window);
 		// Register onKeyPress as a listener for KeyEvent

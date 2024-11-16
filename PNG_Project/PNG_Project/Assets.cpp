@@ -17,6 +17,12 @@ prior written consent of DigiPen Institute of Technology is prohibited
 *****************************************************************/
 #include "Assets.h"
 #include "Rendering.h"
+#include "Audio.h"
+#include "fmod_studio.hpp"
+#include "fmod.hpp"
+#include "fmod_errors.h"
+#include "Audio.h"
+#include "NewInputHandler.h"
 
 namespace png {
 	namespace fs = std::filesystem;
@@ -53,6 +59,18 @@ namespace png {
 
 		}
 	}
+	// FMOD error checking and logs them
+	int audioCheck(FMOD_RESULT result) {
+
+		if (result != FMOD_OK) {
+			//std::cout << "FMOD ERROR " << result << std::endl;
+			std::cerr << "FMOD error! (" << result << ") " << FMOD_ErrorString(result) << std::endl;
+			return -1;
+		}
+		return 0;
+	}
+
+
 
 	void assetsBaseType::setID(assetsIDType newID) {
 		assetsID = newID;
@@ -64,10 +82,13 @@ namespace png {
 	}
 
 	void assetsManagerType::init() {
+
+
 		//Initialize the assets map
 		this->createAssetsType<assetsType<meshType>>();
 		this->createAssetsType<assetsType<shaderType>>();
 		this->createAssetsType<assetsType<textureType>>();
+		this->createAssetsType<assetsType<audioType>>();
 		// Load Shaders from file
 		std::vector<fs::path> shaderFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Shaders", ".vert");
 		for (const fs::path& file : shaderFiles) {
@@ -80,6 +101,23 @@ namespace png {
 		std::vector<fs::path> spriteFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Sprites", ".png");
 		for (const fs::path& file : spriteFiles) {
 			this->addAsset<textureType>(file.stem().string(), file.string());
+		}
+
+		// Load audio from file
+		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/Music", ".wav");
+		for (const fs::path& file : musicFiles) {
+			std::string filepath_name = "../Extern/Assets/Audio/Music";
+			filepath_name += file.string();
+			this->addAsset<audioType>(file.stem().string(), filepath_name);
+		
+		}
+		// Load audio from file
+		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
+		for (const fs::path& file : musicFiles) {
+			std::string filepath_name = "../Extern/Assets/Audio/SFX";
+			filepath_name += file.string();
+			this->addAsset<audioType>(file.stem().string(), filepath_name);
+
 		}
 
 
@@ -137,7 +175,6 @@ namespace png {
 	template<>
 	void assetsManagerType::loadAsset<shaderType>(shaderType& shader, const std::string vertFile,const std::string fragFile) {
 
-
 		auto vertShaderSource = readShaderFile(vertFile);
 		auto fragShaderSource = readShaderFile(fragFile);
 
@@ -166,6 +203,16 @@ namespace png {
 		return;
 	}
 
+	//template specialization for loadAsset function
+
+
+
+	template<>
+	void assetsManagerType::loadAsset<audioType>(audioType& texture, std::string fileName) {
+		
+		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
+		return;
+	}
 	//Overload function for unloading asset
 	
 
@@ -176,6 +223,12 @@ namespace png {
 	}
 
 	//GPU auto clean up texture so there is no explicit unload needed
+	template <>
+	void unloadAsset(audioType&) {
+
+		return;
+	}
+
 	template <>
 	void unloadAsset(textureType&) {
 

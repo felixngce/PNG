@@ -25,6 +25,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "GraphicsInclude.h"
 #include "Debug.h"
 #include "stb_image.h"
+#include "Audio.h"
 #include "File.h"
 
 namespace png {
@@ -54,7 +55,9 @@ namespace png {
 
 	struct audioType {
 		//temp object
-		float sound;
+		std::string audioFileName;
+		float volume;
+		
 	};
 
 	class assetsBaseType {
@@ -292,6 +295,8 @@ namespace png {
 	//template specialization function to unload each type of asset
 	template <typename T>
 	void unloadAsset(T&);
+	template<>
+	void unloadAsset(audioType&);
 	template<>
 	void unloadAsset(textureType&);
 	template<>

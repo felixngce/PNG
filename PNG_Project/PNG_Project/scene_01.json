@@ -116,7 +116,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
+                "texture Name": "Temp_Tile"
             },
             "Box Collider Component": {
                 "isGrid": false,

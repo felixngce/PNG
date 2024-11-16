@@ -27,7 +27,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <vector>
 #include <math.h>
 #include <iostream>
-
+#include "fmod_errors.h"
 
 namespace png {
 
@@ -62,9 +62,9 @@ namespace png {
 		ChannelMap mChannels;
 	};
 
-	class audioEngine {
+	class audioEngine{
 	public:
-		static void init();
+		static void init(assetsManagerType& assetsManagerRf);
 		static void update();
 		static void terminate();
 
@@ -93,7 +93,9 @@ namespace png {
 
 	private:
 		//FMOD::System* pSystem;
+		assetsManagerType& assetsManagerRf;
 
+		
 	};
 
 

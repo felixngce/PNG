@@ -22,7 +22,7 @@
     },
     "Box Collider Component": {
         "isGrid": false,
-        "Width": 1.0,
-        "Height": 1.0
+        "Width": 0.0,
+        "Height": 0.0
     }
 }

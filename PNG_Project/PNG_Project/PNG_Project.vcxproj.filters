@@ -285,5 +285,7 @@
     <None Include="..\Extern\Assets\Shaders\Background.frag" />
     <None Include="..\Extern\Assets\Shaders\BatchShader.frag" />
     <None Include="..\Extern\Assets\Shaders\BatchShader.vert" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Colored.frag" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Colored.vert" />
   </ItemGroup>
 </Project>

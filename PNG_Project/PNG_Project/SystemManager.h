@@ -19,5 +19,7 @@ namespace png {
 	private:
 		renderingSystemType renderingSystem;
 		transformationSystemType transformationSystem;
+	private:
+		assetsManagerType& assetsManagerRf;
 	};
 }

@@ -16,15 +16,14 @@ prior written consent of DigiPen Institute of Technology is prohibited
 **************************************************************************/
 
 #include "Audio.h"
-#include "fmod.hpp"
-#include "fmod_studio.hpp"
-#include "fmod_errors.h"
 
-#include "NewInputHandler.h"
 #include <GLFW/glfw3.h>
-
 #include <map>
 #include <string>
+
+#include "NewInputHandler.h"
+#include "Assets.h"
+
 #define AUDIO_PATH "../Extern/Assets/Audio/"
 
 
@@ -81,9 +80,10 @@ namespace png {
 
 
     // initialise audio engine and fmod system
-    void audioEngine::init() {
+    void audioEngine::init(assetsManagerType& assetsManagerRf) {
       
         sgpImplementation = new implementation;
+        implementation tempimplementation{};
 
         FMOD_RESULT result;
         result = FMOD::System_Create(&pSystem);

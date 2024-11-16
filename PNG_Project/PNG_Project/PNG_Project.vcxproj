@@ -63,7 +63,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(SolutionDir)Extern\freetype;$(SolutionDir)Extern\GLFW\lib-vc2022;$(SolutionDir)Extern\FMOD_API\core\lib\x64;$(SolutionDir)Extern\FMOD_API\studio\lib\x64</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)Extern\freetype;$(SolutionDir)Extern\GLFW\lib-vc2022;$(SolutionDir)Extern\FMOD_API\core\lib\x64;$(SolutionDir)Extern\FMOD_API\studio\lib\x64;$(SolutionDir)Extern\FMOD_API\studio\inc;$(SolutionDir)Extern\FMOD_API\core\inc</AdditionalLibraryDirectories>
       <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;freetype.lib;fmodL_vc.lib;fmodstudioL_vc.lib</AdditionalDependencies>
     </Link>
     <PostBuildEvent>

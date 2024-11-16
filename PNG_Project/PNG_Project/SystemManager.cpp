@@ -21,7 +21,7 @@ namespace png {
 		renderingSystem.init();
 		transformationSystem.init();
 		// audio init
-		audioEngine::init();
+		audioEngine::init(assetsManagerRf);
 	}
 
 	void systemManagerType::update() {
