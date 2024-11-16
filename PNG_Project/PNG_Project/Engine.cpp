@@ -80,8 +80,8 @@ namespace png {
 	static double totalElapsed = 0;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
-	ImVec2 engineType::windowPos{ 0,0 };
-	ImVec2 engineType::windowSize{ 0,0 };
+	//ImVec2 engineType::windowPos{ 0,0 };
+	//ImVec2 engineType::windowSize{ 0,0 };
 
 	//bool itemSelected;
 
@@ -117,10 +117,8 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
 
 		gui::init(window->ptr_window);
-		/*****************************/
 
-		running = true;
-		/*************/
+		currentContext.init();
 
 		//================ FONT RENDERING ================//
 		RenderBatch::Init();
@@ -132,6 +130,7 @@ namespace png {
 		}
 		//================ FONT RENDERING ================//
 
+		running = true;
 		return kOk;
 	}
 
@@ -142,10 +141,10 @@ namespace png {
 		
 
 		glfwMakeContextCurrent(window->ptr_window);
-
-
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
+
+		
 
 		
 /* -------------------------------------------start of audio FMOD code -------------------------------------------*/
@@ -159,8 +158,14 @@ namespace png {
 
 
 		gui::load();
+
+		
+
 		gui::begin("Dockspace");
 		ImVec2 availableSize = engineType::getAvailableSize();
+		
+		//currentContext.update();
+		//availableSize = currentContext.getEditorContext().availableSize;
 
 		ImTextureID texID = (void*)(intptr_t)gameTextureID;
 		ImGui::Image(texID, availableSize);
@@ -168,6 +173,7 @@ namespace png {
 		
 		// Check if mouse is in the screen, print the x and y coordinates
 		ImVec2 screenPos = engineType::getWindowPosition();
+		//ImVec2 screenPos = currentContext.getEditorContext().windowPos;
 		ImVec2 screenSize = availableSize;
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
