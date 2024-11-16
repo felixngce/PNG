@@ -63,16 +63,19 @@ namespace png {
 
 		bool engineRunning();
 
+		//TODO: Put in imgui layer
 		static entityType getSelectedEntity() { return selectedEntity; }
 		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
-		//Temporary M2
 		static bool isBackgroundSet() { return setBackground; }
 		static bool isDebug() { return setDrawDebug; }
 		static void setTextureID(GLuint textureID) { gameTextureID = textureID; }
+		//////
+		//TODO: Put in public context
 		static ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail();}
 		static ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }
 		static ImVec2 windowPos;
 		static ImVec2 windowSize;
+		///////////
 		
 
 	private:

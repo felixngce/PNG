@@ -95,9 +95,12 @@ namespace png {
 		entityStatus getEntityStatus(entityType entityID);
 
 		/*
+		\brief
 			set the current active entity to be prefab
+		\return
+			Prefab ID for the new prefab
 		*/
-		void setPrefab(entityType entityID, std::string prefabName);
+		prefabIDType setPrefab(entityType entityID, std::string prefabName);
 		/*
 			remove the selected prefab
 		*/

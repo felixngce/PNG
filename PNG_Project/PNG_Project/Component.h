@@ -216,7 +216,7 @@ namespace png {
 		}
 	private:
 		std::vector<T> dataArray;
-		//std::vector<T> prefabDataArray;
+		std::vector<T> prefabDataArray;
 	};
 	
 	/*

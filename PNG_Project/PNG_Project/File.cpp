@@ -21,7 +21,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <rapidjson/prettywriter.h>
 
 namespace png {
-    namespace fs = std::filesystem;
     std::string fileManagerType::readFile(const std::string& filePath) {
         std::ifstream is;
         is.open(filePath);
@@ -58,11 +57,19 @@ namespace png {
         return true;
     }
 
-    std::vector<fs::path> fileManagerType::getFilesByExtension(const std::string& directoryPath, const std::string& extension) {
-        std::vector<fs::path> files;
+    void forEachFileInDirectory(const std::string& directory, const std::function<void(const std::filesystem::directory_entry&)>& func) {
+        for (const std::filesystem::directory_entry& file : std::filesystem::directory_iterator(directory)) {
+            func(file);
+        }
+    }
 
-        for (const auto& entry : fs::directory_iterator(directoryPath)) {
-            if (fs::is_regular_file(entry) && entry.path().extension() == extension) {
+    //Harriman: Get rid of pass vector by value
+    //Harriman: Not to use auto
+    std::vector<std::filesystem::path> fileManagerType::getFilesByExtension(const std::string& directoryPath, const std::string& extension) {
+        std::vector<std::filesystem::path> files;
+
+        for (const auto& entry : std::filesystem::directory_iterator(directoryPath)) {
+            if (std::filesystem::is_regular_file(entry) && entry.path().extension() == extension) {
                 files.push_back(entry.path());
             }
         }
@@ -70,11 +77,11 @@ namespace png {
         return files;
     }
 
-    fs::path fileManagerType::findFileInDirectory(const std::string& directoryPath, const std::string& targetFileName) {
-        fs::path targetPath;
+    std::filesystem::path fileManagerType::findFileInDirectory(const std::string& directoryPath, const std::string& targetFileName) {
+        std::filesystem::path targetPath;
 
-        for (const auto& entry : fs::directory_iterator(directoryPath)) {
-            if (fs::is_regular_file(entry) && entry.path().filename() == targetFileName) {
+        for (const auto& entry : std::filesystem::directory_iterator(directoryPath)) {
+            if (std::filesystem::is_regular_file(entry) && entry.path().filename() == targetFileName) {
                 targetPath = entry.path();
                 break; // Exit loop once the file is found
             }

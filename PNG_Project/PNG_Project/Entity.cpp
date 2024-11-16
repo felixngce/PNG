@@ -71,7 +71,7 @@ namespace png {
 		return entityIDArray[entityID];
 	}
 
-	void entityManagerType::setPrefab(entityType entityID, std::string prefabName) {
+	prefabIDType entityManagerType::setPrefab(entityType entityID, std::string prefabName) {
 		/*prefabArray[entityID].isPrefab = true;
 		prefabArray[entityID].prefabName = prefabName;*/
 		//++prefabCount;
@@ -88,7 +88,7 @@ namespace png {
 		
 		/*
 		*/
-		return;
+		return getPrefabCount() - 1;
 	}
 
 	void entityManagerType::deletePrefab(prefabIDType prefabID) {

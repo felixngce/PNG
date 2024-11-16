@@ -78,6 +78,8 @@ namespace png {
 	static double totalDeltaTime = 0;
 	static double FPS = 0;
 	static double totalElapsed = 0;
+	static std::vector<std::size_t> entitiesArr{};
+	static std::vector<prefabIDType> prefabArr{};
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
 
@@ -210,7 +212,7 @@ namespace png {
 		static int currItemIndex = -1;
 		static int texItemIndex = -1;
 
-		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		//ImGui::DebugStartItemPicker();
 		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
 
@@ -221,9 +223,28 @@ namespace png {
 		// 	eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
 		// }
 		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+
+		//System gets each entity's data based on matching signature
+		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < componentFactory.getMaxEntity(); ++i) {
+			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
+			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.entityIsActive(i)) {
+				//(componentFactory.isEntity(i))
+				entityCount++;
+				entitiesArr.emplace_back(i);
+			}
+			//if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.getEntityStatus(i) == entityStatus::kIsPrefab) {
+			//	//(componentFactory.isEntity(i))
+			//	prefabCount++;
+			//	prefabArr.emplace_back(i);
+			//}
 		
-		static std::vector<std::size_t> entitiesArr;
-		static std::vector<std::size_t> prefabArr;
+			if (entityCount == componentFactory.getEntityCount()) {
+				break;
+			}
+		}
+		for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i) {
+			prefabArr.emplace_back(i);
+		}
 
 
 		static std::vector<std::string> texKeys;
@@ -251,13 +272,14 @@ namespace png {
 			bool duplicate = false;
 			std::string PrefabName{ prefabName };
 
-			for (prefabInfoType item : prefabArrayRf) {
-				if (item.prefabName == PrefabName) {
+			for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i){
+			//for (prefabInfoType item : prefabArrayRf) {
+				if (componentFactory.getPrefabName(i) == PrefabName) {
 					duplicate = true;
 				}
 			}
 			if (!duplicate) {
-				componentFactory.addPrefab(0, PrefabName);
+				prefabIDType newPrefabID = componentFactory.addPrefab(engineType::selectedEntity, PrefabName);
 				//selectedEntity = -1; //Deselect whatever object is selected rn;
 				//CHANGE THE ENTITY VALUES
 				xformComponentType xform;
@@ -281,11 +303,16 @@ namespace png {
 				colliData.width = 1.0f;
 				colliData.height = 1.0f;
 
-				int i = prefabArrayRf.end() - prefabArrayRf.begin();
-				componentFactory.setComponent<xformComponentType>(i, xform);
-				componentFactory.setComponent<positionComponentType>(i, posData);
-				componentFactory.setComponent<colorComponentType>(i, clrData);
-				componentFactory.setComponent<boxCollider2DComponentType>(i, colliData);
+				//int i = prefabArrayRf.end() - prefabArrayRf.begin();
+				//componentFactory.setComponent<xformComponentType>(i, xform);
+				//componentFactory.setComponent<positionComponentType>(i, posData);
+				//componentFactory.setComponent<colorComponentType>(i, clrData);
+				//componentFactory.setComponent<boxCollider2DComponentType>(i, colliData);
+
+				componentFactory.setPrefabComponent<xformComponentType>(newPrefabID, xform);
+				componentFactory.setPrefabComponent<positionComponentType>(newPrefabID, posData);
+				componentFactory.setPrefabComponent<colorComponentType>(newPrefabID, clrData);
+				componentFactory.setPrefabComponent<boxCollider2DComponentType>(newPrefabID, colliData);
 			}
 			else {
 				ImGui::Text("Duplicate Detected. Unable to add");
@@ -299,30 +326,30 @@ namespace png {
 		if (ImGui::Button("Save Prefab")) {
 			componentFactory.savePrefab();
 		}
-		//if (ImGui::Button("Delete Selected Prefab")) {
-		//	if (selectedPrefab != -1) {
-		//		componentFactory.removePrefab(selectedPrefab);
-		//		//prefabArr[selectedPrefab];
-		//	}
-		//}
+		if (ImGui::Button("Delete Selected Prefab")) {
+			if (selectedPrefab != -1) {
+				componentFactory.removePrefab(selectedPrefab);
+				//prefabArr[selectedPrefab];
+			}
+		}
 		/////Test usage to get prefab name or ID///////
 		//if (ImGui::Button("test print prefab name")) {
 		//	//const std::vector<prefabInfoType>& prefabArrayRf = componentFactory.getPrefabArray();
-		//	for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
-		//		std::string name = prefabArrayRf[i].prefabName;
+		//	for (std::size_t i{}; i < componentFactory.getPrefabCount(); ++i) {
+		//		std::string name = componentFactory.getPrefabName(i);
 		//	}
 
 		//}
-		// Create the ImGui Combo dropdown list DO NOT DELETEEEEEEEEEEE
-		//if (ImGui::BeginCombo("Prefab", prefabArrayRf.size() > 0 && selectedPrefab != -1 ? prefabArrayRf[selectedPrefab].prefabName.c_str() : "Select Prefab")) {
+		// //Create the ImGui Combo dropdown list DO NOT DELETEEEEEEEEEEE
+		//if (ImGui::BeginCombo("Prefab", componentFactory.getPrefabCount() > 0 && selectedPrefab != -1 ? componentFactory.getPrefabName(selectedPrefab).c_str() : "Select Prefab")) {
 		//	for (int i = 0; i < prefabArr.size(); i++) { //this loops through the prefabArray max size is size of prefab
 		//		bool isSelected = (selectedPrefab == prefabArr[i]);
-		//		if (ImGui::Selectable((prefabArrayRf[prefabArr[i]].prefabName).c_str(), isSelected)) {
+		//		if (ImGui::Selectable((componentFactory.getPrefabName(selectedPrefab)).c_str(), isSelected)) {
 		//			selectedPrefab = prefabArr[i];  // Update the selected item
 		//			//selectedPrefab = i;  // Save the selected item //Entity id might exceed this number
 		//			//char* p = (prefabArrayRf[i].prefabName).data();
 		//			selectedEntity = -1;
-		//			strcpy_s(prefabName, (prefabArrayRf[prefabArr[i]].prefabName).data());
+		//			strcpy_s(prefabName, (componentFactory.getPrefabName(selectedPrefab)).data());
 		//			//prefabName = (prefabArrayRf[i].prefabName).data();
 		//		}
 		//		if (isSelected) {
@@ -333,6 +360,7 @@ namespace png {
 		//	}
 		//	ImGui::EndCombo();
 		//}
+		// 
 		//if (ImGui::BeginCombo("Object", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(selectedEntity)).c_str() : currItemIndex == -2 ? "Background" : "Select Object")) {
 		//	if (ImGui::Selectable("Background", true)) {
 		//		currItemIndex = -2;
@@ -588,24 +616,7 @@ namespace png {
 			componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
 		}
 		if (texCount >= assetsManager.getAssetCount<textureType>() - 1) texCount = 0;
-		//System gets each entity's data based on matching signature
-		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < maxEntity; ++i) {
-			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
-			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.getEntityStatus(i) == entityStatus::kIsActive) {
-				//(componentFactory.isEntity(i))
-				entityCount++;
-				entitiesArr.emplace_back(i);
-			}
-			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.getEntityStatus(i) == entityStatus::kIsPrefab) {
-				//(componentFactory.isEntity(i))
-				prefabCount++;
-				prefabArr.emplace_back(i);
-			}
-			if (entityCount == componentFactory.getEntityCount() - componentFactory.getPrefabCount() && prefabCount == componentFactory.getPrefabCount()) {
-				break;
-			}
 
-		}
 		// Create the ImGui Combo dropdown list
 		if (ImGui::BeginCombo("Object", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(selectedEntity)).c_str() : currItemIndex == -2? "Background" : "Select Object")) {
 			if (ImGui::Selectable("Background", true)) {
