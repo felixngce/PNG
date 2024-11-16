@@ -104,16 +104,16 @@ namespace png {
 		}
 
 		// Load audio from file
-		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/Music", ".wav");
+		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");
 		for (const fs::path& file : musicFiles) {
-			std::string filepath_name = "../Extern/Assets/Audio/Music";
+			std::string filepath_name = "../Extern/Assets/Audio/BGM";
 			filepath_name += file.string();
 			this->addAsset<audioType>(file.stem().string(), filepath_name);
 		
 		}
 		// Load audio from file
-		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
-		for (const fs::path& file : musicFiles) {
+		std::vector<fs::path> sfxFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
+		for (const fs::path& file : sfxFiles) {
 			std::string filepath_name = "../Extern/Assets/Audio/SFX";
 			filepath_name += file.string();
 			this->addAsset<audioType>(file.stem().string(), filepath_name);
@@ -134,7 +134,7 @@ namespace png {
 	}
 
 
-	//template specialization for loadAsset function
+	//Load textures
 	template<>
 	void assetsManagerType::loadAsset<textureType>(textureType& texture, std::string fileName) {
 		GLuint textureID{};
@@ -203,12 +203,13 @@ namespace png {
 		return;
 	}
 
-	//template specialization for loadAsset function
+	//Load audio
+
 
 
 
 	template<>
-	void assetsManagerType::loadAsset<audioType>(audioType& texture, std::string fileName) {
+	void assetsManagerType::loadAsset<audioType>(audioType& audio, std::string fileName) {
 		
 		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 		return;

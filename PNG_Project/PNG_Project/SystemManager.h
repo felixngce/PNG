@@ -3,6 +3,7 @@
 #include "Transformation.h"
 #include "Factory.h"
 #include "Assets.h"
+#include "Audio.h"
 
 namespace png {
 
@@ -19,7 +20,6 @@ namespace png {
 	private:
 		renderingSystemType renderingSystem;
 		transformationSystemType transformationSystem;
-	private:
-		assetsManagerType& assetsManagerRf;
+		audioSystemType audioSystem;
 	};
 }

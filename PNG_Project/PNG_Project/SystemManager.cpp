@@ -5,7 +5,8 @@
 using Clock = std::chrono::high_resolution_clock;
 using TimePoint = std::chrono::time_point<Clock>;
 namespace png {
-	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : renderingSystem{ factoryRf, assetsManagerRf }, transformationSystem{factoryRf, assetsManagerRf} {}
+	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : renderingSystem{ factoryRf, assetsManagerRf },
+		transformationSystem{ factoryRf, assetsManagerRf }, audioSystem{ factoryRf, assetsManagerRf } {}
 	double measureTime(std::function<void()> systemFunction) {
 		
 		auto start = Clock::now();
@@ -18,14 +19,15 @@ namespace png {
 		/*physicsSystem.init();
 		logicSystem.init();
 		animationSystem.init();*/
+		audioSystem.init();
 		renderingSystem.init();
 		transformationSystem.init();
 		// audio init
-		audioEngine::init(assetsManagerRf);
+		//audioEngine::init(assetsManagerRf);
 	}
 
 	void systemManagerType::update() {
-		audioEngine::update();
+		audioSystem.update();
 
 		//physicsSystem.update();
 		//logicSystem.update();
@@ -46,7 +48,7 @@ namespace png {
 		//logicSystem.terminate();
 		//physicsSystem.terminate();
 
-		audioEngine::terminate();
+		audioSystem.terminate();
 		return;
 	}
 

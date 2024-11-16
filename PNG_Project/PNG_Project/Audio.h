@@ -29,6 +29,10 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <iostream>
 #include "fmod_errors.h"
 
+#include "Factory.h"
+#include "Assets.h"
+#include "System.h"
+
 namespace png {
 
 	
@@ -62,11 +66,13 @@ namespace png {
 		ChannelMap mChannels;
 	};
 
-	class audioEngine{
+	class audioSystemType : public baseSystemType{
 	public:
-		static void init(assetsManagerType& assetsManagerRf);
-		static void update();
-		static void terminate();
+
+		audioSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{factoryRf}, assetsManagerRf { assetsManagerRf } {}
+		void init()override;
+		void update()override;
+		void terminate()override;
 
 		static int errorCheck(FMOD_RESULT result); // function for checking the error
 
@@ -93,6 +99,7 @@ namespace png {
 
 	private:
 		//FMOD::System* pSystem;
+		factoryType& componentFactory;
 		assetsManagerType& assetsManagerRf;
 
 		
