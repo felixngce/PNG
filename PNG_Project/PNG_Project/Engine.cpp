@@ -138,7 +138,7 @@ namespace png {
 
 	void engineType::run() {
 
-		
+
 
 		glfwMakeContextCurrent(window->ptr_window);
 
@@ -146,15 +146,15 @@ namespace png {
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
 
-		
-/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
+
+		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
 
-//std::string audioFilePath = "../Extern/Assets/Mini-Level-Starting-Breath_1.wav";
+		//std::string audioFilePath = "../Extern/Assets/Mini-Level-Starting-Breath_1.wav";
 
 
 
-/*------------------------------------------- end of audio FMOD code ------------------------------------*/
+		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
 
 
 		gui::load();
@@ -164,7 +164,7 @@ namespace png {
 		ImTextureID texID = (void*)(intptr_t)gameTextureID;
 		ImGui::Image(texID, availableSize);
 
-		
+
 		// Check if mouse is in the screen, print the x and y coordinates
 		ImVec2 screenPos = engineType::getWindowPosition();
 		ImVec2 screenSize = availableSize;
@@ -176,8 +176,8 @@ namespace png {
 		//double mousePosy;
 		//InputHandler::getMousePosition(mousePosx, mousePosy);
 		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
-		
-		
+
+
 
 		gui::end();
 		//ImGui Start, all codes and system calls should be between this and 
@@ -203,34 +203,18 @@ namespace png {
 		ImGui::Text("File will be overwritten if an ");
 		ImGui::Text("existing file name is given.");
 		gui::end();
-		gui::begin("Inspector");
+		gui::begin("Audio");
+		//const std::vector<float> vol{};
+		/*ImVec2 vol;
+		ImGui::BeginListBox("Audio", vol);
+		ImGui::EndListBox();*/
+		//const std::unordered_map<std::string, audioType>& assetsManager.getAllAssets<audioType>();
 
-
-		static int entityCount = 0;
-		static int prefabCount = 0;
-		static int currItemIndex = -1;
-		static int texItemIndex = -1;
-
-		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
-		//ImGui::DebugStartItemPicker();
-		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
-
-		//ImGui::Checkbox("Render Background", &setBackground);
-		//ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
-
-		// if (ImGui::Button("Add Game Object")) {
-		// 	eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
-		// }
-		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+		gui::end();
+		gui::begin("Prefabs");
 		
-		static std::vector<std::size_t> entitiesArr;
-		static std::vector<std::size_t> prefabArr;
-
-
-		static std::vector<std::string> texKeys;
 		static int texCount = 0;
 		static int selectedTex = 0;
-		static int selectedPrefab = -1;
 		static bool checkBox = false;
 		static std::vector<float> extremeSizes = gui::getWindowSize();
 		//ImGuiSliderFlags s = 3;
@@ -238,11 +222,16 @@ namespace png {
 		static float rot[1] = { 0 };
 		static float pos[2] = { 0 , 0 };
 		static float color[4] = { 0, 0, 0, 0 };
-		size_t maxEntity = componentFactory.getMaxEntity();
 
-		
+		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		static std::vector<std::size_t> prefabArr;
+		static int selectedPrefab = -1;
+		static int prefabCount = 0;
+
+
 		static char prefabName[256] = "Prefab";
 		//ImGui::InputTextWithHint("Filename", "Filename to save to", buf, 64);
+
 		ImGui::InputTextWithHint("Prefab Name", "Required to add Prefabs", prefabName, 256);
 		if (ImGui::Button("Add Prefab")) {
 			//Find first of inactive
@@ -291,15 +280,17 @@ namespace png {
 			else {
 				ImGui::Text("Duplicate Detected. Unable to add");
 			}
-					
-					
-					//break;
-				//}
-			//}
+
+
+			//break;
+		//}
+	//}
 		}
 		if (ImGui::Button("Save Prefab")) {
 			componentFactory.savePrefab();
 		}
+
+
 		//if (ImGui::Button("Delete Selected Prefab")) {
 		//	if (selectedPrefab != -1) {
 		//		componentFactory.removePrefab(selectedPrefab);
@@ -363,6 +354,30 @@ namespace png {
 		//	ImGui::EndCombo();
 		//}
 		//HAVE TO HAVE A PREFAB DROPDOWN NOW
+		gui::end();
+		gui::begin("Inspector");
+		
+
+		static int entityCount = 0;
+		static int currItemIndex = -1;
+		static int texItemIndex = -1;
+
+		//ImGui::DebugStartItemPicker();
+		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
+
+		//ImGui::Checkbox("Render Background", &setBackground);
+		//ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+
+		// if (ImGui::Button("Add Game Object")) {
+		// 	eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
+		// }
+		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+		
+		static std::vector<std::size_t> entitiesArr;
+		static std::vector<std::string> texKeys;
+	
+		size_t maxEntity = componentFactory.getMaxEntity();
+
 		ImGui::SeparatorText("Object");
 		if (ImGui::Button("Add Game Object")) {
 			//eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
@@ -623,7 +638,7 @@ namespace png {
 					if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
 						currItemIndex = entitiesArr[i];  // Update the selected item
 						selectedEntity = entitiesArr[i];  // Save the selected item
-						selectedPrefab = -1;
+				
 					}
 					if (isSelected) {
 						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused

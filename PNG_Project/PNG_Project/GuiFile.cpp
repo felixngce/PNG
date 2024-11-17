@@ -111,7 +111,9 @@ void gui::begin(const char * windowName){ // Define the start of a window with w
     To create a new window and output text
     */
     //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
-    ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove);
+    //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove);
+    //Uncomment to move windows
+    ImGui::Begin(windowName, 0);
 
 }
 
@@ -140,12 +142,45 @@ void gui::unload() { //Unload the ImGui //ImGui Functions should not be called a
 }
 
 std::vector<float> gui::getWindowSize() {
-    std::string filePath = ".\imgui.json";
+    std::string filePath = "../Extern/Assets/ImGui/imgui.json";
     rapidjson::Document data; 
+
     
     if (png::fileManagerType::getInstance().readJSON(filePath, data)) {
-        std::vector<float> sizes{ data["max_width"].GetFloat() > data["max_height"].GetFloat() ? data["max_width"].GetFloat(): data["max_height"].GetFloat() , data["min_width"].GetFloat() < data["min_height"].GetFloat() ? data["min_width"].GetFloat() : data["min_height"].GetFloat() };
+        const rapidjson::Value& window_data = data["window_size"];
+
+        //std::cout << data["window_size"].GetFloat() << std::endl; 
+        std::vector<float> sizes{ window_data["max_width"].GetFloat() > window_data["max_height"].GetFloat() ? window_data["max_width"].GetFloat(): window_data["max_height"].GetFloat() , window_data["min_width"].GetFloat() < window_data["min_height"].GetFloat() ? window_data["min_width"].GetFloat() : window_data["min_height"].GetFloat() };
         return sizes;
     }
-    else return std::vector<float>{ 1600, -1600};
 }
+
+//if (!entityObject.HasMember("Color Component") || !entityObject["Color Component"].IsObject()) {
+//std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+//return;
+//            }
+//            const rapidjson::Value& component = entityObject["Color Component"];
+//
+//            if (!component.HasMember("r") || !component["r"].IsFloat()) {
+//                std::cerr << "No member r" << "Function: " << __FUNCSIG__ << std::endl;
+//                return;
+//            }
+//            data.r = component["r"].GetFloat();
+//
+//            if (!component.HasMember("g") || !component["g"].IsFloat()) {
+//                std::cerr << "No member g" << "Function: " << __FUNCSIG__ << std::endl;
+//                return;
+//            }
+//            data.g = component["g"].GetFloat();
+//
+//            if (!component.HasMember("b") || !component["b"].IsFloat()) {
+//                std::cerr << "No member b" << "Function: " << __FUNCSIG__ << std::endl;
+//                return;
+//            }
+//            data.b = component["b"].GetFloat();
+//
+//            if (!component.HasMember("a") || !component["a"].IsFloat()) {
+//                std::cerr << "No member a" << "Function: " << __FUNCSIG__ << std::endl;
+//                return;
+//            }
+//            data.a = component["a"].GetFloat();

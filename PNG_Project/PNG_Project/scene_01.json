@@ -12,13 +12,13 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 734.329833984375,
-                "y": -384.83575439453125
+                "x": 904.5399780273438,
+                "y": -44.40999984741211
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 0.41999998688697815,
+                    "y": 2.7899999618530273
                 },
                 "Rotation": 0.0
             },
@@ -26,9 +26,9 @@
                 "texture Name": "Tile_Cracked_Star_Fill"
             },
             "Box Collider Component": {
-                "isGrid": false,
-                "Width": 0.12195122241973877,
-                "Height": 0.20408163964748383
+                "isGrid": true,
+                "Width": 0.05121951177716255,
+                "Height": 0.5693877935409546
             }
         },
         {
