@@ -39,8 +39,6 @@ namespace png {
         audioSystemType::errorCheck(FMOD::Studio::System::create(&mpStudioSystem));
         // initialising fmod with 32 channels
         audioSystemType::errorCheck(mpStudioSystem->initialize(32, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, nullptr));
-        //audioSystemType::errorCheck(FMOD::System_Create(&mpSystem));
-        //audioSystemType::errorCheck(mpSystem->init(32, FMOD_INIT_NORMAL, nullptr));
     }
 
     // destructor fmod to unload fmod system
@@ -100,6 +98,16 @@ namespace png {
         //}
 
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
+        //auto texMap = assetsManager.getAllAssets<audioType>();
+		//for (auto& [key, value] : texMap) {
+  //          FMOD::Channel* mainChannel = nullptr;
+
+  //          sgpImplementation->mChannels[key] = nullptr;
+		//	if (value.sound) {
+		//		std::cout << "audio is loaded" << std::endl;
+		//	}
+		//}
+
         // music loading
         //loadSound("../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav", /*3D=*/false, /*Looping=*/FMOD_LOOP_NORMAL, /*Streaming=*/false);
         //// sfx loading
@@ -116,6 +124,39 @@ namespace png {
         //else {
         //    std::cout << "loading sound" << std::endl;
         //}
+    }
+    void audioSystemType::playAudio(const std::string& audioName) {
+        // Fetch the audio asset from assetsManager
+        try {
+            auto& audioAsset = assetsManager.getAsset<audioType>(audioName);
+
+            // Play the sound using FMOD
+            FMOD::Channel* channel = nullptr;
+            FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+                audioAsset.sound,
+                nullptr,
+                false,
+                &channel
+            );
+
+            if (result != FMOD_OK) {
+                std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << " while playing: " << audioName << std::endl;
+                return;
+            }
+
+            // Configure channel settings
+            if (channel) {
+				float masterVolume = audioType::BGM ? bgmVolume : sfxVolume;
+				std::cout << "Playing audio '" << audioName << "' with volume " << masterVolume * audioAsset.volume << std::endl;
+				channel->setVolume(masterVolume * audioAsset.volume); // Volume range: 0.0f to 1.0f
+                channel->setMode(FMOD_LOOP_NORMAL); // Enables looping
+                channel->setLoopCount(audioAsset.type == audioType::BGM ? -1 : 0); // Infinite loop for BGM, once for SFX
+                sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
+            }
+        }
+        catch (const std::exception& ex) {
+            std::cerr << "Error: Failed to play audio '" << audioName << "'. " << ex.what() << std::endl;
+        }
     }
 
     bool isSoundPlaying = false;
@@ -155,39 +196,45 @@ namespace png {
                 }
             }
 
+            /*          
+            Ideally whenever we want to play a sound, we send an event with the sound name to audio system.
+			Audio system will then call playAudio so there's no file path hardcode in here.
+            */
             if (InputHandler::audio5) {
                 InputHandler::audio7 = false;
                 InputHandler::audio6 = false;
-                FMOD::Channel* breath1Channel = nullptr;
-                    FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
-                        assetsManager.getAsset<audioType>("Mini-Level-Starting-Breath_1").sound,
-                        nullptr,
-                        false,
-                        &breath1Channel);
-                    if (result != FMOD_OK) {
-                        std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
-                    }
-                    else{
-                        breath1Channel->setVolume(0.5f); // Volume range: 0.0f to 1.0f
-                    }
+				playAudio("Mini-Level-Starting-Breath_1");
+                //FMOD::Channel* breath1Channel = nullptr;
+                //    FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+                //        assetsManager.getAsset<audioType>("Mini-Level-Starting-Breath_1").sound,
+                //        nullptr,
+                //        false,
+                //        &breath1Channel);
+                //    if (result != FMOD_OK) {
+                //        std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+                //    }
+                //    else{
+                //        breath1Channel->setVolume(0.5f); // Volume range: 0.0f to 1.0f
+                //    }
 					InputHandler::audio5 = false;
             }
             
             if (InputHandler::audio6) {
                 InputHandler::audio5 = false;
                 InputHandler::audio7 = false;
-                FMOD::Channel* breath1Channel = nullptr;
-                FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
-                    assetsManager.getAsset<audioType>("Mini-Level-Starting-Breath_2").sound,
-                    nullptr,
-                    false,
-                    &breath1Channel);
-                if (result != FMOD_OK) {
-                    std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
-                }
-                else {
-                    breath1Channel->setVolume(0.5f); // Volume range: 0.0f to 1.0f
-                }
+				playAudio("Mini-Level-Starting-Breath_2");
+                //FMOD::Channel* breath1Channel = nullptr;
+                //FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+                //    assetsManager.getAsset<audioType>("Mini-Level-Starting-Breath_2").sound,
+                //    nullptr,
+                //    false,
+                //    &breath1Channel);
+                //if (result != FMOD_OK) {
+                //    std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+                //}
+                //else {
+                //    breath1Channel->setVolume(0.5f); // Volume range: 0.0f to 1.0f
+                //}
                 InputHandler::audio6 = false;
 
             }
@@ -195,18 +242,20 @@ namespace png {
                 InputHandler::audio5 = false;
                 InputHandler::audio6 = false;
 
-                FMOD::Channel* breath1Channel = nullptr;
-                FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
-                    assetsManager.getAsset<audioType>("Mini-Level-Starting-Breath_3").sound,
-                    nullptr,
-                    false,
-                    &breath1Channel);
-                if (result != FMOD_OK) {
-                    std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
-                }
-                else {
-                    breath1Channel->setVolume(0.5f); // Volume range: 0.0f to 1.0f
-                }
+                playAudio("Mini-Level-Starting-Breath_3");
+
+                //FMOD::Channel* breath1Channel = nullptr;
+                //FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+                //    assetsManager.getAsset<audioType>("Mini-Level-Starting-Breath_3").sound,
+                //    nullptr,
+                //    false,
+                //    &breath1Channel);
+                //if (result != FMOD_OK) {
+                //    std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+                //}
+                //else {
+                //    breath1Channel->setVolume(0.5f); // Volume range: 0.0f to 1.0f
+                //}
                 InputHandler::audio7 = false;
 
             }

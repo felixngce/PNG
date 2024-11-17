@@ -91,6 +91,7 @@ namespace png {
 		this->createAssetsType<assetsType<audioType>>();
 
 		audioCheck(FMOD::System_Create(&fmodSystem));
+		//Initialise sound system with 32 channels
 		audioCheck(fmodSystem->init(32, FMOD_INIT_NORMAL, nullptr));
 
 		// Load Shaders from file
@@ -203,10 +204,6 @@ namespace png {
 	}
 
 	//Load audio
-
-
-
-
 	template<>
 	void assetsManagerType::loadAsset<audioType>(audioType& audio, std::string fileName, audioType::soundType type) {
 		
@@ -218,7 +215,7 @@ namespace png {
 			std::cerr << "Failed to load sound: " << fileName << std::endl;		
 		}
 		//Load volume 
-
+		audio.volume = 0.5f;
 		return;
 	}
 	//Overload function for unloading asset

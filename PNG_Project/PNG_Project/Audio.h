@@ -62,7 +62,6 @@ namespace png {
 
 		BankMap mBanks;
 		EventMap mEvents;
-		//SoundMap mSounds;
 		ChannelMap mChannels;
 	};
 
@@ -74,6 +73,7 @@ namespace png {
 		void update()override;
 		void terminate()override;
 
+		void playAudio(const std::string& audioName);
 		static int errorCheck(FMOD_RESULT result); // function for checking the error
 
 		static void loadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);
@@ -99,6 +99,8 @@ namespace png {
 
 	private:
 		//FMOD::System* pSystem;
+		float bgmVolume = 0.6f;
+		float sfxVolume = 0.5f;
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
 
