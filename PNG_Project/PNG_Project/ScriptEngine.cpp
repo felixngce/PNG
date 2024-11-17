@@ -62,6 +62,44 @@ namespace png {
 		return assembly;
 	}
 
+	void scriptEngineType::loadClasses(MonoImage* assemblyImage) {
+		const MonoTableInfo* typeDefinitionsTable = mono_image_get_table_info(assemblyImage, MONO_TABLE_TYPEDEF);
+		int32_t numTypes = mono_table_info_get_rows(typeDefinitionsTable);
+
+		for (int32_t i = 0; i < numTypes; i++)
+		{
+			uint32_t cols[MONO_TYPEDEF_SIZE];
+			mono_metadata_decode_row(typeDefinitionsTable, i, cols, MONO_TYPEDEF_SIZE);
+
+			const char* nameSpace = mono_metadata_string_heap(assemblyImage, cols[MONO_TYPEDEF_NAMESPACE]);
+			const char* name = mono_metadata_string_heap(assemblyImage, cols[MONO_TYPEDEF_NAME]);
+
+			MonoClass* currentMonoClass = mono_class_from_name(assemblyImage, nameSpace, name);
+			//MonoClass* parentClass = mono_class_from_name(engineData->assemblyImage, "png", "entity");
+			//engineData->parentClass = scriptClassType("png", "entityType");
+			std::cout << nameSpace << "." << name << std::endl;
+
+
+			//TODO: Check for nested struct/ class
+			//if (strlen(nameSpace) == 0) {
+			//	std::cerr << "Nested Type: " << name << std::endl;
+			//	continue;
+			//}
+			//else {
+			//	//There will be error if there is nested struct/ class
+			//	bool isEntity = mono_class_is_subclass_of(currentMonoClass, engineData->parentClass.getClass(), false);
+			//	if (isEntity && currentMonoClass != engineData->parentClass.getClass()) {
+			//		std::string nameSpaceString = nameSpace;
+			//		std::string classNameString = name;
+			//		std::string fullPath = nameSpaceString + "." + classNameString;
+			//		std::cerr << fullPath << std::endl;
+
+			//		engineData->entityClasses[fullPath] = std::make_unique<scriptClassType>(nameSpaceString, classNameString);
+			//	}
+			//}
+		}
+	}
+
 	void scriptEngineType::init() {
 		mono_set_assemblies_path("../Extern/mono/4.5");
 
@@ -80,8 +118,21 @@ namespace png {
 		// @param domain: The domain to set as active
 		// @param force: If true, the domain is set as the active domain even if it is not the root domain
 		mono_domain_set(scriptEngineData.appDomain, true);
-		/*MonoAssembly* CoreAssembly = loadCSharpAssembly("../Extern/Scripts/PNG_ScriptCore.dll");
-		MonoImage* assemblyImage = mono_assembly_get_image(CoreAssembly);*/
+		MonoAssembly* CoreAssembly = loadCSharpAssembly("../Extern/Scripts/PNG_ScriptCore.dll");
+		MonoImage* assemblyImage = mono_assembly_get_image(CoreAssembly);
+
+		loadClasses(assemblyImage);
+		MonoClass* entityClass = mono_class_from_name(assemblyImage, "test", "entityType");
+
+		// Create an instance (call's constructor)
+		MonoObject* instance = mono_object_new(scriptEngineData.appDomain, entityClass);
+		mono_runtime_object_init(instance);
+		std::cout << "c++: After constructor called" << std::endl;
+
+		// Call function with no params
+		MonoMethod* printMessageFunc = mono_class_get_method_from_name(entityClass, "printMessage", 0);
+		mono_runtime_invoke(printMessageFunc, instance, 0, nullptr);
+		std::cout << "C++: After msg from c#" << std::endl;
 
 		// Cleanup
 		/*mono_method_desc_free(method_desc);

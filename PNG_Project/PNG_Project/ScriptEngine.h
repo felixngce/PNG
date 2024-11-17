@@ -18,6 +18,7 @@ namespace png {
 	private:
 		char* readBytes(const std::string& assemblyPath, uint32_t* outSize);
 		MonoAssembly* loadCSharpAssembly(const std::string& assemblyPath);
+		void loadClasses(MonoImage* assemblyImage);
 	private:
 		scriptEngineDataType scriptEngineData;
 	private:
