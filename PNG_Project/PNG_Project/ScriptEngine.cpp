@@ -62,37 +62,39 @@ namespace png {
 		return assembly;
 	}
 
-	void scriptEngineType::testRun() {
+	void scriptEngineType::init() {
 		mono_set_assemblies_path("../Extern/mono/4.5");
 
-		//MonoDomain* rootDomain = mono_jit_init("PNG_Project_Runtime");
-		//if (rootDomain == nullptr) {
-		//	throw("Failed to initialize Mono");
-		//}
+		scriptEngineData.rootDomain = mono_jit_init("PNG_Project_Runtime");
+		if (scriptEngineData.rootDomain == nullptr) {
+			throw("Failed to initialize Mono");
+		}
 
-		//// Create a new app domain
-		//// @param domainName: Name of the domain
-		//// @param configFile: Config file to use
-		//char domainName[] = "PNG_Project_Runtime";
-		//MonoDomain* appDomain = mono_domain_create_appdomain(domainName, nullptr);
+		// Create a new app domain
+		// @param domainName: Name of the domain
+		// @param configFile: Config file to use
+		char domainName[] = "PNG_Project_Runtime";
+		scriptEngineData.appDomain = mono_domain_create_appdomain(domainName, nullptr);
 
-		//// Set the app domain as the active domain
-		//// @param domain: The domain to set as active
-		//// @param force: If true, the domain is set as the active domain even if it is not the root domain
-		//mono_domain_set(appDomain, true);
-		///*MonoAssembly* CoreAssembly = loadCSharpAssembly("../Extern/Scripts/PNG_ScriptCore.dll");
-		//MonoImage* assemblyImage = mono_assembly_get_image(CoreAssembly);*/
+		// Set the app domain as the active domain
+		// @param domain: The domain to set as active
+		// @param force: If true, the domain is set as the active domain even if it is not the root domain
+		mono_domain_set(scriptEngineData.appDomain, true);
+		/*MonoAssembly* CoreAssembly = loadCSharpAssembly("../Extern/Scripts/PNG_ScriptCore.dll");
+		MonoImage* assemblyImage = mono_assembly_get_image(CoreAssembly);*/
 
-		//// Cleanup
-		///*mono_method_desc_free(method_desc);
-		//mono_jit_cleanup(domain);*/
+		// Cleanup
+		/*mono_method_desc_free(method_desc);
+		mono_jit_cleanup(domain);*/
+	}
 
-		//mono_domain_set(mono_get_root_domain(), false);
+	void scriptEngineType::terminate(){
+		mono_domain_set(mono_get_root_domain(), false);
 
-		//mono_domain_unload(appDomain);
-		//appDomain = nullptr;
+		mono_domain_unload(scriptEngineData.appDomain);
+		scriptEngineData.appDomain = nullptr;
 
-		/*mono_jit_cleanup(rootDomain);
-		rootDomain = nullptr;*/
+		mono_jit_cleanup(scriptEngineData.rootDomain);
+		scriptEngineData.rootDomain = nullptr;
 	}
 }

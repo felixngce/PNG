@@ -101,6 +101,7 @@ namespace png {
 		componentFactory.init();
 		assetsManager.init();
 		png::physicsSystem phySystemInstance(componentFactory);
+		scriptEngineType::getInstance().init();
 		systemManager.init();
 		
 
@@ -145,9 +146,6 @@ namespace png {
 
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
-
-
-		scriptEngineType::getInstance().testRun();
 		
 /* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
@@ -764,6 +762,7 @@ namespace png {
 		RenderBatch::Shutdown();
 		gui::unload();
 		systemManager.terminate();
+		scriptEngineType::getInstance().terminate();
 		assetsManager.terminate();
 		componentFactory.terminate();
 		glfwDestroyWindow(window->ptr_window);
