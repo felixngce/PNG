@@ -225,13 +225,12 @@ namespace png {
 		static int prefabCount = 0;
 	
 		static int entityCount = 0;
-		static int prefabCount = 0;
 		static int currItemIndex = -1;
 		static int texItemIndex = -1;
 		static int audioBGMItemIndex = -1;
 		static int audioSFXItemIndex = -1;
 
-		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		//ImGui::DebugStartItemPicker();
 		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
 
@@ -244,7 +243,7 @@ namespace png {
 		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 		
 		static std::vector<std::size_t> entitiesArr;
-		static std::vector<std::size_t> prefabArr;
+		//static std::vector<std::size_t> prefabArr;
 
 
 		static std::vector<std::string> texKeys;
@@ -394,9 +393,9 @@ namespace png {
 		gui::begin("Inspector");
 		
 
-		static int entityCount = 0;
-		static int currItemIndex = -1;
-		static int texItemIndex = -1;
+		//static int entityCount = 0;
+		//static int currItemIndex = -1;
+		//static int texItemIndex = -1;
 
 		//ImGui::DebugStartItemPicker();
 		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
@@ -409,8 +408,8 @@ namespace png {
 		// }
 		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 		
-		static std::vector<std::size_t> entitiesArr;
-		static std::vector<std::string> texKeys;
+		//static std::vector<std::size_t> entitiesArr;
+		//static std::vector<std::string> texKeys;
 	
 		size_t maxEntity = componentFactory.getMaxEntity();
 
