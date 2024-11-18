@@ -203,13 +203,20 @@ namespace png {
 		ImGui::Text("File will be overwritten if an ");
 		ImGui::Text("existing file name is given.");
 		gui::end();
+		gui::begin("Text");
+		static char text[256] = "";
+		ImGui::InputTextWithHint("Text", "Add text here", text, 256);
+		static bool add = false;
+		add = ImGui::Button("Add Text");
+		gui::end();
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
 		/*ImVec2 vol;
 		ImGui::BeginListBox("Audio", vol);
 		ImGui::EndListBox();*/
 		//const std::unordered_map<std::string, audioType>& assetsManager.getAllAssets<audioType>();
-
+		 
+		assetsManager.getFMODSystem();
 		gui::end();
 		gui::begin("Prefabs");
 		
@@ -227,7 +234,7 @@ namespace png {
 		static std::vector<std::size_t> prefabArr;
 		static int selectedPrefab = -1;
 		static int prefabCount = 0;
-
+		
 
 		static char prefabName[256] = "Prefab";
 		//ImGui::InputTextWithHint("Filename", "Filename to save to", buf, 64);
