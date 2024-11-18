@@ -210,6 +210,8 @@ namespace png {
 		static int prefabCount = 0;
 		static int currItemIndex = -1;
 		static int texItemIndex = -1;
+		static int audioBGMItemIndex = -1;
+		static int audioSFXItemIndex = -1;
 
 		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		//ImGui::DebugStartItemPicker();
@@ -228,8 +230,11 @@ namespace png {
 
 
 		static std::vector<std::string> texKeys;
+		static std::vector<std::string> audioKeys;
 		static int texCount = 0;
+		static int audioSFXCount = 0;
 		static int selectedTex = 0;
+		static int selectedSFXAudio = 0;
 		static int selectedPrefab = -1;
 		static bool checkBox = false;
 		static std::vector<float> extremeSizes = gui::getWindowSize();
@@ -479,6 +484,57 @@ namespace png {
 
 		}
 		ImGui::SeparatorText("Settings");
+
+		//std::string objectName = "GameObject";
+		// Load all texture assets for material
+		auto audioMap = assetsManager.getAllAssets<audioType>();
+		if (audioKeys.size() == 0) {
+			for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end() ; ++i) {
+				std::cout << "SFX Audio type" << i->second.type << std::endl;
+				audioKeys.emplace_back(i->first);
+				//texCount = 0;
+			}
+		}
+
+		ImGui::Text("Choose an SFX");
+		//Select went off
+		if (ImGui::BeginCombo("SFX Audio", ((audioSFXItemIndex >= 0) && (assetsManager.getAssetCount<audioType>() > 0) && selectedSFXAudio <= audioSFXCount ? (audioKeys[selectedSFXAudio]).c_str() : "Select SFX Audio"))) {
+			//if (ImGui::Selectable("", true)) {
+			//	currItemIndex = -2;
+			//	selectedEntity = -1;
+			//	ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+			//}
+			//else {
+			//for (int i = 0; i < entitiesArr.size(); i++) {
+			//for (std::size_t i{}; i < assetsManager.getAssetCount<textureType>(); ++i) {
+			for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end(); ++i) {
+				if ((i->second.type == audioType::SFX)) {
+					bool isSelected = (audioSFXItemIndex == audioSFXCount);
+					if (ImGui::Selectable((i->first).c_str(), isSelected)) {
+						audioSFXItemIndex = audioSFXCount;  // Update the selected item	
+						selectedSFXAudio = audioSFXCount;  // Save the selected item
+						//textureComponentType texComponentData{};
+						//texComponentData.textureName = i->first;
+						if (selectedEntity != -1) {
+							//componentFactory.setComponent<textureComponentType>(selectedEntity, texComponentData);
+						}
+					}
+					audioSFXCount++;
+
+
+					if (isSelected) {
+						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+
+
+
+					}
+				}
+			}
+
+			ImGui::EndCombo();
+		}
+
+
 		ImGui::ColorPicker4("Color Picker", color);
 	
 		if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
