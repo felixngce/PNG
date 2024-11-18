@@ -76,13 +76,15 @@ namespace png {
 		void playAudio(const std::string& audioName);
 		static int errorCheck(FMOD_RESULT result); // function for checking the error
 
-		static void loadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);
-		static void loadEvent(const std::string& strEventName);
+
 		//static bool loadSound(const std::string& strSoundName, bool b3d = true, bool bLooping = false, bool bStream = false);
 		//static void unloadSound(const std::string& strSoundName);
 		//static int playSound(const std::string& strSoundName, const vector3& vPos = { 0, 0, 0 }, float fVolumedB = 0.0f);
+
+		// Unused ATM
+		static void loadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);
+		static void loadEvent(const std::string& strEventName);
 		static void playEvent(const std::string& strEventName);
-		//void playsound(FMOD::Sound* sound)
 		static void stopChannel(int nChannelId);
 		static void stopEvent(const std::string& strEventName, bool bImmediate = false);
 		static void setChannel3dPosition(int nChannelId, const vector3& vPosition);
@@ -99,8 +101,13 @@ namespace png {
 
 	private:
 		//FMOD::System* pSystem;
-		float bgmVolume = 0.6f;
-		float sfxVolume = 0.5f;
+
+		float bgmVolume = 0.75f; //BGM Master Volume
+		float sfxVolume = 0.75f; //SFX Master Volume
+
+		// Can switch to vector if multiple BGMs need to be played at once
+		std::string selectedBGMName = "Meaning_BGM-1_Loop_A_120bpm"; //Selected BGM
+
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
 

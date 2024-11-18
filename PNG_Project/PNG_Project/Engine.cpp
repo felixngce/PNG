@@ -219,9 +219,41 @@ namespace png {
 		assetsManager.getFMODSystem();
 		gui::end();
 		gui::begin("Prefabs");
+		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		static std::vector<std::size_t> prefabArr;
+		static int selectedPrefab = -1;
+		static int prefabCount = 0;
+	
+		static int entityCount = 0;
+		static int prefabCount = 0;
+		static int currItemIndex = -1;
+		static int texItemIndex = -1;
+		static int audioBGMItemIndex = -1;
+		static int audioSFXItemIndex = -1;
+
+		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//ImGui::DebugStartItemPicker();
+		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
+
+		//ImGui::Checkbox("Render Background", &setBackground);
+		//ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+
+		// if (ImGui::Button("Add Game Object")) {
+		// 	eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
+		// }
+		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
 		
+		static std::vector<std::size_t> entitiesArr;
+		static std::vector<std::size_t> prefabArr;
+
+
+		static std::vector<std::string> texKeys;
+		static std::vector<std::string> audioKeys;
 		static int texCount = 0;
+		static int audioSFXCount = 0;
 		static int selectedTex = 0;
+		static int selectedSFXAudio = 0;
+		//static int selectedPrefab = -1;
 		static bool checkBox = false;
 		static std::vector<float> extremeSizes = gui::getWindowSize();
 		//ImGuiSliderFlags s = 3;
@@ -230,11 +262,7 @@ namespace png {
 		static float pos[2] = { 0 , 0 };
 		static float color[4] = { 0, 0, 0, 0 };
 
-		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
-		static std::vector<std::size_t> prefabArr;
-		static int selectedPrefab = -1;
-		static int prefabCount = 0;
-		
+	
 
 		static char prefabName[256] = "Prefab";
 		//ImGui::InputTextWithHint("Filename", "Filename to save to", buf, 64);
@@ -360,8 +388,9 @@ namespace png {
 
 		//	ImGui::EndCombo();
 		//}
-		//HAVE TO HAVE A PREFAB DROPDOWN NOW
+		//HAVE TO HAVE A PREFAB DROPDOWN NOW	
 		gui::end();
+	
 		gui::begin("Inspector");
 		
 
@@ -479,28 +508,77 @@ namespace png {
 			texItemIndex++;
 			checkBox = colliData.isGrid;
 
-		} else if (selectedPrefab != -1) {
-			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedPrefab);
-			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedPrefab);
-			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(selectedPrefab);
-			textureComponentType texData = componentFactory.getComponentData<textureComponentType>(selectedPrefab);
-			boxCollider2DComponentType colliData = componentFactory.getComponentData<boxCollider2DComponentType>(selectedPrefab);
-			scale[0] = xformData.scale.x;
-			scale[1] = xformData.scale.y;
-			rot[0] = xformData.rotation;
-			pos[0] = posData.pos.x;
-			pos[1] = posData.pos.y;
-			color[0] = colorData.r;
-			color[1] = colorData.g;
-			color[2] = colorData.b;
-			color[3] = colorData.a;
-			//selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
-			texItemIndex++;
-			checkBox = colliData.isGrid;
+		} 
+		// else if (selectedPrefab != -1) {
+		// 	xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedPrefab);
+		// 	positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedPrefab);
+		// 	colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(selectedPrefab);
+		// 	textureComponentType texData = componentFactory.getComponentData<textureComponentType>(selectedPrefab);
+		// 	boxCollider2DComponentType colliData = componentFactory.getComponentData<boxCollider2DComponentType>(selectedPrefab);
+		// 	scale[0] = xformData.scale.x;
+		// 	scale[1] = xformData.scale.y;
+		// 	rot[0] = xformData.rotation;
+		// 	pos[0] = posData.pos.x;
+		// 	pos[1] = posData.pos.y;
+		// 	color[0] = colorData.r;
+		// 	color[1] = colorData.g;
+		// 	color[2] = colorData.b;
+		// 	color[3] = colorData.a;
+		// 	//selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
+		// 	texItemIndex++;
+		// 	checkBox = colliData.isGrid;
 
 
-		}
+		// }
 		ImGui::SeparatorText("Settings");
+
+		//std::string objectName = "GameObject";
+		// Load all texture assets for material
+		auto audioMap = assetsManager.getAllAssets<audioType>();
+		if (audioKeys.size() == 0) {
+			for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end() ; ++i) {
+				std::cout << "SFX Audio type" << i->second.type << std::endl;
+				audioKeys.emplace_back(i->first);
+				//texCount = 0;
+			}
+		}
+
+		ImGui::Text("Choose an SFX");
+		//Select went off
+		if (ImGui::BeginCombo("SFX Audio", ((audioSFXItemIndex >= 0) && (assetsManager.getAssetCount<audioType>() > 0) && selectedSFXAudio <= audioSFXCount ? (audioKeys[selectedSFXAudio]).c_str() : "Select SFX Audio"))) {
+			//if (ImGui::Selectable("", true)) {
+			//	currItemIndex = -2;
+			//	selectedEntity = -1;
+			//	ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+			//}
+			//else {
+			//for (int i = 0; i < entitiesArr.size(); i++) {
+			//for (std::size_t i{}; i < assetsManager.getAssetCount<textureType>(); ++i) {
+			for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end(); ++i) {
+				if ((i->second.type == audioType::SFX)) {
+					bool isSelected = (audioSFXItemIndex == audioSFXCount);
+					if (ImGui::Selectable((i->first).c_str(), isSelected)) {
+						audioSFXItemIndex = audioSFXCount;  // Update the selected item	
+						selectedSFXAudio = audioSFXCount;  // Save the selected item
+						//textureComponentType texComponentData{};
+						//texComponentData.textureName = i->first;
+						if (selectedEntity != -1) {
+							//componentFactory.setComponent<textureComponentType>(selectedEntity, texComponentData);
+						}
+					}
+					audioSFXCount++;
+
+
+					if (isSelected) {
+						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+					}
+				}
+			}
+
+			ImGui::EndCombo();
+		}
+
+
 		ImGui::ColorPicker4("Color Picker", color);
 	
 		if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
@@ -659,12 +737,7 @@ namespace png {
 			ImGui::EndCombo();
 		}
 
-			//componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
-
-
-
-
-
+		//componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
 		gui::end();
 		gui::begin("File Space");
 		gui::end();

@@ -59,10 +59,10 @@ namespace png {
 			BGM,
 			SFX
 		};
-		std::string audioFileName;
+		std::string audioFileName{};
 		FMOD::Sound* sound;
 		soundType type;
-		float volume;
+		float volume{};
 		
 	};
 

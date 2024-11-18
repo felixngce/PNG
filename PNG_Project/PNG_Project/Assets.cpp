@@ -216,6 +216,7 @@ namespace png {
 		}
 		//Load volume 
 		audio.volume = 0.5f;
+		audio.type = type;
 		return;
 	}
 	//Overload function for unloading asset

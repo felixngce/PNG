@@ -83,6 +83,8 @@ namespace png {
         sgpImplementation = new implementation;
         implementation tempimplementation{};
 
+        
+
         //FMOD_RESULT result;
         //result = FMOD::System_Create(&pSystem);
         //
@@ -129,7 +131,22 @@ namespace png {
         // Fetch the audio asset from assetsManager
         try {
             auto& audioAsset = assetsManager.getAsset<audioType>(audioName);
+            // Check if this audio is already playing
+            if (audioAsset.type == audioAsset.BGM) {
+                for (auto& [channelId, channel] : sgpImplementation->mChannels) {
+                    if (channel) {
+                        bool isPlaying = false;
+                        channel->isPlaying(&isPlaying);
 
+                        FMOD::Sound* currentSound = nullptr;
+                        channel->getCurrentSound(&currentSound);
+
+                        if (isPlaying && currentSound == audioAsset.sound) {
+                            return; // Avoid playing the same sound again
+                        }
+                    }
+                }
+            }
             // Play the sound using FMOD
             FMOD::Channel* channel = nullptr;
             FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
@@ -167,34 +184,66 @@ namespace png {
         if (sgpImplementation) {
             sgpImplementation->update();
 
-            //std::cout << "audio is updating" << std::endl;
-            vector3 soundPosition(10.0f, 5.0f, 0.0f); // Set the position in 3D space
-            float volume = -10.0f;
-            FMOD::Channel* mainChannel = nullptr;
-            if (!isSoundPlaying) {
-                FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
-                    assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm").sound,
-                    //sgpImplementation->mSounds[R"(../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav)"],
-                    nullptr,
-                    false,
-                    &mainChannel);
-                if (result != FMOD_OK) {
-                    std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
-                }
-                else if (mainChannel) {
-                    mainChannel->setVolume(0.2f); // Volume range: 0.0f to 1.0f
-                    mainChannel->setMode(FMOD_LOOP_NORMAL); // Enables looping
-                    mainChannel->setLoopCount(-1); // 0 = infinite loop
-                    mainChannel->isPlaying(&isSoundPlaying);
-                }
-                assetsManager.getFMODSystem()->update();
+            if (!selectedBGMName.empty()) {
+                playAudio(selectedBGMName);
+            //    FMOD::Channel* mainChannel = nullptr;
 
+            //    if (!isSoundPlaying) {
+
+            //    FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+            //        assetsManager.getAsset<audioType>(selectedBGMName).sound,
+            //        //sgpImplementation->mSounds[R"(../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav)"],
+            //        nullptr,
+            //        false,
+            //        &mainChannel);
+            //    if (result != FMOD_OK) {
+            //        std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+            //    }
+            //    else if (mainChannel) {
+            //        mainChannel->setVolume(0.2f); // Volume range: 0.0f to 1.0f
+            //        mainChannel->setMode(FMOD_LOOP_NORMAL); // Enables looping
+            //        mainChannel->setLoopCount(-1); // 0 = infinite loop
+            //        mainChannel->isPlaying(&isSoundPlaying);
+            //    }
+            //    assetsManager.getFMODSystem()->update();
+
+            //}
+            //else {
+            //    if (mainChannel) {
+            //        mainChannel->isPlaying(&isSoundPlaying);
+            //    }
+            //}
             }
-            else {
-                if (mainChannel) {
-                    mainChannel->isPlaying(&isSoundPlaying);
-                }
-            }
+
+
+            //std::cout << "audio is updating" << std::endl;
+            //vector3 soundPosition(10.0f, 5.0f, 0.0f); // Set the position in 3D space
+            //float volume = -10.0f;
+            //FMOD::Channel* mainChannel = nullptr;
+            //if (!isSoundPlaying) {
+            //    FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+            //        assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm").sound,
+            //        //sgpImplementation->mSounds[R"(../Extern/Assets/Audio/BGM/Meaning_BGM-1_Loop_A_120bpm.wav)"],
+            //        nullptr,
+            //        false,
+            //        &mainChannel);
+            //    if (result != FMOD_OK) {
+            //        std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl;
+            //    }
+            //    else if (mainChannel) {
+            //        mainChannel->setVolume(0.2f); // Volume range: 0.0f to 1.0f
+            //        mainChannel->setMode(FMOD_LOOP_NORMAL); // Enables looping
+            //        mainChannel->setLoopCount(-1); // 0 = infinite loop
+            //        mainChannel->isPlaying(&isSoundPlaying);
+            //    }
+            //    assetsManager.getFMODSystem()->update();
+
+            //}
+            //else {
+            //    if (mainChannel) {
+            //        mainChannel->isPlaying(&isSoundPlaying);
+            //    }
+            //}
 
             /*          
             Ideally whenever we want to play a sound, we send an event with the sound name to audio system.
