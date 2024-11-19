@@ -5,7 +5,11 @@
 using Clock = std::chrono::high_resolution_clock;
 using TimePoint = std::chrono::time_point<Clock>;
 namespace png {
-	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : renderingSystem{ factoryRf, assetsManagerRf }, transformationSystem{factoryRf, assetsManagerRf} {}
+	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : 
+		renderingSystem{ factoryRf, assetsManagerRf }, 
+		transformationSystem{factoryRf, assetsManagerRf}, 
+		logicSystem{factoryRf}{}
+
 	double measureTime(std::function<void()> systemFunction) {
 		
 		auto start = Clock::now();
@@ -15,9 +19,9 @@ namespace png {
 		return duration.count(); // Time in milliseconds
 	}
 	void systemManagerType::init() {
-		/*physicsSystem.init();
+		//physicsSystem.init();
 		logicSystem.init();
-		animationSystem.init();*/
+		//animationSystem.init();
 		renderingSystem.init();
 		transformationSystem.init();
 		// audio init
@@ -25,28 +29,28 @@ namespace png {
 	}
 
 	void systemManagerType::update() {
-		audioEngine::update();
-
 		//physicsSystem.update();
-		//logicSystem.update();
 		//animationSystem.update();
 		//double renderingTime = measureTime([this]() {renderingSystem.update(); });
 		//double transformationTime = measureTime([this]() {transformationSystem.update(); });
 		//std::cout << "Render Time: " << renderingTime << " ms\n";
 		//std::cout << "xform Time: " << transformationTime << " ms\n";
+		logicSystem.update();
 		transformationSystem.update();
 		renderingSystem.update();
+		audioEngine::update();
 		return;
 	}
 
 	void systemManagerType::terminate() {
+		audioEngine::terminate();
 		transformationSystem.terminate();
 		renderingSystem.terminate();
 		//animtationSystem.terminate();
-		//logicSystem.terminate();
+		logicSystem.terminate();
 		//physicsSystem.terminate();
 
-		audioEngine::terminate();
+		
 		return;
 	}
 
@@ -60,7 +64,7 @@ namespace png {
 		case systemIDType::physicsSysID:
 			//return physicsSystem.getSignature();
 		case systemIDType::logicSysID:
-			//return logicSystem.getSignature();
+			return logicSystem.getSignature();
 		case systemIDType::animationSysID:
 			//return animation.getSignature();
 		default:

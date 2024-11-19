@@ -3,6 +3,7 @@
 #include "Transformation.h"
 #include "Factory.h"
 #include "Assets.h"
+#include "Logic.h"
 
 namespace png {
 
@@ -19,5 +20,6 @@ namespace png {
 	private:
 		renderingSystemType renderingSystem;
 		transformationSystemType transformationSystem;
+		logicSystemType logicSystem;
 	};
 }

@@ -120,6 +120,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="Engine.cpp" />
     <ClCompile Include="Entity.cpp" />
+    <ClCompile Include="Logic.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Maths.cpp" />
     <ClCompile Include="Matrix3x3.cpp" />
@@ -129,6 +130,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClCompile Include="Factory.cpp" />
     <ClCompile Include="RenderBatch.cpp" />
     <ClCompile Include="Rendering.cpp" />
+    <ClCompile Include="ScriptConnector.cpp" />
     <ClCompile Include="ScriptEngine.cpp" />
     <ClCompile Include="Serialization.cpp" />
     <ClCompile Include="Shader.cpp" />
@@ -163,6 +165,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClInclude Include="ImGui\imstb_rectpack.h" />
     <ClInclude Include="ImGui\imstb_textedit.h" />
     <ClInclude Include="ImGui\imstb_truetype.h" />
+    <ClInclude Include="Logic.h" />
     <ClInclude Include="Maths.h" />
     <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="Matrix4x4.h" />
@@ -170,6 +173,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClInclude Include="Physics.h" />
     <ClInclude Include="RenderBatch.h" />
     <ClInclude Include="Rendering.h" />
+    <ClInclude Include="ScriptConnector.h" />
     <ClInclude Include="ScriptEngine.h" />
     <ClInclude Include="Serialization.h" />
     <ClInclude Include="Shader.h" />

@@ -72,6 +72,8 @@
       <Filter>Imgui</Filter>
     </ClCompile>
     <ClCompile Include="ScriptEngine.cpp" />
+    <ClCompile Include="ScriptConnector.cpp" />
+    <ClCompile Include="Logic.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -176,6 +178,8 @@
     <ClInclude Include="RenderBatch.h" />
     <ClInclude Include="Audio.h" />
     <ClInclude Include="ScriptEngine.h" />
+    <ClInclude Include="ScriptConnector.h" />
+    <ClInclude Include="Logic.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
