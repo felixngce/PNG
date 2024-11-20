@@ -1,66 +1,89 @@
+#include "Camera.h"
 #include "Shader.h"
 #include "rendering.h"
-#include "Camera.h"
 
 
-Camera::Camera(int width, int height, glm::vec3 position) {
-	Camera::width = width;
-	Camera::height = height;
-	Position = position;
-}
+namespace png {
+	Camera::Camera(float camWidth, float camHeight, glm::vec3 pos) : width(camWidth), height(camHeight), position(pos),
+		orientation(0.0f, 0.0f, -1.f), up(0.f, 1.f, 0.f), orthographicSize(height / 2.0f), nearPlane(-10.f), farPlane(10.f) {
+		//GLint w = GLHelper::width, h = GLHelper::height;
+		//float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
 
-glm::mat4 Camera::Matrix() {
-	/*glm::mat4 viewMatrix = glm::mat4(1.0f);
-	glm::mat4 projectionMatrix = glm::mat4(1.0f);
+		//projection = glm::ortho(-aspectRatio, aspectRatio, -1.0f, 1.0f, -1.0f, 1.0f); // Passed into shader
+	}
 
-	viewMatrix = glm::lookAt(Position, Position + Orientation, Up);
-	projectionMatrix = glm::perspective(glm::radians(FOV), static_cast<float>(width) / static_cast<float>(height), nearPlane, farPlane);
-	// hard coded fov, nearplane, farplane, NVM hardcoded in engine.cpp
+	//Vector3DType Camera::Matrix() {
+	//	/*glm::mat4 viewMatrix = glm::mat4(1.0f);
+	//	 glm::mat4 projectionMatrix = glm::mat4(1.0f);
+		
+	//	 viewMatrix = glm::lookAt(Position, Position + Orientation, Up);
+	//	 projectionMatrix = glm::perspective(glm::radians(FOV), static_cast<float>(width) / static_cast<float>(height), nearPlane, farPlane);
+	//	 // hard coded fov, nearplane, farplane, NVM hardcoded in engine.cpp
 
-	glUniformMatrix4fv(glGetUniformLocation(x, uniform), 1, GL_FALSE, glm::value_ptr(projectionMatrix * viewMatrix));*/
-	glm::vec3 up(0.0f, 1.0f, 0.0f);
-	std::cout << "Pos x" << Position.x << std::endl;
-	glm::mat4 viewMatrix = glm::lookAt(Position, Position + glm::vec3(0.0f, 0.0f, -1.0f), up);
-	//float left = -width / 2.0f;
-	//float right = width / 2.0f;
-	//float bottom = -height / 2.0f;
-	//float top = height / 2.0f;
-	//float near = -1.f;
-	//float far = 1.0f;
-	std::cout << "GL width + height" << width << " " << height << std::endl;
-	std::cout << "Pos" << Position.x << " " << Position.y << std::endl;
+	//	 glUniformMatrix4fv(glGetUniformLocation(x, uniform), 1, GL_FALSE, glm::value_ptr(projectionMatrix * viewMatrix));*/
+	//	glm::vec3 up(0.0f, 1.0f, 0.0f);
+	//	std::cout << "Pos x" << Position.x << std::endl;
+	//	glm::mat4 viewMatrix = glm::lookAt(Position, Position + glm::vec3(0.0f, 0.0f, -1.0f), up);
+	//	//float left = -width / 2.0f;
+	//	//float right = width / 2.0f;
+	//	//float bottom = -height / 2.0f;
+	//	//float top = height / 2.0f;
+	//	//float near = -1.f;
+	//	//float far = 1.0f;
+	//	std::cout << "GL width + height" << width << " " << height << std::endl;
+	//	std::cout << "Pos" << Position.x << " " << Position.y << std::endl;
 
-	//viewMatrix = glm::translate(glm::mat4(1.0f), Position);
+	//	//viewMatrix = glm::translate(glm::mat4(1.0f), Position);
 
-	return viewMatrix;
-}
+	//	return viewMatrix;
+	//}
 
-// view matrix
-glm::mat4 Camera::getViewMatrix() const {
-	return glm::lookAt(Position, Position + Orientation, Up);
-}
+	// view matrix
+	glm::mat4 Camera::getViewMatrix() const {
+		return glm::lookAt(position, position + orientation, up);
+	}
 
-// Get the projection matrix
-glm::mat4 Camera::getProjectionMatrix() const {
-	return glm::perspective(glm::radians(45.0f), static_cast<float>(width) / static_cast<float>(height), 0.1f, 100.0f);
-}
+	// Get the projection matrix
+	glm::mat4 Camera::getProjectionMatrix() const {
+		float aspectRatio = width / height;
 
-// Move the camera forward
-void Camera::moveForward(float speed) {
-	Position += speed * Orientation;
-}
+		float orthoHalfWidth = orthographicSize * aspectRatio;
 
-// Move the camera backward
-void Camera::moveBackward(float speed) {
-	Position -= speed * Orientation;
-}
+		float left = -orthoHalfWidth;
+		float right = orthoHalfWidth;
+		float bottom = -orthographicSize;
+		float top = orthographicSize;
 
-// Move the camera to the left
-void Camera::moveLeft(float speed) {
-	Position -= glm::normalize(glm::cross(Orientation, Up)) * speed;
-}
+		return glm::ortho(left, right, bottom, top, nearPlane, farPlane);
+	}
 
-// Move the camera to the right
-void Camera::moveRight(float speed) {
-	Position += glm::normalize(glm::cross(Orientation, Up)) * speed;
+	void Camera::setOrthographicSize(float size) {
+		orthographicSize = size;
+	}
+
+	float& Camera::getOrthographicSize(){
+		return orthographicSize;
+	}
+
+	void Camera::setNearPlane(float nearPlane) {
+		this->nearPlane = nearPlane;
+	}
+
+	float Camera::getNearPlane() const {
+		return nearPlane;
+	}
+
+	void Camera::setFarPlane(float farPlane) {
+		this->farPlane = farPlane;
+	}
+
+	float Camera::getFarPlane() const {
+		return farPlane;
+	}
+
+	glm::vec3& Camera::getPosition() {
+		return position;
+	}
+
+
 }

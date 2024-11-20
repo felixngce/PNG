@@ -330,6 +330,9 @@ namespace png {
 		box.height = 0.0f;
 		box.isGrid = false;
 
+		//float posX = 0.f;
+		//float posY = 0.f;
+
 		float posX = getRandomFloat(-GLHelper::width / 2.f, GLHelper::width / 2.f);
 		float posY = getRandomFloat(-GLHelper::height / 2.f, GLHelper::height / 2.f);
 

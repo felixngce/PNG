@@ -82,8 +82,13 @@ namespace png {
 	static std::vector<prefabIDType> prefabArr{};
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
+	static float cachedCamInputWidth = 0.0f; // Cache for input width
+	static bool recalculate = true;       // Trigger recalculation
 
 	//bool itemSelected;
+
+	Camera engineType::camera{0.f,0.f, glm::vec3(0.0f,0.0f,10.0f) };
+
 
 	std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
 	int fontSize = 48;
@@ -98,6 +103,8 @@ namespace png {
 
 		/****Engine component Init****/
 		window->init();
+		camera = { static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height), glm::vec3(0.0f,0.0f,10.0f) };
+
 		glfwMakeContextCurrent(window->ptr_window);
 		componentFactory.init();
 		assetsManager.init();
@@ -505,6 +512,25 @@ namespace png {
 
 
 		}
+
+		ImGui::SeparatorText("Set Camera Position");
+		if (recalculate) {
+			cachedCamInputWidth = ImGui::GetContentRegionAvail().x / 3.0f;
+		}
+
+		ImGui::PushItemWidth(cachedCamInputWidth - 10); // Slightly reduce to account for spacing
+			ImGui::InputFloat("##X", &camera.getPosition().x, 10.0f, 10.0f, "%.0f");
+			ImGui::SameLine();
+			ImGui::InputFloat("##Y", &camera.getPosition().y, 10.0f, 10.0f, "%.0f");
+			ImGui::SameLine();
+			ImGui::InputFloat("##Z", &camera.getOrthographicSize(), 10.0f, 10.0f, "%.0f");
+			ImGui::PopItemWidth(); // Reset width for subsequent widgets
+
+			camera.setOrthographicSize(std::clamp(camera.getOrthographicSize(), 10.f, 3000.f));
+
+			//ImGui::InputFloat("Z Position", &camera.z, 0.1f, 1.0f, "%.2f");
+		
+
 		ImGui::SeparatorText("Settings");
 		ImGui::ColorPicker4("Color Picker", color);
 	
@@ -599,6 +625,8 @@ namespace png {
 
 			ImGui::EndCombo();
 		}
+
+
 		ImGui::Checkbox("Render Background", &setBackground);
 		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
 		ImGui::Checkbox("is Grid?", &checkBox);
@@ -715,6 +743,10 @@ namespace png {
 			totalElapsed = 0;
 		}
 
+		//Cache imgui menu dimensions (for camera as of now). If resized, recalculate
+		if (recalculate) {
+			recalculate = false;
+		}
 		// update physics system
 		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);

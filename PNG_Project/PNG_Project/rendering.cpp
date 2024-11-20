@@ -121,8 +121,7 @@ namespace png {
 		
 		GLint w = GLHelper::width, h = GLHelper::height;
 		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
-		projection = glm::ortho(-aspectRatio, aspectRatio, -1.0f, 1.0f, -1.0f, 1.0f); // Passed into shader
-
+		projection = glm::ortho(-aspectRatio, aspectRatio, -1.0f, 1.0f, -1.0f, 1.0f); // Meant for UI rendering
 
 		shaderType InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite");
 
@@ -528,7 +527,8 @@ namespace png {
 			GLint modelLocation = glGetUniformLocation(basicShader.id, "model");
 			GLint textureLocation = glGetUniformLocation(basicShader.id, "instTex");
 			glUniform1i(textureLocation, 0); // Texture unit 0
-			glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
+			glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+			glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(vp));
 
 			shaderType& basicColored = assetsManager.getAsset<shaderType>("Basic_Colored"); //For debug solo draw calls
 			GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");

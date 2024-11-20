@@ -112,7 +112,7 @@ namespace png {
 		}
 
 		int getAssetCount()const {
-			return nameToAssetDataMap.size();
+			return static_cast<int>(nameToAssetDataMap.size());
 		}
 
 		const std::unordered_map<std::string, T>& getAllAssets() const {

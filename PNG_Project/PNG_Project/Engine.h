@@ -37,7 +37,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Events.h"
 #include "SystemManager.h"
 #include "GuiFile.h"
-
+#include "Camera.h"
 
 
 namespace png {
@@ -69,6 +69,12 @@ namespace png {
 		static bool isBackgroundSet() { return setBackground; }
 		static bool isDebug() { return setDrawDebug; }
 		static void setTextureID(GLuint textureID) { gameTextureID = textureID; }
+		static glm::mat4 viewMatrix() {
+			return camera.getViewMatrix();
+		}
+		static glm::mat4 projectionMatrix() {
+			return camera.getProjectionMatrix();
+		}
 		//////
 		//TODO: Put in public context
 		static ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail();}
@@ -80,6 +86,7 @@ namespace png {
 
 	private:
 		bool running{};
+		static Camera camera;
 		static entityType selectedEntity;
 		static bool setBackground;
 		static bool setDrawDebug;
