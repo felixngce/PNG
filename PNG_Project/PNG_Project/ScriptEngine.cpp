@@ -215,7 +215,7 @@ namespace png {
 					std::string nameSpaceString = nameSpace;
 					std::string classNameString = name;
 					std::string fullPath = nameSpaceString + "." + classNameString;
-					std::cerr << fullPath << std::endl;
+					//std::cerr << fullPath << std::endl;
 
 					scriptEngineData.entityClasses[fullPath] = std::make_unique<scriptClassType>(nameSpaceString, classNameString);
 				}
