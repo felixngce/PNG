@@ -145,9 +145,9 @@ void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, doubl
 void InputHandler::getMousePosition(double& x, double& y) {
     x = m_mouseX;
     y = m_mouseY;
-    ImVec2 screenPos = png::engineType::getWindowPosition();
+    ImVec2 screenPos = png::currentContextType::getInstance().getEditorContext().getWindowPosition();
     //ImVec2 screenPos = currentContext.getEditorContext().windowPos;
-    ImVec2 screenSize = png::engineType::getAvailableSize();
+    ImVec2 screenSize = png::currentContextType::getInstance().getEditorContext().getAvailableSize();
     //ImVec2 screenSize = currentContext.getEditorContext().availableSize;
     //std::cout << "screensize.y input = " << screenSize.y;
     //std::cout << ", screensize.x input = " << screenSize.x << "\n";

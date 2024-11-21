@@ -66,9 +66,6 @@ namespace png {
 
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
-	bool engineType::setBackground = false;
-	bool engineType::setDrawDebug = false;
-	GLuint engineType::gameTextureID{};
 	entityType engineType::selectedEntity = SIZE_MAX;
 
 
@@ -80,10 +77,6 @@ namespace png {
 	static double totalElapsed = 0;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
-	//ImVec2 engineType::windowPos{ 0,0 };
-	//ImVec2 engineType::windowSize{ 0,0 };
-
-	//bool itemSelected;
 
 	std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
 	int fontSize = 48;
@@ -162,18 +155,14 @@ namespace png {
 		
 
 		gui::begin("Dockspace");
-		ImVec2 availableSize = engineType::getAvailableSize();
-		
-		//currentContext.update();
-		//availableSize = currentContext.getEditorContext().availableSize;
+		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
 
-		ImTextureID texID = (void*)(intptr_t)gameTextureID;
+		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 		ImGui::Image(texID, availableSize);
 
 		
 		// Check if mouse is in the screen, print the x and y coordinates
-		ImVec2 screenPos = engineType::getWindowPosition();
-		//ImVec2 screenPos = currentContext.getEditorContext().windowPos;
+		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
 		ImVec2 screenSize = availableSize;
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
@@ -605,8 +594,8 @@ namespace png {
 
 			ImGui::EndCombo();
 		}
-		ImGui::Checkbox("Render Background", &setBackground);
-		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+		ImGui::Checkbox("Render Background", &currentContext.getEditorContext().hasBackground);
+		ImGui::Checkbox("Render Debug Drawing", &currentContext.getEditorContext().hasDebug);
 		ImGui::Checkbox("is Grid?", &checkBox);
 
 		if (checkBox && selectedEntity != -1) {

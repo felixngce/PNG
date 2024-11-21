@@ -111,7 +111,7 @@ namespace png {
 			return nameToAssetDataMap.find(key) != nameToAssetDataMap.end();
 		}
 
-		int getAssetCount()const {
+		std::size_t getAssetCount()const {
 			return nameToAssetDataMap.size();
 		}
 

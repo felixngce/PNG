@@ -18,23 +18,28 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #pragma	once
 
 #include "ImGui/imgui.h"
+#include <GLFW/glfw3.h>
 
 namespace png {
 	struct windowContextType {
-
+		ImVec2 windowSize;
 	};
 
 	struct levelEditorContextType {
-		ImVec2 availableSize;
-		ImVec2 windowPos;
-		ImVec2 windowSize;
+		ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail(); }
+		ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }
+
+		GLuint gameTextureID;
+
+		bool hasBackground;
+		bool hasDebug;
+		bool reloadScript;
 	};
 	
 	class currentContextType {
 	public:
 		static currentContextType& getInstance() { static currentContextType instance; return instance; }
 		void init();
-		void update();
 
 		windowContextType& getWindowContext() { return windowContext; }
 		levelEditorContextType& getEditorContext() { return editorContext; }

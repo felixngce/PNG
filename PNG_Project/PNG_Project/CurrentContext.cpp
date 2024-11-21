@@ -21,12 +21,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 namespace png {
 	void currentContextType::init() {
 		//Init for level editor data
-		
-	}
-	void currentContextType::update() {
-		//Update for level editor data
-		editorContext.availableSize = ImGui::GetContentRegionAvail();
-		editorContext.windowPos = ImGui::GetCursorScreenPos();
-		editorContext.windowSize = ImGui::GetWindowSize();
+		getEditorContext().hasBackground = false;
 	}
 }
