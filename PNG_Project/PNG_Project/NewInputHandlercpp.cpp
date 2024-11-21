@@ -1,12 +1,16 @@
 #include "NewInputHandler.h"
-#include "Debug.h"
+
 #include <GLFW/glfw3.h>
 #include <typeindex>
 #include <iostream>
-#include "engine.h"
+
+#include "Debug.h"
+#include "CurrentContext.h"
+#include "Engine.h"
 
 // Static member initialization
 InputEvents::Dispatcher InputHandler::dispatcher;
+//png::currentContextType& currentContext = png::currentContextType::getInstance();
 // Static member variable definitions
 double InputHandler::m_mouseX = 0.0;
 double InputHandler::m_mouseY = 0.0;
@@ -139,11 +143,12 @@ void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, doubl
 }
 // Function to get the current mouse position
 void InputHandler::getMousePosition(double& x, double& y) {
-    
     x = m_mouseX;
     y = m_mouseY;
-    ImVec2 screenPos = png::engineType::getWindowPosition();
-    ImVec2 screenSize = png::engineType::getAvailableSize();
+    ImVec2 screenPos = png::currentContextType::getInstance().getEditorContext().getWindowPosition();
+    //ImVec2 screenPos = currentContext.getEditorContext().windowPos;
+    ImVec2 screenSize = png::currentContextType::getInstance().getEditorContext().getAvailableSize();
+    //ImVec2 screenSize = currentContext.getEditorContext().availableSize;
     //std::cout << "screensize.y input = " << screenSize.y;
     //std::cout << ", screensize.x input = " << screenSize.x << "\n";
     x -= screenPos.x;

@@ -65,24 +65,13 @@ namespace png {
 
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
-	bool engineType::setBackground = false;
-	bool engineType::setDrawDebug = false;
-	GLuint engineType::gameTextureID{};
 	entityType engineType::selectedEntity = SIZE_MAX;
 
 
-	std::string MatrixTests;
-	std::string VectorTests;
-	static int frameCount = 0;
-	static double totalDeltaTime = 0;
-	static double FPS = 0;
-	static double totalElapsed = 0;
+	//std::string MatrixTests;
+	//std::string VectorTests;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
-	ImVec2 engineType::windowPos{ 0,0 };
-	ImVec2 engineType::windowSize{ 0,0 };
-
-	//bool itemSelected;
 
 	std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
 	int fontSize = 48;
@@ -117,10 +106,8 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
 
 		gui::init(window->ptr_window);
-		/*****************************/
 
-		running = true;
-		/*************/
+		currentContext.init();
 
 		//================ FONT RENDERING ================//
 		RenderBatch::Init();
@@ -132,6 +119,7 @@ namespace png {
 		}
 		//================ FONT RENDERING ================//
 
+		running = true;
 		return kOk;
 	}
 
@@ -142,10 +130,10 @@ namespace png {
 		
 
 		glfwMakeContextCurrent(window->ptr_window);
-
-
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
+		
+
 		
 /* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
@@ -158,15 +146,18 @@ namespace png {
 
 
 		gui::load();
-		gui::begin("Dockspace");
-		ImVec2 availableSize = engineType::getAvailableSize();
 
-		ImTextureID texID = (void*)(intptr_t)gameTextureID;
+		
+
+		gui::begin("Dockspace");
+		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
+
+		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 		ImGui::Image(texID, availableSize);
 
 		
 		// Check if mouse is in the screen, print the x and y coordinates
-		ImVec2 screenPos = engineType::getWindowPosition();
+		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
 		ImVec2 screenSize = availableSize;
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
@@ -598,8 +589,8 @@ namespace png {
 
 			ImGui::EndCombo();
 		}
-		ImGui::Checkbox("Render Background", &setBackground);
-		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+		ImGui::Checkbox("Render Background", &currentContext.getEditorContext().hasBackground);
+		ImGui::Checkbox("Render Debug Drawing", &currentContext.getEditorContext().hasDebug);
 		ImGui::Checkbox("is Grid?", &checkBox);
 
 		if (checkBox && selectedEntity != -1) {
@@ -707,11 +698,9 @@ namespace png {
 
 		pngDebug::output(str, 255, 100, 255);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
-		totalDeltaTime += fpsControl.getCurrentTime();
 		/* ImGui Mouse Cursor Output Delete */
-		if (debug.getStrings().size() > 10 && totalDeltaTime > debug.timeToClear) {
+		if (debug.getStrings().size() > 10) {
 			debug.deleteOutput(0);
-			totalElapsed = 0;
 		}
 
 		// update physics system

@@ -264,7 +264,7 @@ namespace png {
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
 
 		// Passes the texture ID to the engine for imgui display
-		engineType::setTextureID(frameBufferTexture);
+		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
 		// Check for completeness
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
@@ -471,7 +471,7 @@ namespace png {
 		GLenum err;
 		// Render the fullscreen quad
 		glBindVertexArray(baseQuadVAO);
-		if (engineType::isBackgroundSet()) {
+		if (currentContextType::getInstance().getEditorContext().hasBackground) {
 			shaderType bgShader = assetsManager.getAsset<shaderType>("Background");
 			CHECK_GL_ERROR(glUseProgram(bgShader.id));
 			// Bind the background texture
@@ -577,7 +577,7 @@ namespace png {
 
 				}
 
-				if (engineType::isDebug()) {
+				if (currentContextType::getInstance().getEditorContext().hasDebug) {
 					//Draw debug lines
 
 					glUseProgram(basicColored.id);  // Activate the shader program before rendering
@@ -608,7 +608,7 @@ namespace png {
 		}
 
 		// Sends game frame to imgui to render as texture
-		engineType::setTextureID(frameBufferTexture);
+		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
 		glUseProgram(0);
 		glBindVertexArray(0);
