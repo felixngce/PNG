@@ -69,12 +69,8 @@ namespace png {
 	entityType engineType::selectedEntity = SIZE_MAX;
 
 
-	std::string MatrixTests;
-	std::string VectorTests;
-	static int frameCount = 0;
-	static double totalDeltaTime = 0;
-	static double FPS = 0;
-	static double totalElapsed = 0;
+	//std::string MatrixTests;
+	//std::string VectorTests;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
 
@@ -703,11 +699,9 @@ namespace png {
 
 		pngDebug::output(str, 255, 100, 255);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
-		totalDeltaTime += fpsControl.getCurrentTime();
 		/* ImGui Mouse Cursor Output Delete */
-		if (debug.getStrings().size() > 10 && totalDeltaTime > debug.timeToClear) {
+		if (debug.getStrings().size() > 10) {
 			debug.deleteOutput(0);
-			totalElapsed = 0;
 		}
 
 		// update physics system
