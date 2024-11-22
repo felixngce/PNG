@@ -7,7 +7,7 @@
            Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
            Soo En Serene, 2301500, s.enserene@digipen.edu
 
-\date 27 Sept 2023
+\date 27 Sept 2024
 
 \brief
     This is the entry point of the game engine, responsible for initializing

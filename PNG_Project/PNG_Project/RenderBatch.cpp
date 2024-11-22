@@ -8,9 +8,20 @@
 This file implements the batch rendering
 
 **************************************************************************/
+/*
+The RenderBatch class is responsible for managing OpenGL rendering batches, compiling and
+linking shaders, and drawing textured quads and text strings on the screen. This file also
+includes functions for reading shader source code, compiling shaders, and linking them into
+a shader program.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited.
+*/
+/* End Header
+*****************************************************************/
 
 #include "RenderBatch.h"
-
 
 
 namespace png {

@@ -1,8 +1,9 @@
 /*!************************************************************************
 \file   Rendering.cpp
 \author Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
+\co-author Gabriel Peh, 2301454, peh.j@digipen.edu
 
-\date 29 Sep 2024
+\date 8 Nov 2024
 
 \brief
 	This file implements the rendering system for the game engine. It includes

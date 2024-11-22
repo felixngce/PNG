@@ -1,3 +1,26 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file FontRenderer.h
+\author Peh Jun Wei Gabriel, 2301454, peh.j
+\par peh.j@digipen.edu
+\date November 8, 2024
+\brief This file contains the declarations for the FontRenderer class,
+	   which handles font loading, character texture management, and text rendering.
+
+The FontRenderer class is designed to load fonts using FreeType, generate texture
+atlases for characters, and render text as quads using OpenGL. It provides methods
+to initialize and clean up FreeType, load font files, create glyph texture coordinates,
+and render strings onto the screen or off-screen textures. Additionally, it maintains
+a collection of loaded fonts and character maps.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited.
+*/
+/* End Header
+*****************************************************************/
+
 #pragma once
 #include "GraphicsInclude.h"
 #include <ft2build.h>

@@ -1,3 +1,26 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file Font.cpp
+\author Peh Jun Wei Gabriel, 2301454, peh.j
+\par peh.j@digipen.edu
+\date November 8, 2024
+\brief This file implements the FontRenderer class for loading, rendering,
+       and managing fonts using FreeType, and drawing text with OpenGL.
+
+The FontRenderer class is responsible for initializing FreeType, loading font
+files, generating texture atlases for characters, and rendering text using
+OpenGL. It provides methods to draw individual characters or entire strings
+as quads on the screen, utilizing texture atlases for efficient rendering.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited.
+*/
+/* End Header
+*****************************************************************/
+
+
 #include "Font.h"
 
 
