@@ -38,10 +38,10 @@ namespace png {
 		//double transformationTime = measureTime([this]() {transformationSystem.update(); });
 		//std::cout << "Render Time: " << renderingTime << " ms\n";
 		//std::cout << "xform Time: " << transformationTime << " ms\n";
-		if ((currentContext.getSceneContext().isPlaying())) logicSystem.update();
+		if ((currentContext.getSceneContext().currState() == testSceneStateType::kPlay)) logicSystem.update();
 		transformationSystem.update();
 		renderingSystem.update();
-		if ((currentContext.getSceneContext().isPlaying())) audioEngine::update();
+		if ((currentContext.getSceneContext().currState() == testSceneStateType::kPlay)) audioEngine::update();
 		return;
 	}
 

@@ -21,13 +21,19 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <GLFW/glfw3.h>
 
 namespace png {
+	enum class testSceneStateType
+	{
+		kStop,
+		kPause,
+		kPlay,
+	};
+	
 	class sceneContextType {
 	public:
-		void pause();
-		void startPlay();
-		bool isPlaying();
+		void setState(testSceneStateType);
+		testSceneStateType currState();
 	private:
-		bool isPlay;
+		testSceneStateType testSceneState{testSceneStateType::kStop};
 	};
 	
 	struct windowContextType {

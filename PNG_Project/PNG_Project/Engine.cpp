@@ -666,14 +666,16 @@ namespace png {
 
 		gui::begin("File Space");
 		if (ImGui::Button("Play")) {
-			componentFactory.serializeAllEntity("./buffer.json");
-			currentContext.getSceneContext().startPlay();
+			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
+				componentFactory.serializeAllEntity("./buffer.json");
+			}
+			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
 		}
 		ImGui::SameLine();
-		if (ImGui::Button("Pause")) currentContext.getSceneContext().pause();
+		if (ImGui::Button("Pause")) currentContext.getSceneContext().setState(testSceneStateType::kPause);
 		ImGui::SameLine();
 		if (ImGui::Button("Stop")) {
-			currentContext.getSceneContext().pause();
+			currentContext.getSceneContext().setState(testSceneStateType::kStop);
 			for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
 				if (componentFactory.getEntityCount() == 0) {
 					break;

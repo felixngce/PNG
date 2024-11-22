@@ -25,19 +25,11 @@ namespace png {
 	}
 	
 
-	void sceneContextType::pause()
-	{
-		isPlay = false;
+	void sceneContextType::setState(testSceneStateType newState) {
+		testSceneState = newState;
 	}
-
-	void sceneContextType::startPlay()
-	{
-		isPlay = true;
-	}
-
-	bool sceneContextType::isPlaying()
-	{
-		return isPlay;
+	testSceneStateType sceneContextType::currState() {
+		return testSceneState;
 	}
 
 }
