@@ -100,7 +100,9 @@ namespace png {
 
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
+
 		setupFrameBuffer();
+		setupColorPickingFrameBuffer();
 		createDebuggingLinesMesh();
 
 		// I assume this is for the instancing buffer?
@@ -133,6 +135,7 @@ namespace png {
 
 		// Register onKeyPress as a listener for KeyEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
+
 
 		//glGenTextures(1, &textureArray);
 		//glBindTexture(GL_TEXTURE_2D_ARRAY, textureArray);
@@ -226,6 +229,7 @@ namespace png {
 
 		glVertexArrayAttribFormat(squareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
 		glVertexArrayAttribBinding(squareMesh.vao, 8, 3);
+
 		// for vertex color array, we use vertex attribute index 9
 		// and vertex buffer binding point 4
 		glEnableVertexArrayAttrib(squareMesh.vao, 9);
@@ -269,6 +273,39 @@ namespace png {
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
 			pngDebug::output("OpenGL frame buffer failed");
 		}
+		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
+	}
+
+	void renderingSystemType::setupColorPickingFrameBuffer() {
+		glGenFramebuffers(1, &colorPickingFrameBuffer);
+
+		// Bind the color picking framebuffer
+		glBindFramebuffer(GL_FRAMEBUFFER, colorPickingFrameBuffer);
+
+		// Create texture for storing object IDs as colors
+		glGenTextures(1, &colorPickingFrameBufferTexture);
+		glBindTexture(GL_TEXTURE_2D, colorPickingFrameBufferTexture);
+
+		GLint w = GLHelper::width, h = GLHelper::height;
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, w, h, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+		// Attach the texture to the framebuffer
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorPickingFrameBufferTexture, 0);
+
+		// Create a renderbuffer for depth and stencil testing
+		GLuint renderBuffer;
+		glGenRenderbuffers(1, &renderBuffer);
+		glBindRenderbuffer(GL_RENDERBUFFER, renderBuffer);
+		glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, w, h);
+		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, renderBuffer);
+
+		// Check for completeness
+		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+			pngDebug::output("OpenGL color picking framebuffer failed");
+		}
+
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
 
@@ -323,44 +360,6 @@ namespace png {
 		glVertexArrayElementBuffer(debugSquareMesh.vao, debugSquareMesh.ebo);
 		glBindVertexArray(0);
 
-
-
-
-
-
-		//////////////////////////////////////////////////////////////////////////
-
-		//glCreateBuffers(1, &squareMesh.vbo);
-		//glNamedBufferStorage(squareMesh.vbo, (sizeof(glm::vec2) * pos.size()) + (sizeof(glm::vec2) * clr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
-
-
-		//glNamedBufferSubData(squareMesh.vbo, 0, pos.size() * sizeof(glm::vec2), pos.data());
-		//glNamedBufferSubData(squareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec2) * clr.size(), clr.data());
-
-
-		//// encapsulate information about contents of VBO and VBO handle
-		//// to another object called VAO
-		//glCreateVertexArrays(1, &squareMesh.vao);
-
-		//// for vertex position array, we use vertex attribute index 8
-		//// and vertex buffer binding point 3
-		//glEnableVertexArrayAttrib(squareMesh.vao, 8);
-		//glVertexArrayVertexBuffer(squareMesh.vao, 3, squareMesh.vbo, 0, sizeof(glm::vec2));
-
-		//glVertexArrayAttribFormat(squareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
-		//glVertexArrayAttribBinding(squareMesh.vao, 8, 3);
-		//// for vertex color array, we use vertex attribute index 9
-		//// and vertex buffer binding point 4
-		//glEnableVertexArrayAttrib(squareMesh.vao, 9);
-		//glVertexArrayVertexBuffer(squareMesh.vao, 4, squareMesh.vbo, sizeof(glm::vec2) * pos.size(), sizeof(glm::vec2));
-		//glVertexArrayAttribFormat(squareMesh.vao, 9, 2, GL_FLOAT, GL_FALSE, 0);
-		//glVertexArrayAttribBinding(squareMesh.vao, 9, 4);
-
-		//glCreateBuffers(1, &squareMesh.ebo);
-		//glNamedBufferStorage(squareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
-
-		//glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);
-		//glBindVertexArray(0);
 	}
 
 	static bool testRendering = false;
@@ -401,7 +400,7 @@ namespace png {
 				break;
 			}
 		}
-
+		//=================================================== INSTANCING LOGIC ===========================================================//
 		if (entityCount >= COUNT_TO_SWITCH_TO_INSTANCING) {
 			shaderDataArr.clear();
 			for (std::size_t i{}; i < matchingEntities.size(); ++i) {
@@ -438,6 +437,8 @@ namespace png {
 			// Update the buffer data for adding / removing entities
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
+		//=================================================== INSTANCING LOGIC ===========================================================//
+
 		render();
 
 		//================ BATCH RENDERING ================//
@@ -463,16 +464,17 @@ namespace png {
 	
 	void renderingSystemType::render() {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-		
-		//temp
+		//=================================================== BACKGROUND RENDERING ===========================================================//
+		// Render the background quad
 		textureType& texture = assetsManager.getAsset<textureType>("WorldMap");
 		glBindTextureUnit(1, texture.id); // whenever u load a texture, you slot the texture.id into a texture unit slot ( ranges from 0 - 31)
 		GLenum err;
-		// Render the fullscreen quad
+		
 		glBindVertexArray(baseQuadVAO);
 		if (engineType::isBackgroundSet()) {
 			shaderType bgShader = assetsManager.getAsset<shaderType>("Background");
 			CHECK_GL_ERROR(glUseProgram(bgShader.id));
+
 			// Bind the background texture
 			glActiveTexture(GL_TEXTURE0);
 			
@@ -480,9 +482,11 @@ namespace png {
 
 			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
 			CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
-
 		}
+		//=================================================== BACKGROUND RENDERING ===========================================================//
 
+
+		//=================================================== INSTANCING RENDERING ===========================================================//
 		shaderType& InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite"); //For basic solo draw calls
 		glUseProgram(InstShader.id);  // Activate the shader program before rendering
 		// Update the maxInstance uniform every frame
@@ -509,7 +513,9 @@ namespace png {
 			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind texture
 
 		}
+		//=================================================== INSTANCING RENDERING ===========================================================//
 
+		//=================================================== NON-INSTANCING RENDERING ===========================================================//
 		//Use standard glDrawElements if entityCount is low enough
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
 			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
@@ -567,16 +573,15 @@ namespace png {
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 				while (((err = glGetError())) != GL_NO_ERROR) {
-					//std::cerr << "OpenGL error: " << err << std::endl;
 					pngDebug::output("OpenGL error when rendering TRIANGLES");
-					//std::cout << glGetError();
 				}
 				while ((err = glGetError()) != GL_NO_ERROR) {
-					//std::cerr << "OpenGL error: " << err << std::endl;
 					pngDebug::output("OpenGL error afterwards");
 
 				}
+		//=================================================== NON-INSTANCING RENDERING ===========================================================//
 
+		//=================================================== DEBUG DRAWING ===========================================================//
 				if (engineType::isDebug()) {
 					//Draw debug lines
 
@@ -602,7 +607,9 @@ namespace png {
 				pngDebug::output("OpenGL error when rendering");
 
 			}
-			// Unbinded the VAO and texture after rendering
+		//=================================================== DEBUG DRAWING ===========================================================//
+		// 
+				// Unbinded the VAO and texture after rendering
 			glBindVertexArray(0);
 			glBindTexture(GL_TEXTURE_2D, 0);
 		}

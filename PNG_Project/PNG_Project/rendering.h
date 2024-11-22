@@ -64,6 +64,7 @@ namespace png {
 		void setupShader();
 		void setupQuadGeometry();
 		void setupFrameBuffer();
+		void setupColorPickingFrameBuffer();
 
 		void toRenderBackground(bool toRender) { renderBackground = toRender; }
 		void render();
@@ -73,6 +74,10 @@ namespace png {
 	private:
 		GLuint frameBuffer;
 		GLuint frameBufferTexture;
+
+		GLuint colorPickingFrameBuffer;
+		GLuint colorPickingFrameBufferTexture;
+
 		meshType squareMesh;
 		meshType debugSquareMesh;
 		shaderType colShader;
