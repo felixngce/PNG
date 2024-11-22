@@ -85,6 +85,7 @@ namespace png {
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
 	static bool recalculate = true;       // Trigger recalculation
 
+
 	//bool itemSelected;
 
 	Camera engineType::camera{0.f,0.f, glm::vec3(0.0f,0.0f,10.0f) };
@@ -119,9 +120,13 @@ namespace png {
 		// Register onMouseButtonEvent as a listener for MouseButtonEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
 
+
+
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
 
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
+
+		
 
 		gui::init(window->ptr_window);
 		/*****************************/
@@ -178,7 +183,13 @@ namespace png {
 		ImVec2 screenSize = availableSize;
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
-		InputHandler::isMouseInScreen(screenPos, screenSize);
+		bool inScreenCheck = InputHandler::isMouseInScreen(screenPos, screenSize);
+
+		if (inScreenCheck == true) {
+			InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onDragAndDrop);	
+
+		}
+		
 		// Get the current mouse position
 		//double mousePosx;
 		//double mousePosy;
@@ -186,7 +197,7 @@ namespace png {
 		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
 		
 		
-
+		
 		gui::end();
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window

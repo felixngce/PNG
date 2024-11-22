@@ -14,6 +14,7 @@ bool InputHandler::spawning = false;
 bool InputHandler::audio5 = false;
 bool InputHandler::audio6 = false;
 bool InputHandler::audio7 = false;
+bool InputHandler::isDragging = false;
 
 
 void InputHandler::init(GLFWwindow* window) {
@@ -153,7 +154,7 @@ void InputHandler::getMousePosition(double& x, double& y) {
  
 }
 
-void InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
+bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
     // Get the current mouse position
     double mousePosx;
@@ -172,7 +173,7 @@ void InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
         mousePositionOutput = "Current mouse Position: (" + std::to_string(mousePosx)
             + ", " + std::to_string(mousePosy) + ")" + "\n";
         debug.addOutput(mousePositionOutput);
-
+        return true;
     }
 }
 // Listener function for MouseMoveEvent
@@ -229,7 +230,41 @@ void onScroll(const InputEvents::Event& event) {
     scrollOutput = "Scroll Event - X Offset: " + std::to_string(scrollEvent.xoffset)
                  + ", Scroll Event - Y Offset: " + std::to_string(scrollEvent.yoffset);
     debug.addOutput(scrollOutput);
+ }
+
+void onDragAndDrop(const InputEvents::Event& event) {
+    //const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
+    if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseButtonEvent*>(&event)) {
+        pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+        std::string dragOutput;
+
+        if (mouseEvent->action == InputEvents::Action::PRESS) {
+            // Get the current mouse position
+            double mousePosx;
+            double mousePosy;
+            InputHandler::getMousePosition(mousePosx, mousePosy);
+
+            InputHandler::isDragging = true;  // Start dragging
+
+            // Use debug to output the scroll offsets (xoffset and yoffset)
+            dragOutput = "Dragging is: " + std::to_string(InputHandler::isDragging) + "Mouse Position X: " + std::to_string(mousePosx)
+                + ", Mouse Position Y: " + std::to_string(mousePosy);
+            debug.addOutput(dragOutput);
+
+            std::cout << "Dragging is: " << std::to_string(InputHandler::isDragging) << "Mouse Position X: " << std::to_string(mousePosx)
+                + ", Mouse Position Y: " << std::to_string(mousePosy);
+        }
+        else if (mouseEvent->action == InputEvents::Action::RELEASE) {
+            InputHandler::isDragging = false; // Stop dragging
+            dragOutput = "Dragging is: " + std::to_string(InputHandler::isDragging) + "No X and Y pos for Mouse. ";
+            debug.addOutput(dragOutput);
+        }
     }
+    else {
+        return;
+    }
+
+}
 
 void audioKeyPress(const InputEvents::Event& event) {
 
@@ -258,6 +293,8 @@ void audioKeyPress(const InputEvents::Event& event) {
 	}
 
 }
+
+
 
 
 
