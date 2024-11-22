@@ -661,13 +661,29 @@ namespace png {
 		}
 
 			//componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
-
-
-
-
-
 		gui::end();
+
+
 		gui::begin("File Space");
+		if (ImGui::Button("Play")) {
+			componentFactory.serializeAllEntity("./buffer.json");
+			currentContext.getSceneContext().startPlay();
+		}
+		ImGui::SameLine();
+		if (ImGui::Button("Pause")) currentContext.getSceneContext().pause();
+		ImGui::SameLine();
+		if (ImGui::Button("Stop")) {
+			currentContext.getSceneContext().pause();
+			for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
+				if (componentFactory.getEntityCount() == 0) {
+					break;
+				}
+				if (componentFactory.entityIsActive(i)) {
+					componentFactory.removeEntity(i);
+				}
+			}
+			componentFactory.deserializeAllEntity("./buffer.json");
+		}
 		gui::end();
 		gui::begin("Debugging Window");
 		//Possible code to use/ Reference. 

@@ -23,4 +23,21 @@ namespace png {
 		//Init for level editor data
 		getEditorContext().hasBackground = false;
 	}
+	
+
+	void sceneContextType::pause()
+	{
+		isPlay = false;
+	}
+
+	void sceneContextType::startPlay()
+	{
+		isPlay = true;
+	}
+
+	bool sceneContextType::isPlaying()
+	{
+		return isPlay;
+	}
+
 }

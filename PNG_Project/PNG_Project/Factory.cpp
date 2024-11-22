@@ -78,7 +78,7 @@ namespace png {
 		}
 		{
 		case eventType::kSerializeScene:
-			serializeAllEntity();
+			serializeAllEntity("./scene_01.json");
 			for (std::size_t i{}; i < entityManager.getMaxEntity(); i++) {
 				if (entityManager.getEntityCount() == 0) {
 					break;
@@ -168,7 +168,7 @@ namespace png {
 	
 	}
 
-	void factoryType::serializeAllEntity() {
+	void factoryType::serializeAllEntity(std::string fileName) {
 		std::size_t sceneEntityCount{};
 		
 		rapidjson::Document document;
@@ -193,7 +193,7 @@ namespace png {
 		rapidjson::Value entityCountVal;
 		entityCountVal.SetUint64(sceneEntityCount);
 		document.AddMember("entities list", entitiesArray, allocator);
-		fileManagerType::getInstance().writeJSON("./scene_01.json", document);
+		fileManagerType::getInstance().writeJSON(fileName, document);
 	}
 
 	void factoryType::deserializeAllEntity(std::string filename) {

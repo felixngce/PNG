@@ -1,7 +1,9 @@
 #include "SystemManager.h"
+
 #include <chrono>
 
 #include "Audio.h"
+#include "CurrentContext.h"
 using Clock = std::chrono::high_resolution_clock;
 using TimePoint = std::chrono::time_point<Clock>;
 namespace png {
@@ -29,16 +31,17 @@ namespace png {
 	}
 
 	void systemManagerType::update() {
-		//physicsSystem.update();
-		//animationSystem.update();
+		currentContextType& currentContext = currentContextType::getInstance();
+		//if (currentContext.getSceneContext().stop) physicsSystem.update();
+		//if (currentContext.getSceneContext().stop) animationSystem.update();
 		//double renderingTime = measureTime([this]() {renderingSystem.update(); });
 		//double transformationTime = measureTime([this]() {transformationSystem.update(); });
 		//std::cout << "Render Time: " << renderingTime << " ms\n";
 		//std::cout << "xform Time: " << transformationTime << " ms\n";
-		logicSystem.update();
+		if ((currentContext.getSceneContext().isPlaying())) logicSystem.update();
 		transformationSystem.update();
 		renderingSystem.update();
-		audioEngine::update();
+		if ((currentContext.getSceneContext().isPlaying())) audioEngine::update();
 		return;
 	}
 

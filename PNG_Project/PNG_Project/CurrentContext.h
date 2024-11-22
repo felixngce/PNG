@@ -21,6 +21,15 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <GLFW/glfw3.h>
 
 namespace png {
+	class sceneContextType {
+	public:
+		void pause();
+		void startPlay();
+		bool isPlaying();
+	private:
+		bool isPlay;
+	};
+	
 	struct windowContextType {
 		ImVec2 windowSize;
 	};
@@ -43,10 +52,12 @@ namespace png {
 
 		windowContextType& getWindowContext() { return windowContext; }
 		levelEditorContextType& getEditorContext() { return editorContext; }
+		sceneContextType& getSceneContext() { return sceneContext; }
 	private:
 		windowContextType windowContext;
 		levelEditorContextType editorContext;
+		sceneContextType sceneContext;
 	private:
-		currentContextType(){};
+		currentContextType() : windowContext{}, editorContext{}, sceneContext{} {};
 	};
 }
