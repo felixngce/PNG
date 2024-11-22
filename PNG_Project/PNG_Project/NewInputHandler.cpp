@@ -184,8 +184,10 @@ void InputHandler::getMousePosition(double& x, double& y) {
     y = m_mouseY; // Assign current mouse Y position
 
     // Get screen position and size from engine
-    ImVec2 screenPos = png::engineType::getWindowPosition();
-    ImVec2 screenSize = png::engineType::getAvailableSize();
+    //ImVec2 screenPos = png::engineType::getWindowPosition();
+    ImVec2 screenPos = png::currentContextType::getInstance().getEditorContext().getWindowPosition();
+    //ImVec2 screenSize = png::engineType::getAvailableSize();
+    ImVec2 screenSize = png::currentContextType::getInstance().getEditorContext().getAvailableSize();
 
     // Adjust mouse position to be relative to screen position
     x -= screenPos.x;
