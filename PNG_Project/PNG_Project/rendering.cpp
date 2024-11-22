@@ -265,7 +265,7 @@ namespace png {
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
 
 		// Passes the texture ID to the engine for imgui display
-		engineType::setTextureID(frameBufferTexture);
+		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
 		// Check for completeness
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
@@ -395,7 +395,7 @@ namespace png {
 		matchingEntities.clear();
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				entityCount++;
 				matchingEntities.push_back(i);
 			}
@@ -457,7 +457,6 @@ namespace png {
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
-
 		//================ BATCH RENDERING ================//
 
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -468,12 +467,12 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		
 		//temp
-		textureType& texture = assetsManager.getAsset<textureType>("Tile_Cracked_Star_Fill");
+		textureType& texture = assetsManager.getAsset<textureType>("WorldMap");
 		glBindTextureUnit(1, texture.id); // whenever u load a texture, you slot the texture.id into a texture unit slot ( ranges from 0 - 31)
 		GLenum err;
 		// Render the fullscreen quad
 		glBindVertexArray(baseQuadVAO);
-		if (engineType::isBackgroundSet()) {
+		if (currentContextType::getInstance().getEditorContext().hasBackground) {
 			shaderType bgShader = assetsManager.getAsset<shaderType>("Background");
 			CHECK_GL_ERROR(glUseProgram(bgShader.id));
 			// Bind the background texture
@@ -508,10 +507,11 @@ namespace png {
 
 			glUniform1i(glGetUniformLocation(InstShader.id, "instTex"), 0);
 			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLint>(entityCount));
-
+	
 			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind texture
 
 		}
+
 		//Use standard glDrawElements if entityCount is low enough
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
 			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
@@ -567,14 +567,18 @@ namespace png {
 
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-
+				while (((err = glGetError())) != GL_NO_ERROR) {
+					//std::cerr << "OpenGL error: " << err << std::endl;
+					pngDebug::output("OpenGL error when rendering TRIANGLES");
+					//std::cout << glGetError();
+				}
 				while ((err = glGetError()) != GL_NO_ERROR) {
 					//std::cerr << "OpenGL error: " << err << std::endl;
 					pngDebug::output("OpenGL error afterwards");
 
 				}
 
-				if (engineType::isDebug()) {
+				if (currentContextType::getInstance().getEditorContext().hasDebug) {
 					//Draw debug lines
 
 					glUseProgram(basicColored.id);  // Activate the shader program before rendering
@@ -591,7 +595,7 @@ namespace png {
 					glUseProgram(basicShader.id);
 					glBindVertexArray(squareMesh.vao);
 					
-				}
+				}	
 
 			}
 			while ((err = glGetError()) != GL_NO_ERROR) {
@@ -605,7 +609,7 @@ namespace png {
 		}
 
 		// Sends game frame to imgui to render as texture
-		engineType::setTextureID(frameBufferTexture);
+		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
 		glUseProgram(0);
 		glBindVertexArray(0);
@@ -753,6 +757,8 @@ namespace png {
 		RenderBatch::Shutdown();
 		//Terminate the rendering system
 				// Clean up shader.
+
+		//RenderBatch::Shutdown();
 
 		//temp
 

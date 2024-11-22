@@ -21,6 +21,19 @@ prior written consent of DigiPen Institute of Technology is prohibited.
 /* End Header
 *****************************************************************/
 #pragma once
+
+/*!************************************************************************
+\file   RenderBatch.h
+\author Peh Jun Wei Gabriel, peh.j, 2301454
+\par    peh.j@digipen.edu
+\date   04/11/2024
+
+\brief
+This file declares the batch rendering
+
+**************************************************************************/
+
+
 #include "GraphicsInclude.h"
 #include <array>
 #include "rendering.h"

@@ -205,9 +205,56 @@ namespace png {
 		void serializeComponentData(const xformMatrixComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&){}
 		void deserializeComponentData(xformMatrixComponentType&, rapidjson::Value&){}
 
-		void serializeComponentData(const boxCollider2DComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) {}
-		void deserializeComponentData(boxCollider2DComponentType&, rapidjson::Value&) {}
+		void serializeComponentData(const boxCollider2DComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
 
+			rapidjson::Value grid;
+			grid.SetBool(data.isGrid);
+			component.AddMember("isGrid", grid, allocator);
+
+			rapidjson::Value width;
+			width.SetFloat(data.width);
+			component.AddMember("Width", width, allocator);
+
+			rapidjson::Value height;
+			height.SetFloat(data.height);
+			component.AddMember("Height", height, allocator);
+
+			entityObject.AddMember("Box Collider Component", component, allocator);
+
+
+			return;
+		}
+		void deserializeComponentData(boxCollider2DComponentType& dataRef, rapidjson::Value& entityObject) {
+
+			if (!entityObject.HasMember("Box Collider Component") || !entityObject["Box Collider Component"].IsObject()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& component = entityObject["Box Collider Component"];
+
+			if (!component.HasMember("Width") || !component["Width"].IsFloat()) {
+				std::cerr << "No member x" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.width = component["Width"].GetFloat();
+
+			if (!component.HasMember("Height") || !component["Height"].IsFloat()) {
+				std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.height = component["Height"].GetFloat();
+
+
+			if (!component.HasMember("isGrid") || !component["isGrid"].IsBool()) {
+				std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.isGrid = component["isGrid"].GetBool();
+
+			return;
+		}
+		
 		void serializeComponentData(const textureComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
@@ -229,6 +276,29 @@ namespace png {
 				return;
 			}
 			dataRef.textureName = component["texture Name"].GetString();
+		}
+
+		void serializeComponentData(const scriptComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
+
+			rapidjson::Value value;
+			value.SetString(rapidjson::StringRef(data.scriptName.c_str(), data.scriptName.size()));
+			component.AddMember("Script Name", value, allocator);
+
+			entityObject.AddMember("Script Component", component, allocator);
+		}
+		void deserializeComponentData(scriptComponentType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("Script Component") || !entityObject["Script Component"].IsObject()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& component = entityObject["Script Component"];
+
+			if (!component.HasMember("Script Name") || !component["Script Name"].IsString()) {
+				std::cerr << "No member Script Name " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.scriptName = component["Script Name"].GetString();
 		}
 	}
 

@@ -71,7 +71,7 @@ namespace png {
 		return entityIDArray[entityID];
 	}
 
-	void entityManagerType::setPrefab(entityType entityID, std::string prefabName) {
+	prefabIDType entityManagerType::setPrefab(entityType entityID, std::string prefabName) {
 		/*prefabArray[entityID].isPrefab = true;
 		prefabArray[entityID].prefabName = prefabName;*/
 		//++prefabCount;
@@ -84,15 +84,17 @@ namespace png {
 		prefabInfoType newPrefab{ prefabName, entityID };
 		prefabArray.push_back(std::move(newPrefab));
 		entityIDArray[entityID] = entityStatus::kIsPrefab;
-		--entityCount;/*
+		--entityCount;
+		
+		/*
 		*/
-		return;
+		return getPrefabCount() - 1;
 	}
 
 	void entityManagerType::deletePrefab(prefabIDType prefabID) {
 		/*prefabArray[entityID].isPrefab = false;
-		prefabArray[entityID].prefabName = "";
-		--prefabCount;*/
+		prefabArray[entityID].prefabName = "";*/
+		//--prefabCount;
 		prefabArray.erase(prefabArray.begin() + prefabID);
 	}
 

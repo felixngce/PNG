@@ -1,16 +1,3 @@
-/*
-TODO
-create more component for force, velocity and force
-apply force
-adding more component meaning adding parameters
-
-
-// for force
-
-
-*/
-
-
 /*!************************************************************************
 \file   Physics.cpp
 \author Yu XiaoTing, xiaoting.yu, 2301512
@@ -175,7 +162,7 @@ namespace png {
 	
 
 		for (int i = 0; i < maxEntity; ++i) {
-			if (componentFactory.getEntityStatus(i) == entityStatus::kIsActive) continue;
+			if (!componentFactory.entityIsActive(i)) continue;
 			// Get the collider and position data for the entity at index i
 			positionComponentType position = componentFactory.getComponentData<positionComponentType>(i);
 			boxCollider2DComponentType tempColliderData = componentFactory.getComponentData<boxCollider2DComponentType>(i);
@@ -257,16 +244,17 @@ namespace png {
 
 		// plant 4 images that looks like a grid
 
-		
+		/*
+		TODO
+		create more component for force, velocity and force
+		apply force
+		adding more component meaning adding parameters
 
 
+		// for force
 
 
-		// force
-		// point to current entity
-		/*if (itemSelected) {
-			std::cout << "its selected!!";
-		}*/
+		*/
 
 		
 

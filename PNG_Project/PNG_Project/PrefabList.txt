@@ -1,2 +1,0 @@
-./prefab_1.json
-./prefab_2.json

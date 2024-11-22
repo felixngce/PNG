@@ -27,7 +27,16 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <thread>
 #include <chrono>
 #include <filesystem>
+#include <limits>
+#include <iostream>
+#include <chrono>
 
+#include "ImGui/imgui.h"
+#include "ImGui/backends/imgui_impl_glfw.h"
+#include "ImGui/backends/imgui_impl_opengl3.h"
+#include "fmod.hpp"
+#include "fmod_studio.hpp"
+#include "fmod_errors.h"
 
 #include "GraphicsInclude.h"
 #include "Factory.h"
@@ -38,18 +47,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "HUDSystem.h"
 #include "Assets.h"
 #include "System.h"
-#include <limits>
-//temp
-#include <iostream>
-#include <chrono>
-#include "ImGui/imgui.h"
-#include "ImGui/backends/imgui_impl_glfw.h"
-#include "ImGui/backends/imgui_impl_opengl3.h"
-#include "fmod.hpp"
-#include "fmod_studio.hpp"
-#include "fmod_errors.h"
-
-
 #include "Vector3D.h"
 #include "Matrix3x3.h"
 #include "Matrix4x4.h"
@@ -59,6 +56,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Font.h"
 #include "RenderBatch.h"
 #include "Audio.h"
+#include "ScriptEngine.h"
+
 
 
 
@@ -66,22 +65,13 @@ namespace png {
 
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
-	bool engineType::setBackground = false;
-	bool engineType::setDrawDebug = false;
-	GLuint engineType::gameTextureID{};
 	entityType engineType::selectedEntity = SIZE_MAX;
 
 
-	std::string MatrixTests;
-	std::string VectorTests;
-	static int frameCount = 0;
-	static double totalDeltaTime = 0;
-	static double FPS = 0;
-	static double totalElapsed = 0;
-	ImVec2 engineType::windowPos{ 0,0 };
-	ImVec2 engineType::windowSize{ 0,0 };
-
-	//bool itemSelected;
+	//std::string MatrixTests;
+	//std::string VectorTests;
+	static std::vector<std::size_t> entitiesArr{};
+	static std::vector<prefabIDType> prefabArr{};
 
 	std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
 	int fontSize = 48;
@@ -100,6 +90,7 @@ namespace png {
 		componentFactory.init();
 		assetsManager.init();
 		png::physicsSystem phySystemInstance(componentFactory);
+		scriptEngineType::getInstance().init();
 		systemManager.init();
 		
 
@@ -115,10 +106,8 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
 
 		gui::init(window->ptr_window);
-		/*****************************/
 
-		running = true;
-		/*************/
+		currentContext.init();
 
 		//================ FONT RENDERING ================//
 		RenderBatch::Init();
@@ -130,36 +119,10 @@ namespace png {
 		}
 		//================ FONT RENDERING ================//
 
+		running = true;
 		return kOk;
 	}
-	void TestImGuiMenu() {
-		//IMGUI_DEMO_MARKER("Examples/Menu");
-		//ImGui::MenuItem("(demo menu)", NULL, false, false);
-		/*if (ImGui::MenuItem("New")) {}
-		if (ImGui::MenuItem("Open", "Ctrl+O")) {}
-		if (ImGui::BeginMenu("Open Recent"))
-		{
-			ImGui::MenuItem("file_1.cpp");
-			ImGui::MenuItem("file_2.inl");
-			ImGui::MenuItem("file_3.h");
-			if (ImGui::BeginMenu("More.."))
-			{
-				ImGui::MenuItem("Files");
-				ImGui::MenuItem("Assets");
-				if (ImGui::BeginMenu("Recurse.."))
-				{
-					TestImGuiMenu();
-					ImGui::EndMenu();
-				}
-				ImGui::EndMenu();
-			}
-			ImGui::EndMenu();
-		}*/
-		//if (ImGui::MenuItem("Save", "Ctrl+S")) { }
-		/*if (ImGui::MenuItem("Save As..")) { 
-			componentFactory.saveFile()
-		}*/
-	}
+
 
 
 	void engineType::run() {
@@ -167,10 +130,9 @@ namespace png {
 		
 
 		glfwMakeContextCurrent(window->ptr_window);
-
-
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
+		
 
 		
 /* -------------------------------------------start of audio FMOD code -------------------------------------------*/
@@ -184,15 +146,18 @@ namespace png {
 
 
 		gui::load();
-		gui::begin("Dockspace");
-		ImVec2 availableSize = engineType::getAvailableSize();
 
-		ImTextureID texID = (void*)(intptr_t)gameTextureID;
+		
+
+		gui::begin("Dockspace");
+		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
+
+		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 		ImGui::Image(texID, availableSize);
 
 		
 		// Check if mouse is in the screen, print the x and y coordinates
-		ImVec2 screenPos = engineType::getWindowPosition();
+		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
 		ImVec2 screenSize = availableSize;
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
@@ -232,11 +197,12 @@ namespace png {
 		gui::begin("Inspector");
 
 
-		static int entityCount3 = 0;
+		static int entityCount = 0;
+		static int prefabCount = 0;
 		static int currItemIndex = -1;
 		static int texItemIndex = -1;
 
-		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		//ImGui::DebugStartItemPicker();
 		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
 
@@ -247,13 +213,174 @@ namespace png {
 		// 	eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
 		// }
 		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
+
+		//System gets each entity's data based on matching signature
+		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < componentFactory.getMaxEntity(); ++i) {
+			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
+			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.entityIsActive(i)) {
+				//(componentFactory.isEntity(i))
+				entityCount++;
+				entitiesArr.emplace_back(i);
+			}
+			//if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.getEntityStatus(i) == entityStatus::kIsPrefab) {
+			//	//(componentFactory.isEntity(i))
+			//	prefabCount++;
+			//	prefabArr.emplace_back(i);
+			//}
 		
-		static std::vector<std::size_t> entitiesArr;
+			if (entityCount == componentFactory.getEntityCount()) {
+				break;
+			}
+		}
+		for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i) {
+			prefabArr.emplace_back(i);
+		}
 
 
 		static std::vector<std::string> texKeys;
 		static int texCount = 0;
 		static int selectedTex = 0;
+		static int selectedPrefab = -1;
+		static bool checkBox = false;
+		static std::vector<float> extremeSizes = gui::getWindowSize();
+		//ImGuiSliderFlags s = 3;
+		static float scale[2] = { 0, 0 };
+		static float rot[1] = { 0 };
+		static float pos[2] = { 0 , 0 };
+		static float color[4] = { 0, 0, 0, 0 };
+		size_t maxEntity = componentFactory.getMaxEntity();
+
+		
+		static char prefabName[256] = "Prefab";
+		//ImGui::InputTextWithHint("Filename", "Filename to save to", buf, 64);
+		ImGui::InputTextWithHint("Prefab Name", "Required to add Prefabs", prefabName, 256);
+		if (ImGui::Button("Add Prefab")) {
+			//Find first of inactive
+			//for (std::size_t i{};i < maxEntity; ++i) {
+				//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
+				//if (componentFactory.getEntityStatus(i) == entityStatus::kInactive) {
+			bool duplicate = false;
+			std::string PrefabName{ prefabName };
+
+			for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i){
+			//for (prefabInfoType item : prefabArrayRf) {
+				if (componentFactory.getPrefabName(i) == PrefabName) {
+					duplicate = true;
+				}
+			}
+			if (!duplicate) {
+				prefabIDType newPrefabID = componentFactory.addPrefab(engineType::selectedEntity, PrefabName);
+				//selectedEntity = -1; //Deselect whatever object is selected rn;
+				//CHANGE THE ENTITY VALUES
+				xformComponentType xform;
+				xform.scale.x = scale[0];
+				xform.scale.y = scale[1];
+				xform.rotation = rot[0];
+				positionComponentType posData;
+				posData.pos.x = pos[0];
+				posData.pos.y = pos[1];
+
+				colorComponentType clrData;
+				clrData.r = color[0];
+				clrData.g = color[1];
+				clrData.b = color[2];
+				clrData.a = color[3];
+				/*May add texture to prefab in the future
+				selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
+				texItemIndex++;*/
+				boxCollider2DComponentType colliData;
+				colliData.isGrid = checkBox;
+				colliData.width = 1.0f;
+				colliData.height = 1.0f;
+
+				//int i = prefabArrayRf.end() - prefabArrayRf.begin();
+				//componentFactory.setComponent<xformComponentType>(i, xform);
+				//componentFactory.setComponent<positionComponentType>(i, posData);
+				//componentFactory.setComponent<colorComponentType>(i, clrData);
+				//componentFactory.setComponent<boxCollider2DComponentType>(i, colliData);
+
+				componentFactory.setPrefabComponent<xformComponentType>(newPrefabID, xform);
+				componentFactory.setPrefabComponent<positionComponentType>(newPrefabID, posData);
+				componentFactory.setPrefabComponent<colorComponentType>(newPrefabID, clrData);
+				componentFactory.setPrefabComponent<boxCollider2DComponentType>(newPrefabID, colliData);
+			}
+			else {
+				ImGui::Text("Duplicate Detected. Unable to add");
+			}
+					
+					
+					//break;
+				//}
+			//}
+		}
+		if (ImGui::Button("Save Prefab")) {
+			componentFactory.savePrefab();
+		}
+		if (ImGui::Button("Delete Selected Prefab")) {
+			if (selectedPrefab != -1) {
+				componentFactory.removePrefab(selectedPrefab);
+				//prefabArr[selectedPrefab];
+			}
+		}
+		/////Test usage to get prefab name or ID///////
+		//if (ImGui::Button("test print prefab name")) {
+		//	//const std::vector<prefabInfoType>& prefabArrayRf = componentFactory.getPrefabArray();
+		//	for (std::size_t i{}; i < componentFactory.getPrefabCount(); ++i) {
+		//		std::string name = componentFactory.getPrefabName(i);
+		//	}
+
+		//}
+		// //Create the ImGui Combo dropdown list DO NOT DELETEEEEEEEEEEE
+		//if (ImGui::BeginCombo("Prefab", componentFactory.getPrefabCount() > 0 && selectedPrefab != -1 ? componentFactory.getPrefabName(selectedPrefab).c_str() : "Select Prefab")) {
+		//	for (int i = 0; i < prefabArr.size(); i++) { //this loops through the prefabArray max size is size of prefab
+		//		bool isSelected = (selectedPrefab == prefabArr[i]);
+		//		if (ImGui::Selectable((componentFactory.getPrefabName(selectedPrefab)).c_str(), isSelected)) {
+		//			selectedPrefab = prefabArr[i];  // Update the selected item
+		//			//selectedPrefab = i;  // Save the selected item //Entity id might exceed this number
+		//			//char* p = (prefabArrayRf[i].prefabName).data();
+		//			selectedEntity = -1;
+		//			strcpy_s(prefabName, (componentFactory.getPrefabName(selectedPrefab)).data());
+		//			//prefabName = (prefabArrayRf[i].prefabName).data();
+		//		}
+		//		if (isSelected) {
+		//			ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+		//		}
+
+		//		//itemSelected = true;
+		//	}
+		//	ImGui::EndCombo();
+		//}
+		// 
+		//if (ImGui::BeginCombo("Object", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(selectedEntity)).c_str() : currItemIndex == -2 ? "Background" : "Select Object")) {
+		//	if (ImGui::Selectable("Background", true)) {
+		//		currItemIndex = -2;
+		//		selectedEntity = -1;
+		//		ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+		//		for (int i = 0; i < 3; i++) {
+		//			color[i] = bg[i];
+		//		}
+		//	}
+		//	else {
+		//		for (int i = 0; i < entitiesArr.size(); i++) {
+		//			bool isSelected = (currItemIndex == entitiesArr[i]);
+		//			if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
+		//				currItemIndex = entitiesArr[i];  // Update the selected item
+		//				selectedEntity = entitiesArr[i];  // Save the selected item
+		//				selectedPrefab = -1;
+		//			}
+		//			if (isSelected) {
+		//				ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+		//			}
+
+		//			//itemSelected = true;
+		//		}
+		//	}
+
+
+		//	ImGui::EndCombo();
+		//}
+		//HAVE TO HAVE A PREFAB DROPDOWN NOW
+		ImGui::SeparatorText("Object");
 		if (ImGui::Button("Add Game Object")) {
 			//eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
 			componentFactory.addSquareEntity();
@@ -271,7 +398,6 @@ namespace png {
 			if (selectedEntity != -1) {
 				componentFactory.cloneEntity(selectedEntity);
 				pngDebug::output("Object Cloned");
-
 			}
 			else {
 				pngDebug::output("Select a valid object!");
@@ -316,32 +442,18 @@ namespace png {
 		/*if (ImGui::Button("Delete Game Object")) {
 			eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
 		}*/
-		if (ImGui::Button("Serialize Game Object")) {
+		if (ImGui::Button("Serialize Game Object (Save & Clear)")) {
 			eventManager.queueEvent(baseEventType(eventType::kSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
 			entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
 			selectedEntity = -1;
 			currItemIndex = -1;
 		}
-		if (ImGui::Button("DeSerialize Game Object")) {
+		if (ImGui::Button("Deserialize Game Object (Load)")) {
 			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
 
 		}
-		/////Test usage to get prefab name or ID///////
-		if (ImGui::Button("test print prefab name")) {
-			//const std::vector<prefabInfoType>& prefabArrayRf = componentFactory.getPrefabArray();
-			for (std::size_t i{}; i < prefabArrayRf.size(); ++i) {
-				std::string name = prefabArrayRf[i].prefabName;
-				pngDebug::output(name, 100, 100, 0);
-			}
 
-		}
-		static std::vector<int> extremeSizes = gui::getWindowSize();
-		//ImGuiSliderFlags s = 3;
-		static float scale[2] = { 0, 0 };
-		static float rot[1] = { 0 };
-		static float pos[2] = { 0 , 0 };
-		static float color[4] = { 0, 0, 0, 0 };
-		static bool checkBox = false;
+
 
 		if (selectedEntity != -1) {
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
@@ -362,10 +474,29 @@ namespace png {
 			texItemIndex++;
 			checkBox = colliData.isGrid;
 
+		} else if (selectedPrefab != -1) {
+			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedPrefab);
+			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedPrefab);
+			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(selectedPrefab);
+			textureComponentType texData = componentFactory.getComponentData<textureComponentType>(selectedPrefab);
+			boxCollider2DComponentType colliData = componentFactory.getComponentData<boxCollider2DComponentType>(selectedPrefab);
+			scale[0] = xformData.scale.x;
+			scale[1] = xformData.scale.y;
+			rot[0] = xformData.rotation;
+			pos[0] = posData.pos.x;
+			pos[1] = posData.pos.y;
+			color[0] = colorData.r;
+			color[1] = colorData.g;
+			color[2] = colorData.b;
+			color[3] = colorData.a;
+			//selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
+			texItemIndex++;
+			checkBox = colliData.isGrid;
+
 
 		}
+		ImGui::SeparatorText("Settings");
 		ImGui::ColorPicker4("Color Picker", color);
-		ImGui::SeparatorText("");
 	
 		if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
 			if (selectedEntity != -1) {
@@ -415,7 +546,6 @@ namespace png {
 			componentFactory.setComponent<colorComponentType>(selectedEntity, clr);
 		}
 		std::string objectName = "GameObject";
-		size_t maxEntity = componentFactory.getMaxEntity();
 		// Load all texture assets for material
 		auto texMap = assetsManager.getAllAssets<textureType>();
 		if (texKeys.size() == 0) {
@@ -424,7 +554,9 @@ namespace png {
 				//texCount = 0;
 			}
 		}
-		if (ImGui::BeginCombo("Material", ( (texItemIndex >= 0) && (assetsManager.getAssetCount<textureType>() > 0) ? (texKeys[selectedTex]).c_str()  : "Select Object") ) )  {
+		
+		//Select went off
+		if (ImGui::BeginCombo("Material", ( (texItemIndex >= 0) && (assetsManager.getAssetCount<textureType>() > 0 ) && selectedTex <= texCount ? (texKeys[selectedTex]).c_str() : "Select Texture"))) {
 			//if (ImGui::Selectable("", true)) {
 			//	currItemIndex = -2;
 			//	selectedEntity = -1;
@@ -440,20 +572,25 @@ namespace png {
 					selectedTex = texCount;  // Save the selected item
 					textureComponentType texComponentData{};
 					texComponentData.textureName = i->first;
-					componentFactory.setComponent<textureComponentType>(selectedEntity, texComponentData);
+					if (selectedEntity != -1) {
+						componentFactory.setComponent<textureComponentType>(selectedEntity, texComponentData);
+					}
 				}
 				texCount++;
 
 
-				if (isSelected) {
+				if (isSelected ) {
 					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+					
+					
+					
 				}
 			}
 
 			ImGui::EndCombo();
 		}
-		ImGui::Checkbox("Render Background", &setBackground);
-		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+		ImGui::Checkbox("Render Background", &currentContext.getEditorContext().hasBackground);
+		ImGui::Checkbox("Render Debug Drawing", &currentContext.getEditorContext().hasDebug);
 		ImGui::Checkbox("is Grid?", &checkBox);
 
 		if (checkBox && selectedEntity != -1) {
@@ -469,21 +606,9 @@ namespace png {
 			componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
 		}
 		if (texCount >= assetsManager.getAssetCount<textureType>() - 1) texCount = 0;
-		//System gets each entity's data based on matching signature
-		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < maxEntity; ++i) {
-			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
-			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.getEntityStatus(i) == entityStatus::kIsActive) {
-				//(componentFactory.isEntity(i))
-				entityCount3++;
-				entitiesArr.emplace_back(i);
 
-			}
-			if (entityCount3 == componentFactory.getEntityCount() - componentFactory.getPrefabCount()) {
-				break;
-			}
-		}
 		// Create the ImGui Combo dropdown list
-		if (ImGui::BeginCombo(" ", (currItemIndex >= 0) && (entityCount3) ? (objectName + std::to_string(selectedEntity)).c_str() : currItemIndex == -2? "Background" : "Select Object")) {
+		if (ImGui::BeginCombo("Object", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(selectedEntity)).c_str() : currItemIndex == -2? "Background" : "Select Object")) {
 			if (ImGui::Selectable("Background", true)) {
 				currItemIndex = -2;
 				selectedEntity = -1;
@@ -498,6 +623,7 @@ namespace png {
 					if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
 						currItemIndex = entitiesArr[i];  // Update the selected item
 						selectedEntity = entitiesArr[i];  // Save the selected item
+						selectedPrefab = -1;
 					}
 					if (isSelected) {
 						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
@@ -511,6 +637,7 @@ namespace png {
 			ImGui::EndCombo();
 		}
 
+			//componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
 
 
 
@@ -571,19 +698,17 @@ namespace png {
 
 		pngDebug::output(str, 255, 100, 255);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
-		totalDeltaTime += fpsControl.getCurrentTime();
 		/* ImGui Mouse Cursor Output Delete */
-		if (debug.getStrings().size() > 10 && totalDeltaTime > debug.timeToClear) {
+		if (debug.getStrings().size() > 10) {
 			debug.deleteOutput(0);
-			totalElapsed = 0;
 		}
 
 		// update physics system
 		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
-		//phySystemInstance.update(componentFactory.getEntitiesWithSignature(renderSignature));
 
 		//phySystemInstance.update();
+
 
 		systemManager.update();
 
@@ -623,8 +748,10 @@ namespace png {
 	}
 
 	void engineType::unload() {
+		RenderBatch::Shutdown();
 		gui::unload();
 		systemManager.terminate();
+		scriptEngineType::getInstance().terminate();
 		assetsManager.terminate();
 		componentFactory.terminate();
 		glfwDestroyWindow(window->ptr_window);

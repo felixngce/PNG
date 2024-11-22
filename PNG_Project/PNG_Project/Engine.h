@@ -37,6 +37,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Events.h"
 #include "SystemManager.h"
 #include "GuiFile.h"
+#include "CurrentContext.h"
 
 
 
@@ -54,7 +55,7 @@ namespace png {
 
 	public:
 		
-		engineType() : running{}, window{}, componentFactory{}, systemManager{componentFactory, assetsManager}, eventManager{componentFactory},
+		engineType() : running{}, window{}, componentFactory{}, systemManager{ componentFactory, assetsManager }, eventManager{ componentFactory },
 			phySystemInstance{ componentFactory } {}
 		engineStateType init();
 		void run();
@@ -63,32 +64,23 @@ namespace png {
 
 		bool engineRunning();
 
+		//TODO: Put in imgui layer
 		static entityType getSelectedEntity() { return selectedEntity; }
 		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
-		//Temporary M2
-		static bool isBackgroundSet() { return setBackground; }
-		static bool isDebug() { return setDrawDebug; }
-		static void setTextureID(GLuint textureID) { gameTextureID = textureID; }
-		static ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail();}
-		static ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }
-		static ImVec2 windowPos;
-		static ImVec2 windowSize;
-		
 
 	private:
 		bool running{};
+		//Go to Imgui Layer/ context whichever make sense
 		static entityType selectedEntity;
-		static bool setBackground;
-		static bool setDrawDebug;
-		//Temporary
-		static GLuint gameTextureID;
-		physicsSystem phySystemInstance;
+		///////////////
+		physicsSystem phySystemInstance;//Why is this here???
 		GLHelper* window;
 		factoryType componentFactory;
 		//HUDSystem levelEditor;
 		assetsManagerType assetsManager;
 		systemManagerType systemManager;
 		eventManagerType eventManager;
+		currentContextType& currentContext = currentContextType::getInstance();
 	};
 
 	class FPSControlType {

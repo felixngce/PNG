@@ -1,13 +1,14 @@
-/* Start Header
-*****************************************************************/
-/*!
-\file RenderBatch.cpp
-\author Peh Jun Wei Gabriel, 2301454, peh.j
-\par peh.j@digipen.edu
-\date November 8, 2024
-\brief This file contains the implementations for the RenderBatch class functions,
-	   including shader management, batch handling, and rendering functions for quads and strings.
+/*!************************************************************************
+\file   RenderBatch.cpp
+\author Peh Jun Wei Gabriel, peh.j, 2301454
+\par    peh.j@digipen.edu
+\date   04/11/2024
 
+\brief
+This file implements the batch rendering
+
+**************************************************************************/
+/*
 The RenderBatch class is responsible for managing OpenGL rendering batches, compiling and
 linking shaders, and drawing textured quads and text strings on the screen. This file also
 includes functions for reading shader source code, compiling shaders, and linking them into
@@ -163,6 +164,7 @@ namespace png {
 		uint32_t indices[MaxIndexCount];
 		uint32_t offset = 0;
 		for (int i = 0; i < MaxIndexCount; i += 6) {
+			indices[i + 0] = 0 + offset;
 			indices[i + 0] = 0 + offset;
 			indices[i + 1] = 1 + offset;
 			indices[i + 2] = 2 + offset;
