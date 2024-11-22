@@ -8,7 +8,7 @@
 namespace png {
 	class Camera {
 	public:
-		Camera(float width, float heigth, glm::vec3 pos);
+		Camera(float width, float height, glm::vec3 pos);
 
 		//Matrix4x4 viewMatrix;
 		//Vector3DType position;

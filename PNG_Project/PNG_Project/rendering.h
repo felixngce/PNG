@@ -68,6 +68,7 @@ namespace png {
 
 		void toRenderBackground(bool toRender) { renderBackground = toRender; }
 		void render();
+		void renderColorPicker();
 		void spawn2500Entities();
 
 		void cleanup();
