@@ -299,11 +299,11 @@ namespace png {
 
 
 		// Create a renderbuffer for depth and stencil testing
-		GLuint renderBuffer;
+		/*GLuint renderBuffer;
 		glGenRenderbuffers(1, &renderBuffer);
 		glBindRenderbuffer(GL_RENDERBUFFER, renderBuffer);
 		glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, w, h);
-		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, renderBuffer);
+		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, renderBuffer);*/
 
 		// Check for completeness
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
@@ -447,8 +447,8 @@ namespace png {
 
 		// Sends game frame to imgui to render as texture
 
-		engineType::setTextureID(frameBufferTexture);
-		//engineType::setTextureID(colorPickingFrameBufferTexture);
+		//engineType::setTextureID(frameBufferTexture);
+		engineType::setTextureID(colorPickingFrameBufferTexture);
 		
 		
 		//================ BATCH RENDERING ================//
@@ -479,54 +479,24 @@ namespace png {
 
 
 		glBindFramebuffer(GL_FRAMEBUFFER, colorPickingFrameBuffer);
+
+
 		glClearColor(1.f, 1.f, 1.f, 0.5f);  // Set background color (RGBA)
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 		glBindVertexArray(squareMesh.vao);
-
 		glUseProgram(colorPickerShader.id);  // Activate the shader program before rendering
 
 
 
-
 		// Set uniform locations once
-		GLint projUniformLocation = glGetUniformLocation(colorPickerShader.id, "projectionMtx");
-
-		GLint modelLocation = glGetUniformLocation(colorPickerShader.id, "model");
-
-
-
+		GLint projUniformLocation = glGetUniformLocation(colorPickerShader.id, "projection");
+		GLint modelUniformLocation = glGetUniformLocation(colorPickerShader.id, "model");
 		GLint colorCPickerLocation = glGetUniformLocation(colorPickerShader.id, "objectColor");
 
-		//glm::mat4 vp = engineType::projectionMatrix() * glm::mat4(1.f);
 		
-		glm::mat4 vpp = engineType::projectionMatrix() * engineType::viewMatrix();
-		//std::cout << "NOT NORMAL STARTS HERE" << std::endl;
-		//printMatrix(engineType::projectionMatrix());
-		//std::cout << std::endl;
-		//printMatrix(engineType::viewMatrix());
-		std::cout << std::endl;
-		//std::cout << "This is color picking vp:" << std::endl;
-		//printMatrix(vp);
-		//std::cout << std::endl;
-		//vpp = glm::transpose(vpp);
-		glUniformMatrix4fv(projUniformLocation, 1, GL_FALSE, glm::value_ptr(vpp));
+		glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
 
-		while (((err = glGetError())) != GL_NO_ERROR) {
-			pngDebug::output("OpenGL error when rendering -3");
-		}
-		std::cout << "NOT NORMAL STARTS HERE" << std::endl;
-		float projectionMatrix[16]; // To store the matrix values
-		glGetUniformfv(colorPickerShader.id, projUniformLocation, projectionMatrix);
-
-		// Print out the matrix to check its values
-		for (int i = 0; i < 16; ++i) {
-			std::cout << projectionMatrix[i] << " ";
-			if ((i + 1) % 4 == 0) std::cout << std::endl; // Formatting for 4x4 matrix
-		}
-		std::cout << std::endl;
-
-
-
+		glUniformMatrix4fv(projUniformLocation, 1, GL_FALSE, glm::value_ptr(vp));
 
 		for (size_t i = 0; i < matchingEntities.size(); i++) {
 
@@ -537,38 +507,12 @@ namespace png {
 			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
 			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
 			xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
-			textureComponentType textureData = componentFactory.getComponentData<textureComponentType>(index);
-			if (textureData.textureName == "") {
-				continue;
-			}
-			while (((err = glGetError())) != GL_NO_ERROR) {
-				pngDebug::output("OpenGL error when rendering 1");
-			}
+
 			glm::mat4 glmXformData{};
 			Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
 			glmXformData = glm::transpose(glmXformData);
-			//printMatrix(glmXformData);
-			std::cout << std::endl;
-			glmXformData = vpp * glmXformData;
-			
-			std::cout << "hehe1111" << std::endl;
-			//printMatrix(glmXformData);
-			std::cout << std::endl;
-			std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
-			positionData += ", " + std::to_string(posData.pos.y);
-			positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
-			positionData += " Rotation: " + std::to_string(xformData.rotation);
-			pngDebug::output(positionData, true);
-			glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
-			glGetUniformfv(colorPickerShader.id, modelLocation, projectionMatrix);
+			glUniformMatrix4fv(modelUniformLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
 
-			std::cout << "This is color picking xform data:" << std::endl;
-			// Print out the matrix to check its values
-			for (int i = 0; i < 16; ++i) {
-				std::cout << projectionMatrix[i] << " ";
-				if ((i + 1) % 4 == 0) std::cout << std::endl; // Formatting for 4x4 matrix
-			}
-			std::cout << std::endl;
 			glm::vec3 objectColor{0.5f, 0.5f, 0.5f};
 			glUniform3fv(colorCPickerLocation, 1, glm::value_ptr(objectColor));
 
@@ -579,9 +523,8 @@ namespace png {
 		}
 
 		glUseProgram(0);
+		glActiveTexture(GL_TEXTURE0);
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
-
-
 	}
 	//=================================================== OBJECT PICKING BUFFER SETTINGS ===========================================================//
 
@@ -590,7 +533,7 @@ namespace png {
 
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
-		glClear(GL_COLOR_BUFFER_BIT);  
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 
 		//=================================================== BACKGROUND RENDERING ===========================================================//
 		// Render the background quad
@@ -665,6 +608,8 @@ namespace png {
 
 			glUniform1i(textureLocation, 0); // Texture unit 0
 
+
+
 			glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
 			//printMatrix(engineType::projectionMatrix());
 			std::cout << std::endl;
@@ -721,7 +666,7 @@ namespace png {
 				//printMatrix(glmXformData);
 				std::cout << std::endl;
 				//printMatrix(glmXformData);
-				glmXformData = vp * glmXformData;
+				//glmXformData = vp * glmXformData;
 
 				std::cout << "22222222hehehehe" << std::endl;
 				//printMatrix(glmXformData);
