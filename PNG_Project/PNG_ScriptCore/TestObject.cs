@@ -22,7 +22,7 @@ namespace png
             objectPos = getComponent<positionComponentType>();
             //change the translation 
             vector2DType posVector = objectPos.pos;
-            posVector.x += (float)1.0f * (float)dt;
+            posVector.x += 100f * (float)dt;
             //pass back the updated pos
             objectPos.pos = posVector;
         }

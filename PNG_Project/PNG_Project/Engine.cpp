@@ -201,6 +201,7 @@ namespace png {
 		static int prefabCount = 0;
 		static int currItemIndex = -1;
 		static int texItemIndex = -1;
+		static std::string curScript{};
 
 		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		//ImGui::DebugStartItemPicker();
@@ -589,6 +590,28 @@ namespace png {
 
 			ImGui::EndCombo();
 		}
+
+		const std::unordered_map<std::string, std::unique_ptr<scriptClassType>>& scriptClassMap = scriptEngineType::getInstance().getEntityClassesMap();
+		//Selction for script
+		if (ImGui::BeginCombo("Script", curScript.empty() ? "Select Script" : curScript.c_str())) {
+			std::for_each(std::begin(scriptClassMap), std::end(scriptClassMap), [this](const std::pair<const std::string, std::unique_ptr<scriptClassType>>& scriptClass) {
+				bool isSelected = !curScript.empty();
+				if (ImGui::Selectable(scriptClass.first.c_str(), isSelected)) {
+					curScript = scriptClass.first;
+					if (selectedEntity != -1) {
+						currentContext.getEditorContext().reloadScript = true;
+						scriptComponentType scriptComponent{};
+						scriptComponent.scriptName = scriptClass.first;
+						componentFactory.setComponent<scriptComponentType>(selectedEntity, scriptComponent);
+					}
+				}
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				}
+				});
+			ImGui::EndCombo();
+		}
+
 		ImGui::Checkbox("Render Background", &currentContext.getEditorContext().hasBackground);
 		ImGui::Checkbox("Render Debug Drawing", &currentContext.getEditorContext().hasDebug);
 		ImGui::Checkbox("is Grid?", &checkBox);

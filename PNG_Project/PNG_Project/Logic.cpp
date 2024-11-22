@@ -26,16 +26,16 @@ namespace png {
 		double dt = FPSControlType::getInstance().getElapsedTime();
 
 		//For Hot reload of script
-		/*if (engineType::newScript) {
+		if (currentContextType::getInstance().getEditorContext().reloadScript) {
 			for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
-				if (!componentFactory.isPrefab(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+				if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 					const scriptComponentType& script = componentFactory.getComponentData<scriptComponentType>(i);
-					scriptEngineType::createInstance(i, script.scriptName);
+					scriptEngineType::getInstance().createInstance(i, script.scriptName);
 				}
 			}
 
-			engineType::newScript = false;
-		}*/
+			currentContextType::getInstance().getEditorContext().reloadScript = false;
+		}
 
 		for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
 			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {

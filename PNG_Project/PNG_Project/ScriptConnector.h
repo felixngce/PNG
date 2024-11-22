@@ -9,7 +9,7 @@
 namespace png {
 	class scriptConnectorType {
 	public:
-		static scriptConnectorType getInstance() { static scriptConnectorType instance; return instance; }
+		static scriptConnectorType& getInstance() { static scriptConnectorType instance; return instance; }
 		void init(factoryType& factoryRf);
 
 		template<typename T>
@@ -23,6 +23,9 @@ namespace png {
 		}
 
 		bool hasMonoComponent(MonoType* monoType, entityType entityID);
+
+		//temp
+		std::size_t mapSize() { return entityHasMonoComponent.size(); }
 	protected:
 		template <typename T>
 		bool hasComponent(entityType entityID) {

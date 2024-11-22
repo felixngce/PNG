@@ -136,6 +136,10 @@ namespace png {
 		return (scriptEngineData.entityClasses.find(fullClassName) != scriptEngineData.entityClasses.end());
 	}
 
+	const std::unordered_map<std::string, std::unique_ptr<scriptClassType>>& scriptEngineType::getEntityClassesMap() {
+		return scriptEngineData.entityClasses;
+	}
+
 	void scriptEngineType::createInstance(entityType entityID, const std::string& fullClassName) {
 		if (scriptExist(fullClassName)) {
 			scriptEngineData.instances[entityID] = std::make_unique<scriptInstanceType>(scriptEngineData.entityClasses[fullClassName].get(), entityID);

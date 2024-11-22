@@ -128,6 +128,13 @@ namespace png {
 		*/
 		bool scriptExist(const std::string& fullClassName);
 		/*
+		\brief
+			Get all the class/ scripts for level editor. Temp option to get all the scripts
+		\return
+			reference to the map of the script class
+		*/
+		const std::unordered_map<std::string, std::unique_ptr<scriptClassType>>& getEntityClassesMap();
+		/*
 		\brief	
 			Check Whether the class name exist in c#. If yes, create an instance of the class
 			The instance will be tied with the instance of the entity ID. Invoke the onCreate
