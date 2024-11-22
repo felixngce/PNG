@@ -1,3 +1,19 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file ScriptEngine.cpp
+\author Harriman Yuen, harriman.yuen, 2301447 (100%)
+\par harriman.yuen@digipen.edu
+\date Nov 21, 2024
+\brief This contains implementations of of the script engine, wrapper class for monoclass and monoobject
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
 #include "ScriptEngine.h"
 
 #include <mono/metadata/assembly.h>

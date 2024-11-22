@@ -1,3 +1,19 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file ScriptEngine.h
+\author Harriman Yuen, harriman.yuen, 2301447 (100%)
+\par harriman.yuen@digipen.edu
+\date Nov 21, 2024
+\brief This contains declaration of of the script engine, wrapper class for monoclass and monoobject
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
 #include <string>
 #include <memory>
 #include <unordered_map>
@@ -103,19 +119,43 @@ namespace png {
 		scriptClassType getParentClass();
 
 		/*
+		\brief
 			To check whether the class name provided exist in the map loaded earlier
+		\param fullClassName
+			the completed class name (eg., namespace.class)
+		\return
+			true if exsited and false otherwise
 		*/
 		bool scriptExist(const std::string& fullClassName);
 		/*
-			Check Whether the class name exist in c#
-			If yes, create an instance of the class
+		\brief	
+			Check Whether the class name exist in c#. If yes, create an instance of the class
+			The instance will be tied with the instance of the entity ID. Invoke the onCreate
+			function of the entity as well
+		\param entityID
+			entity ID of the targeted entity
+		\param fullClassName
+			the completed class name (eg., namespace.class)
 		*/
 		void createInstance(entityType entityID, const std::string& fullClassName);
 		/*
+		\brief
 			Invoke the update function for the specific instance
+		\param entity ID
+			entity Id of the targeted entity
+		\param dt
+			delta time for physics update
 		*/
 		void instanceOnUpdate(entityType entityID, double dt);
 	private:
+		/*
+		\brief
+			helper function to read the c# assembly file
+		\param assemblyPath
+			c# assembly file path
+		\param outSize
+			size of the file
+		*/
 		char* readBytes(const std::string& assemblyPath, uint32_t* outSize);
 		/*/
 		\brief
