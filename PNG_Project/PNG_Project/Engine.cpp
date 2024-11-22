@@ -665,6 +665,7 @@ namespace png {
 
 		
 		gui::begin("File Space");
+		///////////////////////////////////////////////////////////////////////////////////
 		//!!!!!TO SERENE: PLEASE MOVE THE BUTTON BELOW TO SOMEWHERE SUITABLE, IDK HOW!!!!!
 
 		/*if (ImGui::Button("Play")) {
@@ -688,6 +689,7 @@ namespace png {
 			}
 			componentFactory.deserializeAllEntity("./buffer.json");
 		}*/
+		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();
 		gui::begin("Debugging Window");
 		//Possible code to use/ Reference. 
