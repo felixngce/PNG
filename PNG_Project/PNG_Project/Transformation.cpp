@@ -36,8 +36,9 @@ namespace png {
     void transformationSystemType::update(){
 
 		int entityCount = 0;
-		const static float width = 100.f;
-		const static float height = 100.f;
+		//const static float width = 100.f;
+		//const static float height = 100.f;
+		
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
@@ -51,6 +52,7 @@ namespace png {
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
+				textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
 				//if (componentFactory.getSignature(i) & static_cast<std::bitset<32>>(componentFactory.getComponentID<textureComponentType>())) {
 
 				//}
@@ -64,10 +66,10 @@ namespace png {
 
 				//float scaleX = xformData.scale.x * (width / GLHelper::width);  // Scale relative to the width
 				//float scaleY = xformData.scale.y * (height / GLHelper::height); // Scale relative to the height
+				textureType texAssetData = assetsManager.getAsset<textureType>(texData.textureName);
 
-
-				float scaleX = width  * xformData.scale.x;
-				float scaleY = height * xformData.scale.y;
+				float scaleX = texAssetData.width  * xformData.scale.x;
+				float scaleY = texAssetData.height * xformData.scale.y;
 
 				//float scaleX = xformData.scale.x, scaleY = xformData.scale.y;
 
