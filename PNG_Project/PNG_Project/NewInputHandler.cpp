@@ -147,24 +147,27 @@ void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, doubl
     InputEvents::MouseMoveEvent event(xpos, ypos);
     dispatcher.dispatch(event);
 }
-// Function to get the current mouse position
+// Gets mouse position relative to the game screen
+// Game screen origin at TOP LEFT, y increases downwards
 void InputHandler::getMousePosition(double& x, double& y) {
     
     x = m_mouseX;
     y = m_mouseY;
     ImVec2 screenPos = png::engineType::getWindowPosition();
-    ImVec2 screenSize = png::engineType::getAvailableSize();
-    //std::cout << "screensize.y input = " << screenSize.y;
-    //std::cout << ", screensize.x input = " << screenSize.x << "\n";
+
+    ImVec2 screenSize = ImGui::GetWindowSize();
+    //ImVec2 screenSize = png::engineType::getAvailableSize();
+
     x -= screenPos.x;
     y -= screenPos.y;
+
     //mouse position will start from 0,0 in the screen.
  
 }
 
 void InputHandler::getScenePosition(double& x, double& y) {
     x = m_sceneX;
-    y = -m_sceneY;
+    y = m_sceneY;
 }
 
 bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
@@ -173,9 +176,13 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
     double mousePosx{ 0 };
     double mousePosy{ 0 };
     InputHandler::getMousePosition(mousePosx, mousePosy);
+	//std::cout << "Mouse Position X: " << mousePosx << ", Mouse Position Y: " << mousePosy << "\n";
     //std::cout << " Scene Mouse Update \n";
-    m_sceneX = mousePosx;
-    m_sceneY = mousePosy;
+
+	//=======================================TRANSFORM MOUSE POSITION TO SCENE POSITION=======================================
+    m_sceneX = mousePosx / screenSize.x * png::GLHelper::width;
+    m_sceneY = png::GLHelper::height - (mousePosy / screenSize.y * png::GLHelper::height);
+    //=======================================TRANSFORM MOUSE POSITION TO SCENE POSITION=======================================
 
     // Check if the mouse is inside the image area
     // windowPos is bottomleft

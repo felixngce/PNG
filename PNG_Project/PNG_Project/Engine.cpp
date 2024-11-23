@@ -113,7 +113,6 @@ namespace png {
 		systemManager.init();
 		
 
-		gui::init(window->ptr_window);
 
 		//input handling
 		InputHandler::init(window->ptr_window);
@@ -124,7 +123,8 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onDragAndDrop);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
-		
+		gui::init(window->ptr_window);
+
 		/*****************************/
 
 		running = true;
@@ -167,24 +167,26 @@ namespace png {
 
 
 		gui::load();
+
+		//ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0)); // Remove window padding
 		gui::begin("Dockspace");
 		ImVec2 availableSize = engineType::getAvailableSize();
-
-		ImTextureID texID = (void*)(intptr_t)gameTextureID;
-		ImGui::Image(texID, availableSize);
-		// Check if mouse is in the screen, print the x and y coordinates
 		ImVec2 screenPos = engineType::getWindowPosition();
 		ImVec2 screenSize = availableSize;
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
 
 		InputHandler::isMouseInScreen(screenPos, screenSize); // must be called to update scene mouse position
-		
+		ImTextureID texID = (void*)(intptr_t)gameTextureID;
+		ImGui::Image(texID, availableSize);
+		// Check if mouse is in the screen, print the x and y coordinates
+
+		//
 		if (InputHandler::isDragging) {
 			InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
 			InputHandler::mouseDragOffset = ImVec2(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x, InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y));
 			//std::cout << "\nPress x: " << InputHandler::mouseDragPressPosx << ", Press y: " << InputHandler::mouseDragPressPosy;
-			std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
+			//std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
 			InputHandler::mouseDragOffset = { 0.0, 0.0 };
 			InputHandler::mousePrevPos = ImVec2(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
 		}
@@ -192,11 +194,11 @@ namespace png {
 		//double mousePosx;
 		//double mousePosy;
 		//InputHandler::getMousePosition(mousePosx, mousePosy);
-		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
-		
-		
-		
+		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;		
 		gui::end();
+		//ImGui::PopStyleVar(1); // Restore previous style
+
+
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
 

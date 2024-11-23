@@ -446,8 +446,8 @@ namespace png {
 
 		// Sends game frame to imgui to render as texture
 
-		//engineType::setTextureID(frameBufferTexture);
-		engineType::setTextureID(colorPickingFrameBufferTexture);
+		engineType::setTextureID(frameBufferTexture);
+		//engineType::setTextureID(colorPickingFrameBufferTexture);
 		
 		
 		//================ BATCH RENDERING ================//
@@ -527,15 +527,23 @@ namespace png {
 				pngDebug::output("OpenGL error when rendering 2");
 			}
 		}
-		//entityType clickedID = decodeColorToEntityID(objectColor.r, objectColor.g, objectColor.b);
-		ImVec2 mousePos = InputHandler::getScenePosition();
-		entityType clickedID = getEntityUnderMouse(0,0,GLHelper::height, colorPickingFrameBuffer);
 
-		//std::cout << "Clicked ID: " << clickedID << std::endl;
+	//=================================================== COLOR PICKING LOGIC ===========================================================//
+		//entityType clickedID = decodeColorToEntityID(objectColor.r, objectColor.g, objectColor.b);
+		double xpos, ypos;
+		InputHandler::getScenePosition(xpos,ypos);
+		//std::cout << "Mouse Position: " << xpos << ", " << ypos << std::endl;
+		entityType clickedID = getEntityUnderMouse(xpos,ypos,GLHelper::height, colorPickingFrameBufferTexture);
+		std::cout << "Clicked ID: " << clickedID << std::endl;
+
 		glUseProgram(0);
 		glActiveTexture(GL_TEXTURE0);
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	}
+	//=================================================== COLOR PICKING LOGIC ===========================================================//
+
+
+
 	//=================================================== OBJECT PICKING BUFFER SETTINGS ===========================================================//
 
 	
@@ -707,25 +715,26 @@ namespace png {
 
 	entityType renderingSystemType::decodeColorToEntityID(float r, float g, float b) {
 		return static_cast<entityType>(
-			(static_cast<unsigned int>(r * 255.f) << 0) |  // Red is the least significant byte
-			(static_cast<unsigned int>(g * 255.f) << 8) |  // Green is the middle byte
-			(static_cast<unsigned int>(b * 255.f) << 16)   // Blue is the most significant byte
+			(static_cast<unsigned int>(r) << 0) |  // Red is the least significant byte
+			(static_cast<unsigned int>(g) << 8) |  // Green is the middle byte
+			(static_cast<unsigned int>(b) << 16)   // Blue is the most significant byte
 			);
 	}
 
 	entityType renderingSystemType::getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture) {
-		GLubyte pixelData[3];
-		ImVec2 mouseCoord =  engineType::getWindowPosition();
-		mouseX = mouseCoord.x;
-		mouseY = mouseCoord.y;
-		std::cout << "Mouse X: " << mouseX << " Mouse Y: " << mouseY << std::endl;
-		//glfwGetCursorPos(engineType::, &mouseX, &mouseY);
+		GLubyte pixelData[3] = { 0, 0, 0 };
+
 		// Bind the picking texture for reading
-		glBindFramebuffer(GL_FRAMEBUFFER, pickingTexture);
+		glBindFramebuffer(GL_FRAMEBUFFER, colorPickingFrameBuffer);
+		//std::cout << "Color: " << pixelData[0] << ", " << pixelData[1] << ", " << pixelData[2] << "\n";
 
 		// Read the pixel data under the mouse cursor
-		glReadPixels(mouseX, screenHeight - mouseY - 1, 1, 1, GL_RGB, GL_UNSIGNED_BYTE, pixelData);
-
+		glReadPixels(mouseX,screenHeight - mouseY - 1, 1, 1, GL_RGB, GL_UNSIGNED_BYTE, pixelData);
+		GLenum err = glGetError();
+		while (((err = glGetError())) != GL_NO_ERROR) {
+			pngDebug::output("OpenGL error reading color");
+		}
+		//std::cout << "Color: " << (int)pixelData[0] << ", " << (int)pixelData[1] << ", " << (int)pixelData[2] << std::endl;
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
 		// Decode the color back into an entity ID
