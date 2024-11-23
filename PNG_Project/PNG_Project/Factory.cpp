@@ -120,6 +120,10 @@ namespace png {
 		return;
 	}
 
+	bool factoryType::entityIsValid(entityType entityID) {
+		return entityID < entityManager.getMaxEntity();
+	}
+
 	bool factoryType::entityIsActive(entityType entityID) {
 		//if (entityManager.isEntity)
 		return entityManager.getEntityStatus(entityID) == entityStatus::kIsActive;

@@ -696,6 +696,9 @@ namespace png {
 		if (texCount >= assetsManager.getAssetCount<textureType>() - 1) texCount = 0;
 
 		// Create the ImGui Combo dropdown list
+		if (selectedEntity) {
+			currItemIndex = selectedEntity;
+		}
 		if (ImGui::BeginCombo("Object", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(selectedEntity)).c_str() : currItemIndex == -2? "Background" : "Select Object")) {
 			if (ImGui::Selectable("Background", true)) {
 				currItemIndex = -2;

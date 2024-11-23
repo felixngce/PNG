@@ -536,7 +536,9 @@ namespace png {
 			double xpos, ypos;
 			InputHandler::getScenePosition(xpos, ypos);
 			entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);
-			engineType::setSelectedEntity(clickedID);
+			if (componentFactory.entityIsValid(clickedID)) {
+				engineType::setSelectedEntity(clickedID);
+			}
 			std::cout << "Clicked ID: " << clickedID << std::endl;
 			InputHandler::isLMouseReleased = false;
 		}

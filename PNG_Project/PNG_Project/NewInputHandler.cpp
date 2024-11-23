@@ -192,7 +192,6 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
 	isMouseInScene = (m_sceneX >= 0 && m_sceneX <= png::GLHelper::width &&
 		m_sceneY >= 0 && m_sceneY <= png::GLHelper::height);
-	std::cout << "Is Mouse in Scene: " << isMouseInScene << "\n";
 
     // Handle mouse input if inside
     if (isMouseInScene) {
