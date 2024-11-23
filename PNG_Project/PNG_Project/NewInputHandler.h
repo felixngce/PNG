@@ -90,6 +90,13 @@ public:
     static bool audio6;
     static bool audio7;
     static bool isDragging;
+    static bool isMouseInScene;
+    static double mouseDragPressPosx;
+    static double mouseDragPressPosy;
+    static double mouseDragReleasePosx;
+    static double mouseDragReleasePosy;
+    static ImVec2 mouseDragOffset;
+    static ImVec2 mousePrevPos;
 
     static bool isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
     static void getScenePosition(double& x, double& y);

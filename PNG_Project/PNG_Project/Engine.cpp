@@ -178,9 +178,16 @@ namespace png {
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
 
-		bool inScreenCheck = InputHandler::isMouseInScreen(screenPos, screenSize); // must be called to update scene mouse position
+		InputHandler::isMouseInScreen(screenPos, screenSize); // must be called to update scene mouse position
 		
-		
+		if (InputHandler::isDragging) {
+			InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
+			InputHandler::mouseDragOffset = ImVec2(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x, InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y));
+			//std::cout << "\nPress x: " << InputHandler::mouseDragPressPosx << ", Press y: " << InputHandler::mouseDragPressPosy;
+			std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
+			InputHandler::mouseDragOffset = { 0.0, 0.0 };
+			InputHandler::mousePrevPos = ImVec2(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
+		}
 		// Get the current mouse position
 		//double mousePosx;
 		//double mousePosy;
@@ -566,6 +573,45 @@ namespace png {
 				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 			}
 		}
+
+		//if ((selectedEntity == -1) && componentFactory.entityIsActive(selectedEntity)) { // For drag and drop
+			// Move the camera when no entity is selected
+			//Camera::getInstance().updatePositionFromOffset(Vector2DType(InputHandler::mouseDragOffset.x, InputHandler::mouseDragOffset.y));
+		//}
+		/*else if (selectedEntity != -1) {
+			// Update the position component for the selected entity
+			positionComponentType posDragAndDrop;
+
+			// Get the camera's current position and projection properties
+			const Camera& camera = Camera::getInstance();
+			glm::vec3 cameraPos = camera.getPosition();
+
+			float aspectRatio = camera.getWidth() / camera.getHeight();
+			float orthoScale = camera.getOrthographicSize();
+
+			// Convert screen-space drag offset to world-space relative to the camera
+			float worldOffsetX = InputHandler::mouseDragOffset.x * (2.0f * orthoScale * aspectRatio / camera.getWidth());
+			float worldOffsetY = InputHandler::mouseDragOffset.y * (2.0f * orthoScale / camera.getHeight());
+
+			// Update the object's position relative to the camera
+			posDragAndDrop.pos.x = pos[0] + worldOffsetX + cameraPos.x;
+			posDragAndDrop.pos.y = pos[1] + worldOffsetY + cameraPos.y;
+
+			// Update the entity's position component
+			componentFactory.setComponent<positionComponentType>(selectedEntity, posDragAndDrop);
+		}
+
+
+		if ((selectedEntity == -1) && png::factoryType::entityIsActive) { //for drag and drop
+			positionComponentType posDragAndDrop;
+
+			posDragAndDrop.pos.x = pos[0] + InputHandler::mouseDragOffset.x;
+			posDragAndDrop.pos.y = pos[1] + InputHandler::mouseDragOffset.y;
+
+
+			componentFactory.setComponent<positionComponentType>(selectedEntity, posDragAndDrop);
+
+		}*/
 
 		if (selectedEntity == -1) { //Change the color for background only when nothing is selected
 			if (currItemIndex == -2) {

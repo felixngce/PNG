@@ -85,5 +85,18 @@ namespace png {
 		return position;
 	}
 
+	//void Camera::updatePositionFromOffset(Vector2DType& offset) {
+	//	// Get projection parameters from the orthographic matrix
+	//	float aspectRatio = width / height;
+	//	float orthoHalfWidth = orthographicSize * aspectRatio;
+
+	//	// Convert the screen-space offset to world-space offset
+	//	float worldOffsetX = offset.x * (2.0f * orthoHalfWidth / width); // Map X offset
+	//	float worldOffsetY = offset.y * (2.0f * orthographicSize / height); // Map Y offset
+
+	//	// Update the camera's position using the world-space offset
+	//	position += glm::vec3(-worldOffsetX, worldOffsetY, 0.0f); // Negate X for intuitive dragging
+	//}
+
 
 }

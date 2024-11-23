@@ -64,7 +64,7 @@
     <ClCompile Include="System.cpp" />
     <ClCompile Include="SystemManager.cpp" />
     <ClCompile Include="Transformation.cpp" />
-    <ClCompile Include="NewInputHandlercpp.cpp" />
+    <ClCompile Include="NewInputHandler.cpp" />
     <ClCompile Include="Font.cpp" />
     <ClCompile Include="Audio.cpp" />
     <ClCompile Include="RenderBatch.cpp" />
