@@ -74,6 +74,23 @@ namespace png {
         audioSystemType::errorCheck(mpStudioSystem->update());
     }
 
+    void implementation::stopBGM() {
+        for (auto& [channelId, channel] : mChannels) {
+            if (channel) {
+                bool isPlaying = false;
+                channel->isPlaying(&isPlaying);
+
+                FMOD::Sound* currentSound = nullptr;
+                channel->getCurrentSound(&currentSound);
+
+                // Stop the current BGM if it is playing
+                if (isPlaying && currentSound) {
+                    channel->stop();
+                }
+            }
+        }
+    }
+
     // create an instance implementation*
     implementation* sgpImplementation = nullptr;
 
@@ -97,6 +114,8 @@ namespace png {
             auto& audioAsset = assetsManager.getAsset<audioType>(audioName);
             // Check if this audio is already playing
             if (audioAsset.type == audioAsset.BGM) {
+                //sgpImplementation->stopBGM();
+
                 for (auto& [channelId, channel] : sgpImplementation->mChannels) {
                     if (channel) {
                         bool isPlaying = false;
@@ -150,6 +169,8 @@ namespace png {
 
             if (!selectedBGMName.empty()) {
                 for (std::string bgm : selectedBGMName) {
+                    //sgpImplementation->stopBGM();
+
                     playAudio(bgm);
                 }
 
@@ -377,9 +398,10 @@ namespace png {
         /*for (std::string a : selectedBGMName) {
             stopChannel(a);
         }*/
-        for (int i = 0; i < MAX_CHANNELS; i++) {
+        /*for (int i = 0; i < MAX_CHANNELS; i++) {
             stopChannel(i);
-        }
+        }*/
+		sgpImplementation->stopBGM();
 
         selectedBGMName.clear();
         selectedBGMName.push_back(newBGM);

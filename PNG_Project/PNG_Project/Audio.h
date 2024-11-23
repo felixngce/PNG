@@ -49,6 +49,7 @@ namespace png {
 		~implementation();
 
 		void update();
+		void stopBGM();
 
 		FMOD::Studio::System* mpStudioSystem;
 		//FMOD::System* mpSystem;
