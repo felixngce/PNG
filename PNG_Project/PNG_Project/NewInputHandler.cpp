@@ -207,7 +207,7 @@ void InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
     if (isMouseInside) {
         pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
         std::string mousePositionOutput = "Current mouse Position: (" + std::to_string(mousePosx)
-            + ", " + std::to_string(mousePosy) + ")" + "\n";
+            + ", " + std::to_string(mousePosy) + ")";
         debug.addOutput(mousePositionOutput);
     }
 }
@@ -248,7 +248,7 @@ void onObjectSpawn(const InputEvents::Event& event) {
             + ", Action: "
             + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
                 keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
-            + ", Objects Spawning = " + std::to_string(InputHandler::spawning) + "\n";
+            + ", Objects Spawning = " + std::to_string(InputHandler::spawning);
         debug.addOutput(objectSpawnOutput);
     }
 }

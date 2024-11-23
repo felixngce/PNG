@@ -140,12 +140,13 @@ void gui::unload() { //Unload the ImGui //ImGui Functions should not be called a
 }
 
 std::vector<float> gui::getWindowSize() {
-    std::string filePath = ".\imgui.json";
+    /*std::string filePath = ".\imgui.json";
     rapidjson::Document data; 
     
     if (png::fileManagerType::getInstance().readJSON(filePath, data)) {
         std::vector<float> sizes{ data["max_width"].GetFloat() > data["max_height"].GetFloat() ? data["max_width"].GetFloat(): data["max_height"].GetFloat() , data["min_width"].GetFloat() < data["min_height"].GetFloat() ? data["min_width"].GetFloat() : data["min_height"].GetFloat() };
         return sizes;
     }
-    else return std::vector<float>{ 1600, -1600};
+    else*/ 
+        return std::vector<float>{ 1600, -1600};
 }

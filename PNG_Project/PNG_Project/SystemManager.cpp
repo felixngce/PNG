@@ -31,14 +31,32 @@ namespace png {
 	void systemManagerType::update() {
 		//physicsSystem.update();
 		//animationSystem.update();
-		//double renderingTime = measureTime([this]() {renderingSystem.update(); });
-		//double transformationTime = measureTime([this]() {transformationSystem.update(); });
+		double logicTime = measureTime([this]() {logicSystem.update(); });
+		double renderingTime = measureTime([this]() {renderingSystem.update(); });
+		double transformationTime = measureTime([this]() {transformationSystem.update(); });
+		double audioTime = measureTime([this]() {audioEngine::update(); });
+		std::string str = "Logic System time/frame: ";
+		str += std::to_string(logicTime);
+		pngDebug::output(str, 255, 255, 255);
+
+		str = "Rendering System time/frame: ";
+		str += std::to_string(renderingTime);
+		pngDebug::output(str, 255, 255, 255);
+
+		str = "Transformation System time/frame: ";
+		str += std::to_string(transformationTime);
+		pngDebug::output(str, 255, 255, 255);
+
+		str = "Audio System time/frame: ";
+		str += std::to_string(audioTime);
+		pngDebug::output(str, 255, 255, 255);
+
 		//std::cout << "Render Time: " << renderingTime << " ms\n";
 		//std::cout << "xform Time: " << transformationTime << " ms\n";
-		logicSystem.update();
+		/*logicSystem.update();
 		transformationSystem.update();
 		renderingSystem.update();
-		audioEngine::update();
+		audioEngine::update();*/
 		return;
 	}
 
