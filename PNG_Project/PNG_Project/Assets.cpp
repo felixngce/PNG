@@ -106,7 +106,7 @@ namespace png {
 		int width, height, nrChannels;
 		//stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
 
-		unsigned char* data = stbi_load(fileName.c_str(), &width, &height, &nrChannels, 0);
+		unsigned char* data = stbi_load(fileName.c_str(), &width, &height, &nrChannels, STBI_rgb_alpha);
 		if (data) {
 			GLenum format = (nrChannels == 3) ? GL_RGB : GL_RGBA;
 			glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
