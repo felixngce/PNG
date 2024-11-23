@@ -18,6 +18,7 @@ bool InputHandler::audio6 = false;
 bool InputHandler::audio7 = false;
 bool InputHandler::isDragging = false;
 bool InputHandler::isMouseInScene = false;
+bool InputHandler::isLMouseReleased = false;
 double InputHandler::mouseDragPressPosx{ 0 };
 double InputHandler::mouseDragPressPosy{ 0 };
 double InputHandler::mouseDragReleasePosx{ 0 };
@@ -186,8 +187,12 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
     // Check if the mouse is inside the image area
     // windowPos is bottomleft
-    isMouseInScene = (mousePosx + screenPos.x >= screenPos.x && mousePosx + screenPos.x <= screenPos.x + screenSize.x &&
-        mousePosy + screenPos.y  <= screenPos.y && mousePosy + screenPos.y  >= screenPos.y - screenSize.y);
+    //isMouseInScene = (mousePosx + screenPos.x >= screenPos.x && mousePosx + screenPos.x <= screenPos.x + screenSize.x &&
+    //    mousePosy + screenPos.y  <= screenPos.y && mousePosy + screenPos.y  >= screenPos.y - screenSize.y);
+
+	isMouseInScene = (m_sceneX >= 0 && m_sceneX <= png::GLHelper::width &&
+		m_sceneY >= 0 && m_sceneY <= png::GLHelper::height);
+	std::cout << "Is Mouse in Scene: " << isMouseInScene << "\n";
 
     // Handle mouse input if inside
     if (isMouseInScene) {
@@ -255,6 +260,21 @@ void onScroll(const InputEvents::Event& event) {
                  + ", Scroll Event - Y Offset: " + std::to_string(scrollEvent.yoffset);
     debug.addOutput(scrollOutput);
  }
+
+// For selecting entity
+void onLMouseReleaseSelectingEntity(const InputEvents::Event& event) {
+    if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseButtonEvent*>(&event)) {
+		if (mouseEvent->action == InputEvents::Action::RELEASE) {
+            if (InputHandler::isMouseInScene) {
+                InputHandler::isLMouseReleased = true;
+            }
+		}
+		else {
+			InputHandler::isLMouseReleased = false;
+
+		}
+    }
+}
 
 void onDragAndDrop(const InputEvents::Event& event) {
     //const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);

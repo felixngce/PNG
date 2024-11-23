@@ -135,6 +135,7 @@ namespace png {
 
 		// Register onKeyPress as a listener for KeyEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onLMouseReleaseSelectingEntity);
 
 
 		//glGenTextures(1, &textureArray);
@@ -530,11 +531,16 @@ namespace png {
 
 	//=================================================== COLOR PICKING LOGIC ===========================================================//
 		//entityType clickedID = decodeColorToEntityID(objectColor.r, objectColor.g, objectColor.b);
-		double xpos, ypos;
-		InputHandler::getScenePosition(xpos,ypos);
-		//std::cout << "Mouse Position: " << xpos << ", " << ypos << std::endl;
-		entityType clickedID = getEntityUnderMouse(xpos,ypos,GLHelper::height, colorPickingFrameBufferTexture);
-		std::cout << "Clicked ID: " << clickedID << std::endl;
+
+		if (InputHandler::isLMouseReleased) {
+			double xpos, ypos;
+			InputHandler::getScenePosition(xpos, ypos);
+			entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);
+			engineType::setSelectedEntity(clickedID);
+			std::cout << "Clicked ID: " << clickedID << std::endl;
+			InputHandler::isLMouseReleased = false;
+		}
+		
 
 		glUseProgram(0);
 		glActiveTexture(GL_TEXTURE0);
