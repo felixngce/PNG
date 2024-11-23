@@ -639,8 +639,12 @@ namespace png {
 
 
 			shaderType& basicColored = assetsManager.getAsset<shaderType>("Basic_Colored"); //For debug solo draw calls
+
+
 			GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");
 			GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
+
+
 
 			for (size_t i = 0; i < matchingEntities.size(); i++) {
 
@@ -655,7 +659,9 @@ namespace png {
 					continue;
 				}
 				textureType spriteTex = assetsManager.getAsset<textureType>(textureData.textureName);
-
+				while (((err = glGetError())) != GL_NO_ERROR) {
+					pngDebug::output("OpenGL error when 2");
+				}
 				glm::mat4 glmXformData{};
 				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
 				glmXformData = glm::transpose(glmXformData);
@@ -667,7 +673,9 @@ namespace png {
 
 
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
-
+				while (((err = glGetError())) != GL_NO_ERROR) {
+					pngDebug::output("OpenGL error when 3");
+				}
 
 				glActiveTexture(GL_TEXTURE0);
 				
@@ -685,11 +693,10 @@ namespace png {
 					//Draw debug lines
 
 					glUseProgram(basicColored.id);  // Activate the shader program before rendering
-
 					glBindVertexArray(debugSquareMesh.vao);
 
 					glUniformMatrix4fv(modelColoredLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
-					glUniformMatrix4fv(projColoredLocation, 1, GL_FALSE, glm::value_ptr(projection));
+					glUniformMatrix4fv(projColoredLocation, 1, GL_FALSE, glm::value_ptr(vp));
 					glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 
 					glUseProgram(basicShader.id);
