@@ -528,6 +528,7 @@ namespace png {
 			}
 		}
 		//entityType clickedID = decodeColorToEntityID(objectColor.r, objectColor.g, objectColor.b);
+		ImVec2 mousePos = InputHandler::getScenePosition();
 		entityType clickedID = getEntityUnderMouse(0,0,GLHelper::height, colorPickingFrameBuffer);
 
 		//std::cout << "Clicked ID: " << clickedID << std::endl;

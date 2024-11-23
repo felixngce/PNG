@@ -89,9 +89,17 @@ public:
     static bool audio5;
     static bool audio6;
     static bool audio7;
+    static bool isDragging;
+    static bool isMouseInScene;
+    static double mouseDragPressPosx;
+    static double mouseDragPressPosy;
+    static double mouseDragReleasePosx;
+    static double mouseDragReleasePosy;
+    static ImVec2 mouseDragOffset;
+    static ImVec2 mousePrevPos;
 
-    static void isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
-
+    static bool isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
+    static void getScenePosition(double& x, double& y);
 
 private:
     static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
@@ -102,6 +110,8 @@ private:
     // Static variables to store the current mouse position
     static double m_mouseX;
     static double m_mouseY;
+    static double m_sceneX;
+    static double m_sceneY;
 };
 
 void onMouseButtonPress(const InputEvents::Event& event);
@@ -109,4 +119,6 @@ void onKeyPress(const InputEvents::Event& event);
 void onMouseMove(const InputEvents::Event& event);
 void onObjectSpawn(const InputEvents::Event& event);
 void onScroll(const InputEvents::Event& event);
+void onDragAndDrop(const InputEvents::Event& event);
 void audioKeyPress(const InputEvents::Event& event);
+

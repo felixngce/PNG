@@ -85,6 +85,7 @@ namespace png {
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
 	static bool recalculate = true;       // Trigger recalculation
 
+
 	//bool itemSelected;
 
 	Camera engineType::camera{0.f,0.f, glm::vec3(0.0f,0.0f,10.0f) };
@@ -112,18 +113,18 @@ namespace png {
 		systemManager.init();
 		
 
+		gui::init(window->ptr_window);
+
 		//input handling
 		InputHandler::init(window->ptr_window);
 		// Register onKeyPress as a listener for KeyEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onKeyPress);
 		// Register onMouseButtonEvent as a listener for MouseButtonEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
-
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
-
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onDragAndDrop);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
-
-		gui::init(window->ptr_window);
+		
 		/*****************************/
 
 		running = true;
@@ -171,14 +172,22 @@ namespace png {
 
 		ImTextureID texID = (void*)(intptr_t)gameTextureID;
 		ImGui::Image(texID, availableSize);
-
-		
 		// Check if mouse is in the screen, print the x and y coordinates
 		ImVec2 screenPos = engineType::getWindowPosition();
 		ImVec2 screenSize = availableSize;
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
-		InputHandler::isMouseInScreen(screenPos, screenSize);
+
+		InputHandler::isMouseInScreen(screenPos, screenSize); // must be called to update scene mouse position
+		
+		if (InputHandler::isDragging) {
+			InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
+			InputHandler::mouseDragOffset = ImVec2(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x, InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y));
+			//std::cout << "\nPress x: " << InputHandler::mouseDragPressPosx << ", Press y: " << InputHandler::mouseDragPressPosy;
+			std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
+			InputHandler::mouseDragOffset = { 0.0, 0.0 };
+			InputHandler::mousePrevPos = ImVec2(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
+		}
 		// Get the current mouse position
 		//double mousePosx;
 		//double mousePosy;
@@ -186,7 +195,7 @@ namespace png {
 		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
 		
 		
-
+		
 		gui::end();
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
@@ -564,6 +573,45 @@ namespace png {
 				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 			}
 		}
+
+		//if ((selectedEntity == -1) && componentFactory.entityIsActive(selectedEntity)) { // For drag and drop
+			// Move the camera when no entity is selected
+			//Camera::getInstance().updatePositionFromOffset(Vector2DType(InputHandler::mouseDragOffset.x, InputHandler::mouseDragOffset.y));
+		//}
+		/*else if (selectedEntity != -1) {
+			// Update the position component for the selected entity
+			positionComponentType posDragAndDrop;
+
+			// Get the camera's current position and projection properties
+			const Camera& camera = Camera::getInstance();
+			glm::vec3 cameraPos = camera.getPosition();
+
+			float aspectRatio = camera.getWidth() / camera.getHeight();
+			float orthoScale = camera.getOrthographicSize();
+
+			// Convert screen-space drag offset to world-space relative to the camera
+			float worldOffsetX = InputHandler::mouseDragOffset.x * (2.0f * orthoScale * aspectRatio / camera.getWidth());
+			float worldOffsetY = InputHandler::mouseDragOffset.y * (2.0f * orthoScale / camera.getHeight());
+
+			// Update the object's position relative to the camera
+			posDragAndDrop.pos.x = pos[0] + worldOffsetX + cameraPos.x;
+			posDragAndDrop.pos.y = pos[1] + worldOffsetY + cameraPos.y;
+
+			// Update the entity's position component
+			componentFactory.setComponent<positionComponentType>(selectedEntity, posDragAndDrop);
+		}
+
+
+		if ((selectedEntity == -1) && png::factoryType::entityIsActive) { //for drag and drop
+			positionComponentType posDragAndDrop;
+
+			posDragAndDrop.pos.x = pos[0] + InputHandler::mouseDragOffset.x;
+			posDragAndDrop.pos.y = pos[1] + InputHandler::mouseDragOffset.y;
+
+
+			componentFactory.setComponent<positionComponentType>(selectedEntity, posDragAndDrop);
+
+		}*/
 
 		if (selectedEntity == -1) { //Change the color for background only when nothing is selected
 			if (currItemIndex == -2) {

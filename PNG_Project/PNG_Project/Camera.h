@@ -40,6 +40,8 @@ namespace png {
 
 		glm::mat4 getProjectionMatrix() const;
 
+		//void updatePositionFromOffset(Vector2DType& offset);
+
 
 		//void matrix(float FOV, float nearPlane, float farPlane, Shader& shader, const char* uniform);
 
