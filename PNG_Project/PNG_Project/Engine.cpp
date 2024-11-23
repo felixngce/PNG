@@ -113,22 +113,18 @@ namespace png {
 		systemManager.init();
 		
 
+		gui::init(window->ptr_window);
+
 		//input handling
 		InputHandler::init(window->ptr_window);
 		// Register onKeyPress as a listener for KeyEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onKeyPress);
 		// Register onMouseButtonEvent as a listener for MouseButtonEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
-
-
-
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
-
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onDragAndDrop);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
-
 		
-
-		gui::init(window->ptr_window);
 		/*****************************/
 
 		running = true;
@@ -176,19 +172,14 @@ namespace png {
 
 		ImTextureID texID = (void*)(intptr_t)gameTextureID;
 		ImGui::Image(texID, availableSize);
-
-		
 		// Check if mouse is in the screen, print the x and y coordinates
 		ImVec2 screenPos = engineType::getWindowPosition();
 		ImVec2 screenSize = availableSize;
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
-		bool inScreenCheck = InputHandler::isMouseInScreen(screenPos, screenSize);
 
-		if (inScreenCheck == true) {
-			InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onDragAndDrop);	
-
-		}
+		bool inScreenCheck = InputHandler::isMouseInScreen(screenPos, screenSize); // must be called to update scene mouse position
+		
 		
 		// Get the current mouse position
 		//double mousePosx;

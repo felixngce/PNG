@@ -10,6 +10,8 @@ InputEvents::Dispatcher InputHandler::dispatcher;
 // Static member variable definitions
 double InputHandler::m_mouseX = 0.0;
 double InputHandler::m_mouseY = 0.0;
+double InputHandler::m_sceneX = 0.0;
+double InputHandler::m_sceneY = 0.0;
 bool InputHandler::spawning = false;
 bool InputHandler::audio5 = false;
 bool InputHandler::audio6 = false;
@@ -151,7 +153,11 @@ void InputHandler::getMousePosition(double& x, double& y) {
     y -= screenPos.y;
     //mouse position will start from 0,0 in the screen.
  
- 
+}
+
+void InputHandler::getScenePosition(double& x, double& y) {
+    x = m_sceneX;
+    y = m_sceneY;
 }
 
 bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
@@ -160,6 +166,9 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
     double mousePosx;
     double mousePosy;
     InputHandler::getMousePosition(mousePosx, mousePosy);
+    std::cout << " Scene Mouse Update \n";
+    m_sceneX = mousePosx;
+    m_sceneY = mousePosy;
 
     // Check if the mouse is inside the image area
     // windowPos is bottomleft
@@ -168,13 +177,14 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
     // Handle mouse input if inside
     if (isMouseInside) {
-        pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
-        std::string mousePositionOutput;
-        mousePositionOutput = "Current mouse Position: (" + std::to_string(mousePosx)
-            + ", " + std::to_string(mousePosy) + ")" + "\n";
-        debug.addOutput(mousePositionOutput);
+        //pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+        //std::string mousePositionOutput;
+        //mousePositionOutput = "Current mouse Position: (" + std::to_string(mousePosx)
+        //    + ", " + std::to_string(mousePosy) + ")" + "\n";
+        //debug.addOutput(mousePositionOutput);
         return true;
     }
+    return false;
 }
 // Listener function for MouseMoveEvent
 void onMouseMove(const InputEvents::Event& event) {
@@ -238,11 +248,13 @@ void onDragAndDrop(const InputEvents::Event& event) {
         pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
         std::string dragOutput;
 
-        if (mouseEvent->action == InputEvents::Action::PRESS) {
+        if ((mouseEvent->action == InputEvents::Action::PRESS) || (mouseEvent->action == InputEvents::Action::REPEAT)) {
             // Get the current mouse position
             double mousePosx;
             double mousePosy;
-            InputHandler::getMousePosition(mousePosx, mousePosy);
+
+            InputHandler::getScenePosition(mousePosx, mousePosy);
+            //InputHandler::getMousePosition(mousePosx, mousePosy);
 
             InputHandler::isDragging = true;  // Start dragging
 

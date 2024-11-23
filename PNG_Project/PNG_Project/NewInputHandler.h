@@ -92,7 +92,7 @@ public:
     static bool isDragging;
 
     static bool isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
-
+    static void getScenePosition(double& x, double& y);
 
 private:
     static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
@@ -103,6 +103,8 @@ private:
     // Static variables to store the current mouse position
     static double m_mouseX;
     static double m_mouseY;
+    static double m_sceneX;
+    static double m_sceneY;
 };
 
 void onMouseButtonPress(const InputEvents::Event& event);
