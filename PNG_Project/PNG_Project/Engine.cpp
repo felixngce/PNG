@@ -199,7 +199,8 @@ namespace png {
 		}
 		ImGui::InputTextWithHint("Filename", "Filename to save to", buf, 64);
 
-		ImGui::Text("Default Filename will be DefaultScene.json.");
+		ImGui::Text("Default Filename will be ");
+		ImGui::Text("DefaultScene.json.");
 		ImGui::Text("File will be overwritten if an ");
 		ImGui::Text("existing file name is given.");
 		gui::end();
@@ -248,10 +249,13 @@ namespace png {
 
 		static std::vector<std::string> texKeys;
 		static std::vector<std::string> audioKeys;
+		static std::vector<std::string> audioBGMKeys;
 		static int texCount = 0;
 		static int audioSFXCount = 0;
+		static int audioBGMCount = 0;
 		static int selectedTex = 0;
 		static int selectedSFXAudio = 0;
+		static int selectedBGMAudio = 0;
 		//static int selectedPrefab = -1;
 		static bool checkBox = false;
 		static std::vector<float> extremeSizes = gui::getWindowSize();
@@ -508,6 +512,8 @@ namespace png {
 			checkBox = colliData.isGrid;
 
 		} 
+		//ideally add or delete component
+		
 		// else if (selectedPrefab != -1) {
 		// 	xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedPrefab);
 		// 	positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedPrefab);
@@ -530,56 +536,142 @@ namespace png {
 
 		// }
 		ImGui::SeparatorText("Settings");
-
+		static float sfxVol = 0.5;
+		static float masterSFXVol = 0.5;
+		static float masterBGMVol = 0.5;
 		//std::string objectName = "GameObject";
 		// Load all texture assets for material
+
 		auto audioMap = assetsManager.getAllAssets<audioType>();
-		if (audioKeys.size() == 0) {
-			for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end() ; ++i) {
-				std::cout << "SFX Audio type" << i->second.type << std::endl;
-				audioKeys.emplace_back(i->first);
-				//texCount = 0;
+		static std::unordered_map<std::string, audioType> audioBGMMap{};
+		for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end() && (audioSFXCount + audioBGMCount) < assetsManager.getAssetCount<audioType>(); ++i) {
+			audioKeys.emplace_back(i->first);
+			if ((i->second.type == audioType::SFX)) {
+				++audioSFXCount;
+			}
+			if ((i->second.type == audioType::BGM)) {
+				audioBGMMap.insert( {i->first, i->second });
+				audioBGMKeys.emplace_back(i->first);
+				++audioBGMCount;
 			}
 		}
 
-		ImGui::Text("Choose an SFX");
-		//Select went off
-		if (ImGui::BeginCombo("SFX Audio", ((audioSFXItemIndex >= 0) && (assetsManager.getAssetCount<audioType>() > 0) && selectedSFXAudio <= audioSFXCount ? (audioKeys[selectedSFXAudio]).c_str() : "Select SFX Audio"))) {
-			//if (ImGui::Selectable("", true)) {
-			//	currItemIndex = -2;
-			//	selectedEntity = -1;
-			//	ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-			//}
-			//else {
-			//for (int i = 0; i < entitiesArr.size(); i++) {
-			//for (std::size_t i{}; i < assetsManager.getAssetCount<textureType>(); ++i) {
-			for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end(); ++i) {
-				if ((i->second.type == audioType::SFX)) {
-					bool isSelected = (audioSFXItemIndex == audioSFXCount);
+
+		//Select fixed
+		if (ImGui::BeginCombo("BGM", ((audioBGMItemIndex >= 0) && (assetsManager.getAssetCount<audioType>() > 0) && selectedBGMAudio < (audioBGMCount) ? (audioBGMKeys[selectedBGMAudio]).c_str() : "Select BGM Audio"))) {
+			int ite = 0;
+			for (std::unordered_map<std::string, audioType>::iterator i = audioBGMMap.begin(); i != audioBGMMap.end(); ++i, ite++) {
+				if ((i->second.type == audioType::BGM)) {
+					bool isSelected = (audioBGMItemIndex == ite);
 					if (ImGui::Selectable((i->first).c_str(), isSelected)) {
-						audioSFXItemIndex = audioSFXCount;  // Update the selected item	
-						selectedSFXAudio = audioSFXCount;  // Save the selected item
-						//textureComponentType texComponentData{};
-						//texComponentData.textureName = i->first;
-						if (selectedEntity != -1) {
-							//componentFactory.setComponent<textureComponentType>(selectedEntity, texComponentData);
-						}
+						audioBGMItemIndex = ite;  // Update the selected item	
+						selectedBGMAudio = ite;  // Save the selected item
 					}
-					audioSFXCount++;
-
-
 					if (isSelected) {
+						audioSystemType::changeBGM(audioBGMKeys[selectedBGMAudio]);
+
 						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 					}
 				}
 			}
 
 			ImGui::EndCombo();
+
+		}/////////////////////////////
+		//Select fixed
+
+		if (ImGui::SliderFloat("BGM Master Volume", &masterBGMVol, 0.0, 1.0, "%.2f")) {
+			if (selectedBGMAudio != -1) {
+				//auto& audioAsset = assetsManager.getAsset<audioType>(audioBGMKeys[selectedBGMAudio]);
+				//audioAsset.
+				//componentFactory.setComponent<audioComponentType>();
+				//componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+				audioSystemType::adjustBGM(masterBGMVol);
+			}
+		}
+		
+		if (ImGui::SliderFloat("SFX Master Volume", &masterSFXVol, 0.0, 1.0, "%.2f")) {
+			if (selectedSFXAudio != -1) {
+				/*auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
+				audioAsset.volume = masterSFXVol;*/
+				//componentFactory.setComponent<audioComponentType>();
+				//componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+				audioSystemType::adjustSFX(masterSFXVol);
+
+			}
 		}
 
 
+		//Select fixed
+		if (ImGui::BeginCombo("Audio", ((audioSFXItemIndex >= 0) && (assetsManager.getAssetCount<audioType>() > 0) && selectedSFXAudio < (audioSFXCount + audioBGMCount) ? (audioKeys[selectedSFXAudio]).c_str() : "Select SFX Audio"))) {
+			int ite = 0;
+			for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end(); ++i, ite++) {
+				if ((i->second.type == audioType::SFX || i->second.type == audioType::BGM)) {
+					bool isSelected = (audioSFXItemIndex == audioSFXCount);
+					if (ImGui::Selectable((i->first).c_str(), isSelected)) {
+						audioSFXItemIndex = ite;  // Update the selected item	
+						// Save the selected item
+						selectedSFXAudio = ite;
+					}
+					if (isSelected) {
+						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+					}
+				}
+				//if ((i->second.type == audioType::BGM)) {
+				//	bool isSelected = (audioBGMItemIndex == audioBGMCount);
+				//	if (ImGui::Selectable((i->first).c_str(), isSelected)) {
+				//		audioBGMItemIndex = ite;  // Update the selected item	
+				//		selectedBGMAudio = ite;  // Save the selected item
+
+				//	}
+				//	if (isSelected) {
+				//		ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				//	}
+				//}
+			}
+
+			ImGui::EndCombo();
+
+		}/////////////////////////////
+		//Select fixed
+		//Wrap in a component container
+		//auto audioMap = assetsManager.getAllAssets<audioType>();
+		//if (audioKeys.size() == 0) {
+		//	for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end() ; ++i) {
+		//		std::cout << "SFX Audio type" << i->second.type << std::endl;
+		//		audioKeys.emplace_back(i->first);
+		//		//texCount = 0;
+		//	}
+		//}
+		//
+		
+		if (ImGui::SliderFloat("Audio Volume", &sfxVol, 0.0, 1.0, "%.2f")) {
+			if (selectedSFXAudio != -1) {
+				auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
+				audioAsset.volume = sfxVol;
+				//componentFactory.setComponent<audioComponentType>();
+				//componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
+		}
+
+		if (selectedSFXAudio != -1) {
+			auto audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
+			sfxVol = audioAsset.volume;
+		}
+		/*if (selectedBGMAudio != -1) {
+			auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedBGMAudio]);
+			bgmVol = audioAsset.volume;
+		}*/
+
+		/// <summary>
+		/// COLOR PICKER FOR BACKGROUND & OBJECTS (IF TEXTURE COLOR IS MODIFIABLE)
+		/// </summary>
+		
 		ImGui::ColorPicker4("Color Picker", color);
 	
+		/// <summary>
+		/// SCALE, ROTATE & TRANSLATE SLIDERS OF TEXTURE/OBJECT
+		/// </summary>
 		if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
 			if (selectedEntity != -1) {
 				xformComponentType xformData;

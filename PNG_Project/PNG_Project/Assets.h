@@ -91,7 +91,7 @@ namespace png {
 			}
 		}
 
-		/*/
+		/*/ 
 			get the type index of the assets type
 		*/
 		std::type_index getType() const override {

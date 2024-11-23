@@ -86,14 +86,25 @@ namespace png {
 		static void loadEvent(const std::string& strEventName);
 		static void playEvent(const std::string& strEventName);
 		static void stopChannel(int nChannelId);
+		void stopChannel(std::string);
 		static void stopEvent(const std::string& strEventName, bool bImmediate = false);
 		static void setChannel3dPosition(int nChannelId, const vector3& vPosition);
 		static void setChannelVolume(int nChannelId, float fVolumedB);
 		static bool isEventPlaying(const std::string& strEventName);
 
+
+		static void changeBGM(std::string newBGM);
+		static void addBGM(std::string newBGM);
+		static void deleteBGM(int id);
 		// volume
 		static float dBToVolume(float db);
 		static float volumeTodB(float volume);
+		static void adjustBGM(float vol);
+		static void adjustSFX(float vol);
+
+		static float getBGM();
+		static float getSFXMaster();
+		static float getSFX();
 
 		static FMOD_VECTOR vectorToFmod(const vector3& vPosition);
 
@@ -102,11 +113,11 @@ namespace png {
 	private:
 		//FMOD::System* pSystem;
 
-		float bgmVolume = 0.75f; //BGM Master Volume
-		float sfxVolume = 0.75f; //SFX Master Volume
+		inline static float bgmVolume; //BGM Master Volume
+		inline static float sfxVolume; //SFX Master Volume
 
 		// Can switch to vector if multiple BGMs need to be played at once
-		std::string selectedBGMName = "Meaning_BGM-1_Loop_A_120bpm"; //Selected BGM
+		inline static std::vector<std::string> selectedBGMName; //Selected BGM
 
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
