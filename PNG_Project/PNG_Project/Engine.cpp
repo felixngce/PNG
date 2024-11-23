@@ -564,12 +564,9 @@ namespace png {
 				if ((i->second.type == audioType::BGM)) {
 					bool isSelected = (audioBGMItemIndex == ite);
 					if (ImGui::Selectable((i->first).c_str(), isSelected)) {
-						audioBGMItemIndex = ite;  // Update the selected item	
 						selectedBGMAudio = ite;  // Save the selected item
 					}
 					if (isSelected) {
-						audioSystemType::changeBGM(audioBGMKeys[selectedBGMAudio]);
-
 						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 					}
 				}
@@ -579,7 +576,10 @@ namespace png {
 
 		}/////////////////////////////
 		//Select fixed
-
+		if (selectedBGMAudio != -1 && selectedBGMAudio!= audioBGMItemIndex) {
+			audioBGMItemIndex = selectedBGMAudio;  // Update the selected item	
+			audioSystemType::changeBGM(audioBGMKeys[selectedBGMAudio]);
+		}
 		if (ImGui::SliderFloat("BGM Master Volume", &masterBGMVol, 0.0, 1.0, "%.2f")) {
 			if (selectedBGMAudio != -1) {
 				//auto& audioAsset = assetsManager.getAsset<audioType>(audioBGMKeys[selectedBGMAudio]);
