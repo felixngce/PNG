@@ -64,7 +64,11 @@ namespace png {
 		void setupShader();
 		void setupQuadGeometry();
 		void setupFrameBuffer();
+
 		void setupColorPickingFrameBuffer();
+		void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);
+		entityType decodeColorToEntityID(float r, float g, float b);
+		entityType getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture);
 
 		void toRenderBackground(bool toRender) { renderBackground = toRender; }
 		void render();

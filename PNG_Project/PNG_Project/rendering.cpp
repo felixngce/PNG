@@ -420,7 +420,6 @@ namespace png {
 
 				glm::mat4 glmXformData{};
 				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
-				//printMatrix(glmXformData);
 				objData.transform = glm::transpose(glmXformData);
 
 				std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
@@ -513,7 +512,14 @@ namespace png {
 			glmXformData = glm::transpose(glmXformData);
 			glUniformMatrix4fv(modelUniformLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
 
-			glm::vec3 objectColor{0.5f, 0.5f, 0.5f};
+			glm::vec3 objectColor{};
+			encodeEntityIDToColor(index, objectColor.r, objectColor.g, objectColor.b);
+			//std::cout << "Object color: ";
+			//std::cout << objectColor.x << " " << objectColor.y << " " << objectColor.z << std::endl;
+
+			
+
+
 			glUniform3fv(colorCPickerLocation, 1, glm::value_ptr(objectColor));
 
 			glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
@@ -521,7 +527,10 @@ namespace png {
 				pngDebug::output("OpenGL error when rendering 2");
 			}
 		}
+		//entityType clickedID = decodeColorToEntityID(objectColor.r, objectColor.g, objectColor.b);
+		entityType clickedID = getEntityUnderMouse(0,0,GLHelper::height, colorPickingFrameBuffer);
 
+		//std::cout << "Clicked ID: " << clickedID << std::endl;
 		glUseProgram(0);
 		glActiveTexture(GL_TEXTURE0);
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -530,7 +539,6 @@ namespace png {
 
 	
 	void renderingSystemType::render() {
-
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
@@ -591,7 +599,6 @@ namespace png {
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
 			
 			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
-			//shaderType& colorPickerShader = assetsManager.getAsset<shaderType>("Basic_Color_Picker");
 			// Configure OpenGL states for line rendering
 
 			//glLineWidth(2.0f);            // Set a visible line width
@@ -609,32 +616,10 @@ namespace png {
 			glUniform1i(textureLocation, 0); // Texture unit 0
 
 
-
 			glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
-			//printMatrix(engineType::projectionMatrix());
-			std::cout << std::endl;
-			//printMatrix(engineType::viewMatrix());
-			std::cout << std::endl;
-			glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(vp));
-			//std::cout << "This is normal vp:" << std::endl;
-			//printMatrix(vp);
-			//std::cout << std::endl;
 
-			std::cout << "Normal starts here" << std::endl;
-			float projectionMatrix[16]; // To store the matrix values
-			while (((err = glGetError())) != GL_NO_ERROR) {
-				pngDebug::output("OpenGL error when rendering 8");
-			}
-			glGetUniformfv(basicShader.id, projLocation, projectionMatrix);
-			// Print out the matrix to check its values
-			for (int i = 0; i < 16; ++i) {
-				std::cout << projectionMatrix[i] << " ";
-				if ((i + 1) % 4 == 0) std::cout << std::endl; // Formatting for 4x4 matrix
-			}
-			while (((err = glGetError())) != GL_NO_ERROR) {
-				pngDebug::output("OpenGL error when rendering 9");
-			}
-			//std::cout << std::endl;
+			glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(vp));
+
 
 			shaderType& basicColored = assetsManager.getAsset<shaderType>("Basic_Colored"); //For debug solo draw calls
 			GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");
@@ -662,24 +647,10 @@ namespace png {
 				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
 				positionData += " Rotation: " + std::to_string(xformData.rotation);
 				pngDebug::output(positionData, true);
-				//glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(vp));
-				//printMatrix(glmXformData);
-				std::cout << std::endl;
-				//printMatrix(glmXformData);
-				//glmXformData = vp * glmXformData;
 
-				std::cout << "22222222hehehehe" << std::endl;
-				//printMatrix(glmXformData);
-				std::cout << std::endl;
+
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
-				std::cout << "This is normal glmXformData:" << std::endl;
-				glGetUniformfv(basicShader.id, modelLocation, projectionMatrix);
-				// Print out the matrix to check its values
-				for (int i = 0; i < 16; ++i) {
-					std::cout << projectionMatrix[i] << " ";
-					if ((i + 1) % 4 == 0) std::cout << std::endl; // Formatting for 4x4 matrix
-				}
-				//std::cout << std::endl;
+
 
 				glActiveTexture(GL_TEXTURE0);
 				
@@ -690,10 +661,6 @@ namespace png {
 				while (((err = glGetError())) != GL_NO_ERROR) {
 					pngDebug::output("OpenGL error when rendering TRIANGLES");
 				}
-				while ((err = glGetError()) != GL_NO_ERROR) {
-					pngDebug::output("OpenGL error afterwards");
-				}
-
 		//=================================================== NON-INSTANCING RENDERING ===========================================================//
 
 		//=================================================== DEBUG DRAWING ======================================================================//
@@ -722,13 +689,46 @@ namespace png {
 		//=================================================== DEBUG DRAWING ===========================================================//
 		// 
 				// Unbinded the VAO and texture after rendering
-			glBindVertexArray(0);
-			glBindTexture(GL_TEXTURE_2D, 0);
+			//glBindVertexArray(0);
+			//glBindTexture(GL_TEXTURE_2D, 0);
 		}
 
 
 		glUseProgram(0);
 		glBindVertexArray(0);
+	}
+
+	void renderingSystemType::encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b) {
+		r = ((entityID & 0x000000FF) >> 0) / 255.f;
+		g = ((entityID & 0x0000FF00) >> 8) / 255.f;
+		b = ((entityID & 0x00FF0000) >> 16) / 255.f;
+	}
+
+	entityType renderingSystemType::decodeColorToEntityID(float r, float g, float b) {
+		return static_cast<entityType>(
+			(static_cast<unsigned int>(r * 255.f) << 0) |  // Red is the least significant byte
+			(static_cast<unsigned int>(g * 255.f) << 8) |  // Green is the middle byte
+			(static_cast<unsigned int>(b * 255.f) << 16)   // Blue is the most significant byte
+			);
+	}
+
+	entityType renderingSystemType::getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture) {
+		GLubyte pixelData[3];
+		ImVec2 mouseCoord =  engineType::getWindowPosition();
+		mouseX = mouseCoord.x;
+		mouseY = mouseCoord.y;
+		std::cout << "Mouse X: " << mouseX << " Mouse Y: " << mouseY << std::endl;
+		//glfwGetCursorPos(engineType::, &mouseX, &mouseY);
+		// Bind the picking texture for reading
+		glBindFramebuffer(GL_FRAMEBUFFER, pickingTexture);
+
+		// Read the pixel data under the mouse cursor
+		glReadPixels(mouseX, screenHeight - mouseY - 1, 1, 1, GL_RGB, GL_UNSIGNED_BYTE, pixelData);
+
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+		// Decode the color back into an entity ID
+		return decodeColorToEntityID(pixelData[0], pixelData[1], pixelData[2]);
 	}
 
 	void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
