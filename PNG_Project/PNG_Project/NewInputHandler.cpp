@@ -50,13 +50,6 @@ double InputHandler::mouseDragReleasePosy{ 0 };
 ImVec2 InputHandler::mouseDragOffset{ 0,0 };
 ImVec2 InputHandler::mousePrevPos{ 0,0 };
 
-// Static member variable definitions for mouse position and control flags
-double InputHandler::m_mouseX = 0.0;  // Initialize mouse X position to 0
-double InputHandler::m_mouseY = 0.0;  // Initialize mouse Y position to 0
-bool InputHandler::spawning = false;  // Initialize object spawning state to false
-bool InputHandler::audio5 = false;    // Initialize audio flag for key 5 to false
-bool InputHandler::audio6 = false;    // Initialize audio flag for key 6 to false
-bool InputHandler::audio7 = false;    // Initialize audio flag for key 7 to false
 
 /**
  * @brief Initializes input callbacks for a GLFW window.
@@ -177,13 +170,10 @@ void onMouseButtonPress(const InputEvents::Event& event) {
     debug.addOutput(mouseOutput);
 }
 
+
 // Scroll callback function for mouse wheel scroll events
 void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
     (void)window; // Avoid unused parameter warning
-
-// Scroll callback function
-void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
-    (void)window;
     // Create MouseScrollEvent with scroll offsets
     InputEvents::MouseScrollEvent event(xoffset, yoffset);
 
@@ -208,7 +198,6 @@ void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, doubl
 void InputHandler::getMousePosition(double& x, double& y) {
     x = m_mouseX;
     y = m_mouseY;
-<<<<<<<< HEAD:PNG_Project/PNG_Project/NewInputHandler.cpp
     ImVec2 screenPos = png::engineType::getWindowPosition();
 
     ImVec2 screenSize = ImGui::GetWindowSize();
@@ -216,9 +205,9 @@ void InputHandler::getMousePosition(double& x, double& y) {
 
     // Get screen position and size from engine
     //ImVec2 screenPos = png::engineType::getWindowPosition();
-    ImVec2 screenPos = png::currentContextType::getInstance().getEditorContext().getWindowPosition();
-    //ImVec2 screenPos = currentContext.getEditorContext().windowPos;
-    ImVec2 screenSize = png::currentContextType::getInstance().getEditorContext().getAvailableSize();
+    //ImVec2 screenPos = png::currentContextType::getInstance().getEditorContext().getWindowPosition();
+    ////ImVec2 screenPos = currentContext.getEditorContext().windowPos;
+    //ImVec2 screenSize = png::currentContextType::getInstance().getEditorContext().getAvailableSize();
 
     // Adjust mouse position to be relative to screen position
     x -= screenPos.x;
@@ -391,7 +380,7 @@ void onDragAndDrop(const InputEvents::Event& event) {
     }
 
     // Add scroll event output to debug
-    debug.addOutput(scrollOutput);
+    //debug.addOutput(scrollOutput);
 }
 
 // Function to handle audio key presses

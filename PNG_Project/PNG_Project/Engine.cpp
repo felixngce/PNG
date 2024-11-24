@@ -164,20 +164,19 @@ namespace png {
 
 		gui::begin("Dockspace");
 		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
-
-		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
-		ImGui::Image(texID, availableSize);
-
-		
-		// Check if mouse is in the screen, print the x and y coordinates
 		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
+
 		ImVec2 screenSize = availableSize;
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
 
 		InputHandler::isMouseInScreen(screenPos, screenSize); // must be called to update scene mouse position
-		ImTextureID texID = (void*)(intptr_t)gameTextureID;
+		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 		ImGui::Image(texID, availableSize);
+
+		
+		// Check if mouse is in the screen, print the x and y coordinates
+
 		// Check if mouse is in the screen, print the x and y coordinates
 
 		//

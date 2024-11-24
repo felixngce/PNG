@@ -4,17 +4,11 @@
     <ClCompile Include="Component.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
-    <ClCompile Include="Engine.cpp">
-      <Filter>Engine</Filter>
-    </ClCompile>
     <ClCompile Include="Entity.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
     <ClCompile Include="Factory.cpp">
       <Filter>Engine</Filter>
-    </ClCompile>
-    <ClCompile Include="Debug.cpp">
-      <Filter>Debug</Filter>
     </ClCompile>
     <ClCompile Include="Physics.cpp">
       <Filter>Physics</Filter>
@@ -84,6 +78,12 @@
     </ClCompile>
     <ClCompile Include="RenderBatch.cpp">
       <Filter>Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Debug.cpp">
+      <Filter>Engine</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

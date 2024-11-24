@@ -67,9 +67,7 @@ namespace png {
 		//TODO: Put in imgui layer
 		static entityType getSelectedEntity() { return selectedEntity; }
 		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
-		static bool isBackgroundSet() { return setBackground; }
-		static bool isDebug() { return setDrawDebug; }
-		static void setTextureID(GLuint textureID) { gameTextureID = textureID; }
+
 		static glm::mat4 viewMatrix() {
 			return camera.getViewMatrix();
 		}

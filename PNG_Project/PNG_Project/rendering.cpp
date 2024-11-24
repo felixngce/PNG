@@ -298,8 +298,6 @@ namespace png {
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorPickingFrameBufferTexture, 0);
 
 
-		engineType::setTextureID(colorPickingFrameBufferTexture);
-
 
 		// Create a renderbuffer for depth and stencil testing
 		/*GLuint renderBuffer;
@@ -449,7 +447,7 @@ namespace png {
 
 		// Sends game frame to imgui to render as texture
 
-		engineType::setTextureID(frameBufferTexture);
+		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 		//engineType::setTextureID(colorPickingFrameBufferTexture);
 		
 		
@@ -541,7 +539,7 @@ namespace png {
 			if (componentFactory.entityIsValid(clickedID)) {
 				engineType::setSelectedEntity(clickedID);
 			}
-			std::cout << "Clicked ID: " << clickedID << std::endl;
+			//std::cout << "Clicked ID: " << clickedID << std::endl;
 			InputHandler::isLMouseReleased = false;
 		}
 		
@@ -722,7 +720,6 @@ namespace png {
 		}
 
 		// Sends game frame to imgui to render as texture
-		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
 		glUseProgram(0);
 		glBindVertexArray(0);
