@@ -43,6 +43,7 @@ bool InputHandler::audio7 = false;
 bool InputHandler::isDragging = false;
 bool InputHandler::isMouseInScene = false;
 bool InputHandler::isLMouseReleased = false;
+bool InputHandler::deleteCurrEntity = false;
 double InputHandler::mouseDragPressPosx{ 0 };
 double InputHandler::mouseDragPressPosy{ 0 };
 double InputHandler::mouseDragReleasePosx{ 0 };
@@ -115,6 +116,7 @@ void onKeyPress(const InputEvents::Event& event) {
         case GLFW_KEY_LEFT_CONTROL: keyChar = "Left Ctrl"; break;
         case GLFW_KEY_RIGHT_CONTROL: keyChar = "Right Ctrl"; break;
         case GLFW_KEY_SPACE: keyChar = "Space"; break;
+		case GLFW_KEY_DELETE: keyChar = "Delete"; break;
             // Add more special keys as needed
         default: keyChar = "Special Key"; break;
         }
@@ -304,6 +306,32 @@ void onObjectSpawn(const InputEvents::Event& event) {
     }
 
 }
+
+
+void onCurrEntityDel(const InputEvents::Event& event) {
+	const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event); // Cast event to KeyEvent
+	pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput(); // Get debug output instance
+
+	std::string keyChar;              // Initialize string for key character
+	std::string objectSpawnOutput;    // Initialize string for spawn event output
+
+	// Check if key 'B' is pressed and enable spawning
+	if (keyEvent.key == GLFW_KEY_DELETE && keyEvent.action == InputEvents::Action::PRESS) {
+		//InputHandler::spawning = true;
+        InputHandler::deleteCurrEntity = true;
+		keyChar = static_cast<char>(keyEvent.key);
+		objectSpawnOutput = "Object Delete - Key: " + keyChar
+			+ ", Action: "
+			+ (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
+				keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat");
+		debug.addOutput(objectSpawnOutput);
+	}
+	else if (keyEvent.key == GLFW_KEY_DELETE && keyEvent.action == InputEvents::Action::RELEASE) {
+		InputHandler::deleteCurrEntity = false;
+	}
+
+}
+
 void onScroll(const InputEvents::Event& event) {
     const auto& scrollEvent = static_cast<const InputEvents::MouseScrollEvent&>(event);
     pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();

@@ -110,6 +110,7 @@ public:
     static bool audio7;
     static bool isDragging;
     static bool isLMouseReleased;
+	static bool deleteCurrEntity;
     static bool isMouseInScene;
     static double mouseDragPressPosx;
     static double mouseDragPressPosy;
@@ -138,6 +139,7 @@ void onMouseButtonPress(const InputEvents::Event& event);
 void onKeyPress(const InputEvents::Event& event);
 void onMouseMove(const InputEvents::Event& event);
 void onObjectSpawn(const InputEvents::Event& event);
+void onCurrEntityDel(const InputEvents::Event& event);
 void onLMouseReleaseSelectingEntity(const InputEvents::Event& event);
 void onScroll(const InputEvents::Event& event);
 void onDragAndDrop(const InputEvents::Event& event);

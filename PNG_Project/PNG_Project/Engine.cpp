@@ -116,6 +116,7 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onDragAndDrop);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onCurrEntityDel);
 		gui::init(window->ptr_window);
 
 		/*****************************/
@@ -437,6 +438,15 @@ namespace png {
 			}));*/
 			//std::cerr << "prefabName: " << prefabName << std::endl;
 
+		}
+
+		// If DEL key is pressed, delete the selected entity
+		if (InputHandler::deleteCurrEntity && (componentFactory.entityIsValid(selectedEntity) && componentFactory.entityIsActive(selectedEntity))) {
+			componentFactory.removeEntity(selectedEntity);
+			entitiesArr.erase(std::find(entitiesArr.begin(), entitiesArr.end(), selectedEntity));
+			selectedEntity = -1;
+			
+			InputHandler::deleteCurrEntity = false;
 		}
 		if (ImGui::Button("Delete Game Object")) {
 			if (selectedEntity != -1) {
