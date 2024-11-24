@@ -120,8 +120,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 0.0,
-                "Height": 0.0
+                "Width": 0.12195122241973877,
+                "Height": 0.20408163964748383
             }
         },
         {
@@ -151,8 +151,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 0.0,
-                "Height": 0.0
+                "Width": 0.12195122241973877,
+                "Height": 0.20408163964748383
             }
         },
         {
@@ -182,8 +182,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 0.0,
-                "Height": 0.0
+                "Width": 0.12195122241973877,
+                "Height": 0.20408163964748383
             }
         },
         {
@@ -213,8 +213,687 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
+                "Width": 0.12195122241973877,
+                "Height": 0.20408163964748383
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 11
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 12
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 255.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -225.4195556640625,
+                "y": -469.57171630859375
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.25,
+                    "y": 0.25
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000010101110",
+                "id": 13
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "Rotation": 0.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
                 "Width": 0.0,
                 "Height": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 14
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 15
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 16
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 255.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -225.4195556640625,
+                "y": -469.57171630859375
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.25,
+                    "y": 0.25
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000010101110",
+                "id": 17
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "Rotation": 0.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 18
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 19
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 20
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 255.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -225.4195556640625,
+                "y": -469.57171630859375
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.25,
+                    "y": 0.25
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000010101110",
+                "id": 21
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "Rotation": 0.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 22
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 23
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 24
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 255.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -225.4195556640625,
+                "y": -469.57171630859375
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.25,
+                    "y": 0.25
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000010101110",
+                "id": 25
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "Rotation": 0.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 26
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 27
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 28
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 255.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -225.4195556640625,
+                "y": -469.57171630859375
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.25,
+                    "y": 0.25
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000010101110",
+                "id": 29
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "Rotation": 0.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 30
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 31
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 32
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 255.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -225.4195556640625,
+                "y": -469.57171630859375
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.25,
+                    "y": 0.25
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000010101110",
+                "id": 33
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "Rotation": 0.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 34
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 35
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 36
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 255.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -225.4195556640625,
+                "y": -469.57171630859375
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.25,
+                    "y": 0.25
+                },
+                "Rotation": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000010101110",
+                "id": 37
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "Rotation": 0.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 0.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000000101110",
+                "id": 38
+            },
+            "Color Component": {
+                "r": 255.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.5
+            },
+            "Position Component": {
+                "x": -510.80908203125,
+                "y": -364.16259765625
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.20000000298023224,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
             }
         }
     ]

@@ -158,11 +158,11 @@ namespace png {
             std::cerr << "Error: Failed to play audio '" << audioName << "'. " << ex.what() << std::endl;
         }
     }
-
+    
     bool isSoundPlaying = false;
     bool isSubSoundPlaying = false;
     // update implemenation instance
-
+  
     void audioSystemType::update() {
         if (sgpImplementation) {
             sgpImplementation->update();

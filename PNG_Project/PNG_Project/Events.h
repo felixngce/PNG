@@ -26,7 +26,8 @@ namespace png {
 		kDeleteObjectType,
 		kSerializeScene,
 		kDeSerializeScene,
-		kTestPrintPrefab
+		kTestPrintPrefab,
+		kPlayAudio
 	};
 
 	enum eventCategoryType {
