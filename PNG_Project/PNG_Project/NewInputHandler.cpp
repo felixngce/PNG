@@ -1,12 +1,36 @@
-#include "NewInputHandler.h"
-#include "Debug.h"
-#include <GLFW/glfw3.h>
-#include <typeindex>
-#include <iostream>
-#include "engine.h"
+/* Start Header
+*****************************************************************/
+/*!
+\file NewInputHandler.cpp
+\author Sherrayne Chole Tay, 2301525, tay.h@digipen.edu
+        
+\date 8 Nov 2024
+\brief This file contains the declaration of the InputHandler class, which
+manages all input events such as keyboard, mouse buttons, scroll, and mouse
+movement within a GLFW window.
 
-// Static member initialization
+This file includes functions for initializing input callbacks, converting GLFW
+input actions, handling event dispatching, and providing utilities for mouse
+position tracking.
+#include "Debug.h"
+#include "CurrentContext.h"
+#include "Engine.h"
+
+Copyright (C) 2024 [Your Organization or Institute].
+Reproduction or disclosure of this file or its contents without the
+prior written consent of [Your Organization or Institute] is prohibited.
+/* End Header
+*****************************************************************/
+#include "NewInputHandler.h"     // Include custom input handler header
+#include "Debug.h"               // Include debug utilities for logging output
+#include <GLFW/glfw3.h>          // Include GLFW for window and input handling
+#include <typeindex>             // Include for type indexing
+#include <iostream>              // Include for console output
+#include "engine.h"              // Include main engine header for core functionalities
+
+// Static member initialization for InputEvents dispatcher
 InputEvents::Dispatcher InputHandler::dispatcher;
+//png::currentContextType& currentContext = png::currentContextType::getInstance();
 // Static member variable definitions
 double InputHandler::m_mouseX = 0.0;
 double InputHandler::m_mouseY = 0.0;
@@ -26,48 +50,64 @@ double InputHandler::mouseDragReleasePosy{ 0 };
 ImVec2 InputHandler::mouseDragOffset{ 0,0 };
 ImVec2 InputHandler::mousePrevPos{ 0,0 };
 
+// Static member variable definitions for mouse position and control flags
+double InputHandler::m_mouseX = 0.0;  // Initialize mouse X position to 0
+double InputHandler::m_mouseY = 0.0;  // Initialize mouse Y position to 0
+bool InputHandler::spawning = false;  // Initialize object spawning state to false
+bool InputHandler::audio5 = false;    // Initialize audio flag for key 5 to false
+bool InputHandler::audio6 = false;    // Initialize audio flag for key 6 to false
+bool InputHandler::audio7 = false;    // Initialize audio flag for key 7 to false
 
+/**
+ * @brief Initializes input callbacks for a GLFW window.
+ *
+ * @param window Pointer to the GLFW window.
+ */
 void InputHandler::init(GLFWwindow* window) {
-    glfwSetKeyCallback(window, keyCallback);
-    glfwSetMouseButtonCallback(window, mouseButtonCallback);
-    glfwSetScrollCallback(window, scrollCallback);
-    glfwSetCursorPosCallback(window, cursorPositionCallback);
+    glfwSetKeyCallback(window, keyCallback);           // Set key callback
+    glfwSetMouseButtonCallback(window, mouseButtonCallback);  // Set mouse button callback
+    glfwSetScrollCallback(window, scrollCallback);     // Set scroll callback
+    glfwSetCursorPosCallback(window, cursorPositionCallback); // Set cursor position callback
 }
 
-// Helper function to convert GLFW action to custom Action enum
+// Helper function to convert GLFW action codes to custom Action enum
 InputEvents::Action InputHandler::convertGLFWAction(int action) {
     switch (action) {
-    case GLFW_PRESS: return InputEvents::Action::PRESS;
-    case GLFW_RELEASE: return InputEvents::Action::RELEASE;
-    case GLFW_REPEAT: return InputEvents::Action::REPEAT;
-    default: return InputEvents::Action::RELEASE;  // Default if unknown
+    case GLFW_PRESS: return InputEvents::Action::PRESS;     // Convert GLFW_PRESS to Action::PRESS
+    case GLFW_RELEASE: return InputEvents::Action::RELEASE; // Convert GLFW_RELEASE to Action::RELEASE
+    case GLFW_REPEAT: return InputEvents::Action::REPEAT;   // Convert GLFW_REPEAT to Action::REPEAT
+    default: return InputEvents::Action::RELEASE;           // Default action if unknown
     }
 }
-// Key callback function
+
+// Key callback function to handle keyboard input
 void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods) {
-    (void)window; (void)scancode; (void)mods;
+    (void)window; (void)scancode; (void)mods; // Avoid unused parameter warnings
+
     // Convert GLFW action to custom Action enum
     InputEvents::Action customAction = convertGLFWAction(action);
 
-    // Create a KeyEvent with the converted action
+    // Create a KeyEvent with the converted action and key
     InputEvents::KeyEvent event(key, customAction);
 
     // Dispatch the KeyEvent to all registered listeners
     dispatcher.dispatch(event);
 }
 
+// Function to handle key press events for debug logging
 void onKeyPress(const InputEvents::Event& event) {
-    const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+    const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event); // Cast event to KeyEvent
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput(); // Get debug output instance
 
-    // Check if the key is a printable character
-    std::string keyChar;
-    std::string keyOutput;
+    std::string keyChar;   // Initialize string for key character
+    std::string keyOutput; // Initialize string for key event output
+
+    // Check if the key is a printable character and store it as keyChar
     if ((keyEvent.key > GLFW_KEY_SPACE) && (keyEvent.key <= GLFW_KEY_GRAVE_ACCENT)) {
         keyChar = static_cast<char>(keyEvent.key);
     }
     else {
-        // Handle special keys by mapping their codes to names
+        // Map special keys to readable names
         switch (keyEvent.key) {
         case GLFW_KEY_ENTER: keyChar = "Enter"; break;
         case GLFW_KEY_ESCAPE: keyChar = "Escape"; break;
@@ -87,17 +127,21 @@ void onKeyPress(const InputEvents::Event& event) {
         }
     }
 
+    // Format the key output string
     keyOutput = "Key Event - Key: " + keyChar
         + ", Action: "
         + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
             keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat");
+
+    // Add key event output to debug
     debug.addOutput(keyOutput);
 }
 
 // Mouse button callback function
 void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
-    (void)window; (void)mods;
-    // Convert GLFW action to our custom Action enum
+    (void)window; (void)mods; // Avoid unused parameter warnings
+
+    // Convert GLFW action to custom Action enum
     InputEvents::Action customAction = convertGLFWAction(action);
 
     // Create a MouseButtonEvent with the converted action
@@ -107,13 +151,15 @@ void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int actio
     dispatcher.dispatch(event);
 }
 
+// Function to handle mouse button press events for debug logging
 void onMouseButtonPress(const InputEvents::Event& event) {
-    const auto& mouseEvent = static_cast<const InputEvents::MouseButtonEvent&>(event);
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+    const auto& mouseEvent = static_cast<const InputEvents::MouseButtonEvent&>(event); // Cast event to MouseButtonEvent
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput(); // Get debug output instance
 
-    std::string mouseButtonName;
-    std::string mouseOutput;
+    std::string mouseButtonName; // Initialize string for mouse button name
+    std::string mouseOutput;     // Initialize string for mouse event output
 
+    // Map mouse buttons to readable names
     switch (mouseEvent.button) {
     case GLFW_MOUSE_BUTTON_LEFT:   mouseButtonName = "Left Button"; break;
     case GLFW_MOUSE_BUTTON_RIGHT:  mouseButtonName = "Right Button"; break;
@@ -121,44 +167,60 @@ void onMouseButtonPress(const InputEvents::Event& event) {
     default: mouseButtonName = "Unknown Button"; break;
     }
 
-    // Print the mouse event details
-   mouseOutput = "Mouse Button Event - Button: " + mouseButtonName
+    // Format the mouse output string
+    mouseOutput = "Mouse Button Event - Button: " + mouseButtonName
         + ", Action: "
         + (mouseEvent.action == InputEvents::Action::PRESS ? "Press" :
             mouseEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat");
-   debug.addOutput(mouseOutput);
+
+    // Add mouse event output to debug
+    debug.addOutput(mouseOutput);
 }
 
+// Scroll callback function for mouse wheel scroll events
+void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
+    (void)window; // Avoid unused parameter warning
 
 // Scroll callback function
 void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
     (void)window;
+    // Create MouseScrollEvent with scroll offsets
     InputEvents::MouseScrollEvent event(xoffset, yoffset);
+
+    // Dispatch the scroll event to all registered listeners
     dispatcher.dispatch(event);
 }
 
-// Cursor position callback function
+// Cursor position callback function to handle mouse movement
 void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, double ypos) {
-    (void)window;
-    // Update the stored mouse position
+    (void)window; // Avoid unused parameter warning
+
+    // Update stored mouse position
     m_mouseX = xpos;
     m_mouseY = ypos;
 
-    // Create and dispatch a MouseMoveEvent with the current position
+    // Create and dispatch MouseMoveEvent with the current mouse position
     InputEvents::MouseMoveEvent event(xpos, ypos);
     dispatcher.dispatch(event);
 }
 // Gets mouse position relative to the game screen
 // Game screen origin at TOP LEFT, y increases downwards
 void InputHandler::getMousePosition(double& x, double& y) {
-    
     x = m_mouseX;
     y = m_mouseY;
+<<<<<<<< HEAD:PNG_Project/PNG_Project/NewInputHandler.cpp
     ImVec2 screenPos = png::engineType::getWindowPosition();
 
     ImVec2 screenSize = ImGui::GetWindowSize();
     //ImVec2 screenSize = png::engineType::getAvailableSize();
 
+    // Get screen position and size from engine
+    //ImVec2 screenPos = png::engineType::getWindowPosition();
+    ImVec2 screenPos = png::currentContextType::getInstance().getEditorContext().getWindowPosition();
+    //ImVec2 screenPos = currentContext.getEditorContext().windowPos;
+    ImVec2 screenSize = png::currentContextType::getInstance().getEditorContext().getAvailableSize();
+
+    // Adjust mouse position to be relative to screen position
     x -= screenPos.x;
     y -= screenPos.y;
 
@@ -204,7 +266,8 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
     }
     return false;
 }
-// Listener function for MouseMoveEvent
+
+// Listener function for MouseMoveEvent for custom behavior
 void onMouseMove(const InputEvents::Event& event) {
     const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
     /*pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
@@ -216,36 +279,38 @@ void onMouseMove(const InputEvents::Event& event) {
 
 }
 
-
+// Function to register a listener for a specific event type in Dispatcher
 void InputEvents::Dispatcher::registerListener(const std::type_index& eventType, EventCallback callback) {
-    listeners[eventType].push_back(std::move(callback));
+    listeners[eventType].push_back(std::move(callback)); // Add listener to event type
 }
 
-void  InputEvents::Dispatcher::dispatch(const Event& event) {
-    auto it = listeners.find(typeid(event));
+// Function to dispatch events to registered listeners
+void InputEvents::Dispatcher::dispatch(const Event& event) {
+    auto it = listeners.find(typeid(event)); // Find listeners for event type
     if (it != listeners.end()) {
-        for (auto& callback : it->second) {
+        for (auto& callback : it->second) { // Call each registered listener for the event
             callback(event);
         }
     }
 }
 
+// Function to handle spawning objects on specific key press
 void onObjectSpawn(const InputEvents::Event& event) {
+    const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event); // Cast event to KeyEvent
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput(); // Get debug output instance
 
-    const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+    std::string keyChar;              // Initialize string for key character
+    std::string objectSpawnOutput;    // Initialize string for spawn event output
 
-    // Check if the key is a printable character
-    std::string keyChar;
-    std::string objectSpawnOutput;
+    // Check if key 'B' is pressed and enable spawning
     if (keyEvent.key == GLFW_KEY_B) {
         InputHandler::spawning = true;
         keyChar = static_cast<char>(keyEvent.key);
         objectSpawnOutput = "Object Spawn - Key: " + keyChar
-                            + ", Action: "
-                            + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
-                               keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
-                            + ", Objects Spawning = " + std::to_string(InputHandler::spawning) + "\n";
+            + ", Action: "
+            + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
+                keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
+            + ", Objects Spawning = " + std::to_string(InputHandler::spawning);
         debug.addOutput(objectSpawnOutput);
     }
 
@@ -298,7 +363,7 @@ void onDragAndDrop(const InputEvents::Event& event) {
                 /*std::cout << "Dragging is: " << std::to_string(InputHandler::isDragging) << "Mouse Position X: " << std::to_string(mouseDragPressPosx)
                     + ", Mouse Position Y: " << std::to_string(mouseDragPressPosy);*/
 
-            }
+}
             //
             else if (mouseEvent->action == InputEvents::Action::RELEASE) {
                 InputHandler::isDragging = false; // Stop dragging
@@ -325,33 +390,36 @@ void onDragAndDrop(const InputEvents::Event& event) {
         }
     }
 
+    // Add scroll event output to debug
+    debug.addOutput(scrollOutput);
 }
 
+// Function to handle audio key presses
 void audioKeyPress(const InputEvents::Event& event) {
+    const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event); // Cast event to KeyEvent
+    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput(); // Get debug output instance
 
-    const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
-    //Check if the key is a printable character
-    std::string output;
+    std::string output; // Initialize string for audio output
+
+    // Handle specific keys for audio control
     if (keyEvent.key == GLFW_KEY_5) {
-		InputHandler::audio5 = true;
-        std::cout << "5 is pressed";
-        output = "MUSIC";
-        debug.addOutput(output);
-
+        InputHandler::audio5 = true;  // Set audio5 flag to true
+        std::cout << "5 is pressed";  // Print to console
+        output = "MUSIC";             // Set output message for audio
+        debug.addOutput(output);       // Add to debug output
     }
-	if (keyEvent.key == GLFW_KEY_6) {
-		InputHandler::audio6 = true;
-		std::cout << "6 is pressed";
-		output = "SFX";
-		debug.addOutput(output);
-	}
-	if (keyEvent.key == GLFW_KEY_7) {
-		InputHandler::audio7 = true;
-		std::cout << "7 is pressed";
-		output = "MUTE";
-		debug.addOutput(output);
-	}
+    if (keyEvent.key == GLFW_KEY_6) {
+        InputHandler::audio6 = true;  // Set audio6 flag to true
+        std::cout << "6 is pressed";  // Print to console
+        output = "SFX";               // Set output message for audio
+        debug.addOutput(output);       // Add to debug output
+    }
+    if (keyEvent.key == GLFW_KEY_7) {
+        InputHandler::audio7 = true;  // Set audio7 flag to true
+        std::cout << "7 is pressed";  // Print to console
+        output = "MUTE";              // Set output message for audio
+        debug.addOutput(output);       // Add to debug output
+    }
 
 }
 

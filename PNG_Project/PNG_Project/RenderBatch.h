@@ -1,3 +1,25 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file RenderBatch.h
+\author Peh Jun Wei Gabriel, 2301454, peh.j
+\date November 8, 2024
+\par peh.j@digipen.edu
+
+\brief This file contains the declarations for the RenderBatch class, which
+	   manages rendering batches, including quads and strings, and the associated
+	   OpenGL data and states.
+
+The RenderBatch class provides functions to initialize and shut down
+the rendering batch system, start and end batches, and draw quads and text strings.
+It also maintains rendering statistics for performance analysis.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited.
+*/
+/* End Header
+*****************************************************************/
 #pragma once
 
 /*!************************************************************************

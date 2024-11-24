@@ -38,6 +38,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "SystemManager.h"
 #include "GuiFile.h"
 #include "Camera.h"
+#include "CurrentContext.h"
 
 
 namespace png {
@@ -54,7 +55,7 @@ namespace png {
 
 	public:
 		
-		engineType() : running{}, window{}, componentFactory{}, systemManager{componentFactory, assetsManager}, eventManager{componentFactory},
+		engineType() : running{}, window{}, componentFactory{}, systemManager{ componentFactory, assetsManager }, eventManager{ componentFactory },
 			phySystemInstance{ componentFactory } {}
 		engineStateType init();
 		void run();
@@ -88,17 +89,15 @@ namespace png {
 		bool running{};
 		static Camera camera;
 		static entityType selectedEntity;
-		static bool setBackground;
-		static bool setDrawDebug;
-		//Temporary
-		static GLuint gameTextureID;
-		physicsSystem phySystemInstance;
+		///////////////
+		physicsSystem phySystemInstance;//Why is this here???
 		GLHelper* window;
 		factoryType componentFactory;
 		//HUDSystem levelEditor;
 		assetsManagerType assetsManager;
 		systemManagerType systemManager;
 		eventManagerType eventManager;
+		currentContextType& currentContext = currentContextType::getInstance();
 	};
 
 	class FPSControlType {

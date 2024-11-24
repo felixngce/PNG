@@ -177,6 +177,18 @@ namespace png {
 			throw("Accessing invalid Component");
 		}
 
+		/*
+		\brief
+			Helper function to get component ID to for setting singature
+			template type is the component type
+		\return
+			Component ID
+		*/
+		template <typename T>
+		componentIDType getComponentID() {
+			return componentManager.getID<T>();
+		}
+
 		/*********************************Scene/ Serialization************************************/
 		/*
 		\brief
@@ -307,18 +319,6 @@ namespace png {
 		void createComponent(componentIDType componentID) {
 			componentManager.createComponent<T>(entityManager.getMaxEntity(), componentID);
 			return;
-		}
-
-		/*
-		\brief
-			Helper function to get component ID to for setting singature
-			template type is the component type
-		\return
-			Component ID
-		*/
-		template <typename T>
-		componentIDType getComponentID() {
-			return componentManager.getID<T>();
 		}
 
 		/*

@@ -1,8 +1,9 @@
 /*!************************************************************************
 \file   Rendering.cpp
 \author Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
+\co-author Gabriel Peh, 2301454, peh.j@digipen.edu
 
-\date 29 Sep 2024
+\date 8 Nov 2024
 
 \brief
 	This file implements the rendering system for the game engine. It includes
@@ -269,7 +270,7 @@ namespace png {
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
 
 		// Passes the texture ID to the engine for imgui display
-		engineType::setTextureID(frameBufferTexture);
+		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
 		// Check for completeness
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
@@ -569,7 +570,7 @@ namespace png {
 		GLenum err;
 		
 		glBindVertexArray(baseQuadVAO);
-		if (engineType::isBackgroundSet()) {
+		if (currentContextType::getInstance().getEditorContext().hasBackground) {
 			shaderType bgShader = assetsManager.getAsset<shaderType>("Background");
 			CHECK_GL_ERROR(glUseProgram(bgShader.id));
 
@@ -692,8 +693,7 @@ namespace png {
 				}
 		//=================================================== NON-INSTANCING RENDERING ===========================================================//
 
-		//=================================================== DEBUG DRAWING ======================================================================//
-				if (engineType::isDebug()) {
+				if (currentContextType::getInstance().getEditorContext().hasDebug) {
 					//Draw debug lines
 
 					glUseProgram(basicColored.id);  // Activate the shader program before rendering
@@ -721,6 +721,8 @@ namespace png {
 			//glBindTexture(GL_TEXTURE_2D, 0);
 		}
 
+		// Sends game frame to imgui to render as texture
+		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
 		glUseProgram(0);
 		glBindVertexArray(0);

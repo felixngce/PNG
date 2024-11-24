@@ -111,8 +111,8 @@ namespace png {
 			return nameToAssetDataMap.find(key) != nameToAssetDataMap.end();
 		}
 
-		int getAssetCount()const {
-			return static_cast<int>(nameToAssetDataMap.size());
+		std::size_t getAssetCount()const {
+			return nameToAssetDataMap.size();
 		}
 
 		const std::unordered_map<std::string, T>& getAllAssets() const {

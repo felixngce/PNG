@@ -1,3 +1,22 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file NewInputHandler.h
+\author Sherrayne Chole Tay, 2301525, tay.h@digipen.edu
+\date 8 Nov 2024
+\brief This file contains the declaration of the InputHandler class, which
+manages all input events such as keyboard, mouse buttons, scroll, and mouse
+movement within a GLFW window.
+
+This file includes functions for initializing input callbacks, converting GLFW
+input actions, handling event dispatching, and providing utilities for mouse
+position tracking.
+
+Copyright (C) 2024 [Your Organization or Institute].
+Reproduction or disclosure of this file or its contents without the
+prior written consent of [Your Organization or Institute] is prohibited.
+/* End Header
+*****************************************************************/
 #pragma once
 
 #include <unordered_map>

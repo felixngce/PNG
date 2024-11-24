@@ -27,7 +27,16 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <thread>
 #include <chrono>
 #include <filesystem>
+#include <limits>
+#include <iostream>
+#include <chrono>
 
+#include "ImGui/imgui.h"
+#include "ImGui/backends/imgui_impl_glfw.h"
+#include "ImGui/backends/imgui_impl_opengl3.h"
+#include "fmod.hpp"
+#include "fmod_studio.hpp"
+#include "fmod_errors.h"
 
 #include "GraphicsInclude.h"
 #include "Factory.h"
@@ -38,18 +47,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "HUDSystem.h"
 #include "Assets.h"
 #include "System.h"
-#include <limits>
-//temp
-#include <iostream>
-#include <chrono>
-#include "ImGui/imgui.h"
-#include "ImGui/backends/imgui_impl_glfw.h"
-#include "ImGui/backends/imgui_impl_opengl3.h"
-#include "fmod.hpp"
-#include "fmod_studio.hpp"
-#include "fmod_errors.h"
-
-
 #include "Vector3D.h"
 #include "Matrix3x3.h"
 #include "Matrix4x4.h"
@@ -59,6 +56,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Font.h"
 #include "RenderBatch.h"
 #include "Audio.h"
+#include "ScriptEngine.h"
+
 
 
 
@@ -66,18 +65,11 @@ namespace png {
 
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
-	bool engineType::setBackground = false;
-	bool engineType::setDrawDebug = false;
-	GLuint engineType::gameTextureID{};
 	entityType engineType::selectedEntity = SIZE_MAX;
 
 
-	std::string MatrixTests;
-	std::string VectorTests;
-	static int frameCount = 0;
-	static double totalDeltaTime = 0;
-	static double FPS = 0;
-	static double totalElapsed = 0;
+	//std::string MatrixTests;
+	//std::string VectorTests;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
 	ImVec2 engineType::windowPos{ 0,0 };
@@ -110,6 +102,7 @@ namespace png {
 		componentFactory.init();
 		assetsManager.init();
 		png::physicsSystem phySystemInstance(componentFactory);
+		scriptEngineType::getInstance().init();
 		systemManager.init();
 		
 
@@ -127,8 +120,7 @@ namespace png {
 
 		/*****************************/
 
-		running = true;
-		/*************/
+		currentContext.init();
 
 		//================ FONT RENDERING ================//
 		RenderBatch::Init();
@@ -140,6 +132,7 @@ namespace png {
 		}
 		//================ FONT RENDERING ================//
 
+		running = true;
 		return kOk;
 	}
 
@@ -150,10 +143,9 @@ namespace png {
 		
 
 		glfwMakeContextCurrent(window->ptr_window);
-
-
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
+		
 
 		
 /* -------------------------------------------start of audio FMOD code -------------------------------------------*/
@@ -168,10 +160,17 @@ namespace png {
 
 		gui::load();
 
-		//ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0)); // Remove window padding
+		
+
 		gui::begin("Dockspace");
-		ImVec2 availableSize = engineType::getAvailableSize();
-		ImVec2 screenPos = engineType::getWindowPosition();
+		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
+
+		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
+		ImGui::Image(texID, availableSize);
+
+		
+		// Check if mouse is in the screen, print the x and y coordinates
+		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
 		ImVec2 screenSize = availableSize;
 		//std::cout << "screensize.y engine = " << screenSize.y;
 		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
@@ -229,6 +228,7 @@ namespace png {
 		static int prefabCount = 0;
 		static int currItemIndex = -1;
 		static int texItemIndex = -1;
+		static std::string curScript{};
 
 		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		//ImGui::DebugStartItemPicker();
@@ -676,9 +676,29 @@ namespace png {
 			ImGui::EndCombo();
 		}
 
+		const std::unordered_map<std::string, std::unique_ptr<scriptClassType>>& scriptClassMap = scriptEngineType::getInstance().getEntityClassesMap();
+		//Selction for script
+		if (ImGui::BeginCombo("Script", curScript.empty() ? "Select Script" : curScript.c_str())) {
+			std::for_each(std::begin(scriptClassMap), std::end(scriptClassMap), [this](const std::pair<const std::string, std::unique_ptr<scriptClassType>>& scriptClass) {
+				bool isSelected = !curScript.empty();
+				if (ImGui::Selectable(scriptClass.first.c_str(), isSelected)) {
+					curScript = scriptClass.first;
+					if (selectedEntity != -1) {
+						currentContext.getEditorContext().reloadScript = true;
+						scriptComponentType scriptComponent{};
+						scriptComponent.scriptName = scriptClass.first;
+						componentFactory.setComponent<scriptComponentType>(selectedEntity, scriptComponent);
+					}
+				}
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				}
+				});
+			ImGui::EndCombo();
+		}
 
-		ImGui::Checkbox("Render Background", &setBackground);
-		ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
+		ImGui::Checkbox("Render Background", &currentContext.getEditorContext().hasBackground);
+		ImGui::Checkbox("Render Debug Drawing", &currentContext.getEditorContext().hasDebug);
 		ImGui::Checkbox("is Grid?", &checkBox);
 
 		if (checkBox && selectedEntity != -1) {
@@ -789,11 +809,9 @@ namespace png {
 
 		pngDebug::output(str, 255, 100, 255);
 		/////////////////////////// FPS DEBUG END //////////////////////////////
-		totalDeltaTime += fpsControl.getCurrentTime();
 		/* ImGui Mouse Cursor Output Delete */
-		if (debug.getStrings().size() > 10 && totalDeltaTime > debug.timeToClear) {
+		if (debug.getStrings().size() > 10) {
 			debug.deleteOutput(0);
-			totalElapsed = 0;
 		}
 
 		//Cache imgui menu dimensions (for camera as of now). If resized, recalculate
@@ -848,6 +866,7 @@ namespace png {
 		RenderBatch::Shutdown();
 		gui::unload();
 		systemManager.terminate();
+		scriptEngineType::getInstance().terminate();
 		assetsManager.terminate();
 		componentFactory.terminate();
 		glfwDestroyWindow(window->ptr_window);

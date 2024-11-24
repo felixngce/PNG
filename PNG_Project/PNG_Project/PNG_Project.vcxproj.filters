@@ -68,6 +68,10 @@
     <ClCompile Include="GuiFile.cpp">
       <Filter>Imgui</Filter>
     </ClCompile>
+    <ClCompile Include="ScriptEngine.cpp" />
+    <ClCompile Include="ScriptConnector.cpp" />
+    <ClCompile Include="Logic.cpp" />
+    <ClCompile Include="CurrentContext.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Rendering.cpp">
       <Filter>Graphics</Filter>
@@ -200,6 +204,10 @@
     <ClInclude Include="RenderBatch.h">
       <Filter>Graphics</Filter>
     </ClInclude>
+    <ClInclude Include="ScriptEngine.h" />
+    <ClInclude Include="ScriptConnector.h" />
+    <ClInclude Include="Logic.h" />
+    <ClInclude Include="CurrentContext.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">

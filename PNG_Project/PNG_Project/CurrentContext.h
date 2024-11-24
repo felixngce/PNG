@@ -1,0 +1,52 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file CurrentContext.h
+\author Harriman Yuen, harriman.yuen, 2301447 (100%)
+\par harriman.yuen@digipen.edu
+
+\date Nov 16, 2024
+\brief This contain the runtime data of the current context that used across different systems
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
+#pragma	once
+
+#include "ImGui/imgui.h"
+#include <GLFW/glfw3.h>
+
+namespace png {
+	struct windowContextType {
+		ImVec2 windowSize;
+	};
+
+	struct levelEditorContextType {
+		ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail(); }
+		ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }
+
+		GLuint gameTextureID;
+
+		bool hasBackground;
+		bool hasDebug;
+		bool reloadScript;
+	};
+	
+	class currentContextType {
+	public:
+		static currentContextType& getInstance() { static currentContextType instance; return instance; }
+		void init();
+
+		windowContextType& getWindowContext() { return windowContext; }
+		levelEditorContextType& getEditorContext() { return editorContext; }
+	private:
+		windowContextType windowContext;
+		levelEditorContextType editorContext;
+	private:
+		currentContextType(){};
+	};
+}
