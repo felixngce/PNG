@@ -55,6 +55,20 @@ prior written consent of DigiPen Institute of Technology is prohibited
 namespace png {
 	physicsSystem::physicsSystem(factoryType& factoryRf) : componentFactory(factoryRf) {
 	}
+
+	bool physicsSystem::isTileInGrid(Vector2DType tilePos, Vector2DType gridPos, float gridWidth, float gridHeight) {		
+		float halfGridWidth = gridWidth / 2;
+		float halfGridHeight = gridHeight / 2;
+		if (tilePos.getX() > gridPos.getX() - halfGridWidth &&
+			tilePos.getX() < gridPos.getX() + halfGridWidth &&
+			tilePos.getY() > gridPos.getY() - halfGridHeight &&
+			tilePos.getY() < gridPos.getY() + halfGridHeight) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
 	/**************************************************************************/
 	/*!
 		\brief
