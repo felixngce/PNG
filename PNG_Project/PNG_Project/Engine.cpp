@@ -257,8 +257,10 @@ namespace png {
 		for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i) {
 			prefabArr.emplace_back(i);
 		}
-		//static std::vector<std::size_t> prefabArr;
-
+		/*Start Assets Explorer Here*/
+		static gui::contentBrowserPanel s;
+		s.gui::contentBrowserPanel::fileExplorer();
+		/*End Assets Explorer Here*/
 
 		static std::vector<std::string> texKeys;
 		static std::vector<std::string> audioKeys;
@@ -895,9 +897,8 @@ namespace png {
 
 		//componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
 		gui::end();
-		gui::begin("File Space");
-		gui::end();
 		gui::begin("Debugging Window");
+		ImGui::BeginChild("scrolling");
 		//Possible code to use/ Reference. 
 		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
 
@@ -948,6 +949,7 @@ namespace png {
 
 
 		pngDebug::output(str, 255, 100, 255);
+		ImGui::EndChild();
 		/////////////////////////// FPS DEBUG END //////////////////////////////
 		/* ImGui Mouse Cursor Output Delete */
 		if (debug.getStrings().size() > 10) {
@@ -962,6 +964,7 @@ namespace png {
 
 
 		systemManager.update();
+	
 
 		gui::end();
 

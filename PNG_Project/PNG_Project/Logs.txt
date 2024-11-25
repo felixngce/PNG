@@ -206,3 +206,9 @@ Sun Nov 17 02:57:24 2024
 No loadAsset Function for assets type
 Sun Nov 17 02:58:21 2024
 No loadAsset Function for assets type
+directory_iterator::directory_iterator: The system cannot find the path specified.: "Assets"
+directory_iterator::directory_iterator: The system cannot find the path specified.: "Assets"
+directory_iterator::directory_iterator: The system cannot find the path specified.: "Assets"
+directory_iterator::directory_iterator: The system cannot find the path specified.: "Extern/Assets"
+directory_iterator::directory_iterator: The system cannot find the path specified.: "PNG_Project"
+directory_iterator::directory_iterator: The system cannot find the path specified.: "./Extern/Assets"
