@@ -4,6 +4,7 @@
 #include "Factory.h"
 #include "Assets.h"
 #include "Logic.h"
+#include "Audio.h"
 
 namespace png {
 
@@ -21,5 +22,6 @@ namespace png {
 		renderingSystemType renderingSystem;
 		transformationSystemType transformationSystem;
 		logicSystemType logicSystem;
+		audioSystemType audioSystem;
 	};
 }

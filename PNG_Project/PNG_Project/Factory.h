@@ -121,7 +121,7 @@ namespace png {
 		/*********************************Entity Component Data************************************/
 
 		/*
-		\brief
+		\brief	
 			Set the data / value for the specific entity, 
 			Template type is the type of component
 		\param entityID

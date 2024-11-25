@@ -94,6 +94,12 @@ namespace png {
 			deserializeAllEntity("./scene_01.json");
 			break;
 		}
+		{
+		case eventType::kPlayAudio:
+			//try to call audiomgr from here?	
+			//will possibly need to create an audio component and use that to call audio
+			break;
+		}
 		default:
 			break;
 		}

@@ -440,6 +440,7 @@ namespace png {
 			// Update the buffer data for adding / removing entities
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
+
 		render();
 
 		//================ BATCH RENDERING ================//

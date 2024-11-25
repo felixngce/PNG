@@ -9,7 +9,8 @@ namespace png {
 		renderingSystem{ factoryRf, assetsManagerRf }, 
 		transformationSystem{factoryRf, assetsManagerRf}, 
 		logicSystem{factoryRf}{}
-
+		audioSystem{ factoryRf, assetsManagerRf } {}
+	{}
 	double measureTime(std::function<void()> systemFunction) {
 		
 		auto start = Clock::now();
@@ -21,20 +22,23 @@ namespace png {
 	void systemManagerType::init() {
 		//physicsSystem.init();
 		logicSystem.init();
-		//animationSystem.init();
+		animationSystem.init();*/
+		audioSystem.init();
 		renderingSystem.init();
 		transformationSystem.init();
 		// audio init
-		audioEngine::init();
+		//audioEngine::init(assetsManagerRf);
 	}
 
 	void systemManagerType::update() {
+	
+
 		//physicsSystem.update();
 		//animationSystem.update();
 		double logicTime = measureTime([this]() {logicSystem.update(); });
 		double renderingTime = measureTime([this]() {renderingSystem.update(); });
 		double transformationTime = measureTime([this]() {transformationSystem.update(); });
-		double audioTime = measureTime([this]() {audioEngine::update(); });
+		double audioTime = measureTime([this]() {	audioSystem.update();});
 		std::string str = "Logic System time/frame: ";
 		str += std::to_string(logicTime);
 		pngDebug::output(str, 255, 255, 255);
@@ -61,14 +65,14 @@ namespace png {
 	}
 
 	void systemManagerType::terminate() {
-		audioEngine::terminate();
+		//audioEngine::terminate();
 		transformationSystem.terminate();
 		renderingSystem.terminate();
 		//animtationSystem.terminate();
 		logicSystem.terminate();
 		//physicsSystem.terminate();
 
-		
+		audioSystem.terminate();
 		return;
 	}
 
