@@ -175,6 +175,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClInclude Include="Physics.h" />
     <ClInclude Include="RenderBatch.h" />
     <ClInclude Include="Rendering.h" />
+    <ClInclude Include="resource.h" />
     <ClInclude Include="ScriptConnector.h" />
     <ClInclude Include="ScriptEngine.h" />
     <ClInclude Include="Serialization.h" />
@@ -198,6 +199,15 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <None Include="..\Extern\Assets\Shaders\BatchShader.vert" />
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag" />
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="PNG_Project.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\..\..\..\..\..\Downloads\GAME\Libra_Logo.ico" />
+    <Image Include="..\Extern\Assets\Sprites\Libra_Logo.png" />
+    <Image Include="icon1.ico" />
+    <Image Include="icon2.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
