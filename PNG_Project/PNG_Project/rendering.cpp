@@ -444,10 +444,11 @@ namespace png {
 		//=================================================== INSTANCING LOGIC ===========================================================//
 		renderColorPicker();
 		render();
+		displayFrameBuffer(frameBufferTexture);
 
 		// Sends game frame to imgui to render as texture
 
-		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
+		//currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 		//engineType::setTextureID(colorPickingFrameBufferTexture);
 		
 		
@@ -578,6 +579,7 @@ namespace png {
 			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
 
 			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
+			glUniform1i(glGetUniformLocation(bgShader.id, "flipVertical"), false);
 			CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
 		}
 		//=================================================== BACKGROUND RENDERING ===========================================================//
@@ -723,6 +725,51 @@ namespace png {
 
 		glUseProgram(0);
 		glBindVertexArray(0);
+	}
+
+
+	void renderingSystemType::displayFrameBuffer(GLuint framebufferTexture) {
+		// Bind the default framebuffer
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+		// Clear the framebuffer
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // Add GL_DEPTH_BUFFER_BIT if depth is used
+
+		// Set the viewport to match the screen dimensions
+		glViewport(0, 0, GLHelper::width, GLHelper::height);
+
+		// Bind the framebuffer texture to texture unit 1
+		glBindTextureUnit(1, framebufferTexture);
+
+		// Use the shader program
+		shaderType fbShader = assetsManager.getAsset<shaderType>("Background");
+		glUseProgram(fbShader.id);
+
+		// Set the sampler uniform to use texture unit 1
+		GLint backgroundTexLoc = glGetUniformLocation(fbShader.id, "backgroundTexture");
+		glUniform1i(glGetUniformLocation(fbShader.id, "flipVertical"), true);
+		if (backgroundTexLoc != -1) {
+			glUniform1i(backgroundTexLoc, 1);
+		}
+		else {
+			pngDebug::output("Uniform location for backgroundTexture not found");
+		}
+
+		// Render the fullscreen quad
+		glBindVertexArray(baseQuadVAO);
+		stbi_set_flip_vertically_on_load(true);
+
+		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
+		// Unbind VAO and texture for safety
+		glBindVertexArray(0);
+		glBindTexture(GL_TEXTURE_2D, 0);
+
+		// Check for OpenGL errors
+		GLenum err;
+		while ((err = glGetError()) != GL_NO_ERROR) {
+			pngDebug::output("OpenGL error when rendering framebuffer");
+		}
 	}
 
 	void renderingSystemType::encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b) {
