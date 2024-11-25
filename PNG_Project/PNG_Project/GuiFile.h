@@ -28,6 +28,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <iostream>
 #include <vector>
 #include <string>
+#include <filesystem>
 /* Assertion Code */
 // uncomment to disable assert()
 // #define NDEBUG
@@ -37,12 +38,22 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 namespace gui {
+
+    class contentBrowserPanel {
+    public:
+        contentBrowserPanel();
+        void fileExplorer();
+    private:
+        std::filesystem::path mCurrentDirectory;
+
+    };
     void init(GLFWwindow* window);
     void load();
     void run();
     void font();
     void styles();
     void begin(const char* windowName);
+    //void fileExplorer();
     void beginWMenu(const char* windowName);
     void end();
     void render();

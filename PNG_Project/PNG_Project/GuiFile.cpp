@@ -24,10 +24,14 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // #define NDEBUG
 #include <cassert>
 #include "File.h"
+#include <filesystem>
 #include <rapidjson/document.h>
 // Use (void) to silence unused warnings.
 #define assertm(exp, msg) assert(((void)msg, exp))
+static std::filesystem::path assetsPath = "Assets";
 
+//Constructor of contentBrowserPanel class
+gui::contentBrowserPanel::contentBrowserPanel() : mCurrentDirectory{assetsPath}{ }
 
 void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should only be called after this
     /* ImGui Init */
@@ -115,6 +119,22 @@ void gui::begin(const char * windowName){ // Define the start of a window with w
 
 }
 
+void gui::contentBrowserPanel::fileExplorer() { // Define the start of a window with window title
+    /* ImGui code here -
+    To create a new window and output text
+    */
+    //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
+    ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove);
+    for (auto& path : std::filesystem::directory_iterator(assetsPath) ){
+        if (ImGui::Button("<-")) {
+            mCurrentDirectory= mCurrentDirectory.parent_path();
+        }
+    }
+    for (auto& path : std::filesystem::directory_iterator(mCurrentDirectory)) {
+
+    }
+
+}
 void gui::beginWMenu(const char* windowName) { // Define the start of a window with window title
     /* ImGui code here -
     To create a new window and output text
