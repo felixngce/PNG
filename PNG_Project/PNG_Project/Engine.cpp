@@ -211,7 +211,7 @@ namespace png {
 		static float sfxVol = 0.5;
 		static float masterSFXVol = 0.5;
 		static float masterBGMVol = 0.5;
-		const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		static std::vector<std::size_t> prefabArr;
 		static int selectedPrefab = -1;
 		static int prefabCount = 0;

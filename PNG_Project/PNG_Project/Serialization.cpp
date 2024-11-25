@@ -202,8 +202,8 @@ namespace png {
 			return;
 		}
 
-		void serializeComponentData(const xformMatrixComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&){}
-		void deserializeComponentData(xformMatrixComponentType&, rapidjson::Value&){}
+		void serializeComponentData(const xformMatrixComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) {}
+		void deserializeComponentData(xformMatrixComponentType&, rapidjson::Value&) {}
 
 		void serializeComponentData(const boxCollider2DComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
@@ -254,7 +254,7 @@ namespace png {
 
 			return;
 		}
-		
+
 		void serializeComponentData(const textureComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
@@ -299,7 +299,8 @@ namespace png {
 				return;
 			}
 			dataRef.scriptName = component["Script Name"].GetString();
-		void serializeComponentData(const audioComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+		}
+		void serializeComponentData(const audioComponentType & data, rapidjson::Value & entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
 			rapidjson::Value value;
@@ -308,7 +309,7 @@ namespace png {
 
 			entityObject.AddMember("Audio Component", component, allocator);
 		}
-		void deserializeComponentData(audioComponentType& dataRef, rapidjson::Value& entityObject) {
+		void deserializeComponentData(audioComponentType & dataRef, rapidjson::Value & entityObject) {
 			if (!entityObject.HasMember("Audio Component") || !entityObject["Audio Component"].IsObject()) {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
@@ -322,7 +323,5 @@ namespace png {
 			dataRef.audioName = component["audio Name"].GetString();
 		}
 	}
-
-
 
 }

@@ -8,9 +8,9 @@ namespace png {
 	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : 
 		renderingSystem{ factoryRf, assetsManagerRf }, 
 		transformationSystem{factoryRf, assetsManagerRf}, 
-		logicSystem{factoryRf}{}
+		logicSystem{factoryRf},
 		audioSystem{ factoryRf, assetsManagerRf } {}
-	{}
+	
 	double measureTime(std::function<void()> systemFunction) {
 		
 		auto start = Clock::now();
@@ -22,7 +22,7 @@ namespace png {
 	void systemManagerType::init() {
 		//physicsSystem.init();
 		logicSystem.init();
-		animationSystem.init();*/
+		//animationSystem.init();
 		audioSystem.init();
 		renderingSystem.init();
 		transformationSystem.init();
