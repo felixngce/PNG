@@ -450,7 +450,7 @@ namespace png {
 			currItemIndex = -1;
 		}
 		if (ImGui::Button("Deserialize Game Object (Load)")) {
-			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
+			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kSceneEvent, []() {}));
 
 		}
 

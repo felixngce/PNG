@@ -38,7 +38,7 @@ namespace png {
 
 		loadPrefab();
 
-		deserializeAllEntity("./scene_01.json");
+		//deserializeAllEntity("./scene_01.json");
 
 		return;
 	}

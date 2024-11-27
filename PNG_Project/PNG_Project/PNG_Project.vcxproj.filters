@@ -75,6 +75,7 @@
     <ClCompile Include="ScriptConnector.cpp" />
     <ClCompile Include="Logic.cpp" />
     <ClCompile Include="CurrentContext.cpp" />
+    <ClCompile Include="SceneManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -182,6 +183,7 @@
     <ClInclude Include="ScriptConnector.h" />
     <ClInclude Include="Logic.h" />
     <ClInclude Include="CurrentContext.h" />
+    <ClInclude Include="SceneManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">

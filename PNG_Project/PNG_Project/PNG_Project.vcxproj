@@ -131,6 +131,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClCompile Include="Factory.cpp" />
     <ClCompile Include="RenderBatch.cpp" />
     <ClCompile Include="Rendering.cpp" />
+    <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="ScriptConnector.cpp" />
     <ClCompile Include="ScriptEngine.cpp" />
     <ClCompile Include="Serialization.cpp" />
@@ -175,6 +176,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClInclude Include="Physics.h" />
     <ClInclude Include="RenderBatch.h" />
     <ClInclude Include="Rendering.h" />
+    <ClInclude Include="SceneManager.h" />
     <ClInclude Include="ScriptConnector.h" />
     <ClInclude Include="ScriptEngine.h" />
     <ClInclude Include="Serialization.h" />
