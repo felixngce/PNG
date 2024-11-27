@@ -28,6 +28,8 @@ namespace png {
 	}
 
 	void editorInputLogicSystemType::update() {
+
+		// If entity is selected AND left mouse is hold
 		if (InputHandler::isEntityDragging) {
 			double mouseX{}, mouseY{};
 			InputHandler::getScenePosition(mouseX, mouseY);
@@ -36,15 +38,11 @@ namespace png {
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
 			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
 			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, GLHelper::width, GLHelper::height);
-			std::cout << "Mouse offset: " << mouseOffsetX << " " << mouseOffsetY << std::endl;
 			inputLogicSystemType::addOntoEntityPos(engineType::getSelectedEntity(), mouseOffsetX, mouseOffsetY);
 
-
-			//std::cout << "Mouse offset: " << mouseOffsetX << " " << mouseOffsetY << std::endl;
-
-
-			//std::cout << "Mouse position: " << mouseX << " " << mouseY << std::endl;
 		}
+
+
 	}
 
 	void editorInputLogicSystemType::terminate() {

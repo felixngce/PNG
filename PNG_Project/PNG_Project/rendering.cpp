@@ -515,7 +515,7 @@ namespace png {
 
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), [this](const InputEvents::Event& event) {
 			if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseButtonEvent*>(&event)) {
-				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT) {
+				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT && InputHandler::isMouseInScene) {
 					double xpos{}, ypos{};
 					InputHandler::getScenePosition(xpos, ypos);
 					entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);

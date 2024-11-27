@@ -600,7 +600,40 @@ namespace png {
 
 		ImGui::SeparatorText("Settings");
 		ImGui::ColorPicker4("Color Picker", color);
-	
+		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
+			if (selectedEntity != -1) {
+				xformComponentType xformData;
+				xformData.rotation = rot[0];
+				xformData.scale.x = scale[0];
+				xformData.scale.y = scale[1];
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
+		}
+
+		ImGui::SeparatorText("Position");
+
+		float inspectorWidth = ImGui::GetContentRegionAvail().x / 2.0f - 10; // Adjust width
+		ImGui::PushItemWidth(inspectorWidth);
+
+		// InputFloat fields for position
+		bool posChanged = false;
+		if (ImGui::InputFloat("##posX", &pos[0], 10.0f, 10.0f, "%.2f")) {
+			posChanged = true;
+		}
+		ImGui::SameLine();
+		if (ImGui::InputFloat("##posY", &pos[1], 10.0f, 10.0f, "%.2f")) {
+			posChanged = true;
+		}
+
+		if (posChanged && selectedEntity != -1) {
+			positionComponentType posData;
+			posData.pos.x = pos[0];
+			posData.pos.y = pos[1];
+			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+		}
+
+		ImGui::PopItemWidth();
+
 		if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
 			if (selectedEntity != -1) {
 				xformComponentType xformData;
@@ -611,26 +644,14 @@ namespace png {
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
 		}
-		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
-			if (selectedEntity != -1) {
-				xformComponentType xformData;
-				xformData.rotation = rot[0];
-				xformData.scale.x = scale[0];
-				xformData.scale.y = scale[1];
-				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-			}
-		}
-		if (ImGui::SliderFloat2("Position", pos, extremeSizes[1], extremeSizes[0], "%.2f")) {
-			if (selectedEntity != -1) {
-				positionComponentType posData;
 
-				posData.pos.x = pos[0];
-				posData.pos.y = pos[1];
-				//positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
 
-				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-			}
-		}
+
+		
+
+
+		//ImGui::PushItemWidth(cachedCamInputWidth - 10); // Slightly reduce to account for spacing
+
 
 		//if ((selectedEntity == -1) && componentFactory.entityIsActive(selectedEntity)) { // For drag and drop
 			// Move the camera when no entity is selected
