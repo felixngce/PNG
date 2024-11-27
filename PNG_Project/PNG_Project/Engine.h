@@ -75,6 +75,7 @@ namespace png {
 		///////////////
 		physicsSystem phySystemInstance;//Why is this here???
 		GLHelper* window;
+
 		factoryType componentFactory;
 		//HUDSystem levelEditor;
 		assetsManagerType assetsManager;

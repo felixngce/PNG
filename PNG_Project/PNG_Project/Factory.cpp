@@ -38,7 +38,11 @@ namespace png {
 
 		loadPrefab();
 
-		deserializeAllEntity("./scene_01.json");
+		if (sceneName.empty()) {
+			sceneName = "./scene_01.json";
+		}
+
+		deserializeAllEntity(sceneName);
 
 		return;
 	}
@@ -91,7 +95,12 @@ namespace png {
 		}
 		{
 		case eventType::kDeSerializeScene:
-			deserializeAllEntity("./scene_01.json");
+			//deserializeAllEntity("./scene_01.json");
+
+			if (sceneName.empty()) {
+				sceneName = "./scene_01.json";
+			}
+			deserializeAllEntity(sceneName);
 			break;
 		}
 		{
@@ -199,7 +208,12 @@ namespace png {
 		rapidjson::Value entityCountVal;
 		entityCountVal.SetUint64(sceneEntityCount);
 		document.AddMember("entities list", entitiesArray, allocator);
-		fileManagerType::getInstance().writeJSON("./scene_01.json", document);
+
+		if (sceneName.empty()) {
+			sceneName = "./scene_01.json";
+		}
+		
+		fileManagerType::getInstance().writeJSON(sceneName, document);
 	}
 
 	void factoryType::deserializeAllEntity(std::string filename) {
@@ -256,7 +270,6 @@ namespace png {
 		}
 
 		//fileManagerType::getInstance().writeFile("./PrefabList.txt", fullPrefabList);
-
 
 	}
 

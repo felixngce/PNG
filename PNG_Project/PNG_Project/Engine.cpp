@@ -467,7 +467,7 @@ namespace png {
 					duplicate = true;
 				}
 			}
-			if (!duplicate) {
+			if (!duplicate && engineType::selectedEntity!= -1) {
 				prefabIDType newPrefabID = componentFactory.addPrefab(engineType::selectedEntity, PrefabName);
 				//selectedEntity = -1; //Deselect whatever object is selected rn;
 				//CHANGE THE ENTITY VALUES
