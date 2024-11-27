@@ -73,6 +73,7 @@ namespace png {
 
 		void toRenderBackground(bool toRender) { renderBackground = toRender; }
 		void renderColorPicker();
+		void displayFrameBuffer(GLuint frameBufferTexture);
 		void spawn2500Entities();
 
 		void cleanup();

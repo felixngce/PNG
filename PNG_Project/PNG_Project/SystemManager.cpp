@@ -42,6 +42,10 @@ namespace png {
 		double renderingTime = measureTime([this]() {renderingSystem->update(); });
 		double transformationTime = measureTime([this]() {transformationSystem.update(); });
 		double audioTime = measureTime([this]() {audioEngine::update(); });
+
+
+
+
 		std::string str = "Logic System time/frame: ";
 		str += std::to_string(logicTime);
 		pngDebug::output(str, 255, 255, 255);
