@@ -191,13 +191,12 @@ namespace png {
 		// Check if mouse is in the screen, print the x and y coordinates
 
 		//
-		if (InputHandler::isDragging) {
+		if (InputHandler::isEntityDragging) {
 			InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
 			InputHandler::mouseDragOffset = ImVec2(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x, InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y));
 			//std::cout << "\nPress x: " << InputHandler::mouseDragPressPosx << ", Press y: " << InputHandler::mouseDragPressPosy;
 			//std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
 			InputHandler::mouseDragOffset = { 0.0, 0.0 };
-			InputHandler::mousePrevPos = ImVec2(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
 		}
 		// Get the current mouse position
 		//double mousePosx;
@@ -881,6 +880,7 @@ namespace png {
 
 		//phySystemInstance.update();
 
+		glfwPollEvents();
 
 		systemManager.update();
 
@@ -900,7 +900,6 @@ namespace png {
 		/****** Render End*******/
 
 		/* Poll for and process events */
-		glfwPollEvents();
 		eventManager.dispatchEvent();
 		//GLint w{ GLHelper::width }, h{ GLHelper::height };
 		////static GLint old_w{}, old_h{};

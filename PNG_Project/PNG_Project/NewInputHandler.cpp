@@ -40,7 +40,7 @@ bool InputHandler::spawning = false;
 bool InputHandler::audio5 = false;
 bool InputHandler::audio6 = false;
 bool InputHandler::audio7 = false;
-bool InputHandler::isDragging = false;
+bool InputHandler::isEntityDragging = false;
 bool InputHandler::isMouseInScene = false;
 bool InputHandler::isLMouseReleased = false;
 bool InputHandler::deleteCurrEntity = false;
@@ -49,6 +49,7 @@ double InputHandler::mouseDragPressPosy{ 0 };
 double InputHandler::mouseDragReleasePosx{ 0 };
 double InputHandler::mouseDragReleasePosy{ 0 };
 ImVec2 InputHandler::mouseDragOffset{ 0,0 };
+ImVec2 InputHandler::mouseScreenPos{ 0,0 };
 ImVec2 InputHandler::mousePrevPos{ 0,0 };
 
 
@@ -229,6 +230,8 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
     // Get the current mouse position
     double mousePosx{ 0 };
     double mousePosy{ 0 };
+	InputHandler::mousePrevPos = ImVec2(m_sceneX,m_sceneY);
+	//std::cout << "Mouse prev position: " << InputHandler::mousePrevPos.x << " " << InputHandler::mousePrevPos.y << std::endl;
     InputHandler::getMousePosition(mousePosx, mousePosy);
 	//std::cout << "Mouse Position X: " << mousePosx << ", Mouse Position Y: " << mousePosy << "\n";
     //std::cout << " Scene Mouse Update \n";
@@ -237,7 +240,8 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
     m_sceneX = mousePosx / screenSize.x * png::GLHelper::width;
     m_sceneY = png::GLHelper::height - (mousePosy / screenSize.y * png::GLHelper::height);
     //=======================================TRANSFORM MOUSE POSITION TO SCENE POSITION=======================================
-
+	//std::cout << "Scene Mouse Position X: " << m_sceneX << ", Scene Mouse Position Y: " << m_sceneY << "\n";
+    //std::cout << "\n";
     // Check if the mouse is inside the image area
     // windowPos is bottomleft
     //isMouseInScene = (mousePosx + screenPos.x >= screenPos.x && mousePosx + screenPos.x <= screenPos.x + screenSize.x &&
@@ -246,16 +250,7 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 	isMouseInScene = (m_sceneX >= 0 && m_sceneX <= png::GLHelper::width &&
 		m_sceneY >= 0 && m_sceneY <= png::GLHelper::height);
 
-    // Handle mouse input if inside
-    if (isMouseInScene) {
-        /*pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
-        std::string mousePositionOutput;
-        mousePositionOutput = "Current mouse Position: (" + std::to_string(mousePosx)
-            + ", " + std::to_string(-(mousePosy)) + ")" + "\n";
-        debug.addOutput(mousePositionOutput);*/
-        return true;
-    }
-    return false;
+	return isMouseInScene;
 }
 
 // Listener function for MouseMoveEvent for custom behavior
@@ -348,6 +343,7 @@ void onLMouseReleaseSelectingEntity(const InputEvents::Event& event) {
 		if (mouseEvent->action == InputEvents::Action::RELEASE) {
             if (InputHandler::isMouseInScene) {
                 InputHandler::isLMouseReleased = true;
+                //InputHandler::isEntityDragging = true;
             }
 		}
 		else {
@@ -368,11 +364,11 @@ void onDragAndDrop(const InputEvents::Event& event) {
             
             if (mouseEvent->action == InputEvents::Action::PRESS) {
                 // Get the current mouse position
-                InputHandler::isDragging = true;  // Start dragging
+                //InputHandler::isEntityDragging = true;  // Start dragging
 
 
                 // Use debug to output the scroll offsets (xoffset and yoffset)
-                dragOutput = "Dragging is: " + std::to_string(InputHandler::isDragging) + "Mouse Position X: " + std::to_string(InputHandler::mouseDragPressPosx)
+                dragOutput = "Dragging is: " + std::to_string(InputHandler::isEntityDragging) + "Mouse Position X: " + std::to_string(InputHandler::mouseDragPressPosx)
                     + ", Mouse Position Y: " + std::to_string(InputHandler::mouseDragPressPosy);
                 debug.addOutput(dragOutput);
 
@@ -383,10 +379,10 @@ void onDragAndDrop(const InputEvents::Event& event) {
 }
             //
             else if (mouseEvent->action == InputEvents::Action::RELEASE) {
-                InputHandler::isDragging = false; // Stop dragging
+                //InputHandler::isEntityDragging = false; // Stop dragging
                 InputHandler::getScenePosition(InputHandler::mouseDragReleasePosx, InputHandler::mouseDragReleasePosy);
 
-                dragOutput = "Dragging is: " + std::to_string(InputHandler::isDragging) + "Mouse Position X: " + std::to_string(InputHandler::mouseDragReleasePosx)
+                dragOutput = "Dragging is: " + std::to_string(InputHandler::isEntityDragging) + "Mouse Position X: " + std::to_string(InputHandler::mouseDragReleasePosx)
                     + ", Mouse Position Y: " + std::to_string(InputHandler::mouseDragReleasePosy);
                 debug.addOutput(dragOutput);
 

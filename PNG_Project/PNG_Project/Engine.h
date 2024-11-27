@@ -84,6 +84,9 @@ namespace png {
 		static glm::mat4 projectionMatrix() {
 			return camera.getProjectionMatrix();
 		}
+		static void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
+			camera.screenToWorldCoords(x, y, screenWidth, screenHeight);
+		}
 		//////
 		//TODO: Put in public context
 		static ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail();}

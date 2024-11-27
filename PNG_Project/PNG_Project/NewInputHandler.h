@@ -108,7 +108,7 @@ public:
     static bool audio5;
     static bool audio6;
     static bool audio7;
-    static bool isDragging;
+    static bool isEntityDragging;
     static bool isLMouseReleased;
 	static bool deleteCurrEntity;
     static bool isMouseInScene;
@@ -118,6 +118,7 @@ public:
     static double mouseDragReleasePosy;
     static ImVec2 mouseDragOffset;
     static ImVec2 mousePrevPos;
+    static ImVec2 mouseScreenPos;
 
     static bool isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
     static void getScenePosition(double& x, double& y);

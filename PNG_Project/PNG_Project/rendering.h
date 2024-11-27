@@ -36,24 +36,14 @@
 
 namespace png {
 	class renderingSystemType : public baseSystemType {
-
-
 	public:
-
 		struct xformObj {
-			//glm::vec4 positionScale;
 			glm::mat4 transform;
-			//float rotation;
 			glm::vec4 color;     // 16 bytes
-			//float r, g, b;        // Add padding to match 16-byte alignment
-			//int padding; // To align struct to 16-byte boundaries (optional depending on padding)
-			//GLuint textureID;
-
-
 		};
 
 		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf }
-			, colShader{}, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, texShader{}, projection{}, frameBuffer{}, frameBufferTexture{} {}
+			, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, projection{}, frameBuffer{}, frameBufferTexture{} {}
 		virtual void init() override;
 		virtual void update() override;
 		virtual void render();
@@ -66,27 +56,21 @@ namespace png {
 		void setupQuadGeometry();
 		void setupFrameBuffer();
 
-		void setupColorPickingFrameBuffer();
-		void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);
-		entityType decodeColorToEntityID(float r, float g, float b);
-		entityType getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture);
+		void populateMatchingEntities();
+
+		//void setupColorPickingFrameBuffer();
+		//void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);
+		//entityType decodeColorToEntityID(float r, float g, float b);
+		//entityType getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture);
 
 		void toRenderBackground(bool toRender) { renderBackground = toRender; }
-		void renderColorPicker();
+		//void renderColorPicker();
 		void displayFrameBuffer(GLuint frameBufferTexture);
 		void spawn2500Entities();
 
 		void cleanup();
-	private:
 
-
-		GLuint colorPickingFrameBuffer;
-		GLuint colorPickingFrameBufferTexture;
-
-		meshType squareMesh;
-		meshType debugSquareMesh;
-		shaderType colShader;
-		shaderType texShader;
+	private:	
 		//textureType texture;
 		size_t entityCount;
 
@@ -106,6 +90,9 @@ namespace png {
 		GLuint frameBufferTexture;
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
+
+		meshType squareMesh;
+		meshType debugSquareMesh;
 	};
 
 	class editorRenderingSystemType : public renderingSystemType {
@@ -114,11 +101,14 @@ namespace png {
 		renderingSystemType(factoryRf, assetsManagerRf) {}
 		void init() override;
 		void update() override;
-		void render() override;
+		//void render() override;
 		void terminate() override;
 	private:
+
+		GLuint colorPickingFrameBuffer;
+		GLuint colorPickingFrameBufferTexture;
 		void renderColorPicker();
-		void createDebuggingLinesMesh();
+		//void createDebuggingLinesMesh();
 		void setupColorPickingFrameBuffer();
 		void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);
 		entityType decodeColorToEntityID(float r, float g, float b);

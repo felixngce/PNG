@@ -80,10 +80,23 @@ namespace png {
 	float Camera::getFarPlane() const {
 		return farPlane;
 	}
+	void Camera::screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
+		float aspectRatio = width / height;
+		float orthoHalfWidth = orthographicSize * aspectRatio;
+		x = 2.f * x / screenWidth;
+		y = 2.f * y / screenHeight;
+		glm::mat4 inverseVP = glm::inverse(getProjectionMatrix() * glm::transpose(getViewMatrix()));
+		glm::vec4 screenPos = glm::vec4(x, y, 0.0f, 1.0f);
+		glm::vec4 worldPos = inverseVP * screenPos;
+		x = worldPos.x;
+		y = worldPos.y;
+	}
 
 	glm::vec3& Camera::getPosition() {
 		return position;
 	}
+
+
 
 	//void Camera::updatePositionFromOffset(Vector2DType& offset) {
 	//	// Get projection parameters from the orthographic matrix

@@ -103,8 +103,7 @@ namespace png {
 		glClearColor(0.0, 0.0, 0.0, 0.0);
 
 		setupFrameBuffer();
-		setupColorPickingFrameBuffer();
-		createDebuggingLinesMesh();
+		
 
 		// I assume this is for the instancing buffer?
 		glCreateBuffers(1, &shaderDataBuffer);
@@ -133,9 +132,7 @@ namespace png {
 		glUseProgram(InstShader.id);
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(maxInstance));
 
-		// Register onKeyPress as a listener for KeyEvent
-		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
-		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onLMouseReleaseSelectingEntity);
+
 
 
 		//glGenTextures(1, &textureArray);
@@ -146,224 +143,10 @@ namespace png {
 		//int layers = texMap.size();																			//No. of textures in the texArray
 		//int mipLevels = static_cast<int>(std::floor(std::log2(std::max(texArrWidth, texArrHeight))) + 1);
 		//glTexStorage3D(GL_TEXTURE_2D_ARRAY, mipLevels, GL_RGBA8, texArrWidth, texArrHeight, layers);
-		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 
 	}
 
-	/*
-	* Base quad geometry that most (if not all) sprites will use.
-	* 
-	*/
-	void renderingSystemType::setupQuadGeometry() {
-
-		float quadVertices[] = {
-			// positions   // texCoords
-			-1.0f,  1.0f,  0.0f, 1.0f,   // top-left
-			-1.0f, -1.0f,  0.0f, 0.0f,   // bottom-left
-			 1.0f, -1.0f,  1.0f, 0.0f,   // bottom-right
-			 1.0f,  1.0f,  1.0f, 1.0f    // top-right
-		};
-
-		unsigned int quadIndices[] = {
-			0, 1, 2,
-			2, 3, 0
-		};
-
-		GLuint EBO;
-		glGenVertexArrays(1, &baseQuadVAO);
-		glGenBuffers(1, &baseQuadVBO);
-		glGenBuffers(1, &EBO);
-		// bind VAO
-		glBindVertexArray(baseQuadVAO);
-
-		//bind VBO
-		glBindBuffer(GL_ARRAY_BUFFER, baseQuadVBO);
-		glBufferData(GL_ARRAY_BUFFER, sizeof(quadVertices), quadVertices, GL_STATIC_DRAW);
-
-		//bind EBO
-		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-		glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(quadIndices), quadIndices, GL_STATIC_DRAW);
-
-		// Set the vertex attribute pointers
-		glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)0);
-		glEnableVertexAttribArray(0);
-
-		glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)(2 * sizeof(float)));
-		glEnableVertexAttribArray(1);
-
-		glBindVertexArray(0);
-	}
-
-	void renderingSystemType::createSquareMesh() {
-
-		// Define vertex position and color attributes
-		std::array<glm::vec2, 4>pos{
-			glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
-			glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
-		};
-
-		std::array<glm::vec2, 4> clr = {
-			glm::vec2(0.0f, 1.0f), glm::vec2(0.0f, 0.0f),
-			glm::vec2(1.0f, 0.0f), glm::vec2(1.0f, 1.0f)
-		};
-
-		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
-
-		squareMesh.idxCount = 6;
-
-		glCreateBuffers(1, &squareMesh.vbo);
-		glNamedBufferStorage(squareMesh.vbo, (sizeof(glm::vec2) * pos.size()) + (sizeof(glm::vec2) * clr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
-
-
-		glNamedBufferSubData(squareMesh.vbo, 0, pos.size() * sizeof(glm::vec2), pos.data());
-		glNamedBufferSubData(squareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec2) * clr.size(), clr.data());
-
-
-		// encapsulate information about contents of VBO and VBO handle
-		// to another object called VAO
-		glCreateVertexArrays(1, &squareMesh.vao);
-
-		// for vertex position array, we use vertex attribute index 8
-		// and vertex buffer binding point 3
-		glEnableVertexArrayAttrib(squareMesh.vao, 8);
-		glVertexArrayVertexBuffer(squareMesh.vao, 3, squareMesh.vbo, 0, sizeof(glm::vec2));
-
-		glVertexArrayAttribFormat(squareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(squareMesh.vao, 8, 3);
-
-		// for vertex color array, we use vertex attribute index 9
-		// and vertex buffer binding point 4
-		glEnableVertexArrayAttrib(squareMesh.vao, 9);
-		glVertexArrayVertexBuffer(squareMesh.vao, 4, squareMesh.vbo, sizeof(glm::vec2) * pos.size(), sizeof(glm::vec2));
-		glVertexArrayAttribFormat(squareMesh.vao, 9, 2, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(squareMesh.vao, 9, 4);
-
-		glCreateBuffers(1, &squareMesh.ebo);
-		glNamedBufferStorage(squareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
-
-		glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);
-		glBindVertexArray(0);
-
-
-	}
-
-	//Main frame buffer that all game-related rendering will target
-	void renderingSystemType::setupFrameBuffer() {
-
-		glGenFramebuffers(1, &frameBuffer);
-
-		// Makes any opengl calls automatically redirect to the frame buffer
-		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
-
-		// Create a texture to attach to the framebuffer
-		glGenTextures(1, &frameBufferTexture);
-		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
-
-		GLint w = GLHelper::width, h = GLHelper::height;
-		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
-		/*glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);*/
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-		// Attach the texture to the framebuffer
-		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
-
-		// Passes the texture ID to the engine for imgui display
-
-		// Check for completeness
-		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
-			pngDebug::output("OpenGL frame buffer failed");
-		}
-		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
-	}
-
-	void renderingSystemType::setupColorPickingFrameBuffer() {
-		glGenFramebuffers(1, &colorPickingFrameBuffer);
-
-		// Bind the color picking framebuffer
-		glBindFramebuffer(GL_FRAMEBUFFER, colorPickingFrameBuffer);
-
-		// Create texture for storing object IDs as colors
-		glGenTextures(1, &colorPickingFrameBufferTexture);
-		glBindTexture(GL_TEXTURE_2D, colorPickingFrameBufferTexture);
-
-		GLint w = GLHelper::width, h = GLHelper::height;
-		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-		// Attach the texture to the framebuffer
-		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorPickingFrameBufferTexture, 0);
-
-
-
-		// Create a renderbuffer for depth and stencil testing
-		/*GLuint renderBuffer;
-		glGenRenderbuffers(1, &renderBuffer);
-		glBindRenderbuffer(GL_RENDERBUFFER, renderBuffer);
-		glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, w, h);
-		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, renderBuffer);*/
-
-		// Check for completeness
-		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
-			pngDebug::output("OpenGL color picking framebuffer failed");
-		}
-
-		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
-	}
-
-	void renderingSystemType::createDebuggingLinesMesh() {
-		// Define vertex position and color attributes
-
-		std::array<glm::vec2, 4>debugOuterPos{
-			//glm::vec2(-1.0f, 1.0f), glm::vec2(-0.5f, -1.0f),
-			//glm::vec2(1.0f, -1.0f), glm::vec2(1.0f,1.0f)
-			glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
-			glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
-		};
-		std::array<glm::vec3, 4> debugClr = {
-			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f),
-			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f)
-		};
-		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
-
-		debugSquareMesh.idxCount = 6;
-
-		/*glCreateBuffers(1, &debugSquareMesh.vbo);
-		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugInnerPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);*/
-
-		glCreateBuffers(1, &debugSquareMesh.vbo);
-		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugOuterPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
-
-		glNamedBufferSubData(debugSquareMesh.vbo, 0, debugOuterPos.size() * sizeof(glm::vec2), debugOuterPos.data());
-		glNamedBufferSubData(debugSquareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec3) * debugClr.size(), debugClr.data());
-
-
-		// encapsulate information about contents of VBO and VBO handle
-		// to another object called VAO
-		glCreateVertexArrays(1, &debugSquareMesh.vao);
-
-		// for vertex position array, we use vertex attribute index 8
-		// and vertex buffer binding point 3
-		glEnableVertexArrayAttrib(debugSquareMesh.vao, 8);
-		glVertexArrayVertexBuffer(debugSquareMesh.vao, 3, debugSquareMesh.vbo, 0, sizeof(glm::vec2));
-
-		glVertexArrayAttribFormat(debugSquareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(debugSquareMesh.vao, 8, 3);
-		// for vertex color array, we use vertex attribute index 9
-		// and vertex buffer binding point 4
-		glEnableVertexArrayAttrib(debugSquareMesh.vao, 9);
-		glVertexArrayVertexBuffer(debugSquareMesh.vao, 4, debugSquareMesh.vbo, sizeof(glm::vec2) * debugOuterPos.size(), sizeof(glm::vec3));
-		glVertexArrayAttribFormat(debugSquareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
-
-		glCreateBuffers(1, &debugSquareMesh.ebo);
-		glNamedBufferStorage(debugSquareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
-
-		glVertexArrayElementBuffer(debugSquareMesh.vao, debugSquareMesh.ebo);
-		glBindVertexArray(0);
-
-	}
+	
 
 	static bool testRendering = false;
 	std::vector<renderingSystemType::xformObj> shaderDataArr{}; // Whole data 
@@ -389,20 +172,8 @@ namespace png {
 
 		}
 
+		populateMatchingEntities();
 
-		//System gets each entity's data based on matching signature
-		entityCount = 0;
-		matchingEntities.clear();
-		size_t maxEntity = componentFactory.getMaxEntity();
-		for (std::size_t i{}; i < maxEntity; ++i) {
-			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
-				entityCount++;
-				matchingEntities.push_back(i);
-			}
-			if (entityCount == componentFactory.getEntityCount()) {
-				break;
-			}
-		}
 		//=================================================== INSTANCING LOGIC ===========================================================//
 		if (entityCount >= COUNT_TO_SWITCH_TO_INSTANCING) {
 			shaderDataArr.clear();
@@ -440,7 +211,6 @@ namespace png {
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
 		//=================================================== INSTANCING LOGIC ===========================================================//
-		renderColorPicker();
 		render();
 		displayFrameBuffer(frameBufferTexture);
 
@@ -469,7 +239,7 @@ namespace png {
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	}
 	//=================================================== OBJECT PICKING BUFFER SETTINGS ===========================================================//
-	void renderingSystemType::renderColorPicker() {
+	void editorRenderingSystemType::renderColorPicker() {
 		GLenum err;
 		glDisable(GL_CULL_FACE);      // Disable face culling to ensure lines are visible
 		glEnable(GL_DEPTH_TEST);       // Enable depth testing if not already enabled
@@ -513,10 +283,6 @@ namespace png {
 
 			glm::vec3 objectColor{};
 			encodeEntityIDToColor(index, objectColor.r, objectColor.g, objectColor.b);
-			//std::cout << "Object color: ";
-			//std::cout << objectColor.x << " " << objectColor.y << " " << objectColor.z << std::endl;
-
-			
 
 
 			glUniform3fv(colorCPickerLocation, 1, glm::value_ptr(objectColor));
@@ -530,16 +296,16 @@ namespace png {
 	//=================================================== COLOR PICKING LOGIC ===========================================================//
 		//entityType clickedID = decodeColorToEntityID(objectColor.r, objectColor.g, objectColor.b);
 
-		if (InputHandler::isLMouseReleased) {
-			double xpos, ypos;
-			InputHandler::getScenePosition(xpos, ypos);
-			entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);
-			if (componentFactory.entityIsValid(clickedID)) {
-				engineType::setSelectedEntity(clickedID);
-			}
-			//std::cout << "Clicked ID: " << clickedID << std::endl;
-			InputHandler::isLMouseReleased = false;
-		}
+		//if (InputHandler::isLMouseReleased) {
+		//	double xpos, ypos;
+		//	InputHandler::getScenePosition(xpos, ypos);
+		//	entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);
+		//	if (componentFactory.entityIsValid(clickedID)) {
+		//		engineType::setSelectedEntity(clickedID);
+		//	}
+		//	//std::cout << "Clicked ID: " << clickedID << std::endl;
+		//	InputHandler::isLMouseReleased = false;
+		//}
 		
 
 		glUseProgram(0);
@@ -667,17 +433,13 @@ namespace png {
 				glm::mat4 glmXformData{};
 				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
 				glmXformData = glm::transpose(glmXformData);
-				std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
-				positionData += ", " + std::to_string(posData.pos.y);
-				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
-				positionData += " Rotation: " + std::to_string(xformData.rotation);
-				pngDebug::output(positionData, true);
-
+				//std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
+				//positionData += ", " + std::to_string(posData.pos.y);
+				//positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
+				//positionData += " Rotation: " + std::to_string(xformData.rotation);
+				//pngDebug::output(positionData, true);
 
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
-				while (((err = glGetError())) != GL_NO_ERROR) {
-					pngDebug::output("OpenGL error when 3");
-				}
 
 				glActiveTexture(GL_TEXTURE0);
 				
@@ -712,10 +474,7 @@ namespace png {
 
 			}
 		//=================================================== DEBUG DRAWING ===========================================================//
-		// 
-				// Unbinded the VAO and texture after rendering
-			//glBindVertexArray(0);
-			//glBindTexture(GL_TEXTURE_2D, 0);
+
 		}
 
 		// Sends game frame to imgui to render as texture
@@ -724,6 +483,75 @@ namespace png {
 		glBindVertexArray(0);
 	}
 
+	void renderingSystemType::populateMatchingEntities() {
+		//System gets each entity's data based on matching signature
+		entityCount = 0;
+		matchingEntities.clear();
+		size_t maxEntity = componentFactory.getMaxEntity();
+		for (std::size_t i{}; i < maxEntity; ++i) {
+			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+				entityCount++;
+				matchingEntities.push_back(i);
+			}
+			if (entityCount == componentFactory.getEntityCount()) {
+				break;
+			}
+		}
+	}
+
+
+
+	
+
+
+	void editorRenderingSystemType::init() {
+		renderingSystemType::init();
+		setupColorPickingFrameBuffer();
+		renderingSystemType:: createDebuggingLinesMesh();
+		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
+
+		// Register onKeyPress as a listener for KeyEvent
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
+
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), [this](const InputEvents::Event& event) {
+			if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseButtonEvent*>(&event)) {
+				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT) {
+					double xpos{}, ypos{};
+					InputHandler::getScenePosition(xpos, ypos);
+					entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);
+					if (mouseEvent->action == InputEvents::Action::PRESS) {
+
+						InputHandler::isEntityDragging = clickedID == engineType::getSelectedEntity() ? true : false;
+					}
+					else if (mouseEvent->action == InputEvents::Action::RELEASE) {
+						//Set new entity 
+						if(componentFactory.entityIsValid(clickedID))
+						engineType::setSelectedEntity(clickedID);
+						InputHandler::isEntityDragging = false;
+					}
+				}
+
+			}
+		});
+		//InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onLMouseReleaseSelectingEntity);
+
+	}
+
+	void editorRenderingSystemType::update() {
+		populateMatchingEntities();
+		editorRenderingSystemType::renderColorPicker();
+		renderingSystemType::render();
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+	}
+
+	//void editorRenderingSystemType::render() {
+	//	renderingSystemType::render();
+	//}
+
+	void editorRenderingSystemType::terminate() {
+		renderingSystemType::terminate();
+	}
 
 	void renderingSystemType::displayFrameBuffer(GLuint framebufferTexture) {
 		// Bind the default framebuffer
@@ -769,13 +597,13 @@ namespace png {
 		}
 	}
 
-	void renderingSystemType::encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b) {
+	void editorRenderingSystemType::encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b) {
 		r = ((entityID & 0x000000FF) >> 0) / 255.f;
 		g = ((entityID & 0x0000FF00) >> 8) / 255.f;
 		b = ((entityID & 0x00FF0000) >> 16) / 255.f;
 	}
 
-	entityType renderingSystemType::decodeColorToEntityID(float r, float g, float b) {
+	entityType editorRenderingSystemType::decodeColorToEntityID(float r, float g, float b) {
 		return static_cast<entityType>(
 			(static_cast<unsigned int>(r) << 0) |  // Red is the least significant byte
 			(static_cast<unsigned int>(g) << 8) |  // Green is the middle byte
@@ -783,7 +611,7 @@ namespace png {
 			);
 	}
 
-	entityType renderingSystemType::getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture) {
+	entityType editorRenderingSystemType::getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture) {
 		GLubyte pixelData[3] = { 0, 0, 0 };
 
 		// Bind the picking texture for reading
@@ -791,7 +619,7 @@ namespace png {
 		//std::cout << "Color: " << pixelData[0] << ", " << pixelData[1] << ", " << pixelData[2] << "\n";
 
 		// Read the pixel data under the mouse cursor
-		glReadPixels(mouseX,screenHeight - mouseY - 1, 1, 1, GL_RGB, GL_UNSIGNED_BYTE, pixelData);
+		glReadPixels(mouseX, screenHeight - mouseY - 1, 1, 1, GL_RGB, GL_UNSIGNED_BYTE, pixelData);
 		GLenum err = glGetError();
 		while (((err = glGetError())) != GL_NO_ERROR) {
 			pngDebug::output("OpenGL error reading color");
@@ -805,7 +633,7 @@ namespace png {
 
 	void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
 	{
-		
+
 		////Assumes you have a shader active and a color uniform set up in the shader
 		//shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
 		//glUseProgram(bgShader);
@@ -855,26 +683,220 @@ namespace png {
 		//glBindTexture(GL_TEXTURE_2D, 0);
 	}
 
+	/*
+	* Base quad geometry that most (if not all) sprites will use.
+	*
+	*/
+	void renderingSystemType::setupQuadGeometry() {
 
-	void editorRenderingSystemType::init() {
-		renderingSystemType::init();
-		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
+		float quadVertices[] = {
+			// positions   // texCoords
+			-1.0f,  1.0f,  0.0f, 1.0f,   // top-left
+			-1.0f, -1.0f,  0.0f, 0.0f,   // bottom-left
+			 1.0f, -1.0f,  1.0f, 0.0f,   // bottom-right
+			 1.0f,  1.0f,  1.0f, 1.0f    // top-right
+		};
+
+		unsigned int quadIndices[] = {
+			0, 1, 2,
+			2, 3, 0
+		};
+
+		GLuint EBO;
+		glGenVertexArrays(1, &baseQuadVAO);
+		glGenBuffers(1, &baseQuadVBO);
+		glGenBuffers(1, &EBO);
+		// bind VAO
+		glBindVertexArray(baseQuadVAO);
+
+		//bind VBO
+		glBindBuffer(GL_ARRAY_BUFFER, baseQuadVBO);
+		glBufferData(GL_ARRAY_BUFFER, sizeof(quadVertices), quadVertices, GL_STATIC_DRAW);
+
+		//bind EBO
+		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+		glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(quadIndices), quadIndices, GL_STATIC_DRAW);
+
+		// Set the vertex attribute pointers
+		glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)0);
+		glEnableVertexAttribArray(0);
+
+		glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)(2 * sizeof(float)));
+		glEnableVertexAttribArray(1);
+
+		glBindVertexArray(0);
+	}
+
+	void renderingSystemType::createSquareMesh() {
+
+		// Define vertex position and color attributes
+		std::array<glm::vec2, 4>pos{
+			glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
+			glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
+		};
+
+		std::array<glm::vec2, 4> clr = {
+			glm::vec2(0.0f, 1.0f), glm::vec2(0.0f, 0.0f),
+			glm::vec2(1.0f, 0.0f), glm::vec2(1.0f, 1.0f)
+		};
+
+		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
+
+		squareMesh.idxCount = 6;
+
+		glCreateBuffers(1, &squareMesh.vbo);
+		glNamedBufferStorage(squareMesh.vbo, (sizeof(glm::vec2) * pos.size()) + (sizeof(glm::vec2) * clr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
+
+
+		glNamedBufferSubData(squareMesh.vbo, 0, pos.size() * sizeof(glm::vec2), pos.data());
+		glNamedBufferSubData(squareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec2) * clr.size(), clr.data());
+
+
+		// encapsulate information about contents of VBO and VBO handle
+		// to another object called VAO
+		glCreateVertexArrays(1, &squareMesh.vao);
+
+		// for vertex position array, we use vertex attribute index 8
+		// and vertex buffer binding point 3
+		glEnableVertexArrayAttrib(squareMesh.vao, 8);
+		glVertexArrayVertexBuffer(squareMesh.vao, 3, squareMesh.vbo, 0, sizeof(glm::vec2));
+
+		glVertexArrayAttribFormat(squareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(squareMesh.vao, 8, 3);
+
+		// for vertex color array, we use vertex attribute index 9
+		// and vertex buffer binding point 4
+		glEnableVertexArrayAttrib(squareMesh.vao, 9);
+		glVertexArrayVertexBuffer(squareMesh.vao, 4, squareMesh.vbo, sizeof(glm::vec2) * pos.size(), sizeof(glm::vec2));
+		glVertexArrayAttribFormat(squareMesh.vao, 9, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(squareMesh.vao, 9, 4);
+
+		glCreateBuffers(1, &squareMesh.ebo);
+		glNamedBufferStorage(squareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
+
+		glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);
+		glBindVertexArray(0);
+
 
 	}
 
-	void editorRenderingSystemType::update() {
-		renderingSystemType::update();
+	//Main frame buffer that all game-related rendering will target
+	void renderingSystemType::setupFrameBuffer() {
+
+		glGenFramebuffers(1, &frameBuffer);
+
+		// Makes any opengl calls automatically redirect to the frame buffer
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
+
+		// Create a texture to attach to the framebuffer
+		glGenTextures(1, &frameBufferTexture);
+		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
+
+		GLint w = GLHelper::width, h = GLHelper::height;
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+		/*glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);*/
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+		// Attach the texture to the framebuffer
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
+
+		// Passes the texture ID to the engine for imgui display
+
+		// Check for completeness
+		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+			pngDebug::output("OpenGL frame buffer failed");
+		}
+		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
 
-	void editorRenderingSystemType::render() {
-		renderingSystemType::render();
+	void editorRenderingSystemType::setupColorPickingFrameBuffer() {
+		glGenFramebuffers(1, &colorPickingFrameBuffer);
+
+		// Bind the color picking framebuffer
+		glBindFramebuffer(GL_FRAMEBUFFER, colorPickingFrameBuffer);
+
+		// Create texture for storing object IDs as colors
+		glGenTextures(1, &colorPickingFrameBufferTexture);
+		glBindTexture(GL_TEXTURE_2D, colorPickingFrameBufferTexture);
+
+		GLint w = GLHelper::width, h = GLHelper::height;
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+		// Attach the texture to the framebuffer
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorPickingFrameBufferTexture, 0);
+
+
+
+		// Create a renderbuffer for depth and stencil testing
+		/*GLuint renderBuffer;
+		glGenRenderbuffers(1, &renderBuffer);
+		glBindRenderbuffer(GL_RENDERBUFFER, renderBuffer);
+		glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, w, h);
+		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, renderBuffer);*/
+
+		// Check for completeness
+		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+			pngDebug::output("OpenGL color picking framebuffer failed");
+		}
+
+		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
 
-	void editorRenderingSystemType::terminate() {
-		renderingSystemType::terminate();
+	void renderingSystemType::createDebuggingLinesMesh() {
+		// Define vertex position and color attributes
+
+		std::array<glm::vec2, 4>debugOuterPos{
+			//glm::vec2(-1.0f, 1.0f), glm::vec2(-0.5f, -1.0f),
+			//glm::vec2(1.0f, -1.0f), glm::vec2(1.0f,1.0f)
+			glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
+			glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
+		};
+		std::array<glm::vec3, 4> debugClr = {
+			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f),
+			glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f, 0.f, 0.f)
+		};
+		constexpr unsigned short idx[6]{ 0, 1, 2, 2, 3, 0 };
+
+		debugSquareMesh.idxCount = 6;
+
+		/*glCreateBuffers(1, &debugSquareMesh.vbo);
+		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugInnerPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);*/
+
+		glCreateBuffers(1, &debugSquareMesh.vbo);
+		glNamedBufferStorage(debugSquareMesh.vbo, (sizeof(glm::vec2) * debugOuterPos.size()) + (sizeof(glm::vec3) * debugClr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
+
+		glNamedBufferSubData(debugSquareMesh.vbo, 0, debugOuterPos.size() * sizeof(glm::vec2), debugOuterPos.data());
+		glNamedBufferSubData(debugSquareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec3) * debugClr.size(), debugClr.data());
+
+
+		// encapsulate information about contents of VBO and VBO handle
+		// to another object called VAO
+		glCreateVertexArrays(1, &debugSquareMesh.vao);
+
+		// for vertex position array, we use vertex attribute index 8
+		// and vertex buffer binding point 3
+		glEnableVertexArrayAttrib(debugSquareMesh.vao, 8);
+		glVertexArrayVertexBuffer(debugSquareMesh.vao, 3, debugSquareMesh.vbo, 0, sizeof(glm::vec2));
+
+		glVertexArrayAttribFormat(debugSquareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(debugSquareMesh.vao, 8, 3);
+		// for vertex color array, we use vertex attribute index 9
+		// and vertex buffer binding point 4
+		glEnableVertexArrayAttrib(debugSquareMesh.vao, 9);
+		glVertexArrayVertexBuffer(debugSquareMesh.vao, 4, debugSquareMesh.vbo, sizeof(glm::vec2) * debugOuterPos.size(), sizeof(glm::vec3));
+		glVertexArrayAttribFormat(debugSquareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
+
+		glCreateBuffers(1, &debugSquareMesh.ebo);
+		glNamedBufferStorage(debugSquareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
+
+		glVertexArrayElementBuffer(debugSquareMesh.vao, debugSquareMesh.ebo);
+		glBindVertexArray(0);
+
 	}
-
-
 
 	void renderingSystemType::spawn2500Entities() {
 		static bool entitiesSpawned = false;

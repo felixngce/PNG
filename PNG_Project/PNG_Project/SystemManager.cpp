@@ -1,4 +1,5 @@
 #include "SystemManager.h"
+#include "InputLogic.h"
 #include <chrono>
 
 #include "Audio.h"
@@ -10,9 +11,11 @@ namespace png {
 		logicSystem{factoryRf}{
 		#ifdef ENABLE_EDITOR
 			renderingSystem = std::make_unique<editorRenderingSystemType>(factoryRf, assetsManagerRf);
+			inputLogicSystem = std::make_unique<editorInputLogicSystemType>(factoryRf);
 			std::cout << "Editor Mode" << std::endl;
 		#else
 			renderingSystem = std::make_unique<renderingSystemType>(factoryRf, assetsManagerRf);
+			inputLogicSystem = std::make_unique<inputLogicSystemType>(factoryRf);
 			std::cout << "Game Runtime Mode" << std::endl;
 		#endif
 	}
@@ -27,6 +30,7 @@ namespace png {
 	}
 	void systemManagerType::init() {
 		//physicsSystem.init();
+		inputLogicSystem->init();
 		logicSystem.init();
 		//animationSystem.init();
 		renderingSystem->init();
@@ -38,15 +42,18 @@ namespace png {
 	void systemManagerType::update() {
 		//physicsSystem.update();
 		//animationSystem.update();
+		double inputLogicTime = measureTime([this]() {inputLogicSystem->update(); });
 		double logicTime = measureTime([this]() {logicSystem.update(); });
 		double renderingTime = measureTime([this]() {renderingSystem->update(); });
 		double transformationTime = measureTime([this]() {transformationSystem.update(); });
 		double audioTime = measureTime([this]() {audioEngine::update(); });
 
 
+		std::string str = "Editor Input Logic System time/frame: ";
+		str += std::to_string(inputLogicTime);
+		pngDebug::output(str, 255, 255, 255);
 
-
-		std::string str = "Logic System time/frame: ";
+		str = "Logic System time/frame: ";
 		str += std::to_string(logicTime);
 		pngDebug::output(str, 255, 255, 255);
 
@@ -77,6 +84,7 @@ namespace png {
 		renderingSystem->terminate();
 		//animtationSystem.terminate();
 		logicSystem.terminate();
+		inputLogicSystem->terminate();
 		//physicsSystem.terminate();
 
 		
