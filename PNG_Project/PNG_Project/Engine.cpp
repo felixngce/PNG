@@ -34,6 +34,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
+
 #include "fmod.hpp"
 #include "fmod_studio.hpp"
 #include "fmod_errors.h"
@@ -62,6 +63,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 namespace png {
+
+
 
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
@@ -93,6 +96,13 @@ namespace png {
 		///* Create object for math vector3d testing */
 		//Vector3DType vector3d;
 		//VectorTests += vector3d.vector3dTestCases();
+		#ifdef ENABLE_EDITOR
+				engineMode = kStop;
+				std::cout << "Editor Mode" << std::endl;
+		#else
+				engineMode = kPlay;
+				std::cout << "Game Runtime Mode" << std::endl;
+		#endif
 
 		/****Engine component Init****/
 		window->init();

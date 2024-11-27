@@ -124,7 +124,6 @@ namespace png {
 		
 		GLint w = GLHelper::width, h = GLHelper::height;
 		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
-		projection = glm::ortho(-aspectRatio, aspectRatio, -1.0f, 1.0f, -1.0f, 1.0f); // Meant for UI rendering
 
 		shaderType InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite");
 
@@ -270,7 +269,6 @@ namespace png {
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
 
 		// Passes the texture ID to the engine for imgui display
-		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
 		// Check for completeness
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
@@ -447,7 +445,6 @@ namespace png {
 
 		// Sends game frame to imgui to render as texture
 
-		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 		//engineType::setTextureID(colorPickingFrameBufferTexture);
 		
 		
@@ -811,19 +808,25 @@ namespace png {
 		//glBindTexture(GL_TEXTURE_2D, 0);
 	}
 
-	
 
-
-	
-	void renderingSystemType::setupShader() {
-
-		
-
-		// Buffer size for colored square is set to 2550 instances
-		// maxInstance is a uniform var to tell the shader how many instances to process
-
+	void editorRenderingSystemType::init() {
+		renderingSystemType::init();
+		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
 	}
+
+	void editorRenderingSystemType::update() {
+		renderingSystemType::update();
+	}
+
+	void editorRenderingSystemType::render() {
+		renderingSystemType::render();
+	}
+
+	void editorRenderingSystemType::terminate() {
+		renderingSystemType::terminate();
+	}
+
 
 
 	void renderingSystemType::spawn2500Entities() {

@@ -50,6 +50,12 @@ namespace png {
 		kOk
 	};
 
+	enum engineModeType {
+		kPlay,
+		kPause,
+		kStop
+	};
+
 	class engineType
 	{
 
@@ -63,6 +69,10 @@ namespace png {
 		void quit();
 
 		bool engineRunning();
+
+
+		engineModeType getEngineMode() { return engineMode; } 
+		void setEngineMode(engineModeType mode) { engineMode = mode;}
 
 		//TODO: Put in imgui layer
 		static entityType getSelectedEntity() { return selectedEntity; }
@@ -87,6 +97,7 @@ namespace png {
 		bool running{};
 		static Camera camera;
 		static entityType selectedEntity;
+		engineModeType engineMode{};
 		///////////////
 		physicsSystem phySystemInstance;//Why is this here???
 		GLHelper* window;

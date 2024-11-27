@@ -52,17 +52,17 @@ namespace png {
 
 		};
 
-		void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
-
 		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf }
 			, colShader{}, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, texShader{}, projection{}, frameBuffer{}, frameBufferTexture{} {}
-		void init() override;
-		void update() override;
-		void terminate() override;
+		virtual void init() override;
+		virtual void update() override;
+		virtual void render();
+		virtual void terminate() override;
 
+	protected:
+		void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
-		void setupShader();
 		void setupQuadGeometry();
 		void setupFrameBuffer();
 
@@ -72,14 +72,12 @@ namespace png {
 		entityType getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture);
 
 		void toRenderBackground(bool toRender) { renderBackground = toRender; }
-		void render();
 		void renderColorPicker();
 		void spawn2500Entities();
 
 		void cleanup();
 	private:
-		GLuint frameBuffer;
-		GLuint frameBufferTexture;
+
 
 		GLuint colorPickingFrameBuffer;
 		GLuint colorPickingFrameBufferTexture;
@@ -103,9 +101,31 @@ namespace png {
 
 		bool renderBackground = false;
 	protected:
+		GLuint frameBuffer;
+		GLuint frameBufferTexture;
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
 	};
 
+	class editorRenderingSystemType : public renderingSystemType {
+	public:
+		editorRenderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf):
+		renderingSystemType(factoryRf, assetsManagerRf) {}
+		void init() override;
+		void update() override;
+		void render() override;
+		void terminate() override;
+	private:
+		void renderColorPicker();
+		void createDebuggingLinesMesh();
+		void setupColorPickingFrameBuffer();
+		void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);
+		entityType decodeColorToEntityID(float r, float g, float b);
+		entityType getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture);
 
-}
+
+	};
+
+
+
+}  // namespace png

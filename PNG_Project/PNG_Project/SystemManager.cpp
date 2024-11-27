@@ -5,10 +5,17 @@
 using Clock = std::chrono::high_resolution_clock;
 using TimePoint = std::chrono::time_point<Clock>;
 namespace png {
-	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : 
-		renderingSystem{ factoryRf, assetsManagerRf }, 
+	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : 	 
 		transformationSystem{factoryRf, assetsManagerRf}, 
-		logicSystem{factoryRf}{}
+		logicSystem{factoryRf}{
+		#ifdef ENABLE_EDITOR
+			renderingSystem = std::make_unique<editorRenderingSystemType>(factoryRf, assetsManagerRf);
+			std::cout << "Editor Mode" << std::endl;
+		#else
+			renderingSystem = std::make_unique<renderingSystemType>(factoryRf, assetsManagerRf);
+			std::cout << "Game Runtime Mode" << std::endl;
+		#endif
+	}
 
 	double measureTime(std::function<void()> systemFunction) {
 		
@@ -22,7 +29,7 @@ namespace png {
 		//physicsSystem.init();
 		logicSystem.init();
 		//animationSystem.init();
-		renderingSystem.init();
+		renderingSystem->init();
 		transformationSystem.init();
 		// audio init
 		audioEngine::init();
@@ -32,7 +39,7 @@ namespace png {
 		//physicsSystem.update();
 		//animationSystem.update();
 		double logicTime = measureTime([this]() {logicSystem.update(); });
-		double renderingTime = measureTime([this]() {renderingSystem.update(); });
+		double renderingTime = measureTime([this]() {renderingSystem->update(); });
 		double transformationTime = measureTime([this]() {transformationSystem.update(); });
 		double audioTime = measureTime([this]() {audioEngine::update(); });
 		std::string str = "Logic System time/frame: ";
@@ -63,7 +70,7 @@ namespace png {
 	void systemManagerType::terminate() {
 		audioEngine::terminate();
 		transformationSystem.terminate();
-		renderingSystem.terminate();
+		renderingSystem->terminate();
 		//animtationSystem.terminate();
 		logicSystem.terminate();
 		//physicsSystem.terminate();
@@ -76,7 +83,7 @@ namespace png {
 		switch (systemID)
 		{
 		case systemIDType::renderingSysID:
-			return renderingSystem.getSignature();
+			return renderingSystem->getSignature();
 		case systemIDType::transformationSysID:
 			return transformationSystem.getSignature();
 		case systemIDType::physicsSysID:

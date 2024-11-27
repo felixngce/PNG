@@ -18,7 +18,8 @@ namespace png {
 
 
 	private:
-		renderingSystemType renderingSystem;
+		//renderingSystemType renderingSystem;
+		std::unique_ptr<renderingSystemType> renderingSystem;
 		transformationSystemType transformationSystem;
 		logicSystemType logicSystem;
 	};
