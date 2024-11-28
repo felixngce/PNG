@@ -61,6 +61,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 
+
 namespace png {
 
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
@@ -189,6 +190,16 @@ namespace png {
 			InputHandler::mouseDragOffset = { 0.0, 0.0 };
 			InputHandler::mousePrevPos = ImVec2(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
 		}
+
+		// window minimize
+		//void WindowFocusCallback(GLFWwindow * window, int focused, const InputEvents::Event & event);
+		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), WindowFocusCallback);
+		void HandleInput(GLFWwindow* window);
+
+		//std::cout << "engine line 197" << std::endl;
+		
+
+
 		// Get the current mouse position
 		//double mousePosx;
 		//double mousePosy;
@@ -270,6 +281,7 @@ namespace png {
 		for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i) {
 			prefabArr.emplace_back(i);
 		}
+
 
 		//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
 		positionComponentType selectedPos{};

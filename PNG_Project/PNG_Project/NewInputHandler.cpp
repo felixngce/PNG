@@ -27,6 +27,7 @@ prior written consent of [Your Organization or Institute] is prohibited.
 #include <typeindex>             // Include for type indexing
 #include <iostream>              // Include for console output
 #include "engine.h"              // Include main engine header for core functionalities
+#include "Window.h"              // Include for window
 
 // Static member initialization for InputEvents dispatcher
 InputEvents::Dispatcher InputHandler::dispatcher;
@@ -441,6 +442,22 @@ void audioKeyPress(const InputEvents::Event& event) {
 }
 
 
+// testing window minimize function
 
-
-
+//void WindowFocusCallback(GLFWwindow* window, int focused, const InputEvents::Event& event) {
+//    std::cout << "WindowFocusCallBack fn is called" << std::endl;
+//    const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
+//    if (!focused || keyEvent.key == GLFW_KEY_5) {
+//        std::cout << "isnide is called" << std::endl;
+//        glfwIconifyWindow(window);
+//    }
+//}
+//void MinimizeWindow(GLFWwindow* window);
+void HandleInput(GLFWwindow* window) {
+    std::cout << "minimise function called" << std::endl;
+    if (glfwGetKey(window, GLFW_KEY_M) == GLFW_PRESS) {
+        //MinimizeWindow(window);
+        glfwIconifyWindow(window);
+        std::cout << "Window minimized!" << std::endl;
+    }
+}
