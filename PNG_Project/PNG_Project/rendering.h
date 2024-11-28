@@ -113,6 +113,7 @@ namespace png {
 		void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);
 		entityType decodeColorToEntityID(float r, float g, float b);
 		entityType getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture);
+		void drawSelectedEntityOutline(entityType entityID);
 
 
 	};

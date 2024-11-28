@@ -427,9 +427,7 @@ namespace png {
 					continue;
 				}
 				textureType spriteTex = assetsManager.getAsset<textureType>(textureData.textureName);
-				while (((err = glGetError())) != GL_NO_ERROR) {
-					pngDebug::output("OpenGL error when 2");
-				}
+
 				glm::mat4 glmXformData{};
 				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
 				glmXformData = glm::transpose(glmXformData);
@@ -541,6 +539,8 @@ namespace png {
 		populateMatchingEntities();
 		editorRenderingSystemType::renderColorPicker();
 		renderingSystemType::render();
+		drawSelectedEntityOutline(engineType::getSelectedEntity());
+
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
 	}
@@ -551,6 +551,41 @@ namespace png {
 
 	void editorRenderingSystemType::terminate() {
 		renderingSystemType::terminate();
+	}
+
+	void editorRenderingSystemType::drawSelectedEntityOutline(entityType entityID) {
+		if (componentFactory.entityIsValid(entityID) && componentFactory.entityIsActive(entityID)) {
+			xformObj objData;
+			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(entityID);
+			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(entityID);
+			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(entityID);
+			xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(entityID);
+			textureComponentType textureData = componentFactory.getComponentData<textureComponentType>(entityID);
+
+			textureType spriteTex = assetsManager.getAsset<textureType>(textureData.textureName);
+
+			glm::mat4 glmXformData{};
+			Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+			glmXformData = glm::transpose(glmXformData);
+
+			shaderType basicColored = assetsManager.getAsset<shaderType>("Basic_Colored");
+				GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");
+				GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
+				//Draw debug lines
+				glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+
+				glUseProgram(basicColored.id);  // Activate the shader program before rendering
+				glBindVertexArray(debugSquareMesh.vao);
+
+				glUniformMatrix4fv(modelColoredLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
+				glUniformMatrix4fv(projColoredLocation, 1, GL_FALSE, glm::value_ptr(vp));
+				glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+
+				glUseProgram(0);
+				//glBindVertexArray(squareMesh.vao);
+
+			
+		}
 	}
 
 	void renderingSystemType::displayFrameBuffer(GLuint framebufferTexture) {
