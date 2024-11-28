@@ -903,7 +903,7 @@ namespace png {
 		///////////////////////////////////////////////////////////////////////////////////
 		//!!!!!TO SERENE: PLEASE MOVE THE BUTTON BELOW TO SOMEWHERE SUITABLE, IDK HOW!!!!!
 
-		/*if (ImGui::Button("Play")) {
+		if (ImGui::Button("Play")) {
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
 				componentFactory.serializeAllEntity("./buffer.json");
 			}
@@ -923,7 +923,7 @@ namespace png {
 				}
 			}
 			componentFactory.deserializeAllEntity("./buffer.json");
-		}*/
+		}
 		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();
 		gui::begin("Debugging Window");
