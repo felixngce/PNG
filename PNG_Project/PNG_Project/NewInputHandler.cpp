@@ -51,6 +51,7 @@ double InputHandler::mouseDragReleasePosy{ 0 };
 ImVec2 InputHandler::mouseDragOffset{ 0,0 };
 ImVec2 InputHandler::mouseScreenPos{ 0,0 };
 ImVec2 InputHandler::mousePrevPos{ 0,0 };
+bool InputEvents::KeyEvent::isLastKeyPressed = false;
 
 
 /**
@@ -122,6 +123,13 @@ void onKeyPress(const InputEvents::Event& event) {
         default: keyChar = "Special Key"; break;
         }
     }
+    bool isPressed = InputEvents::KeyEvent::isKeyPressed(keyEvent.key);
+    bool isReleased = InputEvents::KeyEvent::isKeyReleased(keyEvent.key);
+    bool isRepeated = InputEvents::KeyEvent::isKeyRepeated(keyEvent.key);
+
+    std::cout << keyChar << " key is pressed: " << isPressed << '\n'
+              << keyChar << " key is repeated: "<< isRepeated << '\n'
+              << keyChar << " key is released: " << isReleased << '\n';
 
     // Format the key output string
     keyOutput = "Key Event - Key: " + keyChar
@@ -131,6 +139,24 @@ void onKeyPress(const InputEvents::Event& event) {
 
     // Add key event output to debug
     debug.addOutput(keyOutput);
+}
+
+// Static functions for checking key states
+bool InputEvents::KeyEvent::isKeyPressed(int key) {
+    int state = glfwGetKey(glfwGetCurrentContext(), key);
+   /* if (glfwGetKey(glfwGetCurrentContext(), key) == GLFW_PRESS) {
+        InputEvents::KeyEvent::isLastKeyPressed = true;
+    }*/
+    return state == GLFW_PRESS;
+}
+bool InputEvents::KeyEvent::isKeyRepeated(int key) {
+    int state = glfwGetKey(glfwGetCurrentContext(), key);
+    return state == GLFW_REPEAT;
+}
+
+bool InputEvents::KeyEvent::isKeyReleased(int key) {
+    int state = glfwGetKey(glfwGetCurrentContext(), key);
+    return state == GLFW_RELEASE;
 }
 
 // Mouse button callback function
@@ -163,6 +189,11 @@ void onMouseButtonPress(const InputEvents::Event& event) {
     default: mouseButtonName = "Unknown Button"; break;
     }
 
+   bool isPressed = InputEvents::MouseButtonEvent::isMouseButtonPressed(mouseEvent.button);
+   bool isReleased = InputEvents::MouseButtonEvent::isMouseButtonReleased(mouseEvent.button);
+
+    std::cout << mouseButtonName << " key is pressed: " << isPressed << '\n' 
+              << mouseButtonName << " key is released: " << isReleased<< '\n';
     // Format the mouse output string
     mouseOutput = "Mouse Button Event - Button: " + mouseButtonName
         + ", Action: "
@@ -171,6 +202,18 @@ void onMouseButtonPress(const InputEvents::Event& event) {
 
     // Add mouse event output to debug
     debug.addOutput(mouseOutput);
+}
+
+bool InputEvents::MouseButtonEvent::isMouseButtonPressed(int button) {
+    // Get the state of the specified mouse button
+    int state = glfwGetMouseButton(glfwGetCurrentContext(), button);
+    return state == GLFW_PRESS;
+}
+
+bool InputEvents::MouseButtonEvent::isMouseButtonReleased(int button) {
+     // Get the state of the specified mouse button
+     int state = glfwGetMouseButton(glfwGetCurrentContext(), button);
+     return state == GLFW_RELEASE;
 }
 
 
