@@ -127,5 +127,7 @@ namespace png {
         std::stringstream buffer;
         buffer << file.rdbuf();
         shader = buffer.str();
+        return true;
+
     }
 }
