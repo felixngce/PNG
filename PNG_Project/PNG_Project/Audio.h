@@ -110,7 +110,6 @@ namespace png {
 		static FMOD_VECTOR vectorToFmod(const vector3& vPosition);
 
 		static bool audioSound;
-
 	private:
 		//FMOD::System* pSystem;
 

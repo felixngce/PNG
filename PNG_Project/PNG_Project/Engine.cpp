@@ -673,7 +673,7 @@ namespace png {
 			currItemIndex = -1;
 		}
 		if (ImGui::Button("Deserialize Game Object (Load)")) {
-			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
+			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kSceneEvent, []() {}));
 
 		}
 
@@ -895,7 +895,36 @@ namespace png {
 			ImGui::EndCombo();
 		}
 
-		//componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
+			//componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, xBoxData);
+		gui::end();
+
+		
+		gui::begin("File Space");
+		///////////////////////////////////////////////////////////////////////////////////
+		//!!!!!TO SERENE: PLEASE MOVE THE BUTTON BELOW TO SOMEWHERE SUITABLE, IDK HOW!!!!!
+
+		/*if (ImGui::Button("Play")) {
+			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
+				componentFactory.serializeAllEntity("./buffer.json");
+			}
+			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
+		}
+		ImGui::SameLine();
+		if (ImGui::Button("Pause")) currentContext.getSceneContext().setState(testSceneStateType::kPause);
+		ImGui::SameLine();
+		if (ImGui::Button("Stop")) {
+			currentContext.getSceneContext().setState(testSceneStateType::kStop);
+			for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
+				if (componentFactory.getEntityCount() == 0) {
+					break;
+				}
+				if (componentFactory.entityIsActive(i)) {
+					componentFactory.removeEntity(i);
+				}
+			}
+			componentFactory.deserializeAllEntity("./buffer.json");
+		}*/
+		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();
 		gui::begin("Debugging Window");
 		ImGui::BeginChild("scrolling");

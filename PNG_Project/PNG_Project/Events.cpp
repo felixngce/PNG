@@ -1,6 +1,7 @@
 #include "Events.h"
 
 #include "Factory.h"
+#include "SceneManager.h"
 
 namespace png {
 	void eventManagerType::queueEvent(baseEventType event) {
@@ -11,6 +12,9 @@ namespace png {
 		while (!eventQueue.empty()) {
 			if (eventQueue.front().getCategory() | eventCategoryType::kFactoryEvent) {
 				factory.processEvent(eventQueue.front());
+			}
+			if (eventQueue.front().getCategory() | eventCategoryType::kSceneEvent) {
+				sceneManager.processEvent(eventQueue.front());
 			}
 			eventQueue.pop();
 		}

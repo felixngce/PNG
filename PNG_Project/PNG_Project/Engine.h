@@ -38,6 +38,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "SystemManager.h"
 #include "GuiFile.h"
 #include "CurrentContext.h"
+#include "SceneManager.h"
 
 
 
@@ -55,8 +56,8 @@ namespace png {
 
 	public:
 		
-		engineType() : running{}, window{}, componentFactory{}, systemManager{ componentFactory, assetsManager }, eventManager{ componentFactory },
-			phySystemInstance{ componentFactory } {}
+		engineType() : running{}, window{}, componentFactory{}, systemManager{ componentFactory, assetsManager }, eventManager{ componentFactory, sceneManager },
+			phySystemInstance{ componentFactory }, sceneManager {componentFactory} {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -80,6 +81,7 @@ namespace png {
 		//HUDSystem levelEditor;
 		assetsManagerType assetsManager;
 		systemManagerType systemManager;
+		sceneManagerType sceneManager;
 		eventManagerType eventManager;
 		currentContextType& currentContext = currentContextType::getInstance();
 	};

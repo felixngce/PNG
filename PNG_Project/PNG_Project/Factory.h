@@ -197,8 +197,10 @@ namespace png {
 		/*
 		\brief
 			Save all current entity into scene json file. Serializing scene will disable all active entity
+		\param fileName
+			std::string, fileName of the json to be saved
 		*/
-		void serializeAllEntity();
+		void serializeAllEntity(std::string);
 		/*
 		\brief
 			Load the scene and enable all the entity in the scene

@@ -38,11 +38,9 @@ namespace png {
 
 		loadPrefab();
 
-		if (sceneName.empty()) {
+		/*if (sceneName.empty()) {
 			sceneName = "./scene_01.json";
-		}
-
-		deserializeAllEntity(sceneName);
+		}*/
 
 		return;
 	}
@@ -82,7 +80,7 @@ namespace png {
 		}
 		{
 		case eventType::kSerializeScene:
-			serializeAllEntity();
+			serializeAllEntity("./scene_01.json");
 			for (std::size_t i{}; i < entityManager.getMaxEntity(); i++) {
 				if (entityManager.getEntityCount() == 0) {
 					break;
@@ -183,7 +181,7 @@ namespace png {
 	
 	}
 
-	void factoryType::serializeAllEntity() {
+	void factoryType::serializeAllEntity(std::string fileName) {
 		std::size_t sceneEntityCount{};
 		
 		rapidjson::Document document;
@@ -209,11 +207,12 @@ namespace png {
 		entityCountVal.SetUint64(sceneEntityCount);
 		document.AddMember("entities list", entitiesArray, allocator);
 
-		if (sceneName.empty()) {
-			sceneName = "./scene_01.json";
-		}
-		
-		fileManagerType::getInstance().writeJSON(sceneName, document);
+		//if (sceneName.empty()) {
+		//	sceneName = "./scene_01.json";
+		//}
+		//
+		//fileManagerType::getInstance().writeJSON(sceneName, document);
+		fileManagerType::getInstance().writeJSON(fileName, document);
 	}
 
 	void factoryType::deserializeAllEntity(std::string filename) {
