@@ -4,17 +4,11 @@
     <ClCompile Include="Component.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
-    <ClCompile Include="Engine.cpp">
-      <Filter>Engine</Filter>
-    </ClCompile>
     <ClCompile Include="Entity.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
     <ClCompile Include="Factory.cpp">
       <Filter>Engine</Filter>
-    </ClCompile>
-    <ClCompile Include="Debug.cpp">
-      <Filter>Debug</Filter>
     </ClCompile>
     <ClCompile Include="Physics.cpp">
       <Filter>Physics</Filter>
@@ -58,8 +52,6 @@
     <ClCompile Include="Matrix3x3.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
-    <ClCompile Include="Matrix4x4.cpp" />
-    <ClCompile Include="Rendering.cpp" />
     <ClCompile Include="Events.cpp" />
     <ClCompile Include="System.cpp" />
     <ClCompile Include="SystemManager.cpp" />
@@ -67,7 +59,6 @@
     <ClCompile Include="NewInputHandler.cpp" />
     <ClCompile Include="Font.cpp" />
     <ClCompile Include="Audio.cpp" />
-    <ClCompile Include="RenderBatch.cpp" />
     <ClCompile Include="GuiFile.cpp">
       <Filter>Imgui</Filter>
     </ClCompile>
@@ -75,6 +66,26 @@
     <ClCompile Include="ScriptConnector.cpp" />
     <ClCompile Include="Logic.cpp" />
     <ClCompile Include="CurrentContext.cpp" />
+    <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="Rendering.cpp">
+      <Filter>Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="Shader.cpp">
+      <Filter>Shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="Matrix4x4.cpp">
+      <Filter>Maths</Filter>
+    </ClCompile>
+    <ClCompile Include="RenderBatch.cpp">
+      <Filter>Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Debug.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="InputLogic.cpp" />
     <ClCompile Include="SceneManager.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -135,7 +146,6 @@
     <ClInclude Include="Serialization.h">
       <Filter>File</Filter>
     </ClInclude>
-    <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="GuiFile.h">
       <Filter>Imgui</Filter>
     </ClInclude>
@@ -156,7 +166,6 @@
     <ClCompile Include="Matrix3x3.cpp" />
     <ClCompile Include="Window.cpp" />
     <ClCompile Include="HUDSystem.cpp" />
-    <ClCompile Include="Shader.cpp" />
     <ClCompile Include="..\Extern\glad\src\glad.c" />
     <ClCompile Include="ImGui\backends\imgui_impl_opengl3.cpp" />
     <ClCompile Include="Assets.cpp">
@@ -169,20 +178,39 @@
     <ClInclude Include="Vector3D.h">
       <Filter>Maths</Filter>
     </ClInclude>
-    <ClInclude Include="Matrix4x4.h" />
-    <ClInclude Include="stb_image.h" />
-    <ClInclude Include="Rendering.h" />
     <ClInclude Include="System.h" />
     <ClInclude Include="SystemManager.h" />
     <ClInclude Include="Transformation.h" />
     <ClInclude Include="NewInputHandler.h" />
     <ClInclude Include="Font.h" />
-    <ClInclude Include="RenderBatch.h" />
     <ClInclude Include="Audio.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="Rendering.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader.h">
+      <Filter>Shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="Matrix3x3.h">
+      <Filter>Maths</Filter>
+    </ClInclude>
+    <ClInclude Include="GraphicsInclude.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="Matrix4x4.h">
+      <Filter>Maths</Filter>
+    </ClInclude>
+    <ClInclude Include="stb_image.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderBatch.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
     <ClInclude Include="ScriptEngine.h" />
     <ClInclude Include="ScriptConnector.h" />
     <ClInclude Include="Logic.h" />
     <ClInclude Include="CurrentContext.h" />
+    <ClInclude Include="InputLogic.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="SceneManager.h" />
   </ItemGroup>
@@ -250,8 +278,6 @@
     <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="Window.h" />
     <ClInclude Include="HUDSystem.h" />
-    <ClInclude Include="Shader.h" />
-    <ClInclude Include="GraphicsInclude.h" />
     <ClInclude Include="ImGui\backends\imgui_impl_opengl3.h" />
     <ClInclude Include="ImGui\backends\imgui_impl_opengl3_loader.h" />
     <ClInclude Include="Assets.h">
@@ -286,18 +312,47 @@
     <Filter Include="Main">
       <UniqueIdentifier>{a0b8f4ff-be20-4fab-9a6f-280e14474222}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Shaders">
+      <UniqueIdentifier>{449614ee-c103-4a02-91c1-485a0e5f293c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\Extern\Assets\Shaders\Basic_Sprite.frag" />
-    <None Include="..\Extern\Assets\Shaders\Basic_Sprite.vert" />
-    <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag" />
-    <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert" />
-    <None Include="..\Extern\Assets\Shaders\Background.vert" />
-    <None Include="..\Extern\Assets\Shaders\Background.frag" />
-    <None Include="..\Extern\Assets\Shaders\BatchShader.frag" />
-    <None Include="..\Extern\Assets\Shaders\BatchShader.vert" />
-    <None Include="..\Extern\Assets\Shaders\Basic_Colored.frag" />
-    <None Include="..\Extern\Assets\Shaders\Basic_Colored.vert" />
+    <None Include="..\Extern\Assets\Shaders\Background.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Background.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Basic_Color_Picker.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Basic_Color_Picker.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Basic_Colored.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Basic_Colored.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\BatchShader.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\BatchShader.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert">
+      <Filter>Shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PNG_Project.rc" />

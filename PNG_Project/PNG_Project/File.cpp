@@ -128,6 +128,7 @@ namespace png {
         buffer << file.rdbuf();
         shader = buffer.str();
         return true;
+
     }
     
 }

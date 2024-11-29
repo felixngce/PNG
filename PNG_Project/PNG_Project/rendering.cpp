@@ -101,8 +101,9 @@ namespace png {
 
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
+
 		setupFrameBuffer();
-		createDebuggingLinesMesh();
+		
 
 		// I assume this is for the instancing buffer?
 		glCreateBuffers(1, &shaderDataBuffer);
@@ -122,8 +123,6 @@ namespace png {
 		
 		GLint w = GLHelper::width, h = GLHelper::height;
 		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
-		projection = glm::ortho(-aspectRatio, aspectRatio, -1.0f, 1.0f, -1.0f, 1.0f); // Passed into shader
-
 
 		shaderType InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite");
 
@@ -133,8 +132,8 @@ namespace png {
 		glUseProgram(InstShader.id);
 		glUniform1i(maxInstanceLocation, static_cast<GLint>(maxInstance));
 
-		// Register onKeyPress as a listener for KeyEvent
-		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
+
+
 
 		//glGenTextures(1, &textureArray);
 		//glBindTexture(GL_TEXTURE_2D_ARRAY, textureArray);
@@ -144,13 +143,584 @@ namespace png {
 		//int layers = texMap.size();																			//No. of textures in the texArray
 		//int mipLevels = static_cast<int>(std::floor(std::log2(std::max(texArrWidth, texArrHeight))) + 1);
 		//glTexStorage3D(GL_TEXTURE_2D_ARRAY, mipLevels, GL_RGBA8, texArrWidth, texArrHeight, layers);
+
+	}
+
+	
+
+	static bool testRendering = false;
+	std::vector<renderingSystemType::xformObj> shaderDataArr{}; // Whole data 
+	std::vector<std::size_t> matchingEntities{};
+
+
+	
+	void renderingSystemType::update() {
+
+		// Necessary to switch context from main window to frame buffer
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
+
+
+		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
+			spawn2500Entities();
+			//std::cout << "Now event is: " << std::to_string(InputHandler::spawning) << "\n";
+			InputHandler::spawning = false;
+			
+		}
+		else {
+			//std::cout << "Now event is: " << InputHandler::spawning << "\n";
+			InputHandler::spawning = false;
+
+		}
+
+		populateMatchingEntities();
+
+		//=================================================== INSTANCING LOGIC ===========================================================//
+		if (entityCount >= COUNT_TO_SWITCH_TO_INSTANCING) {
+			shaderDataArr.clear();
+			for (std::size_t i{}; i < matchingEntities.size(); ++i) {
+				size_t index = matchingEntities[i];
+				xformObj objData;
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
+				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
+				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
+				//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
+
+				//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
+
+				glm::mat4 glmXformData{};
+				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+				objData.transform = glm::transpose(glmXformData);
+
+				std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
+				positionData += ", " + std::to_string(posData.pos.y);
+				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
+				positionData += " Rotation: " + std::to_string(xformData.rotation);
+				pngDebug::output(positionData, true);
+
+				objData.color = glm::vec4(colorData.r, colorData.g, colorData.b, 1.0f);
+
+				//objData.textureID = texture.id;
+
+				shaderDataArr.push_back(objData);
+					
+			}
+		}		
+		if (entityCount > 0) {
+			// Update the buffer data for adding / removing entities
+			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
+		}
+		//=================================================== INSTANCING LOGIC ===========================================================//
+		render();
+		displayFrameBuffer(frameBufferTexture);
+
+		// Sends game frame to imgui to render as texture
+
+		//engineType::setTextureID(colorPickingFrameBufferTexture);
+		
+		
+		//================ BATCH RENDERING ================//
+		RenderBatch::BeginBatch(); 
+
+		//Character letterA = FontRenderer::CharMapList[0]['G'];
+
+
+		RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.9f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
+		//RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.7f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 28);
+
+
+		//RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);
+		//RenderBatch::DrawQuad(glm::vec2(0.5f, 0.5f), glm::vec2(0.5f, 0.5f), glm::vec4(1.f, 0.f, 1.f, 1.f), 1.f);
+
+		RenderBatch::EndBatch();
+		RenderBatch::Flush();
+		//================ BATCH RENDERING ================//
+
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+	}
+	//=================================================== OBJECT PICKING BUFFER SETTINGS ===========================================================//
+	void editorRenderingSystemType::renderColorPicker() {
+		GLenum err;
+		glDisable(GL_CULL_FACE);      // Disable face culling to ensure lines are visible
+		glEnable(GL_DEPTH_TEST);       // Enable depth testing if not already enabled
+		shaderType& colorPickerShader = assetsManager.getAsset<shaderType>("Basic_Color_Picker");
+
+
+		glBindFramebuffer(GL_FRAMEBUFFER, colorPickingFrameBuffer);
+
+
+		glClearColor(1.f, 1.f, 1.f, 0.5f);  // Set background color (RGBA)
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
+		glBindVertexArray(squareMesh.vao);
+		glUseProgram(colorPickerShader.id);  // Activate the shader program before rendering
+
+
+
+		// Set uniform locations once
+		GLint projUniformLocation = glGetUniformLocation(colorPickerShader.id, "projection");
+		GLint modelUniformLocation = glGetUniformLocation(colorPickerShader.id, "model");
+		GLint colorCPickerLocation = glGetUniformLocation(colorPickerShader.id, "objectColor");
+
+		
+		glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+
+		glUniformMatrix4fv(projUniformLocation, 1, GL_FALSE, glm::value_ptr(vp));
+
+		for (size_t i = 0; i < matchingEntities.size(); i++) {
+
+
+			size_t index = matchingEntities[i];
+			xformObj objData;
+			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
+			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
+			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
+			xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
+
+			glm::mat4 glmXformData{};
+			Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+			glmXformData = glm::transpose(glmXformData);
+			glUniformMatrix4fv(modelUniformLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
+
+			glm::vec3 objectColor{};
+			encodeEntityIDToColor(index, objectColor.r, objectColor.g, objectColor.b);
+
+
+			glUniform3fv(colorCPickerLocation, 1, glm::value_ptr(objectColor));
+
+			glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+			while (((err = glGetError())) != GL_NO_ERROR) {
+				pngDebug::output("OpenGL error when rendering 2");
+			}
+		}
+
+	//=================================================== COLOR PICKING LOGIC ===========================================================//
+		//entityType clickedID = decodeColorToEntityID(objectColor.r, objectColor.g, objectColor.b);
+
+		//if (InputHandler::isLMouseReleased) {
+		//	double xpos, ypos;
+		//	InputHandler::getScenePosition(xpos, ypos);
+		//	entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);
+		//	if (componentFactory.entityIsValid(clickedID)) {
+		//		engineType::setSelectedEntity(clickedID);
+		//	}
+		//	//std::cout << "Clicked ID: " << clickedID << std::endl;
+		//	InputHandler::isLMouseReleased = false;
+		//}
+		
+
+		glUseProgram(0);
+		glActiveTexture(GL_TEXTURE0);
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+	}
+	//=================================================== COLOR PICKING LOGIC ===========================================================//
+
+
+
+	//=================================================== OBJECT PICKING BUFFER SETTINGS ===========================================================//
+
+	
+	void renderingSystemType::render() {
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
+		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
+		//glClearColor(1.f, 1.f, 1.f, 1.f);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
+
+		//=================================================== BACKGROUND RENDERING ===========================================================//
+		// Render the background quad
+		textureType& texture = assetsManager.getAsset<textureType>("WorldMap");
+		glBindTextureUnit(1, texture.id); // whenever u load a texture, you slot the texture.id into a texture unit slot ( ranges from 0 - 31)
+		GLenum err;
+		
+		glBindVertexArray(baseQuadVAO);
+		if (currentContextType::getInstance().getEditorContext().hasBackground) {
+			shaderType bgShader = assetsManager.getAsset<shaderType>("Background");
+			CHECK_GL_ERROR(glUseProgram(bgShader.id));
+
+			// Bind the background texture
+			glActiveTexture(GL_TEXTURE0);
+			
+			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
+
+			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
+			glUniform1i(glGetUniformLocation(bgShader.id, "flipVertical"), false);
+			CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
+		}
+		//=================================================== BACKGROUND RENDERING ===========================================================//
+
+
+		//=================================================== INSTANCING RENDERING ===========================================================//
+		shaderType& InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite"); //For basic solo draw calls
+		glUseProgram(InstShader.id);  // Activate the shader program before rendering
+		// Update the maxInstance uniform every frame
+		GLint maxInstanceLocation = glGetUniformLocation(InstShader.id, "maxInstance");
+		GLint projLocation = glGetUniformLocation(InstShader.id, "projection");
+
+		glUniform1i(maxInstanceLocation, static_cast<GLint>(entityCount));
+		glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
+
+		//Draw squareMesh
+		glBindVertexArray(squareMesh.vao);
+		//Use instancing if entityCount is high enough
+		if (entityCount >= COUNT_TO_SWITCH_TO_INSTANCING) {
+			textureType instancingTex = assetsManager.getAsset<textureType>("Tile_Aries_Fill");
+			CHECK_GL_ERROR(glUseProgram(InstShader.id));
+
+			// Bind the background texture
+			glActiveTexture(GL_TEXTURE0);
+			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, instancingTex.id));
+
+			glUniform1i(glGetUniformLocation(InstShader.id, "instTex"), 0);
+			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLint>(entityCount));
+	
+			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind texture
+
+		}
+		//=================================================== INSTANCING RENDERING ===========================================================//
+
+		//=================================================== NON-INSTANCING RENDERING ===========================================================//
+		//Use standard glDrawElements if entityCount is low enough
+		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
+			
+			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
+			// Configure OpenGL states for line rendering
+
+			//glLineWidth(2.0f);            // Set a visible line width
+			glEnable(GL_BLEND);
+			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+			glDisable(GL_CULL_FACE);      // Disable face culling to ensure lines are visible
+			glEnable(GL_DEPTH_TEST);       // Enable depth testing if not already enabled
+			glUseProgram(basicShader.id);  // Activate the shader program before rendering
+
+			glBindVertexArray(squareMesh.vao);
+
+			// Set uniform locations once
+			GLint projLocation = glGetUniformLocation(basicShader.id, "projection");
+			GLint modelLocation = glGetUniformLocation(basicShader.id, "model");
+			GLint textureLocation = glGetUniformLocation(basicShader.id, "instTex");
+
+			glUniform1i(textureLocation, 0); // Texture unit 0
+
+
+			glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+
+			glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(vp));
+
+
+			shaderType& basicColored = assetsManager.getAsset<shaderType>("Basic_Colored"); //For debug solo draw calls
+
+
+			GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");
+			GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
+
+
+
+			for (size_t i = 0; i < matchingEntities.size(); i++) {
+
+				size_t index = matchingEntities[i];
+				xformObj objData;
+				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
+				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
+				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
+				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
+				textureComponentType textureData = componentFactory.getComponentData<textureComponentType>(index);
+				if (textureData.textureName == "") {
+					continue;
+				}
+				textureType spriteTex = assetsManager.getAsset<textureType>(textureData.textureName);
+
+				glm::mat4 glmXformData{};
+				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+				glmXformData = glm::transpose(glmXformData);
+				//std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
+				//positionData += ", " + std::to_string(posData.pos.y);
+				//positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
+				//positionData += " Rotation: " + std::to_string(xformData.rotation);
+				//pngDebug::output(positionData, true);
+
+				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
+
+				glActiveTexture(GL_TEXTURE0);
+				
+				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
+
+
+				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+				while (((err = glGetError())) != GL_NO_ERROR) {
+					pngDebug::output("OpenGL error when rendering TRIANGLES");
+				}
+		//=================================================== NON-INSTANCING RENDERING ===========================================================//
+
+				if (currentContextType::getInstance().getEditorContext().hasDebug) {
+					//Draw debug lines
+
+					glUseProgram(basicColored.id);  // Activate the shader program before rendering
+					glBindVertexArray(debugSquareMesh.vao);
+
+					glUniformMatrix4fv(modelColoredLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
+					glUniformMatrix4fv(projColoredLocation, 1, GL_FALSE, glm::value_ptr(vp));
+					glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+
+					glUseProgram(basicShader.id);
+					glBindVertexArray(squareMesh.vao);
+					
+				}	
+
+			}
+			while ((err = glGetError()) != GL_NO_ERROR) {
+				//std::cerr << "OpenGL error: " << err << std::endl;
+				pngDebug::output("OpenGL error when rendering");
+
+			}
+		//=================================================== DEBUG DRAWING ===========================================================//
+
+		}
+
+		// Sends game frame to imgui to render as texture
+
+		glUseProgram(0);
+		glBindVertexArray(0);
+	}
+
+	void renderingSystemType::populateMatchingEntities() {
+		//System gets each entity's data based on matching signature
+		entityCount = 0;
+		matchingEntities.clear();
+		size_t maxEntity = componentFactory.getMaxEntity();
+		for (std::size_t i{}; i < maxEntity; ++i) {
+			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+				entityCount++;
+				matchingEntities.push_back(i);
+			}
+			if (entityCount == componentFactory.getEntityCount()) {
+				break;
+			}
+		}
+	}
+
+
+
+	
+
+
+	void editorRenderingSystemType::init() {
+		renderingSystemType::init();
+		setupColorPickingFrameBuffer();
+		renderingSystemType:: createDebuggingLinesMesh();
+		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
+
+		// Register onKeyPress as a listener for KeyEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onObjectSpawn);
 
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), [this](const InputEvents::Event& event) {
+			if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseButtonEvent*>(&event)) {
+				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT && InputHandler::isMouseInScene) {
+					double xpos{}, ypos{};
+					InputHandler::getScenePosition(xpos, ypos);
+					entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);
+					if (mouseEvent->action == InputEvents::Action::PRESS) {
+
+						InputHandler::isEntityDragging = clickedID == engineType::getSelectedEntity() ? true : false;
+					}
+					else if (mouseEvent->action == InputEvents::Action::RELEASE) {
+						//Set new entity 
+						if(componentFactory.entityIsValid(clickedID))
+						engineType::setSelectedEntity(clickedID);
+						InputHandler::isEntityDragging = false;
+					}
+				}
+
+			}
+		});
+		//InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onLMouseReleaseSelectingEntity);
+
+	}
+
+	void editorRenderingSystemType::update() {
+		populateMatchingEntities();
+		editorRenderingSystemType::renderColorPicker();
+		renderingSystemType::render();
+		drawSelectedEntityOutline(engineType::getSelectedEntity());
+
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+	}
+
+	//void editorRenderingSystemType::render() {
+	//	renderingSystemType::render();
+	//}
+
+	void editorRenderingSystemType::terminate() {
+		renderingSystemType::terminate();
+	}
+
+	void editorRenderingSystemType::drawSelectedEntityOutline(entityType entityID) {
+		if (componentFactory.entityIsValid(entityID) && componentFactory.entityIsActive(entityID)) {
+			xformObj objData;
+			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(entityID);
+			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(entityID);
+			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(entityID);
+			xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(entityID);
+			textureComponentType textureData = componentFactory.getComponentData<textureComponentType>(entityID);
+
+			textureType spriteTex = assetsManager.getAsset<textureType>(textureData.textureName);
+
+			glm::mat4 glmXformData{};
+			Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+			glmXformData = glm::transpose(glmXformData);
+
+			shaderType basicColored = assetsManager.getAsset<shaderType>("Basic_Colored");
+				GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");
+				GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
+				//Draw debug lines
+				glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+
+				glUseProgram(basicColored.id);  // Activate the shader program before rendering
+				glBindVertexArray(debugSquareMesh.vao);
+
+				glUniformMatrix4fv(modelColoredLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
+				glUniformMatrix4fv(projColoredLocation, 1, GL_FALSE, glm::value_ptr(vp));
+				glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+
+				glUseProgram(0);
+				//glBindVertexArray(squareMesh.vao);
+
+			
+		}
+	}
+
+	void renderingSystemType::displayFrameBuffer(GLuint framebufferTexture) {
+		// Bind the default framebuffer
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+		// Clear the framebuffer
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // Add GL_DEPTH_BUFFER_BIT if depth is used
+
+		// Set the viewport to match the screen dimensions
+		glViewport(0, 0, GLHelper::width, GLHelper::height);
+
+		// Bind the framebuffer texture to texture unit 1
+		glBindTextureUnit(1, framebufferTexture);
+
+		// Use the shader program
+		shaderType fbShader = assetsManager.getAsset<shaderType>("Background");
+		glUseProgram(fbShader.id);
+
+		// Set the sampler uniform to use texture unit 1
+		GLint backgroundTexLoc = glGetUniformLocation(fbShader.id, "backgroundTexture");
+		glUniform1i(glGetUniformLocation(fbShader.id, "flipVertical"), true);
+		if (backgroundTexLoc != -1) {
+			glUniform1i(backgroundTexLoc, 1);
+		}
+		else {
+			pngDebug::output("Uniform location for backgroundTexture not found");
+		}
+
+		// Render the fullscreen quad
+		glBindVertexArray(baseQuadVAO);
+		stbi_set_flip_vertically_on_load(true);
+
+		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
+		// Unbind VAO and texture for safety
+		glBindVertexArray(0);
+		glBindTexture(GL_TEXTURE_2D, 0);
+
+		// Check for OpenGL errors
+		GLenum err;
+		while ((err = glGetError()) != GL_NO_ERROR) {
+			pngDebug::output("OpenGL error when rendering framebuffer");
+		}
+	}
+
+	void editorRenderingSystemType::encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b) {
+		r = ((entityID & 0x000000FF) >> 0) / 255.f;
+		g = ((entityID & 0x0000FF00) >> 8) / 255.f;
+		b = ((entityID & 0x00FF0000) >> 16) / 255.f;
+	}
+
+	entityType editorRenderingSystemType::decodeColorToEntityID(float r, float g, float b) {
+		return static_cast<entityType>(
+			(static_cast<unsigned int>(r) << 0) |  // Red is the least significant byte
+			(static_cast<unsigned int>(g) << 8) |  // Green is the middle byte
+			(static_cast<unsigned int>(b) << 16)   // Blue is the most significant byte
+			);
+	}
+
+	entityType editorRenderingSystemType::getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture) {
+		GLubyte pixelData[3] = { 0, 0, 0 };
+
+		// Bind the picking texture for reading
+		glBindFramebuffer(GL_FRAMEBUFFER, colorPickingFrameBuffer);
+		//std::cout << "Color: " << pixelData[0] << ", " << pixelData[1] << ", " << pixelData[2] << "\n";
+
+		// Read the pixel data under the mouse cursor
+		glReadPixels(mouseX, screenHeight - mouseY - 1, 1, 1, GL_RGB, GL_UNSIGNED_BYTE, pixelData);
+		GLenum err = glGetError();
+		while (((err = glGetError())) != GL_NO_ERROR) {
+			pngDebug::output("OpenGL error reading color");
+		}
+		//std::cout << "Color: " << (int)pixelData[0] << ", " << (int)pixelData[1] << ", " << (int)pixelData[2] << std::endl;
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+		// Decode the color back into an entity ID
+		return decodeColorToEntityID(pixelData[0], pixelData[1], pixelData[2]);
+	}
+
+	void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
+	{
+
+		////Assumes you have a shader active and a color uniform set up in the shader
+		//shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
+		//glUseProgram(bgShader);
+
+		//std::cout << "Shader Program ID: " << bgShader.id << std::endl;
+
+
+		//glUniform3f(glGetUniformLocation(bgShader.id, "textColor"), color.x, color.y, color.z); // Replace '0' with the actual shader program ID
+		//glActiveTexture(GL_TEXTURE0);
+
+		//glBindVertexArray(FontRenderer::VAO);
+
+		//for (const char& c : text)
+		//{
+		//	Character ch = FontRenderer::CharMapList[index][c];
+
+		//	float xpos = x + ch.Bearing.x * scale;
+		//	float ypos = y - (ch.Size.y - ch.Bearing.y) * scale;
+		//	float w = ch.Size.x * scale;
+		//	float h = ch.Size.y * scale;
+
+		//	float vertices[6][4] = {
+		//		{xpos, ypos + h, 0.0f, 0.0f},
+		//		{xpos, ypos, 0.0f, 1.0f},
+		//		{xpos + w, ypos, 1.0f, 1.0f},
+
+		//		{xpos, ypos + h, 0.0f, 0.0f},
+		//		{xpos + w, ypos, 1.0f, 1.0f},
+		//		{xpos + w, ypos + h, 1.0f, 0.0f} };
+
+		//	// Blind the character texture and upload vertex data
+		//	glBindTexture(GL_TEXTURE_2D, ch.TextureID);
+		//	//glBindTextureUnit(0, ch.TextureID);
+		//	glBindBuffer(GL_ARRAY_BUFFER, FontRenderer::VBO);
+		//	glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+
+		//	// Draw character quad
+		//	glDrawArrays(GL_TRIANGLES, 0, 6);
+
+		//	// Advance position for the next glyph
+		//	x += (ch.Advance >> 6) * scale; // Advance cursor by 1/64th pixels
+		//	//std::cout << "Texture ID for '" << c << "': " << ch.TextureID << std::endl;
+
+		//}
+
+		//glBindVertexArray(0);
+		//glBindTexture(GL_TEXTURE_2D, 0);
 	}
 
 	/*
 	* Base quad geometry that most (if not all) sprites will use.
-	* 
+	*
 	*/
 	void renderingSystemType::setupQuadGeometry() {
 
@@ -228,6 +798,7 @@ namespace png {
 
 		glVertexArrayAttribFormat(squareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
 		glVertexArrayAttribBinding(squareMesh.vao, 8, 3);
+
 		// for vertex color array, we use vertex attribute index 9
 		// and vertex buffer binding point 4
 		glEnableVertexArrayAttrib(squareMesh.vao, 9);
@@ -257,20 +828,55 @@ namespace png {
 		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
 
 		GLint w = GLHelper::width, h = GLHelper::height;
-		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, w, h, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+		/*glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);*/
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 		// Attach the texture to the framebuffer
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
 
 		// Passes the texture ID to the engine for imgui display
-		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
 		// Check for completeness
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
 			pngDebug::output("OpenGL frame buffer failed");
 		}
+		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
+	}
+
+	void editorRenderingSystemType::setupColorPickingFrameBuffer() {
+		glGenFramebuffers(1, &colorPickingFrameBuffer);
+
+		// Bind the color picking framebuffer
+		glBindFramebuffer(GL_FRAMEBUFFER, colorPickingFrameBuffer);
+
+		// Create texture for storing object IDs as colors
+		glGenTextures(1, &colorPickingFrameBufferTexture);
+		glBindTexture(GL_TEXTURE_2D, colorPickingFrameBufferTexture);
+
+		GLint w = GLHelper::width, h = GLHelper::height;
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+		// Attach the texture to the framebuffer
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorPickingFrameBufferTexture, 0);
+
+
+
+		// Create a renderbuffer for depth and stencil testing
+		/*GLuint renderBuffer;
+		glGenRenderbuffers(1, &renderBuffer);
+		glBindRenderbuffer(GL_RENDERBUFFER, renderBuffer);
+		glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, w, h);
+		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, renderBuffer);*/
+
+		// Check for completeness
+		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+			pngDebug::output("OpenGL color picking framebuffer failed");
+		}
+
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
 
@@ -325,362 +931,13 @@ namespace png {
 		glVertexArrayElementBuffer(debugSquareMesh.vao, debugSquareMesh.ebo);
 		glBindVertexArray(0);
 
-
-
-
-
-
-		//////////////////////////////////////////////////////////////////////////
-
-		//glCreateBuffers(1, &squareMesh.vbo);
-		//glNamedBufferStorage(squareMesh.vbo, (sizeof(glm::vec2) * pos.size()) + (sizeof(glm::vec2) * clr.size()), nullptr, GL_DYNAMIC_STORAGE_BIT);
-
-
-		//glNamedBufferSubData(squareMesh.vbo, 0, pos.size() * sizeof(glm::vec2), pos.data());
-		//glNamedBufferSubData(squareMesh.vbo, 4 * sizeof(glm::vec2), sizeof(glm::vec2) * clr.size(), clr.data());
-
-
-		//// encapsulate information about contents of VBO and VBO handle
-		//// to another object called VAO
-		//glCreateVertexArrays(1, &squareMesh.vao);
-
-		//// for vertex position array, we use vertex attribute index 8
-		//// and vertex buffer binding point 3
-		//glEnableVertexArrayAttrib(squareMesh.vao, 8);
-		//glVertexArrayVertexBuffer(squareMesh.vao, 3, squareMesh.vbo, 0, sizeof(glm::vec2));
-
-		//glVertexArrayAttribFormat(squareMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
-		//glVertexArrayAttribBinding(squareMesh.vao, 8, 3);
-		//// for vertex color array, we use vertex attribute index 9
-		//// and vertex buffer binding point 4
-		//glEnableVertexArrayAttrib(squareMesh.vao, 9);
-		//glVertexArrayVertexBuffer(squareMesh.vao, 4, squareMesh.vbo, sizeof(glm::vec2) * pos.size(), sizeof(glm::vec2));
-		//glVertexArrayAttribFormat(squareMesh.vao, 9, 2, GL_FLOAT, GL_FALSE, 0);
-		//glVertexArrayAttribBinding(squareMesh.vao, 9, 4);
-
-		//glCreateBuffers(1, &squareMesh.ebo);
-		//glNamedBufferStorage(squareMesh.ebo, 6 * sizeof(unsigned short), idx, GL_DYNAMIC_STORAGE_BIT);
-
-		//glVertexArrayElementBuffer(squareMesh.vao, squareMesh.ebo);
-		//glBindVertexArray(0);
-	}
-
-	static bool testRendering = false;
-	std::vector<renderingSystemType::xformObj> shaderDataArr{}; // Whole data 
-	std::vector<std::size_t> matchingEntities{};
-
-
-	
-	void renderingSystemType::update() {
-
-		// Necessary to switch context from main window to frame buffer
-		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
-
-
-		if (InputHandler::spawning == true && componentFactory.getMaxEntity() < 2400) {
-			spawn2500Entities();
-			//std::cout << "Now event is: " << std::to_string(InputHandler::spawning) << "\n";
-			InputHandler::spawning = false;
-			
-		}
-		else {
-			//std::cout << "Now event is: " << InputHandler::spawning << "\n";
-			InputHandler::spawning = false;
-
-		}
-
-
-		//System gets each entity's data based on matching signature
-		entityCount = 0;
-		matchingEntities.clear();
-		size_t maxEntity = componentFactory.getMaxEntity();
-		for (std::size_t i{}; i < maxEntity; ++i) {
-			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
-				entityCount++;
-				matchingEntities.push_back(i);
-			}
-			if (entityCount == componentFactory.getEntityCount()) {
-				break;
-			}
-		}
-
-		if (entityCount >= COUNT_TO_SWITCH_TO_INSTANCING) {
-			shaderDataArr.clear();
-			for (std::size_t i{}; i < matchingEntities.size(); ++i) {
-				size_t index = matchingEntities[i];
-				xformObj objData;
-				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
-				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
-				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
-				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
-				//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
-
-				//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
-
-				glm::mat4 glmXformData{};
-				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
-				//printMatrix(glmXformData);
-				objData.transform = glm::transpose(glmXformData);
-
-				std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
-				positionData += ", " + std::to_string(posData.pos.y);
-				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
-				positionData += " Rotation: " + std::to_string(xformData.rotation);
-				pngDebug::output(positionData, true);
-
-				objData.color = glm::vec4(colorData.r, colorData.g, colorData.b, 1.0f);
-
-				//objData.textureID = texture.id;
-
-				shaderDataArr.push_back(objData);
-					
-			}
-		}		
-		if (entityCount > 0) {
-			// Update the buffer data for adding / removing entities
-			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
-		}
-
-		render();
-
-		//================ BATCH RENDERING ================//
-		RenderBatch::BeginBatch(); 
-
-		//Character letterA = FontRenderer::CharMapList[0]['G'];
-
-
-		RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.9f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
-		//RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.7f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 28);
-
-
-		//RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);
-		//RenderBatch::DrawQuad(glm::vec2(0.5f, 0.5f), glm::vec2(0.5f, 0.5f), glm::vec4(1.f, 0.f, 1.f, 1.f), 1.f);
-
-		RenderBatch::EndBatch();
-		RenderBatch::Flush();
-		//================ BATCH RENDERING ================//
-
-		glBindFramebuffer(GL_FRAMEBUFFER, 0);
-	}
-
-	
-	void renderingSystemType::render() {
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-		
-		//temp
-		textureType& texture = assetsManager.getAsset<textureType>("WorldMap");
-		glBindTextureUnit(1, texture.id); // whenever u load a texture, you slot the texture.id into a texture unit slot ( ranges from 0 - 31)
-		GLenum err;
-		// Render the fullscreen quad
-		glBindVertexArray(baseQuadVAO);
-		if (currentContextType::getInstance().getEditorContext().hasBackground) {
-			shaderType bgShader = assetsManager.getAsset<shaderType>("Background");
-			CHECK_GL_ERROR(glUseProgram(bgShader.id));
-			// Bind the background texture
-			glActiveTexture(GL_TEXTURE0);
-			
-			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
-
-			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
-			CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
-
-		}
-
-		shaderType& InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite"); //For basic solo draw calls
-		glUseProgram(InstShader.id);  // Activate the shader program before rendering
-		// Update the maxInstance uniform every frame
-		GLint maxInstanceLocation = glGetUniformLocation(InstShader.id, "maxInstance");
-		GLint projLocation = glGetUniformLocation(InstShader.id, "projection");
-
-		glUniform1i(maxInstanceLocation, static_cast<GLint>(entityCount));
-		glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
-
-		//Draw squareMesh
-		glBindVertexArray(squareMesh.vao);
-		//Use instancing if entityCount is high enough
-		if (entityCount >= COUNT_TO_SWITCH_TO_INSTANCING) {
-			textureType instancingTex = assetsManager.getAsset<textureType>("Tile_Aries_Fill");
-			CHECK_GL_ERROR(glUseProgram(InstShader.id));
-
-			// Bind the background texture
-			glActiveTexture(GL_TEXTURE0);
-			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, instancingTex.id));
-
-			glUniform1i(glGetUniformLocation(InstShader.id, "instTex"), 0);
-			glDrawElementsInstanced(GL_TRIANGLES, static_cast<GLsizei>(squareMesh.idxCount), GL_UNSIGNED_SHORT, NULL, static_cast<GLint>(entityCount));
-	
-			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind texture
-
-		}
-
-		//Use standard glDrawElements if entityCount is low enough
-		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
-			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
-			// Configure OpenGL states for line rendering
-
-			//glLineWidth(2.0f);            // Set a visible line width
-			glDisable(GL_CULL_FACE);      // Disable face culling to ensure lines are visible
-			glEnable(GL_DEPTH_TEST);       // Enable depth testing if not already enabled
-			glUseProgram(basicShader.id);  // Activate the shader program before rendering
-
-			glBindVertexArray(squareMesh.vao);
-
-			// Set uniform locations once
-			GLint projLocation = glGetUniformLocation(basicShader.id, "projection");
-			GLint modelLocation = glGetUniformLocation(basicShader.id, "model");
-			GLint textureLocation = glGetUniformLocation(basicShader.id, "instTex");
-			glUniform1i(textureLocation, 0); // Texture unit 0
-			glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(projection));
-
-			shaderType& basicColored = assetsManager.getAsset<shaderType>("Basic_Colored"); //For debug solo draw calls
-			GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");
-			GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
-
-
-			for (size_t i = 0; i < matchingEntities.size(); i++) {
-
-				size_t index = matchingEntities[i];
-				xformObj objData;
-				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
-				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
-				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
-				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
-				textureComponentType textureData = componentFactory.getComponentData<textureComponentType>(index);
-				if (textureData.textureName == "") {
-					continue;
-				}
-				textureType spriteTex = assetsManager.getAsset<textureType>(textureData.textureName);
-
-				glm::mat4 glmXformData{};
-				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
-				glmXformData = glm::transpose(glmXformData);
-				std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
-				positionData += ", " + std::to_string(posData.pos.y);
-				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
-				positionData += " Rotation: " + std::to_string(xformData.rotation);
-				pngDebug::output(positionData, true);
-
-				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
-
-				glActiveTexture(GL_TEXTURE0);
-				
-				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
-
-
-				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-				while (((err = glGetError())) != GL_NO_ERROR) {
-					//std::cerr << "OpenGL error: " << err << std::endl;
-					pngDebug::output("OpenGL error when rendering TRIANGLES");
-					//std::cout << glGetError();
-				}
-				while ((err = glGetError()) != GL_NO_ERROR) {
-					//std::cerr << "OpenGL error: " << err << std::endl;
-					pngDebug::output("OpenGL error afterwards");
-
-				}
-
-				if (currentContextType::getInstance().getEditorContext().hasDebug) {
-					//Draw debug lines
-
-					glUseProgram(basicColored.id);  // Activate the shader program before rendering
-
-					glBindVertexArray(debugSquareMesh.vao);
-
-					glUniformMatrix4fv(modelColoredLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
-					glUniformMatrix4fv(projColoredLocation, 1, GL_FALSE, glm::value_ptr(projection));
-
-
-
-					glDrawElements(GL_LINE_LOOP, debugSquareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-
-					glUseProgram(basicShader.id);
-					glBindVertexArray(squareMesh.vao);
-					
-				}	
-
-			}
-			while ((err = glGetError()) != GL_NO_ERROR) {
-				//std::cerr << "OpenGL error: " << err << std::endl;
-				pngDebug::output("OpenGL error when rendering");
-
-			}
-			// Unbinded the VAO and texture after rendering
-			glBindVertexArray(0);
-			glBindTexture(GL_TEXTURE_2D, 0);
-		}
-
-		// Sends game frame to imgui to render as texture
-		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
-
-		glUseProgram(0);
-		glBindVertexArray(0);
-	}
-
-	void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
-	{
-		
-		////Assumes you have a shader active and a color uniform set up in the shader
-		//shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
-		//glUseProgram(bgShader);
-
-		//std::cout << "Shader Program ID: " << bgShader.id << std::endl;
-
-
-		//glUniform3f(glGetUniformLocation(bgShader.id, "textColor"), color.x, color.y, color.z); // Replace '0' with the actual shader program ID
-		//glActiveTexture(GL_TEXTURE0);
-
-		//glBindVertexArray(FontRenderer::VAO);
-
-		//for (const char& c : text)
-		//{
-		//	Character ch = FontRenderer::CharMapList[index][c];
-
-		//	float xpos = x + ch.Bearing.x * scale;
-		//	float ypos = y - (ch.Size.y - ch.Bearing.y) * scale;
-		//	float w = ch.Size.x * scale;
-		//	float h = ch.Size.y * scale;
-
-		//	float vertices[6][4] = {
-		//		{xpos, ypos + h, 0.0f, 0.0f},
-		//		{xpos, ypos, 0.0f, 1.0f},
-		//		{xpos + w, ypos, 1.0f, 1.0f},
-
-		//		{xpos, ypos + h, 0.0f, 0.0f},
-		//		{xpos + w, ypos, 1.0f, 1.0f},
-		//		{xpos + w, ypos + h, 1.0f, 0.0f} };
-
-		//	// Blind the character texture and upload vertex data
-		//	glBindTexture(GL_TEXTURE_2D, ch.TextureID);
-		//	//glBindTextureUnit(0, ch.TextureID);
-		//	glBindBuffer(GL_ARRAY_BUFFER, FontRenderer::VBO);
-		//	glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
-
-		//	// Draw character quad
-		//	glDrawArrays(GL_TRIANGLES, 0, 6);
-
-		//	// Advance position for the next glyph
-		//	x += (ch.Advance >> 6) * scale; // Advance cursor by 1/64th pixels
-		//	//std::cout << "Texture ID for '" << c << "': " << ch.TextureID << std::endl;
-
-		//}
-
-		//glBindVertexArray(0);
-		//glBindTexture(GL_TEXTURE_2D, 0);
 	}
 
 	
 
-
 	
-	void renderingSystemType::setupShader() {
+	
 
-		
-
-		// Buffer size for colored square is set to 2550 instances
-		// maxInstance is a uniform var to tell the shader how many instances to process
-
-
-	}
 
 
 	void renderingSystemType::spawn2500Entities() {

@@ -1,5 +1,5 @@
 #include "SystemManager.h"
-
+#include "InputLogic.h"
 #include <chrono>
 
 #include "Audio.h"
@@ -7,11 +7,22 @@
 using Clock = std::chrono::high_resolution_clock;
 using TimePoint = std::chrono::time_point<Clock>;
 namespace png {
-	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : 
-		renderingSystem{ factoryRf, assetsManagerRf }, 
+	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : 	 
 		transformationSystem{factoryRf, assetsManagerRf}, 
-		logicSystem{factoryRf},
-		audioSystem{ factoryRf, assetsManagerRf } {}
+
+		audioSystem{ factoryRf, assetsManagerRf },
+		logicSystem{factoryRf}{
+		#ifdef ENABLE_EDITOR
+			renderingSystem = std::make_unique<editorRenderingSystemType>(factoryRf, assetsManagerRf);
+			inputLogicSystem = std::make_unique<editorInputLogicSystemType>(factoryRf);
+			std::cout << "Editor Mode" << std::endl;
+		#else
+			renderingSystem = std::make_unique<renderingSystemType>(factoryRf, assetsManagerRf);
+			inputLogicSystem = std::make_unique<inputLogicSystemType>(factoryRf);
+			std::cout << "Game Runtime Mode" << std::endl;
+		#endif
+	}
+
 	
 	double measureTime(std::function<void()> systemFunction) {
 		
@@ -23,10 +34,11 @@ namespace png {
 	}
 	void systemManagerType::init() {
 		//physicsSystem.init();
+		inputLogicSystem->init();
 		logicSystem.init();
 		//animationSystem.init();
+		renderingSystem->init();
 		audioSystem.init();
-		renderingSystem.init();
 		transformationSystem.init();
 		// audio init
 		//audioEngine::init(assetsManagerRf);
@@ -47,10 +59,19 @@ namespace png {
 
 		//physicsSystem.update();
 		//animationSystem.update();
+		double inputLogicTime = measureTime([this]() {inputLogicSystem->update(); });
+		double logicTime = measureTime([this]() {logicSystem.update(); });
+		double renderingTime = measureTime([this]() {renderingSystem->update(); });
+		double transformationTime = measureTime([this]() {transformationSystem.update(); });
+		//double audioTime = measureTime([this]() {audioEngine::update(); });
 
-		time = measureTime([this]() {renderingSystem.update(); });
-		str = "Rendering System time/frame: " + std::to_string(time);
+
+		str = "Editor Input Logic System time/frame: ";
+		str += std::to_string(inputLogicTime);
 		pngDebug::output(str, 255, 255, 255);
+
+		str = "Logic System time/frame: ";
+		str += std::to_string(logicTime);
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
 		str = "Audio System time/frame: " + std::to_string(time);
@@ -90,9 +111,10 @@ namespace png {
 	void systemManagerType::terminate() {
 		//audioEngine::terminate();
 		transformationSystem.terminate();
-		renderingSystem.terminate();
+		renderingSystem->terminate();
 		//animtationSystem.terminate();
 		logicSystem.terminate();
+		inputLogicSystem->terminate();
 		//physicsSystem.terminate();
 
 		audioSystem.terminate();
@@ -103,7 +125,7 @@ namespace png {
 		switch (systemID)
 		{
 		case systemIDType::renderingSysID:
-			return renderingSystem.getSignature();
+			return renderingSystem->getSignature();
 		case systemIDType::transformationSysID:
 			return transformationSystem.getSignature();
 		case systemIDType::physicsSysID:
