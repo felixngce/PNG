@@ -22,6 +22,8 @@ prior written consent of DigiPen Institute of Technology is prohibited.
 
 
 #include "Font.h"
+#include <algorithm>
+
 
 
 namespace png {
@@ -106,6 +108,12 @@ namespace png {
                 continue;
             }
 
+            // Ensure rowHeight includes descenders
+            rowHeight = std::max(
+                static_cast<int>(rowHeight),
+                static_cast<int>(face->glyph->bitmap.rows)
+            );
+
             // Check if we need to move to the next row
             if (xOffset + face->glyph->bitmap.width >= atlasWidth) {
                 xOffset = 0;
@@ -182,7 +190,7 @@ namespace png {
         for (char c : word) {
             Character ch = CharMapList[0][c];
             width += (ch.Advance >> 6); // add advance (shift right by 6 to convert to pixel)
-            height = std::max(height, ch.Size.y); // use max character height
+            height = std::max(height, ch.Size.y - ch.Bearing.y); // use max character height
         }
 
         // create an off-screen frame buffer
@@ -210,7 +218,7 @@ namespace png {
             Character ch = CharMapList[0][c];
 
             float xpos = x + ch.Bearing.x;
-            float ypos = height - ch.Bearing.y;
+            float ypos = height -(ch.Size.y - ch.Bearing.y);
 
             float w = ch.Size.x;
             float h = ch.Size.y;
@@ -227,7 +235,7 @@ namespace png {
             };
 
             // Bind character texture
-            glBindTexture(GL_TEXTURE_2D, ch.TextureID);
+            //glBindTexture(GL_TEXTURE_2D, ch.TextureID);
 
             // Render character quad
             glBindBuffer(GL_ARRAY_BUFFER, RenderBatch::s_Data.QuadVB);
