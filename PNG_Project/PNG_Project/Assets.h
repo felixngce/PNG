@@ -38,7 +38,16 @@ namespace png {
 		GLuint ebo;
 		GLuint idxCount;
 	};
-
+	struct audioType {
+		enum soundType {
+			BGM,
+			SFX
+		};
+		std::string audioFileName{};
+		FMOD::Sound* sound;
+		soundType type;
+		float volume{};
+	};
 	struct shaderType {
 		GLuint id;
 		GLuint vertId;
@@ -51,19 +60,6 @@ namespace png {
 		GLuint quadVAO;
 		int width;
 		int height;
-	};
-
-	struct audioType {
-		//temp object
-		enum soundType {
-			BGM,
-			SFX
-		};
-		std::string audioFileName{};
-		FMOD::Sound* sound;
-		soundType type;
-		float volume{};
-		
 	};
 
 	class assetsBaseType {

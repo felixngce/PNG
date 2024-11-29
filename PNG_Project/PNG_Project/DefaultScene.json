@@ -27,8 +27,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 0.12195122241973877,
-                "Height": 0.20408163964748383
+                "Width": 400.0,
+                "Height": 144.0
             }
         },
         {
@@ -48,7 +48,7 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 6.619999885559082,
+                    "x": 1.4800000190734863,
                     "y": 1.0
                 },
                 "Rotation": 0.0
@@ -58,8 +58,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 0.8073170781135559,
-                "Height": 0.20408163964748383
+                "Width": 592.0,
+                "Height": 144.0
             }
         }
     ]

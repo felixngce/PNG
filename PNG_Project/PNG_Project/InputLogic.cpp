@@ -25,6 +25,27 @@ namespace png {
 	}
 	void editorInputLogicSystemType::init() {
 		setSignature(componentIDType::kPosition);
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), [this](const InputEvents::Event& event) {
+			if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseButtonEvent*>(&event)) {
+				if (mouseEvent->button == GLFW_MOUSE_BUTTON_RIGHT && InputHandler::isMouseInScene) {
+					if (mouseEvent->action == InputEvents::Action::PRESS) {
+						InputHandler::isCameraDragging = true;
+					}
+					else if (mouseEvent->action == InputEvents::Action::RELEASE) {
+						InputHandler::isCameraDragging = false;
+					}
+				}
+			}
+		});
+
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), [this](const InputEvents::Event& event) {
+			if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseScrollEvent*>(&event)) {
+				float camOrthoSize = engineType::getOrthographicSize();
+				float newOrthoSize = camOrthoSize + (float)mouseEvent->yoffset * -10.f;
+				newOrthoSize = std::clamp(newOrthoSize, 10.f, 3000.f);
+				engineType::setOrthographicSize(newOrthoSize);
+			}
+		});
 	}
 
 	void editorInputLogicSystemType::update() {
@@ -33,13 +54,23 @@ namespace png {
 		if (InputHandler::isEntityDragging) {
 			double mouseX{}, mouseY{};
 			InputHandler::getScenePosition(mouseX, mouseY);
-			
-			std::cout << std::endl << std::endl;
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
 			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
 			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, GLHelper::width, GLHelper::height);
 			inputLogicSystemType::addOntoEntityPos(engineType::getSelectedEntity(), mouseOffsetX, mouseOffsetY);
 
+		}
+
+		if (InputHandler::isCameraDragging) {
+			double mouseX{}, mouseY{};
+			InputHandler::getScenePosition(mouseX, mouseY);
+			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
+			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
+			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, GLHelper::width, GLHelper::height);
+			
+			float camX{}, camY{};
+			engineType::getCameraPosition(camX, camY);
+			engineType::setCameraPosition(camX - mouseOffsetX, camY - mouseOffsetY);
 		}
 
 

@@ -20,7 +20,7 @@ namespace png {
 
 	void sceneManagerType::loadScene(const std::string& newScene) {
 		
-		std::string fullpath = "./" + newScene + ".json";
+		std::string fullpath = "../Extern/Assets/Scene/" + newScene + ".json";
 		componentFactory.deserializeAllEntity(fullpath);
 
 		//invokeOnLoadScene();

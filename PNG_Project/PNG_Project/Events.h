@@ -30,14 +30,16 @@ namespace png {
 		kTestPrintPrefab,
 
 
-		kPlayAudio
+		kPlayAudio,
+		kChangeBGMVol
 	};
 
 	enum eventCategoryType {
 		kNone,
 		kFactoryEvent = 1 << 0,
 		kRenderEvent = 2 << 0,
-		kSceneEvent = 3 << 0
+		kSceneEvent = 3 << 0,
+		kAudioEvent = 4 << 0
 	};
 
 	class baseEventType {

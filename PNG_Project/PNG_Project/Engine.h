@@ -88,6 +88,22 @@ namespace png {
 		static void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
 			camera.screenToWorldCoords(x, y, screenWidth, screenHeight);
 		}
+		static void setCameraPosition(float x, float y) {
+			camera.setPosition(x, y);
+		}
+		static void getCameraPosition(float& x, float& y) {
+			glm::vec3 pos = camera.getPosition();
+			x = pos.x;
+			y = pos.y;
+		}
+
+		static float getOrthographicSize() {
+			return camera.getOrthographicSize();
+		}
+
+		static void setOrthographicSize(float size) {
+			camera.setOrthographicSize(size);
+		}
 		//////
 		//TODO: Put in public context
 		static ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail();}

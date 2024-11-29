@@ -35,7 +35,8 @@ namespace png {
 		void setFarPlane(float farPlane);
 		float getFarPlane() const;
 
-		void setPosition(const Vector3DType& position);
+		std::pair<float, float> getPosition() const;
+		void setPosition(float x, float y);
 
 		void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight);
 
