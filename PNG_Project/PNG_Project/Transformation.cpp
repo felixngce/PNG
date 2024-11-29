@@ -43,8 +43,6 @@ namespace png {
 		for (std::size_t i{}; i < maxEntity; ++i) {
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 
-				
-
 				xformMatrixComponentType xformMatrixData{};
 
 				Matrix4x4::Mtx44Identity(xformMatrixData.xformMatrix);

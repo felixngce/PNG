@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000000011101110",
                 "id": 1
             },
             "Color Component": {
@@ -27,20 +27,13 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": -107374176.0,
-                "Height": -107374176.0
-            },
-            "Script Component": {
-                "Script Name": "png.testObject",
-                "Referenced Entities": [
-                    2,
-                    1
-                ]
+                "Width": 400.0,
+                "Height": 144.0
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000011101110",
+                "signature": "00000000000000000000000111101110",
                 "id": 2
             },
             "Color Component": {
@@ -65,8 +58,12 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 2648.0,
-                "Height": 144.0
+                "Width": -107374176.0,
+                "Height": -107374176.0
+            },
+            "Script Component": {
+                "Script Name": "png.testObject",
+                "Referenced Entities": []
             }
         }
     ]

@@ -555,6 +555,7 @@ namespace png {
 
 	void editorRenderingSystemType::drawSelectedEntityOutline(entityType entityID) {
 		if (componentFactory.entityIsValid(entityID) && componentFactory.entityIsActive(entityID)) {
+			//glLineWidth(2.f);
 			xformObj objData;
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(entityID);
 			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(entityID);
