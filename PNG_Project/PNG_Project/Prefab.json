@@ -1,0 +1,28 @@
+{
+    "prefab": {
+        "signature": "00000000000000000000000010101110",
+        "name": "Prefab"
+    },
+    "Color Component": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 0.0
+    },
+    "Position Component": {
+        "x": 0.0,
+        "y": 0.0
+    },
+    "Transform Matrix": {
+        "Scale": {
+            "x": 0.0,
+            "y": 0.0
+        },
+        "Rotation": 0.0
+    },
+    "Box Collider Component": {
+        "isGrid": false,
+        "Width": 0.0,
+        "Height": 0.0
+    }
+}
