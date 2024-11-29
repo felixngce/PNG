@@ -35,6 +35,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
+
 #include "fmod.hpp"
 #include "fmod_studio.hpp"
 #include "fmod_errors.h"
@@ -64,6 +65,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 namespace png {
 
+
+
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
 	entityType engineType::selectedEntity = SIZE_MAX;
@@ -73,6 +76,16 @@ namespace png {
 	//std::string VectorTests;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
+	ImVec2 engineType::windowPos{ 0,0 };
+	ImVec2 engineType::windowSize{ 0,0 };
+	static float cachedCamInputWidth = 0.0f; // Cache for input width
+	static bool recalculate = true;       // Trigger recalculation
+
+
+	//bool itemSelected;
+
+	Camera engineType::camera{0.f,0.f, glm::vec3(0.0f,0.0f,10.0f) };
+
 
 	std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
 	int fontSize = 48;
@@ -84,9 +97,18 @@ namespace png {
 		///* Create object for math vector3d testing */
 		//Vector3DType vector3d;
 		//VectorTests += vector3d.vector3dTestCases();
+		#ifdef ENABLE_EDITOR
+				engineMode = kStop;
+				std::cout << "Editor Mode" << std::endl;
+		#else
+				engineMode = kPlay;
+				std::cout << "Game Runtime Mode" << std::endl;
+		#endif
 
 		/****Engine component Init****/
 		window->init();
+		camera = { static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height), glm::vec3(0.0f,0.0f,10.0f) };
+
 		glfwMakeContextCurrent(window->ptr_window);
 		componentFactory.init();
 		assetsManager.init();
@@ -95,6 +117,7 @@ namespace png {
 		systemManager.init();
 		
 
+
 		
 		//input handling
 		InputHandler::init(window->ptr_window);
@@ -102,12 +125,13 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onKeyPress);
 		// Register onMouseButtonEvent as a listener for MouseButtonEvent
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onMouseButtonPress);
-
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseMoveEvent), onMouseMove);
-
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onDragAndDrop);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
-
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onCurrEntityDel);
 		gui::init(window->ptr_window);
+
+		/*****************************/
 
 		currentContext.init();
 
@@ -153,17 +177,29 @@ namespace png {
 
 		gui::begin("Dockspace");
 		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
+		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
 
+		ImVec2 screenSize = availableSize;
+		//std::cout << "screensize.y engine = " << screenSize.y;
+		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
+
+		InputHandler::isMouseInScreen(screenPos, screenSize); // must be called to update scene mouse position
 		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 		ImGui::Image(texID, availableSize);
 
 
 		// Check if mouse is in the screen, print the x and y coordinates
-		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
-		ImVec2 screenSize = availableSize;
-		//std::cout << "screensize.y engine = " << screenSize.y;
-		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
-		InputHandler::isMouseInScreen(screenPos, screenSize);
+
+		// Check if mouse is in the screen, print the x and y coordinates
+
+		//
+		if (InputHandler::isEntityDragging) {
+			InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
+			InputHandler::mouseDragOffset = ImVec2(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x, InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y));
+			//std::cout << "\nPress x: " << InputHandler::mouseDragPressPosx << ", Press y: " << InputHandler::mouseDragPressPosy;
+			//std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
+			InputHandler::mouseDragOffset = { 0.0, 0.0 };
+		}
 		// Get the current mouse position
 		//double mousePosx;
 		//double mousePosy;
@@ -173,6 +209,9 @@ namespace png {
 
 
 		gui::end();
+		//ImGui::PopStyleVar(1); // Restore previous style
+
+
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
 
@@ -238,12 +277,19 @@ namespace png {
 
 		static std::vector<std::size_t> entitiesArr;
 		//System gets each entity's data based on matching signature
+
 		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < componentFactory.getMaxEntity(); ++i) {
 			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
 			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.entityIsActive(i)) {
 				//(componentFactory.isEntity(i))
 				entityCount++;
 				entitiesArr.emplace_back(i);
+
+
+
+
+				//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
+
 			}
 			//if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.getEntityStatus(i) == entityStatus::kIsPrefab) {
 			//	//(componentFactory.isEntity(i))
@@ -258,6 +304,38 @@ namespace png {
 		for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i) {
 			prefabArr.emplace_back(i);
 		}
+
+		//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
+		positionComponentType selectedPos{};
+		if (componentFactory.entityIsValid(selectedEntity)) {
+			selectedPos = componentFactory.getComponentData<positionComponentType>(selectedEntity);
+		}
+		else {
+			selectedPos.pos = { 5000.f,5000.f };
+		}
+		for (auto i : entitiesArr) {
+			if (i == selectedEntity) {
+				continue;
+			}
+			boxCollider2DComponentType gridColliBox = componentFactory.getComponentData<boxCollider2DComponentType>(i);
+			if (gridColliBox.isGrid) {
+				positionComponentType gridPos = componentFactory.getComponentData<positionComponentType>(i);
+				//std::cout << "Selected Pos: " << selectedPos.pos.x << ", " << selectedPos.pos.y << std::endl;
+				//std::cout << "Grid Pos: " << gridPos.pos.x << ", " << gridPos.pos.y << std::endl;
+				//std::cout << "Grid Width: " << gridColliBox.width << ", Grid Height: " << gridColliBox.height << std::endl;
+				if (physicsSystem::isTileInGrid(Vector2DType{ selectedPos.pos.x,selectedPos.pos.y },
+					Vector2DType{ gridPos.pos.x ,gridPos.pos.y }, gridColliBox.width, gridColliBox.height)) {
+					std::cout << "Collision detected" << std::endl;
+					componentFactory.setComponent<positionComponentType>(selectedEntity, gridPos);
+					
+				}
+				else {
+					std::cout << "No Collision" << std::endl;
+				}
+			}
+		}
+		//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
+
 		/*Start Assets Explorer Here*/
 		static gui::contentBrowserPanel s;
 		s.gui::contentBrowserPanel::fileExplorer();
@@ -636,6 +714,15 @@ namespace png {
 			//std::cerr << "prefabName: " << prefabName << std::endl;
 
 		}
+
+		// If DEL key is pressed, delete the selected entity
+		if (InputHandler::deleteCurrEntity && (componentFactory.entityIsValid(selectedEntity) && componentFactory.entityIsActive(selectedEntity))) {
+			componentFactory.removeEntity(selectedEntity);
+			entitiesArr.erase(std::find(entitiesArr.begin(), entitiesArr.end(), selectedEntity));
+			selectedEntity = -1;
+			
+			InputHandler::deleteCurrEntity = false;
+		}
 		if (ImGui::Button("Delete Game Object")) {
 			if (selectedEntity != -1) {
 				//eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
@@ -722,6 +809,26 @@ namespace png {
 		// 	checkBox = colliData.isGrid;
 
 
+	//	}
+
+		ImGui::SeparatorText("Set Camera Position");
+		if (recalculate) {
+			cachedCamInputWidth = ImGui::GetContentRegionAvail().x / 3.0f;
+		}
+
+		ImGui::PushItemWidth(cachedCamInputWidth - 10); // Slightly reduce to account for spacing
+			ImGui::InputFloat("##X", &camera.getPosition().x, 10.0f, 10.0f, "%.0f");
+			ImGui::SameLine();
+			ImGui::InputFloat("##Y", &camera.getPosition().y, 10.0f, 10.0f, "%.0f");
+			ImGui::SameLine();
+			ImGui::InputFloat("##Z", &camera.getOrthographicSize(), 10.0f, 10.0f, "%.0f");
+			ImGui::PopItemWidth(); // Reset width for subsequent widgets
+
+			camera.setOrthographicSize(std::clamp(camera.getOrthographicSize(), 10.f, 3000.f));
+
+			//ImGui::InputFloat("Z Position", &camera.z, 0.1f, 1.0f, "%.2f");
+		
+
 		// }
 		ImGui::SeparatorText("Settings");
 	
@@ -731,6 +838,40 @@ namespace png {
 		/// </summary>
 		
 		ImGui::ColorPicker4("Color Picker", color);
+		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
+			if (selectedEntity != -1) {
+				xformComponentType xformData;
+				xformData.rotation = rot[0];
+				xformData.scale.x = scale[0];
+				xformData.scale.y = scale[1];
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
+		}
+
+		ImGui::SeparatorText("Position");
+
+		float inspectorWidth = ImGui::GetContentRegionAvail().x / 2.0f - 10; // Adjust width
+		ImGui::PushItemWidth(inspectorWidth);
+
+		// InputFloat fields for position
+		bool posChanged = false;
+		if (ImGui::InputFloat("##posX", &pos[0], 10.0f, 10.0f, "%.2f")) {
+			posChanged = true;
+		}
+		ImGui::SameLine();
+		if (ImGui::InputFloat("##posY", &pos[1], 10.0f, 10.0f, "%.2f")) {
+			posChanged = true;
+		}
+
+		if (posChanged && selectedEntity != -1) {
+			positionComponentType posData;
+			posData.pos.x = pos[0];
+			posData.pos.y = pos[1];
+			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+		}
+
+		ImGui::PopItemWidth();
+
 	
 		/// <summary>
 		/// SCALE, ROTATE & TRANSLATE SLIDERS OF TEXTURE/OBJECT
@@ -745,26 +886,53 @@ namespace png {
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
 		}
-		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
-			if (selectedEntity != -1) {
-				xformComponentType xformData;
-				xformData.rotation = rot[0];
-				xformData.scale.x = scale[0];
-				xformData.scale.y = scale[1];
-				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-			}
-		}
-		if (ImGui::SliderFloat2("Position", pos, extremeSizes[1], extremeSizes[0], "%.2f")) {
-			if (selectedEntity != -1) {
-				positionComponentType posData;
 
-				posData.pos.x = pos[0];
-				posData.pos.y = pos[1];
-				//positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
 
-				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-			}
+
+		
+
+
+		//ImGui::PushItemWidth(cachedCamInputWidth - 10); // Slightly reduce to account for spacing
+
+
+		//if ((selectedEntity == -1) && componentFactory.entityIsActive(selectedEntity)) { // For drag and drop
+			// Move the camera when no entity is selected
+			//Camera::getInstance().updatePositionFromOffset(Vector2DType(InputHandler::mouseDragOffset.x, InputHandler::mouseDragOffset.y));
+		//}
+		/*else if (selectedEntity != -1) {
+			// Update the position component for the selected entity
+			positionComponentType posDragAndDrop;
+
+			// Get the camera's current position and projection properties
+			const Camera& camera = Camera::getInstance();
+			glm::vec3 cameraPos = camera.getPosition();
+
+			float aspectRatio = camera.getWidth() / camera.getHeight();
+			float orthoScale = camera.getOrthographicSize();
+
+			// Convert screen-space drag offset to world-space relative to the camera
+			float worldOffsetX = InputHandler::mouseDragOffset.x * (2.0f * orthoScale * aspectRatio / camera.getWidth());
+			float worldOffsetY = InputHandler::mouseDragOffset.y * (2.0f * orthoScale / camera.getHeight());
+
+			// Update the object's position relative to the camera
+			posDragAndDrop.pos.x = pos[0] + worldOffsetX + cameraPos.x;
+			posDragAndDrop.pos.y = pos[1] + worldOffsetY + cameraPos.y;
+
+			// Update the entity's position component
+			componentFactory.setComponent<positionComponentType>(selectedEntity, posDragAndDrop);
 		}
+
+
+		if ((selectedEntity == -1) && png::factoryType::entityIsActive) { //for drag and drop
+			positionComponentType posDragAndDrop;
+
+			posDragAndDrop.pos.x = pos[0] + InputHandler::mouseDragOffset.x;
+			posDragAndDrop.pos.y = pos[1] + InputHandler::mouseDragOffset.y;
+
+
+			componentFactory.setComponent<positionComponentType>(selectedEntity, posDragAndDrop);
+
+		}*/
 
 		if (selectedEntity == -1) { //Change the color for background only when nothing is selected
 			if (currItemIndex == -2) {
@@ -902,6 +1070,9 @@ namespace png {
 		if (texCount >= assetsManager.getAssetCount<textureType>() - 1) texCount = 0;
 
 		// Create the ImGui Combo dropdown list
+		if (selectedEntity) {
+			currItemIndex = selectedEntity;
+		}
 		if (ImGui::BeginCombo("Object", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(selectedEntity)).c_str() : currItemIndex == -2? "Background" : "Select Object")) {
 			if (ImGui::Selectable("Background", true)) {
 				currItemIndex = -2;
@@ -1021,12 +1192,17 @@ namespace png {
 			debug.deleteOutput(0);
 		}
 
+		//Cache imgui menu dimensions (for camera as of now). If resized, recalculate
+		if (recalculate) {
+			recalculate = false;
+		}
 		// update physics system
 		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 
 		//phySystemInstance.update();
 
+		glfwPollEvents();
 
 		systemManager.update();
 	
@@ -1047,7 +1223,6 @@ namespace png {
 		/****** Render End*******/
 
 		/* Poll for and process events */
-		glfwPollEvents();
 		eventManager.dispatchEvent();
 		//GLint w{ GLHelper::width }, h{ GLHelper::height };
 		////static GLint old_w{}, old_h{};

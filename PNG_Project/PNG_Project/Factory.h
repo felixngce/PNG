@@ -85,6 +85,16 @@ namespace png {
 		void removeEntity(entityType);
 		/*
 		\brief
+			Check whether entity ID is out of bound
+		\param entityID
+			the ID of the entity to be checked
+		\return
+			the status of the entity
+		*/
+		bool entityIsValid(entityType entityID);
+
+		/*
+		\brief
 			Check whether is inactive or active entity
 		\param entityID
 			the status of the entity or prefab

@@ -66,12 +66,16 @@ namespace png {
 	class physicsSystem {
 	public:
 		physicsSystem(factoryType& factoryRf);
+		static bool isTileInGrid(Vector2DType tilePos, Vector2DType gridPos, float tileWidth, float tileHeight);
+
 
 		void update();
 	private:
 		factoryType& componentFactory;
 
 	};
+
+
 
 	/**************************************************************************/
 	/*!

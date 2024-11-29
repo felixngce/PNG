@@ -134,6 +134,10 @@ namespace png {
 		return;
 	}
 
+	bool factoryType::entityIsValid(entityType entityID) {
+		return entityID < entityManager.getMaxEntity();
+	}
+
 	bool factoryType::entityIsActive(entityType entityID) {
 		if (entityID >= getMaxEntity()) return false;
 		return entityManager.getEntityStatus(entityID) == entityStatus::kIsActive;
@@ -348,6 +352,9 @@ namespace png {
 		box.width = 0.0f;
 		box.height = 0.0f;
 		box.isGrid = false;
+
+		//float posX = 0.f;
+		//float posY = 0.f;
 
 		float posX = getRandomFloat(-GLHelper::width / 2.f, GLHelper::width / 2.f);
 		float posY = getRandomFloat(-GLHelper::height / 2.f, GLHelper::height / 2.f);

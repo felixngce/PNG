@@ -9,5 +9,7 @@ uniform mat4 model; // Model matrix
 void main(){
 vec4 transformedPosition = model * vec4(aVertexPosition, 0.0, 1.0);
 gl_Position = projection * transformedPosition;
+//gl_Position = model * vec4(aVertexPosition, 0.0, 1.0);
+
 TexCoord = aTexCoord;
 }
