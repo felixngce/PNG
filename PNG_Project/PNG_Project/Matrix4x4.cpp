@@ -59,7 +59,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // include files
 #include "Matrix4x4.h"
 #include "Vector2D.h"
-#include "Debug.h"
 
 #include <math.h>
 #include <iostream>
@@ -428,7 +427,6 @@ namespace png {
 
         if (*determinant == 0.0f) {
             //std::cerr << "Matrix is not invertible\n";
-            pngDebug::output("Matrix is not invertible\n");
             return;
         }
 

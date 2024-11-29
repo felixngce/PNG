@@ -13,24 +13,6 @@
     <ClCompile Include="Physics.cpp">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui.cpp">
-      <Filter>Imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\imgui_demo.cpp">
-      <Filter>Imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\imgui_draw.cpp">
-      <Filter>Imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\backends\imgui_impl_opengl2.cpp">
-      <Filter>Imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\imgui_tables.cpp">
-      <Filter>Imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\imgui_widgets.cpp">
-      <Filter>Imgui</Filter>
-    </ClCompile>
     <ClCompile Include="Maths.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
@@ -42,9 +24,6 @@
     </ClCompile>
     <ClCompile Include="Serialization.cpp">
       <Filter>File</Filter>
-    </ClCompile>
-    <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp">
-      <Filter>Imgui</Filter>
     </ClCompile>
     <ClCompile Include="Vector3D.cpp">
       <Filter>Maths</Filter>
@@ -59,9 +38,6 @@
     <ClCompile Include="NewInputHandler.cpp" />
     <ClCompile Include="Font.cpp" />
     <ClCompile Include="Audio.cpp" />
-    <ClCompile Include="GuiFile.cpp">
-      <Filter>Imgui</Filter>
-    </ClCompile>
     <ClCompile Include="ScriptEngine.cpp" />
     <ClCompile Include="ScriptConnector.cpp" />
     <ClCompile Include="Logic.cpp" />
@@ -82,9 +58,6 @@
     <ClCompile Include="Engine.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
-    <ClCompile Include="Debug.cpp">
-      <Filter>Engine</Filter>
-    </ClCompile>
     <ClCompile Include="InputLogic.cpp" />
     <ClCompile Include="SceneManager.cpp" />
   </ItemGroup>
@@ -101,9 +74,6 @@
     <ClInclude Include="Factory.h">
       <Filter>Engine</Filter>
     </ClInclude>
-    <ClInclude Include="Debug.h">
-      <Filter>Debug</Filter>
-    </ClInclude>
     <ClInclude Include="Events.h">
       <Filter>Events</Filter>
     </ClInclude>
@@ -113,30 +83,6 @@
     <ClInclude Include="Physics.h">
       <Filter>Physics</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imgui.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\backends\imgui_impl_glfw.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\backends\imgui_impl_opengl2.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imgui_internal.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imstb_rectpack.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imstb_textedit.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imstb_truetype.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imconfig.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
     <ClInclude Include="Maths.h">
       <Filter>Maths</Filter>
     </ClInclude>
@@ -145,9 +91,6 @@
     </ClInclude>
     <ClInclude Include="Serialization.h">
       <Filter>File</Filter>
-    </ClInclude>
-    <ClInclude Include="GuiFile.h">
-      <Filter>Imgui</Filter>
     </ClInclude>
     <ClCompile Include="Debug.cpp" />
     <ClCompile Include="File.cpp" />
@@ -165,9 +108,7 @@
     <ClCompile Include="Maths.cpp" />
     <ClCompile Include="Matrix3x3.cpp" />
     <ClCompile Include="Window.cpp" />
-    <ClCompile Include="HUDSystem.cpp" />
     <ClCompile Include="..\Extern\glad\src\glad.c" />
-    <ClCompile Include="ImGui\backends\imgui_impl_opengl3.cpp" />
     <ClCompile Include="Assets.cpp">
       <Filter>File</Filter>
     </ClCompile>
@@ -277,9 +218,6 @@
     </ClInclude>
     <ClInclude Include="Matrix3x3.h" />
     <ClInclude Include="Window.h" />
-    <ClInclude Include="HUDSystem.h" />
-    <ClInclude Include="ImGui\backends\imgui_impl_opengl3.h" />
-    <ClInclude Include="ImGui\backends\imgui_impl_opengl3_loader.h" />
     <ClInclude Include="Assets.h">
       <Filter>File</Filter>
     </ClInclude>
@@ -287,9 +225,6 @@
   <ItemGroup>
     <Filter Include="Engine">
       <UniqueIdentifier>{f7d7bfe5-beb3-430b-a5af-80eaa3f6884e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Debug">
-      <UniqueIdentifier>{f174a95d-8231-4a94-93dc-f31b2ac59edd}</UniqueIdentifier>
     </Filter>
     <Filter Include="Events">
       <UniqueIdentifier>{2decbf37-202e-4438-973c-d3962154a49c}</UniqueIdentifier>
@@ -302,9 +237,6 @@
     </Filter>
     <Filter Include="Graphics">
       <UniqueIdentifier>{aebe76bf-2227-4409-9865-cf0aa937b433}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Imgui">
-      <UniqueIdentifier>{9fe2fba4-cc86-4077-ac13-e9df760b94fb}</UniqueIdentifier>
     </Filter>
     <Filter Include="Maths">
       <UniqueIdentifier>{99579c52-b126-413d-a795-8f181ab20f94}</UniqueIdentifier>

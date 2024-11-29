@@ -36,7 +36,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Assets.h"
 #include "Events.h"
 #include "SystemManager.h"
-#include "GuiFile.h"
 #include "Camera.h"
 #include "CurrentContext.h"
 #include "SceneManager.h"
@@ -90,10 +89,10 @@ namespace png {
 		}
 		//////
 		//TODO: Put in public context
-		static ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail();}
-		static ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }
-		static ImVec2 windowPos;
-		static ImVec2 windowSize;
+		static Vector2DType getAvailableSize() { return { static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height)}; }
+		//static void* getWindowPosition(GLFWwindow* win) { return glfwGetWindowUserPointer(win); }
+		static Vector2DType windowPos;
+		static Vector2DType windowSize;
 		///////////
 		
 

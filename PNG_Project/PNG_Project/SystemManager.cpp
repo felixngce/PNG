@@ -50,24 +50,15 @@ namespace png {
 		std::string str;
 
 		time = measureTime([this]() {inputLogicSystem->update(); });
-		str = "Input Logic System time/frame: " + std::to_string(time);
-		pngDebug::output(str, 255, 255, 255);
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {logicSystem.update(); }) : 0;
-		str = "Logic System time/frame: " + std::to_string(time);
-		pngDebug::output(str, 255, 255, 255);
+
 
 		time = measureTime([this]() {transformationSystem.update(); });
-		str = "Transformation System time/frame: " + std::to_string(time);
-		pngDebug::output(str, 255, 255, 255);
 
 		time = measureTime([this]() {renderingSystem->update(); });
-		str = "Rendering System time/frame: " + std::to_string(time);
-		pngDebug::output(str, 255, 255, 255);
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
-		str = "Audio System time/frame: " + std::to_string(time);
-		pngDebug::output(str, 255, 255, 255);
 
 		//physicsSystem.update();
 		//animationSystem.update();

@@ -22,7 +22,6 @@ prior written consent of [Your Organization or Institute] is prohibited.
 /* End Header
 *****************************************************************/
 #include "NewInputHandler.h"     // Include custom input handler header
-#include "Debug.h"               // Include debug utilities for logging output
 #include <GLFW/glfw3.h>          // Include GLFW for window and input handling
 #include <typeindex>             // Include for type indexing
 #include <iostream>              // Include for console output
@@ -48,9 +47,9 @@ double InputHandler::mouseDragPressPosx{ 0 };
 double InputHandler::mouseDragPressPosy{ 0 };
 double InputHandler::mouseDragReleasePosx{ 0 };
 double InputHandler::mouseDragReleasePosy{ 0 };
-ImVec2 InputHandler::mouseDragOffset{ 0,0 };
-ImVec2 InputHandler::mouseScreenPos{ 0,0 };
-ImVec2 InputHandler::mousePrevPos{ 0,0 };
+Vector2DType InputHandler::mouseDragOffset{ 0,0 };
+Vector2DType InputHandler::mouseScreenPos{ 0,0 };
+Vector2DType InputHandler::mousePrevPos{ 0,0 };
 
 
 /**
@@ -92,8 +91,7 @@ void InputHandler::keyCallback(GLFWwindow* window, int key, int scancode, int ac
 // Function to handle key press events for debug logging
 void onKeyPress(const InputEvents::Event& event) {
     const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event); // Cast event to KeyEvent
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput(); // Get debug output instance
-
+    
     std::string keyChar;   // Initialize string for key character
     std::string keyOutput; // Initialize string for key event output
 
@@ -129,8 +127,6 @@ void onKeyPress(const InputEvents::Event& event) {
         + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
             keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat");
 
-    // Add key event output to debug
-    debug.addOutput(keyOutput);
 }
 
 // Static functions for checking key states
@@ -168,8 +164,7 @@ void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int actio
 // Function to handle mouse button press events for debug logging
 void onMouseButtonPress(const InputEvents::Event& event) {
     const auto& mouseEvent = static_cast<const InputEvents::MouseButtonEvent&>(event); // Cast event to MouseButtonEvent
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput(); // Get debug output instance
-
+    
     std::string mouseButtonName; // Initialize string for mouse button name
     std::string mouseOutput;     // Initialize string for mouse event output
 
@@ -187,8 +182,6 @@ void onMouseButtonPress(const InputEvents::Event& event) {
         + (mouseEvent.action == InputEvents::Action::PRESS ? "Press" :
             mouseEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat");
 
-    // Add mouse event output to debug
-    debug.addOutput(mouseOutput);
 }
 
 bool InputEvents::MouseButtonEvent::isMouseButtonPressed(int button) {
@@ -227,19 +220,21 @@ void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, doubl
 }
 // Gets mouse position relative to the game screen
 // Game screen origin at TOP LEFT, y increases downwards
-void InputHandler::getMousePosition(double& x, double& y) {
+void InputHandler::getMousePosition(double& x, double& y, GLFWwindow* window) {
     x = m_mouseX;
     y = m_mouseY;
-    ImVec2 screenPos = png::engineType::getWindowPosition();
+    glfwGetCursorPos(window, &x, &y);
+    Vector2DType screenPos = { static_cast<float>(x), static_cast<float>(y) };
+        //png::engineType::getWindowPosition(window_ptr);
 
-    ImVec2 screenSize = ImGui::GetWindowSize();
-    //ImVec2 screenSize = png::engineType::getAvailableSize();
+    //Vector2DType screenSize = GLFWwindow*;
+    Vector2DType screenSize = png::engineType::getAvailableSize();
 
     // Get screen position and size from engine
-    //ImVec2 screenPos = png::engineType::getWindowPosition();
-    //ImVec2 screenPos = png::currentContextType::getInstance().getEditorContext().getWindowPosition();
-    ////ImVec2 screenPos = currentContext.getEditorContext().windowPos;
-    //ImVec2 screenSize = png::currentContextType::getInstance().getEditorContext().getAvailableSize();
+    //Vector2DType screenPos = png::engineType::getWindowPosition();
+    //Vector2DType screenPos = png::currentContextType::getInstance().getEditorContext().getWindowPosition();
+    ////Vector2DType screenPos = currentContext.getEditorContext().windowPos;
+    //Vector2DType screenSize = png::currentContextType::getInstance().getEditorContext().getAvailableSize();
 
     // Adjust mouse position to be relative to screen position
     x -= screenPos.x;
@@ -254,14 +249,14 @@ void InputHandler::getScenePosition(double& x, double& y) {
     y = m_sceneY;
 }
 
-bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
+bool InputHandler::isMouseInScreen(Vector2DType screenPos, Vector2DType screenSize, GLFWwindow* window) {
 
     // Get the current mouse position
     double mousePosx{ 0 };
     double mousePosy{ 0 };
-	InputHandler::mousePrevPos = ImVec2(m_sceneX,m_sceneY);
+	InputHandler::mousePrevPos = Vector2DType(m_sceneX,m_sceneY);
 	//std::cout << "Mouse prev position: " << InputHandler::mousePrevPos.x << " " << InputHandler::mousePrevPos.y << std::endl;
-    InputHandler::getMousePosition(mousePosx, mousePosy);
+    InputHandler::getMousePosition(mousePosx, mousePosy, window);
 	//std::cout << "Mouse Position X: " << mousePosx << ", Mouse Position Y: " << mousePosy << "\n";
     //std::cout << " Scene Mouse Update \n";
 
@@ -312,7 +307,6 @@ void InputEvents::Dispatcher::dispatch(const Event& event) {
 // Function to handle spawning objects on specific key press
 void onObjectSpawn(const InputEvents::Event& event) {
     const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event); // Cast event to KeyEvent
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput(); // Get debug output instance
 
     std::string keyChar;              // Initialize string for key character
     std::string objectSpawnOutput;    // Initialize string for spawn event output
@@ -326,7 +320,6 @@ void onObjectSpawn(const InputEvents::Event& event) {
             + (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
                 keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat")
             + ", Objects Spawning = " + std::to_string(InputHandler::spawning);
-        debug.addOutput(objectSpawnOutput);
     }
 
 }
@@ -334,7 +327,6 @@ void onObjectSpawn(const InputEvents::Event& event) {
 
 void onCurrEntityDel(const InputEvents::Event& event) {
 	const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event); // Cast event to KeyEvent
-	pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput(); // Get debug output instance
 
 	std::string keyChar;              // Initialize string for key character
 	std::string objectSpawnOutput;    // Initialize string for spawn event output
@@ -348,7 +340,7 @@ void onCurrEntityDel(const InputEvents::Event& event) {
 			+ ", Action: "
 			+ (keyEvent.action == InputEvents::Action::PRESS ? "Press" :
 				keyEvent.action == InputEvents::Action::RELEASE ? "Release" : "Repeat");
-		debug.addOutput(objectSpawnOutput);
+
 	}
 	else if (keyEvent.key == GLFW_KEY_DELETE && keyEvent.action == InputEvents::Action::RELEASE) {
 		InputHandler::deleteCurrEntity = false;
@@ -358,12 +350,11 @@ void onCurrEntityDel(const InputEvents::Event& event) {
 
 void onScroll(const InputEvents::Event& event) {
     const auto& scrollEvent = static_cast<const InputEvents::MouseScrollEvent&>(event);
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
     std::string scrollOutput;
     // Use debug to output the scroll offsets (xoffset and yoffset)
     scrollOutput = "Scroll Event - X Offset: " + std::to_string(scrollEvent.xoffset)
                  + ", Scroll Event - Y Offset: " + std::to_string(scrollEvent.yoffset);
-    debug.addOutput(scrollOutput);
+
  }
 
 // For selecting entity
@@ -418,12 +409,12 @@ void onDragAndDrop(const InputEvents::Event& event) {
             }
             //if (InputHandler::isDragging) {
             //    InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
-            //    InputHandler::mouseDragOffset = ImVec2(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x, InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y));
+            //    InputHandler::mouseDragOffset = Vector2DType(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x, InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y));
             //    std::cout << "\nPress x: " << InputHandler::mouseDragPressPosx << ", Press y: " << InputHandler::mouseDragPressPosy;
             //    std::cout << "\nRelease x: " << InputHandler::mouseDragReleasePosx << ", Release y: " << InputHandler::mouseDragReleasePosy;
             //    std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
             //    InputHandler::mouseDragOffset = { 0.0, 0.0 };
-            //    InputHandler::mousePrevPos = ImVec2(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
+            //    InputHandler::mousePrevPos = Vector2DType(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
             //}
 
         }

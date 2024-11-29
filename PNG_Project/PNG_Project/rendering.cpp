@@ -32,7 +32,6 @@
 #include "Engine.h"
 #include "Vector2D.h"
 #include "System.h"
-#include "Debug.h"
 #include "Maths.h"
 #include "NewInputHandler.h"
 #include "Assets.h"
@@ -55,12 +54,8 @@ namespace png {
 		if (err != GL_NO_ERROR) {
 			std::string out = "OpenGL error ";
 			out += err + " at ";
-			pngDebug::output(out, true);
-			pngDebug::output(fname);
 			std::string out2 = ":" + line;
 			out2 += " - for ";
-			pngDebug::output(out2, true);
-			pngDebug::output(stmt);
 		}
 	}
 
@@ -112,7 +107,7 @@ namespace png {
 
 		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
-			pngDebug::output("OpenGL error when rendering");
+			
 		}
 		glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, shaderDataBuffer);
 
@@ -196,8 +191,7 @@ namespace png {
 				positionData += ", " + std::to_string(posData.pos.y);
 				positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
 				positionData += " Rotation: " + std::to_string(xformData.rotation);
-				pngDebug::output(positionData, true);
-
+				
 				objData.color = glm::vec4(colorData.r, colorData.g, colorData.b, 1.0f);
 
 				//objData.textureID = texture.id;
@@ -289,7 +283,6 @@ namespace png {
 
 			glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 			while (((err = glGetError())) != GL_NO_ERROR) {
-				pngDebug::output("OpenGL error when rendering 2");
 			}
 		}
 
@@ -446,7 +439,7 @@ namespace png {
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 				while (((err = glGetError())) != GL_NO_ERROR) {
-					pngDebug::output("OpenGL error when rendering TRIANGLES");
+					//pngDebug::output("OpenGL error when rendering TRIANGLES");
 				}
 		//=================================================== NON-INSTANCING RENDERING ===========================================================//
 
@@ -468,7 +461,7 @@ namespace png {
 			}
 			while ((err = glGetError()) != GL_NO_ERROR) {
 				//std::cerr << "OpenGL error: " << err << std::endl;
-				pngDebug::output("OpenGL error when rendering");
+				//pngDebug::output("OpenGL error when rendering");
 
 			}
 		//=================================================== DEBUG DRAWING ===========================================================//
@@ -612,7 +605,7 @@ namespace png {
 			glUniform1i(backgroundTexLoc, 1);
 		}
 		else {
-			pngDebug::output("Uniform location for backgroundTexture not found");
+			//pngDebug::output("Uniform location for backgroundTexture not found");
 		}
 
 		// Render the fullscreen quad
@@ -628,7 +621,7 @@ namespace png {
 		// Check for OpenGL errors
 		GLenum err;
 		while ((err = glGetError()) != GL_NO_ERROR) {
-			pngDebug::output("OpenGL error when rendering framebuffer");
+			//pngDebug::output("OpenGL error when rendering framebuffer");
 		}
 	}
 
@@ -657,7 +650,7 @@ namespace png {
 		glReadPixels(mouseX, screenHeight - mouseY - 1, 1, 1, GL_RGB, GL_UNSIGNED_BYTE, pixelData);
 		GLenum err = glGetError();
 		while (((err = glGetError())) != GL_NO_ERROR) {
-			pngDebug::output("OpenGL error reading color");
+			//pngDebug::output("OpenGL error reading color");
 		}
 		//std::cout << "Color: " << (int)pixelData[0] << ", " << (int)pixelData[1] << ", " << (int)pixelData[2] << std::endl;
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -840,7 +833,7 @@ namespace png {
 
 		// Check for completeness
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
-			pngDebug::output("OpenGL frame buffer failed");
+			//pngDebug::output("OpenGL frame buffer failed");
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
@@ -874,7 +867,7 @@ namespace png {
 
 		// Check for completeness
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
-			pngDebug::output("OpenGL color picking framebuffer failed");
+			//pngDebug::output("OpenGL color picking framebuffer failed");
 		}
 
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
@@ -1067,14 +1060,11 @@ namespace png {
 			for (int j = 7; j >= 0; --j) {
 				std::cout << ((data[i] >> j) & 1);
 
-				pngDebug::output("%d", ((data[i] >> j)) & 1, 255, 0, 255);
 			}
 			std::cout << " ";  // Separate bytes for readability
-			pngDebug::output(" ", 255, 0, 255);
 
 		}
 		std::cout << std::endl;
-		pngDebug::output("\n", 255, 0, 255);
 		delete[] data;
 	}
 

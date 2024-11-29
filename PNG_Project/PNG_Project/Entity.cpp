@@ -24,14 +24,13 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Entity.h"
 
 //Debug
-#include "Debug.h"
 #include <string>
 #include <vector>
 
 namespace png {
 	std::vector<std::string> vectorOfStr = {};
 	std::string str = {};
-	pngDebug::EntityDetails& ent = pngDebug::EntityDetails::getOutput();
+	
 
 	entityManagerType::entityManagerType() : entityIDArray{}, signatureArray{}, prefabArray{}, entityCount{} {
 		entityIDArray.resize(maxEntityNumber);
@@ -123,11 +122,6 @@ namespace png {
 
 	void entityManagerType::setSignature(entityType entityID, componentIDType componentID, bool valid) {
 		if (entityIDArray[entityID] == entityStatus::kInactive) {
-			//std::cerr << "Attempt to set signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
-			//pngDebug::output("Attempt to set signature for invalid entity: Entity %d. Function: __FUNCSIG__", entityID);
-			ent.addOutput("Attempt to set signature for invalid entity: Entity ");
-			ent.addOutput(std::to_string(entityID));
-			ent.addOutput(".Function: __FUNCSIG__");
 				
 		}
 		else {
@@ -146,10 +140,7 @@ namespace png {
 		if (entityIDArray[entityID] == entityStatus::kInactive) {
 			//std::cerr << "Attempt to check signature for invalid entity: Entity " << entityID << ". Function: " << __FUNCSIG__;
 //			pngDebug::output(entityID, "Attempt to set signature for invalid entity: %d Function: __FUNCSIG__");
-			ent.addOutput("Attempt to set signature for invalid entity: Entity ");
-			ent.addOutput(std::to_string(entityID));
-			ent.addOutput(".Function: __FUNCSIG__");
-
+			
 			return false;
 		}
 		else {
@@ -240,7 +231,6 @@ namespace png {
 		}
 		
 		if (!item.HasMember("signature") || !item["signature"].IsString()) {
-			ent.addOutput("No Signature Function: __FUNCSIG__");
 		}
 		std::bitset<32> signatureBit(item["signature"].GetString());
 		signatureArray[entityID] = signatureBit;

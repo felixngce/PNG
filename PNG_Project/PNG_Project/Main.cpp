@@ -49,34 +49,29 @@ int main() {
 #endif
 
 
-    try {
-        FPSControlType& fpsControl = FPSControlType::getInstance();
-        engineType coreEngine{};
-        // Set error callback (optional but useful for debugging)
+    FPSControlType& fpsControl = FPSControlType::getInstance();
+    engineType coreEngine{};
+    // Set error callback (optional but useful for debugging)
 
-        if (!coreEngine.init()) {
-            //Debug for fail init
-            //std::cout << "init fail" << std::endl;
-            throw("Core Engine: init fail");
-        }
-        /* Loop until the user closes the window */
-        while (coreEngine.engineRunning())
-        {
-            //Start time of game loop, Ensure always at the top
-            fpsControl.start();
-
-            coreEngine.run();
-
-            //End Time of Game loop. Always at the bottom
-            fpsControl.end();
-        }
-
-        coreEngine.unload();
-        return 0;
+    if (!coreEngine.init()) {
+        //Debug for fail init
+        //std::cout << "init fail" << std::endl;
+        throw("Core Engine: init fail");
     }
-    catch(...) {
-       pngDebug::catching(); 
+    /* Loop until the user closes the window */
+    while (coreEngine.engineRunning())
+    {
+        //Start time of game loop, Ensure always at the top
+        fpsControl.start();
+
+        coreEngine.run();
+
+        //End Time of Game loop. Always at the bottom
+        fpsControl.end();
     }
+
+    coreEngine.unload();
     return 0;
+    
     
 }

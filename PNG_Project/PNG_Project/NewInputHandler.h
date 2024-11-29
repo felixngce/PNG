@@ -24,7 +24,8 @@ prior written consent of [Your Organization or Institute] is prohibited.
 #include <vector>
 #include <memory>
 #include <typeindex>
-#include "ImGui/imgui.h"
+
+#include "Vector2D.h"
 
 
 // Forward declare GLFW
@@ -108,7 +109,7 @@ public:
     static InputEvents::Dispatcher dispatcher;
     // Function to get the current mouse position
 
-    static void getMousePosition(double& x, double& y);
+    static void getMousePosition(double& x, double& y, GLFWwindow* s);
     static bool spawning;
     static bool audio5;
     static bool audio6;
@@ -121,11 +122,11 @@ public:
     static double mouseDragPressPosy;
     static double mouseDragReleasePosx;
     static double mouseDragReleasePosy;
-    static ImVec2 mouseDragOffset;
-    static ImVec2 mousePrevPos;
-    static ImVec2 mouseScreenPos;
+    static Vector2DType mouseDragOffset;
+    static Vector2DType mousePrevPos;
+    static Vector2DType mouseScreenPos;
 
-    static bool isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
+    static bool isMouseInScreen(Vector2DType screenPos, Vector2DType screenSize, GLFWwindow* window);
     static void getScenePosition(double& x, double& y);
 
 private:

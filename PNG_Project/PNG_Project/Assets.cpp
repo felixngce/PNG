@@ -157,8 +157,8 @@ namespace png {
 		}
 		else {
 			//std::cerr << "Failed to load texture: " << filename << std::endl;
-			pngDebug::output("Failed to load texture");
-			pngDebug::output(fileName, true);
+			/*pngDebug::output("Failed to load texture");
+			pngDebug::output(fileName, true);*/
 			glDeleteTextures(1, &textureID);
 			textureID = 0;
 		}
