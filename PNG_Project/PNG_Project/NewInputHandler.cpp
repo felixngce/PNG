@@ -51,7 +51,7 @@ double InputHandler::mouseDragReleasePosy{ 0 };
 ImVec2 InputHandler::mouseDragOffset{ 0,0 };
 ImVec2 InputHandler::mouseScreenPos{ 0,0 };
 ImVec2 InputHandler::mousePrevPos{ 0,0 };
-bool InputEvents::KeyEvent::isLastKeyPressed = false;
+//bool InputEvents::KeyEvent::isLastKeyPressed = false;
 
 
 /**
