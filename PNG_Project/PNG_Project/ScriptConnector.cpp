@@ -44,6 +44,10 @@ namespace png {
 		}
 	}
 
+	entityType scriptConnectorType::loadPrefab(std::string prefabName) {
+		return componentFactory->loadPrefab(prefabName);
+	}
+
 	void scriptConnectorType::addFunction() {
 		ADD_INTERNAL_CALL(positionComponentGetData);
 		ADD_INTERNAL_CALL(positionComponenSetData);
@@ -60,6 +64,7 @@ namespace png {
 		ADD_INTERNAL_CALL(entityHasComponent);
 		ADD_INTERNAL_CALL(getReferencedEntity);
 		ADD_INTERNAL_CALL(getReferencedEntitySize);
+		ADD_INTERNAL_CALL(loadPrefab);
 
 		ADD_INTERNAL_CALL(isMousePressed);
 		ADD_INTERNAL_CALL(isMouseReleased);
@@ -87,15 +92,18 @@ namespace png {
 				MonoType* monoComponentType = mono_reflection_type_get_type(componentType);
 				return scriptConnectorType::getInstance().hasMonoComponent(monoComponentType, entityID);
 			}
-
 			entityType getReferencedEntity(entityType entityID, int index) {
 				const std::vector<entityType>& array = scriptConnectorType::getInstance().getData<scriptComponentType>(entityID).referencedEntity;
 
 				return array[index];
 			}
-
 			std::size_t getReferencedEntitySize(entityType entityID) {
 				return scriptConnectorType::getInstance().getData<scriptComponentType>(entityID).referencedEntity.size();
+			}
+			entityType loadPrefab(MonoString* prefabName) {
+				char* utf8String = mono_string_to_utf8(prefabName);
+				std::string cppString(utf8String);
+				return scriptConnectorType::getInstance().loadPrefab(cppString);
 			}
 
 			//Input

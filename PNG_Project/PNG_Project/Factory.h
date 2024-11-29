@@ -224,10 +224,12 @@ namespace png {
 		/*
 		\brief
 			Load Prefab into active entity
-		\param fileName
-			
+		\param prefabName
+			the name of the prefab
+		\return
+			entity ID of the entity created from the prefab
 		*/
-		void loadPrefab(std::string prefabName);
+		entityType loadPrefab(std::string prefabName);
 		/*
 		\brief
 			Save the prefab into json file

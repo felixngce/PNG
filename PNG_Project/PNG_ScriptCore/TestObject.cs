@@ -29,16 +29,24 @@ namespace png
             if (inputType.isKeyPressed(keycodeType.kA)) posVector.x -= 100f * (float)dt;
             if (inputType.isKeyPressed(keycodeType.kS)) posVector.y += 100f * (float)dt;
             if (inputType.isKeyPressed(keycodeType.kD)) posVector.x += 100f * (float)dt;
+
+            if (inputType.isKeyPressed(keycodeType.kE))
+            {
+                ulong test = factoryType.loadPrefab("Prefab");
+                Console.WriteLine($"test entity Id: {test}");
+            }
             //pass back the updated pos
             objectPos.pos = posVector;
 
-            if (objectPos.pos.x > entities[1].getComponent<positionComponentType>().pos.x)
-            {
-                positionComponentType entities1Pos = entities[1].getComponent<positionComponentType>();
-                vector2DType posVector1 = entities1Pos.pos;
-                posVector1.x -= 400f * (float)dt;
-                entities1Pos.pos = posVector1;
-            }
+            
+
+            //if (objectPos.pos.x > entities[1].getComponent<positionComponentType>().pos.x)
+            //{
+            //    positionComponentType entities1Pos = entities[1].getComponent<positionComponentType>();
+            //    vector2DType posVector1 = entities1Pos.pos;
+            //    posVector1.x -= 400f * (float)dt;
+            //    entities1Pos.pos = posVector1;
+            //}
 
 
         }

@@ -1,0 +1,70 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.5698422193527222,
+                "g": 0.07844211906194687,
+                "b": 0.9691411256790161,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -616.011474609375,
+                "y": -40.505706787109375
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Libra_Logo"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 400.0,
+                "Height": 144.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.03865943104028702,
+                "g": 0.9384423494338989,
+                "b": 0.002046793233603239,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 211.5045166015625,
+                "y": 147.59515380859375
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.4800000190734863,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Libra_Logo"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": -107374176.0,
+                "Height": -107374176.0
+            },
+            "Script Component": {
+                "Script Name": "png.testObject",
+                "Referenced Entities": []
+            }
+        }
+    ]
+}

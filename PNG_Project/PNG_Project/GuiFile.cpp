@@ -170,9 +170,7 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
                     factoryRf.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
                 }
                 if (s == "Prefab") {
-                    relativePathString.substr(relativePathString.find_last_of("\\") + 1);
-                    std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
-                    factoryRf.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+                    factoryRf.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1, relativePathString.find_last_of(".") - (relativePathString.find_last_of("\\") + 1)));
                 }
             }
         }
