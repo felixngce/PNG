@@ -150,6 +150,4 @@ void onLMouseReleaseSelectingEntity(const InputEvents::Event& event);
 void onScroll(const InputEvents::Event& event);
 void onDragAndDrop(const InputEvents::Event& event);
 void audioKeyPress(const InputEvents::Event& event);
-//void WindowFocusCallback(GLFWwindow* window, int focused, const InputEvents::Event& event);
-static void HandleInput(GLFWwindow* window);
 

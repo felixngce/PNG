@@ -124,15 +124,6 @@ namespace png {
 		return ptr_window;
 	}
 
-	//void update() {
-	//	glfwMakeContextCurrent(ptr_window);
-
-	//	// Main loop
-	//	while (!glfwWindowShouldClose(ptr_window)) {
-	//		glfwPollEvents();
-	//		HandleInput(window); // Call HandleInput to check key press and minimize window
-	//	}
-	//}
 
 }
 

@@ -36,5 +36,4 @@ namespace png {
 		static GLFWwindow* getWindowContext();
 	};
 
-	//static void MinimizeWindow(GLFWwindow* window);
 }
