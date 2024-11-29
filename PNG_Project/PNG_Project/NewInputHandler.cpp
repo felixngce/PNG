@@ -387,7 +387,7 @@ void onDragAndDrop(const InputEvents::Event& event) {
     if (InputHandler::isMouseInScene) {
         if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseButtonEvent*>(&event)) {
 
-            pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
+            
             std::string dragOutput;
 
             
@@ -399,7 +399,7 @@ void onDragAndDrop(const InputEvents::Event& event) {
                 // Use debug to output the scroll offsets (xoffset and yoffset)
                 dragOutput = "Dragging is: " + std::to_string(InputHandler::isEntityDragging) + "Mouse Position X: " + std::to_string(InputHandler::mouseDragPressPosx)
                     + ", Mouse Position Y: " + std::to_string(InputHandler::mouseDragPressPosy);
-                debug.addOutput(dragOutput);
+                
 
 
                 /*std::cout << "Dragging is: " << std::to_string(InputHandler::isDragging) << "Mouse Position X: " << std::to_string(mouseDragPressPosx)
@@ -413,7 +413,7 @@ void onDragAndDrop(const InputEvents::Event& event) {
 
                 dragOutput = "Dragging is: " + std::to_string(InputHandler::isEntityDragging) + "Mouse Position X: " + std::to_string(InputHandler::mouseDragReleasePosx)
                     + ", Mouse Position Y: " + std::to_string(InputHandler::mouseDragReleasePosy);
-                debug.addOutput(dragOutput);
+                
 
             }
             //if (InputHandler::isDragging) {
@@ -439,8 +439,7 @@ void onDragAndDrop(const InputEvents::Event& event) {
 // Function to handle audio key presses
 void audioKeyPress(const InputEvents::Event& event) {
     const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event); // Cast event to KeyEvent
-    pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput(); // Get debug output instance
-
+    
     std::string output; // Initialize string for audio output
 
     // Handle specific keys for audio control
@@ -448,19 +447,19 @@ void audioKeyPress(const InputEvents::Event& event) {
         InputHandler::audio5 = true;  // Set audio5 flag to true
         std::cout << "5 is pressed";  // Print to console
         output = "MUSIC";             // Set output message for audio
-        debug.addOutput(output);       // Add to debug output
+    
     }
     if (keyEvent.key == GLFW_KEY_6) {
         InputHandler::audio6 = true;  // Set audio6 flag to true
         std::cout << "6 is pressed";  // Print to console
         output = "SFX";               // Set output message for audio
-        debug.addOutput(output);       // Add to debug output
+    
     }
     if (keyEvent.key == GLFW_KEY_7) {
         InputHandler::audio7 = true;  // Set audio7 flag to true
         std::cout << "7 is pressed";  // Print to console
         output = "MUTE";              // Set output message for audio
-        debug.addOutput(output);       // Add to debug output
+    
     }
 
 }
