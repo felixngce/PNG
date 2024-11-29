@@ -1030,6 +1030,18 @@ namespace png {
 			ImGui::EndCombo();
 		}
 
+
+		if (selectedEntity != -1) {
+			// Retrieve the script component of the selected entity
+			if (componentFactory.hasComponent<scriptComponentType>(selectedEntity)) {
+				auto& scriptComponent = componentFactory.getComponentData<scriptComponentType>(selectedEntity);
+				curScript = scriptComponent.scriptName; // Update `curScript` to match the current entity
+			}
+			else {
+				curScript.clear(); // Clear if no script is associated with this entity
+			}
+		}
+
 		const std::unordered_map<std::string, std::unique_ptr<scriptClassType>>& scriptClassMap = scriptEngineType::getInstance().getEntityClassesMap();
 		//Selction for script
 		if (ImGui::BeginCombo("Script", curScript.empty() ? "Select Script" : curScript.c_str())) {
