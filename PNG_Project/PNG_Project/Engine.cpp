@@ -72,7 +72,7 @@ namespace png {
 	//std::string VectorTests;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
-
+	char globalText[256];
 	std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
 	int fontSize = 48;
 	
@@ -197,8 +197,8 @@ namespace png {
 		ImGui::Text("existing file name is given.");
 		gui::end();
 		gui::begin("Text");
-		static char text[256] = "";
-		ImGui::InputTextWithHint("Text", "Add text here", text, 256);
+		//char globalText[256] = "";
+		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
 		static bool add = false;
 		add = ImGui::Button("Add Text");
 		gui::end();
