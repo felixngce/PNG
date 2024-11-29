@@ -212,3 +212,5 @@ directory_iterator::directory_iterator: The system cannot find the path specifie
 directory_iterator::directory_iterator: The system cannot find the path specified.: "Extern/Assets"
 directory_iterator::directory_iterator: The system cannot find the path specified.: "PNG_Project"
 directory_iterator::directory_iterator: The system cannot find the path specified.: "./Extern/Assets"
+Fri Nov 29 11:22:41 2024
+Accessing invalid Component

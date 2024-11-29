@@ -9,6 +9,8 @@ using TimePoint = std::chrono::time_point<Clock>;
 namespace png {
 	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : 	 
 		transformationSystem{factoryRf, assetsManagerRf}, 
+
+		audioSystem{ factoryRf, assetsManagerRf },
 		logicSystem{factoryRf}{
 		#ifdef ENABLE_EDITOR
 			renderingSystem = std::make_unique<editorRenderingSystemType>(factoryRf, assetsManagerRf);
@@ -21,8 +23,6 @@ namespace png {
 		#endif
 	}
 
-		logicSystem{factoryRf},
-		audioSystem{ factoryRf, assetsManagerRf } {}
 	
 	double measureTime(std::function<void()> systemFunction) {
 		
@@ -39,7 +39,6 @@ namespace png {
 		//animationSystem.init();
 		renderingSystem->init();
 		audioSystem.init();
-		renderingSystem.init();
 		transformationSystem.init();
 		// audio init
 		//audioEngine::init(assetsManagerRf);
@@ -67,16 +66,12 @@ namespace png {
 		//double audioTime = measureTime([this]() {audioEngine::update(); });
 
 
-		std::string str = "Editor Input Logic System time/frame: ";
+		str = "Editor Input Logic System time/frame: ";
 		str += std::to_string(inputLogicTime);
 		pngDebug::output(str, 255, 255, 255);
 
 		str = "Logic System time/frame: ";
 		str += std::to_string(logicTime);
-
-		time = measureTime([this]() {renderingSystem.update(); });
-		str = "Rendering System time/frame: " + std::to_string(time);
-		pngDebug::output(str, 255, 255, 255);
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
 		str = "Audio System time/frame: " + std::to_string(time);
