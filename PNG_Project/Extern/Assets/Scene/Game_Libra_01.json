@@ -1,0 +1,735 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.6819276213645935,
+                "g": 0.4038405418395996,
+                "b": 0.34485870599746704,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 2.0,
+                "y": -2.000000238418579
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Game_BG"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1920.0,
+                "Height": 1080.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.30292993783950806,
+                "g": 0.23380035161972046,
+                "b": 0.7977061867713928,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -288.0,
+                "y": -96.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Board"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 352.0,
+                "Height": 483.0
+            },
+            "Script Component": {
+                "Script Name": "png.board",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 0.8501375913619995,
+                "g": 0.7804815769195557,
+                "b": 0.9959530234336853,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 288.0,
+                "y": -96.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Board"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 352.0,
+                "Height": 483.0
+            },
+            "Script Component": {
+                "Script Name": "png.board",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 3
+            },
+            "Color Component": {
+                "r": 0.8653844594955444,
+                "g": 0.8771528005599976,
+                "b": 0.9329538941383362,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -400.0,
+                "y": 80.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 4
+            },
+            "Color Component": {
+                "r": 0.9611396193504333,
+                "g": 0.587859570980072,
+                "b": 0.2947014570236206,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -288.0,
+                "y": 80.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 5
+            },
+            "Color Component": {
+                "r": 0.760868489742279,
+                "g": 0.791597843170166,
+                "b": 0.5522432327270508,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -176.0,
+                "y": 80.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 6
+            },
+            "Color Component": {
+                "r": 0.21610647439956665,
+                "g": 0.3609837293624878,
+                "b": 0.5605618357658386,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -400.0,
+                "y": -24.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 7
+            },
+            "Color Component": {
+                "r": 0.6938042044639587,
+                "g": 0.7184575796127319,
+                "b": 0.9465144276618958,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -288.0,
+                "y": -24.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 8
+            },
+            "Color Component": {
+                "r": 0.14552444219589233,
+                "g": 0.2103874683380127,
+                "b": 0.2934420704841614,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -176.0,
+                "y": -24.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 9
+            },
+            "Color Component": {
+                "r": 0.19236838817596436,
+                "g": 0.3736989498138428,
+                "b": 0.7838788032531738,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -400.0,
+                "y": -136.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 10
+            },
+            "Color Component": {
+                "r": 0.11773437261581421,
+                "g": 0.7223187685012817,
+                "b": 0.6854236721992493,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -288.0,
+                "y": -136.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 11
+            },
+            "Color Component": {
+                "r": 0.9920841455459595,
+                "g": 0.8121518492698669,
+                "b": 0.7134377956390381,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -176.0,
+                "y": -136.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 12
+            },
+            "Color Component": {
+                "r": 0.010136723518371582,
+                "g": 0.8456559181213379,
+                "b": 0.6638100147247314,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 400.0,
+                "y": 80.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 13
+            },
+            "Color Component": {
+                "r": 0.014561831951141357,
+                "g": 0.15576261281967163,
+                "b": 0.8680680990219116,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 288.0,
+                "y": 80.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 14
+            },
+            "Color Component": {
+                "r": 0.5159342885017395,
+                "g": 0.6493682861328125,
+                "b": 0.24384450912475586,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 176.0,
+                "y": 80.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 15
+            },
+            "Color Component": {
+                "r": 0.022485673427581787,
+                "g": 0.8210855722427368,
+                "b": 0.07220083475112915,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 400.0,
+                "y": -24.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 16
+            },
+            "Color Component": {
+                "r": 0.45842987298965454,
+                "g": 0.313049852848053,
+                "b": 0.6722224354743958,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 288.0,
+                "y": -24.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 17
+            },
+            "Color Component": {
+                "r": 0.8338098526000977,
+                "g": 0.5515187978744507,
+                "b": 0.497361421585083,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 176.0,
+                "y": -24.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 18
+            },
+            "Color Component": {
+                "r": 0.012828171253204346,
+                "g": 0.37280428409576416,
+                "b": 0.9140206575393677,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 400.0,
+                "y": -136.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 19
+            },
+            "Color Component": {
+                "r": 0.33426088094711304,
+                "g": 0.6130697131156921,
+                "b": 0.24038165807724,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 288.0,
+                "y": -136.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 20
+            },
+            "Color Component": {
+                "r": 0.5808229446411133,
+                "g": 0.10942864418029785,
+                "b": 0.9732237458229065,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 176.0,
+                "y": -136.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.boardGrid",
+                "Referenced Entities": []
+            }
+        }
+    ]
+}
