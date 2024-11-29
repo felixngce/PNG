@@ -11,6 +11,10 @@ namespace png {
 		virtual void init() override;
 		virtual void update() override;
 		virtual void terminate() override;
+		//void windowFocusCallback(GLFWwindow* window, int focused);
+		void altTabKeyCheck(const InputEvents::Event& event);
+		static bool isFocused(GLFWwindow* window);
+		void isMinimiseScreen(GLFWwindow* window);
 
 		//void processEvent(baseEventType event);
 

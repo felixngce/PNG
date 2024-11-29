@@ -52,7 +52,10 @@ namespace InputEvents {
         static bool isKeyPressed(int key);
         static bool isKeyRepeated(int key);
         static bool isKeyReleased(int key);
-        KeyEvent(int key, Action action) : key(key), action(action) {}
+        //std::deque<KeyEvent> keyEvents;
+        KeyEvent(int key, Action action) : key(key), action(action) {
+
+        }
         
     };
 

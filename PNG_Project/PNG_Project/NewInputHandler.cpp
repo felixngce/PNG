@@ -127,9 +127,9 @@ void onKeyPress(const InputEvents::Event& event) {
     bool isReleased = InputEvents::KeyEvent::isKeyReleased(keyEvent.key);
     bool isRepeated = InputEvents::KeyEvent::isKeyRepeated(keyEvent.key);
 
-    std::cout << keyChar << " key is pressed: " << isPressed << '\n'
+ /*   std::cout << keyChar << " key is pressed: " << isPressed << '\n'
               << keyChar << " key is repeated: "<< isRepeated << '\n'
-              << keyChar << " key is released: " << isReleased << '\n';
+              << keyChar << " key is released: " << isReleased << '\n';*/
 
     // Format the key output string
     keyOutput = "Key Event - Key: " + keyChar

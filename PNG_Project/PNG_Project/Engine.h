@@ -95,6 +95,8 @@ namespace png {
 		static ImVec2 windowPos;
 		static ImVec2 windowSize;
 		///////////
+
+		
 		
 
 	private:
@@ -136,7 +138,7 @@ namespace png {
 		double totalElapsedTime;
 		double FPS;
 	};
-
+	
 
 }
 

@@ -63,6 +63,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 
+
 namespace png {
 
 
@@ -70,7 +71,6 @@ namespace png {
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
 	entityType engineType::selectedEntity = SIZE_MAX;
-
 
 	//std::string MatrixTests;
 	//std::string VectorTests;
@@ -130,6 +130,8 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onCurrEntityDel);
 		gui::init(window->ptr_window);
+		
+		//glfwSetWindowFocusCallback(window->ptr_window, inputLogicSystemType::windowFocusCallback);
 
 		/*****************************/
 
@@ -160,7 +162,12 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT);
 		
 
-
+		if (!inputLogicSystemType::isFocused(window->ptr_window)) {
+			glfwIconifyWindow(window->ptr_window);
+			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+				currentContext.getSceneContext().setState(testSceneStateType::kPause);
+			}
+		}
 		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
 
