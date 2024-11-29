@@ -126,22 +126,6 @@ namespace png {
 		*/
 		const signatureType& getSignature(entityType);
 
-		/*
-		\brief
-			saves the scene to the folder
-		\param fileName
-			name to save the scene under
-		*/
-		void saveFile(std::string fileName);
-
-
-		/*
-		\brief
-			loads the scene to the folder
-		\param fileName
-			name to load the scene under
-		*/
-		void loadFile(std::string fileName);
 		/*********************************Entity Component Data************************************/
 
 		/*
@@ -239,14 +223,16 @@ namespace png {
 
 		/*
 		\brief
-			Load all the template from json and save into the prefab array
+			Load Prefab into active entity
+		\param fileName
+			
 		*/
-		void loadPrefab();
+		void loadPrefab(std::string prefabName);
 		/*
 		\brief
-			save all the prefab in the prefaba array to seperate json
+			Save the prefab into json file
 		*/
-		void savePrefab();
+		void savePrefab(entityType entityID, std::string prefabName);
 		/*
 		\brief
 			clone the prefab to active entity

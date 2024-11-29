@@ -49,10 +49,8 @@ namespace png {
 		double time{};
 		std::string str;
 
-;
-
 		time = measureTime([this]() {inputLogicSystem->update(); });
-		str = "Logic Input System time/frame: " + std::to_string(time);
+		str = "Input Logic System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {logicSystem.update(); }) : 0;
@@ -64,7 +62,7 @@ namespace png {
 		pngDebug::output(str, 255, 255, 255);
 
 		time = measureTime([this]() {renderingSystem->update(); });
-		str = "Render System time/frame: " + std::to_string(time);
+		str = "Rendering System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
