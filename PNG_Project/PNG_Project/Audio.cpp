@@ -140,14 +140,14 @@ namespace png {
             );
 
             if (result != FMOD_OK) {
-                std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << " while playing: " << audioName << std::endl;
+                //std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << " while playing: " << audioName << std::endl;
                 return;
             }
 
             // Configure channel settings
             if (channel) {
 				float masterVolume = audioType::BGM ? bgmVolume : sfxVolume;
-				std::cout << "Playing audio '" << audioName << "' with volume " << masterVolume * audioAsset.volume << std::endl;
+                //std::cout << "Playing audio '" << audioName << "' with volume " << masterVolume * audioAsset.volume << std::endl;
 				channel->setVolume(masterVolume * audioAsset.volume); // Volume range: 0.0f to 1.0f
                 channel->setMode(FMOD_LOOP_NORMAL); // Enables looping
                 channel->setLoopCount(audioAsset.type == audioType::BGM ? -1 : 0); // Infinite loop for BGM, once for SFX
@@ -155,7 +155,7 @@ namespace png {
             }
         }
         catch (const std::exception& ex) {
-            std::cerr << "Error: Failed to play audio '" << audioName << "'. " << ex.what() << std::endl;
+            //std::cerr << "Error: Failed to play audio '" << audioName << "'. " << ex.what() << std::endl;
         }
     }
     

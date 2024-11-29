@@ -70,20 +70,20 @@ namespace png {
 
 		for (int row = 0; row < cols; ++row) {
 			for (int col = 0; col < rows; ++col) {
-				std::cout << matrix[col][row] << " ";
+				//std::cout << matrix[col][row] << " ";
 			}
-			std::cout << std::endl;
+			//std::cout << std::endl;
 		}
 	}
 
 	void printGLMMatrix(const glm::mat4& matrix) {
-		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
+		//std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
 		for (int i = 0; i < 4; ++i) {
-			std::cout << "| ";
+			//std::cout << "| ";
 			for (int j = 0; j < 4; ++j) {
-				std::cout << matrix[i][j] << " ";
+				//std::cout << matrix[i][j] << " ";
 			}
-			std::cout << "|" << std::endl;
+			//std::cout << "|" << std::endl;
 		}
 	}
 
@@ -1058,13 +1058,13 @@ namespace png {
 		for (std::size_t i = 0; i < size; ++i) {
 			// Print each byte as a series of 8 bits
 			for (int j = 7; j >= 0; --j) {
-				std::cout << ((data[i] >> j) & 1);
+				//std::cout << ((data[i] >> j) & 1);
 
 			}
-			std::cout << " ";  // Separate bytes for readability
+			//std::cout << " ";  // Separate bytes for readability
 
 		}
-		std::cout << std::endl;
+		//std::cout << std::endl;
 		delete[] data;
 	}
 

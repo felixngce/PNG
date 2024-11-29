@@ -96,7 +96,7 @@ namespace png {
 				std::cout << "Editor Mode" << std::endl;
 		#else
 				engineMode = kPlay;
-				std::cout << "Game Runtime Mode" << std::endl;
+				//std::cout << "Game Runtime Mode" << std::endl;
 		#endif
 
 		/****Engine component Init****/
@@ -134,11 +134,11 @@ namespace png {
 		FontRenderer::Init();
 
 
-		if (!FontRenderer::LoadFont(fontPath, fontSize, 27)) {
-			std::cerr << "Failed" << std::endl;
-		}
+		if (!FontRenderer::LoadFont(fontPath, fontSize, 27)) {}
 		//================ FONT RENDERING ================//
-
+		//================ SCENE LOADING =================//
+		sceneManager.loadScene("scene_01");
+		//================ SCENE LOADING =================//
 		running = true;
 		return kOk;
 	}
@@ -171,17 +171,10 @@ namespace png {
 			boxCollider2DComponentType gridColliBox = componentFactory.getComponentData<boxCollider2DComponentType>(i);
 			if (gridColliBox.isGrid) {
 				positionComponentType gridPos = componentFactory.getComponentData<positionComponentType>(i);
-				//std::cout << "Selected Pos: " << selectedPos.pos.x << ", " << selectedPos.pos.y << std::endl;
-				//std::cout << "Grid Pos: " << gridPos.pos.x << ", " << gridPos.pos.y << std::endl;
-				//std::cout << "Grid Width: " << gridColliBox.width << ", Grid Height: " << gridColliBox.height << std::endl;
 				if (physicsSystem::isTileInGrid(Vector2DType{ selectedPos.pos.x,selectedPos.pos.y },
 					Vector2DType{ gridPos.pos.x ,gridPos.pos.y }, gridColliBox.width, gridColliBox.height)) {
-					std::cout << "Collision detected" << std::endl;
 					componentFactory.setComponent<positionComponentType>(selectedEntity, gridPos);
 					
-				}
-				else {
-					std::cout << "No Collision" << std::endl;
 				}
 			}
 		}

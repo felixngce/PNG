@@ -179,7 +179,7 @@ float Vector2DType::gradientOfLine(const Vector2DType& point1, const Vector2DTyp
     }
 
     if (point2.getY() == point1.getY()) {
-        std::cout << "Line is horizontal, gradient = 0." << std::endl;
+        //std::cout << "Line is horizontal, gradient = 0." << std::endl;
         return 0.0f; // Explicitly return 0 for a horizontal line
     }
 
@@ -341,7 +341,7 @@ Vector2DType Vector2DType::reflection_PointToLine(const Vector2DType& point, con
 // Utility function to test the vector
 std::string Vector2DType::vector2dTestCases() {
     std::string VectorCases = "";
-        std::cout << "\n---- Testing Cases for Vector2D ----\n";
+        //std::cout << "\n---- Testing Cases for Vector2D ----\n";
         VectorCases+= "\n---- Testing Cases for Vector2D ----\n";
         // Create some vectors to test
         Vector2DType vec10(1.0f, 1.0f);   // First vector
@@ -350,80 +350,80 @@ std::string Vector2DType::vector2dTestCases() {
 
         // Test vector addition
         Vector2DType resultAdd = vec10 + vec20;
-        std::cout << "vec10 + vec20 = (" << resultAdd.getX() << ", " << resultAdd.getY() << ")\n";
+        //std::cout << "vec10 + vec20 = (" << resultAdd.getX() << ", " << resultAdd.getY() << ")\n";
 
         // Test vector subtraction
         Vector2DType resultSub = vec20 - vec10;
-        std::cout << "vec20 - vec10 = (" << resultSub.getX() << ", " << resultSub.getY() << ")\n";
+        //std::cout << "vec20 - vec10 = (" << resultSub.getX() << ", " << resultSub.getY() << ")\n";
 
         // Test scalar multiplication
         Vector2DType resultMul = vec10 * 3.0f;
-        std::cout << "vec10 * 3.0 = (" << resultMul.getX() << ", " << resultMul.getY() << ")\n";
+        //std::cout << "vec10 * 3.0 = (" << resultMul.getX() << ", " << resultMul.getY() << ")\n";
 
         // Test scalar division
         Vector2DType resultDiv = vec20 / 2.0f;
-        std::cout << "vec20 / 2.0 = (" << resultDiv.getX() << ", " << resultDiv.getY() << ")\n\n";
+        //std::cout << "vec20 / 2.0 = (" << resultDiv.getX() << ", " << resultDiv.getY() << ")\n\n";
 
         // Test equality operator
-        std::cout << "Testing Equality Operator:\n";
+       // std::cout << "Testing Equality Operator:\n";
         Vector2DType vecA(2.0f, 3.0f);
         Vector2DType vecB(2.0f, 3.0f);
         Vector2DType vecC(3.0f, 2.0f);
-        std::cout << "vecA == vecB: " << (vecA == vecB ? "True" : "False") << "\n"; // Expected: True
-        std::cout << "vecA != vecC: " << (vecA != vecC ? "True" : "False") << "\n\n"; // Expected: True
+        //std::cout << "vecA == vecB: " << (vecA == vecB ? "True" : "False") << "\n"; // Expected: True
+        //std::cout << "vecA != vecC: " << (vecA != vecC ? "True" : "False") << "\n\n"; // Expected: True
 
         // Test magnitude calculation
-        std::cout << "Testing Magnitude:\n";
+        //std::cout << "Testing Magnitude:\n";
         Vector2DType vecD(3.0f, 4.0f);
-        std::cout << "Magnitude of vecD (3, 4) = " << vecD.magnitude() << "\n"; // Expected: 5.0
+        //std::cout << "Magnitude of vecD (3, 4) = " << vecD.magnitude() << "\n"; // Expected: 5.0
         Vector2DType vecE(0.0f, 0.0f);
-        std::cout << "Magnitude of zero vector = " << vecE.magnitude() << "\n\n"; // Expected: 0.0
+        //std::cout << "Magnitude of zero vector = " << vecE.magnitude() << "\n\n"; // Expected: 0.0
 
         // Test normalization
-        std::cout << "Testing Normalization:\n";
+        //std::cout << "Testing Normalization:\n";
         Vector2DType vecF(3.0f, 4.0f);
         Vector2DType normalizedVec = Vector2DType::normalize(vecF);
-        std::cout << "Normalized vecF (3, 4) = (" << normalizedVec.getX() << ", " << normalizedVec.getY() << ")\n"; // Expected: (0.6, 0.8)
+        //std::cout << "Normalized vecF (3, 4) = (" << normalizedVec.getX() << ", " << normalizedVec.getY() << ")\n"; // Expected: (0.6, 0.8)
 
         try {
             Vector2DType zeroVec(0.0f, 0.0f);
             Vector2DType::normalize(zeroVec);
         }
         catch (const std::runtime_error& e) {
-            std::cout << "Normalization error: " << e.what() << "\n\n"; // Expected: Cannot normalize a zero vector
+            //std::cout << "Normalization error: " << e.what() << "\n\n"; // Expected: Cannot normalize a zero vector
         }
 
         // Test normal vector calculation
-        std::cout << "Testing Normal Vector:\n";
+        //std::cout << "Testing Normal Vector:\n";
         Vector2DType vecG(2.0f, 3.0f);
         Vector2DType normalVec = vecG.normalVector();
-        std::cout << "Normal vector of vecG (2, 3) = (" << normalVec.getX() << ", " << normalVec.getY() << ")\n\n"; // Expected: (-3, 2)
+        //std::cout << "Normal vector of vecG (2, 3) = (" << normalVec.getX() << ", " << normalVec.getY() << ")\n\n"; // Expected: (-3, 2)
 
 
         // Test forming vector from two points
-        std::cout << "Testing Form Vector:\n";
+        //std::cout << "Testing Form Vector:\n";
         Vector2DType startPoint(1.0f, 1.0f);
         Vector2DType endPoint(4.0f, 5.0f);
         Vector2DType formedVec = Vector2DType::formVector(startPoint, endPoint);
-        std::cout << "Formed vector from (1, 1) to (4, 5) = (" << formedVec.getX() << ", " << formedVec.getY() << ")\n\n"; // Expected: (3, 4)
+        //std::cout << "Formed vector from (1, 1) to (4, 5) = (" << formedVec.getX() << ", " << formedVec.getY() << ")\n\n"; // Expected: (3, 4)
 
-        std::cout << "Testing Midpoint:\n";
+        //std::cout << "Testing Midpoint:\n";
         Vector2DType midPointVec = Vector2DType::midPoint(startPoint, endPoint);
-        std::cout << "Midpoint between (1, 1) and (4, 5) = (" << midPointVec.getX() << ", " << midPointVec.getY() << ")\n\n"; // Expected: (2.5, 3)
+        //std::cout << "Midpoint between (1, 1) and (4, 5) = (" << midPointVec.getX() << ", " << midPointVec.getY() << ")\n\n"; // Expected: (2.5, 3)
 
         // Dot Product
-        std::cout << "Testing Dot Product:\n";
+        //std::cout << "Testing Dot Product:\n";
         Vector2DType vecH(1.0f, 2.0f);
         Vector2DType vecI(3.0f, 4.0f);
         float dotProdResult = Vector2DType::dotProduct(vecH, vecI);
-        std::cout << "Dot product of vecH (1, 2) and vecI (3, 4) = " << dotProdResult << "\n\n"; // Expected: 11
+        //std::cout << "Dot product of vecH (1, 2) and vecI (3, 4) = " << dotProdResult << "\n\n"; // Expected: 11
 
         // Gradient of Line
-        std::cout << "Testing Gradient of Line:\n";
+        //std::cout << "Testing Gradient of Line:\n";
         Vector2DType point1(1.0f, 1.0f);
         Vector2DType point2(3.0f, 3.0f);
         float gradientResult = Vector2DType::gradientOfLine(point1, point2);
-        std::cout << "Gradient between point1 (1, 1) and point2 (3, 3) = " << gradientResult << "\n"; // Expected: 1.0
+        //std::cout << "Gradient between point1 (1, 1) and point2 (3, 3) = " << gradientResult << "\n"; // Expected: 1.0
 
         try {
             Vector2DType point3(2.0f, 1.0f);
@@ -431,36 +431,36 @@ std::string Vector2DType::vector2dTestCases() {
             Vector2DType::gradientOfLine(point3, point4);
         }
         catch (const std::runtime_error& e) {
-            std::cout << "Gradient error: " << e.what() << "\n\n"; // Expected: Line is vertical, no gradient.
+            //std::cout << "Gradient error: " << e.what() << "\n\n"; // Expected: Line is vertical, no gradient.
         }
 
         // Are Parallel
-        std::cout << "Testing Are Parallel:\n";
+        //std::cout << "Testing Are Parallel:\n";
         Vector2DType parallelLine1Start(0.0f, 0.0f);
         Vector2DType parallelLine1End(2.0f, 2.0f);
         Vector2DType parallelLine2Start(1.0f, 1.0f);
         Vector2DType parallelLine2End(3.0f, 3.0f);
-        std::cout << "Are parallelLine1 and parallelLine2 parallel? "
-            << (Vector2DType::areParallel(parallelLine1Start, parallelLine1End, parallelLine2Start, parallelLine2End) ? "Yes" : "No") << "\n"; // Expected: Yes
+        //std::cout << "Are parallelLine1 and parallelLine2 parallel? "
+          //  << (Vector2DType::areParallel(parallelLine1Start, parallelLine1End, parallelLine2Start, parallelLine2End) ? "Yes" : "No") << "\n"; // Expected: Yes
 
         Vector2DType nonParallelLine3Start(0.0f, 0.0f);
         Vector2DType nonParallelLine3End(2.0f, 1.0f);
-        std::cout << "Are parallelLine1 and nonParallelLine3 parallel? "
-            << (Vector2DType::areParallel(parallelLine1Start, parallelLine1End, nonParallelLine3Start, nonParallelLine3End) ? "Yes" : "No") << "\n\n"; // Expected: No
+        //std::cout << "Are parallelLine1 and nonParallelLine3 parallel? "
+         //   << (Vector2DType::areParallel(parallelLine1Start, parallelLine1End, nonParallelLine3Start, nonParallelLine3End) ? "Yes" : "No") << "\n\n"; // Expected: No
 
         // Are Perpendicular
-        std::cout << "Testing Are Perpendicular:\n";
+        //std::cout << "Testing Are Perpendicular:\n";
         Vector2DType perpLine1Start(0.0f, 0.0f);
         Vector2DType perpLine1End(1.0f, 1.0f);
         Vector2DType perpLine2Start(0.0f, 1.0f);
         Vector2DType perpLine2End(1.0f, 0.0f);
-        std::cout << "Are perpLine1 and perpLine2 perpendicular? "
-            << (Vector2DType::arePerpendicular(perpLine1Start, perpLine1End, perpLine2Start, perpLine2End) ? "Yes" : "No") << "\n"; // Expected: Yes
+        //std::cout << "Are perpLine1 and perpLine2 perpendicular? "
+         //   << (Vector2DType::arePerpendicular(perpLine1Start, perpLine1End, perpLine2Start, perpLine2End) ? "Yes" : "No") << "\n"; // Expected: Yes
 
         Vector2DType notPerpLineStart(0.0f, 0.0f);
         Vector2DType notPerpLineEnd(1.0f, 0.0f);
-        std::cout << "Are perpLine1 and notPerpLine perpendicular? "
-            << (Vector2DType::arePerpendicular(perpLine1Start, perpLine1End, notPerpLineStart, notPerpLineEnd) ? "Yes" : "No") << "\n\n"; // Expected: No
+        //std::cout << "Are perpLine1 and notPerpLine perpendicular? "
+          //  << (Vector2DType::arePerpendicular(perpLine1Start, perpLine1End, notPerpLineStart, notPerpLineEnd) ? "Yes" : "No") << "\n\n"; // Expected: No
 
         try {
             Vector2DType point5(0.0f, 0.0f);
@@ -468,22 +468,22 @@ std::string Vector2DType::vector2dTestCases() {
             Vector2DType::arePerpendicular(point5, point6, perpLine2Start, perpLine2End);
         }
         catch (const std::runtime_error& e) {
-            std::cout << "Perpendicularity error: " << e.what() << "\n\n"; // Expected: Either line is a point, they cannot be perpendicular.
+            //std::cout << "Perpendicularity error: " << e.what() << "\n\n"; // Expected: Either line is a point, they cannot be perpendicular.
         }
 
         // Angle Between Lines
-        std::cout << "Testing Angle Between Lines:\n";
+        //std::cout << "Testing Angle Between Lines:\n";
         Vector2DType angleLine1Start(0.0f, 0.0f);
         Vector2DType angleLine1End(1.0f, 0.0f); // Horizontal line
         Vector2DType angleLine2Start(0.0f, 0.0f);
         Vector2DType angleLine2End(0.0f, 1.0f); // Vertical line
         float angleRad = Vector2DType::angle_BetweenLines(angleLine1Start, angleLine1End, angleLine2Start, angleLine2End);
-        std::cout << "Angle between angleLine1 and angleLine2 = " << angleRad * (180.0f / M_PI_2D) << " degrees\n"; // Expected: 90 degrees
+        //std::cout << "Angle between angleLine1 and angleLine2 = " << angleRad * (180.0f / M_PI_2D) << " degrees\n"; // Expected: 90 degrees
 
         Vector2DType angleLine3Start(0.0f, 0.0f);
         Vector2DType angleLine3End(1.0f, 1.0f); // 45-degree line
         float angleRad2 = Vector2DType::angle_BetweenLines(angleLine1Start, angleLine1End, angleLine3Start, angleLine3End);
-        std::cout << "Angle between horizontal line and 45-degree line = " << angleRad2 * (180.0f / M_PI_2D) << " degrees\n"; // Expected: 45 degrees
+        //std::cout << "Angle between horizontal line and 45-degree line = " << angleRad2 * (180.0f / M_PI_2D) << " degrees\n"; // Expected: 45 degrees
 
         try {
             Vector2DType line4Start(1.0f, 1.0f);
@@ -491,81 +491,81 @@ std::string Vector2DType::vector2dTestCases() {
             Vector2DType::angle_BetweenLines(angleLine1Start, angleLine1End, line4Start, line4End);
         }
         catch (const std::runtime_error& e) {
-            std::cout << "Angle calculation error: " << e.what() << "\n\n"; // Expected: One or both lines have zero length.
+            //std::cout << "Angle calculation error: " << e.what() << "\n\n"; // Expected: One or both lines have zero length.
         }
 
         // Radians to Degrees
-        std::cout << "Testing Radians to Degrees Conversion:\n";
+        //std::cout << "Testing Radians to Degrees Conversion:\n";
         float angleInRad = M_PI_2D; // 180 degrees
         float angleInDeg = Vector2DType::angle_RadtoDeg(angleInRad);
-        std::cout << "Angle in degrees (from PI radians) = " << angleInDeg << " degrees\n"; // Expected: 180 degrees
+        //std::cout << "Angle in degrees (from PI radians) = " << angleInDeg << " degrees\n"; // Expected: 180 degrees
 
         angleInRad = 0.0f; // 0 degrees
         angleInDeg = Vector2DType::angle_RadtoDeg(angleInRad);
-        std::cout << "Angle in degrees (from 0 radians) = " << angleInDeg << " degrees\n\n"; // Expected: 0 degrees
+        //std::cout << "Angle in degrees (from 0 radians) = " << angleInDeg << " degrees\n\n"; // Expected: 0 degrees
 
         // Degrees to Radians
-        std::cout << "Testing Degrees to Radians Conversion:\n";
+        //std::cout << "Testing Degrees to Radians Conversion:\n";
         float angleInDeg2 = 180.0f; // 180 degrees
         float angleInRad2 = Vector2DType::angle_DegtoRad(angleInDeg2);
-        std::cout << "Angle in radians (from 180 degrees) = " << angleInRad2 << " radians\n"; // Expected: PI radians
+        //std::cout << "Angle in radians (from 180 degrees) = " << angleInRad2 << " radians\n"; // Expected: PI radians
 
         angleInDeg2 = 0.0f; // 0 degrees
         angleInRad2 = Vector2DType::angle_DegtoRad(angleInDeg2);
-        std::cout << "Angle in radians (from 0 degrees) = " << angleInRad2 << " radians\n\n"; // Expected: 0 radians
+        //std::cout << "Angle in radians (from 0 degrees) = " << angleInRad2 << " radians\n\n"; // Expected: 0 radians
 
         // Distance Between Two Points
-        std::cout << "Testing Distance Between Two Points:\n";
+        //std::cout << "Testing Distance Between Two Points:\n";
         Vector2DType distancePointA(0.0f, 0.0f);
         Vector2DType distancePointB(3.0f, 4.0f);
         float distanceAB = Vector2DType::distance_PointToPoint(distancePointA, distancePointB);
-        std::cout << "Distance between distancePointA (0, 0) and distancePointB (3, 4) = " << distanceAB << "\n"; // Expected: 5.0
+        //std::cout << "Distance between distancePointA (0, 0) and distancePointB (3, 4) = " << distanceAB << "\n"; // Expected: 5.0
 
         Vector2DType distancePointC(1.0f, 1.0f);
         Vector2DType distancePointD(1.0f, 1.0f); // Same point
         float distanceCD = Vector2DType::distance_PointToPoint(distancePointC, distancePointD);
-        std::cout << "Distance between distancePointC (1, 1) and distancePointD (1, 1) = " << distanceCD << "\n\n"; // Expected: 0.0
+        //std::cout << "Distance between distancePointC (1, 1) and distancePointD (1, 1) = " << distanceCD << "\n\n"; // Expected: 0.0
 
         // Distance from Point to Line Segment
-        std::cout << "Testing Distance from Point to Line Segment:\n";
+        //std::cout << "Testing Distance from Point to Line Segment:\n";
         Vector2DType lineSegStart(0.0f, 0.0f);
         Vector2DType lineSegEnd(4.0f, 4.0f);
         Vector2DType pointE(2.0f, 1.0f); // Point above the line
         float distanceE = Vector2DType::distance_PointToLine(pointE, lineSegStart, lineSegEnd);
-        std::cout << "Distance from pointE (2, 1) to line segment = " << distanceE << "\n"; // Expected: ~0.7071
+        //std::cout << "Distance from pointE (2, 1) to line segment = " << distanceE << "\n"; // Expected: ~0.7071
 
         Vector2DType pointF(5.0f, 5.0f); // Point outside the line segment
         float distanceF = Vector2DType::distance_PointToLine(pointF, lineSegStart, lineSegEnd);
-        std::cout << "Distance from pointF (5, 5) to line segment = " << distanceF << "\n\n"; // Expected: ~1.4142
+        //std::cout << "Distance from pointF (5, 5) to line segment = " << distanceF << "\n\n"; // Expected: ~1.4142
 
         // Distance Between Two Line Segments
-        std::cout << "Testing Distance Between Two Line Segments:\n";
+        //std::cout << "Testing Distance Between Two Line Segments:\n";
         Vector2DType lineSeg1Start(0.0f, 0.0f);
         Vector2DType lineSeg1End(4.0f, 4.0f);
         Vector2DType lineSeg2Start(5.0f, 0.0f);
         Vector2DType lineSeg2End(5.0f, 5.0f);
         float distanceBetweenLines = Vector2DType::distance_LineToLine(lineSeg1Start, lineSeg1End, lineSeg2Start, lineSeg2End);
-        std::cout << "Distance between lineSeg1 and lineSeg2 = " << distanceBetweenLines << "\n"; // Expected: ~1.0
+        //std::cout << "Distance between lineSeg1 and lineSeg2 = " << distanceBetweenLines << "\n"; // Expected: ~1.0
 
         Vector2DType lineSeg3Start(1.0f, 1.0f);
         Vector2DType lineSeg3End(2.0f, 2.0f); // Overlapping with lineSeg1
         float distanceBetweenLines2 = Vector2DType::distance_LineToLine(lineSeg1Start, lineSeg1End, lineSeg3Start, lineSeg3End);
-        std::cout << "Distance between lineSeg1 and lineSeg3 (overlapping) = " << distanceBetweenLines2 << "\n\n"; // Expected: 0.0
+        //std::cout << "Distance between lineSeg1 and lineSeg3 (overlapping) = " << distanceBetweenLines2 << "\n\n"; // Expected: 0.0
 
         // Orthogonal Projection of a Point onto a Line Segment
-        std::cout << "Testing Orthogonal Projection of a Point onto a Line Segment:\n";
+        //std::cout << "Testing Orthogonal Projection of a Point onto a Line Segment:\n";
         Vector2DType projectionLineStart(0.0f, 0.0f);
         Vector2DType projectionLineEnd(5.0f, 5.0f);
         Vector2DType pointG(3.0f, 1.0f); // Point above the line
         Vector2DType projectedPoint = Vector2DType::orthogonalProjection_PointToLine(pointG, projectionLineStart, projectionLineEnd);
-        std::cout << "Projected point of (3, 1) onto line segment (0, 0) to (5, 5) = (" << projectedPoint.getX() << ", " << projectedPoint.getY() << ")\n\n"; // Expected: (1.5, 1.5)
+        //std::cout << "Projected point of (3, 1) onto line segment (0, 0) to (5, 5) = (" << projectedPoint.getX() << ", " << projectedPoint.getY() << ")\n\n"; // Expected: (1.5, 1.5)
 
         // Reflection of a Point Across a Line
-        std::cout << "Testing Reflection of a Point Across a Line:\n";
+        //std::cout << "Testing Reflection of a Point Across a Line:\n";
         Vector2DType reflectionPointH(2.0f, 3.0f); // Point above the line
         Vector2DType reflectedPoint = Vector2DType::reflection_PointToLine(reflectionPointH, projectionLineStart, projectionLineEnd);
-        std::cout << "Reflected point of (2, 3) across line segment (0, 0) to (4, 4) = (" << reflectedPoint.getX() << ", " << reflectedPoint.getY() << ")\n\n"; // Expected: (3, 2)
+        //std::cout << "Reflected point of (2, 3) across line segment (0, 0) to (4, 4) = (" << reflectedPoint.getX() << ", " << reflectedPoint.getY() << ")\n\n"; // Expected: (3, 2)
 
-        std::cout << "---- End of testing for Vector2D ----\n\n";
+        //std::cout << "---- End of testing for Vector2D ----\n\n";
         return VectorCases;
 }

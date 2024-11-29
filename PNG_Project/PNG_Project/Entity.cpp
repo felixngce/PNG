@@ -213,13 +213,13 @@ namespace png {
 		if (entityObject.HasMember("entity") && entityObject["entity"].IsObject()) {
 			item = entityObject["entity"];
 			if (!item.HasMember("id") || !item["id"].IsUint64()) {
-				throw("dersilize entity id error");
+				throw("deserialize entity id error");
 			}
 		}
 		else if (entityObject.HasMember("prefab") && entityObject["prefab"].IsObject()) {
 			item = entityObject["prefab"];
 			if (!item.HasMember("name") || !item["name"].IsString()) {
-				throw("dersilize Prefab name error");
+				throw("deserialize Prefab name error");
 			}
 			else {
 				std::string prefabName = item["name"].GetString();
@@ -227,7 +227,7 @@ namespace png {
 			}
 		}
 		else {
-			throw("dserialize entity error");
+			throw("deserialize entity error");
 		}
 		
 		if (!item.HasMember("signature") || !item["signature"].IsString()) {

@@ -436,19 +436,19 @@ void audioKeyPress(const InputEvents::Event& event) {
     // Handle specific keys for audio control
     if (keyEvent.key == GLFW_KEY_5) {
         InputHandler::audio5 = true;  // Set audio5 flag to true
-        std::cout << "5 is pressed";  // Print to console
+        //std::cout << "5 is pressed";  // Print to console
         output = "MUSIC";             // Set output message for audio
     
     }
     if (keyEvent.key == GLFW_KEY_6) {
         InputHandler::audio6 = true;  // Set audio6 flag to true
-        std::cout << "6 is pressed";  // Print to console
+        //std::cout << "6 is pressed";  // Print to console
         output = "SFX";               // Set output message for audio
     
     }
     if (keyEvent.key == GLFW_KEY_7) {
         InputHandler::audio7 = true;  // Set audio7 flag to true
-        std::cout << "7 is pressed";  // Print to console
+        //std::cout << "7 is pressed";  // Print to console
         output = "MUTE";              // Set output message for audio
     
     }
