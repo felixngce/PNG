@@ -61,6 +61,7 @@ namespace png {
 		ADD_INTERNAL_CALL(getReferencedEntity);
 		ADD_INTERNAL_CALL(getReferencedEntitySize);
 
+		ADD_INTERNAL_CALL(getSceneMousePosition);
 		ADD_INTERNAL_CALL(isMousePressed);
 		ADD_INTERNAL_CALL(isMouseReleased);
 		ADD_INTERNAL_CALL(isKeyDown);
@@ -99,6 +100,12 @@ namespace png {
 			}
 
 			//Input
+			Vector2DType getSceneMousePosition() {
+				double mouseX{}, mouseY{};
+				InputHandler::getScenePosition(mouseX, mouseY);
+				return Vector2DType{ (float)mouseX, (float)mouseY };
+			}
+			
 			bool isMousePressed(int button) {
 				return InputEvents::MouseButtonEvent::isMouseButtonPressed(button);
 			}

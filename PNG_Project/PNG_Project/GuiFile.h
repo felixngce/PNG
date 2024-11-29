@@ -43,8 +43,10 @@ namespace gui {
     public:
         contentBrowserPanel();
         void fileExplorer(png::factoryType& factoryRf, png::eventManagerType& eventManagerRf);
+        std::string getCurrSceneName() { return currSceneName; }
     private:
         std::filesystem::path mCurrentDirectory;
+        static std::string currSceneName;
     private:
     };
     void init(GLFWwindow* window);
@@ -59,6 +61,7 @@ namespace gui {
     void render();
     void unload();
     std::vector<float> getWindowSize();
+
 
      
 }

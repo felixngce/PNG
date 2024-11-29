@@ -216,9 +216,10 @@ namespace png {
 
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
+		
 
 		gui::beginWMenu("Tabs");
-		static char buf[64] = "DefaultScene";
+		static char buf[64] = "Default";
 		if (ImGui::BeginMenuBar())
 		{
 			if (ImGui::BeginMenu("Menu"))
@@ -239,7 +240,12 @@ namespace png {
 		ImGui::Text("existing file name is given.");
 		gui::end();
 		gui::begin("Text");
+		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
 		static char text[256] = "";
+		if (!s1.getCurrSceneName().empty()) {
+			strncpy_s(buf, sizeof(buf), s1.getCurrSceneName().c_str(), _TRUNCATE); // Safely copy and truncate if necessary
+		}
+		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
 		ImGui::InputTextWithHint("Text", "Add text here", text, 256);
 		static bool add = false;
 		add = ImGui::Button("Add Text");
@@ -359,6 +365,7 @@ namespace png {
 		static float scale[2] = { 0, 0 };
 		static float rot[1] = { 0 };
 		static float pos[2] = { 0 , 0 };
+		static float zComp{};
 		static float color[4] = { 0, 0, 0, 0 };
 
 
@@ -870,6 +877,7 @@ namespace png {
 
 		// InputFloat fields for position
 		bool posChanged = false;
+		bool zChanged = false;
 		if (ImGui::InputFloat("##posX", &pos[0], 10.0f, 10.0f, "%.2f")) {
 			posChanged = true;
 		}
@@ -877,11 +885,20 @@ namespace png {
 		if (ImGui::InputFloat("##posY", &pos[1], 10.0f, 10.0f, "%.2f")) {
 			posChanged = true;
 		}
+		if (ImGui::InputFloat("##posZ", &pos[1], 1.0f, 1.0f, "%1.f")) {
+			zChanged = true;
+		}
 
 		if (posChanged && selectedEntity != -1) {
 			positionComponentType posData;
 			posData.pos.x = pos[0];
 			posData.pos.y = pos[1];
+			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+		}
+
+		if (zChanged && selectedEntity != -1) {
+			positionComponentType posData;
+			posData.layer = zComp;
 			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 		}
 
@@ -994,6 +1011,28 @@ namespace png {
 				//texCount = 0;
 			}
 		}
+
+		//if (selectedEntity != -1) {
+		//	// Retrieve the currently assigned texture component for the selected entity
+		//	if (componentFactory.hasComponent<textureComponentType>(selectedEntity)) {
+		//		auto& texComponent = componentFactory.getComponentData<textureComponentType>(selectedEntity);
+
+		//		// Find the index of the currently assigned texture in texMap
+		//		int index = 0;
+		//		for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
+		//			if (it->first == texComponent.textureName) {
+		//				texItemIndex = index;   // Update the selected index
+		//				selectedTex = index;   // Update the selected texture index
+		//				break;
+		//			}
+		//		}
+		//	}
+		//	else {
+		//		// No texture assigned to this entity
+		//		texItemIndex = -1;
+		//		selectedTex = -1;
+		//	}
+		//}
 		
 		//Select went off
 		if (ImGui::BeginCombo("Material", ( (texItemIndex >= 0) && (assetsManager.getAssetCount<textureType>() > 0 ) && selectedTex <= texCount ? (texKeys[selectedTex]).c_str() : "Select Texture"))) {

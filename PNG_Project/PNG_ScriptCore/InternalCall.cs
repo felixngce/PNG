@@ -48,7 +48,8 @@ namespace png
         internal extern static ulong getReferencedEntitySize(ulong entityID);
 
 
-
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static vector2DType getSceneMousePosition();
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isMousePressed(int button);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
