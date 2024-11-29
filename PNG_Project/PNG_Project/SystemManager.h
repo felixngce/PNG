@@ -4,6 +4,7 @@
 #include "Factory.h"
 #include "Assets.h"
 #include "Logic.h"
+#include "InputLogic.h"
 
 namespace png {
 
@@ -18,7 +19,12 @@ namespace png {
 
 
 	private:
-		renderingSystemType renderingSystem;
+		//renderingSystemType renderingSystem;
+		std::unique_ptr<renderingSystemType> renderingSystem;
+		std::unique_ptr<inputLogicSystemType> inputLogicSystem;
+		//Make a base class, 
+		// 
+		//std::unique_ptr<LogicSystemType> editorLogicSystem;
 		transformationSystemType transformationSystem;
 		logicSystemType logicSystem;
 	};

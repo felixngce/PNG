@@ -85,7 +85,7 @@
     <ClCompile Include="Debug.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
-    <ClCompile Include="AltTabHandler.cpp" />
+    <ClCompile Include="InputLogic.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -209,7 +209,7 @@
     <ClInclude Include="ScriptConnector.h" />
     <ClInclude Include="Logic.h" />
     <ClInclude Include="CurrentContext.h" />
-    <ClInclude Include="AltTabHandler.h" />
+    <ClInclude Include="InputLogic.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">

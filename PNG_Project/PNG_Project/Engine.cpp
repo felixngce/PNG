@@ -34,6 +34,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
+
 #include "fmod.hpp"
 #include "fmod_studio.hpp"
 #include "fmod_errors.h"
@@ -63,6 +64,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 namespace png {
+
+
 
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
@@ -94,6 +97,13 @@ namespace png {
 		///* Create object for math vector3d testing */
 		//Vector3DType vector3d;
 		//VectorTests += vector3d.vector3dTestCases();
+		#ifdef ENABLE_EDITOR
+				engineMode = kStop;
+				std::cout << "Editor Mode" << std::endl;
+		#else
+				engineMode = kPlay;
+				std::cout << "Game Runtime Mode" << std::endl;
+		#endif
 
 		/****Engine component Init****/
 		window->init();
@@ -182,13 +192,12 @@ namespace png {
 		// Check if mouse is in the screen, print the x and y coordinates
 
 		//
-		if (InputHandler::isDragging) {
+		if (InputHandler::isEntityDragging) {
 			InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
 			InputHandler::mouseDragOffset = ImVec2(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x, InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y));
 			//std::cout << "\nPress x: " << InputHandler::mouseDragPressPosx << ", Press y: " << InputHandler::mouseDragPressPosy;
 			//std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
 			InputHandler::mouseDragOffset = { 0.0, 0.0 };
-			InputHandler::mousePrevPos = ImVec2(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
 		}
 
 		// window minimize
@@ -603,7 +612,40 @@ namespace png {
 
 		ImGui::SeparatorText("Settings");
 		ImGui::ColorPicker4("Color Picker", color);
-	
+		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
+			if (selectedEntity != -1) {
+				xformComponentType xformData;
+				xformData.rotation = rot[0];
+				xformData.scale.x = scale[0];
+				xformData.scale.y = scale[1];
+				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+			}
+		}
+
+		ImGui::SeparatorText("Position");
+
+		float inspectorWidth = ImGui::GetContentRegionAvail().x / 2.0f - 10; // Adjust width
+		ImGui::PushItemWidth(inspectorWidth);
+
+		// InputFloat fields for position
+		bool posChanged = false;
+		if (ImGui::InputFloat("##posX", &pos[0], 10.0f, 10.0f, "%.2f")) {
+			posChanged = true;
+		}
+		ImGui::SameLine();
+		if (ImGui::InputFloat("##posY", &pos[1], 10.0f, 10.0f, "%.2f")) {
+			posChanged = true;
+		}
+
+		if (posChanged && selectedEntity != -1) {
+			positionComponentType posData;
+			posData.pos.x = pos[0];
+			posData.pos.y = pos[1];
+			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
+		}
+
+		ImGui::PopItemWidth();
+
 		if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
 			if (selectedEntity != -1) {
 				xformComponentType xformData;
@@ -614,26 +656,14 @@ namespace png {
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
 		}
-		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
-			if (selectedEntity != -1) {
-				xformComponentType xformData;
-				xformData.rotation = rot[0];
-				xformData.scale.x = scale[0];
-				xformData.scale.y = scale[1];
-				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-			}
-		}
-		if (ImGui::SliderFloat2("Position", pos, extremeSizes[1], extremeSizes[0], "%.2f")) {
-			if (selectedEntity != -1) {
-				positionComponentType posData;
 
-				posData.pos.x = pos[0];
-				posData.pos.y = pos[1];
-				//positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
 
-				componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-			}
-		}
+
+		
+
+
+		//ImGui::PushItemWidth(cachedCamInputWidth - 10); // Slightly reduce to account for spacing
+
 
 		//if ((selectedEntity == -1) && componentFactory.entityIsActive(selectedEntity)) { // For drag and drop
 			// Move the camera when no entity is selected
@@ -883,6 +913,7 @@ namespace png {
 
 		//phySystemInstance.update();
 
+		glfwPollEvents();
 
 		systemManager.update();
 
@@ -902,7 +933,6 @@ namespace png {
 		/****** Render End*******/
 
 		/* Poll for and process events */
-		glfwPollEvents();
 		eventManager.dispatchEvent();
 		//GLint w{ GLHelper::width }, h{ GLHelper::height };
 		////static GLint old_w{}, old_h{};

@@ -36,6 +36,9 @@ namespace png {
 		float getFarPlane() const;
 
 		void setPosition(const Vector3DType& position);
+
+		void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight);
+
 		glm::vec3& getPosition();
 
 		glm::mat4 getProjectionMatrix() const;

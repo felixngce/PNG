@@ -25,6 +25,8 @@ namespace png {
 		ImVec2 windowSize;
 	};
 
+	
+
 	struct levelEditorContextType {
 		ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail(); }
 		ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }

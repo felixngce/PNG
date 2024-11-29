@@ -50,6 +50,12 @@ namespace png {
 		kOk
 	};
 
+	enum engineModeType {
+		kPlay,
+		kPause,
+		kStop
+	};
+
 	class engineType
 	{
 
@@ -64,6 +70,10 @@ namespace png {
 
 		bool engineRunning();
 
+
+		engineModeType getEngineMode() { return engineMode; } 
+		void setEngineMode(engineModeType mode) { engineMode = mode;}
+
 		//TODO: Put in imgui layer
 		static entityType getSelectedEntity() { return selectedEntity; }
 		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
@@ -73,6 +83,9 @@ namespace png {
 		}
 		static glm::mat4 projectionMatrix() {
 			return camera.getProjectionMatrix();
+		}
+		static void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
+			camera.screenToWorldCoords(x, y, screenWidth, screenHeight);
 		}
 		//////
 		//TODO: Put in public context
@@ -87,6 +100,7 @@ namespace png {
 		bool running{};
 		static Camera camera;
 		static entityType selectedEntity;
+		engineModeType engineMode{};
 		///////////////
 		physicsSystem phySystemInstance;//Why is this here???
 		GLHelper* window;
