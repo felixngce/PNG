@@ -33,11 +33,11 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // Use (void) to silence unused warnings.
 #define assertm(exp, msg) assert(((void)msg, exp))
 static std::filesystem::path assetsPath = "../Extern/Assets";
-
+std::string gui::contentBrowserPanel::currSceneName = "";
 extern std::vector<std::size_t> entitiesArr{};
 
 //Constructor of contentBrowserPanel class
-gui::contentBrowserPanel::contentBrowserPanel() : mCurrentDirectory{assetsPath}{ }
+gui::contentBrowserPanel::contentBrowserPanel() : mCurrentDirectory{ assetsPath } { }
 
 void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should only be called after this
     /* ImGui Init */
@@ -168,6 +168,17 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
                     png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
                     relativePathString.substr(relativePathString.find_last_of("\\") + 1);
                     factoryRf.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+                    std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    size_t dotPosition = fileName.find_last_of('.');
+
+                    // Remove the extension if a dot is found
+                    if (dotPosition != std::string::npos) {
+                        fileName = fileName.substr(0, dotPosition);
+                        currSceneName = fileName;
+                    }
+
+					
+
                 }
                 if (s == "Prefab") {
                     relativePathString.substr(relativePathString.find_last_of("\\") + 1);
