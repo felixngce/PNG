@@ -110,6 +110,7 @@ namespace png {
 			std::size_t getReferencedEntitySize(entityType entityID);
 
 			//Input
+			Vector2DType getSceneMousePosition();
 			bool isMousePressed(int button);
 			bool isMouseReleased(int button);
 			bool isKeyDown(int button);

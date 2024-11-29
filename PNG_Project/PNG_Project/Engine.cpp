@@ -1011,6 +1011,28 @@ namespace png {
 				//texCount = 0;
 			}
 		}
+
+		//if (selectedEntity != -1) {
+		//	// Retrieve the currently assigned texture component for the selected entity
+		//	if (componentFactory.hasComponent<textureComponentType>(selectedEntity)) {
+		//		auto& texComponent = componentFactory.getComponentData<textureComponentType>(selectedEntity);
+
+		//		// Find the index of the currently assigned texture in texMap
+		//		int index = 0;
+		//		for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
+		//			if (it->first == texComponent.textureName) {
+		//				texItemIndex = index;   // Update the selected index
+		//				selectedTex = index;   // Update the selected texture index
+		//				break;
+		//			}
+		//		}
+		//	}
+		//	else {
+		//		// No texture assigned to this entity
+		//		texItemIndex = -1;
+		//		selectedTex = -1;
+		//	}
+		//}
 		
 		//Select went off
 		if (ImGui::BeginCombo("Material", ( (texItemIndex >= 0) && (assetsManager.getAssetCount<textureType>() > 0 ) && selectedTex <= texCount ? (texKeys[selectedTex]).c_str() : "Select Texture"))) {
