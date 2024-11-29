@@ -50,12 +50,11 @@ namespace png {
 		virtual void terminate() override;
 
 	protected:
-		void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
 		void setupQuadGeometry();
 		void setupFrameBuffer();
-
+		void clearFrameBufferColor();
 		void populateMatchingEntities();
 
 		//void setupColorPickingFrameBuffer();
@@ -114,9 +113,14 @@ namespace png {
 		entityType decodeColorToEntityID(float r, float g, float b);
 		entityType getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture);
 		void drawSelectedEntityOutline(entityType entityID);
+		void renderLinesOnAxis();
+		void createLineAxisBuffer();
+		meshType lineMesh;
 
 
 	};
+
+
 
 
 

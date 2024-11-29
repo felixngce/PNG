@@ -6,14 +6,14 @@
                 "id": 1
             },
             "Color Component": {
-                "r": 0.5698422193527222,
-                "g": 0.07844211906194687,
-                "b": 0.9691411256790161,
+                "r": 0.6213011741638184,
+                "g": 0.9826780557632446,
+                "b": 0.8944501876831055,
                 "a": 1.0
             },
             "Position Component": {
-                "x": -616.011474609375,
-                "y": -40.505706787109375
+                "x": 263.19482421875,
+                "y": -439.940673828125
             },
             "Transform Matrix": {
                 "Scale": {
@@ -23,12 +23,12 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Libra_Logo"
+                "texture Name": "Tile_Cracked_Star_Fill"
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 0.12195122241973877,
-                "Height": 0.20408163964748383
+                "Width": 128.0,
+                "Height": 128.0
             }
         },
         {
@@ -37,29 +37,122 @@
                 "id": 2
             },
             "Color Component": {
-                "r": 0.03865943104028702,
-                "g": 0.9384423494338989,
-                "b": 0.002046793233603239,
+                "r": 0.9197772741317749,
+                "g": 0.1524588167667389,
+                "b": 0.039705172181129456,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 211.5045166015625,
-                "y": 147.59515380859375
+                "x": 635.9183349609375,
+                "y": 262.5067138671875
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 6.619999885559082,
+                    "x": 1.0,
                     "y": 1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Libra_Logo"
+                "texture Name": "Tile_Cracked_Star_Fill"
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 0.8073170781135559,
-                "Height": 0.20408163964748383
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 3
+            },
+            "Color Component": {
+                "r": 0.5553444623947144,
+                "g": 0.7309340238571167,
+                "b": 0.48153623938560486,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -261.7789306640625,
+                "y": -434.7274169921875
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 4
+            },
+            "Color Component": {
+                "r": 0.6441118121147156,
+                "g": 0.24870125949382782,
+                "b": 0.26285022497177124,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -218.85906982421875,
+                "y": -220.48629760742188
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 5
+            },
+            "Color Component": {
+                "r": 0.4585966169834137,
+                "g": 0.24542473256587982,
+                "b": 0.17122764885425568,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 767.4317626953125,
+                "y": 207.3563232421875
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
             }
         }
     ]

@@ -155,7 +155,7 @@ namespace png {
 
 	
 	void renderingSystemType::update() {
-
+		clearFrameBufferColor();
 		// Necessary to switch context from main window to frame buffer
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
@@ -481,6 +481,14 @@ namespace png {
 		glBindVertexArray(0);
 	}
 
+	void renderingSystemType::clearFrameBufferColor() {
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
+		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
+		//glClearColor(1.f, 1.f, 1.f, 1.f);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+	}
+
 	void renderingSystemType::populateMatchingEntities() {
 		//System gets each entity's data based on matching signature
 		entityCount = 0;
@@ -505,6 +513,7 @@ namespace png {
 	void editorRenderingSystemType::init() {
 		renderingSystemType::init();
 		setupColorPickingFrameBuffer();
+		createLineAxisBuffer();
 		renderingSystemType:: createDebuggingLinesMesh();
 		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 
@@ -537,7 +546,9 @@ namespace png {
 
 	void editorRenderingSystemType::update() {
 		populateMatchingEntities();
+		renderingSystemType::clearFrameBufferColor();
 		editorRenderingSystemType::renderColorPicker();
+		editorRenderingSystemType::renderLinesOnAxis();
 		renderingSystemType::render();
 		drawSelectedEntityOutline(engineType::getSelectedEntity());
 
@@ -562,8 +573,6 @@ namespace png {
 			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(entityID);
 			xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(entityID);
 			textureComponentType textureData = componentFactory.getComponentData<textureComponentType>(entityID);
-
-			textureType spriteTex = assetsManager.getAsset<textureType>(textureData.textureName);
 
 			glm::mat4 glmXformData{};
 			Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
@@ -667,56 +676,98 @@ namespace png {
 		return decodeColorToEntityID(pixelData[0], pixelData[1], pixelData[2]);
 	}
 
-	void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
-	{
+	void editorRenderingSystemType::renderLinesOnAxis() {
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
-		////Assumes you have a shader active and a color uniform set up in the shader
-		//shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
-		//glUseProgram(bgShader);
+			//glLineWidth(2.f);
+		glDisable(GL_DEPTH_TEST);
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+			glm::mat4 glmModelMatrix(1.f);
 
-		//std::cout << "Shader Program ID: " << bgShader.id << std::endl;
+			shaderType basicColored = assetsManager.getAsset<shaderType>("Basic_Colored");
+			GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");
+			GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
+			//Draw debug lines
+			//glm::mat4 vp = engineType::projectionMatrix() * glm::transpose(engineType::viewMatrix());
+			glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+
+			GLuint err;
+			glUseProgram(basicColored.id);  // Activate the shader program before rendering
+			glBindVertexArray(lineMesh.vao);
+			while ((err = glGetError()) != GL_NO_ERROR) {
+				pngDebug::output("OpenGL error when rendering 1");
+			}
+			glUniformMatrix4fv(modelColoredLocation, 1, GL_FALSE, glm::value_ptr(glmModelMatrix));
+			while ((err = glGetError()) != GL_NO_ERROR) {
+				pngDebug::output("OpenGL error when rendering 2");
+			}
+			glUniformMatrix4fv(projColoredLocation, 1, GL_FALSE, glm::value_ptr(vp));
+			while ((err = glGetError()) != GL_NO_ERROR) {
+				pngDebug::output("OpenGL error when rendering 3");
+			}
+			glDrawElements(GL_LINES, lineMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+			while ((err = glGetError()) != GL_NO_ERROR) {
+				pngDebug::output("OpenGL error when rendering 4");
+			}
+			glUseProgram(0);
+			glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
 
-		//glUniform3f(glGetUniformLocation(bgShader.id, "textColor"), color.x, color.y, color.z); // Replace '0' with the actual shader program ID
-		//glActiveTexture(GL_TEXTURE0);
+	}
 
-		//glBindVertexArray(FontRenderer::VAO);
+	void editorRenderingSystemType::createLineAxisBuffer() {
+		std::vector<glm::vec2> debugOuterPos = {
+			glm::vec2(-1000.0f, 0.0f), glm::vec2(1000.0f, 0.0f),  // X-axis
+			glm::vec2(0.0f, -1000.0f), glm::vec2(0.0f, 1000.0f)   // Y-axis
+		};
+		std::vector<glm::vec3> debugClr = {
+			glm::vec3(1.0f, 1.0f, 1.0f), glm::vec3(1.0f, 1.0f, 1.0f), // White
+			glm::vec3(1.0f, 1.0f, 1.0f), glm::vec3(1.0f, 1.0f, 1.0f)  // White
+		};
 
-		//for (const char& c : text)
-		//{
-		//	Character ch = FontRenderer::CharMapList[index][c];
+		// Indices
+		unsigned short idx[] = { 0, 1, 2, 3 };
 
-		//	float xpos = x + ch.Bearing.x * scale;
-		//	float ypos = y - (ch.Size.y - ch.Bearing.y) * scale;
-		//	float w = ch.Size.x * scale;
-		//	float h = ch.Size.y * scale;
+		lineMesh.idxCount = 4;
+		// Create VBO
+		glCreateBuffers(1, &lineMesh.vbo);
+		glNamedBufferStorage(
+			lineMesh.vbo,
+			(sizeof(glm::vec2) * debugOuterPos.size()) + (sizeof(glm::vec3) * debugClr.size()),
+			nullptr,
+			GL_DYNAMIC_STORAGE_BIT
+		);
+		glNamedBufferSubData(lineMesh.vbo, 0, debugOuterPos.size() * sizeof(glm::vec2), debugOuterPos.data());
+		glNamedBufferSubData(
+			lineMesh.vbo,
+			debugOuterPos.size() * sizeof(glm::vec2),
+			sizeof(glm::vec3) * debugClr.size(),
+			debugClr.data()
+		);
 
-		//	float vertices[6][4] = {
-		//		{xpos, ypos + h, 0.0f, 0.0f},
-		//		{xpos, ypos, 0.0f, 1.0f},
-		//		{xpos + w, ypos, 1.0f, 1.0f},
+		// Create VAO
+		glCreateVertexArrays(1, &lineMesh.vao);
 
-		//		{xpos, ypos + h, 0.0f, 0.0f},
-		//		{xpos + w, ypos, 1.0f, 1.0f},
-		//		{xpos + w, ypos + h, 1.0f, 0.0f} };
+		// Vertex position attribute
+		glEnableVertexArrayAttrib(lineMesh.vao, 8);
+		glVertexArrayVertexBuffer(lineMesh.vao, 3, lineMesh.vbo, 0, sizeof(glm::vec2));
+		glVertexArrayAttribFormat(lineMesh.vao, 8, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(lineMesh.vao, 8, 3);
 
-		//	// Blind the character texture and upload vertex data
-		//	glBindTexture(GL_TEXTURE_2D, ch.TextureID);
-		//	//glBindTextureUnit(0, ch.TextureID);
-		//	glBindBuffer(GL_ARRAY_BUFFER, FontRenderer::VBO);
-		//	glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+		// Vertex color attribute
+		glEnableVertexArrayAttrib(lineMesh.vao, 9);
+		glVertexArrayVertexBuffer(lineMesh.vao, 4, lineMesh.vbo, debugOuterPos.size() * sizeof(glm::vec2), sizeof(glm::vec3));
+		glVertexArrayAttribFormat(lineMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(lineMesh.vao, 9, 4);
 
-		//	// Draw character quad
-		//	glDrawArrays(GL_TRIANGLES, 0, 6);
+		// Create EBO
+		glCreateBuffers(1, &lineMesh.ebo);
+		glNamedBufferStorage(lineMesh.ebo, sizeof(idx), idx, GL_DYNAMIC_STORAGE_BIT);
+		glVertexArrayElementBuffer(lineMesh.vao, lineMesh.ebo);
 
-		//	// Advance position for the next glyph
-		//	x += (ch.Advance >> 6) * scale; // Advance cursor by 1/64th pixels
-		//	//std::cout << "Texture ID for '" << c << "': " << ch.TextureID << std::endl;
+		glBindVertexArray(0);
 
-		//}
-
-		//glBindVertexArray(0);
-		//glBindTexture(GL_TEXTURE_2D, 0);
 	}
 
 	/*

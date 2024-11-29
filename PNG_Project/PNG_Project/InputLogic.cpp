@@ -54,8 +54,6 @@ namespace png {
 		if (InputHandler::isEntityDragging) {
 			double mouseX{}, mouseY{};
 			InputHandler::getScenePosition(mouseX, mouseY);
-			std::cout << "Hi" << std::endl;
-			std::cout << std::endl << std::endl;
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
 			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
 			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, GLHelper::width, GLHelper::height);
