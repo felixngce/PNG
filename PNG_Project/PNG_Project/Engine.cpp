@@ -174,8 +174,6 @@ namespace png {
 
 		gui::load();
 
-		
-
 		gui::begin("Dockspace");
 		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
 		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
@@ -339,7 +337,7 @@ namespace png {
 
 		/*Start Assets Explorer Here*/
 		static gui::contentBrowserPanel s;
-		s.gui::contentBrowserPanel::fileExplorer(componentFactory);
+		s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);
 		/*End Assets Explorer Here*/
 
 		static std::vector<std::string> texKeys;
@@ -762,10 +760,10 @@ namespace png {
 			selectedEntity = -1;
 			currItemIndex = -1;
 		}*/
-		if (ImGui::Button("Deserialize Game Object (Load)")) {
-			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kSceneEvent, []() {}));
+		//if (ImGui::Button("Deserialize Game Object (Load)")) {
+		//	eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kSceneEvent, []() {}));
 
-		}
+		//}
 
 
 
@@ -1238,6 +1236,11 @@ namespace png {
 
 		gui::render();
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+		if (currentContext.getEditorContext().reloadIndex == true) {
+			selectedEntity = -1;
+			currItemIndex = -1;
+		}
 		/* End of ImGui code chunk*/
 
 		

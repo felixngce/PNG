@@ -27,11 +27,14 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <filesystem>
 #include <rapidjson/document.h>
 
-#include "Factory.h"
+#include "CurrentContext.h"
+#include "Debug.h"
 #include "Events.h"
 // Use (void) to silence unused warnings.
 #define assertm(exp, msg) assert(((void)msg, exp))
 static std::filesystem::path assetsPath = "../Extern/Assets";
+
+extern std::vector<std::size_t> entitiesArr{};
 
 //Constructor of contentBrowserPanel class
 gui::contentBrowserPanel::contentBrowserPanel() : mCurrentDirectory{assetsPath}{ }
@@ -151,12 +154,21 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
             if (ImGui::Button(relativePathString.c_str())) {
                 std::string s = relativePathString.substr(0, relativePathString.find_first_of("\\"));
                 if (s == "Scene") {
-                    eventManagerRf.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
+                    for (std::size_t i{}; i < factoryRf.getMaxEntity(); i++) {
+                        if (factoryRf.getEntityCount() == 0) {
+                            break;
+                        }
+                        if (factoryRf.entityIsActive(i)) {
+                            factoryRf.removeEntity(i);
+                        }
+                    }
                     //componentFactory.removeEntity(selectedEntity);
                     pngDebug::output("All Objects Deleted");
                     entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
-                    selectedEntity = -1;
-                    currItemIndex = -1;
+                    png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
+                    relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    factoryRf.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
                 }
             }
         }
