@@ -126,12 +126,26 @@ namespace png {
 		*/
 		const signatureType& getSignature(entityType);
 
+		/*
+		\brief
+			saves the scene to the folder
+		\param fileName
+			name to save the scene under
+		*/
 		void saveFile(std::string fileName);
 
-		/*********************************Entity Component Data************************************/
 
 		/*
 		\brief
+			loads the scene to the folder
+		\param fileName
+			name to load the scene under
+		*/
+		void loadFile(std::string fileName);
+		/*********************************Entity Component Data************************************/
+
+		/*
+		\brief	
 			Set the data / value for the specific entity, 
 			Template type is the type of component
 		\param entityID
@@ -193,8 +207,10 @@ namespace png {
 		/*
 		\brief
 			Save all current entity into scene json file. Serializing scene will disable all active entity
+		\param fileName
+			std::string, fileName of the json to be saved
 		*/
-		void serializeAllEntity();
+		void serializeAllEntity(std::string);
 		/*
 		\brief
 			Load the scene and enable all the entity in the scene
@@ -348,5 +364,8 @@ namespace png {
 		entityManagerType entityManager;
 		//Component Manager control all different types of component and their data
 		componentManagerType componentManager;
+		/// Controls what scene is loaded
+		std::string sceneName;
+
 	};
 }

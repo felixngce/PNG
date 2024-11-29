@@ -14,7 +14,7 @@ namespace png
 	public:
 		void initialize();
 		void Update();
-		void RenderUI(volumeComponentType& volume);
+		void RenderUI(audioComponentType& audio);
 
 	private:
 		GLuint loadTexture(fileManagerType);

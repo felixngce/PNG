@@ -202,8 +202,8 @@ namespace png {
 			return;
 		}
 
-		void serializeComponentData(const xformMatrixComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&){}
-		void deserializeComponentData(xformMatrixComponentType&, rapidjson::Value&){}
+		void serializeComponentData(const xformMatrixComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) {}
+		void deserializeComponentData(xformMatrixComponentType&, rapidjson::Value&) {}
 
 		void serializeComponentData(const boxCollider2DComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
@@ -254,7 +254,7 @@ namespace png {
 
 			return;
 		}
-		
+
 		void serializeComponentData(const textureComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
@@ -300,8 +300,28 @@ namespace png {
 			}
 			dataRef.scriptName = component["Script Name"].GetString();
 		}
+		void serializeComponentData(const audioComponentType & data, rapidjson::Value & entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
+
+			rapidjson::Value value;
+			value.SetString(rapidjson::StringRef(data.audioName.c_str(), data.audioName.size()));
+			component.AddMember("audio Name", value, allocator);
+
+			entityObject.AddMember("Audio Component", component, allocator);
+		}
+		void deserializeComponentData(audioComponentType & dataRef, rapidjson::Value & entityObject) {
+			if (!entityObject.HasMember("Audio Component") || !entityObject["Audio Component"].IsObject()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& component = entityObject["Audio Component"];
+
+			if (!component.HasMember("audio Name") || !component["audio Name"].IsString()) {
+				std::cerr << "No member audio Name " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.audioName = component["audio Name"].GetString();
+		}
 	}
-
-
 
 }

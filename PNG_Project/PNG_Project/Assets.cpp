@@ -17,6 +17,12 @@ prior written consent of DigiPen Institute of Technology is prohibited
 *****************************************************************/
 #include "Assets.h"
 #include "Rendering.h"
+#include "Audio.h"
+#include "fmod_studio.hpp"
+#include "fmod.hpp"
+#include "fmod_errors.h"
+#include "Audio.h"
+#include "NewInputHandler.h"
 
 namespace png {
 	namespace fs = std::filesystem;
@@ -53,6 +59,18 @@ namespace png {
 
 		}
 	}
+	// FMOD error checking and logs them
+	int audioCheck(FMOD_RESULT result) {
+
+		if (result != FMOD_OK) {
+			//std::cout << "FMOD ERROR " << result << std::endl;
+			std::cerr << "FMOD error! (" << result << ") " << FMOD_ErrorString(result) << std::endl;
+			return -1;
+		}
+		return 0;
+	}
+
+
 
 	void assetsBaseType::setID(assetsIDType newID) {
 		assetsID = newID;
@@ -64,10 +82,18 @@ namespace png {
 	}
 
 	void assetsManagerType::init() {
+
+
 		//Initialize the assets map
 		this->createAssetsType<assetsType<meshType>>();
 		this->createAssetsType<assetsType<shaderType>>();
 		this->createAssetsType<assetsType<textureType>>();
+		this->createAssetsType<assetsType<audioType>>();
+
+		audioCheck(FMOD::System_Create(&fmodSystem));
+		//Initialise sound system with 32 channels
+		audioCheck(fmodSystem->init(32, FMOD_INIT_NORMAL, nullptr));
+
 		// Load Shaders from file
 		std::vector<fs::path> shaderFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Shaders", ".vert");
 		for (const fs::path& file : shaderFiles) {
@@ -80,6 +106,18 @@ namespace png {
 		std::vector<fs::path> spriteFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Sprites", ".png");
 		for (const fs::path& file : spriteFiles) {
 			this->addAsset<textureType>(file.stem().string(), file.string());
+		}
+
+		// Load audio from file
+		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");
+		for (const fs::path& file : musicFiles) {
+			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::BGM);
+		
+		}
+		// Load audio from file
+		std::vector<fs::path> sfxFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
+		for (const fs::path& file : sfxFiles) {
+			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::SFX);
 		}
 
 
@@ -96,7 +134,7 @@ namespace png {
 	}
 
 
-	//template specialization for loadAsset function
+	//Load textures
 	template<>
 	void assetsManagerType::loadAsset<textureType>(textureType& texture, std::string fileName) {
 		GLuint textureID{};
@@ -137,7 +175,6 @@ namespace png {
 	template<>
 	void assetsManagerType::loadAsset<shaderType>(shaderType& shader, const std::string vertFile,const std::string fragFile) {
 
-
 		auto vertShaderSource = readShaderFile(vertFile);
 		auto fragShaderSource = readShaderFile(fragFile);
 
@@ -166,16 +203,36 @@ namespace png {
 		return;
 	}
 
-	//Overload function for unloading asset
+	//Load audio
+	template<>
+	void assetsManagerType::loadAsset<audioType>(audioType& audio, std::string fileName, audioType::soundType type) {
+		
+		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
+
+		FMOD_RESULT result = fmodSystem->createSound(fileName.c_str(), FMOD_DEFAULT, nullptr, &audio.sound);
+		std::cout << fileName << std::endl;
+		if (audioSystemType::errorCheck(result) != 0 || !audio.sound) {
+			std::cerr << "Failed to load sound: " << fileName << std::endl;		
+		}
+		//Load volume 
+		audio.volume = 0.5f;
+		audio.type = type;
+		return;
+	}
 	
-
-
 	template<typename T>
 	void unloadAsset(T&){
 		throw("dont have the unload function for this asset type");
 	}
 
 	//GPU auto clean up texture so there is no explicit unload needed
+	template <>
+	void unloadAsset(audioType& audio) {
+		audio.sound->release();
+
+		return;
+	}
+
 	template <>
 	void unloadAsset(textureType&) {
 

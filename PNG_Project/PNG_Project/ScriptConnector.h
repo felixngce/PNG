@@ -23,9 +23,6 @@ namespace png {
 		}
 
 		bool hasMonoComponent(MonoType* monoType, entityType entityID);
-
-		//temp
-		std::size_t mapSize() { return entityHasMonoComponent.size(); }
 	protected:
 		template <typename T>
 		bool hasComponent(entityType entityID) {

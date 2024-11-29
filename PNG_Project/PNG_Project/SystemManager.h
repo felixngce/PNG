@@ -5,6 +5,7 @@
 #include "Assets.h"
 #include "Logic.h"
 #include "InputLogic.h"
+#include "Audio.h"
 
 namespace png {
 
@@ -27,5 +28,6 @@ namespace png {
 		//std::unique_ptr<LogicSystemType> editorLogicSystem;
 		transformationSystemType transformationSystem;
 		logicSystemType logicSystem;
+		audioSystemType audioSystem;
 	};
 }

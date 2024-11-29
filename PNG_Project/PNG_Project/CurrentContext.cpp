@@ -23,4 +23,13 @@ namespace png {
 		//Init for level editor data
 		getEditorContext().hasBackground = false;
 	}
+	
+
+	void sceneContextType::setState(testSceneStateType newState) {
+		testSceneState = newState;
+	}
+	testSceneStateType sceneContextType::currState() {
+		return testSceneState;
+	}
+
 }

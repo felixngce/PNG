@@ -19,6 +19,7 @@
 
 namespace png {
 	class factoryType;
+	class sceneManagerType;
 
 	enum class eventType {
 		kNone,
@@ -29,12 +30,14 @@ namespace png {
 		kTestPrintPrefab,
 
 
+		kPlayAudio
 	};
 
 	enum eventCategoryType {
 		kNone,
 		kFactoryEvent = 1 << 0,
 		kRenderEvent = 2 << 0,
+		kSceneEvent = 3 << 0
 	};
 
 	class baseEventType {
@@ -64,7 +67,7 @@ namespace png {
 
 	class eventManagerType {
 	public:
-		eventManagerType(factoryType& factoryref) : factory(factoryref) {}
+		eventManagerType(factoryType& factoryref, sceneManagerType& scenemngRf) : factory(factoryref), sceneManager{ scenemngRf }{}
 		void queueEvent(baseEventType);
 		void dispatchEvent();
 
@@ -75,6 +78,7 @@ namespace png {
 	private:
 		std::queue<baseEventType> eventQueue;
 		factoryType& factory;
+		sceneManagerType& sceneManager;
 	};
 
 	//class factoryEventType : public baseEventType {
