@@ -61,7 +61,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Vector2D.h"
 
 #include <math.h>
-#include <iostream>
 #include <stdio.h>
 #include <vector>
 #include <stdlib.h>

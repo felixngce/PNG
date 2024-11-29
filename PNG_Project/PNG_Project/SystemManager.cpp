@@ -1,6 +1,7 @@
 #include "SystemManager.h"
 #include "InputLogic.h"
 #include <chrono>
+#include <iostream>
 
 #include "Audio.h"
 #include "CurrentContext.h"
@@ -21,7 +22,7 @@ namespace png {
 		#else
 			renderingSystem = std::make_unique<renderingSystemType>(factoryRf, assetsManagerRf);
 			inputLogicSystem = std::make_unique<inputLogicSystemType>(factoryRf);
-			std::cout << "Game Runtime Mode" << std::endl;
+			
 		#endif
 	}
 
@@ -54,7 +55,7 @@ namespace png {
 		time = measureTime([this]() {inputLogicSystem->update(); });
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {logicSystem.update(); }) : 0;
-		std::cerr << (int)(currentContext.getSceneContext().currState()) << std::endl;
+		//std::cerr << (int)(currentContext.getSceneContext().currState()) << std::endl;
 
 		time = measureTime([this]() {transformationSystem.update(); });
 

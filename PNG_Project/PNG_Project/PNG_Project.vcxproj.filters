@@ -46,9 +46,6 @@
     <ClCompile Include="Rendering.cpp">
       <Filter>Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="Shader.cpp">
-      <Filter>Shaders</Filter>
-    </ClCompile>
     <ClCompile Include="Matrix4x4.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
@@ -92,15 +89,7 @@
     <ClInclude Include="Serialization.h">
       <Filter>File</Filter>
     </ClInclude>
-    <ClCompile Include="Debug.cpp" />
     <ClCompile Include="File.cpp" />
-    <ClCompile Include="ImGui\backends\imgui_impl_glfw.cpp" />
-    <ClCompile Include="ImGui\backends\imgui_impl_opengl2.cpp" />
-    <ClCompile Include="ImGui\imgui.cpp" />
-    <ClCompile Include="ImGui\imgui_demo.cpp" />
-    <ClCompile Include="ImGui\imgui_draw.cpp" />
-    <ClCompile Include="ImGui\imgui_tables.cpp" />
-    <ClCompile Include="ImGui\imgui_widgets.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="Engine.cpp" />
     <ClCompile Include="Entity.cpp" />
@@ -112,7 +101,6 @@
     <ClCompile Include="Assets.cpp">
       <Filter>File</Filter>
     </ClCompile>
-    <ClCompile Include="GuiFile.cpp" />
     <ClCompile Include="Vector2D.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
@@ -128,9 +116,6 @@
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Rendering.h">
       <Filter>Graphics</Filter>
-    </ClInclude>
-    <ClInclude Include="Shader.h">
-      <Filter>Shaders</Filter>
     </ClInclude>
     <ClInclude Include="Matrix3x3.h">
       <Filter>Maths</Filter>
@@ -171,9 +156,6 @@
     <ClInclude Include="System.h">
       <Filter>Engine</Filter>
     </ClInclude>
-    <ClInclude Include="Debug.h">
-      <Filter>Debug</Filter>
-    </ClInclude>
     <ClInclude Include="Events.h">
       <Filter>Events</Filter>
     </ClInclude>
@@ -182,30 +164,6 @@
     </ClInclude>
     <ClInclude Include="Physics.h">
       <Filter>Physics</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imgui.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\backends\imgui_impl_glfw.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\backends\imgui_impl_opengl2.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imgui_internal.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imstb_rectpack.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imstb_textedit.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imstb_truetype.h">
-      <Filter>Imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="ImGui\imconfig.h">
-      <Filter>Imgui</Filter>
     </ClInclude>
     <ClInclude Include="Maths.h">
       <Filter>Maths</Filter>

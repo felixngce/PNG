@@ -22,10 +22,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <mono/metadata/mono-config.h>
 #include <mono/metadata/debug-helpers.h>
 #include <fstream>
-#include <iostream>
 
 #include "ScriptConnector.h"
-#include "Debug.h"
 
 
 namespace png {

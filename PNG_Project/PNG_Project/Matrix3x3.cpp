@@ -61,7 +61,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Vector2D.h"
 
 #include <math.h>
-#include <iostream>
 #include <stdio.h>
 #include <vector>
 #include <stdlib.h>
@@ -371,7 +370,7 @@ namespace png
             pMtx.m[2] * (pMtx.m[3] * pMtx.m[7] - pMtx.m[6] * pMtx.m[4]);
 
         if (*determinant == 0.0f) {
-            std::cerr << "Matrix is not invertible\n";
+            
             return;
         }
 

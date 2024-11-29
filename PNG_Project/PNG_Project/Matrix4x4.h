@@ -58,7 +58,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 **************************************************************************/
 
 // file headers
-#include <iostream>
 #include "Vector2D.h"
 #include <string>
 #include "GraphicsInclude.h"

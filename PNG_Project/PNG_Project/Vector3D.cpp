@@ -23,7 +23,7 @@ The file also provides several utility functions for testing vector operations.
 
 #include "Vector3D.h"
 #include <math.h>
-#include <iostream>
+#include <cmath>
 #include <algorithm> // For std::min
 #include <stdexcept>
 
@@ -562,7 +562,6 @@ Vector3DType Vector3DType::reflection_PointToPlane(const Vector3DType& point,
 // Utility function to test the vector
 std::string Vector3DType::vector3dTestCases() {
     std::string VectorCases = "";
-    std::cout << "\n---- Testing Cases for Vector3D ----\n";
     VectorCases += "\n---- Testing Cases for Vector3D ----\n";
     // Test Vector3DType constructor
     Vector3DType v1(3.0f, 4.0f, 5.0f);
@@ -572,115 +571,90 @@ std::string Vector3DType::vector3dTestCases() {
 
     // Test Addition
     Vector3DType sum = v1 + v2;
-    std::cout << "v1 + v2 = (" << sum.getX() << ", " << sum.getY() << ", " << sum.getZ() << ")\n"; // Expected: (4.0, 6.0, 8.0)
-
+    
     // Test Subtraction
     Vector3DType diff = v1 - v2;
-    std::cout << "v1 - v2 = (" << diff.getX() << ", " << diff.getY() << ", " << diff.getZ() << ")\n"; // Expected: (2.0, 2.0, 2.0)
 
     // Test Unary Negation
     Vector3DType neg = -v1;
-    std::cout << "-v1 = (" << neg.getX() << ", " << neg.getY() << ", " << neg.getZ() << ")\n"; // Expected: (-3.0, -4.0, -5.0)
-
+    
     // Test Scalar Multiplication
     Vector3DType scaled = v1 * 2.0f;
-    std::cout << "v1 * 2 = (" << scaled.getX() << ", " << scaled.getY() << ", " << scaled.getZ() << ")\n"; // Expected: (6.0, 8.0, 10.0)
-
+    
     // Test Scalar Division
     Vector3DType divided = v1 / 2.0f;
-    std::cout << "v1 / 2 = (" << divided.getX() << ", " << divided.getY() << ", " << divided.getZ() << ")\n"; // Expected: (1.5, 2.0, 2.5)
-
+    
     // Test Equality
     bool isEqual = (v1 == v2);
-    std::cout << "v1 == v2: " << (isEqual ? "true" : "false") << "\n"; // Expected: false
-
+    
     // Test Inequality
     bool isNotEqual = (v1 != v2);
-    std::cout << "v1 != v2: " << (isNotEqual ? "true" : "false") << "\n"; // Expected: true
-
+    
     // Test Magnitude
     float mag = v1.magnitude();
-    std::cout << "Magnitude of v1: " << mag << "\n"; // Expected: 7.07107
-
+    
     // Test Normalization
     try {
         Vector3DType normalized = v1.normalize(v1);
-        std::cout << "Normalized v1: (" << normalized.getX() << ", " << normalized.getY() << ", " << normalized.getZ() << ")\n"; // Expected: (0.424264, 0.565685, 0.707107)
+      //  std::cout << "Normalized v1: (" << normalized.getX() << ", " << normalized.getY() << ", " << normalized.getZ() << ")\n"; // Expected: (0.424264, 0.565685, 0.707107)
     }
     catch (const std::invalid_argument& e) {
-        std::cout << "Error: " << e.what() << "\n";
+    //    std::cout << "Error: " << e.what() << "\n";
     }
 
     // Test Normal Vector for Plane
     Vector3DType normal = Vector3DType::normalVector_Plane(v1, v2, v3);
-    std::cout << "Normal vector of the plane: (" << normal.getX() << ", " << normal.getY() << ", " << normal.getZ() << ")\n"; // Expected: (2.0, -4.0, 2.0)
-
+    
     // Test Midpoint
     Vector3DType midpoint = Vector3DType::midPoint(v1, v2);
-    std::cout << "Midpoint between v1 and v2: (" << midpoint.getX() << ", " << midpoint.getY() << ", " << midpoint.getZ() << ")\n"; // Expected: (2.0, 3.0, 4.0)
-
+    
     // Test Dot Product
     float dotProd = Vector3DType::dotProduct(v1, v2);
-    std::cout << "Dot product of v1 and v2: " << dotProd << "\n"; // Expected: 26.0
-
+    
     // Test Cross Product
     Vector3DType crossProd = Vector3DType::crossProduct(v1, v2);
-    std::cout << "Cross product of v1 and v2: (" << crossProd.getX() << ", " << crossProd.getY() << ", " << crossProd.getZ() << ")\n"; // Expected: (2.0, -4.0, 2.0)
-
+    
     // Test Distance Point to Point
     float distancePP = Vector3DType::distance_PointToPoint(v1, v2);
-    std::cout << "Distance between v1 and v2: " << distancePP << "\n"; // Expected: 3.4641
-
+    
     // Test Distance Point to Line
     float distancePL = Vector3DType::distance_PointToLine(v1, Vector3DType(5.0f, 2.0f, 8.0f), Vector3DType(1.0f, 1.0f, 1.0f));
-    std::cout << "Distance from v1 to line: " << distancePL << "\n"; // Expected: 2.44019
-
+    
     // Test Distance Point to Plane
     float distancePP2 = Vector3DType::distance_PointToPlane(v1, Vector3DType(0.0f, 0.0f, 0.0f), Vector3DType(0.0f, 0.0f, 1.0f));
-    std::cout << "Distance from v1 to plane: " << distancePP2 << "\n"; // Expected: 5.0
-
+    
     // Test Angle Between Lines
     float angleBetweenLines = Vector3DType::angle_BetweenLines(Vector3DType(0.0f, 0.0f, 0.0f), v1,
         Vector3DType(0.0f, 0.0f, 0.0f), v2);
-    std::cout << "Angle between lines: " << angleBetweenLines << " radians\n"; // Expected: 0.186239 radians
-
+    
     // Test Reflection Point to Line
     Vector3DType reflectionLine = Vector3DType::reflection_PointToLine(v1, Vector3DType(0.0f, 0.0f, 0.0f), v2);
-    std::cout << "Reflection of v1 about line: (" << reflectionLine.getX() << ", " << reflectionLine.getY() << ", " << reflectionLine.getZ() << ")\n"; // Expected: (0.7142, 3.4286, 6.1428)
-
+    
     // Test Reflection Point to Plane
     Vector3DType reflectionPlane = Vector3DType::reflection_PointToPlane(v1, Vector3DType(0.0f, 0.0f, 1.0f), Vector3DType(0.0f, 0.0f, 0.0f));
-    std::cout << "Reflection of v1 about plane: (" << reflectionPlane.getX() << ", " << reflectionPlane.getY() << ", " << reflectionPlane.getZ() << ")\n"; // Expected: (3.0, 4.0, -5.0)
-
+    
     // Test Orthogonal Projection of a Point onto a Line
     Vector3DType projectionLine = Vector3DType::orthogonalProjection_PointToLine(v1, Vector3DType(3.0f, 7.0f, 2.0f), Vector3DType(1.0f, 1.0f, 1.0f));
-    std::cout << "Orthogonal projection of v1 onto line: (" << projectionLine.getX() << ", " << projectionLine.getY() << ", " << projectionLine.getZ() << ")\n"; // Expected:(2.26829, 4.80488, 1.63415)
-
+    
     // Test Orthogonal Projection of a Point onto a Plane
     Vector3DType projectionPlane = Vector3DType::orthogonalProjection_PointToPlane(v1, Vector3DType(4.0f, 1.0f, 5.0f), Vector3DType(0.0f, 0.0f, 0.0f));
-    std::cout << "Orthogonal projection of v1 onto plane: (" << projectionPlane.getX() << ", " << projectionPlane.getY() << ", " << projectionPlane.getZ() << ")\n"; // Expected: (-0.904762, 3.02381, 0.119048)
-
+    
     // Test Distance between Two Lines
     float distanceLL = Vector3DType::distance_LineToLine(Vector3DType(3.0f, 3.0f, 7.0f), Vector3DType(4.0f, 4.0f, 3.0f),
         Vector3DType(1.0f, 5.0f, 1.0f), Vector3DType(7.0f, 6.0f, 9.0f));
-    std::cout << "Distance between two lines: " << distanceLL << "\n"; // Expected: 1.79383
-
+    
     // Test Distance from a Line to a Plane
     float distanceLP = Vector3DType::distance_LineToPlane(Vector3DType(5.0f, 1.0f, 2.0f), Vector3DType(1.0f, 1.0f, 1.0f),
         Vector3DType(2.0f, 5.0f, 5.0f), Vector3DType(7.0f, 0.0f, 1.0f));
-    std::cout << "Distance from line to plane: " << distanceLP << "\n"; // Expected: 2.54558
-
+    
     // Test Distance between Two Planes
     float distancePP3 = Vector3DType::distance_PlaneToPlane(Vector3DType(0.0f, 0.0f, 0.0f), Vector3DType(0.0f, 0.0f, 1.0f),
         Vector3DType(0.0f, 0.0f, 5.0f), Vector3DType(0.0f, 0.0f, 1.0f));
-    std::cout << "Distance between two planes: " << distancePP3 << "\n"; // Expected: 5.0
-
+    
     // Test Angle Between Two Planes
     Vector3DType planeNormal1(0.0f, 0.0f, 1.0f); // Normal for first plane
     Vector3DType planeNormal2(1.0f, 0.0f, 0.0f); // Normal for second plane
     float angleBetweenPlanes = Vector3DType::angle_BetweenPlanes(planeNormal1, planeNormal2);
-    std::cout << "Angle between planes: " << angleBetweenPlanes << " radians\n"; // Expected: 90 degrees (π/2 radians)
-    std::cout << "\n---- End of testing for Vector3D ----\n\n";
     return VectorCases;
 }
 

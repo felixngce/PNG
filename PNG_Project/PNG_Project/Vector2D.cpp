@@ -20,10 +20,10 @@ The class includes:
 
 **************************************************************************/
 #include "Vector2D.h"
-#include <iostream>
 #include <algorithm> // For std::min
 #include <stdexcept>
 #include <math.h>
+#include <cmath>
 
 
 /// Constructor definition

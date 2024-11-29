@@ -24,7 +24,6 @@ The functions consist of:
 **************************************************************************/
 
 #include "Window.h"
-#include <iostream>
 #include <sstream>
 #include "File.h"
 

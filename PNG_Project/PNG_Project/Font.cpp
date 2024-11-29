@@ -37,7 +37,7 @@ namespace png {
     {
         if (FT_Init_FreeType(&ft))
         {
-            std::cout << "ERROR::FREETYPE: Could not initialize FreeType Library" << std::endl;
+            //std::cout << "ERROR::FREETYPE: Could not initialize FreeType Library" << std::endl;
             throw std::runtime_error("Failed to initialize FreeType Library");
         }
     }
@@ -62,14 +62,14 @@ namespace png {
         // Initialize FreeType library
         FT_Library ft;
         if (FT_Init_FreeType(&ft)) {
-            std::cerr << "ERROR: Could not initialize FreeType Library" << std::endl;
+            //std::cerr << "ERROR: Could not initialize FreeType Library" << std::endl;
             return false;
         }
 
         // Load the font face
         FT_Face face;
         if (FT_New_Face(ft, fontPath.c_str(), 0, &face)) {
-            std::cerr << "ERROR: Failed to load font: " << fontPath << std::endl;
+            //std::cerr << "ERROR: Failed to load font: " << fontPath << std::endl;
             FT_Done_FreeType(ft);
             return false;
         }
@@ -102,7 +102,7 @@ namespace png {
         for (unsigned char c = 32; c < 127; ++c) {
             // Load the character glyph
             if (FT_Load_Char(face, c, FT_LOAD_RENDER)) {
-                std::cerr << "ERROR: Failed to load glyph for character: " << c << std::endl;
+                //std::cerr << "ERROR: Failed to load glyph for character: " << c << std::endl;
                 continue;
             }
 

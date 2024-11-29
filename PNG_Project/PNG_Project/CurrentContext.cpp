@@ -15,7 +15,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 /*End Header
 *****************************************************************/
 #include "CurrentContext.h"
-#include "iostream"
+#include <iostream>
 
 namespace png {
 	void currentContextType::init() {
@@ -26,7 +26,6 @@ namespace png {
 		std::cout << "Editor Mode" << std::endl;
 #else
 		getSceneContext().setState(testSceneStateType::kPlay);
-		std::cout << "Game Runtime Mode" << std::endl;
 #endif
 	}
 	

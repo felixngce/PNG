@@ -26,7 +26,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <map>
 #include <vector>
 #include <math.h>
-#include <iostream>
 #include "fmod_errors.h"
 
 #include "Factory.h"

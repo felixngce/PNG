@@ -45,7 +45,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // Temp
 #include <vector>
 #include <string>
-#include <iostream>
 #include <math.h>
 #include <limits>
 

@@ -44,7 +44,7 @@ namespace png {
 			return shaderStream.str();
 		}
 		else {
-			std::cerr << "BR: Failed to open shader file: " << filePath << std::endl;
+			//std::cerr << "BR: Failed to open shader file: " << filePath << std::endl;
 			return "";
 		}
 	}
@@ -64,7 +64,7 @@ namespace png {
 			glGetShaderiv(shaderID, GL_INFO_LOG_LENGTH, &logLength);
 			std::string log(logLength, ' ');
 			glGetShaderInfoLog(shaderID, logLength, nullptr, &log[0]);
-			std::cerr << "BR: Shader compilation error (" << shaderType << "): " << log << std::endl;
+			//std::cerr << "BR: Shader compilation error (" << shaderType << "): " << log << std::endl;
 			glDeleteShader(shaderID);
 			return 0;
 		}
@@ -87,7 +87,7 @@ namespace png {
 			glGetProgramiv(programID, GL_INFO_LOG_LENGTH, &logLength);
 			std::string log(logLength, ' ');
 			glGetProgramInfoLog(programID, logLength, nullptr, &log[0]);
-			std::cerr << "BR: Program linking error: " << log << std::endl;
+			//std::cerr << "BR: Program linking error: " << log << std::endl;
 			glDeleteProgram(programID);
 			return 0;
 		}
@@ -106,7 +106,7 @@ namespace png {
 		std::string fragmentCode = ReadShaderCode(fragmentFilePath);
 
 		if (vertexCode.empty() || fragmentCode.empty()) {
-			std::cerr << "BR: Failed to load shader files." << std::endl;
+			//std::cerr << "BR: Failed to load shader files." << std::endl;
 			return 0;
 		}
 
@@ -115,7 +115,7 @@ namespace png {
 		GLuint fragmentShaderID = CompileShader(GL_FRAGMENT_SHADER, fragmentCode);
 
 		if (vertexShaderID == 0 || fragmentShaderID == 0) {
-			std::cerr << "BR: Shader compilation failed." << std::endl;
+			//std::cerr << "BR: Shader compilation failed." << std::endl;
 			return 0;
 		}
 

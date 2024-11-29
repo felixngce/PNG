@@ -450,7 +450,7 @@ namespace png {
     int audioSystemType::errorCheck(FMOD_RESULT result) {
         if (result != FMOD_OK) {
             //std::cout << "FMOD ERROR " << result << std::endl;
-            std::cerr << "FMOD error! (" << result << ") " << FMOD_ErrorString(result) << std::endl;
+            //std::cerr << "FMOD error! (" << result << ") " << FMOD_ErrorString(result) << std::endl;
             return -1;
         }
         return 0;
@@ -471,7 +471,7 @@ namespace png {
         delete sgpImplementation;
         sgpImplementation = nullptr;
 
-        std::cout << "audio is terminated";
+        //std::cout << "audio is terminated";
 
     }
     

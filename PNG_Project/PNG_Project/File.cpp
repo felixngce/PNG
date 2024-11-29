@@ -16,7 +16,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 *****************************************************************/
 #include "File.h"
 
-#include <iostream>
 #include <rapidjson/stringbuffer.h>
 #include <rapidjson/prettywriter.h>
 
@@ -25,7 +24,7 @@ namespace png {
         std::ifstream is;
         is.open(filePath);
         if (!is.is_open()) {
-            std::cerr << "Cant open file" << filePath << __FUNCSIG__ << std::endl;
+            //std::cerr << "Cant open file" << filePath << __FUNCSIG__ << std::endl;
             return "";
         }
         std::string content{};
@@ -48,7 +47,7 @@ namespace png {
         std::ofstream os;
         os.open(filePath);
         if (!os.is_open()) {
-            std::cerr << "Cant open file" << filePath << __FUNCSIG__ << std::endl;
+            //std::cerr << "Cant open file" << filePath << __FUNCSIG__ << std::endl;
             return false;
         }
 
@@ -102,13 +101,13 @@ namespace png {
     bool fileManagerType::readJSON(const std::string& filePath, rapidjson::Document& document) {
         std::string content = readFile(filePath);
         if (content.empty()) {
-            std::cerr << "Empty File" << filePath << __FUNCSIG__ << std::endl;
+            //std::cerr << "Empty File" << filePath << __FUNCSIG__ << std::endl;
             return false;
         }
         else {
             document.Parse(content.c_str());
             if (document.HasParseError()) {
-                std::cerr << "JSON parsing error" << filePath << __FUNCSIG__ << std::endl;
+                //std::cerr << "JSON parsing error" << filePath << __FUNCSIG__ << std::endl;
 
             }
         }
@@ -120,7 +119,7 @@ namespace png {
     bool fileManagerType::readShaderFile(const std::string& filePath, std::string& shader) {
         std::ifstream file(filePath);
         if (!file.is_open()) {
-            std::cerr << "Error opening file: " << filePath << std::endl;
+            //std::cerr << "Error opening file: " << filePath << std::endl;
             return false;
         }
 

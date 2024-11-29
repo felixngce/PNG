@@ -19,7 +19,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <unordered_map>
 #include <vector>
 #include <typeindex>
-#include <iostream>
 #include <filesystem>
 
 #include "GraphicsInclude.h"

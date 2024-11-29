@@ -43,19 +43,19 @@ namespace png {
 		}
 		void deserializeComponentData(positionComponentType& dataRef, rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("Position Component") || !entityObject["Position Component"].IsObject()) {
-				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			const rapidjson::Value& component = entityObject["Position Component"];
 
 			if (!component.HasMember("x") || !component["x"].IsFloat()) {
-				std::cerr << "No member x" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member x" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.pos.x = component["x"].GetFloat();
 
 			if (!component.HasMember("y") || !component["y"].IsFloat()) {
-				std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.pos.y = component["y"].GetFloat();
@@ -86,7 +86,7 @@ namespace png {
 		}
 		void deserializeComponentData(xformComponentType& data, rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("Transform Matrix") || !entityObject["Transform Matrix"].IsObject()) {
-				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			const rapidjson::Value& component = entityObject["Transform Matrix"];
@@ -132,31 +132,31 @@ namespace png {
 		}
 		void deserializeComponentData(colorComponentType& data, rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("Color Component") || !entityObject["Color Component"].IsObject()) {
-				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			const rapidjson::Value& component = entityObject["Color Component"];
 
 			if (!component.HasMember("r") || !component["r"].IsFloat()) {
-				std::cerr << "No member r" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member r" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			data.r = component["r"].GetFloat();
 
 			if (!component.HasMember("g") || !component["g"].IsFloat()) {
-				std::cerr << "No member g" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member g" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			data.g = component["g"].GetFloat();
 
 			if (!component.HasMember("b") || !component["b"].IsFloat()) {
-				std::cerr << "No member b" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member b" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			data.b = component["b"].GetFloat();
 
 			if (!component.HasMember("a") || !component["a"].IsFloat()) {
-				std::cerr << "No member a" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member a" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			data.a = component["a"].GetFloat();
@@ -182,19 +182,19 @@ namespace png {
 		}
 		void deserializeComponentData(velocityComponentType& dataRef, rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("Velocity Component") || !entityObject["Velocity Component"].IsObject()) {
-				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			const rapidjson::Value& component = entityObject["Velocity Component"];
 
 			if (!component.HasMember("x") || !component["x"].IsFloat()) {
-				std::cerr << "No member x" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member x" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.velocity.x = component["x"].GetFloat();
 
 			if (!component.HasMember("y") || !component["y"].IsFloat()) {
-				std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.velocity.y = component["y"].GetFloat();
@@ -228,26 +228,26 @@ namespace png {
 		void deserializeComponentData(boxCollider2DComponentType& dataRef, rapidjson::Value& entityObject) {
 
 			if (!entityObject.HasMember("Box Collider Component") || !entityObject["Box Collider Component"].IsObject()) {
-				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			const rapidjson::Value& component = entityObject["Box Collider Component"];
 
 			if (!component.HasMember("Width") || !component["Width"].IsFloat()) {
-				std::cerr << "No member x" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member x" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.width = component["Width"].GetFloat();
 
 			if (!component.HasMember("Height") || !component["Height"].IsFloat()) {
-				std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.height = component["Height"].GetFloat();
 
 
 			if (!component.HasMember("isGrid") || !component["isGrid"].IsBool()) {
-				std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member y" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.isGrid = component["isGrid"].GetBool();
@@ -266,13 +266,13 @@ namespace png {
 		}
 		void deserializeComponentData(textureComponentType& dataRef, rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("Texture Component") || !entityObject["Texture Component"].IsObject()) {
-				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			const rapidjson::Value& component = entityObject["Texture Component"];
 
 			if (!component.HasMember("texture Name") || !component["texture Name"].IsString()) {
-				std::cerr << "No member texture Name " << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member texture Name " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.textureName = component["texture Name"].GetString();
@@ -297,13 +297,13 @@ namespace png {
 		}
 		void deserializeComponentData(scriptComponentType& dataRef, rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("Script Component") || !entityObject["Script Component"].IsObject()) {
-				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			const rapidjson::Value& component = entityObject["Script Component"];
 
 			if (!component.HasMember("Script Name") || !component["Script Name"].IsString()) {
-				std::cerr << "No member Script Name " << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member Script Name " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.scriptName = component["Script Name"].GetString();
@@ -320,13 +320,13 @@ namespace png {
 		}
 		void deserializeComponentData(audioComponentType& dataRef, rapidjson::Value & entityObject) {
 			if (!entityObject.HasMember("Audio Component") || !entityObject["Audio Component"].IsObject()) {
-				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			const rapidjson::Value& component = entityObject["Audio Component"];
 
 			if (!component.HasMember("audio Name") || !component["audio Name"].IsString()) {
-				std::cerr << "No member audio Name " << "Function: " << __FUNCSIG__ << std::endl;
+				//std::cerr << "No member audio Name " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.audioName = component["audio Name"].GetString();

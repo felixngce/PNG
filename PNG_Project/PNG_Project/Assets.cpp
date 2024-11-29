@@ -42,7 +42,7 @@ namespace png {
 		if (!success) {
 			char infoLog[512];
 			glGetShaderInfoLog(shader, 512, nullptr, infoLog);
-			std::cerr << "ERROR: Shader Compilation Failed\n" << infoLog << std::endl;
+			//std::cerr << "ERROR: Shader Compilation Failed\n" << infoLog << std::endl;
 			//pngDebug::output("ERROR: Shader Compilation Failed");
 
 		}
@@ -64,7 +64,7 @@ namespace png {
 
 		if (result != FMOD_OK) {
 			//std::cout << "FMOD ERROR " << result << std::endl;
-			std::cerr << "FMOD error! (" << result << ") " << FMOD_ErrorString(result) << std::endl;
+			//std::cerr << "FMOD error! (" << result << ") " << FMOD_ErrorString(result) << std::endl;
 			return -1;
 		}
 		return 0;
@@ -210,9 +210,9 @@ namespace png {
 		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 
 		FMOD_RESULT result = fmodSystem->createSound(fileName.c_str(), FMOD_DEFAULT, nullptr, &audio.sound);
-		std::cout << fileName << std::endl;
+		//std::cout << fileName << std::endl;
 		if (audioSystemType::errorCheck(result) != 0 || !audio.sound) {
-			std::cerr << "Failed to load sound: " << fileName << std::endl;		
+			//std::cerr << "Failed to load sound: " << fileName << std::endl;		
 		}
 		//Load volume 
 		audio.volume = 0.5f;

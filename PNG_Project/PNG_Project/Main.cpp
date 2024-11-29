@@ -24,12 +24,11 @@
 //Set to be the entry point of the engine for now
 #include "Engine.h"
 
-#include <iostream>
 #include <exception>
 
 #include "Matrix3x3.h"
 #include "Window.h"
-#include "Shader.h"
+//#include "Shader.h"
 
 #include <crtdbg.h> // Required for _CrtSetDbgFlag and related functions
 

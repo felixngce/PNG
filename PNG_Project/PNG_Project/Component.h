@@ -30,9 +30,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 #include "Matrix3x3.h"
 #include "Matrix4x4.h"
-//debug
-#include <iostream>
-
 namespace png {
 	//ID for each component, starting from 1
 	enum class componentIDType : std::size_t {

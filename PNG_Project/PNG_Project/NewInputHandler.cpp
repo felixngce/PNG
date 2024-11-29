@@ -24,7 +24,7 @@ prior written consent of [Your Organization or Institute] is prohibited.
 #include "NewInputHandler.h"     // Include custom input handler header
 #include <GLFW/glfw3.h>          // Include GLFW for window and input handling
 #include <typeindex>             // Include for type indexing
-#include <iostream>              // Include for console output
+//#include <iostream>              // Include for console output
 #include "engine.h"              // Include main engine header for core functionalities
 
 // Static member initialization for InputEvents dispatcher

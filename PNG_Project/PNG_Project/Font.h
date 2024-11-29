@@ -27,7 +27,6 @@ prior written consent of DigiPen Institute of Technology is prohibited.
 #include FT_FREETYPE_H
 #include <map>
 #include <string>
-#include <iostream>
 #include "RenderBatch.h"
 
 namespace png {
