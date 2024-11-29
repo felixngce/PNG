@@ -116,6 +116,7 @@ namespace png {
 		scriptEngineType::getInstance().init();
 		systemManager.init();
 		
+		
 
 
 		
@@ -752,7 +753,8 @@ namespace png {
 
 		}
 		/*if (ImGui::Button("Delete Game Object")) {
-			eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
+
+		eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
 		}*/
 		if (ImGui::Button("Serialize Game Object (Save & Clear)")) {
 			eventManager.queueEvent(baseEventType(eventType::kSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
