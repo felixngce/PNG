@@ -135,6 +135,22 @@ namespace png {
 		/*********************************Entity Component Data************************************/
 
 		/*
+		\brief
+			Check whether the entity has the component
+		\param entityID
+			entity ID
+		\bool
+			true if component exist
+		*/
+		template <typename T>
+		bool hasComponent(entityType entityID) {
+			if (!entityIsActive(entityID)) return false;
+			componentIDType componentID = getComponentID<T>();
+			signatureType entitySignature = getSignature(entityID);
+			return entitySignature.test(static_cast<std::size_t>(componentID));
+		}
+		
+		/*
 		\brief	
 			Set the data / value for the specific entity, 
 			Template type is the type of component
@@ -178,7 +194,7 @@ namespace png {
 			if (entityManager.getSignature(entityID).test(static_cast<std::size_t>(componentManager.getID<T>()))) {
 				return componentManager.getData<T>(entityID);
 			}
-			throw("Accessing invalid Component");
+			throw("accessing invalid component");
 		}
 
 		/*

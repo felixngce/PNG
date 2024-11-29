@@ -30,6 +30,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <limits>
 #include <iostream>
 #include <chrono>
+#include <algorithm>
 
 #include "ImGui/imgui.h"
 #include "ImGui/backends/imgui_impl_glfw.h"
@@ -219,7 +220,7 @@ namespace png {
 		static int entityCount = 0;
 		static int currItemIndex = -1;
 		static int texItemIndex = -1;
-		static std::string curScript{};
+		static std::string curScript = "";
 		static int audioBGMItemIndex = -1;
 		static int audioSFXItemIndex = -1;
 
@@ -819,7 +820,7 @@ namespace png {
 					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 					
 					
-					
+
 				}
 			}
 
@@ -837,6 +838,7 @@ namespace png {
 						currentContext.getEditorContext().reloadScript = true;
 						scriptComponentType scriptComponent{};
 						scriptComponent.scriptName = scriptClass.first;
+						scriptComponent.referencedEntity = std::vector<entityType>({ 1,2 });
 						componentFactory.setComponent<scriptComponentType>(selectedEntity, scriptComponent);
 					}
 				}
@@ -846,7 +848,41 @@ namespace png {
 				});
 			ImGui::EndCombo();
 		}
+		
+		static std::string curRefEntity{};
+		static entityType curRefEntityID{ SIZE_MAX };
+		static std::string curNewRefEntity{};
+		static entityType curNewRefEntityID{ SIZE_MAX };
+		if (componentFactory.hasComponent<scriptComponentType>(selectedEntity)) {
+			const std::vector<entityType>& referencedEntityList = componentFactory.getComponentData<scriptComponentType>(selectedEntity).referencedEntity;
+			if (ImGui::BeginCombo("Ref Entity", curRefEntity.empty() ? "Select Ref Entity" : curRefEntity.c_str(), ImGuiComboFlags_WidthFitPreview)) {
+				std::for_each(std::begin(referencedEntityList), std::end(referencedEntityList), [](const entityType& entity) {
+					bool isSelected = !curRefEntity.empty();
+					if (ImGui::Selectable(std::to_string(entity).c_str(), isSelected)) {
+						curRefEntity = std::to_string(entity);
+						curRefEntityID = entity;
+					}
+					});
+				ImGui::EndCombo();
+			}
+			ImGui::SameLine();
 
+			if (ImGui::Button("Remove Ref")) {
+				std::vector<entityType> newRefEntity(referencedEntityList.end() - referencedEntityList.begin());
+				std::vector<entityType>::const_iterator end = std::copy_if(referencedEntityList.begin(), referencedEntityList.end(), newRefEntity.begin(), [](const entityType& ID) {return ID != curRefEntityID; });
+				newRefEntity.resize(end - newRefEntity.begin());
+				scriptComponentType newComponent{ componentFactory.getComponentData<scriptComponentType>(selectedEntity).scriptName, std::move(newRefEntity) };
+				componentFactory.setComponent<scriptComponentType>(selectedEntity, std::move(newComponent));
+				curRefEntity = "";
+				curRefEntityID = SIZE_MAX;
+			}
+
+			if (ImGui::BeginCombo("Existing Entity", curNewRefEntity.empty() ? "Select New Ref Entity" : curNewRefEntity.c_str(), ImGuiComboFlags_WidthFitPreview)) {
+				
+			}
+		}
+
+		
 		ImGui::Checkbox("Render Background", &currentContext.getEditorContext().hasBackground);
 		ImGui::Checkbox("Render Debug Drawing", &currentContext.getEditorContext().hasDebug);
 		ImGui::Checkbox("is Grid?", &checkBox);

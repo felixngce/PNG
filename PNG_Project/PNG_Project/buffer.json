@@ -6,9 +6,9 @@
                 "id": 1
             },
             "Color Component": {
-                "r": 0.2045288383960724,
-                "g": 0.9459459185600281,
-                "b": 0.7255244851112366,
+                "r": 0.5698422193527222,
+                "g": 0.07844211906194687,
+                "b": 0.9691411256790161,
                 "a": 1.0
             },
             "Position Component": {
@@ -31,7 +31,11 @@
                 "Height": -107374176.0
             },
             "Script Component": {
-                "Script Name": "png.testObject2"
+                "Script Name": "png.testObject",
+                "Referenced Entities": [
+                    1,
+                    2
+                ]
             }
         },
         {

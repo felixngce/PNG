@@ -285,6 +285,14 @@ namespace png {
 			value.SetString(rapidjson::StringRef(data.scriptName.c_str(), data.scriptName.size()));
 			component.AddMember("Script Name", value, allocator);
 
+			rapidjson::Value referencedArray{ rapidjson::kArrayType };
+			for (const auto& entity : data.referencedEntity) {
+				rapidjson::Value entityValue;
+				entityValue.SetUint64(entity);
+				referencedArray.PushBack(entityValue, allocator);
+			}
+			component.AddMember("Referenced Entities", referencedArray, allocator);
+
 			entityObject.AddMember("Script Component", component, allocator);
 		}
 		void deserializeComponentData(scriptComponentType& dataRef, rapidjson::Value& entityObject) {
@@ -300,6 +308,7 @@ namespace png {
 			}
 			dataRef.scriptName = component["Script Name"].GetString();
 		}
+		
 		void serializeComponentData(const audioComponentType & data, rapidjson::Value & entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
@@ -309,7 +318,7 @@ namespace png {
 
 			entityObject.AddMember("Audio Component", component, allocator);
 		}
-		void deserializeComponentData(audioComponentType & dataRef, rapidjson::Value & entityObject) {
+		void deserializeComponentData(audioComponentType& dataRef, rapidjson::Value & entityObject) {
 			if (!entityObject.HasMember("Audio Component") || !entityObject["Audio Component"].IsObject()) {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;

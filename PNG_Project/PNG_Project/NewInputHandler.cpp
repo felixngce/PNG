@@ -114,6 +114,24 @@ void onKeyPress(const InputEvents::Event& event) {
     debug.addOutput(keyOutput);
 }
 
+// Static functions for checking key states
+bool InputEvents::KeyEvent::isKeyPressed(int key) {
+    int state = glfwGetKey(glfwGetCurrentContext(), key);
+    /* if (glfwGetKey(glfwGetCurrentContext(), key) == GLFW_PRESS) {
+         InputEvents::KeyEvent::isLastKeyPressed = true;
+     }*/
+    return state == GLFW_PRESS;
+}
+bool InputEvents::KeyEvent::isKeyRepeated(int key) {
+    int state = glfwGetKey(glfwGetCurrentContext(), key);
+    return state == GLFW_REPEAT;
+}
+
+bool InputEvents::KeyEvent::isKeyReleased(int key) {
+    int state = glfwGetKey(glfwGetCurrentContext(), key);
+    return state == GLFW_RELEASE;
+}
+
 // Mouse button callback function
 void InputHandler::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
     (void)window; (void)mods; // Avoid unused parameter warnings
@@ -152,6 +170,18 @@ void onMouseButtonPress(const InputEvents::Event& event) {
 
     // Add mouse event output to debug
     debug.addOutput(mouseOutput);
+}
+
+bool InputEvents::MouseButtonEvent::isMouseButtonPressed(int button) {
+    // Get the state of the specified mouse button
+    int state = glfwGetMouseButton(glfwGetCurrentContext(), button);
+    return state == GLFW_PRESS;
+}
+
+bool InputEvents::MouseButtonEvent::isMouseButtonReleased(int button) {
+    // Get the state of the specified mouse button
+    int state = glfwGetMouseButton(glfwGetCurrentContext(), button);
+    return state == GLFW_RELEASE;
 }
 
 // Scroll callback function for mouse wheel scroll events

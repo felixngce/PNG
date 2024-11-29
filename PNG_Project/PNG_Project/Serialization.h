@@ -36,6 +36,7 @@ namespace png {
 	struct textureComponentType;
 	struct boxCollider2DComponentType;
 	struct scriptComponentType;
+	struct audioComponentType;
 
 
 	namespace serialization {
@@ -62,5 +63,8 @@ namespace png {
 
 		void serializeComponentData(const scriptComponentType& data, rapidjson::Value& document, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeComponentData(scriptComponentType& data, rapidjson::Value& document);
+
+		void serializeComponentData(const audioComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(audioComponentType& dataRef, rapidjson::Value& entityObject);
 	}
 }

@@ -94,6 +94,7 @@ namespace png {
 
 	struct scriptComponentType {
 		std::string scriptName;
+		std::vector<entityType> referencedEntity;
 	};
 	////////////
 	
