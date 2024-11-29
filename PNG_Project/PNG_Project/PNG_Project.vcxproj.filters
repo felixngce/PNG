@@ -86,6 +86,7 @@
       <Filter>Engine</Filter>
     </ClCompile>
     <ClCompile Include="InputLogic.cpp" />
+    <ClCompile Include="SceneManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -210,6 +211,8 @@
     <ClInclude Include="Logic.h" />
     <ClInclude Include="CurrentContext.h" />
     <ClInclude Include="InputLogic.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="SceneManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -350,5 +353,14 @@
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert">
       <Filter>Shaders</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="PNG_Project.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="icon1.ico" />
+    <Image Include="icon2.ico" />
+    <Image Include="..\Extern\Assets\Sprites\Libra_Logo.png" />
+    <Image Include="..\..\..\..\..\..\Downloads\GAME\Libra_Logo.ico" />
   </ItemGroup>
 </Project>

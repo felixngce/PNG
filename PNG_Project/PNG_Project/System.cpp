@@ -9,9 +9,6 @@ This file defines the implementation for the systemManagerType and engineSystemT
 for managing different engine systems, such as rendering, and facilitating the initialization, update, and termination of these systems.
 
 The main functionalities include:
-- systemManagerType::init: Initializes all systems by creating them and calling their init() method.
-- systemManagerType::update: Calls the update() method for all registered systems.
-- systemManagerType::terminate: Ensures the termination of all systems by calling their terminate() method.
 - engineSystemType::setSignature: Sets the component signature for a system, specifying which components the system is interested in.
 - engineSystemType::getSignature: Retrieves the component signature associated with the system.
 

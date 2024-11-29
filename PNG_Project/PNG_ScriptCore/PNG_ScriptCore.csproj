@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="Component.cs" />
     <Compile Include="Entity.cs" />
+    <Compile Include="Input.cs" />
     <Compile Include="InternalCall.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestObject.cs" />

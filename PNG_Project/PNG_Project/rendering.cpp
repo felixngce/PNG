@@ -933,6 +933,13 @@ namespace png {
 
 	}
 
+	
+
+	
+	
+
+
+
 	void renderingSystemType::spawn2500Entities() {
 		static bool entitiesSpawned = false;
 		if (!entitiesSpawned) {
