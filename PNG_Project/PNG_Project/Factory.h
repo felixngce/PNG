@@ -126,22 +126,22 @@ namespace png {
 		*/
 		const signatureType& getSignature(entityType);
 
-		/*
-		\brief
-			saves the scene to the folder
-		\param fileName
-			name to save the scene under
-		*/
-		void saveFile(std::string fileName);
+		///*
+		//\brief
+		//	saves the scene to the folder
+		//\param fileName
+		//	name to save the scene under
+		//*/
+		//void saveFile(std::string fileName);
 
 
-		/*
-		\brief
-			loads the scene to the folder
-		\param fileName
-			name to load the scene under
-		*/
-		void loadFile(std::string fileName);
+		///*
+		//\brief
+		//	loads the scene to the folder
+		//\param fileName
+		//	name to load the scene under
+		//*/
+		//void loadFile(std::string fileName);
 		/*********************************Entity Component Data************************************/
 
 		/*

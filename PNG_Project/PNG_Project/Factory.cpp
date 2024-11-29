@@ -155,37 +155,9 @@ namespace png {
 		return entityManager.getSignature(entityID);
 	}
 
-	void factoryType::saveFile(std::string fileName) {
-		std::size_t sceneEntityCount{};
-
-		rapidjson::Document document;
-		document.SetObject();
-		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
-
-		rapidjson::Value entitiesArray(rapidjson::kArrayType);
-
-		for (int i{}; i < entityManager.getMaxEntity(); ++i) {
-			if (sceneEntityCount == entityManager.getEntityCount()) {
-				break;
-			}
-
-			if (entityManager.getEntityStatus(i) == entityStatus::kIsActive) {
-				rapidjson::Value entity(rapidjson::kObjectType);
-				serializeEntity(entity, allocator, i, false);
-				entitiesArray.PushBack(entity, allocator);
-				sceneEntityCount++;
-			}
-		}
-
-		rapidjson::Value entityCountVal;
-		entityCountVal.SetUint64(sceneEntityCount);
-		document.AddMember("entities list", entitiesArray, allocator);
-		std::string filepath = "./" + fileName;
-		fileManagerType::getInstance().writeJSON( fileName, document);
-	
-	}
-
 	void factoryType::serializeAllEntity(std::string fileName) {
+		fileName = "../Extern/Assets/Scene/" + fileName + ".json";
+		
 		std::size_t sceneEntityCount{};
 		
 		rapidjson::Document document;

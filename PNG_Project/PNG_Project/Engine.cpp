@@ -217,13 +217,13 @@ namespace png {
 		// the gui::end to output to the gui debugging window
 
 		gui::beginWMenu("Tabs");
-		static char buf[64] = "DefaultScene.json";
+		static char buf[64] = "DefaultScene";
 		if (ImGui::BeginMenuBar())
 		{
 			if (ImGui::BeginMenu("Menu"))
 			{
-				if (ImGui::MenuItem("Save As..", "DefaultScene.json")) {
-					componentFactory.saveFile(buf);
+				if (ImGui::MenuItem("Save As..", "DefaultScene")) {
+					componentFactory.serializeAllEntity(buf);
 				}
 				ImGui::EndMenu();
 			}
@@ -339,7 +339,7 @@ namespace png {
 
 		/*Start Assets Explorer Here*/
 		static gui::contentBrowserPanel s;
-		s.gui::contentBrowserPanel::fileExplorer();
+		s.gui::contentBrowserPanel::fileExplorer(componentFactory);
 		/*End Assets Explorer Here*/
 
 		static std::vector<std::string> texKeys;
@@ -756,12 +756,12 @@ namespace png {
 
 		eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
 		}*/
-		if (ImGui::Button("Serialize Game Object (Save & Clear)")) {
+		/*if (ImGui::Button("Serialize Game Object (Save & Clear)")) {
 			eventManager.queueEvent(baseEventType(eventType::kSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
 			entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
 			selectedEntity = -1;
 			currItemIndex = -1;
-		}
+		}*/
 		if (ImGui::Button("Deserialize Game Object (Load)")) {
 			eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kSceneEvent, []() {}));
 

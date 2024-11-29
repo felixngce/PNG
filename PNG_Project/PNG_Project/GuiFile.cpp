@@ -26,6 +26,9 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "File.h"
 #include <filesystem>
 #include <rapidjson/document.h>
+
+#include "Factory.h"
+#include "Events.h"
 // Use (void) to silence unused warnings.
 #define assertm(exp, msg) assert(((void)msg, exp))
 static std::filesystem::path assetsPath = "../Extern/Assets";
@@ -123,7 +126,7 @@ void gui::begin(const char * windowName){ // Define the start of a window with w
 /*
 Code for Assets Explorer 
 */
-void gui::contentBrowserPanel::fileExplorer() { // Define the start of a window with window title
+void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::eventManagerType& eventManagerRf) { // Define the start of a window with window title
     /* ImGui code here -
     To create a new window and output text
     */
@@ -146,7 +149,15 @@ void gui::contentBrowserPanel::fileExplorer() { // Define the start of a window 
         }
         else {
             if (ImGui::Button(relativePathString.c_str())) {
-
+                std::string s = relativePathString.substr(0, relativePathString.find_first_of("\\"));
+                if (s == "Scene") {
+                    eventManagerRf.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
+                    //componentFactory.removeEntity(selectedEntity);
+                    pngDebug::output("All Objects Deleted");
+                    entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
+                    selectedEntity = -1;
+                    currItemIndex = -1;
+                }
             }
         }
     }
