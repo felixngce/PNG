@@ -69,6 +69,7 @@ namespace png {
 				float scaleX = texAssetData.width  * xformData.scale.x;
 				float scaleY = texAssetData.height * xformData.scale.y;
 
+
 				//float scaleX = xformData.scale.x, scaleY = xformData.scale.y;
 
 				Matrix4x4 scaleMatrix, rotMatrix, transMatrix;

@@ -175,16 +175,18 @@ namespace png {
 
 		gui::load();
 
-		gui::begin("Dockspace");
+		ImGui::Begin("Dockspace",nullptr, (ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize));
 		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
 		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
 
-		ImVec2 screenSize = availableSize;
-		//std::cout << "screensize.y engine = " << screenSize.y;
-		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
-
-		InputHandler::isMouseInScreen(screenPos, screenSize); // must be called to update scene mouse position
+		// Query the framebuffer size
+		GLint viewport[4];
+		glGetIntegerv(GL_VIEWPORT, viewport);
+		availableSize = ImVec2(viewport[2] / 2, viewport[3] / 2);
+		InputHandler::isMouseInScreen(screenPos, availableSize); // Update scene mouse position
 		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
+
+		// Render the texture at the framebuffer's size
 		ImGui::Image(texID, availableSize);
 
 
