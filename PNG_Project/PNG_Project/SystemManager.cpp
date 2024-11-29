@@ -49,8 +49,10 @@ namespace png {
 		double time{};
 		std::string str;
 
-		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {inputLogicSystem->update(); }) : 0;
-		str = "Input Logic System time/frame: " + std::to_string(time);
+;
+
+		time = measureTime([this]() {inputLogicSystem->update(); });
+		str = "Logic Input System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {logicSystem.update(); }) : 0;

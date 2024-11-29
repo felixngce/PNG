@@ -57,6 +57,14 @@ namespace png {
 		return glm::ortho(left, right, bottom, top, nearPlane, farPlane);
 	}
 
+	std::pair<float, float> Camera::getPosition() const {
+		return std::make_pair(width, height);
+	}
+
+	void Camera::setPosition(float x, float y) {
+		position = glm::vec3(x, y, position.z);
+	}
+
 	void Camera::setOrthographicSize(float size) {
 		orthographicSize = size;
 	}

@@ -114,6 +114,7 @@ public:
     static bool audio6;
     static bool audio7;
     static bool isEntityDragging;
+	static bool isCameraDragging;
     static bool isLMouseReleased;
 	static bool deleteCurrEntity;
     static bool isMouseInScene;

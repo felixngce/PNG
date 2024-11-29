@@ -1,3 +1,35 @@
 {
-    "entities list": []
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.039532531052827835,
+                "g": 0.1685643345117569,
+                "b": 0.7981707453727722,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -229.02545166015625,
+                "y": -475.7059631347656
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        }
+    ]
 }

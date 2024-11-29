@@ -41,6 +41,7 @@ bool InputHandler::audio5 = false;
 bool InputHandler::audio6 = false;
 bool InputHandler::audio7 = false;
 bool InputHandler::isEntityDragging = false;
+bool InputHandler::isCameraDragging = false;
 bool InputHandler::isMouseInScene = false;
 bool InputHandler::isLMouseReleased = false;
 bool InputHandler::deleteCurrEntity = false;
