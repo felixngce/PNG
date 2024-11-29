@@ -885,13 +885,33 @@ namespace png {
 			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 		}
 
-		ImGui::PopItemWidth();
 
 	
 		/// <summary>
 		/// SCALE, ROTATE & TRANSLATE SLIDERS OF TEXTURE/OBJECT
 		/// </summary>
-		if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
+		/// 
+		ImGui::SeparatorText("Scale");
+		bool scaleChanged = false;
+		if (ImGui::InputFloat("###ScaleX", &scale[0], 0.5f, 0.5f, "%.2f")) {
+			scaleChanged = true;
+		}
+		ImGui::SameLine();
+		if (ImGui::InputFloat("##ScaleY", &scale[1], 0.5f, 0.5f, "%.2f")) {
+			scaleChanged = true;
+		}
+
+		if (scaleChanged && selectedEntity != -1) {
+			xformComponentType xformData;
+			xformData.scale.x = scale[0];
+			xformData.scale.y = scale[1];
+			xformData.rotation = rot[0];
+			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+		}
+
+		ImGui::PopItemWidth();
+
+		/*if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
 			if (selectedEntity != -1) {
 				xformComponentType xformData;
 				xformData.scale.x = scale[0];
@@ -900,7 +920,7 @@ namespace png {
 
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
-		}
+		}*/
 
 
 
