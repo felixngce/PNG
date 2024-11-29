@@ -838,7 +838,7 @@ namespace png {
 						currentContext.getEditorContext().reloadScript = true;
 						scriptComponentType scriptComponent{};
 						scriptComponent.scriptName = scriptClass.first;
-						scriptComponent.referencedEntity = std::vector<entityType>({ 1,2 });
+						scriptComponent.referencedEntity = std::vector<entityType>();
 						componentFactory.setComponent<scriptComponentType>(selectedEntity, scriptComponent);
 					}
 				}
@@ -875,10 +875,35 @@ namespace png {
 				componentFactory.setComponent<scriptComponentType>(selectedEntity, std::move(newComponent));
 				curRefEntity = "";
 				curRefEntityID = SIZE_MAX;
+				currentContext.getEditorContext().reloadScript = true;
 			}
 
 			if (ImGui::BeginCombo("Existing Entity", curNewRefEntity.empty() ? "Select New Ref Entity" : curNewRefEntity.c_str(), ImGuiComboFlags_WidthFitPreview)) {
-				
+				for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
+					bool isSelected = !curNewRefEntity.empty();
+					if (componentFactory.entityIsActive(i)) {
+						if (ImGui::Selectable(std::to_string(i).c_str(), isSelected)) {
+							curNewRefEntity = std::to_string(i);
+							curNewRefEntityID = i;
+						}
+					}
+					
+				}
+				ImGui::EndCombo();
+			}
+			ImGui::SameLine();
+
+			if (ImGui::Button("Add Ref")) {
+				if (std::find(std::begin(referencedEntityList), std::end(referencedEntityList), curNewRefEntityID) == referencedEntityList.end()) {
+					std::vector<entityType> newRefEntity(referencedEntityList.end() - referencedEntityList.begin());
+					std::copy(std::begin(referencedEntityList), std::end(referencedEntityList), std::begin(newRefEntity));
+					newRefEntity.emplace_back(curNewRefEntityID);
+					scriptComponentType newComponent{ componentFactory.getComponentData<scriptComponentType>(selectedEntity).scriptName, std::move(newRefEntity) };
+					componentFactory.setComponent<scriptComponentType>(selectedEntity, std::move(newComponent));
+					curNewRefEntity = "";
+					curNewRefEntityID = SIZE_MAX;
+					currentContext.getEditorContext().reloadScript = true;
+				}
 			}
 		}
 
