@@ -50,7 +50,7 @@ namespace png {
 		virtual void terminate() override;
 
 	protected:
-		void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
+		//void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
 		void setupQuadGeometry();
@@ -105,8 +105,8 @@ namespace png {
 		void terminate() override;
 	private:
 
-		GLuint colorPickingFrameBuffer;
-		GLuint colorPickingFrameBufferTexture;
+		GLuint colorPickingFrameBuffer {};
+		GLuint colorPickingFrameBufferTexture{};
 		void renderColorPicker();
 		//void createDebuggingLinesMesh();
 		void setupColorPickingFrameBuffer();

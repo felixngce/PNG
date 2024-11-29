@@ -257,6 +257,7 @@ void InputHandler::getScenePosition(double& x, double& y) {
 
 bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
+    (void)screenPos;
     // Get the current mouse position
     double mousePosx{ 0 };
     double mousePosy{ 0 };

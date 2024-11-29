@@ -315,6 +315,8 @@ namespace png {
 
 		float startX = startPosition.x;
 		float startY = startPosition.y;
+		(void)tex_index;
+		(void)color;
 
 		float scalingFactor = size.y/10;
 		for (char c : text) {
