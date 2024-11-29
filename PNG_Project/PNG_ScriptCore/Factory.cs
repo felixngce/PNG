@@ -8,9 +8,9 @@ namespace png
 {
     public static class factoryType
     {
-        public static ulong loadPrefab(string prefabName)
+        public static entityType loadPrefab(string prefabName)
         {
-            return internalCall.loadPrefab(prefabName);
+            return new entityType(internalCall.loadPrefab(prefabName));
         }
     }
 }

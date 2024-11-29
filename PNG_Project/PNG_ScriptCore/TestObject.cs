@@ -32,8 +32,8 @@ namespace png
 
             if (inputType.isKeyPressed(keycodeType.kE))
             {
-                ulong test = factoryType.loadPrefab("Prefab");
-                Console.WriteLine($"test entity Id: {test}");
+                entityType otherEntity = factoryType.loadPrefab("Prefab");
+                otherEntity.getComponent<positionComponentType>();
             }
             //pass back the updated pos
             objectPos.pos = posVector;
