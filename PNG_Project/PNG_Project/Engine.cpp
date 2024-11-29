@@ -409,7 +409,11 @@ namespace png {
 				//audioAsset.
 				//componentFactory.setComponent<audioComponentType>();
 				//componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+				audioType currBGMAudio = assetsManager.getAsset<audioType>(audioBGMKeys[selectedBGMAudio]);
+				int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
+
 				audioSystemType::adjustBGM(masterBGMVol);
+				audioSystemType::setChannelVolume(bgmChannelId, masterBGMVol, currBGMAudio.volume);
 			}
 		}
 
@@ -462,29 +466,29 @@ namespace png {
 				/*audioSystemType::loadBank(audioKeys[selectedSFXAudio], FMOD_STUDIO_LOAD_BANK_NORMAL);
 				audioSystemType::loadEvent(audioKeys[selectedSFXAudio]);
 				audioSystemType::playEvent(audioKeys[selectedSFXAudio]);*/
-				auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
-				// Play the sound using FMOD
-				FMOD::Channel* channel = nullptr;
-				FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
-					audioAsset.sound,
-					nullptr,
-					false,
-					&channel
-				);
+				//auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
+				//// Play the sound using FMOD
+				//FMOD::Channel* channel = nullptr;
+				//FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+				//	audioAsset.sound,
+				//	nullptr,
+				//	false,
+				//	&channel
+				//);
 
-				if (result != FMOD_OK) {
-					std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << " while playing: " << audioKeys[selectedSFXAudio] << std::endl;
-				
-				}else
+				//if (result != FMOD_OK) {
+				//	std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << " while playing: " << audioKeys[selectedSFXAudio] << std::endl;
+				//
+				//}else
 
-				// Configure channel settings
-				if (channel) {
-					float masterVolume = audioType::BGM ? audioSystemType::getBGM(): audioSystemType::getSFXMaster();
-					channel->setVolume(masterVolume * audioAsset.volume); // Volume range: 0.0f to 1.0f
-					channel->setMode(FMOD_LOOP_NORMAL); // Enables looping
-					channel->setLoopCount(0); // Infinite loop for BGM, once for SFX
-					//sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
-				}
+				//// Configure channel settings
+				//if (channel) {
+				//	float masterVolume = audioType::BGM ? audioSystemType::getBGM(): audioSystemType::getSFXMaster();
+				//	channel->setVolume(masterVolume * audioAsset.volume); // Volume range: 0.0f to 1.0f
+				//	channel->setMode(FMOD_LOOP_NORMAL); // Enables looping
+				//	channel->setLoopCount(0); // Infinite loop for BGM, once for SFX
+				//	//sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
+				//}
 		
 
 				//eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
@@ -512,6 +516,10 @@ namespace png {
 			if (selectedSFXAudio != -1) {
 				auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
 				audioAsset.volume = sfxVol;
+
+				int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(audioAsset.sound);
+				float masterVol = audioAsset.type == audioAsset.BGM ? audioSystemType::getBGM() : audioSystemType::getSFX();
+				audioSystemType::setChannelVolume(bgmChannelId, masterVol, audioAsset.volume);
 				//componentFactory.setComponent<audioComponentType>();
 				//componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
