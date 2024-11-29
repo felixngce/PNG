@@ -59,6 +59,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "RenderBatch.h"
 #include "Audio.h"
 #include "ScriptEngine.h"
+#include "File.h"
 
 
 
@@ -539,47 +540,51 @@ namespace png {
 			bool duplicate = false;
 			std::string PrefabName{ prefabName };
 
-			for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i){
-			//for (prefabInfoType item : prefabArrayRf) {
-				if (componentFactory.getPrefabName(i) == PrefabName) {
-					duplicate = true;
-				}
-			}
+			fileManagerType::getInstance().forEachFileInDirectory("../Extern/Assets/Prefab", [&duplicate, &PrefabName](const std::filesystem::directory_entry& file) {
+				duplicate = file.path().stem().string() == PrefabName;
+				});
+
+			//for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i){
+			////for (prefabInfoType item : prefabArrayRf) {
+			//	if (componentFactory.getPrefabName(i) == PrefabName) {
+			//		duplicate = true;
+			//	}
+			//}
 			if (!duplicate && engineType::selectedEntity!= -1) {
-				prefabIDType newPrefabID = componentFactory.addPrefab(engineType::selectedEntity, PrefabName);
-				//selectedEntity = -1; //Deselect whatever object is selected rn;
-				//CHANGE THE ENTITY VALUES
-				xformComponentType xform;
-				xform.scale.x = scale[0];
-				xform.scale.y = scale[1];
-				xform.rotation = rot[0];
-				positionComponentType posData;
-				posData.pos.x = pos[0];
-				posData.pos.y = pos[1];
+				componentFactory.savePrefab(engineType::selectedEntity, PrefabName);
+				////selectedEntity = -1; //Deselect whatever object is selected rn;
+				////CHANGE THE ENTITY VALUES
+				//xformComponentType xform;
+				//xform.scale.x = scale[0];
+				//xform.scale.y = scale[1];
+				//xform.rotation = rot[0];
+				//positionComponentType posData;
+				//posData.pos.x = pos[0];
+				//posData.pos.y = pos[1];
 
-				colorComponentType clrData;
-				clrData.r = color[0];
-				clrData.g = color[1];
-				clrData.b = color[2];
-				clrData.a = color[3];
-				/*May add texture to prefab in the future
-				selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
-				texItemIndex++;*/
-				boxCollider2DComponentType colliData;
-				colliData.isGrid = checkBox;
-				colliData.width = 1.0f;
-				colliData.height = 1.0f;
+				//colorComponentType clrData;
+				//clrData.r = color[0];
+				//clrData.g = color[1];
+				//clrData.b = color[2];
+				//clrData.a = color[3];
+				///*May add texture to prefab in the future
+				//selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
+				//texItemIndex++;*/
+				//boxCollider2DComponentType colliData;
+				//colliData.isGrid = checkBox;
+				//colliData.width = 1.0f;
+				//colliData.height = 1.0f;
 
-				//int i = prefabArrayRf.end() - prefabArrayRf.begin();
-				//componentFactory.setComponent<xformComponentType>(i, xform);
-				//componentFactory.setComponent<positionComponentType>(i, posData);
-				//componentFactory.setComponent<colorComponentType>(i, clrData);
-				//componentFactory.setComponent<boxCollider2DComponentType>(i, colliData);
+				////int i = prefabArrayRf.end() - prefabArrayRf.begin();
+				////componentFactory.setComponent<xformComponentType>(i, xform);
+				////componentFactory.setComponent<positionComponentType>(i, posData);
+				////componentFactory.setComponent<colorComponentType>(i, clrData);
+				////componentFactory.setComponent<boxCollider2DComponentType>(i, colliData);
 
-				componentFactory.setPrefabComponent<xformComponentType>(newPrefabID, xform);
-				componentFactory.setPrefabComponent<positionComponentType>(newPrefabID, posData);
-				componentFactory.setPrefabComponent<colorComponentType>(newPrefabID, clrData);
-				componentFactory.setPrefabComponent<boxCollider2DComponentType>(newPrefabID, colliData);
+				//componentFactory.setPrefabComponent<xformComponentType>(newPrefabID, xform);
+				//componentFactory.setPrefabComponent<positionComponentType>(newPrefabID, posData);
+				//componentFactory.setPrefabComponent<colorComponentType>(newPrefabID, clrData);
+				//componentFactory.setPrefabComponent<boxCollider2DComponentType>(newPrefabID, colliData);
 			}
 			else {
 				ImGui::Text("Duplicate Detected. Unable to add");
@@ -590,15 +595,15 @@ namespace png {
 		//}
 	//}
 		}
-		if (ImGui::Button("Save Prefab")) {
-			componentFactory.savePrefab();
-		}
-		if (ImGui::Button("Delete Selected Prefab")) {
-			if (selectedPrefab != -1) {
-				componentFactory.removePrefab(selectedPrefab);
-				//prefabArr[selectedPrefab];
-			}
-		}
+		//if (ImGui::Button("Save Prefab")) {
+		//	componentFactory.savePrefab();
+		//}
+		//if (ImGui::Button("Delete Selected Prefab")) {
+		//	if (selectedPrefab != -1) {
+		//		componentFactory.removePrefab(selectedPrefab);
+		//		//prefabArr[selectedPrefab];
+		//	}
+		//}
 		/////Test usage to get prefab name or ID///////
 		//if (ImGui::Button("test print prefab name")) {
 		//	//const std::vector<prefabInfoType>& prefabArrayRf = componentFactory.getPrefabArray();
@@ -1240,6 +1245,7 @@ namespace png {
 		if (currentContext.getEditorContext().reloadIndex == true) {
 			selectedEntity = -1;
 			currItemIndex = -1;
+			currentContext.getEditorContext().reloadIndex = false;
 		}
 		/* End of ImGui code chunk*/
 

@@ -3,7 +3,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000000011101110",
-                "id": 1
+                "id": 0
             },
             "Color Component": {
                 "r": 0.5698422193527222,
@@ -17,7 +17,7 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
+                    "x": 8.15999984741211,
                     "y": 1.0
                 },
                 "Rotation": 0.0
@@ -27,14 +27,14 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 400.0,
+                "Width": 3264.0,
                 "Height": 144.0
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000000011101110",
-                "id": 2
+                "id": 1
             },
             "Color Component": {
                 "r": 0.03865943104028702,
