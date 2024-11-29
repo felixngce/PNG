@@ -189,7 +189,7 @@ namespace png {
 
 
 		// Check if mouse is in the screen, print the x and y coordinates
-
+		
 		// Check if mouse is in the screen, print the x and y coordinates
 
 		//
