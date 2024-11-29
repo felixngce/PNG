@@ -144,9 +144,9 @@ void onKeyPress(const InputEvents::Event& event) {
 // Static functions for checking key states
 bool InputEvents::KeyEvent::isKeyPressed(int key) {
     int state = glfwGetKey(glfwGetCurrentContext(), key);
-   /* if (glfwGetKey(glfwGetCurrentContext(), key) == GLFW_PRESS) {
-        InputEvents::KeyEvent::isLastKeyPressed = true;
-    }*/
+    /* if (glfwGetKey(glfwGetCurrentContext(), key) == GLFW_PRESS) {
+         InputEvents::KeyEvent::isLastKeyPressed = true;
+     }*/
     return state == GLFW_PRESS;
 }
 bool InputEvents::KeyEvent::isKeyRepeated(int key) {

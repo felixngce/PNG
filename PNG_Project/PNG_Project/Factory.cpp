@@ -38,7 +38,9 @@ namespace png {
 
 		loadPrefab();
 
-		deserializeAllEntity("./scene_01.json");
+		/*if (sceneName.empty()) {
+			sceneName = "./scene_01.json";
+		}*/
 
 		return;
 	}
@@ -78,7 +80,7 @@ namespace png {
 		}
 		{
 		case eventType::kSerializeScene:
-			serializeAllEntity();
+			serializeAllEntity("./scene_01.json");
 			for (std::size_t i{}; i < entityManager.getMaxEntity(); i++) {
 				if (entityManager.getEntityCount() == 0) {
 					break;
@@ -91,7 +93,18 @@ namespace png {
 		}
 		{
 		case eventType::kDeSerializeScene:
-			deserializeAllEntity("./scene_01.json");
+			//deserializeAllEntity("./scene_01.json");
+
+			if (sceneName.empty()) {
+				sceneName = "./scene_01.json";
+			}
+			deserializeAllEntity(sceneName);
+			break;
+		}
+		{
+		case eventType::kPlayAudio:
+			//try to call audiomgr from here?	
+			//will possibly need to create an audio component and use that to call audio
 			break;
 		}
 		default:
@@ -126,7 +139,7 @@ namespace png {
 	}
 
 	bool factoryType::entityIsActive(entityType entityID) {
-		//if (entityManager.isEntity)
+		if (entityID >= getMaxEntity()) return false;
 		return entityManager.getEntityStatus(entityID) == entityStatus::kIsActive;
 	}
 
@@ -172,7 +185,7 @@ namespace png {
 	
 	}
 
-	void factoryType::serializeAllEntity() {
+	void factoryType::serializeAllEntity(std::string fileName) {
 		std::size_t sceneEntityCount{};
 		
 		rapidjson::Document document;
@@ -197,7 +210,13 @@ namespace png {
 		rapidjson::Value entityCountVal;
 		entityCountVal.SetUint64(sceneEntityCount);
 		document.AddMember("entities list", entitiesArray, allocator);
-		fileManagerType::getInstance().writeJSON("./scene_01.json", document);
+
+		//if (sceneName.empty()) {
+		//	sceneName = "./scene_01.json";
+		//}
+		//
+		//fileManagerType::getInstance().writeJSON(sceneName, document);
+		fileManagerType::getInstance().writeJSON(fileName, document);
 	}
 
 	void factoryType::deserializeAllEntity(std::string filename) {
@@ -254,7 +273,6 @@ namespace png {
 		}
 
 		//fileManagerType::getInstance().writeFile("./PrefabList.txt", fullPrefabList);
-
 
 	}
 

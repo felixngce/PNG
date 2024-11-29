@@ -1,3 +1,19 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file ScriptConnector.h
+\author Harriman Yuen, harriman.yuen, 2301447 (100%)
+\par harriman.yuen@digipen.edu
+\date Nov 21, 2024
+\brief This contains implementation of the script Connector and the internal call function.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
 #pragma once
 
 #include <mono/metadata/assembly.h>
@@ -7,31 +23,74 @@
 #include "Factory.h"
 
 namespace png {
+	/*
+		Script Connector connects c# function back to c++. It allows C# mono environment to use and reference function in the game engine
+	*/
 	class scriptConnectorType {
 	public:
 		static scriptConnectorType& getInstance() { static scriptConnectorType instance; return instance; }
+		/*
+		\brief
+			initialize the component factory reference.
+			Adding the internal call function and component from c#
+		\param factoryRf
+			reference to the component Factory
+		*/
 		void init(factoryType& factoryRf);
 
+		/*
+		\brief
+			Get the data of the selected entity of the type
+			template type is the component Type
+		\param entityID
+			entity ID
+		return 
+			const reference of the data
+		*/
 		template<typename T>
 		const T& getData(entityType entityID) {
 			return componentFactory->getComponentData<T>(entityID);
 		}
 
+		/*
+		\brief
+			SEt the data of the selected entity of the type
+			template type is the component Type
+		\param entityID
+			entity ID
+		\param data
+			r value reference of the data
+		return
+			NIL
+		*/
 		template <typename T>
 		void setData(entityType entityID, T&& data) {
 			componentFactory->setComponent<T>(entityID, data);
 		}
 
+		/*
+		\brief
+			check whether the entity has the corresponding component in Mono
+		\param monoType
+			component Type in mono
+		\param entityID
+			entity ID
+		return
+			true if mono component exist
+		*/
 		bool hasMonoComponent(MonoType* monoType, entityType entityID);
-
-		//temp
-		std::size_t mapSize() { return entityHasMonoComponent.size(); }
 	protected:
+		/*
+		\brief
+			Check whether the entity has the component in this game engine
+		\param entityID
+			entity ID
+		\bool
+			true if component exist
+		*/
 		template <typename T>
 		bool hasComponent(entityType entityID) {
-			componentIDType componentID = componentFactory->getComponentID<T>();
-			signatureType entitySignature = componentFactory->getSignature(entityID);
-			return entitySignature.test(static_cast<std::size_t>(componentID));
+			return componentFactory->hasComponent<T>(entityID);
 		}
 	private:
 		void addFunction();
@@ -45,13 +104,33 @@ namespace png {
 
 	namespace scriptFunction {
 		namespace internalCall {
+			//Entity
 			bool entityHasComponent(entityType entityID, MonoReflectionType* componentType);
+			entityType getReferencedEntity(entityType entityID, int index);
+			std::size_t getReferencedEntitySize(entityType entityID);
 
+			//Input
+			bool isMousePressed(int button);
+			bool isMouseReleased(int button);
+			bool isKeyDown(int button);
+			bool isKeyReleased(int button);
+			bool isKeyPressed(int button);
+
+			//Component
 			void positionComponenSetData(entityType entityID, positionComponentType* position);
 			void positionComponentGetData(entityType entityID, positionComponentType* position);
 
 			void xformComponentGetData(entityType entityID, xformComponentType* position);
 			void xformComponentSetData(entityType entityID, xformComponentType* position);
+
+			void colorComponentGetData(entityType entityID, colorComponentType* color);
+			void colorComponentSetData(entityType entityID, colorComponentType* color);
+
+			void velocityComponentGetData(entityType entityID, velocityComponentType* velocity);
+			void velocityComponentSetData(entityType entityID, velocityComponentType* velocity);
+
+			void audioComponentGetData(entityType entityID, audioComponentType* velocity);
+			void audioComponentSetData(entityType entityID, audioComponentType* velocity);
 		}
 	}
 

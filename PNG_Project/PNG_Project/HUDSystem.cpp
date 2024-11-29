@@ -8,8 +8,8 @@ namespace png
 		ImGui::StyleColorsDark();
 	}
 
-	void HUDSystem::RenderUI(volumeComponentType &volume) {
-		(void)volume;
+	void HUDSystem::RenderUI(audioComponentType &audio) {
+		(void)audio;
 		//ImGui_ImplOpenGL2_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();

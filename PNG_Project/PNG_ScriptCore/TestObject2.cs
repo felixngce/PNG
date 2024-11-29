@@ -18,6 +18,9 @@ namespace png
 
         void onUpdate(double dt)
         {
+            entityType entity = new entityType(3);
+            positionComponentType otherObjPos = entity.getComponent<positionComponentType>();
+
             //get current xForm
             xFormType transform = xFormComponent.transform;
             //change the xForm 

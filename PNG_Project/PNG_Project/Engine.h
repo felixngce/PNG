@@ -39,6 +39,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "GuiFile.h"
 #include "Camera.h"
 #include "CurrentContext.h"
+#include "SceneManager.h"
 
 
 namespace png {
@@ -61,8 +62,8 @@ namespace png {
 
 	public:
 		
-		engineType() : running{}, window{}, componentFactory{}, systemManager{ componentFactory, assetsManager }, eventManager{ componentFactory },
-			phySystemInstance{ componentFactory } {}
+		engineType() : running{}, window{}, componentFactory{}, systemManager{ componentFactory, assetsManager }, eventManager{ componentFactory, sceneManager },
+			phySystemInstance{ componentFactory }, sceneManager {componentFactory} {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -104,10 +105,12 @@ namespace png {
 		///////////////
 		physicsSystem phySystemInstance;//Why is this here???
 		GLHelper* window;
+
 		factoryType componentFactory;
 		//HUDSystem levelEditor;
 		assetsManagerType assetsManager;
 		systemManagerType systemManager;
+		sceneManagerType sceneManager;
 		eventManagerType eventManager;
 		currentContextType& currentContext = currentContextType::getInstance();
 	};

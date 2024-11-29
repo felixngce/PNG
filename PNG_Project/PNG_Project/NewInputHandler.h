@@ -52,7 +52,6 @@ namespace InputEvents {
         static bool isKeyPressed(int key);
         static bool isKeyRepeated(int key);
         static bool isKeyReleased(int key);
-        static bool isLastKeyPressed;
         KeyEvent(int key, Action action) : key(key), action(action) {}
         
     };
@@ -63,8 +62,8 @@ namespace InputEvents {
         Action action;
         static bool isMouseButtonPressed(int button);
         static bool isMouseButtonReleased(int button);
-        MouseButtonEvent(int button, Action action) : button(button), action(action) {}
-
+        MouseButtonEvent(int button, Action action) : button(button), action(action){}
+        
     };
 
     class MouseScrollEvent : public Event {

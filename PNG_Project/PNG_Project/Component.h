@@ -56,10 +56,7 @@ namespace png {
 		float r, g, b, a;
 	};
 
-	struct volumeComponentType {
-		float volume;
-	};
-
+	
 	struct positionComponentType {
 		Vector2DType pos;
 	};
@@ -81,6 +78,14 @@ namespace png {
 	struct textureComponentType {
 		std::string textureName;
 	};
+
+
+	struct audioComponentType {
+		std::string audioName;
+		std::string type;
+		float volume;
+		bool isPlaying;
+	};
 	
 	struct boxCollider2DComponentType {
 		float width, height;
@@ -89,6 +94,7 @@ namespace png {
 
 	struct scriptComponentType {
 		std::string scriptName;
+		std::vector<entityType> referencedEntity;
 	};
 	////////////
 	
