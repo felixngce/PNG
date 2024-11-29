@@ -1142,7 +1142,7 @@ namespace png {
 
 		if (ImGui::Button("Play")) {
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
-				componentFactory.serializeAllEntity("./buffer.json");
+				componentFactory.serializeAllEntity("_AutoSave");
 			}
 			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
 		}
@@ -1159,7 +1159,7 @@ namespace png {
 					componentFactory.removeEntity(i);
 				}
 			}
-			componentFactory.deserializeAllEntity("./buffer.json");
+			componentFactory.deserializeAllEntity("_AutoSave");
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();

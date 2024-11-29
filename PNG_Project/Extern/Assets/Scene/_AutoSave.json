@@ -33,7 +33,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000000011101110",
                 "id": 1
             },
             "Color Component": {
@@ -58,12 +58,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": -107374176.0,
-                "Height": -107374176.0
-            },
-            "Script Component": {
-                "Script Name": "png.testObject",
-                "Referenced Entities": []
+                "Width": 592.0,
+                "Height": 144.0
             }
         }
     ]
