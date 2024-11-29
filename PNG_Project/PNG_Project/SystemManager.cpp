@@ -52,7 +52,7 @@ namespace png {
 		time = measureTime([this]() {inputLogicSystem->update(); });
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {logicSystem.update(); }) : 0;
-
+		std::cerr << (int)(currentContext.getSceneContext().currState()) << std::endl;
 
 		time = measureTime([this]() {transformationSystem.update(); });
 

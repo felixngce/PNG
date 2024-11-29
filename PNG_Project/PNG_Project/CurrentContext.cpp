@@ -15,13 +15,19 @@ prior written consent of DigiPen Institute of Technology is prohibited
 /*End Header
 *****************************************************************/
 #include "CurrentContext.h"
-
-#include "ImGui/imgui.h"
+#include "iostream"
 
 namespace png {
 	void currentContextType::init() {
 		//Init for level editor data
 		getEditorContext().hasBackground = false;
+#ifdef ENABLE_EDITOR
+		getSceneContext().setState(testSceneStateType::kStop);
+		std::cout << "Editor Mode" << std::endl;
+#else
+		getSceneContext().setState(testSceneStateType::kPlay);
+		std::cout << "Game Runtime Mode" << std::endl;
+#endif
 	}
 	
 

@@ -23,7 +23,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <filesystem>
 
 #include "GraphicsInclude.h"
-#include "Debug.h"
 #include "stb_image.h"
 #include "Audio.h"
 #include "File.h"

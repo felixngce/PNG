@@ -17,8 +17,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 #pragma	once
 
-#include "ImGui/imgui.h"
 #include <GLFW/glfw3.h>
+#include "Vector2D.h"
 
 namespace png {
 	enum class testSceneStateType
@@ -37,14 +37,14 @@ namespace png {
 	};
 	
 	struct windowContextType {
-		ImVec2 windowSize;
+		Vector2DType windowSize;
 	};
 
 	
 
 	struct levelEditorContextType {
-		ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail(); }
-		ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }
+		//Vector2DType getAvailableSize() { return { static_cast<float>(png::GLHelper::width), static_cast<float>(png::GLHelper::height) }; }
+		//Vector2DType getWindowPosition() { return ImGui::GetCursorScreenPos(); }
 
 		GLuint gameTextureID;
 

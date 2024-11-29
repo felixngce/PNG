@@ -23,16 +23,11 @@
 ************************************************************************/
 //Set to be the entry point of the engine for now
 #include "Engine.h"
-#include "Debug.h"
 
 #include <iostream>
 #include <exception>
 
 #include "Matrix3x3.h"
-#include "Debug.h"
-#include "ImGui/imgui.h"
-#include "ImGui/backends/imgui_impl_glfw.h"
-#include "ImGui/backends/imgui_impl_opengl3.h"
 #include "Window.h"
 #include "Shader.h"
 
