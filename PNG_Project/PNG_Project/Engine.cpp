@@ -384,7 +384,7 @@ namespace png {
 							}
 						}
 						//componentFactory.removeEntity(selectedEntity);
-						pngDebug::output("All Objects Deleted");
+						//pngDebug::output("All Objects Deleted");
 						entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
 						png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
 						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
