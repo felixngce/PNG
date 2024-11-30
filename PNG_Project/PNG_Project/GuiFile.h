@@ -23,12 +23,13 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
 #include <GLFW/glfw3.h>
-
-
 #include <iostream>
 #include <vector>
 #include <string>
 #include <filesystem>
+
+#include "Factory.h"
+#include "Events.h"
 /* Assertion Code */
 // uncomment to disable assert()
 // #define NDEBUG
@@ -38,14 +39,13 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 namespace gui {
-
     class contentBrowserPanel {
     public:
         contentBrowserPanel();
-        void fileExplorer();
+        void fileExplorer(png::factoryType& factoryRf, png::eventManagerType& eventManagerRf);
     private:
         std::filesystem::path mCurrentDirectory;
-
+    private:
     };
     void init(GLFWwindow* window);
     void load();
@@ -59,5 +59,6 @@ namespace gui {
     void render();
     void unload();
     std::vector<float> getWindowSize();
+
      
 }

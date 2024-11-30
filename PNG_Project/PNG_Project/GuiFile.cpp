@@ -26,9 +26,15 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "File.h"
 #include <filesystem>
 #include <rapidjson/document.h>
+
+#include "CurrentContext.h"
+#include "Debug.h"
+#include "Events.h"
 // Use (void) to silence unused warnings.
 #define assertm(exp, msg) assert(((void)msg, exp))
 static std::filesystem::path assetsPath = "../Extern/Assets";
+
+extern std::vector<std::size_t> entitiesArr{};
 
 //Constructor of contentBrowserPanel class
 gui::contentBrowserPanel::contentBrowserPanel() : mCurrentDirectory{assetsPath}{ }
@@ -115,15 +121,15 @@ void gui::begin(const char * windowName){ // Define the start of a window with w
     To create a new window and output text
     */
     //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
-    ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove);
+    //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove);
     //Uncomment to move windows
-    //ImGui::Begin(windowName, 0);
+    ImGui::Begin(windowName, 0);
 
 }
 /*
 Code for Assets Explorer 
 */
-void gui::contentBrowserPanel::fileExplorer() { // Define the start of a window with window title
+void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::eventManagerType& eventManagerRf) { // Define the start of a window with window title
     /* ImGui code here -
     To create a new window and output text
     */
@@ -146,7 +152,26 @@ void gui::contentBrowserPanel::fileExplorer() { // Define the start of a window 
         }
         else {
             if (ImGui::Button(relativePathString.c_str())) {
-
+                std::string s = relativePathString.substr(0, relativePathString.find_first_of("\\"));
+                if (s == "Scene") {
+                    for (std::size_t i{}; i < factoryRf.getMaxEntity(); i++) {
+                        if (factoryRf.getEntityCount() == 0) {
+                            break;
+                        }
+                        if (factoryRf.entityIsActive(i)) {
+                            factoryRf.removeEntity(i);
+                        }
+                    }
+                    //componentFactory.removeEntity(selectedEntity);
+                    pngDebug::output("All Objects Deleted");
+                    entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
+                    png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
+                    relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    factoryRf.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+                }
+                if (s == "Prefab") {
+                    factoryRf.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1, relativePathString.find_last_of(".") - (relativePathString.find_last_of("\\") + 1)));
+                }
             }
         }
     }

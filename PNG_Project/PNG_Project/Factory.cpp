@@ -36,7 +36,7 @@ namespace png {
 		createComponent<componentDataType<boxCollider2DComponentType>>(componentIDType::kBoxCollider2D);
 		createComponent<componentDataType<scriptComponentType>>(componentIDType::kScript);
 
-		loadPrefab();
+		//loadPrefab();
 
 		/*if (sceneName.empty()) {
 			sceneName = "./scene_01.json";
@@ -155,37 +155,9 @@ namespace png {
 		return entityManager.getSignature(entityID);
 	}
 
-	void factoryType::saveFile(std::string fileName) {
-		std::size_t sceneEntityCount{};
-
-		rapidjson::Document document;
-		document.SetObject();
-		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
-
-		rapidjson::Value entitiesArray(rapidjson::kArrayType);
-
-		for (int i{}; i < entityManager.getMaxEntity(); ++i) {
-			if (sceneEntityCount == entityManager.getEntityCount()) {
-				break;
-			}
-
-			if (entityManager.getEntityStatus(i) == entityStatus::kIsActive) {
-				rapidjson::Value entity(rapidjson::kObjectType);
-				serializeEntity(entity, allocator, i, false);
-				entitiesArray.PushBack(entity, allocator);
-				sceneEntityCount++;
-			}
-		}
-
-		rapidjson::Value entityCountVal;
-		entityCountVal.SetUint64(sceneEntityCount);
-		document.AddMember("entities list", entitiesArray, allocator);
-		std::string filepath = "./" + fileName;
-		fileManagerType::getInstance().writeJSON( fileName, document);
-	
-	}
-
 	void factoryType::serializeAllEntity(std::string fileName) {
+		fileName = "../Extern/Assets/Scene/" + fileName + ".json";
+		
 		std::size_t sceneEntityCount{};
 		
 		rapidjson::Document document;
@@ -232,36 +204,15 @@ namespace png {
 		return;
 	}
 
-	void factoryType::loadPrefab() {
-		/*std::string prefabList = fileManagerType::getInstance().readFile("./PrefabList.txt");
-		std::istringstream ss{ prefabList };
-		std::string prefabFileName{};
+	entityType factoryType::loadPrefab(std::string prefabName) {
+		std::string fullPath = "../Extern/Assets/Prefab/" + prefabName + ".json";
 		rapidjson::Document document;
-		while (std::getline(ss, prefabFileName)){
-			fileManagerType::getInstance().readJSON(prefabFileName, document);
-			deserializeEntity(document);
-		}*/
-
-		
-		rapidjson::Document document;
-		/*fileManagerType& fileManagerRf = fileManagerType::getInstance();
-		fileManagerRf.forEachFileInDirectory("../Extern/Assets/Prefab", [&document, this, &fileManagerRf](const std::filesystem::directory_entry& file) {
-			std::string prefabFileName = file.path().filename().string();
-			prefabFileName = "./" + prefabFileName;
-			fileManagerRf.readJSON(prefabFileName, document);
-			deserializeEntity(document);
-			});*/
-		for (const std::filesystem::directory_entry& file : std::filesystem::directory_iterator("../Extern/Assets/Prefab")) {
-			std::string prefabFileName = file.path().string();
-			fileManagerType::getInstance().readJSON(prefabFileName, document);
-			deserializeEntity(document);
-		}
-		return;
+		if (fileManagerType::getInstance().readJSON(fullPath, document)) return deserializeEntity(document);
+		else return SIZE_MAX;
 	}
 
-	void factoryType::savePrefab() {
-		std::string fullPrefabList{};
-		const std::vector<prefabInfoType>& prefabArrayRf = entityManager.getPrefabArray();
+	void factoryType::savePrefab(entityType entityID, std::string prefabName) {
+		/*const std::vector<prefabInfoType>& prefabArrayRf = entityManager.getPrefabArray();
 		for (std::size_t i{}; i < getPrefabCount(); ++i) {
 			std::string fullFileName = "../Extern/Assets/Prefab/" + entityManager.getPrefabName(i) + ".json";
 			rapidjson::Document document{};
@@ -269,11 +220,14 @@ namespace png {
 			rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
 			serializeEntity(document, allocator, prefabArrayRf[i].entityID, true);
 			fileManagerType::getInstance().writeJSON(fullFileName, document);
-			fullPrefabList += fullFileName + "\n";
-		}
+		}*/
 
-		//fileManagerType::getInstance().writeFile("./PrefabList.txt", fullPrefabList);
-
+		std::string fullFileName = "../Extern/Assets/Prefab/" + prefabName + ".json";
+		rapidjson::Document document{};
+		document.SetObject();
+		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+		serializeEntity(document, allocator, entityID, true);
+		fileManagerType::getInstance().writeJSON(fullFileName, document);
 	}
 
 	entityType factoryType::usePrefab(prefabIDType prefabID) {

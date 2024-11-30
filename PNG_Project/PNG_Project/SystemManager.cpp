@@ -76,6 +76,10 @@ namespace png {
 		double time{};
 		std::string str;
 
+		time = measureTime([this]() {inputLogicSystem->update(); });
+		str = "Input Logic System time/frame: " + std::to_string(time);
+		pngDebug::output(str, 255, 255, 255);
+
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {logicSystem.update(); }) : 0;
 		str = "Logic System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
@@ -84,25 +88,31 @@ namespace png {
 		str = "Transformation System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
-		//physicsSystem.update();
-		//animationSystem.update();
-		double inputLogicTime = measureTime([this]() {inputLogicSystem->update(); });
-		double logicTime = measureTime([this]() {logicSystem.update(); });
-		double renderingTime = measureTime([this]() {renderingSystem->update(); });
-		double transformationTime = measureTime([this]() {transformationSystem.update(); });
-		//double audioTime = measureTime([this]() {audioEngine::update(); });
-
-
-		str = "Editor Input Logic System time/frame: ";
-		str += std::to_string(inputLogicTime);
+		time = measureTime([this]() {renderingSystem->update(); });
+		str = "Rendering System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
-
-		str = "Logic System time/frame: ";
-		str += std::to_string(logicTime);
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
 		str = "Audio System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
+
+		//physicsSystem.update();
+		//animationSystem.update();
+		//double inputLogicTime = measureTime([this]() {inputLogicSystem->update(); });
+		//double logicTime = measureTime([this]() {logicSystem.update(); });
+		//double renderingTime = measureTime([this]() {renderingSystem->update(); });
+		//double transformationTime = measureTime([this]() {transformationSystem.update(); });
+		//double audioTime = measureTime([this]() {audioEngine::update(); });
+
+
+		/*str = "Editor Input Logic System time/frame: ";
+		str += std::to_string(inputLogicTime);
+		pngDebug::output(str, 255, 255, 255);
+
+		str = "Logic System time/frame: ";
+		str += std::to_string(logicTime);*/
+
+		
 
 		
 		//if ((currentContext.getSceneContext().currState() == testSceneStateType::kPlay)) audioSystem.update();
