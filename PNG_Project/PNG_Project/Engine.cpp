@@ -1287,10 +1287,11 @@ namespace png {
 		gui::begin("File Space");
 		///////////////////////////////////////////////////////////////////////////////////
 		//!!!!!TO SERENE: PLEASE MOVE THE BUTTON BELOW TO SOMEWHERE SUITABLE, IDK HOW!!!!!
+		//! NAH - SERENE
 
 		if (ImGui::Button("Play")) {
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
-				componentFactory.serializeAllEntity("./buffer.json");
+				componentFactory.serializeAllEntity("buffer");
 			}
 			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
 		}
@@ -1307,7 +1308,7 @@ namespace png {
 					componentFactory.removeEntity(i);
 				}
 			}
-			componentFactory.deserializeAllEntity("./buffer.json");
+			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();
