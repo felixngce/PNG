@@ -224,7 +224,8 @@ namespace png {
 
 		//Character letterA = FontRenderer::CharMapList[0]['G'];
 
-
+		// test
+	
 		RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.9f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
 		//RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.7f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 28);
 
