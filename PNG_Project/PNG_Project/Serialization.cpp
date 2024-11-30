@@ -286,6 +286,51 @@ namespace png {
 			dataRef.textureName = component["texture Name"].GetString();
 		}
 
+		void serializeComponentData(const spriteSheetComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
+
+
+			rapidjson::Value rowsValue;
+			rowsValue.SetUint64(data.rows);
+			component.AddMember("Rows", rowsValue, allocator);
+
+			rapidjson::Value columnsValue;
+			columnsValue.SetUint64(data.columns);
+			component.AddMember("Columns", columnsValue, allocator);
+
+			rapidjson::Value animationSpeedValue;
+			animationSpeedValue.SetFloat(data.animationSpeed);
+			component.AddMember("animationSpeed", animationSpeedValue, allocator);
+		
+			entityObject.AddMember("SpriteSheet Component", component, allocator);
+		}
+
+		void deserializeComponentData(spriteSheetComponentType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("SpriteSheet Component") || !entityObject["SpriteSheet Component"].IsObject()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& component = entityObject["SpriteSheet Component"];
+
+			if (!component.HasMember("Rows") || !component["Rows"].IsUint64()) {
+				std::cerr << "No SpriteSheet Rows " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.rows = component["Rows"].GetUint64();
+
+			if (!component.HasMember("Columns") || !component["Columns"].IsUint64()) {
+				std::cerr << "No SpriteSheet Columns " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.columns = component["Columns"].GetUint64();
+
+			if (!component.HasMember("animationSpeed") || !component["animationSpeed"].IsFloat()) {
+				std::cerr << "No SpriteSheet animationSpeed " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.animationSpeed = component["animationSpeed"].GetFloat();
+		}
+
 		void serializeComponentData(const scriptComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 

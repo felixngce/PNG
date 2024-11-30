@@ -531,7 +531,7 @@ namespace png {
 				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT && InputHandler::isMouseInScene) {
 					double xpos{}, ypos{};
 					InputHandler::getScenePosition(xpos, ypos);
-					entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);
+					entityType clickedID = getEntityUnderMouse(static_cast<int>(xpos), static_cast<int>(ypos), GLHelper::height, colorPickingFrameBufferTexture);
 					if (mouseEvent->action == InputEvents::Action::PRESS) {
 
 						InputHandler::isEntityDragging = clickedID == engineType::getSelectedEntity() ? true : false;
@@ -1000,6 +1000,8 @@ namespace png {
 
 
 	void renderingSystemType::spawn2500Entities() {
+		const size_t NO_ENTITY = 5001; // or any other value that represents "none"
+
 		static bool entitiesSpawned = false;
 		if (!entitiesSpawned) {
 			for (int i = 0; i < 2500; i++) {
@@ -1062,7 +1064,7 @@ namespace png {
 			for (int i = 0; i < maxEntity; i++) {
 				if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 					componentFactory.removeEntity(i);
-					engineType::setSelectedEntity(SIZE_MAX);
+					engineType::setSelectedEntity(NO_ENTITY);
 				}
 			}
 			entitiesSpawned = false;

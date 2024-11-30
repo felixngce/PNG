@@ -44,9 +44,10 @@ namespace png {
 			SFX
 		};
 		std::string audioFileName{};
-		FMOD::Sound* sound;
-		soundType type;
+		FMOD::Sound* sound{};
+		soundType type = SFX;
 		float volume{};
+
 	};
 	struct shaderType {
 		GLuint id;

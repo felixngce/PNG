@@ -104,8 +104,8 @@ namespace png {
 		void terminate() override;
 	private:
 
-		GLuint colorPickingFrameBuffer;
-		GLuint colorPickingFrameBufferTexture;
+		GLuint colorPickingFrameBuffer{};
+		GLuint colorPickingFrameBufferTexture{};
 		void renderColorPicker();
 		//void createDebuggingLinesMesh();
 		void setupColorPickingFrameBuffer();
@@ -115,7 +115,7 @@ namespace png {
 		void drawSelectedEntityOutline(entityType entityID);
 		void renderLinesOnAxis();
 		void createLineAxisBuffer();
-		meshType lineMesh;
+		meshType lineMesh{};
 
 
 	};

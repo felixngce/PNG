@@ -6,6 +6,7 @@
 #include "Logic.h"
 #include "InputLogic.h"
 #include "Audio.h"
+#include "Animation.h"
 
 namespace png {
 
@@ -29,5 +30,6 @@ namespace png {
 		transformationSystemType transformationSystem;
 		logicSystemType logicSystem;
 		audioSystemType audioSystem;
+		animationSystemType animationSystem;
 	};
 }

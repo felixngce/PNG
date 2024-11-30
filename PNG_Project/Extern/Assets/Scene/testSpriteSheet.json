@@ -1,0 +1,78 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.0021548017393797636,
+                "g": 0.7179132103919983,
+                "b": 0.347591757774353,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 271.740966796875,
+                "y": 54.263484954833984,
+                "z": 0.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.704929769039154,
+                "g": 0.18150727450847626,
+                "b": 0.7220341563224792,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 331.8184814453125,
+                "y": 278.65283203125,
+                "z": 0.0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 3,
+                "Columns": 1,
+                "animationSpeed": 7.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        }
+    ]
+}

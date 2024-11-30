@@ -11,7 +11,8 @@ namespace png {
 		transformationSystem{factoryRf, assetsManagerRf}, 
 
 		audioSystem{ factoryRf, assetsManagerRf },
-		logicSystem{factoryRf, assetsManagerRf}{
+		logicSystem{factoryRf, assetsManagerRf},
+		animationSystem{factoryRf, assetsManagerRf } {
 		#ifdef ENABLE_EDITOR
 			renderingSystem = std::make_unique<editorRenderingSystemType>(factoryRf, assetsManagerRf);
 			inputLogicSystem = std::make_unique<editorInputLogicSystemType>(factoryRf);
@@ -40,6 +41,7 @@ namespace png {
 		renderingSystem->init();
 		audioSystem.init();
 		transformationSystem.init();
+		animationSystem.init();
 		// audio init
 		//audioEngine::init(assetsManagerRf);
 	}
@@ -58,6 +60,10 @@ namespace png {
 		pngDebug::output(str, 255, 255, 255);
 
 		time = measureTime([this]() {transformationSystem.update(); });
+		str = "Transformation System time/frame: " + std::to_string(time);
+		pngDebug::output(str, 255, 255, 255);
+
+		time = measureTime([this]() {animationSystem.update(); });
 		str = "Transformation System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
@@ -121,6 +127,7 @@ namespace png {
 	void systemManagerType::terminate() {
 		//audioEngine::terminate();
 		transformationSystem.terminate();
+		animationSystem.terminate();
 		renderingSystem->terminate();
 		//animtationSystem.terminate();
 		logicSystem.terminate();
@@ -143,7 +150,7 @@ namespace png {
 		case systemIDType::logicSysID:
 			return logicSystem.getSignature();
 		case systemIDType::animationSysID:
-			//return animation.getSignature();
+			return animationSystem.getSignature();
 		default:
 			break;
 		}
