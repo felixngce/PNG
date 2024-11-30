@@ -221,3 +221,5 @@ dersilize Prefab name error
 invalid string position
 invalid string position
 invalid string position
+Sat Nov 30 10:04:43 2024
+GLFW unable to create OpenGL context - abort program

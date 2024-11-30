@@ -35,6 +35,9 @@ namespace png {
 	GLint GLHelper::height;
 	std::string GLHelper::title;
 	GLFWwindow* GLHelper::ptr_window;
+	void errorCallback(int error, const char* description) {
+		std::cerr << "GLFW Error (" << error << "): " << description << std::endl;
+	}
 
 	bool GLHelper::init() {
 		GLHelper::windowConfigInit();
@@ -63,6 +66,8 @@ namespace png {
 		glfwTerminate(); 
 		// Unable to print onto window because window isnt initialised. 
 		// Throwing to Log file instead.
+		glfwSetErrorCallback(errorCallback);
+
 		throw("GLFW unable to create OpenGL context - abort program"); 
 	}
 
@@ -82,7 +87,7 @@ namespace png {
 }
 
 	void GLHelper::windowConfigInit() {
-		std::string content = fileManagerType::getInstance().readFile("config.txt");
+		std::string content = fileManagerType::getInstance().readFile("./config.txt");
 		std::stringstream ss(content);
 		std::string line{};
 		if (std::getline(ss, line)) {
