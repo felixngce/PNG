@@ -115,9 +115,6 @@ namespace png {
 		png::physicsSystem phySystemInstance(componentFactory);
 		scriptEngineType::getInstance().init();
 		systemManager.init();
-		// get the monitor's dimension and store into static GLHelper::monitorDimension.
-		//GLHelper::isFullScreen = GLHelper::isWindowFullscreen(window->ptr_window);
-		//GLHelper::toggleFullscreen(window->ptr_window);
 		
 
 
@@ -132,10 +129,7 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onDragAndDrop);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onCurrEntityDel);
-
 		gui::init(window->ptr_window);
-		GLHelper::windowStatus = window->ptr_window;
-		GLHelper::toggleFullscreen(window->ptr_window);
 		
 		//glfwSetWindowFocusCallback(window->ptr_window, inputLogicSystemType::windowFocusCallback);
 

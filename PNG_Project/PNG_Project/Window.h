@@ -20,7 +20,6 @@ The functions consist of:
 
 #include "GraphicsInclude.h"
 #include <string>
-#include "NewInputHandler.h"
 
 namespace png {
 
@@ -28,29 +27,12 @@ namespace png {
 		static bool init();
 		static void windowConfigInit();
 		static void cleanup();
-		
 
 
 		static GLint width, height;
-		static int windowPosX, windowPosY;
 		static std::string title;
 		static GLFWwindow* ptr_window;
-		static GLFWmonitor* ptr_monitor;
-		static const GLFWvidmode* monitorDimension;
-		static bool isFullScreen;
-		static GLFWwindow* windowStatus;
-
-
-		
 
 		static GLFWwindow* getWindowContext();
-		static void getMonitorDimension(GLFWwindow* window);
-		static void toggleFullscreen(GLFWwindow* window);
-		static void toggleFullScreenKey(const InputEvents::Event& event);
-
-
-
-
-	
 	};
 }
