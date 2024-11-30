@@ -51,6 +51,10 @@ namespace png
 
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static vector2DType getTextureSize(entityType entityID, out vector2DType texSize);
+
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
        internal extern static vector2DType getSceneMousePosition(out vector2DType position);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isMousePressed(int button);
