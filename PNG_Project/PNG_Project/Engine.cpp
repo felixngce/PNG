@@ -12,7 +12,7 @@
 \par		harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu, 
 			tay.h@digipen.edu,
 			peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
-\date		Sept 20, 2024
+\date		Nov 30, 2024
 \
 \brief This contains declarations and implementations of classes and
 functions as well as the calling of other functions to be run.
