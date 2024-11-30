@@ -79,6 +79,4 @@ namespace png
             return internalCall.getReferencedEntitySize(entityID);
         }
     }
-
-
 }

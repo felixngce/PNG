@@ -14,7 +14,7 @@ namespace png
 
         void onCreate()
         {
-            boardPos = getComponent<positionComponentType>();
+            //boardPos = getComponent<positionComponentType>();
         }
 
         void onUpdate(double dt)
@@ -22,21 +22,21 @@ namespace png
 
         }
 
-        //// set from boardController
-        //public void initializeBoard(coordinate coord)
-        //{
-        //    this.coord = coord;
+        // set from boardController
+        public void initializeBoard(coordinate coord)
+        {
+            this.coord = coord;
 
-        //    //if (coord.side == boardSide.left)
-        //    //{
-        //    //    boardPos.pos = new vector2DType();
-        //    //}
-        //    //else
-        //    //{
-        //    //    boardPos.pos = new vector2DType();
-        //    //}
-        //}
+            //if (coord.side == boardSide.left)
+            //{
+            //    boardPos.pos = new vector2DType();
+            //}
+            //else
+            //{
+            //    boardPos.pos = new vector2DType();
+            //}
+        }
 
-        //public coordinate getCoordinate() { return coord; }
+        public coordinate getCoordinate() { return coord; }
     }
 }
