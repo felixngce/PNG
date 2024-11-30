@@ -23,7 +23,7 @@
 ************************************************************************/
 //Set to be the entry point of the engine for now
 #include "Engine.h"
-#include "Debug.h"
+//#include "Debug.h"
 
 #include <iostream>
 #include <exception>
@@ -44,7 +44,6 @@ int main() {
 #endif
 
 
-    try {
         FPSControlType& fpsControl = FPSControlType::getInstance();
         engineType coreEngine{};
         // Set error callback (optional but useful for debugging)
@@ -68,10 +67,7 @@ int main() {
 
         coreEngine.unload();
         return 0;
-    }
-    catch(...) {
-       pngDebug::catching(); 
-    }
-    return 0;
+    
+   
     
 }
