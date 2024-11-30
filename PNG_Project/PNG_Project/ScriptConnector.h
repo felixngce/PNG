@@ -163,6 +163,9 @@ namespace png {
 
 			void audioComponentGetData(entityType entityID, audioComponentType* velocity);
 			void audioComponentSetData(entityType entityID, audioComponentType* velocity);
+
+			void textureComponentGetData(entityType entityID, textureComponentType* texture);
+			void textureComponentSetData(entityType entityID, textureComponentType* texture);
 		}
 	}
 
