@@ -132,6 +132,8 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\freetype;$(SolutionDir)Extern\GLFW\lib-vc2022;$(SolutionDir)Extern\FMOD_API\core\lib\x64;$(SolutionDir)Extern\FMOD_API\studio\lib\x64</AdditionalLibraryDirectories>
       <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;freetype.lib;mono-2.0-sgen.lib;fmod_vc.lib;fmodstudio_vc.lib</AdditionalDependencies>
       <PerUserRedirection>true</PerUserRedirection>
+      <AdditionalOptions>/ignore:4099
+ %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <PostBuildEvent>
       <Command>xcopy /y /d "$(SolutionDir)Extern/FMOD_API\core\lib\x64\*.dll" "$(OutDir)"
