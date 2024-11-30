@@ -22,6 +22,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -30,6 +31,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Runtime|AnyCPU'">
     <DebugSymbols>true</DebugSymbols>
@@ -57,6 +59,7 @@
     <Compile Include="Component.cs" />
     <Compile Include="Coordinate.cs" />
     <Compile Include="Entity.cs" />
+    <Compile Include="Factory.cs" />
     <Compile Include="Input.cs" />
     <Compile Include="InternalCall.cs" />
     <Compile Include="None.cs" />

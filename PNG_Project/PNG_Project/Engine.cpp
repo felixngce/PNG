@@ -2,16 +2,17 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file Engine.cpp
-\author Harriman Yuen, 2301447, harriman.yuen
+\file		Engine.cpp
+\author		Harriman Yuen, 2301447, harriman.yuen
 \co-author  Yu XiaoTing, 2301512, xiaoting.yu
 			Sherrayne Chloe Tay, 2301525, tay.h
 			Gabriel Peh, 2301454, peh.j
 			Felix Ng Chin Ee, 2301432, f.ng
 			Soo En Serene, 2301500, s.enserene
-\par harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu, tay.h@digipen.edu,
-	 peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
-\date Sept 20, 2024
+\par		harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu, 
+			tay.h@digipen.edu,
+			peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
+\date		Nov 30, 2024
 \
 \brief This contains declarations and implementations of classes and
 functions as well as the calling of other functions to be run.
@@ -64,6 +65,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 
+
+
 namespace png {
 
 
@@ -71,7 +74,6 @@ namespace png {
 	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	float bg[3];
 	entityType engineType::selectedEntity = SIZE_MAX;
-
 
 	//std::string MatrixTests;
 	//std::string VectorTests;
@@ -116,6 +118,9 @@ namespace png {
 		png::physicsSystem phySystemInstance(componentFactory);
 		scriptEngineType::getInstance().init();
 		systemManager.init();
+		// get the monitor's dimension and store into static GLHelper::monitorDimension.
+		//GLHelper::isFullScreen = GLHelper::isWindowFullscreen(window->ptr_window);
+		//GLHelper::toggleFullscreen(window->ptr_window);
 		
 		
 
@@ -131,7 +136,12 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onDragAndDrop);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onCurrEntityDel);
+
 		gui::init(window->ptr_window);
+		GLHelper::windowStatus = window->ptr_window;
+		GLHelper::toggleFullscreen(window->ptr_window);
+		
+		//glfwSetWindowFocusCallback(window->ptr_window, inputLogicSystemType::windowFocusCallback);
 
 		/*****************************/
 
@@ -162,7 +172,12 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT);
 		
 
-
+		if (!inputLogicSystemType::isFocused(window->ptr_window)) {
+			glfwIconifyWindow(window->ptr_window);
+			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+				currentContext.getSceneContext().setState(testSceneStateType::kPause);
+			}
+		}
 		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
 
@@ -202,6 +217,16 @@ namespace png {
 			//std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
 			InputHandler::mouseDragOffset = { 0.0, 0.0 };
 		}
+
+		// window minimize
+		//void WindowFocusCallback(GLFWwindow * window, int focused, const InputEvents::Event & event);
+		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), WindowFocusCallback);
+		void HandleInput(GLFWwindow* window);
+
+		//std::cout << "engine line 197" << std::endl;
+		
+
+
 		// Get the current mouse position
 		//double mousePosx;
 		//double mousePosy;
@@ -312,6 +337,7 @@ namespace png {
 		for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i) {
 			prefabArr.emplace_back(i);
 		}
+
 
 		//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
 		positionComponentType selectedPos{};
@@ -1223,7 +1249,7 @@ namespace png {
 
 		if (ImGui::Button("Play")) {
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
-				componentFactory.serializeAllEntity("./buffer.json");
+				componentFactory.serializeAllEntity("_AutoSave");
 			}
 			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
 		}
@@ -1240,7 +1266,7 @@ namespace png {
 					componentFactory.removeEntity(i);
 				}
 			}
-			componentFactory.deserializeAllEntity("./buffer.json");
+			componentFactory.deserializeAllEntity("_AutoSave");
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();

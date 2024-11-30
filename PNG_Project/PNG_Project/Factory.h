@@ -4,9 +4,9 @@
 /*!
 \file Factory.h
 \author Harriman Yuen, harriman.yuen, 2301447 (100%)
-\par harriman.yuen@digipen.edu
-\date Sept 20, 2024
-\brief This contains implementations of functions required for
+\par	harriman.yuen@digipen.edu
+\date	Sept 20, 2024
+\brief	This contains implementations of functions required for
 controlling the entity and component creation, deletions, 
 serialization and deserialization (Like a factory).
 This is the interface (where the other systems will add or 
@@ -224,10 +224,12 @@ namespace png {
 		/*
 		\brief
 			Load Prefab into active entity
-		\param fileName
-			
+		\param prefabName
+			the name of the prefab
+		\return
+			entity ID of the entity created from the prefab
 		*/
-		void loadPrefab(std::string prefabName);
+		entityType loadPrefab(std::string prefabName);
 		/*
 		\brief
 			Save the prefab into json file

@@ -204,35 +204,11 @@ namespace png {
 		return;
 	}
 
-	void factoryType::loadPrefab(std::string prefabName) {
-		std::string fullPath = "../Extern/Assets/Prefab/" + prefabName;
+	entityType factoryType::loadPrefab(std::string prefabName) {
+		std::string fullPath = "../Extern/Assets/Prefab/" + prefabName + ".json";
 		rapidjson::Document document;
-		fileManagerType::getInstance().readJSON(fullPath, document);
-		deserializeEntity(document);
-		/*std::string prefabList = fileManagerType::getInstance().readFile("./PrefabList.txt");
-		std::istringstream ss{ prefabList };
-		std::string prefabFileName{};
-		rapidjson::Document document;
-		while (std::getline(ss, prefabFileName)){
-			fileManagerType::getInstance().readJSON(prefabFileName, document);
-			deserializeEntity(document);
-		}*/
-
-		
-		//rapidjson::Document document;
-		///*fileManagerType& fileManagerRf = fileManagerType::getInstance();
-		//fileManagerRf.forEachFileInDirectory("../Extern/Assets/Prefab", [&document, this, &fileManagerRf](const std::filesystem::directory_entry& file) {
-		//	std::string prefabFileName = file.path().filename().string();
-		//	prefabFileName = "./" + prefabFileName;
-		//	fileManagerRf.readJSON(prefabFileName, document);
-		//	deserializeEntity(document);
-		//	});*/
-		//for (const std::filesystem::directory_entry& file : std::filesystem::directory_iterator("../Extern/Assets/Prefab")) {
-		//	std::string prefabFileName = file.path().string();
-		//	fileManagerType::getInstance().readJSON(prefabFileName, document);
-		//	deserializeEntity(document);
-		//}
-		return;
+		if (fileManagerType::getInstance().readJSON(fullPath, document)) return deserializeEntity(document);
+		else return SIZE_MAX;
 	}
 
 	void factoryType::savePrefab(entityType entityID, std::string prefabName) {

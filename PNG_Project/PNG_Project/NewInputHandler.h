@@ -1,10 +1,11 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file NewInputHandler.h
+\file   NewInputHandler.h
 \author Sherrayne Chole Tay, 2301525, tay.h@digipen.edu
-\date 8 Nov 2024
-\brief This file contains the declaration of the InputHandler class, which
+\date   8 Nov 2024
+
+\brief  This file contains the declaration of the InputHandler class, which
 manages all input events such as keyboard, mouse buttons, scroll, and mouse
 movement within a GLFW window.
 
@@ -52,7 +53,10 @@ namespace InputEvents {
         static bool isKeyPressed(int key);
         static bool isKeyRepeated(int key);
         static bool isKeyReleased(int key);
-        KeyEvent(int key, Action action) : key(key), action(action) {}
+        //std::deque<KeyEvent> keyEvents;
+        KeyEvent(int key, Action action) : key(key), action(action) {
+
+        }
         
     };
 
