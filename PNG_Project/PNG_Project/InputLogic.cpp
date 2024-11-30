@@ -1,10 +1,27 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file	InputLogic.cpp
+\author Felix Ng Chin Ee, 2301432, f.ng
+\para	f.ng@digipen.edu
+\date   30/11/2024
+\
+\brief This contains defines for the input logic of the
+engine. It includes the init, update, terminate function, as
+well as other functions for input logic.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
+// file headers
 #include "InputLogic.h"
 #include "Engine.h"
 
 namespace png {
-
-
-
 
 	void inputLogicSystemType::init() {
 	}
@@ -41,12 +58,8 @@ namespace png {
 			inputLogicSystemType::addOntoEntityPos(engineType::getSelectedEntity(), mouseOffsetX, mouseOffsetY);
 
 		}
-
-
 	}
 
 	void editorInputLogicSystemType::terminate() {
 	}
-	//void inputLogicSystemType::processEvent(baseEventType event) {
-	//}
 }

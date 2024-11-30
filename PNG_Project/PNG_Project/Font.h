@@ -1,7 +1,7 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file FontRenderer.h
+\file Font.h
 \author Peh Jun Wei Gabriel, 2301454, peh.j
 \par peh.j@digipen.edu
 \date November 8, 2024

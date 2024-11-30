@@ -20,9 +20,8 @@ prior written consent of DigiPen Institute of Technology is prohibited.
 /* End Header
 *****************************************************************/
 
-
+// file headers
 #include "Font.h"
-
 
 namespace png {
     FT_Library FontRenderer::ft;

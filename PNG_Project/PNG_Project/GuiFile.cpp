@@ -1,11 +1,11 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file GuiFile.cpp
+\file   GuiFile.cpp
 \author Soo En Serene, s.enserene, 2301500
-\par s.enserene@digipen.edu
-\date Sept 21, 2024
-\brief This contains implementations of functions utilising ImGui 
+\par    s.enserene@digipen.edu
+\date   Sept 21, 2024
+\brief  This contains implementations of functions utilising ImGui 
 for Init, Render and such. More functions are to be implemented 
 as more ImGui functions are being used.
 
