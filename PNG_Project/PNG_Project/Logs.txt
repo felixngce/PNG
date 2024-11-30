@@ -216,3 +216,10 @@ Fri Nov 29 06:53:35 2024
 accessing invalid component
 Fri Nov 29 06:56:03 2024
 accessing invalid component
+Sat Nov 30 04:32:23 2024
+dersilize Prefab name error
+invalid string position
+invalid string position
+invalid string position
+Sat Nov 30 10:04:43 2024
+GLFW unable to create OpenGL context - abort program

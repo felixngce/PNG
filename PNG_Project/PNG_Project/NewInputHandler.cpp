@@ -1,11 +1,11 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file NewInputHandler.cpp
+\file   NewInputHandler.cpp
 \author Sherrayne Chole Tay, 2301525, tay.h@digipen.edu
-        
-\date 8 Nov 2024
-\brief This file contains the declaration of the InputHandler class, which
+\date   8 Nov 2024
+
+\brief  This file contains the declaration of the InputHandler class, which
 manages all input events such as keyboard, mouse buttons, scroll, and mouse
 movement within a GLFW window.
 
@@ -27,6 +27,7 @@ prior written consent of [Your Organization or Institute] is prohibited.
 #include <typeindex>             // Include for type indexing
 #include <iostream>              // Include for console output
 #include "engine.h"              // Include main engine header for core functionalities
+#include "Window.h"              // Include for window
 
 // Static member initialization for InputEvents dispatcher
 InputEvents::Dispatcher InputHandler::dispatcher;
@@ -270,6 +271,7 @@ void InputHandler::getScenePosition(double& x, double& y) {
 
 bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
+    (void)screenPos;
     // Get the current mouse position
     double mousePosx{ 0 };
     double mousePosy{ 0 };
@@ -478,8 +480,3 @@ void audioKeyPress(const InputEvents::Event& event) {
     }
 
 }
-
-
-
-
-

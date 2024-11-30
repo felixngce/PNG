@@ -193,7 +193,7 @@ namespace png {
 		item.AddMember("signature", signatureValue, allocator);
 		
 		if (isPrefab) {
-			prefabIDType prefabID{};
+			/*prefabIDType prefabID{};
 			for (std::size_t i{}; i < prefabArray.size(); ++i) {
 				if (prefabArray[i].entityID == entityID) {
 					prefabID = i;
@@ -203,7 +203,7 @@ namespace png {
 			std::string prefabName = getPrefabName(prefabID);
 			rapidjson::Value prefabNameValue{};
 			prefabNameValue.SetString(prefabName.c_str(), allocator);
-			item.AddMember("name", prefabNameValue, allocator);
+			item.AddMember("name", prefabNameValue, allocator);*/
 			entityObject.AddMember("prefab", item, allocator);
 		}
 		else {
@@ -227,13 +227,13 @@ namespace png {
 		}
 		else if (entityObject.HasMember("prefab") && entityObject["prefab"].IsObject()) {
 			item = entityObject["prefab"];
-			if (!item.HasMember("name") || !item["name"].IsString()) {
-				throw("dersilize Prefab name error");
-			}
-			else {
-				std::string prefabName = item["name"].GetString();
-				setPrefab(entityID, prefabName);
-			}
+			//if (!item.HasMember("name") || !item["name"].IsString()) {
+			//	throw("dersilize Prefab name error");
+			//}
+			//else {
+			//	//std::string prefabName = item["name"].GetString();
+			//	//setPrefab(entityID, prefabName);
+			//}
 		}
 		else {
 			throw("dserialize entity error");

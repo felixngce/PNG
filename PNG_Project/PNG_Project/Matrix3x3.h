@@ -2,7 +2,7 @@
 /*!************************************************************************
 \file   Matrix3x3.h
 \author Yu XiaoTing, xiaoting.yu, 2301512
-\para xiaoting.yu@digipen.edu
+\para   xiaoting.yu@digipen.edu
 \date   01/10/2024
 
 \brief

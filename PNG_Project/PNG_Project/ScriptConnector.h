@@ -79,6 +79,16 @@ namespace png {
 			true if mono component exist
 		*/
 		bool hasMonoComponent(MonoType* monoType, entityType entityID);
+
+		/*
+		\brief
+			Load Prefab into active entity
+		\param prefabName
+			the name of the prefab
+		\return
+			entity ID of the entity created from the prefab
+		*/
+		entityType loadPrefab(std::string prefabName);
 	protected:
 		/*
 		\brief
@@ -102,12 +112,16 @@ namespace png {
 		scriptConnectorType() : componentFactory{}, entityHasMonoComponent{} {};
 	};
 
+	/*/
+		Interncall Section: Internal Call Function is directly matching the internal call function in c# so that mono can connect both function and c# able to call c++ function
+	*/
 	namespace scriptFunction {
 		namespace internalCall {
 			//Entity
 			bool entityHasComponent(entityType entityID, MonoReflectionType* componentType);
 			entityType getReferencedEntity(entityType entityID, int index);
 			std::size_t getReferencedEntitySize(entityType entityID);
+			entityType loadPrefab(MonoString* prefabName);
 
 			//Input
 			bool isMousePressed(int button);

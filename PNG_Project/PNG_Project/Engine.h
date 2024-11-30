@@ -6,15 +6,16 @@
 *****************************************************************/
 /*!
 \file Engine.h
-\author Harriman Yuen, 2301447, harriman.yuen
+\author		Harriman Yuen, 2301447, harriman.yuen
 \co-author  Yu XiaoTing, 2301512, xiaoting.yu
 			Sherrayne Chloe Tay, 2301525, tay.h
 			Gabriel Peh, 2301454, peh.j
 			Felix Ng Chin Ee, 2301432, f.ng
 			Soo En Serene, 2301500, s.enserene
-\par harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu, tay.h@digipen.edu,
-	 peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
-\date Sept 20, 2024
+\par		harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu,
+			tay.h@digipen.edu,
+			peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
+\date		Nov 30, 2024
 \
 \brief This contains declarations and implementations of classes and
 functions as well as the calling of other functions to be run.

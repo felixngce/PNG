@@ -1,9 +1,8 @@
 /*!************************************************************************
-\file   Rendering.cpp
-\author Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
-\co-author Gabriel Peh, 2301454, peh.j@digipen.edu
-
-\date 8 Nov 2024
+\file		Rendering.cpp
+\author		Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
+\co-author  Gabriel Peh, 2301454, peh.j@digipen.edu
+\date		30/11/2024
 
 \brief
 	This file implements the rendering system for the game engine. It includes
@@ -667,57 +666,59 @@ namespace png {
 		return decodeColorToEntityID(pixelData[0], pixelData[1], pixelData[2]);
 	}
 
-	void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
-	{
+	//void renderingSystemType::RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index)
+	//{
+	//	(void)x;
+	//	(void)y;
 
-		////Assumes you have a shader active and a color uniform set up in the shader
-		//shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
-		//glUseProgram(bgShader);
+	//	////Assumes you have a shader active and a color uniform set up in the shader
+	//	//shaderType bgShader = assetsManager.getAsset<shaderType>("Basic_Sprite");
+	//	//glUseProgram(bgShader);
 
-		//std::cout << "Shader Program ID: " << bgShader.id << std::endl;
+	//	//std::cout << "Shader Program ID: " << bgShader.id << std::endl;
 
 
-		//glUniform3f(glGetUniformLocation(bgShader.id, "textColor"), color.x, color.y, color.z); // Replace '0' with the actual shader program ID
-		//glActiveTexture(GL_TEXTURE0);
+	//	//glUniform3f(glGetUniformLocation(bgShader.id, "textColor"), color.x, color.y, color.z); // Replace '0' with the actual shader program ID
+	//	//glActiveTexture(GL_TEXTURE0);
 
-		//glBindVertexArray(FontRenderer::VAO);
+	//	//glBindVertexArray(FontRenderer::VAO);
 
-		//for (const char& c : text)
-		//{
-		//	Character ch = FontRenderer::CharMapList[index][c];
+	//	//for (const char& c : text)
+	//	//{
+	//	//	Character ch = FontRenderer::CharMapList[index][c];
 
-		//	float xpos = x + ch.Bearing.x * scale;
-		//	float ypos = y - (ch.Size.y - ch.Bearing.y) * scale;
-		//	float w = ch.Size.x * scale;
-		//	float h = ch.Size.y * scale;
+	//	//	float xpos = x + ch.Bearing.x * scale;
+	//	//	float ypos = y - (ch.Size.y - ch.Bearing.y) * scale;
+	//	//	float w = ch.Size.x * scale;
+	//	//	float h = ch.Size.y * scale;
 
-		//	float vertices[6][4] = {
-		//		{xpos, ypos + h, 0.0f, 0.0f},
-		//		{xpos, ypos, 0.0f, 1.0f},
-		//		{xpos + w, ypos, 1.0f, 1.0f},
+	//	//	float vertices[6][4] = {
+	//	//		{xpos, ypos + h, 0.0f, 0.0f},
+	//	//		{xpos, ypos, 0.0f, 1.0f},
+	//	//		{xpos + w, ypos, 1.0f, 1.0f},
 
-		//		{xpos, ypos + h, 0.0f, 0.0f},
-		//		{xpos + w, ypos, 1.0f, 1.0f},
-		//		{xpos + w, ypos + h, 1.0f, 0.0f} };
+	//	//		{xpos, ypos + h, 0.0f, 0.0f},
+	//	//		{xpos + w, ypos, 1.0f, 1.0f},
+	//	//		{xpos + w, ypos + h, 1.0f, 0.0f} };
 
-		//	// Blind the character texture and upload vertex data
-		//	glBindTexture(GL_TEXTURE_2D, ch.TextureID);
-		//	//glBindTextureUnit(0, ch.TextureID);
-		//	glBindBuffer(GL_ARRAY_BUFFER, FontRenderer::VBO);
-		//	glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+	//	//	// Blind the character texture and upload vertex data
+	//	//	glBindTexture(GL_TEXTURE_2D, ch.TextureID);
+	//	//	//glBindTextureUnit(0, ch.TextureID);
+	//	//	glBindBuffer(GL_ARRAY_BUFFER, FontRenderer::VBO);
+	//	//	glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
 
-		//	// Draw character quad
-		//	glDrawArrays(GL_TRIANGLES, 0, 6);
+	//	//	// Draw character quad
+	//	//	glDrawArrays(GL_TRIANGLES, 0, 6);
 
-		//	// Advance position for the next glyph
-		//	x += (ch.Advance >> 6) * scale; // Advance cursor by 1/64th pixels
-		//	//std::cout << "Texture ID for '" << c << "': " << ch.TextureID << std::endl;
+	//	//	// Advance position for the next glyph
+	//	//	x += (ch.Advance >> 6) * scale; // Advance cursor by 1/64th pixels
+	//	//	//std::cout << "Texture ID for '" << c << "': " << ch.TextureID << std::endl;
 
-		//}
+	//	//}
 
-		//glBindVertexArray(0);
-		//glBindTexture(GL_TEXTURE_2D, 0);
-	}
+	//	//glBindVertexArray(0);
+	//	//glBindTexture(GL_TEXTURE_2D, 0);
+	//}
 
 	/*
 	* Base quad geometry that most (if not all) sprites will use.

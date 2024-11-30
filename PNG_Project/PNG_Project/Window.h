@@ -25,8 +25,44 @@ The functions consist of:
 namespace png {
 
 	struct GLHelper {
+		/**************************************************************************/
+		/*!
+			\brief
+			Initializes the OpenGL context and creates a GLFW window.
+
+			\details
+			- This function configures the OpenGL context by setting various GLFW hints (such as context version and buffer settings).
+			- It then initializes GLFW, creates a window, and loads OpenGL functions using GLAD.
+			- If any initialization step fails, it throws an error and terminates the program.
+			- The function also sets the OpenGL viewport to match the window dimensions.
+
+			\return
+			Returns `true` if initialization is successful, otherwise throws an error.
+		 */
+		 /**************************************************************************/
 		static bool init();
+
+		/**************************************************************************/
+		/*!
+			\brief
+			Initializes the window configuration by reading from a configuration file.
+
+			\details
+			- This function reads the configuration file (`config.txt`) to set the window width, height, and title.
+			- It reads the values line by line and stores them in the static members `width`, `height`, and `title`.
+		 */
+		 /**************************************************************************/
 		static void windowConfigInit();
+
+		/**************************************************************************/
+		/*!
+			\brief
+			Cleans up and terminates GLFW resources.
+
+			\details
+			- This function terminates GLFW and performs any necessary cleanup after the window is closed or the program ends.
+		 */
+		 /**************************************************************************/
 		static void cleanup();
 		
 
@@ -43,6 +79,15 @@ namespace png {
 
 		
 
+		/**************************************************************************/
+		/*!
+			\brief
+			Retrieves the GLFW window context.
+
+			\return
+			Returns a pointer to the GLFW window context (`GLFWwindow*`).
+		 */
+		 /**************************************************************************/
 		static GLFWwindow* getWindowContext();
 		static void getMonitorDimension(GLFWwindow* window);
 		static void toggleFullscreen(GLFWwindow* window);
@@ -53,4 +98,5 @@ namespace png {
 
 	
 	};
+
 }

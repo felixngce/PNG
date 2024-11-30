@@ -1,11 +1,38 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file	SystemManager.cpp
+\author	Harriman Yuen, 2301447, harriman.yuen
+		Yu XiaoTing, 2301512, xiaoting.yu
+		Sherrayne Chloe Tay, 2301525, tay.h
+		Gabriel Peh, 2301454, peh.j
+		Felix Ng Chin Ee, 2301432, f.ng
+		Soo En Serene, 2301500, s.enserene
+\par	harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu, tay.h@digipen.edu,
+		peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
+\date	30/11/2024
+\
+\brief This contains definitions and implementations of classes and
+functions as well as the calling of other functions for system manager.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
+// file headers
 #include "SystemManager.h"
 #include "InputLogic.h"
 #include <chrono>
 
 #include "Audio.h"
 #include "CurrentContext.h"
+
 using Clock = std::chrono::high_resolution_clock;
 using TimePoint = std::chrono::time_point<Clock>;
+
 namespace png {
 	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : 	 
 		transformationSystem{factoryRf, assetsManagerRf}, 
@@ -49,6 +76,10 @@ namespace png {
 		double time{};
 		std::string str;
 
+		time = measureTime([this]() {inputLogicSystem->update(); });
+		str = "Input Logic System time/frame: " + std::to_string(time);
+		pngDebug::output(str, 255, 255, 255);
+
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {logicSystem.update(); }) : 0;
 		str = "Logic System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
@@ -57,53 +88,33 @@ namespace png {
 		str = "Transformation System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
-		//physicsSystem.update();
-		//animationSystem.update();
-		double inputLogicTime = measureTime([this]() {inputLogicSystem->update(); });
-		double logicTime = measureTime([this]() {logicSystem.update(); });
-		double renderingTime = measureTime([this]() {renderingSystem->update(); });
-		double transformationTime = measureTime([this]() {transformationSystem.update(); });
-		//double audioTime = measureTime([this]() {audioEngine::update(); });
-
-
-		str = "Editor Input Logic System time/frame: ";
-		str += std::to_string(inputLogicTime);
+		time = measureTime([this]() {renderingSystem->update(); });
+		str = "Rendering System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
-
-		str = "Logic System time/frame: ";
-		str += std::to_string(logicTime);
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
 		str = "Audio System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
-		////physicsSystem.update();
-		////animationSystem.update();
+		//physicsSystem.update();
+		//animationSystem.update();
+		//double inputLogicTime = measureTime([this]() {inputLogicSystem->update(); });
 		//double logicTime = measureTime([this]() {logicSystem.update(); });
+		//double renderingTime = measureTime([this]() {renderingSystem->update(); });
 		//double transformationTime = measureTime([this]() {transformationSystem.update(); });
-		//double renderingTime = measureTime([this]() {renderingSystem.update(); });
-		//double audioTime = measureTime([this]() {	audioSystem.update();});
-		//std::string str = "Logic System time/frame: ";
-		//str += std::to_string(logicTime);
-		//pngDebug::output(str, 255, 255, 255);
+		//double audioTime = measureTime([this]() {audioEngine::update(); });
 
-		//str = "Rendering System time/frame: ";
-		//str += std::to_string(renderingTime);
-		//pngDebug::output(str, 255, 255, 255);
 
-		//str = "Transformation System time/frame: ";
-		//str += std::to_string(transformationTime);
-		//pngDebug::output(str, 255, 255, 255);
+		/*str = "Editor Input Logic System time/frame: ";
+		str += std::to_string(inputLogicTime);
+		pngDebug::output(str, 255, 255, 255);
 
-		//str = "Audio System time/frame: ";
-		//str += std::to_string(audioTime);
-		//pngDebug::output(str, 255, 255, 255);
+		str = "Logic System time/frame: ";
+		str += std::to_string(logicTime);*/
 
-		////std::cout << "Render Time: " << renderingTime << " ms\n";
-		////std::cout << "xform Time: " << transformationTime << " ms\n";
-		//if ((currentContext.getSceneContext().currState() == testSceneStateType::kPlay)) logicSystem.update();
-		//transformationSystem.update();
-		//renderingSystem.update();
+		
+
+		
 		//if ((currentContext.getSceneContext().currState() == testSceneStateType::kPlay)) audioSystem.update();
 		return;
 	}

@@ -33,8 +33,8 @@
             "Script Component": {
                 "Script Name": "png.testObject",
                 "Referenced Entities": [
-                    1,
-                    2
+                    2,
+                    1
                 ]
             }
         },
@@ -65,8 +65,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 0.8073170781135559,
-                "Height": 0.20408163964748383
+                "Width": 2648.0,
+                "Height": 144.0
             }
         }
     ]

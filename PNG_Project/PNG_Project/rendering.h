@@ -1,9 +1,8 @@
 /*!************************************************************************
-\file   Rendering.h
-\author Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
-\co-authoer Gabriel Peh, 2301454, peh.j@digipen.edu
-
-\date 29 Sep 2024
+\file		Rendering.h
+\author		Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
+\co-author  Gabriel Peh, 2301454, peh.j@digipen.edu
+\date		30/11/2024
 
 \brief
 	This file declares the rendering system for the game engine. It includes
@@ -50,7 +49,7 @@ namespace png {
 		virtual void terminate() override;
 
 	protected:
-		void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
+		//void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
 		void setupQuadGeometry();
@@ -105,8 +104,8 @@ namespace png {
 		void terminate() override;
 	private:
 
-		GLuint colorPickingFrameBuffer;
-		GLuint colorPickingFrameBufferTexture;
+		GLuint colorPickingFrameBuffer {};
+		GLuint colorPickingFrameBufferTexture{};
 		void renderColorPicker();
 		//void createDebuggingLinesMesh();
 		void setupColorPickingFrameBuffer();

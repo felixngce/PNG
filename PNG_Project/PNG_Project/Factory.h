@@ -4,9 +4,9 @@
 /*!
 \file Factory.h
 \author Harriman Yuen, harriman.yuen, 2301447 (100%)
-\par harriman.yuen@digipen.edu
-\date Sept 20, 2024
-\brief This contains implementations of functions required for
+\par	harriman.yuen@digipen.edu
+\date	Sept 20, 2024
+\brief	This contains implementations of functions required for
 controlling the entity and component creation, deletions, 
 serialization and deserialization (Like a factory).
 This is the interface (where the other systems will add or 
@@ -126,22 +126,6 @@ namespace png {
 		*/
 		const signatureType& getSignature(entityType);
 
-		/*
-		\brief
-			saves the scene to the folder
-		\param fileName
-			name to save the scene under
-		*/
-		void saveFile(std::string fileName);
-
-
-		/*
-		\brief
-			loads the scene to the folder
-		\param fileName
-			name to load the scene under
-		*/
-		void loadFile(std::string fileName);
 		/*********************************Entity Component Data************************************/
 
 		/*
@@ -239,14 +223,18 @@ namespace png {
 
 		/*
 		\brief
-			Load all the template from json and save into the prefab array
+			Load Prefab into active entity
+		\param prefabName
+			the name of the prefab
+		\return
+			entity ID of the entity created from the prefab
 		*/
-		void loadPrefab();
+		entityType loadPrefab(std::string prefabName);
 		/*
 		\brief
-			save all the prefab in the prefaba array to seperate json
+			Save the prefab into json file
 		*/
-		void savePrefab();
+		void savePrefab(entityType entityID, std::string prefabName);
 		/*
 		\brief
 			clone the prefab to active entity

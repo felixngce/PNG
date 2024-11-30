@@ -20,9 +20,8 @@ prior written consent of DigiPen Institute of Technology is prohibited.
 /* End Header
 *****************************************************************/
 
-
+// file headers
 #include "Font.h"
-
 
 namespace png {
     FT_Library FontRenderer::ft;
@@ -107,7 +106,7 @@ namespace png {
             }
 
             // Check if we need to move to the next row
-            if (xOffset + face->glyph->bitmap.width >= atlasWidth) {
+            if (static_cast<unsigned int>(xOffset) + face->glyph->bitmap.width >= atlasWidth) {
                 xOffset = 0;
                 yOffset += rowHeight;
                 rowHeight = 0;
@@ -178,6 +177,7 @@ namespace png {
     GLuint FontRenderer::DrawText(const std::string& word, int fontSize, const glm::vec4 color) {
         int width = 0;
         int height = 0;
+        (void)color;
 
         for (char c : word) {
             Character ch = CharMapList[0][c];
@@ -210,10 +210,10 @@ namespace png {
             Character ch = CharMapList[0][c];
 
             float xpos = x + ch.Bearing.x;
-            float ypos = height - ch.Bearing.y;
+            float ypos = height - static_cast<float>(ch.Bearing.y);
 
-            float w = ch.Size.x;
-            float h = ch.Size.y;
+            float w = static_cast<float>(ch.Size.x);
+            float h = static_cast<float>(ch.Size.y);
 
             // Set up a quad for each character
             float vertices[6][4] = {

@@ -46,6 +46,8 @@ namespace png
         internal extern static ulong getReferencedEntity(ulong entityID, int index);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static ulong getReferencedEntitySize(ulong entityID);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static ulong loadPrefab(string prefabName);
 
 
 
