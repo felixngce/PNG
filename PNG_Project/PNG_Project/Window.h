@@ -17,6 +17,9 @@ The functions consist of:
 - getWindowContext(): Returns the current GLFW window context.
 
 **************************************************************************/
+#define GLFW_INCLUDE_NONE
+#include <GLFW/glfw3.h>
+#include <glad/glad.h>
 
 #include "GraphicsInclude.h"
 #include <string>

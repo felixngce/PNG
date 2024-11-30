@@ -90,7 +90,8 @@ namespace png {
 		//////
 		//TODO: Put in public context
 		static Vector2DType getAvailableSize() { return { static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height)}; }
-		//static void* getWindowPosition(GLFWwindow* win) { return glfwGetWindowUserPointer(win); }
+		//static void* getWindowPosition(
+		// window* win) { return glfwGetWindowUserPointer(win); }
 		static Vector2DType windowPos;
 		static Vector2DType windowSize;
 		///////////

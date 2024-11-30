@@ -26,6 +26,7 @@ The functions consist of:
 #include "Window.h"
 #include <sstream>
 #include "File.h"
+#include <iostream>
 
 
 namespace png {
@@ -34,6 +35,12 @@ namespace png {
 	GLint GLHelper::height;
 	std::string GLHelper::title;
 	GLFWwindow* GLHelper::ptr_window;
+	void errorCallback(int error, const char* description) {
+		//throw (error);
+		//throw (description);
+		std::cerr << "GLFW Error (" << error << "): " << description << std::endl;
+	}
+
 
 	bool GLHelper::init() {
 		GLHelper::windowConfigInit();
@@ -62,16 +69,18 @@ namespace png {
 		glfwTerminate(); 
 		// Unable to print onto window because window isnt initialised. 
 		// Throwing to Log file instead.
-		throw("GLFW unable to create OpenGL context - abort program"); 
+		glfwSetErrorCallback(errorCallback);
+
+		//throw("GLFW unable to create OpenGL context "); 
 	}
 
-		glfwMakeContextCurrent(GLHelper::ptr_window);
+	glfwMakeContextCurrent(GLHelper::ptr_window);
 
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
 
 		// Unable to print onto window because window isnt initialised. 
 		// Throwing to Log file instead.
-		throw("Failed to initialize GLAD");
+		//throw("Failed to initialize GLAD");
 		
 	}
 	
