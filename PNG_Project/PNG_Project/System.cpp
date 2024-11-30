@@ -29,7 +29,7 @@ namespace png {
 		return;
 	}
 
-	const signatureType& baseSystemType::getSignature() {
+	const signatureType baseSystemType::getSignature() {
 		return systemSignature;
 	}
 

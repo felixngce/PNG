@@ -256,11 +256,11 @@ void InputHandler::getScenePosition(double& x, double& y) {
 }
 
 bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
-
+    (void)screenPos;
     // Get the current mouse position
     double mousePosx{ 0 };
     double mousePosy{ 0 };
-	InputHandler::mousePrevPos = ImVec2(m_sceneX,m_sceneY);
+	InputHandler::mousePrevPos = ImVec2(static_cast<float>(m_sceneX),static_cast<float>(m_sceneY));
 	//std::cout << "Mouse prev position: " << InputHandler::mousePrevPos.x << " " << InputHandler::mousePrevPos.y << std::endl;
     InputHandler::getMousePosition(mousePosx, mousePosy);
 	//std::cout << "Mouse Position X: " << mousePosx << ", Mouse Position Y: " << mousePosy << "\n";
@@ -285,7 +285,8 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
 // Listener function for MouseMoveEvent for custom behavior
 void onMouseMove(const InputEvents::Event& event) {
-    const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
+    //const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
+    (void)event;
     /*pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
 
         std::string mousePositionOutput;

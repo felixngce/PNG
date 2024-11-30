@@ -133,6 +133,7 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
     /* ImGui code here -
     To create a new window and output text
     */
+    (void)eventManagerRf;
     ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
     //ImGui::Begin("Assets Explorer", 0);
    
@@ -166,7 +167,7 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
                     pngDebug::output("All Objects Deleted");
                     entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
                     png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
-                    relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    //relativePathString.substr(relativePathString.find_last_of("\\") + 1);
                     factoryRf.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
                     std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
                     size_t dotPosition = fileName.find_last_of('.');
@@ -181,7 +182,7 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
 
                 }
                 if (s == "Prefab") {
-                    relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    //relativePathString.substr(relativePathString.find_last_of("\\") + 1);
                     std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
                     factoryRf.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
                 }

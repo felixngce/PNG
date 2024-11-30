@@ -56,7 +56,7 @@ namespace png {
 			InputHandler::getScenePosition(mouseX, mouseY);
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
 			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
-			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, GLHelper::width, GLHelper::height);
+			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
 			inputLogicSystemType::addOntoEntityPos(engineType::getSelectedEntity(), mouseOffsetX, mouseOffsetY);
 
 		}
@@ -66,7 +66,7 @@ namespace png {
 			InputHandler::getScenePosition(mouseX, mouseY);
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
 			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
-			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, GLHelper::width, GLHelper::height);
+			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
 			
 			float camX{}, camY{};
 			engineType::getCameraPosition(camX, camY);

@@ -121,8 +121,6 @@ namespace png {
 		setupQuadGeometry();
 
 		
-		GLint w = GLHelper::width, h = GLHelper::height;
-		float aspectRatio = static_cast<float>(w) / static_cast<float>(h);
 
 		shaderType InstShader = assetsManager.getAsset<shaderType>("Instancing_Sprite");
 
@@ -270,7 +268,6 @@ namespace png {
 
 
 			size_t index = matchingEntities[i];
-			xformObj objData;
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
 			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
 			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
@@ -394,7 +391,7 @@ namespace png {
 			glBindVertexArray(squareMesh.vao);
 
 			// Set uniform locations once
-			GLint projLocation = glGetUniformLocation(basicShader.id, "projection");
+			GLint soloProjLocation = glGetUniformLocation(basicShader.id, "projection");
 			GLint modelLocation = glGetUniformLocation(basicShader.id, "model");
 			GLint textureLocation = glGetUniformLocation(basicShader.id, "instTex");
 
@@ -403,7 +400,7 @@ namespace png {
 
 			glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
 
-			glUniformMatrix4fv(projLocation, 1, GL_FALSE, glm::value_ptr(vp));
+			glUniformMatrix4fv(soloProjLocation, 1, GL_FALSE, glm::value_ptr(vp));
 
 
 			shaderType& basicColored = assetsManager.getAsset<shaderType>("Basic_Colored"); //For debug solo draw calls
@@ -417,7 +414,6 @@ namespace png {
 			for (size_t i = 0; i < matchingEntities.size(); i++) {
 
 				size_t index = matchingEntities[i];
-				xformObj objData;
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
@@ -556,7 +552,7 @@ namespace png {
 		editorRenderingSystemType::renderColorPicker();
 		editorRenderingSystemType::renderLinesOnAxis();
 		renderingSystemType::render();
-		drawSelectedEntityOutline(engineType::getSelectedEntity());
+		//drawSelectedEntityOutline(engineType::getSelectedEntity());
 
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -572,7 +568,6 @@ namespace png {
 
 	void editorRenderingSystemType::drawSelectedEntityOutline(entityType entityID) {
 		if (componentFactory.entityIsValid(entityID) && componentFactory.entityIsActive(entityID)) {
-			xformObj objData;
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(entityID);
 			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(entityID);
 			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(entityID);
@@ -664,6 +659,7 @@ namespace png {
 	}
 
 	entityType editorRenderingSystemType::getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture) {
+		(void)pickingTexture;
 		GLubyte pixelData[3] = { 0, 0, 0 };
 
 		// Bind the picking texture for reading

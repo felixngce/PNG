@@ -708,7 +708,6 @@ namespace png {
 		//static std::vector<std::size_t> entitiesArr;
 		//static std::vector<std::string> texKeys;
 	
-		size_t maxEntity = componentFactory.getMaxEntity();
 
 		ImGui::SeparatorText("Object");
 		if (ImGui::Button("Add Game Object")) {
@@ -808,12 +807,12 @@ namespace png {
 			rot[0] = xformData.rotation;
 			pos[0] = posData.pos.x;
 			pos[1] = posData.pos.y;
-			zComp = static_cast<std::size_t>(posData.layer);
+			zComp = static_cast<float>(posData.layer);
 			color[0] = colorData.r;
 			color[1] = colorData.g;
 			color[2] = colorData.b;
 			color[3] = colorData.a;
-			selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
+			selectedTex = static_cast<int>(std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin());
 			ssRowsVar = spriteSheetData.rows;
 			ssColumnsVar = spriteSheetData.columns;
 			animationSpeedVar = spriteSheetData.animationSpeed;
@@ -914,7 +913,7 @@ namespace png {
 			positionComponentType posData;
 			posData.pos.x = pos[0];
 			posData.pos.y = pos[1];
-			posData.layer = zComp;
+			posData.layer = static_cast<std::size_t>(zComp);
 			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 		}
 
@@ -1246,7 +1245,7 @@ namespace png {
 
 		// Create the ImGui Combo dropdown list
 		if (selectedEntity) {
-			currItemIndex = selectedEntity;
+			currItemIndex = static_cast<int>(selectedEntity);
 		}
 		if (ImGui::BeginCombo("Object", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(selectedEntity)).c_str() : currItemIndex == -2? "Background" : "Select Object")) {
 			if (ImGui::Selectable("Background", true)) {
@@ -1261,7 +1260,7 @@ namespace png {
 				for (int i = 0; i < entitiesArr.size(); i++) {
 					bool isSelected = (currItemIndex == entitiesArr[i]);
 					if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
-						currItemIndex = entitiesArr[i];  // Update the selected item
+						currItemIndex = static_cast<int>(entitiesArr[i]);  // Update the selected item
 						selectedEntity = entitiesArr[i];  // Save the selected item
 				
 					}

@@ -5,10 +5,13 @@
 namespace png {
 
 	void animationSystemType::init() {
+		setSignature(componentIDType::kTexture);
+
 	}
 
 	void animationSystemType::update() {
-		std::cout << "Animation sys" << std::endl;
+
+
 	}
 
 	void animationSystemType::terminate() {

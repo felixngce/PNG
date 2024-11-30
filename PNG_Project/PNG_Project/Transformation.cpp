@@ -35,7 +35,6 @@ namespace png {
 
     void transformationSystemType::update(){
 
-		int entityCount = 0;
 		//const static float width = 100.f;
 		//const static float height = 100.f;
 		

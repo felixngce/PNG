@@ -192,7 +192,7 @@ namespace png {
 
 		if (status != MONO_IMAGE_OK)
 		{
-			const char* errorMessage = mono_image_strerror(status);
+			//const char* errorMessage = mono_image_strerror(status);
 			// Log some error message using the errorMessage data
 			return nullptr;
 		}

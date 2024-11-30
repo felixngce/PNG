@@ -229,6 +229,7 @@ namespace png {
         catch (const std::exception& ex) {
             std::cerr << "Error: Failed to get channel ID" << ex.what() << std::endl;
         }
+        return 0;
     }
     // set vol and pos of sound
     // sets which channel to change and the changes needed

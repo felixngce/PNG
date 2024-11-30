@@ -13,7 +13,7 @@ namespace png {
 	class systemManagerType {
 	public:
 		systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf);
-		const signatureType& getSignature(systemIDType);
+		const signatureType getSignature(systemIDType);
 
 		void init();
 		void update();

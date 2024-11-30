@@ -106,8 +106,8 @@ namespace png {
 			void getSceneMousePosition(Vector2DType* outPosition) {
 				double mouseX{}, mouseY{};
 				InputHandler::getScenePosition(mouseX, mouseY);
-				outPosition->x = mouseX;
-				outPosition->y = mouseY;
+				outPosition->x = static_cast<float>(mouseX);
+				outPosition->y = static_cast<float>(mouseY);
 			}
 			
 			bool isMousePressed(int button) {
@@ -130,8 +130,8 @@ namespace png {
 			void getTextureSize(entityType entityID, Vector2DType* texSize) {
 				std::string textureName = scriptConnectorType::getInstance().getData<textureComponentType>(entityID).textureName;
 				textureType texData = scriptConnectorType::getInstance().getAssetData<textureType>(textureName);
-				texSize->x = texData.width;
-				texSize->y = texData.height;
+				texSize->x = static_cast<float>(texData.width);
+				texSize->y = static_cast<float>(texData.height);
 			}
 
 

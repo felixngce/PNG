@@ -253,7 +253,7 @@ namespace png {
 				throw("Failed dynamic_cast for asset type");
 			}
 			else {
-				return typedAsset->getAssetCount();
+				return static_cast<int>(typedAsset->getAssetCount());
 			}
 		}
 		FMOD::System* getFMODSystem() const {

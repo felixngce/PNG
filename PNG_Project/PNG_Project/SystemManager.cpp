@@ -138,14 +138,14 @@ namespace png {
 		return;
 	}
 
-	const signatureType& systemManagerType::getSignature(systemIDType systemID) {
+	const signatureType systemManagerType::getSignature(systemIDType systemID) {
 		switch (systemID)
 		{
 		case systemIDType::renderingSysID:
 			return renderingSystem->getSignature();
 		case systemIDType::transformationSysID:
 			return transformationSystem.getSignature();
-		case systemIDType::physicsSysID:
+		//case systemIDType::physicsSysID:
 			//return physicsSystem.getSignature();
 		case systemIDType::logicSysID:
 			return logicSystem.getSignature();
@@ -154,5 +154,6 @@ namespace png {
 		default:
 			break;
 		}
+		return 0;
 	}
 }

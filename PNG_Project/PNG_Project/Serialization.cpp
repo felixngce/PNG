@@ -39,7 +39,7 @@ namespace png {
 			component.AddMember("y", yValue, allocator);
 
 			rapidjson::Value zValue;
-			zValue.SetFloat(data.layer);
+			zValue.SetUint64(data.layer);
 			component.AddMember("z", zValue, allocator);
 			entityObject.AddMember("Position Component", component, allocator);
 			return;
@@ -63,11 +63,11 @@ namespace png {
 			}
 			dataRef.pos.y = component["y"].GetFloat();
 
-			if (!component.HasMember("z") || !component["z"].IsFloat()) {
+			if (!component.HasMember("z") || !component["z"].IsUint64()) {
 				std::cerr << "No member z" << "Function " << __FUNCSIG__ << std::endl;
 			}
 
-			dataRef.layer = component["z"].GetFloat();
+			dataRef.layer = component["z"].GetUint64();
 			return;
 		}
 
