@@ -57,6 +57,7 @@
     </ClCompile>
     <ClCompile Include="InputLogic.cpp" />
     <ClCompile Include="SceneManager.cpp" />
+    <ClCompile Include="Debug.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -139,6 +140,7 @@
     <ClInclude Include="InputLogic.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="SceneManager.h" />
+    <ClInclude Include="Debug.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
