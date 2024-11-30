@@ -40,6 +40,8 @@ namespace png {
 		ImVec2 windowSize;
 	};
 
+	
+
 	struct levelEditorContextType {
 		ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail(); }
 		ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }
@@ -49,6 +51,7 @@ namespace png {
 		bool hasBackground;
 		bool hasDebug;
 		bool reloadScript;
+		bool reloadIndex;
 	};
 	
 	class currentContextType {

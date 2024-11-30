@@ -1,9 +1,8 @@
 /*!************************************************************************
-\file   Rendering.h
-\author Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
-\co-authoer Gabriel Peh, 2301454, peh.j@digipen.edu
-
-\date 29 Sep 2024
+\file		Rendering.h
+\author		Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
+\co-author  Gabriel Peh, 2301454, peh.j@digipen.edu
+\date		30/11/2024
 
 \brief
 	This file declares the rendering system for the game engine. It includes
@@ -36,48 +35,41 @@
 
 namespace png {
 	class renderingSystemType : public baseSystemType {
-
-
 	public:
-
 		struct xformObj {
-			//glm::vec4 positionScale;
 			glm::mat4 transform;
-			//float rotation;
 			glm::vec4 color;     // 16 bytes
-			//float r, g, b;        // Add padding to match 16-byte alignment
-			//int padding; // To align struct to 16-byte boundaries (optional depending on padding)
-			//GLuint textureID;
-
-
 		};
 
-		void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
-
 		renderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf }
-			, colShader{}, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, texShader{}, projection{}, frameBuffer{}, frameBufferTexture{} {}
-		void init() override;
-		void update() override;
-		void terminate() override;
+			, debugSquareMesh{}, entityCount{ 0 }, squareMesh{}, projection{}, frameBuffer{}, frameBufferTexture{} {}
+		virtual void init() override;
+		virtual void update() override;
+		virtual void render();
+		virtual void terminate() override;
 
+	protected:
+		//void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
-		void setupShader();
 		void setupQuadGeometry();
 		void setupFrameBuffer();
 
+		void populateMatchingEntities();
+
+		//void setupColorPickingFrameBuffer();
+		//void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);
+		//entityType decodeColorToEntityID(float r, float g, float b);
+		//entityType getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture);
+
 		void toRenderBackground(bool toRender) { renderBackground = toRender; }
-		void render();
+		//void renderColorPicker();
+		void displayFrameBuffer(GLuint frameBufferTexture);
 		void spawn2500Entities();
 
 		void cleanup();
-	private:
-		GLuint frameBuffer;
-		GLuint frameBufferTexture;
-		meshType squareMesh;
-		meshType debugSquareMesh;
-		shaderType colShader;
-		shaderType texShader;
+
+	private:	
 		//textureType texture;
 		size_t entityCount;
 
@@ -93,9 +85,38 @@ namespace png {
 
 		bool renderBackground = false;
 	protected:
+		GLuint frameBuffer;
+		GLuint frameBufferTexture;
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
+
+		meshType squareMesh;
+		meshType debugSquareMesh;
+	};
+
+	class editorRenderingSystemType : public renderingSystemType {
+	public:
+		editorRenderingSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf):
+		renderingSystemType(factoryRf, assetsManagerRf) {}
+		void init() override;
+		void update() override;
+		//void render() override;
+		void terminate() override;
+	private:
+
+		GLuint colorPickingFrameBuffer {};
+		GLuint colorPickingFrameBufferTexture{};
+		void renderColorPicker();
+		//void createDebuggingLinesMesh();
+		void setupColorPickingFrameBuffer();
+		void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);
+		entityType decodeColorToEntityID(float r, float g, float b);
+		entityType getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture);
+		void drawSelectedEntityOutline(entityType entityID);
+
+
 	};
 
 
-}
+
+}  // namespace png

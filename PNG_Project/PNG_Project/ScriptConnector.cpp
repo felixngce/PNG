@@ -1,9 +1,26 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file ScriptConnector.cpp
+\author Harriman Yuen, harriman.yuen, 2301447 (100%)
+\par harriman.yuen@digipen.edu
+\date Nov 21, 2024
+\brief This contains implementation of the script Connector and the internal call function.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
 #include "ScriptConnector.h"
 
 #include <mono/jit/jit.h>
 
 #include "Component.h"
 #include "ScriptEngine.h"
+#include "NewInputHandler.h"
 
 #define ADD_INTERNAL_CALL(functionName) mono_add_internal_call("png.internalCall::" #functionName, scriptFunction::internalCall::functionName)
 #define ADD_COMPONENT(componentName) componentFullName = "png."#componentName;\
@@ -11,9 +28,6 @@
 									entityHasMonoComponent[managedType] = [](entityType entityID) {return scriptConnectorType::getInstance().hasComponent<componentName>(entityID);}\
 
 namespace png {
-	//factoryType* scriptConnectorType::componentFactory = nullptr;
-	//std::unordered_map<MonoType*, std::function<bool(entityType)>> scriptConnectorType::entityHasMonoComponent{};
-
 	void png::scriptConnectorType::init(factoryType& factoryRf) {
 		componentFactory = &factoryRf;
 		addFunction();
@@ -30,6 +44,10 @@ namespace png {
 		}
 	}
 
+	entityType scriptConnectorType::loadPrefab(std::string prefabName) {
+		return componentFactory->loadPrefab(prefabName);
+	}
+
 	void scriptConnectorType::addFunction() {
 		ADD_INTERNAL_CALL(positionComponentGetData);
 		ADD_INTERNAL_CALL(positionComponenSetData);
@@ -37,7 +55,22 @@ namespace png {
 		ADD_INTERNAL_CALL(xformComponentGetData);
 		ADD_INTERNAL_CALL(xformComponentSetData);
 
+		ADD_INTERNAL_CALL(colorComponentGetData);
+		ADD_INTERNAL_CALL(colorComponentSetData);
+
+		ADD_INTERNAL_CALL(audioComponentGetData);
+		ADD_INTERNAL_CALL(audioComponentSetData);
+
 		ADD_INTERNAL_CALL(entityHasComponent);
+		ADD_INTERNAL_CALL(getReferencedEntity);
+		ADD_INTERNAL_CALL(getReferencedEntitySize);
+		ADD_INTERNAL_CALL(loadPrefab);
+
+		ADD_INTERNAL_CALL(isMousePressed);
+		ADD_INTERNAL_CALL(isMouseReleased);
+		ADD_INTERNAL_CALL(isKeyDown);
+		ADD_INTERNAL_CALL(isKeyReleased);
+		ADD_INTERNAL_CALL(isKeyPressed);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -46,36 +79,107 @@ namespace png {
 
 		ADD_COMPONENT(positionComponentType);
 		ADD_COMPONENT(xformComponentType);
+		ADD_COMPONENT(colorComponentType);
+		ADD_COMPONENT(audioComponentType);
 		managedType;
 	}
 
 	namespace scriptFunction {
 		namespace internalCall {
+			//Entity
 			bool entityHasComponent(entityType entityID, MonoReflectionType* componentType)
 			{
 				MonoType* monoComponentType = mono_reflection_type_get_type(componentType);
 				return scriptConnectorType::getInstance().hasMonoComponent(monoComponentType, entityID);
 			}
+			entityType getReferencedEntity(entityType entityID, int index) {
+				const std::vector<entityType>& array = scriptConnectorType::getInstance().getData<scriptComponentType>(entityID).referencedEntity;
 
+				return array[index];
+			}
+			std::size_t getReferencedEntitySize(entityType entityID) {
+				return scriptConnectorType::getInstance().getData<scriptComponentType>(entityID).referencedEntity.size();
+			}
+			entityType loadPrefab(MonoString* prefabName) {
+				char* utf8String = mono_string_to_utf8(prefabName);
+				std::string cppString(utf8String);
+				return scriptConnectorType::getInstance().loadPrefab(cppString);
+			}
+
+			//Input
+			bool isMousePressed(int button) {
+				return InputEvents::MouseButtonEvent::isMouseButtonPressed(button);
+			}
+			bool isMouseReleased(int button) {
+				return InputEvents::MouseButtonEvent::isMouseButtonReleased(button);
+			}
+			bool isKeyDown(int button) {
+				return InputEvents::KeyEvent::isKeyRepeated(button);
+			}
+			bool isKeyReleased(int button) {
+				return InputEvents::KeyEvent::isKeyReleased(button);
+			}
+			bool isKeyPressed(int button) {
+				return InputEvents::KeyEvent::isKeyPressed(button);
+			}
+
+			//Component
 			void positionComponentGetData(entityType entityID, positionComponentType* position) {
 				position->pos.x = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.x;
 				position->pos.y = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.y;
 			}
-
 			void positionComponenSetData(entityType entityID, positionComponentType* position) {
 				positionComponentType newPosition = *position;
 				scriptConnectorType::getInstance().setData<positionComponentType>(entityID, std::move(newPosition));
 			}
 
 			void xformComponentGetData(entityType entityID, xformComponentType* matrix) {
-				matrix->scale.x = scriptConnectorType::getInstance().getData<xformComponentType>(entityID).scale.x;
-				matrix->scale.y = scriptConnectorType::getInstance().getData<xformComponentType>(entityID).scale.y;
-				matrix->rotation = scriptConnectorType::getInstance().getData<xformComponentType>(entityID).rotation;
+				const xformComponentType& data = scriptConnectorType::getInstance().getData<xformComponentType>(entityID);
+				
+				matrix->scale.x = data.scale.x;
+				matrix->scale.y = data.scale.y;
+				matrix->rotation = data.rotation;
 			}
-
 			void xformComponentSetData(entityType entityID, xformComponentType* matrix) {
 				xformComponentType newPosition = *matrix;
 				scriptConnectorType::getInstance().setData<xformComponentType>(entityID, std::move(newPosition));
+			}
+
+			void colorComponentGetData(entityType entityID, colorComponentType* color) {
+				const colorComponentType& data = scriptConnectorType::getInstance().getData<colorComponentType>(entityID);
+				
+				color->r = data.r;
+				color->g = data.g;
+				color->b = data.b;
+				color->a = data.a;
+			}
+			void colorComponentSetData(entityType entityID, colorComponentType* color) {
+				colorComponentType newColor = *color;
+				scriptConnectorType::getInstance().setData<colorComponentType>(entityID, std::move(newColor));
+			}
+
+			void velocityComponentGetData(entityType entityID, velocityComponentType* velocity) {
+				const velocityComponentType& data = scriptConnectorType::getInstance().getData<velocityComponentType>(entityID);
+				
+				velocity->velocity.x = data.velocity.x;
+				velocity->velocity.y = data.velocity.y;
+			}
+			void velocityComponentSetData(entityType entityID, velocityComponentType* velocity) {
+				velocityComponentType newVelocity = *velocity;
+				scriptConnectorType::getInstance().setData<velocityComponentType>(entityID, std::move(newVelocity));
+			}
+
+			void audioComponentGetData(entityType entityID, audioComponentType* audio) {
+				const audioComponentType& data = scriptConnectorType::getInstance().getData<audioComponentType>(entityID);
+
+				audio->audioName = data.audioName;
+				audio->isPlaying = data.isPlaying;
+				audio->type = data.type;
+				audio->volume = data.volume;
+			}
+			void audioComponentSetData(entityType entityID, audioComponentType* audio) {
+				audioComponentType newAudio = *audio;
+				scriptConnectorType::getInstance().setData<audioComponentType>(entityID, std::move(newAudio));
 			}
 		}
 	}

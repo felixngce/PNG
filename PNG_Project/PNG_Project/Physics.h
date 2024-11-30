@@ -2,36 +2,26 @@
 /*!************************************************************************
 \file   Physics.h
 \author Yu XiaoTing, xiaoting.yu, 2301512
-\para xiaoting.yu@digipen.edu
+		Felix Ng Chin Ee, 2301432, f.ng
+\para	xiaoting.yu@digipen.edu
+		f.ng@digipen.edu
 \date   01/10/2024
 
 \brief
-This file defines the physics component.
+This file declares the physics component.
 it contains the definition of snapping object to the background.
 it implements a basic physics system with snapping and collision
-detection where a blue square can be dragged around and snapped
-to the nearest grid cell when the dragging ends.
-There are four grey squares drawn on the screen, and collision
-detection checks whether the blue square collides with these
-grey squares during dragging
+detection where the object can be marked as grid and also a
+moving object that can be dragged around and snapped
+to the grid cell when the dragging ends.
 
-The functions consist of:
-- update
-Updates the physics system by drawing squares, handling mouse-object
-collision, and snapping the blue square to the nearest grey square.
-
+The functions consists of
+- isTileInGrid
 - CheckInstanceBinaryMapCollision
-Checks for collisions between the blue square and grey squares based
-on the object's position and scale.
-
+- CheckHotSpotCollisions
 - GetCell
-Determines if a position falls within any of the grey squares.
-
 - CalculateDistance
-Calculates the Euclidean distance between two points in 2D space.
-
 - SnapToNearestCell
-Snaps the blue square to the center of the nearest grey square.
 
 Copyright (C) 2024 DigiPen Institute of Technology.
 Reproduction or disclosure of this file or its contents without the
@@ -52,21 +42,56 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 namespace png {
 
-	/**************************************************************************/
-	/*!
-		\brief
-		Updates the physics system by drawing squares, handling mouse-object
-		collision, and snapping the blue square to the nearest grey square.
-
-		This function draws 4 grey squares, tracks the mouse position, detects
-		collision with a moveable blue square, and moves it. If the blue square
-		collides with a grey square, it snaps to the nearest square.
-	*/
-	/**************************************************************************/
 	class physicsSystem {
 	public:
+		/**************************************************************************/
+		/*!
+			\brief
+			Constructor for the `physicsSystem` class, initializing it with a reference
+			to a factory.
+
+			\param factoryRf
+			A reference to the factory used to create and manage components.
+		*/
+		/**************************************************************************/
 		physicsSystem(factoryType& factoryRf);
 
+		/**************************************************************************/
+		/*!
+			\brief
+			Checks whether a tile is within a grid based on its position and the grid's
+			position and dimensions.
+
+			\param tilePos
+			The position of the tile.
+
+			\param gridPos
+			The position of the grid.
+
+			\param gridWidth
+			The width of the grid.
+
+			\param gridHeight
+			The height of the grid.
+
+			\return
+			Returns `true` if the tile is within the grid; otherwise, returns `false`.
+		*/
+		/**************************************************************************/
+		static bool isTileInGrid(Vector2DType tilePos, Vector2DType gridPos, float gridWidth, float gridHeight);
+
+		/**************************************************************************/
+		/*!
+			\brief
+			Updates the physics system by checking collisions and resolving them,
+			as well as handling the snapping of entities to grids.
+
+			\details
+			This function processes all active entities, checks for collisions
+			between grid and non-grid objects, and updates their positions accordingly.
+			It also handles grid-based snapping.
+		*/
+		/**************************************************************************/
 		void update();
 	private:
 		factoryType& componentFactory;
@@ -76,41 +101,97 @@ namespace png {
 	/**************************************************************************/
 	/*!
 		\brief
-		Checks for collisions between the blue square and grey squares based
-		on the object's position and scale.
+		Performs collision checks for two objects and returns a flag indicating
+		the side(s) of collision.
 
-		\param PosX
-		The x-coordinate of the blue square.
+		\param PosX1
+		The x-coordinate of the first object.
 
-		\param PosY
-		The y-coordinate of the blue square.
+		\param PosY1
+		The y-coordinate of the first object.
 
-		\param scaleX
-		The width of the blue square.
+		\param scaleX1
+		The width of the first object.
 
-		\param scaleY
-		The height of the blue square.
+		\param scaleY1
+		The height of the first object.
+
+		\param PosX2
+		The x-coordinate of the second object.
+
+		\param PosY2
+		The y-coordinate of the second object.
+
+		\param scaleX2
+		The width of the second object.
+
+		\param scaleY2
+		The height of the second object.
 
 		\return
-		Returns a flag indicating whether a collision has occurred, and which
-		side of the square collided (left, right, top, bottom).
+		Returns an integer flag indicating the sides of collision
+		(e.g., left, right, top, bottom).
 	*/
 	/**************************************************************************/
-    int CheckInstanceBinaryMapCollision(float PosX, float PosY, float scaleX, float scaleY);
+	int CheckInstanceBinaryMapCollision(
+		float PosX1, float PosY1, float scaleX1, float scaleY1, // Object 1 (first object)
+		float PosX2, float PosY2, float scaleX2, float scaleY2  // Object 2 (second object)
+	);
 
 	/**************************************************************************/
 	/*!
 		\brief
-		Determines if a position falls within any of the grey squares.
+		Checks for collisions between two objects based on their hot spots.
 
-		\param posX
-		The x-coordinate of the point to check.
+		\param PosX1
+		The x-coordinate of the first object.
 
-		\param posY
-		The y-coordinate of the point to check.
+		\param PosY1
+		The y-coordinate of the first object.
+
+		\param scaleX1
+		The width of the first object.
+
+		\param scaleY1
+		The height of the first object.
+
+		\param PosX2
+		The x-coordinate of the second object.
+
+		\param PosY2
+		The y-coordinate of the second object.
+
+		\param scaleX2
+		The width of the second object.
+
+		\param scaleY2
+		The height of the second object.
 
 		\return
-		Returns true if the point is within a grey square, otherwise returns false.
+		Returns `true` if a collision is detected between the objects;
+		otherwise, returns `false`.
+	*/
+	/**************************************************************************/
+	bool CheckHotSpotCollisions(
+		float PosX1, float PosY1, float scaleX1, float scaleY1, // Object 1 (first object)
+		float PosX2, float PosY2, float scaleX2, float scaleY2  // Object 2 (second object)
+	);
+
+	/**************************************************************************/
+	/*!
+		\brief
+		Determines if a given position falls within the boundaries of any of
+		the predefined grey squares.
+
+		\param posX
+		The x-coordinate of the position.
+
+		\param posY
+		The y-coordinate of the position.
+
+		\return
+		Returns `true` if the position is inside one of the grey squares;
+		otherwise, returns `false`.
 	*/
 	/**************************************************************************/
     bool GetCell(float posX, float posY);
@@ -118,7 +199,7 @@ namespace png {
 	/**************************************************************************/
 	/*!
 		\brief
-		Calculates the Euclidean distance between two points in 2D space.
+		Calculates the distance between two points in a 2D space.
 
 		\param x1
 		The x-coordinate of the first point.
@@ -133,7 +214,7 @@ namespace png {
 		The y-coordinate of the second point.
 
 		\return
-		Returns the distance between the two points.
+		Returns the calculated distance as a float.
 	*/
 	/**************************************************************************/
 	float CalculateDistance(float x1, float y1, float x2, float y2);
@@ -141,14 +222,12 @@ namespace png {
 	/**************************************************************************/
 	/*!
 		\brief
-		Snaps the blue square to the center of the nearest grey square.
+		Snaps a square object to the center of the nearest grid square cell.
 
 		\param blueSquarePos
-		The current position of the blue square. This is updated to snap
-		to the nearest grey square.
+		The position of the square. This is updated to snap to the nearest grid square.
 	*/
 	/**************************************************************************/
 	void SnapToNearestCell(Vector2DType& blueSquarePos);
 }
-
 

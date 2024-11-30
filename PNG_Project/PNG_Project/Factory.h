@@ -4,9 +4,9 @@
 /*!
 \file Factory.h
 \author Harriman Yuen, harriman.yuen, 2301447 (100%)
-\par harriman.yuen@digipen.edu
-\date Sept 20, 2024
-\brief This contains implementations of functions required for
+\par	harriman.yuen@digipen.edu
+\date	Sept 20, 2024
+\brief	This contains implementations of functions required for
 controlling the entity and component creation, deletions, 
 serialization and deserialization (Like a factory).
 This is the interface (where the other systems will add or 
@@ -85,6 +85,16 @@ namespace png {
 		void removeEntity(entityType);
 		/*
 		\brief
+			Check whether entity ID is out of bound
+		\param entityID
+			the ID of the entity to be checked
+		\return
+			the status of the entity
+		*/
+		bool entityIsValid(entityType entityID);
+
+		/*
+		\brief
 			Check whether is inactive or active entity
 		\param entityID
 			the status of the entity or prefab
@@ -116,24 +126,24 @@ namespace png {
 		*/
 		const signatureType& getSignature(entityType);
 
-		/*
-		\brief
-			saves the scene to the folder
-		\param fileName
-			name to save the scene under
-		*/
-		void saveFile(std::string fileName);
-
-
-		/*
-		\brief
-			loads the scene to the folder
-		\param fileName
-			name to load the scene under
-		*/
-		void loadFile(std::string fileName);
 		/*********************************Entity Component Data************************************/
 
+		/*
+		\brief
+			Check whether the entity has the component
+		\param entityID
+			entity ID
+		\bool
+			true if component exist
+		*/
+		template <typename T>
+		bool hasComponent(entityType entityID) {
+			if (!entityIsActive(entityID)) return false;
+			componentIDType componentID = getComponentID<T>();
+			signatureType entitySignature = getSignature(entityID);
+			return entitySignature.test(static_cast<std::size_t>(componentID));
+		}
+		
 		/*
 		\brief	
 			Set the data / value for the specific entity, 
@@ -178,7 +188,7 @@ namespace png {
 			if (entityManager.getSignature(entityID).test(static_cast<std::size_t>(componentManager.getID<T>()))) {
 				return componentManager.getData<T>(entityID);
 			}
-			throw("Accessing invalid Component");
+			throw("accessing invalid component");
 		}
 
 		/*
@@ -213,14 +223,18 @@ namespace png {
 
 		/*
 		\brief
-			Load all the template from json and save into the prefab array
+			Load Prefab into active entity
+		\param prefabName
+			the name of the prefab
+		\return
+			entity ID of the entity created from the prefab
 		*/
-		void loadPrefab();
+		entityType loadPrefab(std::string prefabName);
 		/*
 		\brief
-			save all the prefab in the prefaba array to seperate json
+			Save the prefab into json file
 		*/
-		void savePrefab();
+		void savePrefab(entityType entityID, std::string prefabName);
 		/*
 		\brief
 			clone the prefab to active entity

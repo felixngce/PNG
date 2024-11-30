@@ -22,6 +22,45 @@ namespace png
         internal extern static void xformComponentSetData(ulong entityID, ref xFormType position);
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void colorComponentGetData(ulong entityID, out colorType color);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void colorComponentSetData(ulong entityID, ref colorType color);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void velocityComponentGetData(ulong entityID, out velocityType velocity);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void velocityComponentSetData(ulong entityID, ref velocityType velocity);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void audioComponentGetData(ulong entityID, out audioType audio);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void audioComponentSetData(ulong entityID, ref audioType audio);
+
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool entityHasComponent(ulong entityID, Type componentType);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static ulong getReferencedEntity(ulong entityID, int index);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static ulong getReferencedEntitySize(ulong entityID);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static ulong loadPrefab(string prefabName);
+
+
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static bool isMousePressed(int button);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static bool isMouseReleased(int button);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static bool isKeyDown(int button);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static bool isKeyReleased(int button);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static bool isKeyPressed(int button);
+
     }
 }

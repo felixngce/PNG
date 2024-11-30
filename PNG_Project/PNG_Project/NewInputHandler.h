@@ -1,10 +1,11 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file NewInputHandler.h
+\file   NewInputHandler.h
 \author Sherrayne Chole Tay, 2301525, tay.h@digipen.edu
-\date 8 Nov 2024
-\brief This file contains the declaration of the InputHandler class, which
+\date   8 Nov 2024
+
+\brief  This file contains the declaration of the InputHandler class, which
 manages all input events such as keyboard, mouse buttons, scroll, and mouse
 movement within a GLFW window.
 
@@ -49,7 +50,13 @@ namespace InputEvents {
     public:
         int key;
         Action action;
-        KeyEvent(int key, Action action) : key(key), action(action) {}
+        static bool isKeyPressed(int key);
+        static bool isKeyRepeated(int key);
+        static bool isKeyReleased(int key);
+        //std::deque<KeyEvent> keyEvents;
+        KeyEvent(int key, Action action) : key(key), action(action) {
+
+        }
         
     };
 
@@ -57,6 +64,8 @@ namespace InputEvents {
     public:
         int button;
         Action action;
+        static bool isMouseButtonPressed(int button);
+        static bool isMouseButtonReleased(int button);
         MouseButtonEvent(int button, Action action) : button(button), action(action){}
         
     };
@@ -108,9 +117,20 @@ public:
     static bool audio5;
     static bool audio6;
     static bool audio7;
+    static bool isEntityDragging;
+    static bool isLMouseReleased;
+	static bool deleteCurrEntity;
+    static bool isMouseInScene;
+    static double mouseDragPressPosx;
+    static double mouseDragPressPosy;
+    static double mouseDragReleasePosx;
+    static double mouseDragReleasePosy;
+    static ImVec2 mouseDragOffset;
+    static ImVec2 mousePrevPos;
+    static ImVec2 mouseScreenPos;
 
-    static void isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
-
+    static bool isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
+    static void getScenePosition(double& x, double& y);
 
 private:
     static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
@@ -121,11 +141,17 @@ private:
     // Static variables to store the current mouse position
     static double m_mouseX;
     static double m_mouseY;
+    static double m_sceneX;
+    static double m_sceneY;
 };
 
 void onMouseButtonPress(const InputEvents::Event& event);
 void onKeyPress(const InputEvents::Event& event);
 void onMouseMove(const InputEvents::Event& event);
 void onObjectSpawn(const InputEvents::Event& event);
+void onCurrEntityDel(const InputEvents::Event& event);
+void onLMouseReleaseSelectingEntity(const InputEvents::Event& event);
 void onScroll(const InputEvents::Event& event);
+void onDragAndDrop(const InputEvents::Event& event);
 void audioKeyPress(const InputEvents::Event& event);
+

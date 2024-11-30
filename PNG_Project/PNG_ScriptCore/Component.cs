@@ -27,6 +27,12 @@ namespace png
         }
     }
 
+    public struct xFormType
+    {
+        public vector2DType scale;
+        public float rotation;
+    }
+
     public class xformComponentType : baseComponentType
     {
         public xFormType transform
@@ -39,6 +45,72 @@ namespace png
             set
             {
                 internalCall.xformComponentSetData(entity.entityID, ref value);
+            }
+        }
+    }
+
+    public struct colorType
+    {
+        public float r,g,b,a;
+    }
+
+    public class colorComponentType : baseComponentType
+    {
+        public colorType color
+        {
+            get
+            {
+                internalCall.colorComponentGetData(entity.entityID, out colorType color);
+                return color;
+            }
+            set
+            {
+                internalCall.colorComponentSetData(entity.entityID, ref value);
+            }
+        }
+    }
+
+    public struct velocityType
+    {
+        public vector2DType velocity;
+    }
+
+    public class velocityComponentType : baseComponentType
+    {
+        public velocityType velocity
+        {
+            get
+            {
+                internalCall.velocityComponentGetData(entity.entityID, out velocityType velocity);
+                return velocity;
+            }
+            set
+            {
+                internalCall.velocityComponentSetData(entity.entityID, ref value);
+            }
+        }
+    }
+
+    public struct audioType
+    {
+        public string audioName;
+        public string type;
+        public float volume;
+        public bool isPlaying;
+    }
+
+    public class audioComponentType : baseComponentType
+    {
+        public audioType audio
+        {
+            get
+            {
+                internalCall.audioComponentGetData(entity.entityID, out audioType audio);
+                return audio;
+            }
+            set
+            {
+                internalCall.audioComponentSetData(entity.entityID, ref value);
             }
         }
     }

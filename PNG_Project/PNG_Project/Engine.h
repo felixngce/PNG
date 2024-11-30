@@ -6,15 +6,16 @@
 *****************************************************************/
 /*!
 \file Engine.h
-\author Harriman Yuen, 2301447, harriman.yuen
+\author		Harriman Yuen, 2301447, harriman.yuen
 \co-author  Yu XiaoTing, 2301512, xiaoting.yu
 			Sherrayne Chloe Tay, 2301525, tay.h
 			Gabriel Peh, 2301454, peh.j
 			Felix Ng Chin Ee, 2301432, f.ng
 			Soo En Serene, 2301500, s.enserene
-\par harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu, tay.h@digipen.edu,
-	 peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
-\date Sept 20, 2024
+\par		harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu,
+			tay.h@digipen.edu,
+			peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
+\date		Nov 30, 2024
 \
 \brief This contains declarations and implementations of classes and
 functions as well as the calling of other functions to be run.
@@ -37,9 +38,9 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Events.h"
 #include "SystemManager.h"
 #include "GuiFile.h"
+#include "Camera.h"
 #include "CurrentContext.h"
 #include "SceneManager.h"
-
 
 
 namespace png {
@@ -51,6 +52,12 @@ namespace png {
 	enum engineStateType {
 		kError,
 		kOk
+	};
+
+	enum engineModeType {
+		kPlay,
+		kPause,
+		kStop
 	};
 
 	class engineType
@@ -67,14 +74,39 @@ namespace png {
 
 		bool engineRunning();
 
+
+		engineModeType getEngineMode() { return engineMode; } 
+		void setEngineMode(engineModeType mode) { engineMode = mode;}
+
 		//TODO: Put in imgui layer
 		static entityType getSelectedEntity() { return selectedEntity; }
 		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
 
+		static glm::mat4 viewMatrix() {
+			return camera.getViewMatrix();
+		}
+		static glm::mat4 projectionMatrix() {
+			return camera.getProjectionMatrix();
+		}
+		static void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
+			camera.screenToWorldCoords(x, y, screenWidth, screenHeight);
+		}
+		//////
+		//TODO: Put in public context
+		static ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail();}
+		static ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }
+		static ImVec2 windowPos;
+		static ImVec2 windowSize;
+		///////////
+
+		
+		
+
 	private:
 		bool running{};
-		//Go to Imgui Layer/ context whichever make sense
+		static Camera camera;
 		static entityType selectedEntity;
+		engineModeType engineMode{};
 		///////////////
 		physicsSystem phySystemInstance;//Why is this here???
 		GLHelper* window;
@@ -109,7 +141,7 @@ namespace png {
 		double totalElapsedTime;
 		double FPS;
 	};
-
+	
 
 }
 
