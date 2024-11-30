@@ -52,7 +52,9 @@ namespace png {
 		kDeSerializeScene,
 		kTestPrintPrefab,
 
-		kPlayAudio
+
+		kPlayAudio,
+		kChangeBGMVol
 	};
 
 	/**************************************************************************/
@@ -68,7 +70,8 @@ namespace png {
 		kNone,
 		kFactoryEvent = 1 << 0,
 		kRenderEvent = 2 << 0,
-		kSceneEvent = 3 << 0
+		kSceneEvent = 3 << 0,
+		kAudioEvent = 4 << 0
 	};
 
 	/**************************************************************************/

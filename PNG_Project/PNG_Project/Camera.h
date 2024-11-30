@@ -164,6 +164,8 @@ namespace png {
 		 /**************************************************************************/
 		float getFarPlane() const;
 
+		std::pair<float, float> getPosition() const;
+		void setPosition(float x, float y);
 		/**************************************************************************/
 		/*!
 			\brief
@@ -186,6 +188,9 @@ namespace png {
 		 */
 		 /**************************************************************************/
 		void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight);
+
+
+
 
 		/**************************************************************************/
 		/*!
