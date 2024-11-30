@@ -79,6 +79,7 @@ namespace png {
 	//std::string VectorTests;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
+	char globalText[256];
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
@@ -190,23 +191,21 @@ namespace png {
 
 		gui::load();
 
-		ImGui::Begin("Dockspace",nullptr, (ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize));
+		gui::begin("Dockspace");
 		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
 		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
 
-		// Query the framebuffer size
-		GLint viewport[4];
-		glGetIntegerv(GL_VIEWPORT, viewport);
-		availableSize = ImVec2(viewport[2] / 2, viewport[3] / 2);
-		InputHandler::isMouseInScreen(screenPos, availableSize); // Update scene mouse position
-		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
+		ImVec2 screenSize = availableSize;
+		//std::cout << "screensize.y engine = " << screenSize.y;
+		//std::cout << ", screensize.x engine = " << screenSize.x << "\n";
 
-		// Render the texture at the framebuffer's size
+		InputHandler::isMouseInScreen(screenPos, screenSize); // must be called to update scene mouse position
+		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 		ImGui::Image(texID, availableSize);
 
 
 		// Check if mouse is in the screen, print the x and y coordinates
-		
+
 		// Check if mouse is in the screen, print the x and y coordinates
 
 		//
@@ -241,10 +240,9 @@ namespace png {
 
 		//ImGui Start, all codes and system calls should be between this and 
 		// the gui::end to output to the gui debugging window
-		
 
 		gui::beginWMenu("Tabs");
-		static char buf[64] = "Default";
+		static char buf[64] = "DefaultScene";
 		if (ImGui::BeginMenuBar())
 		{
 			if (ImGui::BeginMenu("Menu"))
@@ -265,13 +263,8 @@ namespace png {
 		ImGui::Text("existing file name is given.");
 		gui::end();
 		gui::begin("Text");
-		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
-		static char text[256] = "";
-		if (!s1.getCurrSceneName().empty()) {
-			strncpy_s(buf, sizeof(buf), s1.getCurrSceneName().c_str(), _TRUNCATE); // Safely copy and truncate if necessary
-		}
-		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
-		ImGui::InputTextWithHint("Text", "Add text here", text, 256);
+		//char globalText[256] = "";
+		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
 		static bool add = false;
 		add = ImGui::Button("Add Text");
 		gui::end();
@@ -391,7 +384,6 @@ namespace png {
 		static float scale[2] = { 0, 0 };
 		static float rot[1] = { 0 };
 		static float pos[2] = { 0 , 0 };
-		static float zComp{};
 		static float color[4] = { 0, 0, 0, 0 };
 
 
@@ -444,11 +436,7 @@ namespace png {
 				//audioAsset.
 				//componentFactory.setComponent<audioComponentType>();
 				//componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-				audioType currBGMAudio = assetsManager.getAsset<audioType>(audioBGMKeys[selectedBGMAudio]);
-				int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
-
 				audioSystemType::adjustBGM(masterBGMVol);
-				audioSystemType::setChannelVolume(bgmChannelId, masterBGMVol, currBGMAudio.volume);
 			}
 		}
 
@@ -501,29 +489,29 @@ namespace png {
 				/*audioSystemType::loadBank(audioKeys[selectedSFXAudio], FMOD_STUDIO_LOAD_BANK_NORMAL);
 				audioSystemType::loadEvent(audioKeys[selectedSFXAudio]);
 				audioSystemType::playEvent(audioKeys[selectedSFXAudio]);*/
-				//auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
-				//// Play the sound using FMOD
-				//FMOD::Channel* channel = nullptr;
-				//FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
-				//	audioAsset.sound,
-				//	nullptr,
-				//	false,
-				//	&channel
-				//);
+				auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
+				// Play the sound using FMOD
+				FMOD::Channel* channel = nullptr;
+				FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
+					audioAsset.sound,
+					nullptr,
+					false,
+					&channel
+				);
 
-				//if (result != FMOD_OK) {
-				//	std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << " while playing: " << audioKeys[selectedSFXAudio] << std::endl;
-				//
-				//}else
+				if (result != FMOD_OK) {
+					std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << " while playing: " << audioKeys[selectedSFXAudio] << std::endl;
+				
+				}else
 
-				//// Configure channel settings
-				//if (channel) {
-				//	float masterVolume = audioType::BGM ? audioSystemType::getBGM(): audioSystemType::getSFXMaster();
-				//	channel->setVolume(masterVolume * audioAsset.volume); // Volume range: 0.0f to 1.0f
-				//	channel->setMode(FMOD_LOOP_NORMAL); // Enables looping
-				//	channel->setLoopCount(0); // Infinite loop for BGM, once for SFX
-				//	//sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
-				//}
+				// Configure channel settings
+				if (channel) {
+					float masterVolume = audioType::BGM ? audioSystemType::getBGM(): audioSystemType::getSFXMaster();
+					channel->setVolume(masterVolume * audioAsset.volume); // Volume range: 0.0f to 1.0f
+					channel->setMode(FMOD_LOOP_NORMAL); // Enables looping
+					channel->setLoopCount(0); // Infinite loop for BGM, once for SFX
+					//sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
+				}
 		
 
 				//eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
@@ -551,10 +539,6 @@ namespace png {
 			if (selectedSFXAudio != -1) {
 				auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
 				audioAsset.volume = sfxVol;
-
-				int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(audioAsset.sound);
-				float masterVol = audioAsset.type == audioAsset.BGM ? audioSystemType::getBGM() : audioSystemType::getSFX();
-				audioSystemType::setChannelVolume(bgmChannelId, masterVol, audioAsset.volume);
 				//componentFactory.setComponent<audioComponentType>();
 				//componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
@@ -903,16 +887,12 @@ namespace png {
 
 		// InputFloat fields for position
 		bool posChanged = false;
-		bool zChanged = false;
 		if (ImGui::InputFloat("##posX", &pos[0], 10.0f, 10.0f, "%.2f")) {
 			posChanged = true;
 		}
 		ImGui::SameLine();
 		if (ImGui::InputFloat("##posY", &pos[1], 10.0f, 10.0f, "%.2f")) {
 			posChanged = true;
-		}
-		if (ImGui::InputFloat("##posZ", &pos[1], 1.0f, 1.0f, "%1.f")) {
-			zChanged = true;
 		}
 
 		if (posChanged && selectedEntity != -1) {
@@ -922,39 +902,13 @@ namespace png {
 			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 		}
 
-		if (zChanged && selectedEntity != -1) {
-			positionComponentType posData;
-			posData.layer = zComp;
-			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
-		}
-
+		ImGui::PopItemWidth();
 
 	
 		/// <summary>
 		/// SCALE, ROTATE & TRANSLATE SLIDERS OF TEXTURE/OBJECT
 		/// </summary>
-		/// 
-		ImGui::SeparatorText("Scale");
-		bool scaleChanged = false;
-		if (ImGui::InputFloat("###ScaleX", &scale[0], 0.5f, 0.5f, "%.2f")) {
-			scaleChanged = true;
-		}
-		ImGui::SameLine();
-		if (ImGui::InputFloat("##ScaleY", &scale[1], 0.5f, 0.5f, "%.2f")) {
-			scaleChanged = true;
-		}
-
-		if (scaleChanged && selectedEntity != -1) {
-			xformComponentType xformData;
-			xformData.scale.x = scale[0];
-			xformData.scale.y = scale[1];
-			xformData.rotation = rot[0];
-			componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-		}
-
-		ImGui::PopItemWidth();
-
-		/*if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
+		if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
 			if (selectedEntity != -1) {
 				xformComponentType xformData;
 				xformData.scale.x = scale[0];
@@ -963,7 +917,7 @@ namespace png {
 
 				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
 			}
-		}*/
+		}
 
 
 
@@ -1037,28 +991,6 @@ namespace png {
 				//texCount = 0;
 			}
 		}
-
-		//if (selectedEntity != -1) {
-		//	// Retrieve the currently assigned texture component for the selected entity
-		//	if (componentFactory.hasComponent<textureComponentType>(selectedEntity)) {
-		//		auto& texComponent = componentFactory.getComponentData<textureComponentType>(selectedEntity);
-
-		//		// Find the index of the currently assigned texture in texMap
-		//		int index = 0;
-		//		for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
-		//			if (it->first == texComponent.textureName) {
-		//				texItemIndex = index;   // Update the selected index
-		//				selectedTex = index;   // Update the selected texture index
-		//				break;
-		//			}
-		//		}
-		//	}
-		//	else {
-		//		// No texture assigned to this entity
-		//		texItemIndex = -1;
-		//		selectedTex = -1;
-		//	}
-		//}
 		
 		//Select went off
 		if (ImGui::BeginCombo("Material", ( (texItemIndex >= 0) && (assetsManager.getAssetCount<textureType>() > 0 ) && selectedTex <= texCount ? (texKeys[selectedTex]).c_str() : "Select Texture"))) {
@@ -1093,18 +1025,6 @@ namespace png {
 			}
 
 			ImGui::EndCombo();
-		}
-
-
-		if (selectedEntity != -1) {
-			// Retrieve the script component of the selected entity
-			if (componentFactory.hasComponent<scriptComponentType>(selectedEntity)) {
-				auto& scriptComponent = componentFactory.getComponentData<scriptComponentType>(selectedEntity);
-				curScript = scriptComponent.scriptName; // Update `curScript` to match the current entity
-			}
-			else {
-				curScript.clear(); // Clear if no script is associated with this entity
-			}
 		}
 
 		const std::unordered_map<std::string, std::unique_ptr<scriptClassType>>& scriptClassMap = scriptEngineType::getInstance().getEntityClassesMap();
