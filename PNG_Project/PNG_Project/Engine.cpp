@@ -873,7 +873,7 @@ namespace png {
 
 		ImGui::SeparatorText("Position");
 
-		float inspectorWidth = ImGui::GetContentRegionAvail().x / 2.0f - 10; // Adjust width
+		float inspectorWidth = ImGui::GetContentRegionAvail().x / 3.0f - 10; // Adjust width
 		ImGui::PushItemWidth(inspectorWidth);
 
 		// InputFloat fields for position
@@ -886,6 +886,7 @@ namespace png {
 		if (ImGui::InputFloat("##posY", &pos[1], 10.0f, 10.0f, "%.2f")) {
 			posChanged = true;
 		}
+		ImGui::SameLine();
 		if (ImGui::InputFloat("##posZ", &zComp, 1.0f, 1.0f, "%1.f")) {
 			zChanged = true;
 		}

@@ -38,6 +38,9 @@ namespace png {
 			yValue.SetFloat(data.pos.y);
 			component.AddMember("y", yValue, allocator);
 
+			rapidjson::Value zValue;
+			zValue.SetFloat(data.layer);
+			component.AddMember("z", zValue, allocator);
 			entityObject.AddMember("Position Component", component, allocator);
 			return;
 		}
@@ -60,6 +63,11 @@ namespace png {
 			}
 			dataRef.pos.y = component["y"].GetFloat();
 
+			if (!component.HasMember("z") || !component["z"].IsFloat()) {
+				std::cerr << "No member z" << "Function " << __FUNCSIG__ << std::endl;
+			}
+
+			dataRef.layer = component["z"].GetFloat();
 			return;
 		}
 

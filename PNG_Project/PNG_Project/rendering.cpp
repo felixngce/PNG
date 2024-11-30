@@ -503,6 +503,12 @@ namespace png {
 				break;
 			}
 		}
+
+		std::sort(matchingEntities.begin(), matchingEntities.end(), [this](const auto& entityA, const auto& entityB) {
+			size_t zA = componentFactory.getComponentData<positionComponentType>(entityA).layer;
+			size_t zB = componentFactory.getComponentData<positionComponentType>(entityB).layer;
+			return zA < zB;
+			});
 	}
 
 
@@ -566,7 +572,6 @@ namespace png {
 
 	void editorRenderingSystemType::drawSelectedEntityOutline(entityType entityID) {
 		if (componentFactory.entityIsValid(entityID) && componentFactory.entityIsActive(entityID)) {
-			//glLineWidth(2.f);
 			xformObj objData;
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(entityID);
 			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(entityID);
@@ -583,6 +588,8 @@ namespace png {
 				GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
 				//Draw debug lines
 				glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+				glDisable(GL_LINE_SMOOTH);
+				glLineWidth(5.0f);
 
 				glUseProgram(basicColored.id);  // Activate the shader program before rendering
 				glBindVertexArray(debugSquareMesh.vao);
