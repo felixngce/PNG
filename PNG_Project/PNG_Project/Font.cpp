@@ -61,17 +61,17 @@ namespace png {
 
     bool FontRenderer::LoadFont(const std::string& fontPath, int fontSize, int texture_slot) {
         // Initialize FreeType library
-        FT_Library ft;
-        if (FT_Init_FreeType(&ft)) {
+        FT_Library ftLibrary;
+        if (FT_Init_FreeType(&ftLibrary)) {
             std::cerr << "ERROR: Could not initialize FreeType Library" << std::endl;
             return false;
         }
 
         // Load the font face
         FT_Face face;
-        if (FT_New_Face(ft, fontPath.c_str(), 0, &face)) {
+        if (FT_New_Face(ftLibrary, fontPath.c_str(), 0, &face)) {
             std::cerr << "ERROR: Failed to load font: " << fontPath << std::endl;
-            FT_Done_FreeType(ft);
+            FT_Done_FreeType(ftLibrary);
             return false;
         }
 
@@ -114,18 +114,18 @@ namespace png {
             );
 
             // Check if we need to move to the next row
-            if (static_cast<unsigned int>(xOffset) + face->glyph->bitmap.width >= atlasWidth) {
+            if (static_cast<unsigned int>(xOffset) + static_cast<unsigned int>(face->glyph->bitmap.width) >= static_cast<unsigned int>(atlasWidth)) {
                 xOffset = 0;
                 yOffset += rowHeight;
                 rowHeight = 0;
             }
 
             // Update the row height
-            rowHeight = (rowHeight > face->glyph->bitmap.rows) ? rowHeight : face->glyph->bitmap.rows;
+            rowHeight = (rowHeight > static_cast<int>(face->glyph->bitmap.rows)) ? rowHeight : face->glyph->bitmap.rows;
 
             // Copy the glyph bitmap data into the texture atlas
-            for (int y = 0; y < face->glyph->bitmap.rows; ++y) {
-                for (int x = 0; x < face->glyph->bitmap.width; ++x) {
+            for (int y = 0; y < static_cast<int>(face->glyph->bitmap.rows); ++y) {
+                for (int x = 0; x < static_cast<int>(face->glyph->bitmap.width); ++x) {
                     atlasData[(yOffset + y) * atlasWidth + (xOffset + x)] = face->glyph->bitmap.buffer[y * face->glyph->bitmap.width + x];
                 }
             }
@@ -160,7 +160,7 @@ namespace png {
         glBindTextureUnit(texture_slot, textureAtlas);
         // Clean up
         FT_Done_Face(face);
-        FT_Done_FreeType(ft);
+        FT_Done_FreeType(ftLibrary);
 
         return true;
     }
@@ -185,6 +185,7 @@ namespace png {
     GLuint FontRenderer::DrawText(const std::string& word, int fontSize, const glm::vec4 color) {
         int width = 0;
         int height = 0;
+        (void) fontSize;
         (void)color;
 
         for (char c : word) {
