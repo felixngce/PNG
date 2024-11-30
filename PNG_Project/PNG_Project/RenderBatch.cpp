@@ -161,7 +161,8 @@ namespace png {
 		glEnableVertexArrayAttrib(s_Data.QuadVA, 3);
 		glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, sizeof(Vertex), (const void*)offsetof(Vertex, TexIndex));
 
-		uint32_t indices[MaxIndexCount];
+		auto indices = std::make_unique<uint32_t[]>(MaxIndexCount);
+		//uint32_t indices[MaxIndexCount];
 		uint32_t offset = 0;
 		for (int i = 0; i < MaxIndexCount; i += 6) {
 			indices[i + 0] = 0 + offset;
@@ -178,7 +179,7 @@ namespace png {
 
 		glCreateBuffers(1, &s_Data.QUadIB);
 		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, s_Data.QUadIB);
-		glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+		glBufferData(GL_ELEMENT_ARRAY_BUFFER, MaxIndexCount * sizeof(uint32_t), indices.get(), GL_STATIC_DRAW);
 
 		// draw 1x1 white texture quad
 		glCreateTextures(GL_TEXTURE_2D, 1, &s_Data.WhiteTexture);
@@ -234,7 +235,7 @@ namespace png {
 			Flush();
 			BeginBatch();
 		}
-		float textureIndex = tex_index;
+		float textureIndex = static_cast<float>(tex_index);
 		glm::vec2 halfSize = size / 2.0f;
 
 		// bottom left
@@ -277,7 +278,7 @@ namespace png {
 			Flush();
 			BeginBatch();
 		}
-		float textureIndex = tex_index;
+		float textureIndex = static_cast<float>(tex_index);
 		glm::vec2 halfSize = size / 2.0f;
 
 		// Bottom-left
@@ -315,8 +316,10 @@ namespace png {
 
 		float startX = startPosition.x;
 		float startY = startPosition.y;
+		(void)tex_index;
+		(void)color;
 
-		float scalingFactor = size.y/10;
+		//float scalingFactor = size.y/10;
 		for (char c : text) {
 			// Retrieve the character data for the current character
 			if (s_Data.IndexCount >= MaxIndexCount) {

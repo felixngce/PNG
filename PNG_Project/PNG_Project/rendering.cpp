@@ -1,9 +1,8 @@
 /*!************************************************************************
-\file   Rendering.cpp
-\author Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
-\co-author Gabriel Peh, 2301454, peh.j@digipen.edu
-
-\date 8 Nov 2024
+\file		Rendering.cpp
+\author		Felix Ng Chin Ee, 2301432, f.ng@digipen.edu
+\co-author  Gabriel Peh, 2301454, peh.j@digipen.edu
+\date		30/11/2024
 
 \brief
 	This file implements the rendering system for the game engine. It includes
@@ -220,22 +219,16 @@ namespace png {
 		//================ BATCH RENDERING ================//
 		RenderBatch::BeginBatch(); 
 
-		//Character letterA = FontRenderer::CharMapList[0]['G'];
-
-
+		std::string userInput(globalText);
+		RenderBatch::DrawString(userInput, glm::vec2(-0.99f, 0.9f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
 		RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.9f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
-		//RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.7f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 28);
-
-
-		//RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);
-		//RenderBatch::DrawQuad(glm::vec2(0.5f, 0.5f), glm::vec2(0.5f, 0.5f), glm::vec4(1.f, 0.f, 1.f, 1.f), 1.f);
 
 		RenderBatch::EndBatch();
-		RenderBatch::Flush();
+		RenderBatch::Flush(); 
 		//================ BATCH RENDERING ================//
 
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
-	}
+	}	
 	//=================================================== OBJECT PICKING BUFFER SETTINGS ===========================================================//
 	void editorRenderingSystemType::renderColorPicker() {
 		GLenum err;
@@ -987,13 +980,6 @@ namespace png {
 		glBindVertexArray(0);
 
 	}
-
-	
-
-	
-	
-
-
 
 	void renderingSystemType::spawn2500Entities() {
 		const size_t NO_ENTITY = 5001; // or any other value that represents "none"

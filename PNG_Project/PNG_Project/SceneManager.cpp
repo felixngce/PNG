@@ -1,5 +1,22 @@
-#include "SceneManager.h"
+/* Start Header
+*****************************************************************/
+/*!
+\file SceneManager.cpp
+\author Harriman Yuen, harriman.yuen, 2301447 (100%)
+\par	harriman.yuen@digipen.edu
 
+\date Nov 16, 2024
+\brief This contain the class definition of sceneManagerType
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
+// file header
+#include "SceneManager.h"
 #include "Events.h"
 
 namespace png {

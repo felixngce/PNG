@@ -65,7 +65,8 @@ namespace png {
 		Vertex* QuadBuffer = nullptr;
 		Vertex* QuadBufferPtr = nullptr;
 
-		std::array<uint32_t, MaxTextures> TextureSlots;
+
+		std::array<uint32_t, MaxTextures> TextureSlots = {};
 		uint32_t TextureSlotIndex = 1;
 
 	};
@@ -98,7 +99,7 @@ namespace png {
 							float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3);
 		static void DrawString(const std::string& text, const glm::vec2& startPosition, const glm::vec2& size, const glm::vec4& color, int tex_index);
 
-		static const Stats& GetStats();
-		static void ResetStats();
+		//static const Stats& GetStats();
+		//static void ResetStats();
 	};
 }

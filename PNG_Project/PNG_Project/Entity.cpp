@@ -227,13 +227,13 @@ namespace png {
 		}
 		else if (entityObject.HasMember("prefab") && entityObject["prefab"].IsObject()) {
 			item = entityObject["prefab"];
-			if (!item.HasMember("name") || !item["name"].IsString()) {
-				throw("dersilize Prefab name error");
-			}
-			else {
-				//std::string prefabName = item["name"].GetString();
-				//setPrefab(entityID, prefabName);
-			}
+			//if (!item.HasMember("name") || !item["name"].IsString()) {
+			//	throw("dersilize Prefab name error");
+			//}
+			//else {
+			//	//std::string prefabName = item["name"].GetString();
+			//	//setPrefab(entityID, prefabName);
+			//}
 		}
 		else {
 			throw("dserialize entity error");
