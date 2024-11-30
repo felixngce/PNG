@@ -68,6 +68,8 @@ namespace png {
 		ADD_INTERNAL_CALL(isKeyDown);
 		ADD_INTERNAL_CALL(isKeyReleased);
 		ADD_INTERNAL_CALL(isKeyPressed);
+
+		ADD_INTERNAL_CALL(getTextureSize);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -104,7 +106,6 @@ namespace png {
 			void getSceneMousePosition(Vector2DType* outPosition) {
 				double mouseX{}, mouseY{};
 				InputHandler::getScenePosition(mouseX, mouseY);
-				std::cout << mouseX << " " << mouseY << std::endl;
 				outPosition->x = mouseX;
 				outPosition->y = mouseY;
 			}
@@ -126,6 +127,13 @@ namespace png {
 			}
 
 			//Assets
+			void getTextureSize(entityType entityID, Vector2DType* texSize) {
+				std::string textureName = scriptConnectorType::getInstance().getData<textureComponentType>(entityID).textureName;
+				textureType texData = scriptConnectorType::getInstance().getAssetData<textureType>(textureName);
+				texSize->x = texData.width;
+				texSize->y = texData.height;
+			}
+
 
 			//Component
 			void positionComponentGetData(entityType entityID, positionComponentType* position) {

@@ -6,14 +6,49 @@
                 "id": 0
             },
             "Color Component": {
-                "r": 0.6682581901550293,
-                "g": 0.18589293956756592,
-                "b": 0.3189748227596283,
+                "r": 0.5665655136108398,
+                "g": 0.8430674076080322,
+                "b": 0.33860036730766296,
                 "a": 1.0
             },
             "Position Component": {
-                "x": -178.13018798828125,
-                "y": 106.13092041015625
+                "x": -544.9408569335938,
+                "y": -432.88751220703125
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            },
+            "Script Component": {
+                "Script Name": "png.testObject2",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.894957959651947,
+                "g": 0.5536975860595703,
+                "b": 0.0013904604129493237,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 323.450439453125,
+                "y": 246.98529052734375
             },
             "Transform Matrix": {
                 "Scale": {

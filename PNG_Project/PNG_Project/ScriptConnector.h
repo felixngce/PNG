@@ -52,7 +52,19 @@ namespace png {
 		const T& getData(entityType entityID) {
 			return componentFactory->getComponentData<T>(entityID);
 		}
-
+		/*
+		\brief
+			Get the asset data of the given assetName
+			template type is the asset Type
+		\param assetName
+			Asset Name used as key to get the data
+		return
+			const reference of the data
+		*/
+		template<typename T>
+		const T& getAssetData(const std::string& assetName) {
+			return assetsManager->getAsset<T>(assetName);
+		}
 		/*
 		\brief
 			SEt the data of the selected entity of the type
@@ -118,6 +130,9 @@ namespace png {
 			bool isKeyDown(int button);
 			bool isKeyReleased(int button);
 			bool isKeyPressed(int button);
+
+			//Assets
+			void getTextureSize(entityType entityID, Vector2DType* sizePtr);
 
 			//Component
 			void positionComponenSetData(entityType entityID, positionComponentType* position);
