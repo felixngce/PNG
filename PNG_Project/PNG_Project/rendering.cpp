@@ -221,16 +221,9 @@ namespace png {
 		//================ BATCH RENDERING ================//
 		RenderBatch::BeginBatch(); 
 
-		//Character letterA = FontRenderer::CharMapList[0]['G'];
-
-		// test
-	
+		std::string userInput(globalText);
+		RenderBatch::DrawString(userInput, glm::vec2(-0.99f, 0.9f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
 		RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.9f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
-		//RenderBatch::DrawString("LIBRA GAME", glm::vec2(-0.99f, 0.7f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 28);
-
-
-		//RenderBatch::DrawQuad(glm::vec2(0.f, 0.f), glm::vec2(0.5f, 0.5f), glm::vec4(0.f, 1.f, 1.f, 1.f), 0.f);
-		//RenderBatch::DrawQuad(glm::vec2(0.5f, 0.5f), glm::vec2(0.5f, 0.5f), glm::vec4(1.f, 0.f, 1.f, 1.f), 1.f);
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
