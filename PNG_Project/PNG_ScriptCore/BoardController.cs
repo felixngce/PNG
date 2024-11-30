@@ -13,8 +13,8 @@ namespace png
 
         void onCreate()
         {
-            getReferencedEntities(ref entities);
-            entities = new entityType[1];
+            //getReferencedEntities(ref entities);
+            //entities = new entityType[1];
         }
 
         void onUpdate(double dt)

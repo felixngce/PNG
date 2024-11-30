@@ -8,6 +8,14 @@ namespace png
 {
     public class none : entityType
     {
-        // does nothing
+        void onCreate()
+        {
+
+        }
+
+        void onUpdate(double dt)
+        {
+
+        }
     }
 }
