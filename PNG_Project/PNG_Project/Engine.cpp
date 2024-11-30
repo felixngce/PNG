@@ -142,7 +142,7 @@ namespace png {
 
 		gui::init(window->ptr_window);
 		GLHelper::windowStatus = window->ptr_window;
-		GLHelper::toggleFullscreen(window->ptr_window);
+		//GLHelper::toggleFullscreen(window->ptr_window);
 		
 		//glfwSetWindowFocusCallback(window->ptr_window, inputLogicSystemType::windowFocusCallback);
 
@@ -274,7 +274,7 @@ namespace png {
 			strncpy_s(buf, sizeof(buf), s1.getCurrSceneName().c_str(), _TRUNCATE); // Safely copy and truncate if necessary
 		}
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
-		ImGui::InputTextWithHint("Text", "Add text here", text, 256);
+		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
 		static bool add = false;
 		add = ImGui::Button("Add Text");
 		gui::end();

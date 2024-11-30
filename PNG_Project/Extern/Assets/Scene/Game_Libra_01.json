@@ -1,0 +1,41 @@
+{
+    "entities list": [
+      {
+        "entity": {
+          "signature": "00000000000000000000000111101110",
+          "id": 0
+        },
+        "Color Component": {
+          "r": 0.6819276213645935,
+          "g": 0.4038405418395996,
+          "b": 0.34485870599746704,
+          "a": 1.0
+        },
+        "Position Component": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0
+        },
+        "Transform Matrix": {
+          "Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "Rotation": 0.0
+        },
+        "Texture Component": {
+          "texture Name": "Game_BG"
+        },
+        "SpriteSheet Component": {
+          "Rows": 1,
+          "Columns": 1,
+          "animationSpeed": 5.0
+        },
+        "Box Collider Component": {
+          "isGrid": false,
+          "Width": 1920.0,
+          "Height": 1080.0
+        }
+      }
+    ]
+}
