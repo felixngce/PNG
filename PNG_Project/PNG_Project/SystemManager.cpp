@@ -18,7 +18,7 @@ namespace png {
 			inputLogicSystem = std::make_unique<editorInputLogicSystemType>(factoryRf);
 			
 			
-			<< "Editor Mode" << std::endl;
+			std::cout << "Editor Mode" << std::endl;
 		#else
 			renderingSystem = std::make_unique<renderingSystemType>(factoryRf, assetsManagerRf);
 			inputLogicSystem = std::make_unique<inputLogicSystemType>(factoryRf);

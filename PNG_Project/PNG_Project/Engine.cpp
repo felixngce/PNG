@@ -30,6 +30,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <limits>
 #include <chrono>
 #include <algorithm>
+#include <iostream>
 
 
 #include "fmod.hpp"

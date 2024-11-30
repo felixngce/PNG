@@ -28,7 +28,7 @@
 
 #include "Matrix3x3.h"
 #include "Window.h"
-//#include "Shader.h"
+#include "Debug.h"
 
 #include <crtdbg.h> // Required for _CrtSetDbgFlag and related functions
 
