@@ -1,4 +1,29 @@
 #pragma once
+
+/* Start Header
+*****************************************************************/
+/*!
+\file	Logic.h
+\author		Harriman Yuen, 2301447, harriman.yuen
+			Yu XiaoTing, 2301512, xiaoting.yu
+			Sherrayne Chloe Tay, 2301525, tay.h
+			Gabriel Peh, 2301454, peh.j
+			Felix Ng Chin Ee, 2301432, f.ng
+			Soo En Serene, 2301500, s.enserene
+\par		harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu,
+			tay.h@digipen.edu,
+			peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
+\date		Nov 30, 2024
+\
+\brief	This file declares logic system to update object
+		with the script
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
 #include "System.h"
 #include "Factory.h"
 #include "ScriptConnector.h"
@@ -66,6 +91,5 @@ namespace png {
 	private:
 		factoryType& componentFactory;
 	};
-
 
 }

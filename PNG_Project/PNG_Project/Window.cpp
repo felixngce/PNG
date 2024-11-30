@@ -99,21 +99,6 @@ namespace png {
 
 	}
 
-	// testing window minimize function
-
-	//void WindowFocusCallback(GLFWwindow* window, int focused) {
-	//	std::cout << "is window minimize function even called" << std::endl;
-	//	if (!focused) {
-	//		// minimize window
-	//		glfwIconifyWindow(window);
-	//	}
-	//}
-
-	/*void MinimizeWindow(GLFWwindow* window) {
-		glfwIconifyWindow(window);
-		std::cout << "Window minimized!" << std::endl;
-	}*/
-
 	void GLHelper::cleanup() {
 		// Part 1
 		glfwTerminate();
@@ -124,6 +109,4 @@ namespace png {
 		return ptr_window;
 	}
 
-
 }
-

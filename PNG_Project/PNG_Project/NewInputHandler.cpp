@@ -1,11 +1,11 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file NewInputHandler.cpp
+\file   NewInputHandler.cpp
 \author Sherrayne Chole Tay, 2301525, tay.h@digipen.edu
-        
-\date 8 Nov 2024
-\brief This file contains the declaration of the InputHandler class, which
+\date   8 Nov 2024
+
+\brief  This file contains the declaration of the InputHandler class, which
 manages all input events such as keyboard, mouse buttons, scroll, and mouse
 movement within a GLFW window.
 

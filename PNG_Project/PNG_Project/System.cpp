@@ -16,6 +16,8 @@ The code also handles signatures for systems to manage the components they opera
 in the context of an entity-component-system (ECS) architecture.
 
 **************************************************************************/
+
+// file headers
 #include "Component.h"
 #include "Entity.h"
 #include "System.h"
