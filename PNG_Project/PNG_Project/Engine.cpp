@@ -800,6 +800,7 @@ namespace png {
 			rot[0] = xformData.rotation;
 			pos[0] = posData.pos.x;
 			pos[1] = posData.pos.y;
+			zComp = posData.layer;
 			color[0] = colorData.r;
 			color[1] = colorData.g;
 			color[2] = colorData.b;
@@ -885,7 +886,7 @@ namespace png {
 		if (ImGui::InputFloat("##posY", &pos[1], 10.0f, 10.0f, "%.2f")) {
 			posChanged = true;
 		}
-		if (ImGui::InputFloat("##posZ", &pos[1], 1.0f, 1.0f, "%1.f")) {
+		if (ImGui::InputFloat("##posZ", &zComp, 1.0f, 1.0f, "%1.f")) {
 			zChanged = true;
 		}
 
@@ -893,11 +894,14 @@ namespace png {
 			positionComponentType posData;
 			posData.pos.x = pos[0];
 			posData.pos.y = pos[1];
+			posData.layer = zComp;
 			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 		}
 
 		if (zChanged && selectedEntity != -1) {
 			positionComponentType posData;
+			posData.pos.x = pos[0];
+			posData.pos.y = pos[1];
 			posData.layer = zComp;
 			componentFactory.setComponent<positionComponentType>(selectedEntity, posData);
 		}
