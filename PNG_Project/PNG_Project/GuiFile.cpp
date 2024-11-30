@@ -26,6 +26,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "File.h"
 #include <filesystem>
 #include <rapidjson/document.h>
+#include <vector>
 
 #include "CurrentContext.h"
 #include "Debug.h"
@@ -61,7 +62,6 @@ void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should 
     /*************/
 
 }
-#include <vector>
 void gui::run() {
 
 
@@ -121,9 +121,9 @@ void gui::begin(const char * windowName){ // Define the start of a window with w
     To create a new window and output text
     */
     //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
-    //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove);
+    ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove);
     //Uncomment to move windows
-    ImGui::Begin(windowName, 0);
+    //ImGui::Begin(windowName, 0);
 
 }
 /*

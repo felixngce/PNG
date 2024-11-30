@@ -119,6 +119,7 @@ void onKeyPress(const InputEvents::Event& event) {
         case GLFW_KEY_LEFT_CONTROL: keyChar = "Left Ctrl"; break;
         case GLFW_KEY_RIGHT_CONTROL: keyChar = "Right Ctrl"; break;
         case GLFW_KEY_SPACE: keyChar = "Space"; break;
+        case GLFW_KEY_F11: keyChar = "F11"; break;
 		case GLFW_KEY_DELETE: keyChar = "Delete"; break;
             // Add more special keys as needed
         default: keyChar = "Special Key"; break;

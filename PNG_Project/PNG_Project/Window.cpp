@@ -175,7 +175,7 @@ namespace png {
 		const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
 
 
-		if (keyEvent.key == GLFW_KEY_SPACE && keyEvent.action == InputEvents::Action::PRESS) {
+		if (keyEvent.key == GLFW_KEY_F11 && keyEvent.action == InputEvents::Action::PRESS) {
 			toggleFullscreen(windowStatus); // Toggle between fullscreen and windowed mode
 		}
 
