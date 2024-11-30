@@ -93,7 +93,7 @@ namespace png {
 		//VectorTests += vector3d.vector3dTestCases();
 		#ifdef ENABLE_EDITOR
 				engineMode = kStop;
-				std::cout << "Editor Mode" << std::endl;
+				//std::cout << "Editor Mode" << std::endl;
 		#else
 				engineMode = kPlay;
 				//std::cout << "Game Runtime Mode" << std::endl;
