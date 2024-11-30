@@ -28,8 +28,9 @@ prior written consent of DigiPen Institute of Technology is prohibited
 									entityHasMonoComponent[managedType] = [](entityType entityID) {return scriptConnectorType::getInstance().hasComponent<componentName>(entityID);}\
 
 namespace png {
-	void png::scriptConnectorType::init(factoryType& factoryRf) {
+	void png::scriptConnectorType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf) {
 		componentFactory = &factoryRf;
+		assetsManager = &assetsManagerRf;
 		addFunction();
 		addComponents();
 	}
@@ -100,10 +101,12 @@ namespace png {
 			}
 
 			//Input
-			Vector2DType getSceneMousePosition() {
+			void getSceneMousePosition(Vector2DType* outPosition) {
 				double mouseX{}, mouseY{};
 				InputHandler::getScenePosition(mouseX, mouseY);
-				return Vector2DType{ (float)mouseX, (float)mouseY };
+				std::cout << mouseX << " " << mouseY << std::endl;
+				outPosition->x = mouseX;
+				outPosition->y = mouseY;
 			}
 			
 			bool isMousePressed(int button) {
@@ -121,6 +124,8 @@ namespace png {
 			bool isKeyPressed(int button) {
 				return InputEvents::KeyEvent::isKeyPressed(button);
 			}
+
+			//Assets
 
 			//Component
 			void positionComponentGetData(entityType entityID, positionComponentType* position) {

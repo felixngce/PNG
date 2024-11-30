@@ -21,6 +21,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <functional>
 
 #include "Factory.h"
+#include "Assets.h"
 
 namespace png {
 	/*
@@ -36,7 +37,7 @@ namespace png {
 		\param factoryRf
 			reference to the component Factory
 		*/
-		void init(factoryType& factoryRf);
+		void init(factoryType& factoryRf, assetsManagerType& assetsManagerRf);
 
 		/*
 		\brief
@@ -97,9 +98,10 @@ namespace png {
 		void addComponents();
 	private:
 		factoryType* componentFactory;
+		assetsManagerType* assetsManager;
 		std::unordered_map<MonoType*, std::function<bool(entityType)>> entityHasMonoComponent;
 	private:
-		scriptConnectorType() : componentFactory{}, entityHasMonoComponent{} {};
+		scriptConnectorType() : componentFactory{}, assetsManager{}, entityHasMonoComponent {} {};
 	};
 
 	namespace scriptFunction {
@@ -110,7 +112,7 @@ namespace png {
 			std::size_t getReferencedEntitySize(entityType entityID);
 
 			//Input
-			Vector2DType getSceneMousePosition();
+			void getSceneMousePosition(Vector2DType* posPtr);
 			bool isMousePressed(int button);
 			bool isMouseReleased(int button);
 			bool isKeyDown(int button);
