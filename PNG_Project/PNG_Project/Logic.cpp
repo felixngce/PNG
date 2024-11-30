@@ -1,3 +1,19 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file Logic.cpp
+\author Yuen Harriman, Harriman.yuen@digipen.edu, 2301447 (100%)
+\par Harriman.yuen@digipen.edu
+\date Nov 29, 2024
+\brief This contains implementations of Logic System and its related funcgtion
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
 #include "Logic.h"
 #include "ScriptEngine.h"
 //#include "FPSControl.h"

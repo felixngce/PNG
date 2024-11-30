@@ -1,7 +1,7 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file SceneManager.cpp
+\file SceneManager.h
 \author Harriman Yuen, harriman.yuen, 2301447 (100%)
 \par harriman.yuen@digipen.edu
 

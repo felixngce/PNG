@@ -10,16 +10,6 @@
 	the serialization of various component types such as position, transformation,
 	color, and velocity into JSON format and deserializes them back into component
 	structures. The serialization helps in saving and loading entity component data.
-
-\The functions consist of:
-	- serializeComponentData(const positionComponentType&, rapidjson::Document&, rapidjson::MemoryPoolAllocator&): Serializes position component data to JSON.
-	- deserializeComponentData(positionComponentType&, rapidjson::Document&): Deserializes position component data from JSON.
-	- serializeComponentData(const xformComponentType&, rapidjson::Document&, rapidjson::MemoryPoolAllocator&): Serializes transformation component data to JSON.
-	- deserializeComponentData(xformComponentType&, rapidjson::Document&): Deserializes transformation component data from JSON.
-	- serializeComponentData(const colorComponentType&, rapidjson::Document&, rapidjson::MemoryPoolAllocator&): Serializes color component data to JSON.
-	- deserializeComponentData(colorComponentType&, rapidjson::Document&): Deserializes color component data from JSON.
-	- serializeComponentData(const velocityComponentType&, rapidjson::Document&, rapidjson::MemoryPoolAllocator&): Serializes velocity component data to JSON.
-	- deserializeComponentData(velocityComponentType&, rapidjson::Document&): Deserializes velocity component data from JSON.
 ************************************************************************/
 #pragma once
 

@@ -103,7 +103,15 @@ namespace png {
 			return componentFactory->hasComponent<T>(entityID);
 		}
 	private:
+		/*
+		\brief
+			Helper function that connect the internal call function into c#
+		*/
 		void addFunction();
+		/*
+		\brief
+			Helper function that get the component Type from the c# environment and added into the map of c#, c++ component map
+		*/
 		void addComponents();
 	private:
 		factoryType* componentFactory;
@@ -113,7 +121,8 @@ namespace png {
 	};
 
 	/*/
-		Interncall Section: Internal Call Function is directly matching the internal call function in c# so that mono can connect both function and c# able to call c++ function
+		Interncall Section: Internal Call Function is directly matching the internal call function in c# so that mono can 
+		connect both function and c# able to call c++ function
 	*/
 	namespace scriptFunction {
 		namespace internalCall {
