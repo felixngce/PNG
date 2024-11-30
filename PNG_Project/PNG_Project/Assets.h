@@ -44,9 +44,10 @@ namespace png {
 			SFX
 		};
 		std::string audioFileName{};
-		FMOD::Sound* sound;
-		soundType type;
+		FMOD::Sound* sound{};
+		soundType type = SFX;
 		float volume{};
+
 	};
 	struct shaderType {
 		GLuint id;
@@ -252,7 +253,7 @@ namespace png {
 				throw("Failed dynamic_cast for asset type");
 			}
 			else {
-				return typedAsset->getAssetCount();
+				return static_cast<int>(typedAsset->getAssetCount());
 			}
 		}
 		FMOD::System* getFMODSystem() const {

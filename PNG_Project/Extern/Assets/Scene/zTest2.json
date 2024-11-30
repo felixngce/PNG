@@ -1,0 +1,100 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.7477530241012573,
+                "g": 0.5330957174301147,
+                "b": 0.09633176773786545,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 842.302001953125,
+                "y": -336.06591796875,
+                "z": null
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.1988113969564438,
+                "g": 0.5234439969062805,
+                "b": 0.2897282838821411,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 84.35107421875,
+                "y": -404.2611999511719,
+                "z": null
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000011101110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 0.6734951138496399,
+                "g": 0.8570401072502136,
+                "b": 0.6292513608932495,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 378.1236572265625,
+                "y": -346.72393798828125,
+                "z": null
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        }
+    ]
+}

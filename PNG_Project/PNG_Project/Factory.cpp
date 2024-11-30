@@ -33,8 +33,10 @@ namespace png {
 		createComponent<componentDataType<velocityComponentType>>(componentIDType::kVelocity);
 		createComponent<componentDataType<xformMatrixComponentType>>(componentIDType::kXFormMatrix);
 		createComponent<componentDataType<textureComponentType>>(componentIDType::kTexture);
+		createComponent<componentDataType<spriteSheetComponentType>>(componentIDType::kSpriteSheet);
 		createComponent<componentDataType<boxCollider2DComponentType>>(componentIDType::kBoxCollider2D);
 		createComponent<componentDataType<scriptComponentType>>(componentIDType::kScript);
+
 
 		//loadPrefab();
 
@@ -326,6 +328,8 @@ namespace png {
 		colorComponentType color{ r, g, b, 1.0f };
 		setComponent<colorComponentType>(sqrEntityId, color);
 
+
+
 		//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
 		//setComponent<velocityComponentType>(sqrEntityId, velocity);
 
@@ -349,6 +353,13 @@ namespace png {
 		textureComponentType texture{};
 		texture.textureName = "Tile_Cracked_Star_Fill";
 		setComponent<textureComponentType>(sqrEntityId, texture);
+
+		spriteSheetComponentType spriteSheet{};
+		spriteSheet.rows = 1;
+		spriteSheet.columns = 1;
+		spriteSheet.animationSpeed = 5.0f;
+		setComponent<spriteSheetComponentType>(sqrEntityId, spriteSheet);
+
 
 		boxCollider2DComponentType boxCollider{};
 		setComponent<boxCollider2DComponentType>(sqrEntityId, boxCollider);

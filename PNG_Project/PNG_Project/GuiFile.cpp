@@ -1,11 +1,11 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file   GuiFile.cpp
+\file GuiFile.cpp
 \author Soo En Serene, s.enserene, 2301500
-\par    s.enserene@digipen.edu
-\date   Sept 21, 2024
-\brief  This contains implementations of functions utilising ImGui 
+\par s.enserene@digipen.edu
+\date Sept 21, 2024
+\brief This contains implementations of functions utilising ImGui 
 for Init, Render and such. More functions are to be implemented 
 as more ImGui functions are being used.
 
@@ -26,7 +26,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "File.h"
 #include <filesystem>
 #include <rapidjson/document.h>
-#include <vector>
 
 #include "CurrentContext.h"
 #include "Debug.h"
@@ -62,6 +61,7 @@ void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should 
     /*************/
 
 }
+#include <vector>
 void gui::run() {
 
 
@@ -121,9 +121,9 @@ void gui::begin(const char * windowName){ // Define the start of a window with w
     To create a new window and output text
     */
     //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
-    ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove);
+    //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove);
     //Uncomment to move windows
-    //ImGui::Begin(windowName, 0);
+    ImGui::Begin(windowName, 0);
 
 }
 /*
@@ -133,6 +133,7 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
     /* ImGui code here -
     To create a new window and output text
     */
+    (void)eventManagerRf;
     ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
     //ImGui::Begin("Assets Explorer", 0);
    
@@ -166,7 +167,7 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
                     pngDebug::output("All Objects Deleted");
                     entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
                     png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
-                    relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    //relativePathString.substr(relativePathString.find_last_of("\\") + 1);
                     factoryRf.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
                     std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
                     size_t dotPosition = fileName.find_last_of('.');
@@ -181,7 +182,9 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
 
                 }
                 if (s == "Prefab") {
-                    factoryRf.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1, relativePathString.find_last_of(".") - (relativePathString.find_last_of("\\") + 1)));
+                    //relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    factoryRf.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
                 }
             }
         }

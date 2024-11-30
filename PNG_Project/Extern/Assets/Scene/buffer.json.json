@@ -1,0 +1,160 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.6990522146224976,
+                "g": 0.5769439935684204,
+                "b": 0.6296989321708679,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -237.703857421875,
+                "y": 113.88679504394531,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Aries_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.00846925750374794,
+                "g": 0.017243443056941032,
+                "b": 0.5924983620643616,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -805.3086547851563,
+                "y": -517.3052368164063,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000001111101110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 0.07521962374448776,
+                "g": 0.8042134642601013,
+                "b": 0.7838859558105469,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 313.661376953125,
+                "y": 71.05778503417969,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            },
+            "Script Component": {
+                "Script Name": "png.testObject2",
+                "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000001111101110",
+                "id": 3
+            },
+            "Color Component": {
+                "r": 0.850459635257721,
+                "g": 0.6223205924034119,
+                "b": 0.14777611196041107,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 501.00341796875,
+                "y": 185.86302185058594,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Libra_Logo"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": -107374176.0,
+                "Height": -107374176.0
+            },
+            "Script Component": {
+                "Script Name": "png.testObject2",
+                "Referenced Entities": []
+            }
+        }
+    ]
+}

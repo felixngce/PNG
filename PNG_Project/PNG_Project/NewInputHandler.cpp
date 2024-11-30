@@ -1,11 +1,11 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file   NewInputHandler.cpp
+\file NewInputHandler.cpp
 \author Sherrayne Chole Tay, 2301525, tay.h@digipen.edu
-\date   8 Nov 2024
-
-\brief  This file contains the declaration of the InputHandler class, which
+        
+\date 8 Nov 2024
+\brief This file contains the declaration of the InputHandler class, which
 manages all input events such as keyboard, mouse buttons, scroll, and mouse
 movement within a GLFW window.
 
@@ -27,7 +27,6 @@ prior written consent of [Your Organization or Institute] is prohibited.
 #include <typeindex>             // Include for type indexing
 #include <iostream>              // Include for console output
 #include "engine.h"              // Include main engine header for core functionalities
-#include "Window.h"              // Include for window
 
 // Static member initialization for InputEvents dispatcher
 InputEvents::Dispatcher InputHandler::dispatcher;
@@ -53,7 +52,6 @@ double InputHandler::mouseDragReleasePosy{ 0 };
 ImVec2 InputHandler::mouseDragOffset{ 0,0 };
 ImVec2 InputHandler::mouseScreenPos{ 0,0 };
 ImVec2 InputHandler::mousePrevPos{ 0,0 };
-//bool InputEvents::KeyEvent::isLastKeyPressed = false;
 
 
 /**
@@ -120,19 +118,11 @@ void onKeyPress(const InputEvents::Event& event) {
         case GLFW_KEY_LEFT_CONTROL: keyChar = "Left Ctrl"; break;
         case GLFW_KEY_RIGHT_CONTROL: keyChar = "Right Ctrl"; break;
         case GLFW_KEY_SPACE: keyChar = "Space"; break;
-        case GLFW_KEY_F11: keyChar = "F11"; break;
 		case GLFW_KEY_DELETE: keyChar = "Delete"; break;
             // Add more special keys as needed
         default: keyChar = "Special Key"; break;
         }
     }
-    bool isPressed = InputEvents::KeyEvent::isKeyPressed(keyEvent.key);
-    bool isReleased = InputEvents::KeyEvent::isKeyReleased(keyEvent.key);
-    bool isRepeated = InputEvents::KeyEvent::isKeyRepeated(keyEvent.key);
-
- /*   std::cout << keyChar << " key is pressed: " << isPressed << '\n'
-              << keyChar << " key is repeated: "<< isRepeated << '\n'
-              << keyChar << " key is released: " << isReleased << '\n';*/
 
     // Format the key output string
     keyOutput = "Key Event - Key: " + keyChar
@@ -192,11 +182,6 @@ void onMouseButtonPress(const InputEvents::Event& event) {
     default: mouseButtonName = "Unknown Button"; break;
     }
 
-   bool isPressed = InputEvents::MouseButtonEvent::isMouseButtonPressed(mouseEvent.button);
-   bool isReleased = InputEvents::MouseButtonEvent::isMouseButtonReleased(mouseEvent.button);
-
-    std::cout << mouseButtonName << " key is pressed: " << isPressed << '\n' 
-              << mouseButtonName << " key is released: " << isReleased<< '\n';
     // Format the mouse output string
     mouseOutput = "Mouse Button Event - Button: " + mouseButtonName
         + ", Action: "
@@ -214,11 +199,10 @@ bool InputEvents::MouseButtonEvent::isMouseButtonPressed(int button) {
 }
 
 bool InputEvents::MouseButtonEvent::isMouseButtonReleased(int button) {
-     // Get the state of the specified mouse button
-     int state = glfwGetMouseButton(glfwGetCurrentContext(), button);
-     return state == GLFW_RELEASE;
+    // Get the state of the specified mouse button
+    int state = glfwGetMouseButton(glfwGetCurrentContext(), button);
+    return state == GLFW_RELEASE;
 }
-
 
 // Scroll callback function for mouse wheel scroll events
 void InputHandler::scrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
@@ -272,12 +256,11 @@ void InputHandler::getScenePosition(double& x, double& y) {
 }
 
 bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
-
     (void)screenPos;
     // Get the current mouse position
     double mousePosx{ 0 };
     double mousePosy{ 0 };
-	InputHandler::mousePrevPos = ImVec2(m_sceneX,m_sceneY);
+	InputHandler::mousePrevPos = ImVec2(static_cast<float>(m_sceneX),static_cast<float>(m_sceneY));
 	//std::cout << "Mouse prev position: " << InputHandler::mousePrevPos.x << " " << InputHandler::mousePrevPos.y << std::endl;
     InputHandler::getMousePosition(mousePosx, mousePosy);
 	//std::cout << "Mouse Position X: " << mousePosx << ", Mouse Position Y: " << mousePosy << "\n";
@@ -302,7 +285,8 @@ bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
 
 // Listener function for MouseMoveEvent for custom behavior
 void onMouseMove(const InputEvents::Event& event) {
-    const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
+    //const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
+    (void)event;
     /*pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
 
         std::string mousePositionOutput;
@@ -482,3 +466,8 @@ void audioKeyPress(const InputEvents::Event& event) {
     }
 
 }
+
+
+
+
+

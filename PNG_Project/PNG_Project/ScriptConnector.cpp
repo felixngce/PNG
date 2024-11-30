@@ -28,8 +28,9 @@ prior written consent of DigiPen Institute of Technology is prohibited
 									entityHasMonoComponent[managedType] = [](entityType entityID) {return scriptConnectorType::getInstance().hasComponent<componentName>(entityID);}\
 
 namespace png {
-	void png::scriptConnectorType::init(factoryType& factoryRf) {
+	void png::scriptConnectorType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf) {
 		componentFactory = &factoryRf;
+		assetsManager = &assetsManagerRf;
 		addFunction();
 		addComponents();
 	}
@@ -72,6 +73,8 @@ namespace png {
 		ADD_INTERNAL_CALL(isKeyDown);
 		ADD_INTERNAL_CALL(isKeyReleased);
 		ADD_INTERNAL_CALL(isKeyPressed);
+
+		ADD_INTERNAL_CALL(getTextureSize);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -108,10 +111,11 @@ namespace png {
 			}
 
 			//Input
-			Vector2DType getSceneMousePosition() {
+			void getSceneMousePosition(Vector2DType* outPosition) {
 				double mouseX{}, mouseY{};
 				InputHandler::getScenePosition(mouseX, mouseY);
-				return Vector2DType{ (float)mouseX, (float)mouseY };
+				outPosition->x = static_cast<float>(mouseX);
+				outPosition->y = static_cast<float>(mouseY);
 			}
 			
 			bool isMousePressed(int button) {
@@ -129,6 +133,15 @@ namespace png {
 			bool isKeyPressed(int button) {
 				return InputEvents::KeyEvent::isKeyPressed(button);
 			}
+
+			//Assets
+			void getTextureSize(entityType entityID, Vector2DType* texSize) {
+				std::string textureName = scriptConnectorType::getInstance().getData<textureComponentType>(entityID).textureName;
+				textureType texData = scriptConnectorType::getInstance().getAssetData<textureType>(textureName);
+				texSize->x = static_cast<float>(texData.width);
+				texSize->y = static_cast<float>(texData.height);
+			}
+
 
 			//Component
 			void positionComponentGetData(entityType entityID, positionComponentType* position) {
