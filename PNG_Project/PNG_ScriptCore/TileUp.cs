@@ -21,6 +21,13 @@ namespace png
             //{
             //    tilePos.pos = internalCall.getSceneMousePosition();
             //}
+            vector2DType mousePos;
+
+            internalCall.getSceneMousePosition(out mousePos);
+            if (inputType.isMousePressed(0))
+            {
+                tilePos.pos = mousePos;
+            }
         }
 
         bool isMouseOnTile(vector2DType mousePos, vector2DType tilePos, float gridWidth, float gridHeight)

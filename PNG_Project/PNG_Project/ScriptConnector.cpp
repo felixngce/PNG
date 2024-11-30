@@ -21,6 +21,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Component.h"
 #include "ScriptEngine.h"
 #include "NewInputHandler.h"
+#include "Engine.h"
 
 #define ADD_INTERNAL_CALL(functionName) mono_add_internal_call("png.internalCall::" #functionName, scriptFunction::internalCall::functionName)
 #define ADD_COMPONENT(componentName) componentFullName = "png."#componentName;\
@@ -114,8 +115,12 @@ namespace png {
 			void getSceneMousePosition(Vector2DType* outPosition) {
 				double mouseX{}, mouseY{};
 				InputHandler::getScenePosition(mouseX, mouseY);
-				outPosition->x = static_cast<float>(mouseX);
-				outPosition->y = static_cast<float>(mouseY);
+				
+				float fMouseX = static_cast<float>(mouseX);
+				float fMouseY = static_cast<float>(mouseY);
+				engineType::screenToWorldCoords(fMouseX, fMouseY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
+				outPosition->x = fMouseX - GLHelper::width / 2;
+				outPosition->y = -fMouseY + GLHelper::height / 2;
 			}
 			
 			bool isMousePressed(int button) {

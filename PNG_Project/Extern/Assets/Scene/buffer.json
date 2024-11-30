@@ -6,14 +6,14 @@
                 "id": 0
             },
             "Color Component": {
-                "r": 0.8840553760528564,
-                "g": 0.06134696677327156,
-                "b": 0.6494722962379456,
+                "r": 0.6177017092704773,
+                "g": 0.20909428596496582,
+                "b": 0.5491079688072205,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 320.014404296875,
-                "y": 441.55517578125,
+                "x": 9.949951171875,
+                "y": 4.615906715393066,
                 "z": 0
             },
             "Transform Matrix": {
@@ -37,7 +37,7 @@
                 "Height": -107374176.0
             },
             "Script Component": {
-                "Script Name": "png.testObject2",
+                "Script Name": "png.tileUp",
                 "Referenced Entities": []
             }
         }

@@ -66,6 +66,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestObject.cs" />
     <Compile Include="TestObject2.cs" />
+    <Compile Include="Tile.cs" />
     <Compile Include="TileUp.cs" />
     <Compile Include="Vector2D.cs" />
   </ItemGroup>
