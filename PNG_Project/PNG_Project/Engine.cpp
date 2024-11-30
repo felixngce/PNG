@@ -1012,60 +1012,69 @@ namespace png {
 			}
 		}
 
-		//if (selectedEntity != -1) {
-		//	// Retrieve the currently assigned texture component for the selected entity
-		//	if (componentFactory.hasComponent<textureComponentType>(selectedEntity)) {
-		//		auto& texComponent = componentFactory.getComponentData<textureComponentType>(selectedEntity);
+		// Recalculate texItemIndex and selectedTex based on the current selectedEntity
+		if (selectedEntity != -1) {
+			if (componentFactory.hasComponent<textureComponentType>(selectedEntity)) {
+				auto& texComponent = componentFactory.getComponentData<textureComponentType>(selectedEntity);
 
-		//		// Find the index of the currently assigned texture in texMap
-		//		int index = 0;
-		//		for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
-		//			if (it->first == texComponent.textureName) {
-		//				texItemIndex = index;   // Update the selected index
-		//				selectedTex = index;   // Update the selected texture index
-		//				break;
-		//			}
-		//		}
-		//	}
-		//	else {
-		//		// No texture assigned to this entity
-		//		texItemIndex = -1;
-		//		selectedTex = -1;
-		//	}
-		//}
-		
-		//Select went off
-		if (ImGui::BeginCombo("Material", ( (texItemIndex >= 0) && (assetsManager.getAssetCount<textureType>() > 0 ) && selectedTex <= texCount ? (texKeys[selectedTex]).c_str() : "Select Texture"))) {
-			//if (ImGui::Selectable("", true)) {
-			//	currItemIndex = -2;
-			//	selectedEntity = -1;
-			//	ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-			//}
-			//else {
-			//for (int i = 0; i < entitiesArr.size(); i++) {
-			//for (std::size_t i{}; i < assetsManager.getAssetCount<textureType>(); ++i) {
-			for (std::unordered_map<std::string, textureType>::iterator i = texMap.begin(); i != texMap.end(); ++i) {
-				bool isSelected = (texItemIndex == texCount);
-				if (ImGui::Selectable((i->first).c_str(), isSelected)) {
-					texItemIndex = texCount;  // Update the selected item	
-					selectedTex = texCount;  // Save the selected item
+				// Find the index of the currently assigned texture in texMap
+				int index = 0;
+				bool found = false;
+				for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
+					if (it->first == texComponent.textureName) {
+						texItemIndex = index;   // Update the selected index
+						selectedTex = index;    // Update the selected texture index
+						found = true;
+						break;
+					}
+				}
+				if (!found) {
+					// Texture not found in texMap
+					texItemIndex = -1;
+					selectedTex = -1;
+				}
+			}
+			else {
+				// No texture assigned to this entity
+				texItemIndex = -1;
+				selectedTex = -1;
+			}
+		}
+		else {
+			// No entity selected
+			texItemIndex = -1;
+			selectedTex = -1;
+		}
+
+		// Prepare the texture name to display
+		std::string currentTextureName = "Select Texture";
+		if (texItemIndex >= 0 && static_cast<std::size_t>(texItemIndex) < texMap.size()) {
+			auto it = texMap.begin();
+			std::advance(it, texItemIndex);
+			currentTextureName = it->first;
+		}
+
+		// Display the combo box
+		if (ImGui::BeginCombo("Material", currentTextureName.c_str())) {
+			int index = 0;
+			for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
+				bool isSelected = (texItemIndex == index);
+				if (ImGui::Selectable(it->first.c_str(), isSelected)) {
+					texItemIndex = index;  // Update the selected item
+					selectedTex = index;   // Save the selected item
+
 					textureComponentType texComponentData{};
-					texComponentData.textureName = i->first;
+					texComponentData.textureName = it->first;
+
 					if (selectedEntity != -1) {
 						componentFactory.setComponent<textureComponentType>(selectedEntity, texComponentData);
 					}
 				}
-				texCount++;
 
-
-				if (isSelected ) {
+				if (isSelected) {
 					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-					
-					
-
 				}
 			}
-
 			ImGui::EndCombo();
 		}
 

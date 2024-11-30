@@ -1130,4 +1130,4 @@ namespace png {
 		delete[] data;
 	}
 
-}
+} 
