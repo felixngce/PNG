@@ -100,13 +100,6 @@ namespace png {
 		///* Create object for math vector3d testing */
 		//Vector3DType vector3d;
 		//VectorTests += vector3d.vector3dTestCases();
-		#ifdef ENABLE_EDITOR
-				engineMode = kStop;
-				std::cout << "Editor Mode" << std::endl;
-		#else
-				engineMode = kPlay;
-				std::cout << "Game Runtime Mode" << std::endl;
-		#endif
 
 		/****Engine component Init****/
 		window->init();
@@ -143,7 +136,14 @@ namespace png {
 		/*****************************/
 
 		currentContext.init();
-
+		#ifdef ENABLE_EDITOR
+				currentContext.getSceneContext().setState(testSceneStateType::kStop);
+				std::cout << "Editor Mode" << std::endl;
+		#else
+				currentContext.getSceneContext().setState(testSceneStateType::kPlay);
+				currentContext.getEditorContext().reloadScript = true;
+				std::cout << "Game Runtime Mode" << std::endl;
+		#endif
 		//================ FONT RENDERING ================//
 		RenderBatch::Init();
 		FontRenderer::Init();
@@ -153,6 +153,9 @@ namespace png {
 			std::cerr << "Failed" << std::endl;
 		}
 		//================ FONT RENDERING ================//
+
+		sceneManager.loadScene("Game_Libra_01");
+		currentContext.getEditorContext().reloadScript = true;
 
 		running = true;
 		return kOk;

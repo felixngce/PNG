@@ -20,7 +20,12 @@ namespace png
             this.gridType = gridType;
         }
 
-        public coordinate GetCoordinate() 
+        public void handleTileMove()
+        {
+
+        }
+
+        public coordinate getGridCoordinate() 
         {
             return coord; 
         }
