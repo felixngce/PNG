@@ -60,13 +60,18 @@
     <Compile Include="Coordinate.cs" />
     <Compile Include="Entity.cs" />
     <Compile Include="Factory.cs" />
+    <Compile Include="GameController.cs" />
     <Compile Include="Input.cs" />
     <Compile Include="InternalCall.cs" />
     <Compile Include="None.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SceneController.cs" />
     <Compile Include="TestObject.cs" />
     <Compile Include="TestObject2.cs" />
     <Compile Include="Tile.cs" />
+    <Compile Include="TileDown.cs" />
+    <Compile Include="TileLeft.cs" />
+    <Compile Include="TileRight.cs" />
     <Compile Include="TileUp.cs" />
     <Compile Include="Vector2D.cs" />
   </ItemGroup>

@@ -137,7 +137,14 @@ namespace png {
 		/*****************************/
 
 		currentContext.init();
-
+		#ifdef ENABLE_EDITOR
+				currentContext.getSceneContext().setState(testSceneStateType::kStop);
+				std::cout << "Editor Mode" << std::endl;
+		#else
+				currentContext.getSceneContext().setState(testSceneStateType::kPlay);
+				currentContext.getEditorContext().reloadScript = true;
+				std::cout << "Game Runtime Mode" << std::endl;
+		#endif
 		//================ FONT RENDERING ================//
 		RenderBatch::Init();
 		FontRenderer::Init();
@@ -145,9 +152,11 @@ namespace png {
 
 		if (!FontRenderer::LoadFont(fontPath, fontSize, 27)) {}
 		//================ FONT RENDERING ================//
-		//================ SCENE LOADING =================//
+
+
 		sceneManager.loadScene("Game_Libra_01");
-		//================ SCENE LOADING =================//
+		currentContext.getEditorContext().reloadScript = true;
+
 		running = true;
 		return kOk;
 	}
@@ -163,6 +172,42 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT);
 		
 
+
+		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
+
+
+		//std::string audioFilePath = "../Extern/Assets/Mini-Level-Starting-Breath_1.wav";
+
+
+
+		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
+
+
+		gui::load();
+
+		ImGui::Begin("Dockspace",nullptr, (ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize));
+		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
+		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
+
+		// Query the framebuffer size
+		GLint viewport[4];
+		glGetIntegerv(GL_VIEWPORT, viewport);
+		
+#ifdef ENABLE_EDITOR
+		InputHandler::isMouseInScreen(screenPos, availableSize); // Update scene mouse position
+#else
+		InputHandler::isMouseInScreen(window->ptr_window); // Update scene mouse position
+#endif
+
+		// Render the texture at the framebuffer's size
+
+
+
+		// Check if mouse is in the screen, print the x and y coordinates
+		
+		// Check if mouse is in the screen, print the x and y coordinates
+
+		//
 		if (InputHandler::isEntityDragging) {
 			InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
 			InputHandler::mouseDragOffset = Vector2DType(static_cast<float>(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x), static_cast<float>(InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y)));

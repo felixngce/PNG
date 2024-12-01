@@ -35,11 +35,11 @@ using Clock = std::chrono::high_resolution_clock;
 using TimePoint = std::chrono::time_point<Clock>;
 
 namespace png {
-	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : 	 
+	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf) : 	 
 		transformationSystem{factoryRf, assetsManagerRf}, 
 
 		audioSystem{ factoryRf, assetsManagerRf },
-		logicSystem{factoryRf, assetsManagerRf},
+		logicSystem{factoryRf, assetsManagerRf, sceneManagerRf },
 		animationSystem{factoryRf, assetsManagerRf } {
 		#ifdef ENABLE_EDITOR
 			renderingSystem = std::make_unique<editorRenderingSystemType>(factoryRf, assetsManagerRf);

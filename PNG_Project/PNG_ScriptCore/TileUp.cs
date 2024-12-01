@@ -17,5 +17,48 @@ namespace png
         {
             base.onUpdate(dt);
         }
+
+        protected override bool getIsPlaceable(boardGrid activeGrid)
+        {
+            if (grids == null || activeGrid.getActiveTile() == null) return false;
+
+            for (int i = 0; i < grids.Count(); i++)
+            {
+                coordinate activeGridCoord = activeGrid.getGridCoordinate();
+                coordinate itrGridCoord = grids[i].getGridCoordinate();
+                coordinate targetGridCoord = new coordinate(activeGridCoord.x, activeGridCoord.y + 1, activeGridCoord.side);
+
+                // If target coord is out of bounds, it is not placeable
+                if (activeGridCoord.y + 1 >= 3) { return false; }
+
+                // If grid above it has an active tile, it is not placeable
+                if (itrGridCoord == targetGridCoord && grids[i].getActiveTile() != null) { return false; }
+            }
+            return true;
+        }
+
+        protected override void triggerEffect(boardGrid activeGrid)
+        {
+            base.triggerEffect(activeGrid);
+
+            if (grids == null) return;
+
+            // Filter the grids to get the grid on top of it
+            for (int i = 0; i < grids.Count(); i++)
+            {
+                coordinate activeGridCoord = activeGrid.getGridCoordinate();
+                coordinate itrGridCoord = grids[i].getGridCoordinate();
+                coordinate targetGridCoord = new coordinate(activeGridCoord.x, activeGridCoord.y + 1, activeGridCoord.side);
+
+                // If iterated grid is above active grid, it means the target grid is found
+                if (itrGridCoord == targetGridCoord)
+                {
+                    //Console.WriteLine("from grid coord: " + activeGrid.getGridCoordinate().x + "/" + activeGrid.getGridCoordinate().y);
+                    //Console.WriteLine("to grid coord: " + grids[i].getGridCoordinate().x + "/" + grids[i].getGridCoordinate().y);
+                    boardController.Instance.handleTileShift(activeGrid, grids[i]);
+                    break;
+                }
+            }
+        }
     }
 }

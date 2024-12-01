@@ -23,6 +23,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 #include "NewInputHandler.h"
 #include "Assets.h"
+#include "CurrentContext.h"
 
 #define MAX_CHANNELS 32
 #define AUDIO_PATH "../Extern/Assets/Audio/"
@@ -103,7 +104,7 @@ namespace png {
 
         bgmVolume = 0.75f;
         sfxVolume = 0.75f;
-        selectedBGMName.push_back("03.Gift_Linear");
+        selectedBGMName.push_back("Meaning_BGM-1_Loop_A_120bpm");
         
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 
@@ -165,6 +166,13 @@ namespace png {
     // update implemenation instance
   
     void audioSystemType::update() {
+        currentContextType& currentContext = currentContextType::getInstance();
+        
+		if (currentContext.getSceneContext().currState() == testSceneStateType::kStop)
+		{
+			sgpImplementation->stopBGM();
+			return;
+		}
         if (sgpImplementation) {
             sgpImplementation->update();
 

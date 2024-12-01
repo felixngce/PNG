@@ -7,36 +7,18 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public class board : entityType
+    public class board
     {
-        private positionComponentType boardPos;
-        private coordinate coord;
-
-        void onCreate()
+        private boardGrid[] boardGrids;
+     
+        public board(boardGrid[] boardGrids)
         {
-            boardPos = getComponent<positionComponentType>();
+            this.boardGrids = boardGrids;
         }
 
-        void onUpdate(double dt)
+        public boardGrid[] getBoardGrids()
         {
-
+            return boardGrids;
         }
-
-        //// set from boardController
-        //public void initializeBoard(coordinate coord)
-        //{
-        //    this.coord = coord;
-
-        //    //if (coord.side == boardSide.left)
-        //    //{
-        //    //    boardPos.pos = new vector2DType();
-        //    //}
-        //    //else
-        //    //{
-        //    //    boardPos.pos = new vector2DType();
-        //    //}
-        //}
-
-        //public coordinate getCoordinate() { return coord; }
     }
 }

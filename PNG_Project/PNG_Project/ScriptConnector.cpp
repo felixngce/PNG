@@ -29,9 +29,10 @@ prior written consent of DigiPen Institute of Technology is prohibited
 									entityHasMonoComponent[managedType] = [](entityType entityID) {return scriptConnectorType::getInstance().hasComponent<componentName>(entityID);}\
 
 namespace png {
-	void png::scriptConnectorType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf) {
+	void png::scriptConnectorType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf) {
 		componentFactory = &factoryRf;
 		assetsManager = &assetsManagerRf;
+		sceneManager = &sceneManagerRf;
 		addFunction();
 		addComponents();
 	}
@@ -79,6 +80,8 @@ namespace png {
 		ADD_INTERNAL_CALL(isKeyPressed);
 
 		ADD_INTERNAL_CALL(getTextureSize);
+
+		ADD_INTERNAL_CALL(fromMenuToLevel);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -102,7 +105,9 @@ namespace png {
 			}
 			entityType getReferencedEntity(entityType entityID, int index) {
 				const std::vector<entityType>& array = scriptConnectorType::getInstance().getData<scriptComponentType>(entityID).referencedEntity;
-
+				for (auto& id : array) {
+					std::cout << "ID: " << id << "\n";
+				}
 				return array[index];
 			}
 			std::size_t getReferencedEntitySize(entityType entityID) {
@@ -128,7 +133,14 @@ namespace png {
 			}
 			#else
 			void getSceneMousePosition(Vector2DType* outPosition) {
-				//something
+				double mouseX{}, mouseY{};
+				InputHandler::getScenePosition(mouseX, mouseY);
+				float fMouseX = static_cast<float>(mouseX);
+				float fMouseY = static_cast<float>(mouseY);
+				engineType::screenToWorldCoords(fMouseX, fMouseY, GLHelper::width, GLHelper::height);
+				outPosition->x = fMouseX - GLHelper::width / 2;
+				outPosition->y = -(- fMouseY + GLHelper::height / 2);
+				
 			}
 			#endif // ENABLE_EDITOR
 
@@ -164,7 +176,9 @@ namespace png {
 				position->pos.y = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.y;
 			}
 			void positionComponenSetData(entityType entityID, positionComponentType* position) {
+				positionComponentType posData = scriptConnectorType::getInstance().getData<positionComponentType>(entityID);
 				positionComponentType newPosition = *position;
+				newPosition.layer = posData.layer;
 				scriptConnectorType::getInstance().setData<positionComponentType>(entityID, std::move(newPosition));
 			}
 
@@ -226,6 +240,12 @@ namespace png {
 			void textureComponentSetData(entityType entityID, textureComponentType* texture) {
 				textureComponentType newTexture = *texture;
 				scriptConnectorType::getInstance().setData<textureComponentType>(entityID, std::move(newTexture));
+			}
+
+
+			//Scene
+			void fromMenuToLevel() {
+				scriptConnectorType::getInstance().changeScene("Game_Libra_01");
 			}
 		}
 	}

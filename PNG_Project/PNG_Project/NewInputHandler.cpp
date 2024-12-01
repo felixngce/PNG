@@ -221,7 +221,13 @@ void InputHandler::cursorPositionCallback(GLFWwindow* window, double xpos, doubl
 }
 // Gets mouse position relative to the game screen
 // Game screen origin at TOP LEFT, y increases downwards
+
+#ifdef ENABLE_EDITOR
+
+
+
 void InputHandler::getMousePosition(double& x, double& y, GLFWwindow* window) {
+    (void)window;
     x = m_mouseX;
     y = m_mouseY;
     glfwGetCursorPos(window, &x, &y);
@@ -242,16 +248,64 @@ void InputHandler::getMousePosition(double& x, double& y, GLFWwindow* window) {
     y -= screenPos.y;
 
     //mouse position will start from 0,0 in the screen.
- 
+
 }
+#else
+
+static Vector2DType getAvailableSize() {
+    return { static_cast<float>(png::GLHelper::width), static_cast<float>(png::GLHelper::height) };
+}
+
+// Game screen origin at TOP LEFT, y increases downwards
+void InputHandler::getMousePosition(double& x, double& y, GLFWwindow* window) {
+    x = m_mouseX;
+    y = m_mouseY;
+    glfwGetCursorPos(window, &x, &y);
+    //std::cout << "Mouse Position X: " << x << ", Mouse Position Y: " << y << "\n";
+
+    //mouse position will start from 0,0 in the screen.
+}
+
+#endif
+
+
+// Game screen origin at TOP LEFT, y increases downwards
+//void InputHandler::getMousePosition(double& x, double& y, GLFWwindow* window) {
+//    x = m_mouseX;
+//    y = m_mouseY;
+//    glfwGetCursorPos(window, &x, &y);
+//    Vector2DType screenPos = { static_cast<float>(x), static_cast<float>(y) };
+//    //png::engineType::getWindowPosition(window_ptr);
+//
+////Vector2DType screenSize = GLFWwindow*;
+//    Vector2DType screenSize = png::engineType::getAvailableSize();
+//
+//    // Get screen position and size from engine
+//    //Vector2DType screenPos = png::engineType::getWindowPosition();
+//    //Vector2DType screenPos = png::currentContextType::getInstance().getEditorContext().getWindowPosition();
+//    ////Vector2DType screenPos = currentContext.getEditorContext().windowPos;
+//    //Vector2DType screenSize = png::currentContextType::getInstance().getEditorContext().getAvailableSize();
+//
+//    // Adjust mouse position to be relative to screen position
+//    x -= screenPos.x;
+//    y -= screenPos.y;
+//
+//    //mouse position will start from 0,0 in the screen.
+//
+//}
+
+
+
+
 
 void InputHandler::getScenePosition(double& x, double& y) {
     x = m_sceneX;
     y = m_sceneY;
 }
 
-bool InputHandler::isMouseInScreen(Vector2DType screenPos, Vector2DType screenSize, GLFWwindow* window) {
-
+#ifdef ENABLE_EDITOR
+bool InputHandler::isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize) {
+    (void)screenPos;
     // Get the current mouse position
     double mousePosx{ 0 };
     double mousePosy{ 0 };
@@ -277,6 +331,17 @@ bool InputHandler::isMouseInScreen(Vector2DType screenPos, Vector2DType screenSi
 
 	return isMouseInScene;
 }
+
+#else
+bool InputHandler::isMouseInScreen(GLFWwindow* window) {
+    double mousePosx{ 0 };
+    double mousePosy{ 0 };
+    InputHandler::getMousePosition(mousePosx, mousePosy, window);
+    m_sceneX = mousePosx;
+    m_sceneY = mousePosy;
+    return true;
+}
+#endif
 
 // Listener function for MouseMoveEvent for custom behavior
 void onMouseMove(const InputEvents::Event& event) {

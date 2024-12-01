@@ -18,11 +18,15 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // file header
 #include "SceneManager.h"
 #include "Events.h"
+#include "CurrentContext.h"
 
 namespace png {
 	void sceneManagerType::changeScene(const std::string& newScene) {
 		unloadScene();
 		loadScene(newScene);
+		currentContextType::getInstance().getEditorContext().reloadScript = true;
+
+
 	}
 
 	void sceneManagerType::unloadScene() {
