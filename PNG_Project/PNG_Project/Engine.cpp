@@ -143,7 +143,7 @@ namespace png {
 		#else
 				currentContext.getSceneContext().setState(testSceneStateType::kPlay);
 				currentContext.getEditorContext().reloadScript = true;
-				std::cout << "Game Runtime Mode" << std::endl;
+				
 		#endif
 		//================ FONT RENDERING ================//
 		RenderBatch::Init();
@@ -183,17 +183,13 @@ namespace png {
 		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
 
 
-		gui::load();
-
-		ImGui::Begin("Dockspace",nullptr, (ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize));
-		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
-		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
 
 		// Query the framebuffer size
 		GLint viewport[4];
 		glGetIntegerv(GL_VIEWPORT, viewport);
 		
 #ifdef ENABLE_EDITOR
+
 		InputHandler::isMouseInScreen(screenPos, availableSize); // Update scene mouse position
 #else
 		InputHandler::isMouseInScreen(window->ptr_window); // Update scene mouse position

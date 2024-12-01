@@ -441,7 +441,7 @@ public:
      /***************************************************
     * @brief Test Cases
     ***************************************************/
-     std::string vector3dTestCases();
+     //std::string vector3dTestCases();
 };
 
 using Vec3 = Vector3DType;

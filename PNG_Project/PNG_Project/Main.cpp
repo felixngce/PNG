@@ -31,17 +31,17 @@
 #include "Matrix3x3.h"
 #include "Window.h"
 
-#include <crtdbg.h> // Required for _CrtSetDbgFlag and related functions
+//#include <crtdbg.h> // Required for _CrtSetDbgFlag and related functions
 
 
 using namespace png;
 
-int main() {
+int WinMain() {
 
-#if defined(DEBUG) | defined(_DEBUG)
-    _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
-    //_CrtSetBreakAlloc(6390);
-#endif
+//#if defined(DEBUG) | defined(_DEBUG)
+//    _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+//    //_CrtSetBreakAlloc(6390);
+//#endif
 
 
         FPSControlType& fpsControl = FPSControlType::getInstance();

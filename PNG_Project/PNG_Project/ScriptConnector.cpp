@@ -106,7 +106,7 @@ namespace png {
 			entityType getReferencedEntity(entityType entityID, int index) {
 				const std::vector<entityType>& array = scriptConnectorType::getInstance().getData<scriptComponentType>(entityID).referencedEntity;
 				for (auto& id : array) {
-					std::cout << "ID: " << id << "\n";
+					//std::cout << "ID: " << id << "\n";
 				}
 				return array[index];
 			}

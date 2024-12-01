@@ -44,7 +44,7 @@ namespace png {
 			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				const scriptComponentType& script = componentFactory.getComponentData<scriptComponentType>(i);
 				for (auto& leScript : script.referencedEntity) {
-					std::cout << "Script values: " << leScript;
+					//std::cout << "Script values: " << leScript;
 				}
 				scriptEngineType::getInstance().createInstance(i, script.scriptName);
 			}
