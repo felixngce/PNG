@@ -245,7 +245,7 @@ namespace png {
 
 			//Scene
 			void fromMenuToLevel() {
-				std::cout << "Testing" << std::endl;
+				
 				InputHandler::fade = true;
 				InputHandler::playTransitionAudio = true;
 				//scriptConnectorType::getInstance().changeScene("Game_Libra_01");
