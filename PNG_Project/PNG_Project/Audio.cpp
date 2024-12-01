@@ -167,7 +167,7 @@ namespace png {
   
     void audioSystemType::update() {
         currentContextType& currentContext = currentContextType::getInstance();
-
+        
 		if (currentContext.getSceneContext().currState() == testSceneStateType::kStop)
 		{
 			sgpImplementation->stopBGM();
