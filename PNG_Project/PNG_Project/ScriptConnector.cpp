@@ -173,7 +173,9 @@ namespace png {
 				position->pos.y = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.y;
 			}
 			void positionComponenSetData(entityType entityID, positionComponentType* position) {
+				positionComponentType posData = scriptConnectorType::getInstance().getData<positionComponentType>(entityID);
 				positionComponentType newPosition = *position;
+				newPosition.layer = posData.layer;
 				scriptConnectorType::getInstance().setData<positionComponentType>(entityID, std::move(newPosition));
 			}
 
