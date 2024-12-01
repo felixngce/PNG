@@ -70,7 +70,7 @@ namespace png
                 if (getIsPlaceable(grids[i]) && isAonB(tilePos.pos, grids[i].getGridPos(), texSize.x, texSize.y))
                 {
                     tilePos.pos = grids[i].getGridPos();
-
+                    //Console.WriteLine("Placed grid coord: " + grids[i].getGridCoordinate().x + "/" + grids[i].getGridCoordinate().y);
                     // Trigger any effect the tile has
                     triggerEffect(grids[i]);
                     break;

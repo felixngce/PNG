@@ -53,16 +53,17 @@ namespace png
             // Initializing right grids
             boardGrid[] leftGrids = new boardGrid[lEntities.Count()];
 
-            for (int i = 0; i < 3; i++)
+            for (int y = 0; y < 3; y++)
             {
-                for (int j = 0; j < 3; j++)
+                for (int x = 0; x < 3; x++)
                 {
                     boardSide side = boardSide.left;
-                    coordinate coord = new coordinate(i, j, side);
-                    int entityIndex = (i * 3) + j;
+                    coordinate coord = new coordinate(x, y, side);
+                    int entityIndex = (y * 3) + x;
                     int gridType = getGridType(entityIndex, side);
+                    entityType tileEntity = getActiveTile(entityIndex, side);
 
-                    boardGrid grid = new boardGrid(coord, lEntities[entityIndex].getComponent<positionComponentType>().pos, gridType);
+                    boardGrid grid = new boardGrid(tileEntity, coord, lEntities[entityIndex].getComponent<positionComponentType>().pos, gridType);
                     //Console.WriteLine("l: " + coord.x + "/" + coord.y + ": type : " + gridType);
                     leftGrids[entityIndex] = grid;
                 }
@@ -87,16 +88,17 @@ namespace png
             // Initializing right grids
             boardGrid[] rightGrids = new boardGrid[rEntities.Count()];
 
-            for (int i = 0; i < 3; i++)
+            for (int y = 0; y < 3; y++)
             {
-                for (int j = 0; j < 3; j++)
+                for (int x = 0; x < 3; x++)
                 {
                     boardSide side = boardSide.right;
-                    coordinate coord = new coordinate(i, j, side);
-                    int entityIndex = (i * 3) + j;
+                    coordinate coord = new coordinate(x, y, side);
+                    int entityIndex = (y * 3) + x;
                     int gridType = getGridType(entityIndex, side);
+                    entityType tileEntity = getActiveTile(entityIndex, side);
 
-                    boardGrid grid = new boardGrid(coord, rEntities[entityIndex].getComponent<positionComponentType>().pos, gridType);
+                    boardGrid grid = new boardGrid(tileEntity, coord, rEntities[entityIndex].getComponent<positionComponentType>().pos, gridType);
                     //Console.WriteLine("r: " + coord.x + "/" + coord.y + ": type : " + gridType);
                     rightGrids[entityIndex] = grid;
                 }
@@ -119,7 +121,14 @@ namespace png
 
         public void handleTileShift(boardGrid fromGrid, boardGrid toGrid)
         {
-            //toGrid.Set
+            if (fromGrid == null) return;
+            entityType fromActiveTile = fromGrid.getActiveTile();
+
+            if (fromActiveTile != null && toGrid != null)
+            {
+                toGrid.handleTileMove(fromActiveTile);
+                fromGrid.setActiveTile(null);
+            }
         }
 
         private int getGridType(int entityIndex, boardSide side)

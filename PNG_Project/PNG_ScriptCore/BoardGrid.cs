@@ -9,20 +9,35 @@ namespace png
 {
     public class boardGrid
     {
+        private entityType activeTileEntity;
         private coordinate coord;
         private vector2DType gridPos;
         private int gridType; //0 = empty, 1 = Star, 2 = Arrow
 
-        public boardGrid(coordinate coord, vector2DType gridPos, int gridType)
+        public boardGrid(entityType activeTileEntity, coordinate coord, vector2DType gridPos, int gridType)
         {
+            this.activeTileEntity = activeTileEntity;
             this.coord = coord;
             this.gridPos = gridPos;
             this.gridType = gridType;
         }
 
-        public void handleTileMove()
+        public void handleTileMove(entityType tileEntity)
         {
+            positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
+            tilePos.pos = gridPos;
+            //Console.WriteLine(coord.x + "/" + coord.y);
+            activeTileEntity = tileEntity;
+        }
 
+        public void setActiveTile(entityType activeTileEntity)
+        {
+            this.activeTileEntity = activeTileEntity;
+        }
+
+        public entityType getActiveTile()
+        {
+            return activeTileEntity;
         }
 
         public coordinate getGridCoordinate() 
