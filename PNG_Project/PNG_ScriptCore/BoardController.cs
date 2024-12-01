@@ -50,24 +50,25 @@ namespace png
             entityType entID11 = new entityType(11);
             lEntities = new entityType[] { entID3, entID4, entID5, entID6, entID7, entID8, entID9, entID10, entID11 };
 
-            //// Initializing right grids
-            //boardGrid[] leftGrids = new boardGrid[lEntities.Count()];
+            // Initializing right grids
+            boardGrid[] leftGrids = new boardGrid[lEntities.Count()];
 
-            //for (int i = 0; i < 3; i++)
-            //{
-            //    for (int j = 0; j < 3; j++)
-            //    {
-            //        boardSide side = boardSide.left;
-            //        coordinate coord = new coordinate(i, j, side);
-            //        int entityIndex = (i * 3) + j;
-            //        int gridType = GetGridType(entityIndex, side);
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    boardSide side = boardSide.left;
+                    coordinate coord = new coordinate(i, j, side);
+                    int entityIndex = (i * 3) + j;
+                    int gridType = getGridType(entityIndex, side);
 
-            //        boardGrid grid = new boardGrid(coord, lEntities[entityIndex].getComponent<positionComponentType>().pos, gridType);
-            //        leftGrids[entityIndex] = grid;
-            //    }
-            //}
+                    boardGrid grid = new boardGrid(coord, lEntities[entityIndex].getComponent<positionComponentType>().pos, gridType);
+                    //Console.WriteLine("l: " + coord.x + "/" + coord.y + ": type : " + gridType);
+                    leftGrids[entityIndex] = grid;
+                }
+            }
 
-            //lBoard = new board(leftGrids);
+            lBoard = new board(leftGrids);
             #endregion
 
             #region Right Board Grids
@@ -83,39 +84,45 @@ namespace png
             entityType entID20 = new entityType(20);
             rEntities = new entityType[] { entID12, entID13, entID14, entID15, entID16, entID17, entID18, entID19, entID20 };
 
-            //// Initializing right grids
-            //boardGrid[] rightGrids = new boardGrid[rEntities.Count()];
+            // Initializing right grids
+            boardGrid[] rightGrids = new boardGrid[rEntities.Count()];
 
-            //for (int i = 0; i < 3; i++)
-            //{
-            //    for (int j = 0; j < 3; j++)
-            //    {
-            //        boardSide side = boardSide.left;
-            //        coordinate coord = new coordinate(i, j, side);
-            //        int entityIndex = (i * 3) + j;
-            //        int gridType = GetGridType(entityIndex, side);
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    boardSide side = boardSide.right;
+                    coordinate coord = new coordinate(i, j, side);
+                    int entityIndex = (i * 3) + j;
+                    int gridType = getGridType(entityIndex, side);
 
-            //        boardGrid grid = new boardGrid(coord, lEntities[entityIndex].getComponent<positionComponentType>().pos, gridType);
-            //        rightGrids[entityIndex] = grid;
-            //    }
-            //}
+                    boardGrid grid = new boardGrid(coord, rEntities[entityIndex].getComponent<positionComponentType>().pos, gridType);
+                    //Console.WriteLine("r: " + coord.x + "/" + coord.y + ": type : " + gridType);
+                    rightGrids[entityIndex] = grid;
+                }
+            }
 
-            //rBoard = new board(rightGrids);
+            rBoard = new board(rightGrids);
             #endregion
 
-            for (int i = 0; i < lEntities.Count(); i++)
-            {
-                Console.WriteLine(lEntities[i].entityID.ToString());
-            }
+            //for (int i = 0; i < lEntities.Count(); i++)
+            //{
+            //    Console.WriteLine(lEntities[i].entityID.ToString());
+            //}
 
 
-            for (int i = 0; i < rEntities.Count(); i++)
-            {
-                Console.WriteLine(rEntities[i].entityID.ToString());
-            }
+            //for (int i = 0; i < rEntities.Count(); i++)
+            //{
+            //    Console.WriteLine(rEntities[i].entityID.ToString());
+            //}
         }
 
-        private int GetGridType(int entityIndex, boardSide side)
+        public void handleTileShift(boardGrid fromGrid, boardGrid toGrid)
+        {
+            //toGrid.Set
+        }
+
+        private int getGridType(int entityIndex, boardSide side)
         {
             int gridType = 0; // default 0 = empty grid; 1 = white star
             
@@ -157,7 +164,61 @@ namespace png
             return gridType;
         }
 
-        public boardGrid[] GetAllGrids() 
+        private entityType getActiveTile(int entityIndex, boardSide side)
+        {
+            entityType entID = null;
+
+            if (side == boardSide.left)
+            {
+                #region Left Grid Types
+                switch (entityIndex)
+                {
+                    case 1:
+                        entID = new entityType(25);
+                        break;
+                    case 5:
+                        entID = new entityType(26);
+                        break;
+                    case 6:
+                        entID = new entityType(27);
+                        break;
+                    case 7:
+                        entID = new entityType(28);
+                        break;
+                    default:
+                        entID = null;
+                        break;
+                }
+                #endregion
+            }
+            else
+            {
+                #region Right Grid Types
+                switch (entityIndex)
+                {
+                    case 0:
+                        entID = new entityType(29);
+                        break;
+                    case 2:
+                        entID = new entityType(30);
+                        break;
+                    case 4:
+                        entID = new entityType(31);
+                        break;
+                    case 6:
+                        entID = new entityType(32);
+                        break;
+                    default:
+                        entID = null;
+                        break;
+                }
+                #endregion
+            }
+
+            return entID;
+        }
+
+        public boardGrid[] getAllGrids() 
         {
             return lBoard.getBoardGrids().Concat(rBoard.getBoardGrids()).ToArray();
         }

@@ -143,11 +143,9 @@ namespace png {
 				std::cout << "Editor Mode" << std::endl;
 		#else
 				currentContext.getSceneContext().setState(testSceneStateType::kPlay);
-				//currentContext.getEditorContext().reloadScript = true;
+				currentContext.getEditorContext().reloadScript = true;
 				std::cout << "Game Runtime Mode" << std::endl;
 		#endif
-
-
 		//================ FONT RENDERING ================//
 		RenderBatch::Init();
 		FontRenderer::Init();

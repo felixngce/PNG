@@ -67,7 +67,6 @@ namespace png {
 
 		for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
 			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
-				std::cout << "Updating entity: " << i << std::endl;
 				scriptEngineType::getInstance().instanceOnUpdate(i, dt);
 			}
 		}
