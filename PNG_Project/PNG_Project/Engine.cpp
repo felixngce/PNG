@@ -329,37 +329,6 @@ namespace png {
 			prefabArr.emplace_back(i);
 		}
 
-		//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
-		positionComponentType selectedPos{};
-		if (componentFactory.entityIsValid(selectedEntity)) {
-			selectedPos = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-		}
-		else {
-			selectedPos.pos = { 5000.f,5000.f };
-		}
-		for (auto i : entitiesArr) {
-			if (i == selectedEntity) {
-				continue;
-			}
-			boxCollider2DComponentType gridColliBox = componentFactory.getComponentData<boxCollider2DComponentType>(i);
-			if (gridColliBox.isGrid) {
-				positionComponentType gridPos = componentFactory.getComponentData<positionComponentType>(i);
-				//std::cout << "Selected Pos: " << selectedPos.pos.x << ", " << selectedPos.pos.y << std::endl;
-				//std::cout << "Grid Pos: " << gridPos.pos.x << ", " << gridPos.pos.y << std::endl;
-				//std::cout << "Grid Width: " << gridColliBox.width << ", Grid Height: " << gridColliBox.height << std::endl;
-				if (physicsSystem::isTileInGrid(Vector2DType{ selectedPos.pos.x,selectedPos.pos.y },
-					Vector2DType{ gridPos.pos.x ,gridPos.pos.y }, gridColliBox.width, gridColliBox.height)) {
-					std::cout << "Collision detected" << std::endl;
-					componentFactory.setComponent<positionComponentType>(selectedEntity, gridPos);
-					
-				}
-				else {
-					std::cout << "No Collision" << std::endl;
-				}
-			}
-		}
-		//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
-
 		/*Start Assets Explorer Here*/
 		static gui::contentBrowserPanel s;
 		s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);
