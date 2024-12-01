@@ -397,6 +397,10 @@ namespace png {
 						size_t dotPosition = fileName.find_last_of('.');
 						systemManager.renderingSystem->toggleFade();
 
+						/*for (int i = 0; i < 10; i++) {
+							systemManager.renderingSystem->drawFadeInOut();
+						}*/
+
 						// Remove the extension if a dot is found
 						if (dotPosition != std::string::npos) {
 							fileName = fileName.substr(0, dotPosition);

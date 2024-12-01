@@ -492,10 +492,11 @@ namespace png {
 			});
 	}
 
-
+	bool renderingSystemType::getFade() {
+		return fadeIn;
+	}
 	void renderingSystemType::toggleFade() {
 		fadeIn = !fadeIn;
-		drawFadeInOut();
 	}
 	void renderingSystemType::drawFadeInOut() {
 		GLuint err;
@@ -600,7 +601,10 @@ namespace png {
 		RenderBatch::Flush();
 		//================ BATCH RENDERING ================//
 		//drawSelectedEntityOutline(engineType::getSelectedEntity());
-		//renderingSystemType::drawFadeInOut();
+		//static bool prevValue = true;
+		if (true == fadeIn) {
+			renderingSystemType::drawFadeInOut();
+		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
 	}

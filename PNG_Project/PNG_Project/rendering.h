@@ -49,6 +49,7 @@ namespace png {
 		virtual void render();
 		virtual void terminate() override;
 		void toggleFade();
+		bool getFade();
 
 	protected:
 		void drawFadeInOut();
@@ -68,11 +69,10 @@ namespace png {
 		//void renderColorPicker();
 		void displayFrameBuffer(GLuint frameBufferTexture);
 		void spawn2500Entities();
-
 		void cleanup();
+		bool fadeIn = true;
 
 	private:	
-		bool fadeIn = true;
 		//textureType texture;
 		size_t entityCount;
 
@@ -105,8 +105,10 @@ namespace png {
 		void update() override;
 		//void render() override;
 		void terminate() override;
-	private:
+	
 
+	private:
+		
 		GLuint colorPickingFrameBuffer{};
 		GLuint colorPickingFrameBufferTexture{};
 		void renderColorPicker();
