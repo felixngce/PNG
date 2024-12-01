@@ -34,7 +34,7 @@ namespace png {
 		setSignature(componentIDType::kPosition);
 		setSignature(componentIDType::kScript);
 
-		scriptConnectorType::getInstance().init(componentFactory, assetsManager);
+		scriptConnectorType::getInstance().init(componentFactory, assetsManager, sceneManager);
 
 		//Instantiate all script entity
 		//TODO: Should not put init function. Should be done when refreshing

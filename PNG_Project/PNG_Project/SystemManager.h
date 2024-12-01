@@ -51,7 +51,7 @@ namespace png {
 			Reference to the assets manager handling game resources.
 		 */
 		 /**************************************************************************/
-		systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf);
+		systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf);
 
 		/**************************************************************************/
 		/*!

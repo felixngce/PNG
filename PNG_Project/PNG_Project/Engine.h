@@ -65,7 +65,7 @@ namespace png {
 
 	public:
 		
-		engineType() : running{}, window{}, componentFactory{}, systemManager{ componentFactory, assetsManager }, eventManager{ componentFactory, sceneManager },
+		engineType() : running{}, window{}, componentFactory{}, systemManager{ componentFactory, assetsManager, sceneManager }, eventManager{ componentFactory, sceneManager },
 			phySystemInstance{ componentFactory }, sceneManager {componentFactory} {}
 		engineStateType init();
 		void run();

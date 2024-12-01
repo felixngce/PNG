@@ -75,5 +75,9 @@ namespace png
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isKeyPressed(int button);
 
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void fromMenuToLevel();
+
     }
 }
