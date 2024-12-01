@@ -485,27 +485,33 @@ namespace png {
 			});
 	}
 
-
-
+	bool renderingSystemType::getFade() {
+		return fadeIn;
+	}
+	void renderingSystemType::toggleFade() {
+		fadeIn = !fadeIn;
+	}
 	void renderingSystemType::drawFadeInOut() {
 		GLuint err;
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 		shaderType basicSpriteAlpha = assetsManager.getAsset<shaderType>("Basic_Sprite_Alpha");
 		textureType fadeTexture = assetsManager.getAsset<textureType>("Black_Texture");
 		static float alpha = 0.0f;
-		static bool fadeIn = true;
+	//	static bool fadeIn = true;
 		if (fadeIn) {
-			alpha += 0.01f;
+			alpha += 0.005f;
 			if (alpha >= 1.0f) {
 				alpha = 1.0f;
 				fadeIn = false;
+				InputHandler::faded = true;
 			}
 		}
 		else {
-			alpha -= 0.01f;
+			alpha -= 0.005f;
 			if (alpha <= 0.0f) {
 				alpha = 0.0f;
 				fadeIn = true;
+				InputHandler::fade = false;
 			}
 		}
 
@@ -589,7 +595,10 @@ namespace png {
 		RenderBatch::Flush();
 		//================ BATCH RENDERING ================//
 		//drawSelectedEntityOutline(engineType::getSelectedEntity());
-		renderingSystemType::drawFadeInOut();
+		//static bool prevValue = true;
+		if (true == InputHandler::fade) {
+			renderingSystemType::drawFadeInOut();
+		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
 	}

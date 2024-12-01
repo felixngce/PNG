@@ -20,18 +20,32 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // file headers
 #include "InputLogic.h"
 #include "Engine.h"
+#include "SceneManager.h"
 
-namespace png {
+namespace png { 
 
 	void inputLogicSystemType::init() {
 		InputHandler::dispatcher.registerListener(
 			typeid(InputEvents::KeyEvent),
 			std::bind(&png::inputLogicSystemType::altTabKeyCheck, this, std::placeholders::_1)
 		);
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), [this](const InputEvents::Event& event) {
+			if (const auto* mouseEvent = dynamic_cast<const InputEvents::KeyEvent*>(&event)) {
+				if (mouseEvent->isKeyPressed(GLFW_KEY_0)) {
+					InputHandler::fade = true;
+					
+				}
+			}
+			});
 	}
 
 	void inputLogicSystemType::update() {
+		//check for 
+		//static const sceneManagerType& sceneMgr{ componentFactory };
 
+	/*	if (InputHandler::faded == true) {
+			sceneMgr.changeScene("/");
+		}*/
 	}
 
 	void inputLogicSystemType::terminate() {

@@ -92,8 +92,6 @@ namespace png {
 		 /**************************************************************************/
 		void terminate();
 
-
-	private:
 		/**************************************************************************/
 		/*!
 			\brief
@@ -104,6 +102,13 @@ namespace png {
 		 /**************************************************************************/
 		std::unique_ptr<renderingSystemType> renderingSystem;
 
+		//TEMPORARY
+		void playAudio(std::string audioName) {
+			audioSystem.playAudio(audioName);
+		}
+
+	private:
+		
 		/**************************************************************************/
 		/*!
 			\brief

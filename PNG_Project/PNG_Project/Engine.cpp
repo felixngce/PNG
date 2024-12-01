@@ -154,7 +154,8 @@ namespace png {
 		//================ FONT RENDERING ================//
 
 
-		sceneManager.loadScene("Game_Libra_01");
+		sceneManager.loadScene("Main_Menu");
+		//sceneManager.loadScene("Game_Libra_01");
 		currentContext.getEditorContext().reloadScript = true;
 
 		running = true;
@@ -182,6 +183,20 @@ namespace png {
 
 		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
 
+
+		/* -------------------------------------------start of scene manager code -------------------------------------------*/
+
+		//TEMPORARY FOR PRTOTOTYPE
+		if (InputHandler::playTransitionAudio == true) {
+			//systemManager.playAudio("03.Gift_Linear");
+			InputHandler::playTransitionAudio = false;
+		}
+
+
+		if (InputHandler::faded == true) {
+			sceneManager.changeScene("Game_Libra_01");
+		}
+		/*------------------------------------------- end of scene manager code ------------------------------------*/
 
 
 		// Query the framebuffer size

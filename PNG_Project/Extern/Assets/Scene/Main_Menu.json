@@ -148,7 +148,7 @@
                 "Height": 121.0
             },
             "Script Component": {
-                "Script Name": "png.none",
+                "Script Name": "png.SceneController",
                 "Referenced Entities": []
             }
         },

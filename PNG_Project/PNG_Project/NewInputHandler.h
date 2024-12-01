@@ -114,6 +114,9 @@ public:
     // Function to get the current mouse position
 
     static bool spawning;
+    static bool fade;
+    static bool faded;
+    static bool playTransitionAudio;
     static bool audio5;
     static bool audio6;
     static bool audio7;
