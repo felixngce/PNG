@@ -355,6 +355,12 @@
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert">
       <Filter>Shaders</Filter>
     </None>
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite _Alpha.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite_Alpha.frag">
+      <Filter>Shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PNG_Project.rc" />

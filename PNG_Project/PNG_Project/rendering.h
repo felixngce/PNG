@@ -56,6 +56,7 @@ namespace png {
 		void setupFrameBuffer();
 		void clearFrameBufferColor();
 		void populateMatchingEntities();
+		void drawFadeInOut();
 
 		//void setupColorPickingFrameBuffer();
 		//void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);

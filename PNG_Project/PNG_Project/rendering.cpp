@@ -494,7 +494,57 @@ namespace png {
 
 
 
-	
+	void renderingSystemType::drawFadeInOut() {
+		GLuint err;
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
+		shaderType basicSpriteAlpha = assetsManager.getAsset<shaderType>("Basic_Sprite_Alpha");
+		textureType fadeTexture = assetsManager.getAsset<textureType>("Black_Texture");
+		static float alpha = 0.0f;
+		static bool fadeIn = true;
+		if (fadeIn) {
+			alpha += 0.01f;
+			if (alpha >= 1.0f) {
+				alpha = 1.0f;
+				fadeIn = false;
+			}
+		}
+		else {
+			alpha -= 0.01f;
+			if (alpha <= 0.0f) {
+				alpha = 0.0f;
+				fadeIn = true;
+			}
+		}
+
+		glUseProgram(basicSpriteAlpha.id);
+
+		glBindVertexArray(squareMesh.vao);
+		// Set uniform locations once
+		GLint soloProjLocation = glGetUniformLocation(basicSpriteAlpha.id, "projection");
+		GLint modelLocation = glGetUniformLocation(basicSpriteAlpha.id, "model");
+		GLint textureLocation = glGetUniformLocation(basicSpriteAlpha.id, "instTex");
+		GLint alphaLocation = glGetUniformLocation(basicSpriteAlpha.id, "alpha");
+
+		glUniform1i(textureLocation, 0); // Texture unit 0
+		glUniform1f(alphaLocation, alpha);
+
+
+		glm::mat4 vp = glm::mat4(1.0f);
+		glUniformMatrix4fv(soloProjLocation, 1, GL_FALSE, glm::value_ptr(vp));
+		vp = glm::scale(vp, glm::vec3(3.0f, 3.0f, 1.0f));
+		glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(vp));
+
+		glActiveTexture(GL_TEXTURE0);
+				
+		glBindTexture(GL_TEXTURE_2D, fadeTexture.id);
+		glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
+		while (((err = glGetError())) != GL_NO_ERROR) {
+			pngDebug::output("OpenGL error when rendering TRIANGLES");
+		}
+		
+		glUseProgram(0);
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+	}
 
 
 	void editorRenderingSystemType::init() {
@@ -547,7 +597,7 @@ namespace png {
 		RenderBatch::Flush();
 		//================ BATCH RENDERING ================//
 		//drawSelectedEntityOutline(engineType::getSelectedEntity());
-
+		renderingSystemType::drawFadeInOut();
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
 	}
