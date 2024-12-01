@@ -7,11 +7,35 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public class inputHandler : entityType
+    /// <summary>
+    ///     Simple input handler to manage number of items draggable at a time
+    /// </summary>
+    public class inputHandler
     {
-        public inputHandler() 
-        {
-            
-        }
+        //private int tileHoldLimit = 1;
+        //private int currHoldAmt = 0;
+
+        //public static inputHandler Instance;
+
+        //public void incrementTileHold()
+        //{
+        //    if (!checkHoldLimit())
+        //    {
+        //        currHoldAmt++;
+        //    }
+        //}
+
+        //public void decrementTileHold()
+        //{
+        //    if (currHoldAmt > 0)
+        //    {
+        //        currHoldAmt--;
+        //    }
+        //}
+
+        //public bool checkHoldLimit()
+        //{
+        //    return currHoldAmt >= tileHoldLimit;
+        //}
     }
 }
