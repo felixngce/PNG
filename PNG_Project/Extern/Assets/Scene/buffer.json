@@ -33,8 +33,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": -107374176.0,
-                "Height": -107374176.0
+                "Width": 1920.0,
+                "Height": 1080.0
             },
             "Script Component": {
                 "Script Name": "png.gameController",
@@ -830,8 +830,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -392.0,
-                "y": 400.0,
+                "x": -394.0,
+                "y": 398.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -871,8 +871,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -288.0,
-                "y": 400.0,
+                "x": -282.0,
+                "y": 408.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -908,8 +908,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -184.0,
-                "y": 400.0,
+                "x": -140.8148651123047,
+                "y": 392.1482849121094,
                 "z": 4
             },
             "Transform Matrix": {
@@ -929,8 +929,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": -107374176.0,
+                "Height": -107374176.0
             }
         },
         {
@@ -945,8 +945,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -288.0,
-                "y": 152.0,
+                "x": -284.0,
+                "y": 158.0,
                 "z": 3
             },
             "Transform Matrix": {

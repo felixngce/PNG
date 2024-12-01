@@ -196,7 +196,11 @@ namespace png {
 		GLint viewport[4];
 		glGetIntegerv(GL_VIEWPORT, viewport);
 		availableSize = ImVec2(viewport[2] / 2.f, viewport[3] / 2.f);
+#ifdef ENABLE_EDITOR
 		InputHandler::isMouseInScreen(screenPos, availableSize); // Update scene mouse position
+#else
+		InputHandler::isMouseInScreen(window->ptr_window); // Update scene mouse position
+#endif
 		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 
 		// Render the texture at the framebuffer's size

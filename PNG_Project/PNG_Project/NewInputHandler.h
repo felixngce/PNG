@@ -112,7 +112,6 @@ public:
     static InputEvents::Dispatcher dispatcher;
     // Function to get the current mouse position
 
-    static void getMousePosition(double& x, double& y);
     static bool spawning;
     static bool audio5;
     static bool audio6;
@@ -129,8 +128,15 @@ public:
     static ImVec2 mouseDragOffset;
     static ImVec2 mousePrevPos;
     static ImVec2 mouseScreenPos;
-
+#ifdef ENABLE_EDITOR
+    static void getMousePosition(double& x, double& y, GLFWwindow* window = nullptr);
     static bool isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
+
+
+#else
+    static void getMousePosition(double& x, double& y, GLFWwindow* window);
+    static bool isMouseInScreen(GLFWwindow* window);
+#endif
     static void getScenePosition(double& x, double& y);
 
 private:

@@ -131,8 +131,13 @@ namespace png {
 			#else
 			void getSceneMousePosition(Vector2DType* outPosition) {
 				double mouseX{}, mouseY{};
-				//glfwGetCursorPos(currentContextType::getWindowContext(), mouseX, mouseY));
-				//something
+				InputHandler::getScenePosition(mouseX, mouseY);
+				float fMouseX = static_cast<float>(mouseX);
+				float fMouseY = static_cast<float>(mouseY);
+				engineType::screenToWorldCoords(fMouseX, fMouseY, GLHelper::width, GLHelper::height);
+				outPosition->x = fMouseX - GLHelper::width / 2;
+				outPosition->y = -(- fMouseY + GLHelper::height / 2);
+				
 			}
 			#endif // ENABLE_EDITOR
 
