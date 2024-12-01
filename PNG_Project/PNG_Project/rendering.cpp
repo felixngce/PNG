@@ -506,14 +506,15 @@ namespace png {
 		static float alpha = 0.0f;
 	//	static bool fadeIn = true;
 		if (fadeIn) {
-			alpha += 0.01f;
+			alpha += 0.005f;
 			if (alpha >= 1.0f) {
 				alpha = 1.0f;
 				fadeIn = false;
+				InputHandler::faded = true;
 			}
 		}
 		else {
-			alpha -= 0.01f;
+			alpha -= 0.005f;
 			if (alpha <= 0.0f) {
 				alpha = 0.0f;
 				fadeIn = true;
@@ -602,7 +603,7 @@ namespace png {
 		//================ BATCH RENDERING ================//
 		//drawSelectedEntityOutline(engineType::getSelectedEntity());
 		//static bool prevValue = true;
-		if (true == fadeIn) {
+		if (true == InputHandler::fade) {
 			renderingSystemType::drawFadeInOut();
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);

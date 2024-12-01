@@ -180,6 +180,17 @@ namespace png {
 		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
 
 
+		/* -------------------------------------------start of scene manager code -------------------------------------------*/
+
+
+
+		if (InputHandler::faded == true) {
+			sceneManager.changeScene("Game_Libra_01");
+			InputHandler::faded = false;
+			InputHandler::fade = false;
+		}
+		/*------------------------------------------- end of scene manager code ------------------------------------*/
+
 		gui::load();
 
 		ImGui::Begin("Dockspace",nullptr, (ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize));
@@ -391,11 +402,13 @@ namespace png {
 					
 						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
 						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
-						
+						//InputHandler::fade = true;
+
 						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
 						std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 						size_t dotPosition = fileName.find_last_of('.');
-						systemManager.renderingSystem->toggleFade();
+						//systemManager.renderingSystem->toggleFade();
+						InputHandler::fade = false;
 
 						/*for (int i = 0; i < 10; i++) {
 							systemManager.renderingSystem->drawFadeInOut();

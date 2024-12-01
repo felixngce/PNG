@@ -114,6 +114,8 @@ public:
 
     static void getMousePosition(double& x, double& y);
     static bool spawning;
+    static bool fade;
+    static bool faded;
     static bool audio5;
     static bool audio6;
     static bool audio7;
