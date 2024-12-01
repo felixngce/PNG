@@ -33,8 +33,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1920.0,
-                "Height": 1080.0
+                "Width": -107374176.0,
+                "Height": -107374176.0
             },
             "Script Component": {
                 "Script Name": "png.gameController",
@@ -861,7 +861,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 23
             },
             "Color Component": {
@@ -894,11 +894,15 @@
                 "isGrid": false,
                 "Width": 76.80000305175781,
                 "Height": 76.80000305175781
+            },
+            "Script Component": {
+                "Script Name": "png.tileDown",
+                "Referenced Entities": []
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 24
             },
             "Color Component": {
@@ -931,6 +935,10 @@
                 "isGrid": false,
                 "Width": 76.80000305175781,
                 "Height": 76.80000305175781
+            },
+            "Script Component": {
+                "Script Name": "png.tileLeft",
+                "Referenced Entities": []
             }
         },
         {
