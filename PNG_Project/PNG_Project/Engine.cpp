@@ -143,7 +143,7 @@ namespace png {
 				std::cout << "Editor Mode" << std::endl;
 		#else
 				currentContext.getSceneContext().setState(testSceneStateType::kPlay);
-				currentContext.getEditorContext().reloadScript = true;
+				//currentContext.getEditorContext().reloadScript = true;
 				std::cout << "Game Runtime Mode" << std::endl;
 		#endif
 
@@ -160,6 +160,7 @@ namespace png {
 
 
 		sceneManager.loadScene("Game_Libra_01");
+		currentContext.getEditorContext().reloadScript = true;
 
 		running = true;
 		return kOk;

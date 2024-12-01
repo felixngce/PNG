@@ -130,6 +130,8 @@ namespace png {
 			}
 			#else
 			void getSceneMousePosition(Vector2DType* outPosition) {
+				double mouseX{}, mouseY{};
+				//glfwGetCursorPos(currentContextType::getWindowContext(), mouseX, mouseY));
 				//something
 			}
 			#endif // ENABLE_EDITOR
