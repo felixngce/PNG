@@ -25,9 +25,15 @@ namespace png {
 		unloadScene();
 		loadScene(newScene);
 		currentContextType::getInstance().getEditorContext().reloadScript = true;
-
-
+		currentContextType::getInstance().getEditorContext().reloadIndex = true;
 	}
+
+	//void sceneManagerType::changeSceneWithTransition(const std::string& newScene) {
+	//	//invokeOnUnloadScene();
+	//	//invokeOnLoadScene();
+
+	//	currentScene = newScene;
+	//}
 
 	void sceneManagerType::unloadScene() {
 		//invokeOnUnloadScene();

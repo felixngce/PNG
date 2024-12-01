@@ -312,14 +312,9 @@ namespace png {
 
 
 
-				//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
 
 			}
-			//if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.getEntityStatus(i) == entityStatus::kIsPrefab) {
-			//	//(componentFactory.isEntity(i))
-			//	prefabCount++;
-			//	prefabArr.emplace_back(i);
-			//}
+
 		
 			if (entityCount == componentFactory.getEntityCount()) {
 				break;

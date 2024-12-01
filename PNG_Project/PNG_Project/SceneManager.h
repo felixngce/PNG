@@ -34,6 +34,15 @@ namespace png{
 		*/
 		/**************************************************************************/
 		void changeScene(const std::string& newScene);
+		/**************************************************************************/
+		/*
+		\brief
+			Unload the current scene and load the new Scene
+		\param newScene
+			scene name of new scene
+		*/
+		/**************************************************************************/
+		void changeSceneWithTransition(const std::string& newScene, float transitionTime);
 
 		/**************************************************************************/
 		/*
