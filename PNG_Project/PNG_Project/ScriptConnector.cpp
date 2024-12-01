@@ -130,7 +130,14 @@ namespace png {
 			}
 			#else
 			void getSceneMousePosition(Vector2DType* outPosition) {
-				//something
+				double mouseX{}, mouseY{};
+				InputHandler::getScenePosition(mouseX, mouseY);
+				float fMouseX = static_cast<float>(mouseX);
+				float fMouseY = static_cast<float>(mouseY);
+				engineType::screenToWorldCoords(fMouseX, fMouseY, GLHelper::width, GLHelper::height);
+				outPosition->x = fMouseX - GLHelper::width / 2;
+				outPosition->y = -(- fMouseY + GLHelper::height / 2);
+				
 			}
 			#endif // ENABLE_EDITOR
 
@@ -166,7 +173,9 @@ namespace png {
 				position->pos.y = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.y;
 			}
 			void positionComponenSetData(entityType entityID, positionComponentType* position) {
+				positionComponentType posData = scriptConnectorType::getInstance().getData<positionComponentType>(entityID);
 				positionComponentType newPosition = *position;
+				newPosition.layer = posData.layer;
 				scriptConnectorType::getInstance().setData<positionComponentType>(entityID, std::move(newPosition));
 			}
 

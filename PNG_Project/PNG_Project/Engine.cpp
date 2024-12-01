@@ -101,6 +101,8 @@ namespace png {
 		//Vector3DType vector3d;
 		//VectorTests += vector3d.vector3dTestCases();
 
+
+
 		/****Engine component Init****/
 		window->init();
 		camera = { static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height), glm::vec3(0.0f,0.0f,10.0f) };
@@ -154,6 +156,7 @@ namespace png {
 		}
 		//================ FONT RENDERING ================//
 
+
 		sceneManager.loadScene("Game_Libra_01");
 		currentContext.getEditorContext().reloadScript = true;
 
@@ -193,7 +196,11 @@ namespace png {
 		GLint viewport[4];
 		glGetIntegerv(GL_VIEWPORT, viewport);
 		availableSize = ImVec2(viewport[2] / 2.f, viewport[3] / 2.f);
+#ifdef ENABLE_EDITOR
 		InputHandler::isMouseInScreen(screenPos, availableSize); // Update scene mouse position
+#else
+		InputHandler::isMouseInScreen(window->ptr_window); // Update scene mouse position
+#endif
 		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 
 		// Render the texture at the framebuffer's size
