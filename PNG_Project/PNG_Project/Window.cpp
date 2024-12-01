@@ -127,7 +127,6 @@ namespace png {
 		// Get the primary monitor
 		ptr_monitor = glfwGetPrimaryMonitor();
 		if (!ptr_monitor) {
-			std::cerr << "Failed to get primary monitor\n";
 			glfwDestroyWindow(window);
 			glfwTerminate();
 			return;
@@ -140,8 +139,7 @@ namespace png {
 		int monitorWidth = GLHelper::monitorDimension->width;
 		int monitorHeight = GLHelper::monitorDimension->height;
 
-		// Print monitor resolution
-		std::cout << "Monitor Resolution: " << monitorWidth << "x" << monitorHeight << '\n';
+		
 	 }
 
 	void GLHelper::toggleFullscreen(GLFWwindow* window) {
@@ -149,8 +147,7 @@ namespace png {
 	
 			// Switch to windowed mode
 			glfwSetWindowMonitor(window, nullptr, windowPosX, windowPosY, GLHelper::width, GLHelper::height, 0);
-			std::cout << "Switched to windowed mode.\n";
-
+			
 		}
 		else if (!glfwGetWindowMonitor(window)) {
 			// Save current window position and size
@@ -160,8 +157,7 @@ namespace png {
 			GLHelper::getMonitorDimension(window);
 
 			glfwSetWindowMonitor(window, ptr_monitor, 0, 0, monitorDimension->width, monitorDimension->height, monitorDimension->refreshRate);
-			std::cout << "Switched to fullscreen mode.\n";
-
+			
 	
 		}
 	}

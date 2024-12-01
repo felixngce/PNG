@@ -64,7 +64,7 @@ namespace png {
 			dataRef.pos.y = component["y"].GetFloat();
 
 			if (!component.HasMember("z") || !component["z"].IsUint64()) {
-				std::cerr << "No member z" << "Function " << __FUNCSIG__ << std::endl;
+				return;
 			}
 
 			dataRef.layer = component["z"].GetUint64();
@@ -307,25 +307,21 @@ namespace png {
 
 		void deserializeComponentData(spriteSheetComponentType& dataRef, rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("SpriteSheet Component") || !entityObject["SpriteSheet Component"].IsObject()) {
-				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			const rapidjson::Value& component = entityObject["SpriteSheet Component"];
 
 			if (!component.HasMember("Rows") || !component["Rows"].IsUint64()) {
-				std::cerr << "No SpriteSheet Rows " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.rows = component["Rows"].GetUint64();
 
 			if (!component.HasMember("Columns") || !component["Columns"].IsUint64()) {
-				std::cerr << "No SpriteSheet Columns " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.columns = component["Columns"].GetUint64();
 
 			if (!component.HasMember("animationSpeed") || !component["animationSpeed"].IsFloat()) {
-				std::cerr << "No SpriteSheet animationSpeed " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.animationSpeed = component["animationSpeed"].GetFloat();

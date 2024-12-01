@@ -532,7 +532,6 @@ namespace png {
 		glBindTexture(GL_TEXTURE_2D, fadeTexture.id);
 		glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 		while (((err = glGetError())) != GL_NO_ERROR) {
-			pngDebug::output("OpenGL error when rendering TRIANGLES");
 		}
 		
 		glUseProgram(0);
@@ -736,19 +735,15 @@ namespace png {
 			glUseProgram(basicColored.id);  // Activate the shader program before rendering
 			glBindVertexArray(lineMesh.vao);
 			while ((err = glGetError()) != GL_NO_ERROR) {
-				pngDebug::output("OpenGL error when rendering 1");
 			}
 			glUniformMatrix4fv(modelColoredLocation, 1, GL_FALSE, glm::value_ptr(glmModelMatrix));
 			while ((err = glGetError()) != GL_NO_ERROR) {
-				pngDebug::output("OpenGL error when rendering 2");
 			}
 			glUniformMatrix4fv(projColoredLocation, 1, GL_FALSE, glm::value_ptr(vp));
 			while ((err = glGetError()) != GL_NO_ERROR) {
-				pngDebug::output("OpenGL error when rendering 3");
 			}
 			glDrawElements(GL_LINES, lineMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 			while ((err = glGetError()) != GL_NO_ERROR) {
-				pngDebug::output("OpenGL error when rendering 4");
 			}
 			glUseProgram(0);
 			glBindFramebuffer(GL_FRAMEBUFFER, 0);

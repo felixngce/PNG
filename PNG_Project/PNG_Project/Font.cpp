@@ -61,17 +61,17 @@ namespace png {
 
     bool FontRenderer::LoadFont(const std::string& fontPath, int fontSize, int texture_slot) {
         // Initialize FreeType library
-        FT_Library ft;
-        if (FT_Init_FreeType(&ft)) {
+        FT_Library ftLibrary;
+        if (FT_Init_FreeType(&ftLibrary)) {
             //std::cerr << "ERROR: Could not initialize FreeType Library" << std::endl;
             return false;
         }
 
         // Load the font face
         FT_Face face;
-        if (FT_New_Face(ft, fontPath.c_str(), 0, &face)) {
+        if (FT_New_Face(ftLibrary, fontPath.c_str(), 0, &face)) {
             //std::cerr << "ERROR: Failed to load font: " << fontPath << std::endl;
-            FT_Done_FreeType(ft);
+            FT_Done_FreeType(ftLibrary);
             return false;
         }
 

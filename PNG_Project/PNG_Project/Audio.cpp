@@ -155,7 +155,7 @@ namespace png {
                 sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
             }
         }
-        catch (const std::exception& ex) {
+        catch (const std::exception&) {
             //std::cerr << "Error: Failed to play audio '" << audioName << "'. " << ex.what() << std::endl;
         }
     }
@@ -226,8 +226,7 @@ namespace png {
                 }
             }
         }
-        catch (const std::exception& ex) {
-            std::cerr << "Error: Failed to get channel ID" << ex.what() << std::endl;
+        catch (const std::exception&) {
         }
         return 0;
     }

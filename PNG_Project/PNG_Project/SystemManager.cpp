@@ -89,9 +89,7 @@ namespace png {
 		time = measureTime([this]() {transformationSystem.update(); });
 
 		time = measureTime([this]() {animationSystem.update(); });
-		str = "Transformation System time/frame: " + std::to_string(time);
-		pngDebug::output(str, 255, 255, 255);
-
+		
 		time = measureTime([this]() {renderingSystem->update(); });
 
 		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;

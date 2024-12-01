@@ -73,8 +73,8 @@ namespace png {
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
 	char globalText[256];
-	ImVec2 engineType::windowPos{ 0,0 };
-	ImVec2 engineType::windowSize{ 0,0 };
+	Vector2DType engineType::windowPos{ 0,0 };
+	Vector2DType engineType::windowSize{ 0,0 };
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
 	static bool recalculate = true;       // Trigger recalculation
 
@@ -146,7 +146,7 @@ namespace png {
 		if (!FontRenderer::LoadFont(fontPath, fontSize, 27)) {}
 		//================ FONT RENDERING ================//
 		//================ SCENE LOADING =================//
-		sceneManager.loadScene("scene_01");
+		sceneManager.loadScene("Game_Libra_01");
 		//================ SCENE LOADING =================//
 		running = true;
 		return kOk;
@@ -165,7 +165,7 @@ namespace png {
 
 		if (InputHandler::isEntityDragging) {
 			InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
-			InputHandler::mouseDragOffset = ImVec2(static_cast<float>(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x), static_cast<float>(InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y)));
+			InputHandler::mouseDragOffset = Vector2DType(static_cast<float>(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x), static_cast<float>(InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y)));
 			//std::cout << "\nPress x: " << InputHandler::mouseDragPressPosx << ", Press y: " << InputHandler::mouseDragPressPosy;
 			//std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
 			InputHandler::mouseDragOffset = { 0.0, 0.0 };
