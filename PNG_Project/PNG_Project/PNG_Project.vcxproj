@@ -242,8 +242,10 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <None Include="..\Extern\Assets\Shaders\Basic_Colored.vert" />
     <None Include="..\Extern\Assets\Shaders\Basic_Color_Picker.frag" />
     <None Include="..\Extern\Assets\Shaders\Basic_Color_Picker.vert" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite _Alpha.vert" />
     <None Include="..\Extern\Assets\Shaders\Basic_Sprite.frag" />
     <None Include="..\Extern\Assets\Shaders\Basic_Sprite.vert" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite_Alpha.frag" />
     <None Include="..\Extern\Assets\Shaders\BatchShader.frag" />
     <None Include="..\Extern\Assets\Shaders\BatchShader.vert" />
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag" />

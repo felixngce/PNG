@@ -157,7 +157,8 @@ namespace png {
 		//================ FONT RENDERING ================//
 
 
-		sceneManager.loadScene("Game_Libra_01");
+		sceneManager.loadScene("Main_Menu");
+		//sceneManager.loadScene("Game_Libra_01");
 		currentContext.getEditorContext().reloadScript = true;
 
 		running = true;
@@ -185,6 +186,22 @@ namespace png {
 
 		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
 
+
+		/* -------------------------------------------start of scene manager code -------------------------------------------*/
+
+		//TEMPORARY FOR PRTOTOTYPE
+		if (InputHandler::playTransitionAudio == true) {
+			//systemManager.playAudio("03.Gift_Linear");
+			InputHandler::playTransitionAudio = false;
+		}
+
+
+		if (InputHandler::faded == true) {
+			sceneManager.changeScene("Game_Libra_01");
+			std::cout << "You're playing" << std::endl;
+			InputHandler::faded = false;
+		}
+		/*------------------------------------------- end of scene manager code ------------------------------------*/
 
 		gui::load();
 
@@ -325,8 +342,79 @@ namespace png {
 		}
 
 		/*Start Assets Explorer Here*/
-		static gui::contentBrowserPanel s;
-		s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);
+		/*static gui::contentBrowserPanel s;
+		s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);*/
+		ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
+		//ImGui::Begin("Assets Explorer", 0);
+		static std::filesystem::path assetsPath = "../Extern/Assets";
+		static std::filesystem::path mCurrentDirectory = "../Extern/Assets";
+		if (mCurrentDirectory != std::filesystem::path(assetsPath)) {
+			if (ImGui::Button("<-")) {
+				mCurrentDirectory = mCurrentDirectory.parent_path();
+			}
+		}
+		for (auto& directoryEntry : std::filesystem::directory_iterator(mCurrentDirectory)) {
+			const auto path = directoryEntry.path();
+			auto relativePath = std::filesystem::relative(path, assetsPath);
+			std::string relativePathString = relativePath.string();
+			if (directoryEntry.is_directory()) {
+				if (ImGui::Button(relativePathString.c_str())) {
+					mCurrentDirectory /= path.filename();
+				}
+			}
+			else {
+				if (ImGui::Button(relativePathString.c_str())) {
+					std::string s = relativePathString.substr(0, relativePathString.find_first_of("\\"));
+					if (s == "Scene") {
+						for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
+							if (componentFactory.getEntityCount() == 0) {
+								break;
+							}
+							if (componentFactory.entityIsActive(i)) {
+								componentFactory.removeEntity(i);
+							}
+						}
+						//componentFactory.removeEntity(selectedEntity);
+						//pngDebug::output("All Objects Deleted");
+						entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
+						png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
+						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+					
+						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
+						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
+						//InputHandler::fade = true;
+
+						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+						std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						size_t dotPosition = fileName.find_last_of('.');
+						//systemManager.renderingSystem->toggleFade();
+						InputHandler::fade = false;
+
+						/*for (int i = 0; i < 10; i++) {
+							systemManager.renderingSystem->drawFadeInOut();
+						}*/
+
+						// Remove the extension if a dot is found
+						if (dotPosition != std::string::npos) {
+							fileName = fileName.substr(0, dotPosition);
+							std::string currSceneName = fileName;
+						}
+						selectedEntity = NO_ENTITY;
+						entitiesArr.clear();
+						//renderingSystemType::drawFadeInOut();
+						//RenderBatch::DrawQuad({ 0, 0 }, { GLHelper::width, GLHelper::height }, { 255, 0, 0, 255 }, 0, 0, 0, GLHelper::width, 0, GLHelper::width, GLHelper::height, 0, GLHelper::height);
+
+					}
+					if (s == "Prefab") {
+						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						componentFactory.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+
+					}
+				}
+			}
+		}
+		ImGui::End();
 		/*End Assets Explorer Here*/
 
 		static std::vector<std::string> texKeys;
@@ -847,8 +935,8 @@ namespace png {
 		/// <summary>
 		/// COLOR PICKER FOR BACKGROUND & OBJECTS (IF TEXTURE COLOR IS MODIFIABLE)
 		/// </summary>
-		
-		ImGui::ColorPicker4("Color Picker", color);
+		//ImGui::ColorPicker4("Color Picker", color);
+
 		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
 			if (selectedEntity != NO_ENTITY) {
 				xformComponentType xformData;
@@ -1283,6 +1371,8 @@ namespace png {
 				}
 			}
 			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
+			entitiesArr.clear();
+			selectedEntity = NO_ENTITY;
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();

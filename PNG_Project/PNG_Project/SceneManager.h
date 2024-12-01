@@ -50,7 +50,7 @@ namespace png{
 			Unload the current scene and call for the onUnloadScene in c# script
 		*/
 		/**************************************************************************/
-		void unloadScene();\
+		void unloadScene();
 
 		/**************************************************************************/
 		/*
