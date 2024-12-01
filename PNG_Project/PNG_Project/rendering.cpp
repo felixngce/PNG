@@ -493,14 +493,17 @@ namespace png {
 	}
 
 
-
+	void renderingSystemType::toggleFade() {
+		fadeIn = !fadeIn;
+		drawFadeInOut();
+	}
 	void renderingSystemType::drawFadeInOut() {
 		GLuint err;
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 		shaderType basicSpriteAlpha = assetsManager.getAsset<shaderType>("Basic_Sprite_Alpha");
 		textureType fadeTexture = assetsManager.getAsset<textureType>("Black_Texture");
 		static float alpha = 0.0f;
-		static bool fadeIn = true;
+	//	static bool fadeIn = true;
 		if (fadeIn) {
 			alpha += 0.01f;
 			if (alpha >= 1.0f) {

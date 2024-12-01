@@ -395,7 +395,7 @@ namespace png {
 						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
 						std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 						size_t dotPosition = fileName.find_last_of('.');
-						systemManager.renderingSystem->drawFadeInOut();
+						systemManager.renderingSystem->toggleFade();
 
 						// Remove the extension if a dot is found
 						if (dotPosition != std::string::npos) {

@@ -48,9 +48,10 @@ namespace png {
 		virtual void update() override;
 		virtual void render();
 		virtual void terminate() override;
-		void drawFadeInOut();
+		void toggleFade();
 
 	protected:
+		void drawFadeInOut();
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
 		void setupQuadGeometry();
@@ -71,6 +72,7 @@ namespace png {
 		void cleanup();
 
 	private:	
+		bool fadeIn = true;
 		//textureType texture;
 		size_t entityCount;
 
