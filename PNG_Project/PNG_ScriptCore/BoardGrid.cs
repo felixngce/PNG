@@ -30,7 +30,6 @@ namespace png
             activeTileEntity = tileEntity;
         }
 
-
         public entityType getActiveTile()
         {
             return activeTileEntity;

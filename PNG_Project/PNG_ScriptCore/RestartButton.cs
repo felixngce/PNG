@@ -23,8 +23,8 @@ namespace png
 
             if (inputType.isKeyPressed(keycodeType.kR) || isAonB(mousePos, btnPos.pos, texSize.x, texSize.y) && inputType.isMousePressed(0))
             {
-                sceneManager.loadScene("Game_Libra_01");
-                currentContext.getEditorContext().reloadScript = true;
+                //sceneManager.loadScene("Game_Libra_01");
+                //currentContext.getEditorContext().reloadScript = true;
             }
         }
 
