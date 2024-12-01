@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 0
             },
             "Color Component": {
@@ -35,6 +35,10 @@
                 "isGrid": false,
                 "Width": 1920.0,
                 "Height": 1080.0
+            },
+            "Script Component": {
+                "Script Name": "png.gameController",
+                "Referenced Entities": []
             }
         },
         {

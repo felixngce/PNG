@@ -275,3 +275,7 @@ Sun Dec  1 04:37:19 2024
 No mono Type found in this entity
 No component found
 No component found
+Sun Dec  1 15:09:13 2024
+accessing invalid component
+Sun Dec  1 15:09:49 2024
+accessing invalid component

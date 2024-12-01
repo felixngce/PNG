@@ -60,6 +60,7 @@
     <Compile Include="Coordinate.cs" />
     <Compile Include="Entity.cs" />
     <Compile Include="Factory.cs" />
+    <Compile Include="GameController.cs" />
     <Compile Include="Input.cs" />
     <Compile Include="InternalCall.cs" />
     <Compile Include="None.cs" />
