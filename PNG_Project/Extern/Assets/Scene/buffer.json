@@ -820,7 +820,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 22
             },
             "Color Component": {
@@ -853,6 +853,10 @@
                 "isGrid": false,
                 "Width": 76.80000305175781,
                 "Height": 76.80000305175781
+            },
+            "Script Component": {
+                "Script Name": "png.tileUp",
+                "Referenced Entities": []
             }
         },
         {

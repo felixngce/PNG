@@ -9,34 +9,30 @@ namespace png
 {
     public class boardGrid
     {
-
-        
-        private positionComponentType gridPos;
-        private int gridType; //0 = empty, 1 = Star, 2 = Arrow
         private coordinate coord;
+        private vector2DType gridPos;
+        private int gridType; //0 = empty, 1 = Star, 2 = Arrow
 
-        //void onCreate()
-        //{
-        //    gridPos = getComponent<positionComponentType>();
-        //    setGridPosition(new coordinate(0, 0, boardSide.left), new vector2DType(0, 0));
-        //}
+        public boardGrid(coordinate coord, vector2DType gridPos, int gridType)
+        {
+            this.coord = coord;
+            this.gridPos = gridPos;
+            this.gridType = gridType;
+        }
 
-        //void onUpdate(double dt)
-        //{
+        public coordinate GetCoordinate() 
+        {
+            return coord; 
+        }
 
-        //}
+        public vector2DType getGridPos()
+        {
+            return gridPos;
+        }
 
-        //public void setGridPosition(coordinate coord, vector2DType gridPos)
-        //{
-        //    // Keep a reference to the positional variables
-        //    this.coord = coord;
-
-        //    // Calculate positions
-        //    float gridXPos = coord.x * gridPos.x;
-        //    float gridYPos = coord.y * gridPos.y;
-
-        //    // Set size and position of grids
-        //    this.gridPos.pos = new vector2DType(gridXPos, gridYPos);
-        //}
+        public int getGridType()
+        {
+            return gridType;
+        }
     }
 }

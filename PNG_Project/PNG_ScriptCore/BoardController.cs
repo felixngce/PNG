@@ -37,6 +37,8 @@ namespace png
 
         void onControllerCreate()
         {
+            #region Left Board Grids
+            // Referencing left grid entities
             entityType entID3 = new entityType(3);
             entityType entID4 = new entityType(4);
             entityType entID5 = new entityType(5);
@@ -46,44 +48,118 @@ namespace png
             entityType entID9 = new entityType(9);
             entityType entID10 = new entityType(10);
             entityType entID11 = new entityType(11);
+            lEntities = new entityType[] { entID3, entID4, entID5, entID6, entID7, entID8, entID9, entID10, entID11 };
 
-            lEntities = new entityType[] { entID3, entID4, entID5, entID6, entID7, entID8, entID9, entID10, entID11};
+            //// Initializing right grids
+            //boardGrid[] leftGrids = new boardGrid[lEntities.Count()];
 
+            //for (int i = 0; i < 3; i++)
+            //{
+            //    for (int j = 0; j < 3; j++)
+            //    {
+            //        boardSide side = boardSide.left;
+            //        coordinate coord = new coordinate(i, j, side);
+            //        int entityIndex = (i * 3) + j;
+            //        int gridType = GetGridType(entityIndex, side);
 
-            //lEntities[0] = new entityType(internalCall.getReferencedEntity(0, 1));
-            //lEntities[1] = new entityType(internalCall.getReferencedEntity(4, 0));
-            //lEntities[2] = new entityType(internalCall.getReferencedEntity(5, 0));
-            //lEntities[3] = new entityType(internalCall.getReferencedEntity(6, 0));
-            //lEntities[4] = new entityType(internalCall.getReferencedEntity(7, 0));
-            //lEntities[5] = new entityType(internalCall.getReferencedEntity(8, 0));
-            //lEntities[6] = new entityType(internalCall.getReferencedEntity(9, 0));
-            //lEntities[7] = new entityType(internalCall.getReferencedEntity(10, 0));
-            //lEntities[8] = new entityType(internalCall.getReferencedEntity(11, 0));
+            //        boardGrid grid = new boardGrid(coord, lEntities[entityIndex].getComponent<positionComponentType>().pos, gridType);
+            //        leftGrids[entityIndex] = grid;
+            //    }
+            //}
 
-            for (int i = 0; i < 9; i++) 
+            //lBoard = new board(leftGrids);
+            #endregion
+
+            #region Right Board Grids
+            // Referencing right grid entities
+            entityType entID12 = new entityType(12);
+            entityType entID13 = new entityType(13);
+            entityType entID14 = new entityType(14);
+            entityType entID15 = new entityType(15);
+            entityType entID16 = new entityType(16);
+            entityType entID17 = new entityType(17);
+            entityType entID18 = new entityType(18);
+            entityType entID19 = new entityType(19);
+            entityType entID20 = new entityType(20);
+            rEntities = new entityType[] { entID12, entID13, entID14, entID15, entID16, entID17, entID18, entID19, entID20 };
+
+            //// Initializing right grids
+            //boardGrid[] rightGrids = new boardGrid[rEntities.Count()];
+
+            //for (int i = 0; i < 3; i++)
+            //{
+            //    for (int j = 0; j < 3; j++)
+            //    {
+            //        boardSide side = boardSide.left;
+            //        coordinate coord = new coordinate(i, j, side);
+            //        int entityIndex = (i * 3) + j;
+            //        int gridType = GetGridType(entityIndex, side);
+
+            //        boardGrid grid = new boardGrid(coord, lEntities[entityIndex].getComponent<positionComponentType>().pos, gridType);
+            //        rightGrids[entityIndex] = grid;
+            //    }
+            //}
+
+            //rBoard = new board(rightGrids);
+            #endregion
+
+            for (int i = 0; i < lEntities.Count(); i++)
             {
                 Console.WriteLine(lEntities[i].entityID.ToString());
             }
 
-            //
-            lBoard = new board();
-            rBoard = new board();
 
-            //Populate each grid with it's position
+            for (int i = 0; i < rEntities.Count(); i++)
+            {
+                Console.WriteLine(rEntities[i].entityID.ToString());
+            }
         }
-        //void onCreate()
-        //{
-        //    getReferencedEntities(ref entities);
-        //    boards = new board[2];
-        //    //boards[0] = entities[2].getComponent<board>();
-        //    //boards[1] = entities[3].getComponent<board>();
 
-        //    //boards[0].entity.getComponent<positionComponentType>().pos = new vector2DType(0, 0);
-        //}
+        private int GetGridType(int entityIndex, boardSide side)
+        {
+            int gridType = 0; // default 0 = empty grid; 1 = white star
+            
+            if (side == boardSide.left)
+            {
+                #region Left Grid Types
+                switch (entityIndex)
+                {
+                    case 1:
+                    case 5:
+                    case 6:
+                    case 7:
+                        gridType = 1;
+                        break;
+                    default:
+                        gridType = 0;
+                        break;
+                }
+                #endregion
+            }
+            else
+            {
+                #region Right Grid Types
+                switch (entityIndex)
+                {
+                    case 0:
+                    case 2:
+                    case 4:
+                    case 6:
+                        gridType = 1;
+                        break;
+                    default:
+                        gridType = 0;
+                        break;
+                }
+                #endregion
+            }
 
-        //void onUpdate(double dt)
-        //{
+            return gridType;
+        }
 
-        //}
+        public boardGrid[] GetAllGrids() 
+        {
+            return lBoard.getBoardGrids().Concat(rBoard.getBoardGrids()).ToArray();
+        }
     }
 }
