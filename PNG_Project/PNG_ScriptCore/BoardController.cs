@@ -32,21 +32,33 @@ namespace png
 
         public boardController() 
         {
-            //onControllerCreate();
+            onControllerCreate();
         }
 
         void onControllerCreate()
         {
-            lEntities = new entityType[9];
-            lEntities[0] = new entityType(internalCall.getReferencedEntity(3, 0));
-            lEntities[1] = new entityType(internalCall.getReferencedEntity(4, 0));
-            lEntities[2] = new entityType(internalCall.getReferencedEntity(5, 0));
-            lEntities[3] = new entityType(internalCall.getReferencedEntity(6, 0));
-            lEntities[4] = new entityType(internalCall.getReferencedEntity(7, 0));
-            lEntities[5] = new entityType(internalCall.getReferencedEntity(8, 0));
-            lEntities[6] = new entityType(internalCall.getReferencedEntity(9, 0));
-            lEntities[7] = new entityType(internalCall.getReferencedEntity(10, 0));
-            lEntities[8] = new entityType(internalCall.getReferencedEntity(11, 0));
+            entityType entID3 = new entityType(3);
+            entityType entID4 = new entityType(4);
+            entityType entID5 = new entityType(5);
+            entityType entID6 = new entityType(6);
+            entityType entID7 = new entityType(7);
+            entityType entID8 = new entityType(8);
+            entityType entID9 = new entityType(9);
+            entityType entID10 = new entityType(10);
+            entityType entID11 = new entityType(11);
+
+            lEntities = new entityType[] { entID3, entID4, entID5, entID6, entID7, entID8, entID9, entID10, entID11};
+
+
+            //lEntities[0] = new entityType(internalCall.getReferencedEntity(0, 1));
+            //lEntities[1] = new entityType(internalCall.getReferencedEntity(4, 0));
+            //lEntities[2] = new entityType(internalCall.getReferencedEntity(5, 0));
+            //lEntities[3] = new entityType(internalCall.getReferencedEntity(6, 0));
+            //lEntities[4] = new entityType(internalCall.getReferencedEntity(7, 0));
+            //lEntities[5] = new entityType(internalCall.getReferencedEntity(8, 0));
+            //lEntities[6] = new entityType(internalCall.getReferencedEntity(9, 0));
+            //lEntities[7] = new entityType(internalCall.getReferencedEntity(10, 0));
+            //lEntities[8] = new entityType(internalCall.getReferencedEntity(11, 0));
 
             for (int i = 0; i < 9; i++) 
             {

@@ -9,15 +9,21 @@ namespace png
 {
     public class gameController : entityType
     {
-        private boardController boardController;
+        //boardController boardControllerData;
+        //private boardController boardControllerInst;
+        //protected positionComponentType tilePos;
+        //protected positionComponentType tilePos;
 
         void onCreate()
         {
-            boardController = new boardController();
+            new boardController();
+            //boardControllerData = new boardController();
+            //tilePos = getComponent<positionComponentType>();
         }
 
-        void onUpdate()
+        void onUpdate(double dt)
         {
+            
 
         }
     }

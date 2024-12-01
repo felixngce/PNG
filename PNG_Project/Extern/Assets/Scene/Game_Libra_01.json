@@ -38,7 +38,10 @@
             },
             "Script Component": {
                 "Script Name": "png.gameController",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    0,
+                    3
+                ]
             }
         },
         {
