@@ -399,6 +399,7 @@ namespace png {
 						}
 						selectedEntity = NO_ENTITY;
 						entitiesArr.clear();
+						//RenderBatch::DrawQuad({ 0, 0 }, { GLHelper::width, GLHelper::height }, { 255, 0, 0, 255 }, 0, 0, 0, GLHelper::width, 0, GLHelper::width, GLHelper::height, 0, GLHelper::height);
 
 					}
 					if (s == "Prefab") {
@@ -931,8 +932,8 @@ namespace png {
 		/// <summary>
 		/// COLOR PICKER FOR BACKGROUND & OBJECTS (IF TEXTURE COLOR IS MODIFIABLE)
 		/// </summary>
-		
-		ImGui::ColorPicker4("Color Picker", color);
+		//ImGui::ColorPicker4("Color Picker", color);
+
 		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
 			if (selectedEntity != NO_ENTITY) {
 				xformComponentType xformData;
@@ -1367,6 +1368,8 @@ namespace png {
 				}
 			}
 			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
+			entitiesArr.clear();
+			selectedEntity = NO_ENTITY;
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();
