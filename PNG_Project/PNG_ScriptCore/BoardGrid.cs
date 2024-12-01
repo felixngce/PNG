@@ -7,10 +7,13 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public class boardGrid : entityType
+    public class boardGrid
     {
-        //private positionComponentType gridPos;
-        //private coordinate coord;
+
+        
+        private positionComponentType gridPos;
+        private int gridType; //0 = empty, 1 = Star, 2 = Arrow
+        private coordinate coord;
 
         //void onCreate()
         //{
