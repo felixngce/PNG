@@ -90,7 +90,6 @@
     <ClInclude Include="Serialization.h">
       <Filter>File</Filter>
     </ClInclude>
-    <ClCompile Include="Debug.cpp" />
     <ClCompile Include="File.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="Engine.cpp" />

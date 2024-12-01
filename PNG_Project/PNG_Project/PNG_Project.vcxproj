@@ -119,7 +119,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions) ENABLE_EDITOR</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)Extern\mono\include;$(SolutionDir)Extern\rapidjson\include;$(SolutionDir)Extern\GLFW\include;$(SolutionDir)Extern\glad\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\freetype\include;$(SolutionDir)Extern\FMOD_API\core\inc;$(SolutionDir)Extern\FMOD_API\studio\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
