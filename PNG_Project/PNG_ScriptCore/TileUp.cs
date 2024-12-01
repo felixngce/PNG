@@ -6,38 +6,16 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public class tileUp : entityType
+    public class tileUp : tile
     {
-        protected positionComponentType tilePos;
-
-        void onCreate()
+        protected override void onCreate()
         {
-            tilePos = getComponent<positionComponentType>();
+            base.onCreate();
         }
 
-        void onUpdate(double dt)
+        protected override void onUpdate(double dt)
         {
-            //if (isMouseOnTile() && inputType.isMousePressed(0))
-            //{
-            //    tilePos.pos = internalCall.getSceneMousePosition();
-            //}
-        }
-
-        bool isMouseOnTile(vector2DType mousePos, vector2DType tilePos, float gridWidth, float gridHeight)
-        {
-            float halfGridWidth = gridWidth / 2;
-            float halfGridHeight = gridHeight / 2;
-            if (tilePos.x > mousePos.x - halfGridWidth &&
-                tilePos.x < mousePos.x + halfGridWidth &&
-                tilePos.y > mousePos.y - halfGridHeight &&
-                tilePos.y < mousePos.y + halfGridHeight)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+            base.onUpdate(dt);
         }
     }
 }
