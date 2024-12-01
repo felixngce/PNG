@@ -37,7 +37,8 @@ namespace png {
 
 	class logicSystemType : public baseSystemType {
 	public:
-		logicSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf } {}
+		logicSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf },
+			sceneManager{ sceneManagerRf } {}
 
 		/**************************************************************************/
 		/*!
@@ -92,6 +93,7 @@ namespace png {
 	private:
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
+		sceneManagerType& sceneManager;
 	};
 
 }

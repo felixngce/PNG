@@ -29,9 +29,10 @@ prior written consent of DigiPen Institute of Technology is prohibited
 									entityHasMonoComponent[managedType] = [](entityType entityID) {return scriptConnectorType::getInstance().hasComponent<componentName>(entityID);}\
 
 namespace png {
-	void png::scriptConnectorType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf) {
+	void png::scriptConnectorType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf) {
 		componentFactory = &factoryRf;
 		assetsManager = &assetsManagerRf;
+		sceneManager = &sceneManagerRf;
 		addFunction();
 		addComponents();
 	}
@@ -79,6 +80,8 @@ namespace png {
 		ADD_INTERNAL_CALL(isKeyPressed);
 
 		ADD_INTERNAL_CALL(getTextureSize);
+
+		ADD_INTERNAL_CALL(fromMenuToLevel);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -237,6 +240,12 @@ namespace png {
 			void textureComponentSetData(entityType entityID, textureComponentType* texture) {
 				textureComponentType newTexture = *texture;
 				scriptConnectorType::getInstance().setData<textureComponentType>(entityID, std::move(newTexture));
+			}
+
+
+			//Scene
+			void fromMenuToLevel() {
+				scriptConnectorType::getInstance().changeScene("Game_Libra_01");
 			}
 		}
 	}
