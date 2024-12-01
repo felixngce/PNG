@@ -12,6 +12,7 @@ namespace png
         void onCreate()
         {
             new boardController();
+            //new inputHandler();
         }
 
         void onUpdate(double dt)

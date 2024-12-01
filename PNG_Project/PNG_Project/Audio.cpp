@@ -104,7 +104,7 @@ namespace png {
 
         bgmVolume = 0.75f;
         sfxVolume = 0.75f;
-        selectedBGMName.push_back("03.Gift_Linear");
+        selectedBGMName.push_back("Meaning_BGM-1_Loop_A_120bpm");
         
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 

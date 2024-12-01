@@ -51,7 +51,6 @@ namespace png
                 coordinate targetGridCoord = new coordinate(activeGridCoord.x, activeGridCoord.y + 1, activeGridCoord.side);
 
                 // If iterated grid is above active grid, it means the target grid is found
-                // y + 1 as tile targets upwards
                 if (itrGridCoord == targetGridCoord)
                 {
                     //Console.WriteLine("from grid coord: " + activeGrid.getGridCoordinate().x + "/" + activeGrid.getGridCoordinate().y);
