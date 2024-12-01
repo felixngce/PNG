@@ -98,7 +98,8 @@ namespace png {
 		str = "Rendering System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
-		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
+		time = measureTime([this]() {audioSystem.update(); });
+		//time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
 		//if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 
 		//}

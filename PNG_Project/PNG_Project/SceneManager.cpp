@@ -23,6 +23,7 @@ namespace png {
 	void sceneManagerType::changeScene(const std::string& newScene) {
 		unloadScene();
 		loadScene(newScene);
+
 	}
 
 	void sceneManagerType::unloadScene() {

@@ -43,6 +43,9 @@ namespace png {
 		for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
 			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				const scriptComponentType& script = componentFactory.getComponentData<scriptComponentType>(i);
+				for (auto& leScript : script.referencedEntity) {
+					std::cout << "Script values: " << leScript;
+				}
 				scriptEngineType::getInstance().createInstance(i, script.scriptName);
 			}
 		}
@@ -64,6 +67,7 @@ namespace png {
 
 		for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
 			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+				std::cout << "Updating entity: " << i << std::endl;
 				scriptEngineType::getInstance().instanceOnUpdate(i, dt);
 			}
 		}

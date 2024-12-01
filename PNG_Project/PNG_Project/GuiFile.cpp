@@ -167,6 +167,7 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
                     pngDebug::output("All Objects Deleted");
                     entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
                     png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
+                    png::currentContextType::getInstance().getEditorContext().reloadScript = true;
                     //relativePathString.substr(relativePathString.find_last_of("\\") + 1);
                     factoryRf.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
                     std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
