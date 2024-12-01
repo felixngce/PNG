@@ -51,6 +51,7 @@ namespace png {
 		bool hasBackground;
 		bool hasDebug;
 		bool reloadScript;
+		bool reloadIndex;
 	};
 	
 	class currentContextType {

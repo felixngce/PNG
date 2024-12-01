@@ -1,7 +1,7 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file FontRenderer.h
+\file Font.h
 \author Peh Jun Wei Gabriel, 2301454, peh.j
 \par peh.j@digipen.edu
 \date November 8, 2024
@@ -30,6 +30,7 @@ prior written consent of DigiPen Institute of Technology is prohibited.
 #include "RenderBatch.h"
 
 namespace png {
+
 	struct Character {
 		GLuint TextureID;       // Texture ID of the glyph atlas (not needed if the atlas is handled separately)
 		glm::ivec2 Size;        // Size of the glyph in pixels
@@ -66,4 +67,6 @@ namespace png {
 
 
 	};
+
 }
+

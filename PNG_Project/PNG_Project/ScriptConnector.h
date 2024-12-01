@@ -21,6 +21,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <functional>
 
 #include "Factory.h"
+#include "Assets.h"
 
 namespace png {
 	/*
@@ -36,7 +37,7 @@ namespace png {
 		\param factoryRf
 			reference to the component Factory
 		*/
-		void init(factoryType& factoryRf);
+		void init(factoryType& factoryRf, assetsManagerType& assetsManagerRf);
 
 		/*
 		\brief
@@ -51,7 +52,19 @@ namespace png {
 		const T& getData(entityType entityID) {
 			return componentFactory->getComponentData<T>(entityID);
 		}
-
+		/*
+		\brief
+			Get the asset data of the given assetName
+			template type is the asset Type
+		\param assetName
+			Asset Name used as key to get the data
+		return
+			const reference of the data
+		*/
+		template<typename T>
+		const T& getAssetData(const std::string& assetName) {
+			return assetsManager->getAsset<T>(assetName);
+		}
 		/*
 		\brief
 			SEt the data of the selected entity of the type
@@ -79,6 +92,16 @@ namespace png {
 			true if mono component exist
 		*/
 		bool hasMonoComponent(MonoType* monoType, entityType entityID);
+
+		/*
+		\brief
+			Load Prefab into active entity
+		\param prefabName
+			the name of the prefab
+		\return
+			entity ID of the entity created from the prefab
+		*/
+		entityType loadPrefab(std::string prefabName);
 	protected:
 		/*
 		\brief
@@ -97,24 +120,33 @@ namespace png {
 		void addComponents();
 	private:
 		factoryType* componentFactory;
+		assetsManagerType* assetsManager;
 		std::unordered_map<MonoType*, std::function<bool(entityType)>> entityHasMonoComponent;
 	private:
-		scriptConnectorType() : componentFactory{}, entityHasMonoComponent{} {};
+		scriptConnectorType() : componentFactory{}, assetsManager{}, entityHasMonoComponent {} {};
 	};
 
+	/*/
+		Interncall Section: Internal Call Function is directly matching the internal call function in c# so that mono can connect both function and c# able to call c++ function
+	*/
 	namespace scriptFunction {
 		namespace internalCall {
 			//Entity
 			bool entityHasComponent(entityType entityID, MonoReflectionType* componentType);
 			entityType getReferencedEntity(entityType entityID, int index);
 			std::size_t getReferencedEntitySize(entityType entityID);
+			entityType loadPrefab(MonoString* prefabName);
 
 			//Input
+			void getSceneMousePosition(Vector2DType* posPtr);
 			bool isMousePressed(int button);
 			bool isMouseReleased(int button);
 			bool isKeyDown(int button);
 			bool isKeyReleased(int button);
 			bool isKeyPressed(int button);
+
+			//Assets
+			void getTextureSize(entityType entityID, Vector2DType* sizePtr);
 
 			//Component
 			void positionComponenSetData(entityType entityID, positionComponentType* position);
@@ -131,6 +163,9 @@ namespace png {
 
 			void audioComponentGetData(entityType entityID, audioComponentType* velocity);
 			void audioComponentSetData(entityType entityID, audioComponentType* velocity);
+
+			void textureComponentGetData(entityType entityID, textureComponentType* texture);
+			void textureComponentSetData(entityType entityID, textureComponentType* texture);
 		}
 	}
 

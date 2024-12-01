@@ -21,6 +21,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Component.h"
 #include "ScriptEngine.h"
 #include "NewInputHandler.h"
+#include "Engine.h"
 
 #define ADD_INTERNAL_CALL(functionName) mono_add_internal_call("png.internalCall::" #functionName, scriptFunction::internalCall::functionName)
 #define ADD_COMPONENT(componentName) componentFullName = "png."#componentName;\
@@ -28,8 +29,9 @@ prior written consent of DigiPen Institute of Technology is prohibited
 									entityHasMonoComponent[managedType] = [](entityType entityID) {return scriptConnectorType::getInstance().hasComponent<componentName>(entityID);}\
 
 namespace png {
-	void png::scriptConnectorType::init(factoryType& factoryRf) {
+	void png::scriptConnectorType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf) {
 		componentFactory = &factoryRf;
+		assetsManager = &assetsManagerRf;
 		addFunction();
 		addComponents();
 	}
@@ -42,6 +44,10 @@ namespace png {
 		else {
 			return entityHasMonoComponent[monoType](entityID);
 		}
+	}
+
+	entityType scriptConnectorType::loadPrefab(std::string prefabName) {
+		return componentFactory->loadPrefab(prefabName);
 	}
 
 	void scriptConnectorType::addFunction() {
@@ -57,15 +63,22 @@ namespace png {
 		ADD_INTERNAL_CALL(audioComponentGetData);
 		ADD_INTERNAL_CALL(audioComponentSetData);
 
+		ADD_INTERNAL_CALL(textureComponentGetData);
+		ADD_INTERNAL_CALL(textureComponentSetData);
+
 		ADD_INTERNAL_CALL(entityHasComponent);
 		ADD_INTERNAL_CALL(getReferencedEntity);
 		ADD_INTERNAL_CALL(getReferencedEntitySize);
+		ADD_INTERNAL_CALL(loadPrefab);
 
+		ADD_INTERNAL_CALL(getSceneMousePosition);
 		ADD_INTERNAL_CALL(isMousePressed);
 		ADD_INTERNAL_CALL(isMouseReleased);
 		ADD_INTERNAL_CALL(isKeyDown);
 		ADD_INTERNAL_CALL(isKeyReleased);
 		ADD_INTERNAL_CALL(isKeyPressed);
+
+		ADD_INTERNAL_CALL(getTextureSize);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -87,18 +100,39 @@ namespace png {
 				MonoType* monoComponentType = mono_reflection_type_get_type(componentType);
 				return scriptConnectorType::getInstance().hasMonoComponent(monoComponentType, entityID);
 			}
-
 			entityType getReferencedEntity(entityType entityID, int index) {
 				const std::vector<entityType>& array = scriptConnectorType::getInstance().getData<scriptComponentType>(entityID).referencedEntity;
 
 				return array[index];
 			}
-
 			std::size_t getReferencedEntitySize(entityType entityID) {
 				return scriptConnectorType::getInstance().getData<scriptComponentType>(entityID).referencedEntity.size();
 			}
+			entityType loadPrefab(MonoString* prefabName) {
+				char* utf8String = mono_string_to_utf8(prefabName);
+				std::string cppString(utf8String);
+				return scriptConnectorType::getInstance().loadPrefab(cppString);
+			}
 
 			//Input
+			#ifdef ENABLE_EDITOR
+			void getSceneMousePosition(Vector2DType* outPosition) {
+				double mouseX{}, mouseY{};
+				InputHandler::getScenePosition(mouseX, mouseY);
+
+				float fMouseX = static_cast<float>(mouseX);
+				float fMouseY = static_cast<float>(mouseY);
+				engineType::screenToWorldCoords(fMouseX, fMouseY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
+				outPosition->x = fMouseX - GLHelper::width / 2;
+				outPosition->y = -fMouseY + GLHelper::height / 2;
+			}
+			#else
+			void getSceneMousePosition(Vector2DType* outPosition) {
+				//something
+			}
+			#endif // ENABLE_EDITOR
+
+
 			bool isMousePressed(int button) {
 				return InputEvents::MouseButtonEvent::isMouseButtonPressed(button);
 			}
@@ -114,6 +148,15 @@ namespace png {
 			bool isKeyPressed(int button) {
 				return InputEvents::KeyEvent::isKeyPressed(button);
 			}
+
+			//Assets
+			void getTextureSize(entityType entityID, Vector2DType* texSize) {
+				std::string texName = scriptConnectorType::getInstance().getData<textureComponentType>(entityID).textureName;
+				textureType texData = scriptConnectorType::getInstance().getAssetData<textureType>(texName);
+				texSize->x = static_cast<float>(texData.width);
+				texSize->y = static_cast<float>(texData.height);
+			}
+
 
 			//Component
 			void positionComponentGetData(entityType entityID, positionComponentType* position) {
@@ -172,6 +215,17 @@ namespace png {
 			void audioComponentSetData(entityType entityID, audioComponentType* audio) {
 				audioComponentType newAudio = *audio;
 				scriptConnectorType::getInstance().setData<audioComponentType>(entityID, std::move(newAudio));
+			}
+
+			void textureComponentGetData(entityType entityID, textureComponentType* texture) {
+				const textureComponentType& data = scriptConnectorType::getInstance().getData<textureComponentType>(entityID);
+
+				texture->textureName = data.textureName;
+			}
+
+			void textureComponentSetData(entityType entityID, textureComponentType* texture) {
+				textureComponentType newTexture = *texture;
+				scriptConnectorType::getInstance().setData<textureComponentType>(entityID, std::move(newTexture));
 			}
 		}
 	}

@@ -140,9 +140,9 @@ namespace png
     */
     public enum mouse
     {
-        MOUSE_BUTTON_LEFT      = 0,
-        MOUSE_BUTTON_RIGHT     = 1,
-        MOUSE_BUTTON_MIDDLE    = 2,
+        kMOUSE_BUTTON_LEFT      = 0,
+        kMOUSE_BUTTON_RIGHT     = 1,
+        kMOUSE_BUTTON_MIDDLE    = 2,
     }
 
     public static class inputType

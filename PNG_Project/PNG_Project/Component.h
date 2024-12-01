@@ -40,6 +40,7 @@ namespace png {
 		kVelocity,
 		kXFormMatrix,
 		kTexture,
+		kSpriteSheet,
 		kBoxCollider2D,
 		kScript
 	};
@@ -56,6 +57,7 @@ namespace png {
 	
 	struct positionComponentType {
 		Vector2DType pos;
+		size_t layer;
 	};
 
 	struct xformComponentType {
@@ -76,6 +78,11 @@ namespace png {
 		std::string textureName;
 	};
 
+	struct spriteSheetComponentType {
+		size_t rows;
+		size_t columns;
+		float animationSpeed;
+	};
 
 	struct audioComponentType {
 		std::string audioName;

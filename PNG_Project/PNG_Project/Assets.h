@@ -36,7 +36,17 @@ namespace png {
 		GLuint ebo;
 		GLuint idxCount;
 	};
+	struct audioType {
+		enum soundType {
+			BGM,
+			SFX
+		};
+		std::string audioFileName{};
+		FMOD::Sound* sound{};
+		soundType type = SFX;
+		float volume{};
 
+	};
 	struct shaderType {
 		GLuint id;
 		GLuint vertId;
@@ -49,19 +59,6 @@ namespace png {
 		GLuint quadVAO;
 		int width;
 		int height;
-	};
-
-	struct audioType {
-		//temp object
-		enum soundType {
-			BGM,
-			SFX
-		};
-		std::string audioFileName{};
-		FMOD::Sound* sound;
-		soundType type;
-		float volume{};
-		
 	};
 
 	class assetsBaseType {
@@ -254,7 +251,7 @@ namespace png {
 				throw("Failed dynamic_cast for asset type");
 			}
 			else {
-				return typedAsset->getAssetCount();
+				return static_cast<int>(typedAsset->getAssetCount());
 			}
 		}
 		FMOD::System* getFMODSystem() const {

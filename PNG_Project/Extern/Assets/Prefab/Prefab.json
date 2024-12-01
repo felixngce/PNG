@@ -1,0 +1,30 @@
+{
+    "prefab": {
+        "signature": "00000000000000000000000011101110"
+    },
+    "Color Component": {
+        "r": 0.5698422193527222,
+        "g": 0.07844211906194687,
+        "b": 0.9691411256790161,
+        "a": 1.0
+    },
+    "Position Component": {
+        "x": -136.011474609375,
+        "y": -40.505706787109375
+    },
+    "Transform Matrix": {
+        "Scale": {
+            "x": 1.0199999809265137,
+            "y": 1.0
+        },
+        "Rotation": 0.0
+    },
+    "Texture Component": {
+        "texture Name": "Libra_Logo"
+    },
+    "Box Collider Component": {
+        "isGrid": false,
+        "Width": 408.0,
+        "Height": 144.0
+    }
+}

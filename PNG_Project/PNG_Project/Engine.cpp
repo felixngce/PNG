@@ -53,6 +53,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "RenderBatch.h"
 #include "Audio.h"
 #include "ScriptEngine.h"
+#include "File.h"
 
 
 
@@ -61,17 +62,19 @@ namespace png {
 
 
 
-	const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
+	//const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
+	const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	float bg[3];
-	entityType engineType::selectedEntity = SIZE_MAX;
+	entityType engineType::selectedEntity = NO_ENTITY;
 
 
 	//std::string MatrixTests;
 	//std::string VectorTests;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
-	Vector2DType engineType::windowPos{ 0,0 };
-	Vector2DType engineType::windowSize{ 0,0 };
+	char globalText[256];
+	ImVec2 engineType::windowPos{ 0,0 };
+	ImVec2 engineType::windowSize{ 0,0 };
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
 	static bool recalculate = true;       // Trigger recalculation
 
@@ -104,9 +107,10 @@ namespace png {
 		camera = { static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height), glm::vec3(0.0f,0.0f,10.0f) };
 
 		glfwMakeContextCurrent(window->ptr_window);
+		glfwSwapInterval(0);
 		componentFactory.init();
 		assetsManager.init();
-		png::physicsSystem phySystemInstance(componentFactory);
+		png::physicsSystem phySystemInstancing(componentFactory);
 		scriptEngineType::getInstance().init();
 		systemManager.init();
 		
@@ -125,6 +129,11 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onCurrEntityDel);
 		
+		GLHelper::windowStatus = window->ptr_window;
+		//GLHelper::toggleFullscreen(window->ptr_window);
+		
+		//glfwSetWindowFocusCallback(window->ptr_window, inputLogicSystemType::windowFocusCallback);
+
 		/*****************************/
 
 		currentContext.init();
@@ -154,7 +163,13 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT);
 		
 
-
+		if (InputHandler::isEntityDragging) {
+			InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
+			InputHandler::mouseDragOffset = ImVec2(static_cast<float>(InputHandler::mouseDragPressPosx - InputHandler::mousePrevPos.x), static_cast<float>(InputHandler::mouseDragPressPosy - (InputHandler::mousePrevPos.y)));
+			//std::cout << "\nPress x: " << InputHandler::mouseDragPressPosx << ", Press y: " << InputHandler::mouseDragPressPosy;
+			//std::cout << "\nOffset x: " << InputHandler::mouseDragOffset.x << ", Offset y: " << InputHandler::mouseDragOffset.y;
+			InputHandler::mouseDragOffset = { 0.0, 0.0 };
+		}
 
 		//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
 		positionComponentType selectedPos{};
@@ -192,7 +207,10 @@ namespace png {
 	
 
 		
-
+		if (currentContext.getEditorContext().reloadIndex == true) {
+			selectedEntity = NO_ENTITY;
+			currentContext.getEditorContext().reloadIndex = false;
+		}
 
 	
 

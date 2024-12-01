@@ -240,7 +240,8 @@ namespace png {
 	}
 
 	template <>
-	void unloadAsset(meshType& mesh){
+	void unloadAsset(meshType& ){
+		//(void)mesh;
 		//TODO: fill in the unload function
 	}
 

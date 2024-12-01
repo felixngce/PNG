@@ -20,7 +20,8 @@ namespace png
         {
             entityType entity = new entityType(3);
             positionComponentType otherObjPos = entity.getComponent<positionComponentType>();
-
+            vector2DType pos;
+            internalCall.getSceneMousePosition(out pos);
             //get current xForm
             xFormType transform = xFormComponent.transform;
             //change the xForm 

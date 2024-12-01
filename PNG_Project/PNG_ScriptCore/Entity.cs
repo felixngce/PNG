@@ -21,6 +21,11 @@ namespace png
 
         public readonly ulong entityID;
 
+        public static explicit operator entityType(ulong entityID)
+        {
+            return new entityType(entityID);
+        }
+
         /*
          \brief
             Check whether this entity have the component

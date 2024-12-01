@@ -28,16 +28,29 @@ The functions consist of:
 #include "File.h"
 
 
+
 namespace png {
 	// static data members declared in GLHelper
 	GLint GLHelper::width;
 	GLint GLHelper::height;
+	int GLHelper::windowPosX{ 0 };
+	int	GLHelper::windowPosY{ 0 };
 	std::string GLHelper::title;
 	GLFWwindow* GLHelper::ptr_window;
-	
+	const GLFWvidmode* GLHelper::monitorDimension = nullptr;
+	GLFWmonitor* GLHelper::ptr_monitor;
+	bool GLHelper::isFullScreen = false;
+	 GLFWwindow* GLHelper::windowStatus = nullptr;
+
+
 
 	bool GLHelper::init() {
 		GLHelper::windowConfigInit();
+		InputHandler::dispatcher.registerListener(
+			typeid(InputEvents::KeyEvent),
+			&png::GLHelper::toggleFullScreenKey
+		);
+
 
 	// Part 1
 	if (!glfwInit()) {
@@ -100,7 +113,6 @@ namespace png {
 
 	}
 
-
 	void GLHelper::cleanup() {
 		// Part 1
 		glfwTerminate();
@@ -110,7 +122,61 @@ namespace png {
 	{
 		return ptr_window;
 	}
+	
+	void GLHelper::getMonitorDimension(GLFWwindow* window) {
+		// Get the primary monitor
+		ptr_monitor = glfwGetPrimaryMonitor();
+		if (!ptr_monitor) {
+			std::cerr << "Failed to get primary monitor\n";
+			glfwDestroyWindow(window);
+			glfwTerminate();
+			return;
+		}
 
+		// Retrieve the monitor's video mode
+		GLHelper::monitorDimension = glfwGetVideoMode(ptr_monitor);
+
+		// Store monitor's width and height
+		int monitorWidth = GLHelper::monitorDimension->width;
+		int monitorHeight = GLHelper::monitorDimension->height;
+
+		// Print monitor resolution
+		std::cout << "Monitor Resolution: " << monitorWidth << "x" << monitorHeight << '\n';
+	 }
+
+	void GLHelper::toggleFullscreen(GLFWwindow* window) {
+		if (glfwGetWindowMonitor(window)) {
+	
+			// Switch to windowed mode
+			glfwSetWindowMonitor(window, nullptr, windowPosX, windowPosY, GLHelper::width, GLHelper::height, 0);
+			std::cout << "Switched to windowed mode.\n";
+
+		}
+		else if (!glfwGetWindowMonitor(window)) {
+			// Save current window position and size
+			glfwGetWindowPos(window, &windowPosX, &windowPosY);
+			glfwGetWindowSize(window, &GLHelper::width, &GLHelper::height);
+
+			GLHelper::getMonitorDimension(window);
+
+			glfwSetWindowMonitor(window, ptr_monitor, 0, 0, monitorDimension->width, monitorDimension->height, monitorDimension->refreshRate);
+			std::cout << "Switched to fullscreen mode.\n";
+
+	
+		}
+	}
+
+	void GLHelper::toggleFullScreenKey(const InputEvents::Event& event) {
+
+		const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
+
+
+		if (keyEvent.key == GLFW_KEY_F11 && keyEvent.action == InputEvents::Action::PRESS) {
+			toggleFullscreen(windowStatus); // Toggle between fullscreen and windowed mode
+		}
+
+
+	}
+	
 
 }
-

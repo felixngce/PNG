@@ -35,15 +35,12 @@ namespace png {
 
     void transformationSystemType::update(){
 
-		int entityCount = 0;
 		//const static float width = 100.f;
 		//const static float height = 100.f;
 		
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
-
-				
 
 				xformMatrixComponentType xformMatrixData{};
 
@@ -70,6 +67,7 @@ namespace png {
 
 				float scaleX = texAssetData.width  * xformData.scale.x;
 				float scaleY = texAssetData.height * xformData.scale.y;
+
 
 				//float scaleX = xformData.scale.x, scaleY = xformData.scale.y;
 

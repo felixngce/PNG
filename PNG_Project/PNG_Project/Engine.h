@@ -6,15 +6,16 @@
 *****************************************************************/
 /*!
 \file Engine.h
-\author Harriman Yuen, 2301447, harriman.yuen
+\author		Harriman Yuen, 2301447, harriman.yuen
 \co-author  Yu XiaoTing, 2301512, xiaoting.yu
 			Sherrayne Chloe Tay, 2301525, tay.h
 			Gabriel Peh, 2301454, peh.j
 			Felix Ng Chin Ee, 2301432, f.ng
 			Soo En Serene, 2301500, s.enserene
-\par harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu, tay.h@digipen.edu,
-	 peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
-\date Sept 20, 2024
+\par		harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu,
+			tay.h@digipen.edu,
+			peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
+\date		Nov 30, 2024
 \
 \brief This contains declarations and implementations of classes and
 functions as well as the calling of other functions to be run.
@@ -42,6 +43,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 namespace png {
+
+	extern char globalText[256];
 
 	class assetsManagerType;
 	
@@ -87,6 +90,22 @@ namespace png {
 		static void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
 			camera.screenToWorldCoords(x, y, screenWidth, screenHeight);
 		}
+		static void setCameraPosition(float x, float y) {
+			camera.setPosition(x, y);
+		}
+		static void getCameraPosition(float& x, float& y) {
+			glm::vec3 pos = camera.getPosition();
+			x = pos.x;
+			y = pos.y;
+		}
+
+		static float getOrthographicSize() {
+			return camera.getOrthographicSize();
+		}
+
+		static void setOrthographicSize(float size) {
+			camera.setOrthographicSize(size);
+		}
 		//////
 		//TODO: Put in public context
 		static Vector2DType getAvailableSize() { return { static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height)}; }
@@ -95,6 +114,8 @@ namespace png {
 		static Vector2DType windowPos;
 		static Vector2DType windowSize;
 		///////////
+
+		
 		
 
 	private:
@@ -136,7 +157,7 @@ namespace png {
 		double totalElapsedTime;
 		double FPS;
 	};
-
+	
 
 }
 

@@ -20,8 +20,9 @@ prior written consent of DigiPen Institute of Technology is prohibited.
 /* End Header
 *****************************************************************/
 
-
+// file headers
 #include "Font.h"
+#include <algorithm>
 
 
 namespace png {
@@ -106,19 +107,25 @@ namespace png {
                 continue;
             }
 
+            // Ensure rowHeight includes descenders
+            rowHeight = std::max(
+                static_cast<int>(rowHeight),
+                static_cast<int>(face->glyph->bitmap.rows)
+            );
+
             // Check if we need to move to the next row
-            if (xOffset + face->glyph->bitmap.width >= atlasWidth) {
+            if (static_cast<unsigned int>(xOffset) + static_cast<unsigned int>(face->glyph->bitmap.width) >= static_cast<unsigned int>(atlasWidth)) {
                 xOffset = 0;
                 yOffset += rowHeight;
                 rowHeight = 0;
             }
 
             // Update the row height
-            rowHeight = (rowHeight > face->glyph->bitmap.rows) ? rowHeight : face->glyph->bitmap.rows;
+            rowHeight = (rowHeight > static_cast<int>(face->glyph->bitmap.rows)) ? rowHeight : face->glyph->bitmap.rows;
 
             // Copy the glyph bitmap data into the texture atlas
-            for (int y = 0; y < face->glyph->bitmap.rows; ++y) {
-                for (int x = 0; x < face->glyph->bitmap.width; ++x) {
+            for (int y = 0; y < static_cast<int>(face->glyph->bitmap.rows); ++y) {
+                for (int x = 0; x < static_cast<int>(face->glyph->bitmap.width); ++x) {
                     atlasData[(yOffset + y) * atlasWidth + (xOffset + x)] = face->glyph->bitmap.buffer[y * face->glyph->bitmap.width + x];
                 }
             }
@@ -153,7 +160,7 @@ namespace png {
         glBindTextureUnit(texture_slot, textureAtlas);
         // Clean up
         FT_Done_Face(face);
-        FT_Done_FreeType(ft);
+        FT_Done_FreeType(ftLibrary);
 
         return true;
     }
@@ -178,11 +185,13 @@ namespace png {
     GLuint FontRenderer::DrawText(const std::string& word, int fontSize, const glm::vec4 color) {
         int width = 0;
         int height = 0;
+        (void) fontSize;
+        (void)color;
 
         for (char c : word) {
             Character ch = CharMapList[0][c];
             width += (ch.Advance >> 6); // add advance (shift right by 6 to convert to pixel)
-            height = std::max(height, ch.Size.y); // use max character height
+            height = std::max(height, ch.Size.y - ch.Bearing.y); // use max character height
         }
 
         // create an off-screen frame buffer
@@ -210,10 +219,10 @@ namespace png {
             Character ch = CharMapList[0][c];
 
             float xpos = x + ch.Bearing.x;
-            float ypos = height - ch.Bearing.y;
+            float ypos = height - static_cast<float>(ch.Bearing.y);
 
-            float w = ch.Size.x;
-            float h = ch.Size.y;
+            float w = static_cast<float>(ch.Size.x);
+            float h = static_cast<float>(ch.Size.y);
 
             // Set up a quad for each character
             float vertices[6][4] = {
@@ -227,7 +236,7 @@ namespace png {
             };
 
             // Bind character texture
-            glBindTexture(GL_TEXTURE_2D, ch.TextureID);
+            //glBindTexture(GL_TEXTURE_2D, ch.TextureID);
 
             // Render character quad
             glBindBuffer(GL_ARRAY_BUFFER, RenderBatch::s_Data.QuadVB);

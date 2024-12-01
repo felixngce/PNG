@@ -56,6 +56,14 @@ namespace png {
 		return glm::ortho(left, right, bottom, top, nearPlane, farPlane);
 	}
 
+	std::pair<float, float> Camera::getPosition() const {
+		return std::make_pair(width, height);
+	}
+
+	void Camera::setPosition(float x, float y) {
+		position = glm::vec3(x, y, position.z);
+	}
+
 	void Camera::setOrthographicSize(float size) {
 		orthographicSize = size;
 	}
@@ -64,24 +72,22 @@ namespace png {
 		return orthographicSize;
 	}
 
-	void Camera::setNearPlane(float nearPlane) {
-		this->nearPlane = nearPlane;
+	void Camera::setNearPlane(float nearPlaneVal) {
+		this->nearPlane = nearPlaneVal;
 	}
 
 	float Camera::getNearPlane() const {
 		return nearPlane;
 	}
 
-	void Camera::setFarPlane(float farPlane) {
-		this->farPlane = farPlane;
+	void Camera::setFarPlane(float farPlaneVal) {
+		this->farPlane = farPlaneVal;
 	}
 
 	float Camera::getFarPlane() const {
 		return farPlane;
 	}
 	void Camera::screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
-		float aspectRatio = width / height;
-		float orthoHalfWidth = orthographicSize * aspectRatio;
 		x = 2.f * x / screenWidth;
 		y = 2.f * y / screenHeight;
 		glm::mat4 inverseVP = glm::inverse(getProjectionMatrix() * glm::transpose(getViewMatrix()));

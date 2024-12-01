@@ -40,6 +40,7 @@ bool InputHandler::audio5 = false;
 bool InputHandler::audio6 = false;
 bool InputHandler::audio7 = false;
 bool InputHandler::isEntityDragging = false;
+bool InputHandler::isCameraDragging = false;
 bool InputHandler::isMouseInScene = false;
 bool InputHandler::isLMouseReleased = false;
 bool InputHandler::deleteCurrEntity = false;
@@ -279,7 +280,8 @@ bool InputHandler::isMouseInScreen(Vector2DType screenPos, Vector2DType screenSi
 
 // Listener function for MouseMoveEvent for custom behavior
 void onMouseMove(const InputEvents::Event& event) {
-    const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
+    //const auto& moveEvent = static_cast<const InputEvents::MouseMoveEvent&>(event);
+    (void)event;
     /*pngDebug::InitOutput& debug = pngDebug::InitOutput::getOutput();
 
         std::string mousePositionOutput;

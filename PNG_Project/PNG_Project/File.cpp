@@ -56,7 +56,7 @@ namespace png {
         return true;
     }
 
-    void forEachFileInDirectory(const std::string& directory, const std::function<void(const std::filesystem::directory_entry&)>& func) {
+    void fileManagerType::forEachFileInDirectory(const std::string& directory, const std::function<void(const std::filesystem::directory_entry&)>func) {
         for (const std::filesystem::directory_entry& file : std::filesystem::directory_iterator(directory)) {
             func(file);
         }
