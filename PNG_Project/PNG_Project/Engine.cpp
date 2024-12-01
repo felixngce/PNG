@@ -388,9 +388,14 @@ namespace png {
 						entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
 						png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
 						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+					
+						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
+						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
+						
 						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
 						std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 						size_t dotPosition = fileName.find_last_of('.');
+						systemManager.renderingSystem->drawFadeInOut();
 
 						// Remove the extension if a dot is found
 						if (dotPosition != std::string::npos) {
@@ -399,6 +404,7 @@ namespace png {
 						}
 						selectedEntity = NO_ENTITY;
 						entitiesArr.clear();
+						//renderingSystemType::drawFadeInOut();
 						//RenderBatch::DrawQuad({ 0, 0 }, { GLHelper::width, GLHelper::height }, { 255, 0, 0, 255 }, 0, 0, 0, GLHelper::width, 0, GLHelper::width, GLHelper::height, 0, GLHelper::height);
 
 					}

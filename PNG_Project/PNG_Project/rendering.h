@@ -48,6 +48,7 @@ namespace png {
 		virtual void update() override;
 		virtual void render();
 		virtual void terminate() override;
+		void drawFadeInOut();
 
 	protected:
 		void createSquareMesh();
@@ -56,8 +57,7 @@ namespace png {
 		void setupFrameBuffer();
 		void clearFrameBufferColor();
 		void populateMatchingEntities();
-		void drawFadeInOut();
-
+		
 		//void setupColorPickingFrameBuffer();
 		//void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);
 		//entityType decodeColorToEntityID(float r, float g, float b);

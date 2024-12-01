@@ -597,7 +597,7 @@ namespace png {
 		RenderBatch::Flush();
 		//================ BATCH RENDERING ================//
 		//drawSelectedEntityOutline(engineType::getSelectedEntity());
-		renderingSystemType::drawFadeInOut();
+		//renderingSystemType::drawFadeInOut();
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
 	}
