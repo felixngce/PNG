@@ -47,8 +47,6 @@ namespace png
 
         protected override void triggerEffect(boardGrid activeGrid)
         {
-            base.triggerEffect(activeGrid);
-
             if (grids == null) return;
 
             // Filter the grids to get the grid on top of it
@@ -68,6 +66,7 @@ namespace png
                     break;
                 }
             }
+            base.triggerEffect(activeGrid);
         }
     }
 }

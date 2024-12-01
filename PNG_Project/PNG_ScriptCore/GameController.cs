@@ -9,8 +9,15 @@ namespace png
 {
     public class gameController : entityType
     {
+        public static gameController Instance;
+
         void onCreate()
         {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+
             new boardController();
             //new inputHandler();
         }
@@ -18,7 +25,11 @@ namespace png
         void onUpdate(double dt)
         {
             
+        }
 
+        public void handleWin()
+        {
+            Console.WriteLine("WIN");
         }
     }
 }

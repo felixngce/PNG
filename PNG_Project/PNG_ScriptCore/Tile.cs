@@ -50,7 +50,10 @@ namespace png
             return true;
         }
 
-        protected virtual void triggerEffect(boardGrid targetGrid) { }
+        protected virtual void triggerEffect(boardGrid targetGrid) 
+        {
+            boardController.instance.checkBoardSymmetry();
+        }
 
         private void getGrids()
         {
