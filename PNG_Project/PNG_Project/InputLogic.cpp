@@ -3,7 +3,9 @@
 /*!
 \file	InputLogic.cpp
 \author Felix Ng Chin Ee, 2301432, f.ng
+		Tay Hui Shi Sherrayne Chloe, 2301535, tay.h
 \para	f.ng@digipen.edu
+		tay.h@digipen.edu
 \date   30/11/2024
 \
 \brief This contains defines for the input logic of the

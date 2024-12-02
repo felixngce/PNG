@@ -2,7 +2,7 @@
 *****************************************************************/
 /*!
 \file   NewInputHandler.h
-\author Sherrayne Chole Tay, 2301525, tay.h@digipen.edu
+\author Sherrayne Chloe Tay, 2301525, tay.h@digipen.edu
 \date   8 Nov 2024
 
 \brief  This file contains the declaration of the InputHandler class, which
