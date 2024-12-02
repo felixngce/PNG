@@ -133,7 +133,7 @@ namespace png {
 		static bool altPressed = false;
 
 		const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
-		if (inputLogicSystemType::isFocused(nullptr)) {
+		if (inputLogicSystemType::isFocused) {
 			//std::cout << "Window focus status: " << inputLogicSystemType::isFocused<< '\n';
 
 			// Check if the Alt key is pressed or released

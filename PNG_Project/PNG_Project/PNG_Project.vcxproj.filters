@@ -70,9 +70,6 @@
     <ClCompile Include="Rendering.cpp">
       <Filter>Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="Shader.cpp">
-      <Filter>Shaders</Filter>
-    </ClCompile>
     <ClCompile Include="Matrix4x4.cpp">
       <Filter>Maths</Filter>
     </ClCompile>
