@@ -242,12 +242,30 @@ namespace png {
 				scriptConnectorType::getInstance().setData<textureComponentType>(entityID, std::move(newTexture));
 			}
 
+			std::chrono::steady_clock::time_point lastTransitionTime;
 
 			//Scene
 			void fromMenuToLevel() {
-				std::cout << "Testing" << std::endl;
+				float transitionCd = 2.f;
+				auto currentTime = std::chrono::steady_clock::now();
+				std::chrono::duration<float> elapsed = currentTime - lastTransitionTime;
+
+				if (elapsed.count() < transitionCd) {
+					// If not enough time has passed, do nothing
+					return;
+				}
+
+				// Allow the transition if cooldown has passed
+				if (InputHandler::fade && InputHandler::playTransitionAudio) {
+					return; // Transition has already been triggered
+				}
+
+				std::cout << "Hello" << std::endl;
 				InputHandler::fade = true;
 				InputHandler::playTransitionAudio = true;
+
+				lastTransitionTime = currentTime;
+
 				//scriptConnectorType::getInstance().changeScene("Game_Libra_01");
 			}
 		}
