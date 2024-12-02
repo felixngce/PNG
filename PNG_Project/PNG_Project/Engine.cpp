@@ -330,8 +330,8 @@ namespace png {
 		}
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
 		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
-		static bool add = false;
-		add = ImGui::Button("Add Text");
+		/*static bool add = false;
+		add = ImGui::Button("Add Text");*/
 		gui::end();
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
@@ -679,73 +679,73 @@ namespace png {
 			bgmVol = audioAsset.volume;
 		}*/
 		gui::end();
-		gui::begin("Prefabs");
+		//gui::begin("Prefabs");
 
-		static char prefabName[256] = "Prefab";
-		//ImGui::InputTextWithHint("Filename", "Filename to save to", buf, 64);
+		//static char prefabName[256] = "Prefab";
+		////ImGui::InputTextWithHint("Filename", "Filename to save to", buf, 64);
 
-		ImGui::InputTextWithHint("Prefab Name", "Required to add Prefabs", prefabName, 256);
-		if (ImGui::Button("Add Prefab")) {
-			//Find first of inactive
-			//for (std::size_t i{};i < maxEntity; ++i) {
-				//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
-				//if (componentFactory.getEntityStatus(i) == entityStatus::kInactive) {
-			bool duplicate = false;
-			std::string PrefabName{ prefabName };
+		//ImGui::InputTextWithHint("Prefab Name", "Required to add Prefabs", prefabName, 256);
+		//if (ImGui::Button("Add Prefab")) {
+		//	//Find first of inactive
+		//	//for (std::size_t i{};i < maxEntity; ++i) {
+		//		//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
+		//		//if (componentFactory.getEntityStatus(i) == entityStatus::kInactive) {
+		//	bool duplicate = false;
+		//	std::string PrefabName{ prefabName };
 
-			fileManagerType::getInstance().forEachFileInDirectory("../Extern/Assets/Prefab", [&duplicate, &PrefabName](const std::filesystem::directory_entry& file) {
-				duplicate = file.path().stem().string() == PrefabName;
-				});
+		//	fileManagerType::getInstance().forEachFileInDirectory("../Extern/Assets/Prefab", [&duplicate, &PrefabName](const std::filesystem::directory_entry& file) {
+		//		duplicate = file.path().stem().string() == PrefabName;
+		//		});
 
-			//for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i){
-			////for (prefabInfoType item : prefabArrayRf) {
-			//	if (componentFactory.getPrefabName(i) == PrefabName) {
-			//		duplicate = true;
-			//	}
-			//}
-			if (!duplicate && engineType::selectedEntity!= NO_ENTITY) {
-				componentFactory.savePrefab(engineType::selectedEntity, PrefabName);
-				////selectedEntity = NO_ENTITY; //Deselect whatever object is selected rn;
-				////CHANGE THE ENTITY VALUES
-				//xformComponentType xform;
-				//xform.scale.x = scale[0];
-				//xform.scale.y = scale[1];
-				//xform.rotation = rot[0];
-				//positionComponentType posData;
-				//posData.pos.x = pos[0];
-				//posData.pos.y = pos[1];
+		//	//for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i){
+		//	////for (prefabInfoType item : prefabArrayRf) {
+		//	//	if (componentFactory.getPrefabName(i) == PrefabName) {
+		//	//		duplicate = true;
+		//	//	}
+		//	//}
+		//	if (!duplicate && engineType::selectedEntity!= NO_ENTITY) {
+		//		componentFactory.savePrefab(engineType::selectedEntity, PrefabName);
+		//		////selectedEntity = NO_ENTITY; //Deselect whatever object is selected rn;
+		//		////CHANGE THE ENTITY VALUES
+		//		//xformComponentType xform;
+		//		//xform.scale.x = scale[0];
+		//		//xform.scale.y = scale[1];
+		//		//xform.rotation = rot[0];
+		//		//positionComponentType posData;
+		//		//posData.pos.x = pos[0];
+		//		//posData.pos.y = pos[1];
 
-				//colorComponentType clrData;
-				//clrData.r = color[0];
-				//clrData.g = color[1];
-				//clrData.b = color[2];
-				//clrData.a = color[3];
-				///*May add texture to prefab in the future
-				//selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
-				//texItemIndex++;*/
-				//boxCollider2DComponentType colliData;
-				//colliData.isGrid = checkBox;
-				//colliData.width = 1.0f;
-				//colliData.height = 1.0f;
+		//		//colorComponentType clrData;
+		//		//clrData.r = color[0];
+		//		//clrData.g = color[1];
+		//		//clrData.b = color[2];
+		//		//clrData.a = color[3];
+		//		///*May add texture to prefab in the future
+		//		//selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
+		//		//texItemIndex++;*/
+		//		//boxCollider2DComponentType colliData;
+		//		//colliData.isGrid = checkBox;
+		//		//colliData.width = 1.0f;
+		//		//colliData.height = 1.0f;
 
-				////int i = prefabArrayRf.end() - prefabArrayRf.begin();
-				////componentFactory.setComponent<xformComponentType>(i, xform);
-				////componentFactory.setComponent<positionComponentType>(i, posData);
-				////componentFactory.setComponent<colorComponentType>(i, clrData);
-				////componentFactory.setComponent<boxCollider2DComponentType>(i, colliData);
+		//		////int i = prefabArrayRf.end() - prefabArrayRf.begin();
+		//		////componentFactory.setComponent<xformComponentType>(i, xform);
+		//		////componentFactory.setComponent<positionComponentType>(i, posData);
+		//		////componentFactory.setComponent<colorComponentType>(i, clrData);
+		//		////componentFactory.setComponent<boxCollider2DComponentType>(i, colliData);
 
-				//componentFactory.setPrefabComponent<xformComponentType>(newPrefabID, xform);
-				//componentFactory.setPrefabComponent<positionComponentType>(newPrefabID, posData);
-				//componentFactory.setPrefabComponent<colorComponentType>(newPrefabID, clrData);
-				//componentFactory.setPrefabComponent<boxCollider2DComponentType>(newPrefabID, colliData);
-			}
-			else {
-				ImGui::Text("Duplicate Detected. Unable to add");
-			}
+		//		//componentFactory.setPrefabComponent<xformComponentType>(newPrefabID, xform);
+		//		//componentFactory.setPrefabComponent<positionComponentType>(newPrefabID, posData);
+		//		//componentFactory.setPrefabComponent<colorComponentType>(newPrefabID, clrData);
+		//		//componentFactory.setPrefabComponent<boxCollider2DComponentType>(newPrefabID, colliData);
+		//	}
+		//	else {
+		//		ImGui::Text("Duplicate Detected. Unable to add");
+		//	}
 
-		}
+		//}
 
-		gui::end();
+		//gui::end();
 	
 		gui::begin("Inspector");
 	

@@ -34,7 +34,6 @@
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
 #include "Window.h"
-#include "Shader.h"
 
 #include <crtdbg.h> // Required for _CrtSetDbgFlag and related functions
 

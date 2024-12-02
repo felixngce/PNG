@@ -1,5 +1,62 @@
+/*!************************************************************************
+\file   Camera.cpp
+\author Felix Ng Chin Ee, 2301432, f.ng
+\para	f.ng@digipen.edu
+\date   30/11/2024
+
+\brief
+This file defines the functions needed for camera.
+
+The functions includes:
+- Constructor: Camera(float camWidth, float camHeight, glm::vec3 pos)
+Initializes the camera with a specified viewport width, height, and
+initial position. Sets default values for orientation, up direction,
+orthographic size, and clipping planes.
+
+- getViewMatrix()
+Computes and returns the view matrix, which is used to transform world
+coordinates into camera coordinates.
+
+- getProjectionMatrix()
+Computes and returns the orthographic projection matrix, defining the
+camera's viewing volume.
+
+- setOrthographicSize(float size)
+Sets the size of the orthographic projection. A larger size means the
+camera "sees" a larger area.
+
+- getOrthographicSize()
+Returns a reference to the orthographic size, allowing external
+access and modification.
+
+- setNearPlane(float nearPlane)
+Sets the near clipping plane distance. Objects closer than this
+distance are not rendered.
+
+- getNearPlane()
+Returns the distance of the near clipping plane.
+
+- setFarPlane(float farPlane)
+Sets the far clipping plane distance. Objects farther than this
+distance are not rendered.
+
+- getFarPlane()
+Returns the distance of the far clipping plane.
+
+- screenToWorldCoords(float& x, float& y, float screenWidth, float
+screenHeight)
+Converts screen coordinates (e.g., mouse position) into world coordinates
+using the view and projection matrices.
+
+- getPosition()
+Returns a reference to the camera's position vector, allowing external
+access and modification.
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+**************************************************************************/
 #include "Camera.h"
-#include "Shader.h"
 #include "rendering.h"
 
 

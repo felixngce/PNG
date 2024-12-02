@@ -1,8 +1,10 @@
 #pragma once
 /*!************************************************************************
 \file   Window.h
-\author PehJunWei Gabriel, peh.j, 2301454
+\author Peh Jun Wei Gabriel, peh.j, 2301454
+		Sherrayne Chloe Tay, tay,h, 2301535
 \par    peh.j@digipen.edu
+		tay.h@digipen.edu
 \date   04/10/2024
 
 \brief
