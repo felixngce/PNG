@@ -260,7 +260,6 @@ namespace png {
 					return; // Transition has already been triggered
 				}
 
-				std::cout << "Hello" << std::endl;
 				InputHandler::fade = true;
 				InputHandler::playTransitionAudio = true;
 

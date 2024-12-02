@@ -507,9 +507,13 @@ namespace png {
 		shaderType basicSpriteAlpha = assetsManager.getAsset<shaderType>("Basic_Sprite_Alpha");
 		textureType fadeTexture = assetsManager.getAsset<textureType>("Black_Texture");
 		static float alpha = 0.0f;
+		audioType currBGMAudio = assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm");
+
+		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 	//	static bool fadeIn = true;
 		if (fadeIn) {
 			alpha += 0.005f;
+			audioSystemType::setChannelVolume(bgmChannelId, audioSystemType::getBGM() * (1 - alpha), currBGMAudio.volume);
 			if (alpha >= 1.0f) {
 				alpha = 1.0f;
 				fadeIn = false;
@@ -518,9 +522,11 @@ namespace png {
 		}
 		else {
 			alpha -= 0.005f;
+			audioSystemType::setChannelVolume(bgmChannelId, audioSystemType::getBGM() * (1 - alpha), currBGMAudio.volume);
 			if (alpha <= 0.0f) {
 				alpha = 0.0f;
 				fadeIn = true;
+
 				InputHandler::fade = false;
 			}
 		}
