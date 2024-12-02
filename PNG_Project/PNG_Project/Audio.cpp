@@ -488,6 +488,18 @@ namespace png {
         }
         return 0;
     }
+    void audioSystemType::pauseAllChannels() {
+        for (auto& channel : sgpImplementation->mChannels) {
+            channel.second->setPaused(true);
+        }
+    }
+
+    void audioSystemType::unpauseAllChannels() {
+        for (auto& channel : sgpImplementation->mChannels) {
+            channel.second->setPaused(false);
+        }
+    }
+
 
 
     // terminate

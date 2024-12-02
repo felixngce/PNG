@@ -107,6 +107,13 @@ namespace png {
 			audioSystem.playAudio(audioName);
 		}
 
+		void pauseAllChannels() {
+			audioSystem.pauseAllChannels();
+		}
+		void unpauseAllChannels() {
+			audioSystem.unpauseAllChannels();
+		}
+
 	private:
 		
 		/**************************************************************************/

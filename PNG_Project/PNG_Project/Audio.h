@@ -87,6 +87,9 @@ namespace png {
 		static void playEvent(const std::string& strEventName);
 		static void stopChannel(int nChannelId);
 
+		static void pauseAllChannels();
+		static void unpauseAllChannels();
+
 		static void stopEvent(const std::string& strEventName, bool bImmediate = false);
 		static void setChannel3dPosition(int nChannelId, const vector3& vPosition);
 		static void setChannelVolume(int nChannelId, float fVolumedB, float fVolume);

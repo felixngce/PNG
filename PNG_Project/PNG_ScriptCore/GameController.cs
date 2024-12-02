@@ -37,6 +37,12 @@ namespace png
 
         void onUpdate(double dt)
         {
+            // Cheat code to instantly trigger win overlay
+            if (!isSliding && inputType.isKeyPressed(keycodeType.kW))
+            {
+                handleWin();
+            }
+
             if (isSliding)
             {
                 vector2DType winOverlayVector = winOverlayPos.pos;
@@ -60,6 +66,7 @@ namespace png
 
                 winOverlayPos.pos = winOverlayVector;
             }
+           
         }
 
         public void handleWin()

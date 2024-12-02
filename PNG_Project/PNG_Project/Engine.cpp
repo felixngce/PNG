@@ -258,12 +258,29 @@ namespace png {
 		glfwMakeContextCurrent(window->ptr_window);
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
-		
+		static bool hasBeenPaused = false;
+
 		//ALT TAB
 		if (!inputLogicSystemType::isFocused(window->ptr_window)) {
 			glfwIconifyWindow(window->ptr_window);
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 				currentContext.getSceneContext().setState(testSceneStateType::kPause);
+				systemManager.pauseAllChannels();
+				hasBeenPaused = true;
+
+			}
+			
+		}
+		else {
+			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+				
+				systemManager.unpauseAllChannels();
+				
+			}
+			else if (hasBeenPaused) {
+				currentContext.getSceneContext().setState(testSceneStateType::kPlay);
+				systemManager.unpauseAllChannels();
+				hasBeenPaused = false;
 			}
 		}
 
@@ -368,10 +385,16 @@ namespace png {
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
 				componentFactory.serializeAllEntity("buffer");
 			}
+
 			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
+			selectedEntity = NO_ENTITY;
+			systemManager.unpauseAllChannels();
 		}
 		ImGui::SameLine();
-		if (ImGui::Button("Pause")) currentContext.getSceneContext().setState(testSceneStateType::kPause);
+		if (ImGui::Button("Pause")) {
+			currentContext.getSceneContext().setState(testSceneStateType::kPause);
+			systemManager.pauseAllChannels();
+		}
 		ImGui::SameLine();
 		if (ImGui::Button("Stop")) {
 			currentContext.getSceneContext().setState(testSceneStateType::kStop);
@@ -384,6 +407,7 @@ namespace png {
 				}
 			}
 			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
+			selectedEntity = NO_ENTITY;
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();
