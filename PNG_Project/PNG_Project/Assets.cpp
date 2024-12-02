@@ -221,7 +221,7 @@ namespace png {
 		return;
 	}
 
-	template<typename T>
+	template<>
 	void assetsManagerType::loadAllAssets<audioType>() {
 		// Load audio from file
 		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");

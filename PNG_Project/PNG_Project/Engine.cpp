@@ -187,14 +187,72 @@ namespace png {
 
 		static size_t initialAudioCount{};
 
+		static float sfxVol = 0.5;
+		static float masterSFXVol = 0.5;
+		static float masterBGMVol = 0.5;
+		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//static std::vector<std::size_t> prefabArr;
+		static int selectedPrefab = NO_ENTITY;
+		static int prefabCount = 0;
 
+		static int entityCount = 0;
+		static int currItemIndex = NO_ENTITY;
+		static int texItemIndex = NO_ENTITY;
+		static std::string curScript = "";
+		static int audioBGMItemIndex = NO_ENTITY;
+		static int audioSFXItemIndex = NO_ENTITY;
+		/*End Assets Explorer Here*/
+
+		static std::vector<std::string> texKeys;
+		static std::vector<std::string> audioKeys;
+		static std::vector<std::string> audioBGMKeys;
+		static int texCount = 0;
+		static int audioSFXCount = 0;
+		static int audioBGMCount = 0;
+		static int selectedTex = 0;
+		static int selectedSFXAudio = 0;
+		static int selectedBGMAudio = 0;
+		//static int selectedPrefab = NO_ENTITY;
+		static bool checkBox = false;
+		static std::vector<float> extremeSizes = gui::getWindowSize();
+		//ImGuiSliderFlags s = 3;
+		static float scale[2] = { 0, 0 };
+		static float rot[1] = { 0 };
+		static float pos[2] = { 0 , 0 };
+		static float zComp{};
+		static float color[4] = { 0, 0, 0, 0 };
+
+		static size_t ssRowsVar = 0;
+		static size_t ssColumnsVar = 0;
+		static float animationSpeedVar{};
+		assetsManager.getFMODSystem();
+		static std::unordered_map<std::string, audioType> audioBGMMap{};
+
+		auto audioMap = assetsManager.getAllAssets<audioType>();
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
-		std::cout << initialAudioCount << " VS " << std::endl;
-		std::cout << assetsManager.getAssetCount<audioType>();
+
 		if (initialAudioCount != assetsManager.getAssetCount<audioType>()) {
-			std::cout << "Load" << std::endl;
+		
 			assetsManager.loadAllAssets<audioType>();
 			//UPDATE
+			audioSFXCount = 0;
+			audioBGMCount = 0;
+			audioKeys.clear();
+			audioBGMMap.clear();
+			audioMap = assetsManager.getAllAssets<audioType>();
+			for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end() && (audioSFXCount + audioBGMCount) < assetsManager.getAssetCount<audioType>(); ++i) {
+				audioKeys.emplace_back(i->first);
+				if ((i->second.type == audioType::SFX)) {
+					++audioSFXCount;
+				}
+				if ((i->second.type == audioType::BGM)) {
+					audioBGMMap.insert({ i->first, i->second });
+					audioBGMKeys.emplace_back(i->first);
+					++audioBGMCount;
+				}
+			}
+			selectedSFXAudio = NO_ENTITY;
+			selectedBGMAudio = NO_ENTITY;
 		}
 
 		glfwMakeContextCurrent(window->ptr_window);
@@ -217,7 +275,7 @@ namespace png {
 
 		//TEMPORARY FOR PRTOTOTYPE
 		if (InputHandler::playTransitionAudio == true) {
-			systemManager.playAudio("03.Gift_Linear");
+			systemManager.playAudio("Meaning_BGM-1_Loop_A_120bpm");
 			InputHandler::playTransitionAudio = false;
 		}
 
@@ -339,20 +397,7 @@ namespace png {
 		ImGui::BeginListBox("Audio", vol);
 		ImGui::EndListBox();*/
 		//const std::unordered_map<std::string, audioType>& assetsManager.getAllAssets<audioType>();
-		static float sfxVol = 0.5;
-		static float masterSFXVol = 0.5;
-		static float masterBGMVol = 0.5;
-		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
-		//static std::vector<std::size_t> prefabArr;
-		static int selectedPrefab = NO_ENTITY;
-		static int prefabCount = 0;
 
-		static int entityCount = 0;
-		static int currItemIndex = NO_ENTITY;
-		static int texItemIndex = NO_ENTITY;
-		static std::string curScript = "";
-		static int audioBGMItemIndex = NO_ENTITY;
-		static int audioSFXItemIndex = NO_ENTITY;
 
 		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		//ImGui::DebugStartItemPicker();
@@ -479,39 +524,13 @@ namespace png {
 		ImGui::End();
 		/*End Assets Explorer Here*/
 
-		/*End Assets Explorer Here*/
 
-		static std::vector<std::string> texKeys;
-		static std::vector<std::string> audioKeys;
-		static std::vector<std::string> audioBGMKeys;
-		static int texCount = 0;
-		static int audioSFXCount = 0;
-		static int audioBGMCount = 0;
-		static int selectedTex = 0;
-		static int selectedSFXAudio = 0;
-		static int selectedBGMAudio = 0;
-		//static int selectedPrefab = NO_ENTITY;
-		static bool checkBox = false;
-		static std::vector<float> extremeSizes = gui::getWindowSize();
-		//ImGuiSliderFlags s = 3;
-		static float scale[2] = { 0, 0 };
-		static float rot[1] = { 0 };
-		static float pos[2] = { 0 , 0 };
-		static float zComp{};
-		static float color[4] = { 0, 0, 0, 0 };
-
-		static size_t ssRowsVar = 0;
-		static size_t ssColumnsVar = 0;
-		static float animationSpeedVar{};
 
 
 
 		//std::string objectName = "GameObject";
 		// Load all texture assets for material
-		assetsManager.getFMODSystem();
-
-		auto audioMap = assetsManager.getAllAssets<audioType>();
-		static std::unordered_map<std::string, audioType> audioBGMMap{};
+	
 		for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end() && (audioSFXCount + audioBGMCount) < assetsManager.getAssetCount<audioType>(); ++i) {
 			audioKeys.emplace_back(i->first);
 			if ((i->second.type == audioType::SFX)) {
