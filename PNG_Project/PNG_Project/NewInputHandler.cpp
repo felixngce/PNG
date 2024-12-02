@@ -48,6 +48,8 @@ bool InputHandler::isCameraDragging = false;
 bool InputHandler::isMouseInScene = false;
 bool InputHandler::isLMouseReleased = false;
 bool InputHandler::deleteCurrEntity = false;
+size_t bgmInitialCount{};
+size_t sfxInitialCount{};
 double InputHandler::mouseDragPressPosx{ 0 };
 double InputHandler::mouseDragPressPosy{ 0 };
 double InputHandler::mouseDragReleasePosx{ 0 };

@@ -113,7 +113,7 @@ namespace png {
 		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");
 		for (const fs::path& file : musicFiles) {
 			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::BGM);
-		
+
 		}
 		// Load audio from file
 		std::vector<fs::path> sfxFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
@@ -128,7 +128,7 @@ namespace png {
 	}
 
 
-	void assetsManagerType::terminate(){
+	void assetsManagerType::terminate() {
 		for (std::unique_ptr<assetsBaseType>& map : assetsTypeArray) {
 			map->unloadAllAssets();
 		}
@@ -174,14 +174,14 @@ namespace png {
 
 	// Load shaders
 	template<>
-	void assetsManagerType::loadAsset<shaderType>(shaderType& shader, const std::string vertFile,const std::string fragFile) {
+	void assetsManagerType::loadAsset<shaderType>(shaderType& shader, const std::string vertFile, const std::string fragFile) {
 
 		auto vertShaderSource = readShaderFile(vertFile);
 		auto fragShaderSource = readShaderFile(fragFile);
 
 		const char* vertShader = vertShaderSource.c_str();
 		const char* fragShader = fragShaderSource.c_str();
-		
+
 
 		shader.id = glCreateProgram();
 		shader.vertId = glCreateShader(GL_VERTEX_SHADER);
@@ -207,20 +207,35 @@ namespace png {
 	//Load audio
 	template<>
 	void assetsManagerType::loadAsset<audioType>(audioType& audio, std::string fileName, audioType::soundType type) {
-		
+
 		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 
 		FMOD_RESULT result = fmodSystem->createSound(fileName.c_str(), FMOD_DEFAULT, nullptr, &audio.sound);
 		std::cout << fileName << std::endl;
 		if (audioSystemType::errorCheck(result) != 0 || !audio.sound) {
-			std::cerr << "Failed to load sound: " << fileName << std::endl;		
+			std::cerr << "Failed to load sound: " << fileName << std::endl;
 		}
 		//Load volume 
 		audio.volume = 0.5f;
 		audio.type = type;
 		return;
 	}
-	
+
+	template<typename T>
+	void assetsManagerType::loadAllAssets<audioType>() {
+		// Load audio from file
+		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");
+		for (const fs::path& file : musicFiles) {
+			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::BGM);
+
+		}
+		// Load audio from file
+		std::vector<fs::path> sfxFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
+		for (const fs::path& file : sfxFiles) {
+			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::SFX);
+		}
+	}
+
 	template<typename T>
 	void unloadAsset(T&){
 		throw("dont have the unload function for this asset type");

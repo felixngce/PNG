@@ -256,6 +256,10 @@ namespace png {
 				return static_cast<int>(typedAsset->getAssetCount());
 			}
 		}
+
+		template<typename T>
+		void loadAllAssets();
+
 		FMOD::System* getFMODSystem() const {
 			return fmodSystem;
 		}
@@ -294,6 +298,7 @@ namespace png {
 		void loadAsset(T& asset, std::string fileName, audioType::soundType type) {
 			throw("No loadAsset Function for assets type");
 		}
+
 
 
 

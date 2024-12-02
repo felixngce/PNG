@@ -165,11 +165,37 @@ namespace png {
 		return kOk;
 	}
 
+	int countFilesInPath(const std::filesystem::path& directoryPath) {
+		int fileCount = 0;
 
+		// Check if the directory exists
+		if (std::filesystem::exists(directoryPath) && std::filesystem::is_directory(directoryPath)) {
+			for (const auto& entry : std::filesystem::directory_iterator(directoryPath)) {
+				if (entry.is_regular_file()) {
+					++fileCount;
+				}
+			}
+		}
+		else {
+			std::cerr << "Invalid directory path: " << directoryPath << std::endl;
+		}
+
+		return fileCount;
+	}
 
 	void engineType::run() {
 
+		static size_t initialAudioCount{};
 
+
+		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
+		std::cout << initialAudioCount << " VS " << std::endl;
+		std::cout << assetsManager.getAssetCount<audioType>();
+		if (initialAudioCount != assetsManager.getAssetCount<audioType>()) {
+			std::cout << "Load" << std::endl;
+			assetsManager.loadAllAssets<audioType>();
+			//UPDATE
+		}
 
 		glfwMakeContextCurrent(window->ptr_window);
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
@@ -380,18 +406,23 @@ namespace png {
 				mCurrentDirectory = mCurrentDirectory.parent_path();
 			}
 		}
+		
 		for (auto& directoryEntry : std::filesystem::directory_iterator(mCurrentDirectory)) {
 			const auto path = directoryEntry.path();
-			auto relativePath = std::filesystem::relative(path, assetsPath);
+			auto relativePath = std::filesystem::relative(path, assetsPath); // assetsPath/path
 			std::string relativePathString = relativePath.string();
 			if (directoryEntry.is_directory()) {
 				if (ImGui::Button(relativePathString.c_str())) {
+
 					mCurrentDirectory /= path.filename();
 				}
 			}
 			else {
 				if (ImGui::Button(relativePathString.c_str())) {
 					std::string s = relativePathString.substr(0, relativePathString.find_first_of("\\"));
+
+
+
 					if (s == "Scene") {
 						for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
 							if (componentFactory.getEntityCount() == 0) {
@@ -437,6 +468,10 @@ namespace png {
 						std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 						componentFactory.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
 
+					}
+					if (s == "Audio") {
+						std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						
 					}
 				}
 			}

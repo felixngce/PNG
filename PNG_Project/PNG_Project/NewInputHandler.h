@@ -124,6 +124,8 @@ public:
     static bool isLMouseReleased;
 	static bool deleteCurrEntity;
     static bool isMouseInScene;
+    static size_t sfxInitialCount;
+    static size_t bgmInitialCount;
     static double mouseDragPressPosx;
     static double mouseDragPressPosy;
     static double mouseDragReleasePosx;
