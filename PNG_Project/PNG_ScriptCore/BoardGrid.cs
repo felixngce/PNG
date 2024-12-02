@@ -30,14 +30,13 @@ namespace png
             activeTileEntity = tileEntity;
         }
 
-        public void setActiveTile(entityType activeTileEntity)
-        {
-            this.activeTileEntity = activeTileEntity;
-        }
-
         public entityType getActiveTile()
         {
             return activeTileEntity;
+        }
+        public void setActiveTile(entityType activeTileEntity)
+        {
+            this.activeTileEntity = activeTileEntity;
         }
 
         public coordinate getGridCoordinate() 
@@ -53,6 +52,11 @@ namespace png
         public int getGridType()
         {
             return gridType;
+        }
+
+        public void setGridType(int gridType)
+        {
+            this.gridType = gridType;
         }
     }
 }

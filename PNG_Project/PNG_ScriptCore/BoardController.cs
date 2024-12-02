@@ -128,7 +128,26 @@ namespace png
             {
                 toGrid.handleTileMove(fromActiveTile);
                 fromGrid.setActiveTile(null);
+
+                toGrid.setGridType(fromGrid.getGridType());
+                fromGrid.setGridType(0);
             }
+        }
+
+        public void checkBoardSymmetry()
+        {
+            boardGrid[] lGrids = lBoard.getBoardGrids();
+            boardGrid[] rGrids = rBoard.getBoardGrids();
+
+            for (int i = 0; i < lGrids.Count(); i++)
+            {
+                if (lGrids[i].getGridType() != rGrids[i].getGridType())
+                {
+                    // No win
+                    return;
+                }
+            }
+            gameController.Instance.handleWin();
         }
 
         private int getGridType(int entityIndex, boardSide side)
