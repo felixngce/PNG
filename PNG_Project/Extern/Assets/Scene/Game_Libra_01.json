@@ -37,7 +37,7 @@
                 "Height": 1080.0
             },
             "Script Component": {
-                "Script Name": "png.gameController",
+                "Script Name": "png.none",
                 "Referenced Entities": []
             }
         },
@@ -1272,6 +1272,47 @@
                 "isGrid": false,
                 "Width": 1226.0,
                 "Height": 306.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000001111101110",
+                "id": 34
+            },
+            "Color Component": {
+                "r": 0.11031395196914673,
+                "g": 0.18484097719192505,
+                "b": 0.878378689289093,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -1920.0,
+                "y": 0.0,
+                "z": 5
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Solved_Overlay"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1920.0,
+                "Height": 520.0
+            },
+            "Script Component": {
+                "Script Name": "png.gameController",
+                "Referenced Entities": []
             }
         }
     ]

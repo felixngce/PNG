@@ -23,6 +23,28 @@ namespace png
         {
             return !(c1 == c2);
         }
+
+        public override bool Equals(object obj)
+        {
+            if (obj is coordinate other)
+            {
+                return this == other;
+            }
+            return false;
+        }
+
+        public override int GetHashCode()
+        {
+            unchecked // Allow overflow without exception
+            {
+                int hash = 17; // Arbitrary prime number
+                hash = hash * 23 + x.GetHashCode(); // 23 is another prime number
+                hash = hash * 23 + y.GetHashCode();
+                hash = hash * 23 + side.GetHashCode();
+                return hash;
+            }
+        }
+
     }
 
     public enum boardSide

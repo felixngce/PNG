@@ -13,6 +13,7 @@ namespace png
         protected vector2DType inventoryPos;
         protected boardGrid[] grids;
 
+
         protected virtual void onCreate()
         {
             tilePos = getComponent<positionComponentType>();
@@ -27,10 +28,12 @@ namespace png
             // Check if mouse on tile
             if (isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
             {
-                if (inputType.isMousePressed(0))
+                if (inputType.isMousePressed(0) && gameController.Instance.canDragTile(entityID))
                 {
+                    Console.WriteLine(gameController.Instance.getIsWin());
                     //Console.WriteLine("Pressed");
                     tilePos.pos = mousePos;
+                    gameController.Instance.setDragTile(entityID);
                 }
                 // Check if tile on any grid
                 else if (inputType.isMouseReleased(0))
@@ -40,6 +43,8 @@ namespace png
 
                     // Handle placing tile to grid logic
                     handleTilePlacement(texSize);
+
+                    gameController.Instance.setDragTile(0);
                 }
             }
         }
@@ -50,7 +55,10 @@ namespace png
             return true;
         }
 
-        protected virtual void triggerEffect(boardGrid targetGrid) { }
+        protected virtual void triggerEffect(boardGrid targetGrid) 
+        {
+            boardController.instance.checkBoardSymmetry();
+        }
 
         private void getGrids()
         {

@@ -406,6 +406,7 @@ namespace png {
     // converts dB vol to linear volume for FMOD
     float audioSystemType::dBToVolume(float dB, float indVol)
     {
+        std::cout << dB * indVol << std::endl;
         return dB * indVol;
     }
 
