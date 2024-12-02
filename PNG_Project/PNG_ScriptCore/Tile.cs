@@ -13,7 +13,6 @@ namespace png
         protected vector2DType inventoryPos;
         protected boardGrid[] grids;
 
-        private bool isDrag = false;
 
         protected virtual void onCreate()
         {
