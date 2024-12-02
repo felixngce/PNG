@@ -259,7 +259,13 @@ namespace png {
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		
-
+		//ALT TAB
+		if (!inputLogicSystemType::isFocused(window->ptr_window)) {
+			glfwIconifyWindow(window->ptr_window);
+			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+				currentContext.getSceneContext().setState(testSceneStateType::kPause);
+			}
+		}
 
 		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
