@@ -232,7 +232,7 @@ namespace png {
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
 
 		if (initialAudioCount != assetsManager.getAssetCount<audioType>()) {
-		
+			assetsManager.deleteAllAudioAssets();
 			assetsManager.loadAllAssets<audioType>();
 			//UPDATE
 			audioSFXCount = 0;

@@ -220,10 +220,40 @@ namespace png {
 		audio.type = type;
 		return;
 	}
+	void assetsManagerType::deleteAllAudioAssets() {
+		try {
+			// Find the asset type for audio
+			const assetsIDType& audioAssetsID = getID<audioType>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[audioAssetsID];
+			assetsType<audioType>* typedAsset = dynamic_cast<assetsType<audioType>*>(asset.get());
+
+			if (typedAsset == nullptr) {
+				throw std::runtime_error("Failed dynamic_cast for audio assets type");
+			}
+
+			//// Unload and clear all audio assets
+			//for (const auto& pair : typedAsset->getAllAssets()) {
+			//	unloadAsset(pair.second); // Unload each audio asset
+			//}
+			auto& editableAssets = getAllEditableAssets<audioType>();
+			editableAssets.clear();
+
+			std::cout << "All audio assets successfully deleted." << std::endl;
+		}
+		catch (const std::exception& e) {
+			std::cerr << "Error deleting all audio assets: " << e.what() << std::endl;
+		}
+	}
 
 	template<>
 	void assetsManagerType::loadAllAssets<audioType>() {
 		// Load audio from file
+		assetsIDType assetsID = getID<audioType>();
+		std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+		assetsType<audioType>* typedAsset = dynamic_cast<assetsType<audioType>*>(asset.get());
+
+		//typedAsset
+
 		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");
 		for (const fs::path& file : musicFiles) {
 			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::BGM);
