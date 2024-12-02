@@ -1,4 +1,13 @@
 #pragma once
+/*!************************************************************************
+\file   Animation.h
+\author Felix Ng Chin Ee, 2301432, f.ng
+\para	f.ng@digipen.edu
+\date   30/11/2024
+
+\brief
+This file defines the functions needed for animation.
+**************************************************************************/
 #include "System.h"
 #include "Factory.h"
 #include "NewInputHandler.h"
