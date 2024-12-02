@@ -9,9 +9,11 @@ namespace png
     internal class SceneController : entityType
     {
         protected positionComponentType entityPos;
+        //static bool isLClick;
         void onCreate()
         {
             entityPos = getComponent<positionComponentType>();
+            //isLClick = false;
         }
 
         void onUpdate(double dt)
@@ -22,9 +24,15 @@ namespace png
             {
                 if(inputType.isMousePressed(0))
                 {
+
                     internalCall.fromMenuToLevel();
+                  
                 }
-               
+                else if(inputType.isMouseReleased(0))
+                {
+                    return;
+                }
+
             }
             
         }

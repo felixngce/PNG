@@ -81,7 +81,7 @@ namespace png {
 		//TODO: Put in imgui layer
 		static entityType getSelectedEntity() { return selectedEntity; }
 		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
-
+	
 		static glm::mat4 viewMatrix() {
 			return camera.getViewMatrix();
 		}
@@ -114,7 +114,7 @@ namespace png {
 		static ImVec2 windowPos;
 		static ImVec2 windowSize;
 		///////////
-
+		
 		
 		
 

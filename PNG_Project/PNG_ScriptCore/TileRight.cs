@@ -60,7 +60,8 @@ namespace png
                 // If iterated grid is above active grid, it means the target grid is found
                 if (itrGridCoord == targetGridCoord)
                 {
-                    //Console.WriteLine("from grid coord: " + activeGrid.getGridCoordinate().x + "/" + activeGrid.getGridCoordinate().y);
+                    //
+                    //Line("from grid coord: " + activeGrid.getGridCoordinate().x + "/" + activeGrid.getGridCoordinate().y);
                     //Console.WriteLine("to grid coord: " + grids[i].getGridCoordinate().x + "/" + grids[i].getGridCoordinate().y);
                     boardController.Instance.handleTileShift(activeGrid, grids[i]);
                     break;
