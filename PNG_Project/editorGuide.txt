@@ -1,0 +1,38 @@
+-- Different Usage of Level Editor -- 
+
+(Left Segment: Tabs)
+-> file name save
+   editor is able to input a desired file 
+   name and save if through (menu-Save As.. ) to save scene.
+-> play, pause, stop
+   editor allows user to play, pause or reset(stop) a scene.
+
+(Middle Top: Dockspace)
+-> Dockspace where the game is being rendered.
+-> select a scene 
+
+(Middle Bottom: Debugging Window)
+-> debugging window where mouse position output is being updated, 
+   written, and cleared (mouse position only updates in the game window).
+-> Normal object position is updated and printed.
+
+(Right Segment: Inspector)
+-> Add game object adds game objects
+-> Clone game objects: adds a game object
+-> Delete game objects: only when game object 
+   is selected in Objects dropdown
+-> Delete all game objects: deletes all objects
+-> Scale: scale the selected object
+-> Rotation: rotate the selected object
+-> Position: change the position of the selected object
+-> Material: Change the texture of the selected object
+-> Objects: drop down menu that selects Object
+-> Render background: renders a background image
+-> isGrid?: changes selected item to grid, collidable object
+
+
+=================================================================================
+
+All content © 2024 DigiPen Institute of Technology Singapore. All rights reserved.
+    
+=================================================================================
