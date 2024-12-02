@@ -89,7 +89,12 @@
     </Link>
     <PostBuildEvent>
       <Command>xcopy /y /d "$(SolutionDir)Extern/FMOD_API\core\lib\x64\*.dll" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Command>
+xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"
+
+xcopy /y /d "$(SolutionDir)Extern/mono\lib\mono-2.0-sgen.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/window\config.txt" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Runtime|x64'">
@@ -110,7 +115,12 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     </Link>
     <PostBuildEvent>
       <Command>xcopy /y /d "$(SolutionDir)Extern/FMOD_API\core\lib\x64\*.dll" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Command>
+xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"
+
+xcopy /y /d "$(SolutionDir)Extern/mono\lib\mono-2.0-sgen.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/window\config.txt" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -135,7 +145,12 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     </Link>
     <PostBuildEvent>
       <Command>xcopy /y /d "$(SolutionDir)Extern/FMOD_API\core\lib\x64\*.dll" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Command>
+xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"
+
+xcopy /y /d "$(SolutionDir)Extern/mono\lib\mono-2.0-sgen.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/window\config.txt" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>

@@ -248,7 +248,7 @@ namespace png {
 	template<>
 	void assetsManagerType::loadAllAssets<audioType>() {
 		// Load audio from file
-		assetsIDType assetsID = getID<audioType>();
+		//assetsIDType assetsID = getID<audioType>();
 		//std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
 		//assetsType<audioType>* typedAsset = dynamic_cast<assetsType<audioType>*>(asset.get());
 
