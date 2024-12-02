@@ -63,7 +63,8 @@ namespace png {
 	int audioCheck(FMOD_RESULT result) {
 
 		if (result != FMOD_OK) {
-			//std::cout << "FMOD ERROR " << result << std::endl;
+			//
+			// "FMOD ERROR " << result << std::endl;
 			std::cerr << "FMOD error! (" << result << ") " << FMOD_ErrorString(result) << std::endl;
 			return -1;
 		}
