@@ -188,13 +188,14 @@ namespace png {
 
 		//TEMPORARY FOR PRTOTOTYPE
 		if (InputHandler::playTransitionAudio == true) {
-			//systemManager.playAudio("03.Gift_Linear");
+			systemManager.playAudio("03.Gift_Linear");
 			InputHandler::playTransitionAudio = false;
 		}
 
 
 		if (InputHandler::faded == true) {
 			sceneManager.changeScene("Game_Libra_01");
+			InputHandler::faded = false;
 		}
 		/*------------------------------------------- end of scene manager code ------------------------------------*/
 

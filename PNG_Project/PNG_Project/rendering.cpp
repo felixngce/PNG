@@ -204,6 +204,9 @@ namespace png {
 		}
 		//=================================================== INSTANCING LOGIC ===========================================================//
 		render();
+		if (InputHandler::fade == true) {
+			renderingSystemType::drawFadeInOut();
+		}
 		displayFrameBuffer(frameBufferTexture);
 
 		// Sends game frame to imgui to render as texture
@@ -596,7 +599,7 @@ namespace png {
 		//================ BATCH RENDERING ================//
 		//drawSelectedEntityOutline(engineType::getSelectedEntity());
 		//static bool prevValue = true;
-		if (true == InputHandler::fade) {
+		if (InputHandler::fade == true) {
 			renderingSystemType::drawFadeInOut();
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
