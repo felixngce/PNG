@@ -9,11 +9,11 @@ namespace png
     internal class SceneController : entityType
     {
         protected positionComponentType entityPos;
-        static bool isLClick;
+        //static bool isLClick;
         void onCreate()
         {
             entityPos = getComponent<positionComponentType>();
-            isLClick = false;
+            //isLClick = false;
         }
 
         void onUpdate(double dt)
