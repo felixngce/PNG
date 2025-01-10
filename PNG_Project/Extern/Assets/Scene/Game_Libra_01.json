@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 0
             },
             "Color Component": {
@@ -35,6 +35,10 @@
                 "isGrid": false,
                 "Width": 1920.0,
                 "Height": 1080.0
+            },
+            "Script Component": {
+                "Script Name": "png.none",
+                "Referenced Entities": []
             }
         },
         {
@@ -789,7 +793,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -264.0,
+                "x": 0.0,
                 "y": 400.0,
                 "z": 1
             },
@@ -816,7 +820,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 22
             },
             "Color Component": {
@@ -826,7 +830,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -392.0,
+                "x": -120.0,
                 "y": 400.0,
                 "z": 4
             },
@@ -849,11 +853,15 @@
                 "isGrid": false,
                 "Width": 76.80000305175781,
                 "Height": 76.80000305175781
+            },
+            "Script Component": {
+                "Script Name": "png.tileUp",
+                "Referenced Entities": []
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 23
             },
             "Color Component": {
@@ -863,7 +871,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -288.0,
+                "x": 0.0,
                 "y": 400.0,
                 "z": 4
             },
@@ -886,11 +894,15 @@
                 "isGrid": false,
                 "Width": 76.80000305175781,
                 "Height": 76.80000305175781
+            },
+            "Script Component": {
+                "Script Name": "png.tileDown",
+                "Referenced Entities": []
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 24
             },
             "Color Component": {
@@ -900,7 +912,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -184.0,
+                "x": 120.0,
                 "y": 400.0,
                 "z": 4
             },
@@ -923,6 +935,10 @@
                 "isGrid": false,
                 "Width": 76.80000305175781,
                 "Height": 76.80000305175781
+            },
+            "Script Component": {
+                "Script Name": "png.tileLeft",
+                "Referenced Entities": []
             }
         },
         {
@@ -1245,7 +1261,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Level_Header"
+                "texture Name": "Level_Header_Libra_1-1"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -1260,29 +1276,29 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 34
             },
             "Color Component": {
-                "r": 0.7407851815223694,
-                "g": 0.1938524842262268,
-                "b": 0.3779948949813843,
+                "r": 0.11031395196914673,
+                "g": 0.18484097719192505,
+                "b": 0.878378689289093,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 264.0,
-                "y": 400.0,
-                "z": 1
+                "x": -1920.0,
+                "y": 0.0,
+                "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.8999999761581421,
-                    "y": 0.8999999761581421
+                    "x": 1.0,
+                    "y": 1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Description_Box"
+                "texture Name": "Solved_Overlay"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -1291,45 +1307,12 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 518.3999633789063,
-                "Height": 202.5
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000111101110",
-                "id": 35
+                "Width": 1920.0,
+                "Height": 520.0
             },
-            "Color Component": {
-                "r": 0.7815099954605103,
-                "g": 0.7697955369949341,
-                "b": 0.2760198712348938,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 856.0,
-                "y": 432.0,
-                "z": 1
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.399999976158142,
-                    "y": 1.399999976158142
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Reset_Button"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 134.39999389648438,
-                "Height": 134.39999389648438
+            "Script Component": {
+                "Script Name": "png.gameController",
+                "Referenced Entities": []
             }
         }
     ]

@@ -3,7 +3,9 @@
 /*!
 \file	InputLogic.cpp
 \author Felix Ng Chin Ee, 2301432, f.ng
+		Tay Hui Shi Sherrayne Chloe, 2301535, tay.h
 \para	f.ng@digipen.edu
+		tay.h@digipen.edu
 \date   30/11/2024
 \
 \brief This contains defines for the input logic of the
@@ -20,18 +22,32 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // file headers
 #include "InputLogic.h"
 #include "Engine.h"
+#include "SceneManager.h"
 
-namespace png {
+namespace png { 
 
 	void inputLogicSystemType::init() {
 		InputHandler::dispatcher.registerListener(
 			typeid(InputEvents::KeyEvent),
 			std::bind(&png::inputLogicSystemType::altTabKeyCheck, this, std::placeholders::_1)
 		);
+		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), [this](const InputEvents::Event& event) {
+			if (const auto* mouseEvent = dynamic_cast<const InputEvents::KeyEvent*>(&event)) {
+				if (mouseEvent->isKeyPressed(GLFW_KEY_0)) {
+					InputHandler::fade = true;
+					
+				}
+			}
+			});
 	}
 
 	void inputLogicSystemType::update() {
+		//check for 
+		//static const sceneManagerType& sceneMgr{ componentFactory };
 
+	/*	if (InputHandler::faded == true) {
+			sceneMgr.changeScene("/");
+		}*/
 	}
 
 	void inputLogicSystemType::terminate() {
@@ -119,21 +135,23 @@ namespace png {
 		static bool altPressed = false;
 
 		const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
-		if (inputLogicSystemType::isFocused) {
-			std::cout << "Window focus status: " << inputLogicSystemType::isFocused<< '\n';
+		//std::cout << (inputLogicSystemType::isFocused ? "true" : "false") << std::endl;
+		if (true) {
+			
+			//std::cout << "Window focus status: " << inputLogicSystemType::isFocused<< '\n';
 
 			// Check if the Alt key is pressed or released
 			if (keyEvent.key == GLFW_KEY_LEFT_ALT) {
 				altPressed = (keyEvent.action == InputEvents::Action::PRESS);
 				if (altPressed) {
-					std::cout << "Alt key is pressed.\n";
+					//std::cout << "Alt key is pressed.\n";
 				}
 			}
 			
 			// Check if the Tab key is pressed while Alt is held
 			if (keyEvent.key == GLFW_KEY_TAB && altPressed) {
 				if (keyEvent.action == InputEvents::Action::PRESS) {
-					std::cout << "Tab key is pressed while Alt is held.\n";
+					//std::cout << "Tab key is pressed while Alt is held.\n";
 				}
 			}
 			// Reset Alt key state when the window loses focus

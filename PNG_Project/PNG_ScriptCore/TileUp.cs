@@ -6,38 +6,58 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public class tileUp : entityType
+    public class tileUp : tile
     {
-        protected positionComponentType tilePos;
-
-        void onCreate()
+        protected override void onCreate()
         {
-            tilePos = getComponent<positionComponentType>();
+            base.onCreate();
         }
 
-        void onUpdate(double dt)
+        protected override void onUpdate(double dt)
         {
-            //if (isMouseOnTile() && inputType.isMousePressed(0))
-            //{
-            //    tilePos.pos = internalCall.getSceneMousePosition();
-            //}
+            base.onUpdate(dt);
         }
 
-        bool isMouseOnTile(vector2DType mousePos, vector2DType tilePos, float gridWidth, float gridHeight)
+        protected override bool getIsPlaceable(boardGrid activeGrid)
         {
-            float halfGridWidth = gridWidth / 2;
-            float halfGridHeight = gridHeight / 2;
-            if (tilePos.x > mousePos.x - halfGridWidth &&
-                tilePos.x < mousePos.x + halfGridWidth &&
-                tilePos.y > mousePos.y - halfGridHeight &&
-                tilePos.y < mousePos.y + halfGridHeight)
+            if (grids == null || activeGrid.getActiveTile() == null) return false;
+
+            for (int i = 0; i < grids.Count(); i++)
             {
-                return true;
+                coordinate activeGridCoord = activeGrid.getGridCoordinate();
+                coordinate itrGridCoord = grids[i].getGridCoordinate();
+                coordinate targetGridCoord = new coordinate(activeGridCoord.x, activeGridCoord.y + 1, activeGridCoord.side);
+
+                // If target coord is out of bounds, it is not placeable
+                if (activeGridCoord.y + 1 >= 3) { return false; }
+
+                // If grid above it has an active tile, it is not placeable
+                if (itrGridCoord == targetGridCoord && grids[i].getActiveTile() != null) { return false; }
             }
-            else
+            return true;
+        }
+
+        protected override void triggerEffect(boardGrid activeGrid)
+        {
+            if (grids == null) return;
+
+            // Filter the grids to get the grid on top of it
+            for (int i = 0; i < grids.Count(); i++)
             {
-                return false;
+                coordinate activeGridCoord = activeGrid.getGridCoordinate();
+                coordinate itrGridCoord = grids[i].getGridCoordinate();
+                coordinate targetGridCoord = new coordinate(activeGridCoord.x, activeGridCoord.y + 1, activeGridCoord.side);
+
+                // If iterated grid is above active grid, it means the target grid is found
+                if (itrGridCoord == targetGridCoord)
+                {
+                    //Console.WriteLine("from grid coord: " + activeGrid.getGridCoordinate().x + "/" + activeGrid.getGridCoordinate().y);
+                    //Console.WriteLine("to grid coord: " + grids[i].getGridCoordinate().x + "/" + grids[i].getGridCoordinate().y);
+                    boardController.Instance.handleTileShift(activeGrid, grids[i]);
+                    break;
+                }
             }
+            base.triggerEffect(activeGrid);
         }
     }
 }

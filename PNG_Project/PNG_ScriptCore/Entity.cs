@@ -21,6 +21,11 @@ namespace png
 
         public readonly ulong entityID;
 
+        public static explicit operator entityType(ulong entityID)
+        {
+            return new entityType(entityID);
+        }
+
         /*
          \brief
             Check whether this entity have the component
@@ -57,7 +62,7 @@ namespace png
             Then call this function to get instances of other entities.
         \param [out] entities
             pointer to the array of entityType. Empty array can be passed inside the function. Array will be resized and constructed with
-            the referenced entities. Result will be updaed back to the parameter
+            the referenced entities. Result will be updated back to the parameter
         */
         public void getReferencedEntities(ref entityType[] entities)
         {
@@ -74,6 +79,4 @@ namespace png
             return internalCall.getReferencedEntitySize(entityID);
         }
     }
-
-
 }

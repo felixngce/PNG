@@ -1,5 +1,4 @@
 #pragma once
-
 /*!************************************************************************
 \file   Audio.h
 \author Yu XiaoTing, xiaoting.yu, 2301512
@@ -87,6 +86,9 @@ namespace png {
 		static void loadEvent(const std::string& strEventName);
 		static void playEvent(const std::string& strEventName);
 		static void stopChannel(int nChannelId);
+
+		static void pauseAllChannels();
+		static void unpauseAllChannels();
 
 		static void stopEvent(const std::string& strEventName, bool bImmediate = false);
 		static void setChannel3dPosition(int nChannelId, const vector3& vPosition);

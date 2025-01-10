@@ -100,13 +100,8 @@ namespace png {
 		///* Create object for math vector3d testing */
 		//Vector3DType vector3d;
 		//VectorTests += vector3d.vector3dTestCases();
-		#ifdef ENABLE_EDITOR
-				engineMode = kStop;
-				std::cout << "Editor Mode" << std::endl;
-		#else
-				engineMode = kPlay;
-				std::cout << "Game Runtime Mode" << std::endl;
-		#endif
+
+
 
 		/****Engine component Init****/
 		window->init();
@@ -143,7 +138,14 @@ namespace png {
 		/*****************************/
 
 		currentContext.init();
-
+		#ifdef ENABLE_EDITOR
+				currentContext.getSceneContext().setState(testSceneStateType::kStop);
+				std::cout << "Editor Mode" << std::endl;
+		#else
+				currentContext.getSceneContext().setState(testSceneStateType::kPlay);
+				currentContext.getEditorContext().reloadScript = true;
+				std::cout << "Game Runtime Mode" << std::endl;
+		#endif
 		//================ FONT RENDERING ================//
 		RenderBatch::Init();
 		FontRenderer::Init();
@@ -154,21 +156,133 @@ namespace png {
 		}
 		//================ FONT RENDERING ================//
 
+
+		sceneManager.loadScene("Main_Menu");
+		//sceneManager.loadScene("Game_Libra_01");
+		currentContext.getEditorContext().reloadScript = true;
+
 		running = true;
 		return kOk;
 	}
 
+	int countFilesInPath(const std::filesystem::path& directoryPath) {
+		int fileCount = 0;
 
+		// Check if the directory exists
+		if (std::filesystem::exists(directoryPath) && std::filesystem::is_directory(directoryPath)) {
+			for (const auto& entry : std::filesystem::directory_iterator(directoryPath)) {
+				if (entry.is_regular_file()) {
+					++fileCount;
+				}
+			}
+		}
+		else {
+			std::cerr << "Invalid directory path: " << directoryPath << std::endl;
+		}
+
+		return fileCount;
+	}
 
 	void engineType::run() {
 
+		static size_t initialAudioCount{};
 
+		static float sfxVol = 0.5;
+		static float masterSFXVol = 0.5;
+		static float masterBGMVol = 0.5;
+		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//static std::vector<std::size_t> prefabArr;
+		static int selectedPrefab = NO_ENTITY;
+		static int prefabCount = 0;
+
+		static int entityCount = 0;
+		static int currItemIndex = NO_ENTITY;
+		static int texItemIndex = NO_ENTITY;
+		static std::string curScript = "";
+		static int audioBGMItemIndex = NO_ENTITY;
+		static int audioSFXItemIndex = NO_ENTITY;
+		/*End Assets Explorer Here*/
+
+		static std::vector<std::string> texKeys;
+		static std::vector<std::string> audioKeys;
+		static std::vector<std::string> audioBGMKeys;
+		static int texCount = 0;
+		static int audioSFXCount = 0;
+		static int audioBGMCount = 0;
+		static int selectedTex = 0;
+		static int selectedSFXAudio = 0;
+		static int selectedBGMAudio = 0;
+		//static int selectedPrefab = NO_ENTITY;
+		static bool checkBox = false;
+		static std::vector<float> extremeSizes = gui::getWindowSize();
+		//ImGuiSliderFlags s = 3;
+		static float scale[2] = { 0, 0 };
+		static float rot[1] = { 0 };
+		static float pos[2] = { 0 , 0 };
+		static float zComp{};
+		static float color[4] = { 0, 0, 0, 0 };
+
+		static size_t ssRowsVar = 0;
+		static size_t ssColumnsVar = 0;
+		static float animationSpeedVar{};
+		assetsManager.getFMODSystem();
+		static std::unordered_map<std::string, audioType> audioBGMMap{};
+
+		auto audioMap = assetsManager.getAllAssets<audioType>();
+		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
+
+		if (initialAudioCount != assetsManager.getAssetCount<audioType>()) {
+			assetsManager.deleteAllAudioAssets();
+			assetsManager.loadAllAssets<audioType>();
+			//UPDATE
+			audioSFXCount = 0;
+			audioBGMCount = 0;
+			audioKeys.clear();
+			audioBGMMap.clear();
+			audioMap = assetsManager.getAllAssets<audioType>();
+			for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end() && (audioSFXCount + audioBGMCount) < assetsManager.getAssetCount<audioType>(); ++i) {
+				audioKeys.emplace_back(i->first);
+				if ((i->second.type == audioType::SFX)) {
+					++audioSFXCount;
+				}
+				if ((i->second.type == audioType::BGM)) {
+					audioBGMMap.insert({ i->first, i->second });
+					audioBGMKeys.emplace_back(i->first);
+					++audioBGMCount;
+				}
+			}
+			selectedSFXAudio = NO_ENTITY;
+			selectedBGMAudio = NO_ENTITY;
+		}
 
 		glfwMakeContextCurrent(window->ptr_window);
 		glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
-		
+		static bool hasBeenPaused = false;
 
+		//ALT TAB
+		if (!inputLogicSystemType::isFocused(window->ptr_window)) {
+			glfwIconifyWindow(window->ptr_window);
+			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+				currentContext.getSceneContext().setState(testSceneStateType::kPause);
+				systemManager.pauseAllChannels();
+				hasBeenPaused = true;
+
+			}
+			
+		}
+		else {
+			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+				
+				systemManager.unpauseAllChannels();
+				
+			}
+			else if (hasBeenPaused) {
+				currentContext.getSceneContext().setState(testSceneStateType::kPlay);
+				systemManager.unpauseAllChannels();
+				hasBeenPaused = false;
+			}
+		}
 
 		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
@@ -180,6 +294,21 @@ namespace png {
 		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
 
 
+		/* -------------------------------------------start of scene manager code -------------------------------------------*/
+
+		//TEMPORARY FOR PRTOTOTYPE
+		if (InputHandler::playTransitionAudio == true) {
+			systemManager.playAudio("Meaning_BGM-1_Loop_A_120bpm");
+			InputHandler::playTransitionAudio = false;
+		}
+
+
+		if (InputHandler::faded == true) {
+			sceneManager.changeScene("Game_Libra_01");
+			InputHandler::faded = false;
+		}
+		/*------------------------------------------- end of scene manager code ------------------------------------*/
+
 		gui::load();
 
 		ImGui::Begin("Dockspace",nullptr, (ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize));
@@ -190,7 +319,11 @@ namespace png {
 		GLint viewport[4];
 		glGetIntegerv(GL_VIEWPORT, viewport);
 		availableSize = ImVec2(viewport[2] / 2.f, viewport[3] / 2.f);
+#ifdef ENABLE_EDITOR
 		InputHandler::isMouseInScreen(screenPos, availableSize); // Update scene mouse position
+#else
+		InputHandler::isMouseInScreen(window->ptr_window); // Update scene mouse position
+#endif
 		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 
 		// Render the texture at the framebuffer's size
@@ -245,6 +378,38 @@ namespace png {
 		ImGui::Text("DefaultScene.json.");
 		ImGui::Text("File will be overwritten if an ");
 		ImGui::Text("existing file name is given.");
+
+		ImGui::SeparatorText("Run");
+		///////////////////////////////////////////////////////////////////////////////////
+		if (ImGui::Button("Play")) {
+			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
+				componentFactory.serializeAllEntity("buffer");
+			}
+
+			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
+			selectedEntity = NO_ENTITY;
+			systemManager.unpauseAllChannels();
+		}
+		ImGui::SameLine();
+		if (ImGui::Button("Pause")) {
+			currentContext.getSceneContext().setState(testSceneStateType::kPause);
+			systemManager.pauseAllChannels();
+		}
+		ImGui::SameLine();
+		if (ImGui::Button("Stop")) {
+			currentContext.getSceneContext().setState(testSceneStateType::kStop);
+			for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
+				if (componentFactory.getEntityCount() == 0) {
+					break;
+				}
+				if (componentFactory.entityIsActive(i)) {
+					componentFactory.removeEntity(i);
+				}
+			}
+			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
+			selectedEntity = NO_ENTITY;
+		}
+		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
@@ -253,8 +418,8 @@ namespace png {
 		}
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
 		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
-		static bool add = false;
-		add = ImGui::Button("Add Text");
+		/*static bool add = false;
+		add = ImGui::Button("Add Text");*/
 		gui::end();
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
@@ -262,20 +427,7 @@ namespace png {
 		ImGui::BeginListBox("Audio", vol);
 		ImGui::EndListBox();*/
 		//const std::unordered_map<std::string, audioType>& assetsManager.getAllAssets<audioType>();
-		static float sfxVol = 0.5;
-		static float masterSFXVol = 0.5;
-		static float masterBGMVol = 0.5;
-		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
-		//static std::vector<std::size_t> prefabArr;
-		static int selectedPrefab = NO_ENTITY;
-		static int prefabCount = 0;
 
-		static int entityCount = 0;
-		static int currItemIndex = NO_ENTITY;
-		static int texItemIndex = NO_ENTITY;
-		static std::string curScript = "";
-		static int audioBGMItemIndex = NO_ENTITY;
-		static int audioSFXItemIndex = NO_ENTITY;
 
 		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
 		//ImGui::DebugStartItemPicker();
@@ -302,14 +454,9 @@ namespace png {
 
 
 
-				//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
 
 			}
-			//if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.getEntityStatus(i) == entityStatus::kIsPrefab) {
-			//	//(componentFactory.isEntity(i))
-			//	prefabCount++;
-			//	prefabArr.emplace_back(i);
-			//}
+
 		
 			if (entityCount == componentFactory.getEntityCount()) {
 				break;
@@ -319,73 +466,101 @@ namespace png {
 			prefabArr.emplace_back(i);
 		}
 
-		//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
-		positionComponentType selectedPos{};
-		if (componentFactory.entityIsValid(selectedEntity)) {
-			selectedPos = componentFactory.getComponentData<positionComponentType>(selectedEntity);
-		}
-		else {
-			selectedPos.pos = { 5000.f,5000.f };
-		}
-		for (auto i : entitiesArr) {
-			if (i == selectedEntity) {
-				continue;
-			}
-			boxCollider2DComponentType gridColliBox = componentFactory.getComponentData<boxCollider2DComponentType>(i);
-			if (gridColliBox.isGrid) {
-				positionComponentType gridPos = componentFactory.getComponentData<positionComponentType>(i);
-				//std::cout << "Selected Pos: " << selectedPos.pos.x << ", " << selectedPos.pos.y << std::endl;
-				//std::cout << "Grid Pos: " << gridPos.pos.x << ", " << gridPos.pos.y << std::endl;
-				//std::cout << "Grid Width: " << gridColliBox.width << ", Grid Height: " << gridColliBox.height << std::endl;
-				if (physicsSystem::isTileInGrid(Vector2DType{ selectedPos.pos.x,selectedPos.pos.y },
-					Vector2DType{ gridPos.pos.x ,gridPos.pos.y }, gridColliBox.width, gridColliBox.height)) {
-					std::cout << "Collision detected" << std::endl;
-					componentFactory.setComponent<positionComponentType>(selectedEntity, gridPos);
-					
-				}
-				else {
-					std::cout << "No Collision" << std::endl;
-				}
-			}
-		}
-		//=========================================TEMPORARY TESTING FOR COLLISION=======================================================
-
 		/*Start Assets Explorer Here*/
-		static gui::contentBrowserPanel s;
-		s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);
+		//static gui::contentBrowserPanel s;
+		//s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);
+			/*Start Assets Explorer Here*/
+	/*static gui::contentBrowserPanel s;
+	s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);*/
+		ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
+		//ImGui::Begin("Assets Explorer", 0);
+		static std::filesystem::path assetsPath = "../Extern/Assets";
+		static std::filesystem::path mCurrentDirectory = "../Extern/Assets";
+		if (mCurrentDirectory != std::filesystem::path(assetsPath)) {
+			if (ImGui::Button("<-")) {
+				mCurrentDirectory = mCurrentDirectory.parent_path();
+			}
+		}
+		
+		for (auto& directoryEntry : std::filesystem::directory_iterator(mCurrentDirectory)) {
+			const auto path = directoryEntry.path();
+			auto relativePath = std::filesystem::relative(path, assetsPath); // assetsPath/path
+			std::string relativePathString = relativePath.string();
+			if (directoryEntry.is_directory()) {
+				if (ImGui::Button(relativePathString.c_str())) {
+
+					mCurrentDirectory /= path.filename();
+				}
+			}
+			else {
+				if (ImGui::Button(relativePathString.c_str())) {
+					std::string s = relativePathString.substr(0, relativePathString.find_first_of("\\"));
+
+
+
+					if (s == "Scene") {
+						for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
+							if (componentFactory.getEntityCount() == 0) {
+								break;
+							}
+							if (componentFactory.entityIsActive(i)) {
+								componentFactory.removeEntity(i);
+							}
+						}
+						//componentFactory.removeEntity(selectedEntity);
+						//pngDebug::output("All Objects Deleted");
+						entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
+						png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
+						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+
+						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
+						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
+						//InputHandler::fade = true;
+
+						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+						std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						size_t dotPosition = fileName.find_last_of('.');
+						//systemManager.renderingSystem->toggleFade();
+						//InputHandler::fade = false;
+
+						/*for (int i = 0; i < 10; i++) {
+						  systemManager.renderingSystem->drawFadeInOut();
+						}*/
+
+						// Remove the extension if a dot is found
+						if (dotPosition != std::string::npos) {
+							fileName = fileName.substr(0, dotPosition);
+							std::string currSceneName = fileName;
+						}
+						selectedEntity = NO_ENTITY;
+						entitiesArr.clear();
+						//renderingSystemType::drawFadeInOut();
+						//RenderBatch::DrawQuad({ 0, 0 }, { GLHelper::width, GLHelper::height }, { 255, 0, 0, 255 }, 0, 0, 0, GLHelper::width, 0, GLHelper::width, GLHelper::height, 0, GLHelper::height);
+
+					}
+					if (s == "Prefab") {
+						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						componentFactory.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+
+					}
+					if (s == "Audio") {
+						std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						
+					}
+				}
+			}
+		}
+		ImGui::End();
 		/*End Assets Explorer Here*/
 
-		static std::vector<std::string> texKeys;
-		static std::vector<std::string> audioKeys;
-		static std::vector<std::string> audioBGMKeys;
-		static int texCount = 0;
-		static int audioSFXCount = 0;
-		static int audioBGMCount = 0;
-		static int selectedTex = 0;
-		static int selectedSFXAudio = 0;
-		static int selectedBGMAudio = 0;
-		//static int selectedPrefab = NO_ENTITY;
-		static bool checkBox = false;
-		static std::vector<float> extremeSizes = gui::getWindowSize();
-		//ImGuiSliderFlags s = 3;
-		static float scale[2] = { 0, 0 };
-		static float rot[1] = { 0 };
-		static float pos[2] = { 0 , 0 };
-		static float zComp{};
-		static float color[4] = { 0, 0, 0, 0 };
 
-		static size_t ssRowsVar = 0;
-		static size_t ssColumnsVar = 0;
-		static float animationSpeedVar{};
 
 
 
 		//std::string objectName = "GameObject";
 		// Load all texture assets for material
-		assetsManager.getFMODSystem();
-
-		auto audioMap = assetsManager.getAllAssets<audioType>();
-		static std::unordered_map<std::string, audioType> audioBGMMap{};
+	
 		for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end() && (audioSFXCount + audioBGMCount) < assetsManager.getAssetCount<audioType>(); ++i) {
 			audioKeys.emplace_back(i->first);
 			if ((i->second.type == audioType::SFX)) {
@@ -553,177 +728,81 @@ namespace png {
 			bgmVol = audioAsset.volume;
 		}*/
 		gui::end();
-		gui::begin("Prefabs");
+		//gui::begin("Prefabs");
 
-		static char prefabName[256] = "Prefab";
-		//ImGui::InputTextWithHint("Filename", "Filename to save to", buf, 64);
+		//static char prefabName[256] = "Prefab";
+		////ImGui::InputTextWithHint("Filename", "Filename to save to", buf, 64);
 
-		ImGui::InputTextWithHint("Prefab Name", "Required to add Prefabs", prefabName, 256);
-		if (ImGui::Button("Add Prefab")) {
-			//Find first of inactive
-			//for (std::size_t i{};i < maxEntity; ++i) {
-				//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
-				//if (componentFactory.getEntityStatus(i) == entityStatus::kInactive) {
-			bool duplicate = false;
-			std::string PrefabName{ prefabName };
+		//ImGui::InputTextWithHint("Prefab Name", "Required to add Prefabs", prefabName, 256);
+		//if (ImGui::Button("Add Prefab")) {
+		//	//Find first of inactive
+		//	//for (std::size_t i{};i < maxEntity; ++i) {
+		//		//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
+		//		//if (componentFactory.getEntityStatus(i) == entityStatus::kInactive) {
+		//	bool duplicate = false;
+		//	std::string PrefabName{ prefabName };
 
-			fileManagerType::getInstance().forEachFileInDirectory("../Extern/Assets/Prefab", [&duplicate, &PrefabName](const std::filesystem::directory_entry& file) {
-				duplicate = file.path().stem().string() == PrefabName;
-				});
+		//	fileManagerType::getInstance().forEachFileInDirectory("../Extern/Assets/Prefab", [&duplicate, &PrefabName](const std::filesystem::directory_entry& file) {
+		//		duplicate = file.path().stem().string() == PrefabName;
+		//		});
 
-			//for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i){
-			////for (prefabInfoType item : prefabArrayRf) {
-			//	if (componentFactory.getPrefabName(i) == PrefabName) {
-			//		duplicate = true;
-			//	}
-			//}
-			if (!duplicate && engineType::selectedEntity!= NO_ENTITY) {
-				componentFactory.savePrefab(engineType::selectedEntity, PrefabName);
-				////selectedEntity = NO_ENTITY; //Deselect whatever object is selected rn;
-				////CHANGE THE ENTITY VALUES
-				//xformComponentType xform;
-				//xform.scale.x = scale[0];
-				//xform.scale.y = scale[1];
-				//xform.rotation = rot[0];
-				//positionComponentType posData;
-				//posData.pos.x = pos[0];
-				//posData.pos.y = pos[1];
+		//	//for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i){
+		//	////for (prefabInfoType item : prefabArrayRf) {
+		//	//	if (componentFactory.getPrefabName(i) == PrefabName) {
+		//	//		duplicate = true;
+		//	//	}
+		//	//}
+		//	if (!duplicate && engineType::selectedEntity!= NO_ENTITY) {
+		//		componentFactory.savePrefab(engineType::selectedEntity, PrefabName);
+		//		////selectedEntity = NO_ENTITY; //Deselect whatever object is selected rn;
+		//		////CHANGE THE ENTITY VALUES
+		//		//xformComponentType xform;
+		//		//xform.scale.x = scale[0];
+		//		//xform.scale.y = scale[1];
+		//		//xform.rotation = rot[0];
+		//		//positionComponentType posData;
+		//		//posData.pos.x = pos[0];
+		//		//posData.pos.y = pos[1];
 
-				//colorComponentType clrData;
-				//clrData.r = color[0];
-				//clrData.g = color[1];
-				//clrData.b = color[2];
-				//clrData.a = color[3];
-				///*May add texture to prefab in the future
-				//selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
-				//texItemIndex++;*/
-				//boxCollider2DComponentType colliData;
-				//colliData.isGrid = checkBox;
-				//colliData.width = 1.0f;
-				//colliData.height = 1.0f;
+		//		//colorComponentType clrData;
+		//		//clrData.r = color[0];
+		//		//clrData.g = color[1];
+		//		//clrData.b = color[2];
+		//		//clrData.a = color[3];
+		//		///*May add texture to prefab in the future
+		//		//selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
+		//		//texItemIndex++;*/
+		//		//boxCollider2DComponentType colliData;
+		//		//colliData.isGrid = checkBox;
+		//		//colliData.width = 1.0f;
+		//		//colliData.height = 1.0f;
 
-				////int i = prefabArrayRf.end() - prefabArrayRf.begin();
-				////componentFactory.setComponent<xformComponentType>(i, xform);
-				////componentFactory.setComponent<positionComponentType>(i, posData);
-				////componentFactory.setComponent<colorComponentType>(i, clrData);
-				////componentFactory.setComponent<boxCollider2DComponentType>(i, colliData);
+		//		////int i = prefabArrayRf.end() - prefabArrayRf.begin();
+		//		////componentFactory.setComponent<xformComponentType>(i, xform);
+		//		////componentFactory.setComponent<positionComponentType>(i, posData);
+		//		////componentFactory.setComponent<colorComponentType>(i, clrData);
+		//		////componentFactory.setComponent<boxCollider2DComponentType>(i, colliData);
 
-				//componentFactory.setPrefabComponent<xformComponentType>(newPrefabID, xform);
-				//componentFactory.setPrefabComponent<positionComponentType>(newPrefabID, posData);
-				//componentFactory.setPrefabComponent<colorComponentType>(newPrefabID, clrData);
-				//componentFactory.setPrefabComponent<boxCollider2DComponentType>(newPrefabID, colliData);
-			}
-			else {
-				ImGui::Text("Duplicate Detected. Unable to add");
-			}
-
-
-			//break;
-		//}
-	//}
-		}
-		//if (ImGui::Button("Save Prefab")) {
-		//	componentFactory.savePrefab();
-		//}
-		//if (ImGui::Button("Delete Selected Prefab")) {
-		//	if (selectedPrefab != NO_ENTITY) {
-		//		componentFactory.removePrefab(selectedPrefab);
-		//		//prefabArr[selectedPrefab];
-		//	}
-		//}
-		/////Test usage to get prefab name or ID///////
-		//if (ImGui::Button("test print prefab name")) {
-		//	//const std::vector<prefabInfoType>& prefabArrayRf = componentFactory.getPrefabArray();
-		//	for (std::size_t i{}; i < componentFactory.getPrefabCount(); ++i) {
-		//		std::string name = componentFactory.getPrefabName(i);
-		//	}
-
-		//}
-		// //Create the ImGui Combo dropdown list DO NOT DELETEEEEEEEEEEE
-		//if (ImGui::BeginCombo("Prefab", componentFactory.getPrefabCount() > 0 && selectedPrefab != NO_ENTITY ? componentFactory.getPrefabName(selectedPrefab).c_str() : "Select Prefab")) {
-		//	for (int i = 0; i < prefabArr.size(); i++) { //this loops through the prefabArray max size is size of prefab
-		//		bool isSelected = (selectedPrefab == prefabArr[i]);
-		//		if (ImGui::Selectable((componentFactory.getPrefabName(selectedPrefab)).c_str(), isSelected)) {
-		//			selectedPrefab = prefabArr[i];  // Update the selected item
-		//			//selectedPrefab = i;  // Save the selected item //Entity id might exceed this number
-		//			//char* p = (prefabArrayRf[i].prefabName).data();
-		//			selectedEntity = NO_ENTITY;
-		//			strcpy_s(prefabName, (componentFactory.getPrefabName(selectedPrefab)).data());
-		//			//prefabName = (prefabArrayRf[i].prefabName).data();
-		//		}
-		//		if (isSelected) {
-		//			ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-		//		}
-
-		//		//itemSelected = true;
-		//	}
-		//	ImGui::EndCombo();
-		//}
-		// 
-		//if (ImGui::BeginCombo("Object", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(selectedEntity)).c_str() : currItemIndex == -2 ? "Background" : "Select Object")) {
-		//	if (ImGui::Selectable("Background", true)) {
-		//		currItemIndex = -2;
-		//		selectedEntity = NO_ENTITY;
-		//		ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-		//		for (int i = 0; i < 3; i++) {
-		//			color[i] = bg[i];
-		//		}
+		//		//componentFactory.setPrefabComponent<xformComponentType>(newPrefabID, xform);
+		//		//componentFactory.setPrefabComponent<positionComponentType>(newPrefabID, posData);
+		//		//componentFactory.setPrefabComponent<colorComponentType>(newPrefabID, clrData);
+		//		//componentFactory.setPrefabComponent<boxCollider2DComponentType>(newPrefabID, colliData);
 		//	}
 		//	else {
-		//		for (int i = 0; i < entitiesArr.size(); i++) {
-		//			bool isSelected = (currItemIndex == entitiesArr[i]);
-		//			if (ImGui::Selectable((objectName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
-		//				currItemIndex = entitiesArr[i];  // Update the selected item
-		//				selectedEntity = entitiesArr[i];  // Save the selected item
-		//				selectedPrefab = NO_ENTITY;
-		//			}
-		//			if (isSelected) {
-		//				ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-		//			}
-
-		//			//itemSelected = true;
-		//		}
+		//		ImGui::Text("Duplicate Detected. Unable to add");
 		//	}
 
-
-		//	ImGui::EndCombo();
 		//}
-		//HAVE TO HAVE A PREFAB DROPDOWN NOW	
-		gui::end();
+
+		//gui::end();
 	
 		gui::begin("Inspector");
-		
-
-		//static int entityCount = 0;
-		//static int currItemIndex = NO_ENTITY;
-		//static int texItemIndex = NO_ENTITY;
-
-		//ImGui::DebugStartItemPicker();
-		//const std::vector<prefabInfoType> entitiesArr = componentFactory.factoryType::getPrefabArray();
-
-		//ImGui::Checkbox("Render Background", &setBackground);
-		//ImGui::Checkbox("Render Debug Drawing", &setDrawDebug);
-
-		// if (ImGui::Button("Add Game Object")) {
-		// 	eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, []() {}));
-		// }
-		//std::vector<entityType> entitiesArr = componentFactory.getEntitiesWithSignature(renderSignature);
-		
-		//static std::vector<std::size_t> entitiesArr;
-		//static std::vector<std::string> texKeys;
 	
-
+	
 		ImGui::SeparatorText("Object");
 		if (ImGui::Button("Add Game Object")) {
-			//eventManager.queueEvent(baseEventType(eventType::kAddObjectType, eventCategoryType::kFactoryEvent, [](){}));
 			componentFactory.addSquareEntity();
 			pngDebug::output("Object Added");
-
-			/*std::string prefabName = eventManager.executeQuery(baseQueryType<std::string>([&]() ->
-			const std::string& {
-				return componentFactory.getPrefabName();
-			}));*/
-			//std::cerr << "prefabName: " << prefabName << std::endl;
 
 		}
 		if (ImGui::Button("Clone Game Object")) {
@@ -735,13 +814,6 @@ namespace png {
 			else {
 				pngDebug::output("Select a valid object!");
 			}
-
-
-			/*std::string prefabName = eventManager.executeQuery(baseQueryType<std::string>([&]() ->
-			const std::string& {
-				return componentFactory.getPrefabName();
-			}));*/
-			//std::cerr << "prefabName: " << prefabName << std::endl;
 
 		}
 
@@ -781,22 +853,6 @@ namespace png {
 			//ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 
 		}
-		/*if (ImGui::Button("Delete Game Object")) {
-
-		eventManager.queueEvent(baseEventType(eventType::kDeleteObjectType, eventCategoryType::kFactoryEvent, []() {}));
-		}*/
-		/*if (ImGui::Button("Serialize Game Object (Save & Clear)")) {
-			eventManager.queueEvent(baseEventType(eventType::kSerializeScene, eventCategoryType::kFactoryEvent, []() {}));
-			entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
-			selectedEntity = NO_ENTITY;
-			currItemIndex = NO_ENTITY;
-		}*/
-		//if (ImGui::Button("Deserialize Game Object (Load)")) {
-		//	eventManager.queueEvent(baseEventType(eventType::kDeSerializeScene, eventCategoryType::kSceneEvent, []() {}));
-
-		//}
-
-
 
 		if (selectedEntity != NO_ENTITY) {
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
@@ -825,28 +881,6 @@ namespace png {
 
 		} 
 		//ideally add or delete component
-		
-		// else if (selectedPrefab != NO_ENTITY) {
-		// 	xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedPrefab);
-		// 	positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedPrefab);
-		// 	colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(selectedPrefab);
-		// 	textureComponentType texData = componentFactory.getComponentData<textureComponentType>(selectedPrefab);
-		// 	boxCollider2DComponentType colliData = componentFactory.getComponentData<boxCollider2DComponentType>(selectedPrefab);
-		// 	scale[0] = xformData.scale.x;
-		// 	scale[1] = xformData.scale.y;
-		// 	rot[0] = xformData.rotation;
-		// 	pos[0] = posData.pos.x;
-		// 	pos[1] = posData.pos.y;
-		// 	color[0] = colorData.r;
-		// 	color[1] = colorData.g;
-		// 	color[2] = colorData.b;
-		// 	color[3] = colorData.a;
-		// 	//selectedTex = std::find(texKeys.begin(), texKeys.end(), texData.textureName) - texKeys.begin();
-		// 	texItemIndex++;
-		// 	checkBox = colliData.isGrid;
-
-
-	//	}
 
 		ImGui::SeparatorText("Set Camera Position");
 		if (recalculate) {
@@ -863,18 +897,14 @@ namespace png {
 
 			camera.setOrthographicSize(std::clamp(camera.getOrthographicSize(), 10.f, 3000.f));
 
-			//ImGui::InputFloat("Z Position", &camera.z, 0.1f, 1.0f, "%.2f");
-		
-
-		// }
 		ImGui::SeparatorText("Settings");
 	
 
 		/// <summary>
 		/// COLOR PICKER FOR BACKGROUND & OBJECTS (IF TEXTURE COLOR IS MODIFIABLE)
 		/// </summary>
-		
-		ImGui::ColorPicker4("Color Picker", color);
+		//ImGui::ColorPicker4("Color Picker", color);
+
 		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
 			if (selectedEntity != NO_ENTITY) {
 				xformComponentType xformData;
@@ -926,7 +956,6 @@ namespace png {
 		/// <summary>
 		/// SCALE, ROTATE & TRANSLATE SLIDERS OF TEXTURE/OBJECT
 		/// </summary>
-		/// 
 		ImGui::SeparatorText("Scale");
 		bool scaleChanged = false;
 		if (ImGui::InputFloat("###ScaleX", &scale[0], 0.5f, 0.5f, "%.2f")) {
@@ -946,64 +975,6 @@ namespace png {
 		}
 
 		ImGui::PopItemWidth();
-
-		/*if (ImGui::SliderFloat2("Scale", scale, 0.1, 10.0, "%.2f")) {
-			if (selectedEntity != NO_ENTITY) {
-				xformComponentType xformData;
-				xformData.scale.x = scale[0];
-				xformData.scale.y = scale[1];
-				xformData.rotation = rot[0];
-
-				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
-			}
-		}*/
-
-
-
-		
-
-
-		//ImGui::PushItemWidth(cachedCamInputWidth - 10); // Slightly reduce to account for spacing
-
-
-		//if ((selectedEntity == NO_ENTITY) && componentFactory.entityIsActive(selectedEntity)) { // For drag and drop
-			// Move the camera when no entity is selected
-			//Camera::getInstance().updatePositionFromOffset(Vector2DType(InputHandler::mouseDragOffset.x, InputHandler::mouseDragOffset.y));
-		//}
-		/*else if (selectedEntity != NO_ENTITY) {
-			// Update the position component for the selected entity
-			positionComponentType posDragAndDrop;
-
-			// Get the camera's current position and projection properties
-			const Camera& camera = Camera::getInstance();
-			glm::vec3 cameraPos = camera.getPosition();
-
-			float aspectRatio = camera.getWidth() / camera.getHeight();
-			float orthoScale = camera.getOrthographicSize();
-
-			// Convert screen-space drag offset to world-space relative to the camera
-			float worldOffsetX = InputHandler::mouseDragOffset.x * (2.0f * orthoScale * aspectRatio / camera.getWidth());
-			float worldOffsetY = InputHandler::mouseDragOffset.y * (2.0f * orthoScale / camera.getHeight());
-
-			// Update the object's position relative to the camera
-			posDragAndDrop.pos.x = pos[0] + worldOffsetX + cameraPos.x;
-			posDragAndDrop.pos.y = pos[1] + worldOffsetY + cameraPos.y;
-
-			// Update the entity's position component
-			componentFactory.setComponent<positionComponentType>(selectedEntity, posDragAndDrop);
-		}
-
-
-		if ((selectedEntity == NO_ENTITY) && png::factoryType::entityIsActive) { //for drag and drop
-			positionComponentType posDragAndDrop;
-
-			posDragAndDrop.pos.x = pos[0] + InputHandler::mouseDragOffset.x;
-			posDragAndDrop.pos.y = pos[1] + InputHandler::mouseDragOffset.y;
-
-
-			componentFactory.setComponent<positionComponentType>(selectedEntity, posDragAndDrop);
-
-		}*/
 
 		if (selectedEntity == NO_ENTITY) { //Change the color for background only when nothing is selected
 			if (currItemIndex == -2) {
@@ -1284,33 +1255,6 @@ namespace png {
 		gui::end();
 
 		
-		gui::begin("File Space");
-		///////////////////////////////////////////////////////////////////////////////////
-		//!!!!!TO SERENE: PLEASE MOVE THE BUTTON BELOW TO SOMEWHERE SUITABLE, IDK HOW!!!!!
-
-		if (ImGui::Button("Play")) {
-			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
-				componentFactory.serializeAllEntity("./buffer.json");
-			}
-			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
-		}
-		ImGui::SameLine();
-		if (ImGui::Button("Pause")) currentContext.getSceneContext().setState(testSceneStateType::kPause);
-		ImGui::SameLine();
-		if (ImGui::Button("Stop")) {
-			currentContext.getSceneContext().setState(testSceneStateType::kStop);
-			for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
-				if (componentFactory.getEntityCount() == 0) {
-					break;
-				}
-				if (componentFactory.entityIsActive(i)) {
-					componentFactory.removeEntity(i);
-				}
-			}
-			componentFactory.deserializeAllEntity("./buffer.json");
-		}
-		/////////////////////////////////////////////////////////////////////////////////////
-		gui::end();
 		gui::begin("Debugging Window");
 		ImGui::BeginChild("scrolling");
 		//Possible code to use/ Reference. 

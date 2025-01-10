@@ -34,7 +34,7 @@ namespace png {
 		setSignature(componentIDType::kPosition);
 		setSignature(componentIDType::kScript);
 
-		scriptConnectorType::getInstance().init(componentFactory, assetsManager);
+		scriptConnectorType::getInstance().init(componentFactory, assetsManager, sceneManager);
 
 		//Instantiate all script entity
 		//TODO: Should not put init function. Should be done when refreshing
@@ -43,6 +43,9 @@ namespace png {
 		for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
 			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				const scriptComponentType& script = componentFactory.getComponentData<scriptComponentType>(i);
+				for (auto& leScript : script.referencedEntity) {
+					std::cout << "Script values: " << leScript;
+				}
 				scriptEngineType::getInstance().createInstance(i, script.scriptName);
 			}
 		}

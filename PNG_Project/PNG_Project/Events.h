@@ -51,8 +51,6 @@ namespace png {
 		kSerializeScene,
 		kDeSerializeScene,
 		kTestPrintPrefab,
-
-
 		kPlayAudio,
 		kChangeBGMVol
 	};

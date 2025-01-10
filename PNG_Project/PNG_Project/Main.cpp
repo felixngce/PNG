@@ -34,14 +34,13 @@
 #include "ImGui/backends/imgui_impl_glfw.h"
 #include "ImGui/backends/imgui_impl_opengl3.h"
 #include "Window.h"
-#include "Shader.h"
 
 #include <crtdbg.h> // Required for _CrtSetDbgFlag and related functions
 
 
 using namespace png;
 
-int main() {
+int WinMain() {
 
 #if defined(DEBUG) | defined(_DEBUG)
     _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);

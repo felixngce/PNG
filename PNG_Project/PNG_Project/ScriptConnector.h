@@ -22,6 +22,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 #include "Factory.h"
 #include "Assets.h"
+#include "SceneManager.h"
 
 namespace png {
 	/*
@@ -37,7 +38,7 @@ namespace png {
 		\param factoryRf
 			reference to the component Factory
 		*/
-		void init(factoryType& factoryRf, assetsManagerType& assetsManagerRf);
+		void init(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf);
 
 		/*
 		\brief
@@ -102,6 +103,10 @@ namespace png {
 			entity ID of the entity created from the prefab
 		*/
 		entityType loadPrefab(std::string prefabName);
+
+		void changeScene(const std::string& sceneName) {
+			sceneManager->changeScene(sceneName);
+		}
 	protected:
 		/*
 		\brief
@@ -121,9 +126,10 @@ namespace png {
 	private:
 		factoryType* componentFactory;
 		assetsManagerType* assetsManager;
+		sceneManagerType* sceneManager;
 		std::unordered_map<MonoType*, std::function<bool(entityType)>> entityHasMonoComponent;
 	private:
-		scriptConnectorType() : componentFactory{}, assetsManager{}, entityHasMonoComponent {} {};
+		scriptConnectorType() : componentFactory{}, assetsManager{}, sceneManager{},  entityHasMonoComponent {} {};
 	};
 
 	/*/
@@ -163,6 +169,12 @@ namespace png {
 
 			void audioComponentGetData(entityType entityID, audioComponentType* velocity);
 			void audioComponentSetData(entityType entityID, audioComponentType* velocity);
+
+			void textureComponentGetData(entityType entityID, textureComponentType* texture);
+			void textureComponentSetData(entityType entityID, textureComponentType* texture);
+
+			//Scene
+			void fromMenuToLevel();
 		}
 	}
 
