@@ -1,10 +1,11 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file NewInputHandler.h
-\author Sherrayne Chole Tay, 2301525, tay.h@digipen.edu
-\date 8 Nov 2024
-\brief This file contains the declaration of the InputHandler class, which
+\file   NewInputHandler.h
+\author Sherrayne Chloe Tay, 2301525, tay.h@digipen.edu
+\date   8 Nov 2024
+
+\brief  This file contains the declaration of the InputHandler class, which
 manages all input events such as keyboard, mouse buttons, scroll, and mouse
 movement within a GLFW window.
 
@@ -52,7 +53,10 @@ namespace InputEvents {
         static bool isKeyPressed(int key);
         static bool isKeyRepeated(int key);
         static bool isKeyReleased(int key);
-        KeyEvent(int key, Action action) : key(key), action(action) {}
+        //std::deque<KeyEvent> keyEvents;
+        KeyEvent(int key, Action action) : key(key), action(action) {
+
+        }
         
     };
 
@@ -108,15 +112,20 @@ public:
     static InputEvents::Dispatcher dispatcher;
     // Function to get the current mouse position
 
-    static void getMousePosition(double& x, double& y);
     static bool spawning;
+    static bool fade;
+    static bool faded;
+    static bool playTransitionAudio;
     static bool audio5;
     static bool audio6;
     static bool audio7;
     static bool isEntityDragging;
+	static bool isCameraDragging;
     static bool isLMouseReleased;
 	static bool deleteCurrEntity;
     static bool isMouseInScene;
+    static size_t sfxInitialCount;
+    static size_t bgmInitialCount;
     static double mouseDragPressPosx;
     static double mouseDragPressPosy;
     static double mouseDragReleasePosx;
@@ -124,8 +133,15 @@ public:
     static ImVec2 mouseDragOffset;
     static ImVec2 mousePrevPos;
     static ImVec2 mouseScreenPos;
-
+#ifdef ENABLE_EDITOR
+    static void getMousePosition(double& x, double& y, GLFWwindow* window = nullptr);
     static bool isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);
+
+
+#else
+    static void getMousePosition(double& x, double& y, GLFWwindow* window);
+    static bool isMouseInScreen(GLFWwindow* window);
+#endif
     static void getScenePosition(double& x, double& y);
 
 private:

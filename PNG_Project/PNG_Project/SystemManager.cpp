@@ -1,11 +1,19 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file SystemManager.cpp
-\author Yuen Harriman, Harriman.yuen@digipen.edu, 2301447 (100%)
-\par Harriman.yuen@digipen.edu
-\date Nov 30, 2024
-\brief This contains implementations of the systemManager and its related function
+\file	SystemManager.cpp
+\author	Harriman Yuen, 2301447, harriman.yuen
+		Yu XiaoTing, 2301512, xiaoting.yu
+		Sherrayne Chloe Tay, 2301525, tay.h
+		Gabriel Peh, 2301454, peh.j
+		Felix Ng Chin Ee, 2301432, f.ng
+		Soo En Serene, 2301500, s.enserene
+\par	harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu, tay.h@digipen.edu,
+		peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
+\date	30/11/2024
+\
+\brief This contains definitions and implementations of classes and
+functions as well as the calling of other functions for system manager.
 
 Copyright (C) 2024 DigiPen Institute of Technology.
 Reproduction or disclosure of this file or its contents without the
@@ -14,21 +22,24 @@ prior written consent of DigiPen Institute of Technology is prohibited
 /*End Header
 *****************************************************************/
 
+// file headers
 #include "SystemManager.h"
 #include "InputLogic.h"
 #include <chrono>
 
 #include "Audio.h"
 #include "CurrentContext.h"
+
 using Clock = std::chrono::high_resolution_clock;
 using TimePoint = std::chrono::time_point<Clock>;
 
 namespace png {
-	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : 	 
+	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf) : 	 
 		transformationSystem{factoryRf, assetsManagerRf}, 
 
 		audioSystem{ factoryRf, assetsManagerRf },
-		logicSystem{factoryRf}{
+		logicSystem{factoryRf, assetsManagerRf, sceneManagerRf },
+		animationSystem{factoryRf, assetsManagerRf } {
 		#ifdef ENABLE_EDITOR
 			renderingSystem = std::make_unique<editorRenderingSystemType>(factoryRf, assetsManagerRf);
 			inputLogicSystem = std::make_unique<editorInputLogicSystemType>(factoryRf);
@@ -57,6 +68,7 @@ namespace png {
 		renderingSystem->init();
 		audioSystem.init();
 		transformationSystem.init();
+		animationSystem.init();
 		// audio init
 		//audioEngine::init(assetsManagerRf);
 	}
@@ -78,20 +90,49 @@ namespace png {
 		str = "Transformation System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
+		time = measureTime([this]() {animationSystem.update(); });
+		str = "Transformation System time/frame: " + std::to_string(time);
+		pngDebug::output(str, 255, 255, 255);
+
 		time = measureTime([this]() {renderingSystem->update(); });
 		str = "Rendering System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
-		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
+		time = measureTime([this]() {audioSystem.update(); });
+		//time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
+		//if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+
+		//}
 		str = "Audio System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
+		//physicsSystem.update();
+		//animationSystem.update();
+		//double inputLogicTime = measureTime([this]() {inputLogicSystem->update(); });
+		//double logicTime = measureTime([this]() {logicSystem.update(); });
+		//double renderingTime = measureTime([this]() {renderingSystem->update(); });
+		//double transformationTime = measureTime([this]() {transformationSystem.update(); });
+		//double audioTime = measureTime([this]() {audioEngine::update(); });
+
+
+		/*str = "Editor Input Logic System time/frame: ";
+		str += std::to_string(inputLogicTime);
+		pngDebug::output(str, 255, 255, 255);
+
+		str = "Logic System time/frame: ";
+		str += std::to_string(logicTime);*/
+
+		
+
+		
+		//if ((currentContext.getSceneContext().currState() == testSceneStateType::kPlay)) audioSystem.update();
 		return;
 	}
 
 	void systemManagerType::terminate() {
 		//audioEngine::terminate();
 		transformationSystem.terminate();
+		animationSystem.terminate();
 		renderingSystem->terminate();
 		//animtationSystem.terminate();
 		logicSystem.terminate();
@@ -102,21 +143,22 @@ namespace png {
 		return;
 	}
 
-	const signatureType& systemManagerType::getSignature(systemIDType systemID) {
+	const signatureType systemManagerType::getSignature(systemIDType systemID) {
 		switch (systemID)
 		{
 		case systemIDType::renderingSysID:
 			return renderingSystem->getSignature();
 		case systemIDType::transformationSysID:
 			return transformationSystem.getSignature();
-		case systemIDType::physicsSysID:
+		//case systemIDType::physicsSysID:
 			//return physicsSystem.getSignature();
 		case systemIDType::logicSysID:
 			return logicSystem.getSignature();
 		case systemIDType::animationSysID:
-			//return animation.getSignature();
+			return animationSystem.getSignature();
 		default:
 			break;
 		}
+		return 0;
 	}
 }

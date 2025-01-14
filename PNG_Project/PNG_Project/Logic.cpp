@@ -1,11 +1,20 @@
 /* Start Header
 *****************************************************************/
 /*!
-\file Logic.cpp
-\author Yuen Harriman, Harriman.yuen@digipen.edu, 2301447 (100%)
-\par Harriman.yuen@digipen.edu
-\date Nov 29, 2024
-\brief This contains implementations of Logic System and its related funcgtion
+\file	Logic.cpp
+\author		Harriman Yuen, 2301447, harriman.yuen
+			Yu XiaoTing, 2301512, xiaoting.yu
+			Sherrayne Chloe Tay, 2301525, tay.h
+			Gabriel Peh, 2301454, peh.j
+			Felix Ng Chin Ee, 2301432, f.ng
+			Soo En Serene, 2301500, s.enserene
+\par		harriman.yuen@digipen.edu, xiaoting.yu@digipen.edu,
+			tay.h@digipen.edu,
+			peh.j@digipen.edu, f.ng@digipen.edu, s.enserene@digipen.edu
+\date		Nov 30, 2024
+\
+\brief	This file defines logic system to update object
+		with the script
 
 Copyright (C) 2024 DigiPen Institute of Technology.
 Reproduction or disclosure of this file or its contents without the
@@ -25,7 +34,7 @@ namespace png {
 		setSignature(componentIDType::kPosition);
 		setSignature(componentIDType::kScript);
 
-		scriptConnectorType::getInstance().init(componentFactory);
+		scriptConnectorType::getInstance().init(componentFactory, assetsManager, sceneManager);
 
 		//Instantiate all script entity
 		//TODO: Should not put init function. Should be done when refreshing
@@ -34,6 +43,9 @@ namespace png {
 		for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
 			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				const scriptComponentType& script = componentFactory.getComponentData<scriptComponentType>(i);
+				for (auto& leScript : script.referencedEntity) {
+					std::cout << "Script values: " << leScript;
+				}
 				scriptEngineType::getInstance().createInstance(i, script.scriptName);
 			}
 		}

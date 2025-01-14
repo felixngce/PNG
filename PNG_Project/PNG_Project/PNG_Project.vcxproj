@@ -81,7 +81,7 @@
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\freetype;$(SolutionDir)Extern\GLFW\lib-vc2022;$(SolutionDir)Extern\FMOD_API\core\lib\x64;$(SolutionDir)Extern\FMOD_API\studio\lib\x64</AdditionalLibraryDirectories>
       <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;freetype.lib;mono-2.0-sgen.lib;fmodL_vc.lib;fmodstudioL_vc.lib</AdditionalDependencies>
@@ -89,7 +89,12 @@
     </Link>
     <PostBuildEvent>
       <Command>xcopy /y /d "$(SolutionDir)Extern/FMOD_API\core\lib\x64\*.dll" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Command>
+xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"
+
+xcopy /y /d "$(SolutionDir)Extern/mono\lib\mono-2.0-sgen.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/window\config.txt" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Runtime|x64'">
@@ -102,7 +107,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\freetype;$(SolutionDir)Extern\GLFW\lib-vc2022;$(SolutionDir)Extern\FMOD_API\core\lib\x64;$(SolutionDir)Extern\FMOD_API\studio\lib\x64</AdditionalLibraryDirectories>
       <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;freetype.lib;mono-2.0-sgen.lib;fmodL_vc.lib;fmodstudioL_vc.lib</AdditionalDependencies>
@@ -110,7 +115,12 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     </Link>
     <PostBuildEvent>
       <Command>xcopy /y /d "$(SolutionDir)Extern/FMOD_API\core\lib\x64\*.dll" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Command>
+xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"
+
+xcopy /y /d "$(SolutionDir)Extern/mono\lib\mono-2.0-sgen.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/window\config.txt" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -119,27 +129,35 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions) ENABLE_EDITOR</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)Extern\mono\include;$(SolutionDir)Extern\rapidjson\include;$(SolutionDir)Extern\GLFW\include;$(SolutionDir)Extern\glad\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\freetype\include;$(SolutionDir)Extern\FMOD_API\core\inc;$(SolutionDir)Extern\FMOD_API\studio\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\freetype;$(SolutionDir)Extern\GLFW\lib-vc2022;$(SolutionDir)Extern\FMOD_API\core\lib\x64;$(SolutionDir)Extern\FMOD_API\studio\lib\x64</AdditionalLibraryDirectories>
       <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;freetype.lib;mono-2.0-sgen.lib;fmod_vc.lib;fmodstudio_vc.lib</AdditionalDependencies>
       <PerUserRedirection>true</PerUserRedirection>
+      <AdditionalOptions>/ignore:4099
+ %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <PostBuildEvent>
       <Command>xcopy /y /d "$(SolutionDir)Extern/FMOD_API\core\lib\x64\*.dll" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Command>
+xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"
+
+xcopy /y /d "$(SolutionDir)Extern/mono\lib\mono-2.0-sgen.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/window\config.txt" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\Extern\glad\src\glad.c" />
+    <ClCompile Include="Animation.cpp" />
     <ClCompile Include="Assets.cpp" />
     <ClCompile Include="Audio.cpp" />
     <ClCompile Include="CurrentContext.cpp" />
@@ -176,7 +194,6 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClCompile Include="ScriptConnector.cpp" />
     <ClCompile Include="ScriptEngine.cpp" />
     <ClCompile Include="Serialization.cpp" />
-    <ClCompile Include="Shader.cpp" />
     <ClCompile Include="System.cpp" />
     <ClCompile Include="SystemManager.cpp" />
     <ClCompile Include="Transformation.cpp" />
@@ -185,6 +202,7 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Animation.h" />
     <ClInclude Include="Assets.h" />
     <ClInclude Include="Audio.h" />
     <ClInclude Include="Camera.h" />
@@ -240,8 +258,10 @@ xcopy /y /d "$(SolutionDir)Extern/FMOD_API\studio\lib\x64\*.dll" "$(OutDir)"</Co
     <None Include="..\Extern\Assets\Shaders\Basic_Colored.vert" />
     <None Include="..\Extern\Assets\Shaders\Basic_Color_Picker.frag" />
     <None Include="..\Extern\Assets\Shaders\Basic_Color_Picker.vert" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite _Alpha.vert" />
     <None Include="..\Extern\Assets\Shaders\Basic_Sprite.frag" />
     <None Include="..\Extern\Assets\Shaders\Basic_Sprite.vert" />
+    <None Include="..\Extern\Assets\Shaders\Basic_Sprite_Alpha.frag" />
     <None Include="..\Extern\Assets\Shaders\BatchShader.frag" />
     <None Include="..\Extern\Assets\Shaders\BatchShader.vert" />
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag" />

@@ -21,6 +21,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Component.h"
 #include "ScriptEngine.h"
 #include "NewInputHandler.h"
+#include "Engine.h"
 
 #define ADD_INTERNAL_CALL(functionName) mono_add_internal_call("png.internalCall::" #functionName, scriptFunction::internalCall::functionName)
 #define ADD_COMPONENT(componentName) componentFullName = "png."#componentName;\
@@ -28,8 +29,10 @@ prior written consent of DigiPen Institute of Technology is prohibited
 									entityHasMonoComponent[managedType] = [](entityType entityID) {return scriptConnectorType::getInstance().hasComponent<componentName>(entityID);}\
 
 namespace png {
-	void png::scriptConnectorType::init(factoryType& factoryRf) {
+	void png::scriptConnectorType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf) {
 		componentFactory = &factoryRf;
+		assetsManager = &assetsManagerRf;
+		sceneManager = &sceneManagerRf;
 		addFunction();
 		addComponents();
 	}
@@ -61,16 +64,24 @@ namespace png {
 		ADD_INTERNAL_CALL(audioComponentGetData);
 		ADD_INTERNAL_CALL(audioComponentSetData);
 
+		ADD_INTERNAL_CALL(textureComponentGetData);
+		ADD_INTERNAL_CALL(textureComponentSetData);
+
 		ADD_INTERNAL_CALL(entityHasComponent);
 		ADD_INTERNAL_CALL(getReferencedEntity);
 		ADD_INTERNAL_CALL(getReferencedEntitySize);
 		ADD_INTERNAL_CALL(loadPrefab);
 
+		ADD_INTERNAL_CALL(getSceneMousePosition);
 		ADD_INTERNAL_CALL(isMousePressed);
 		ADD_INTERNAL_CALL(isMouseReleased);
 		ADD_INTERNAL_CALL(isKeyDown);
 		ADD_INTERNAL_CALL(isKeyReleased);
 		ADD_INTERNAL_CALL(isKeyPressed);
+
+		ADD_INTERNAL_CALL(getTextureSize);
+
+		ADD_INTERNAL_CALL(fromMenuToLevel);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -94,7 +105,9 @@ namespace png {
 			}
 			entityType getReferencedEntity(entityType entityID, int index) {
 				const std::vector<entityType>& array = scriptConnectorType::getInstance().getData<scriptComponentType>(entityID).referencedEntity;
-
+				for (auto& id : array) {
+					std::cout << "ID: " << id << "\n";
+				}
 				return array[index];
 			}
 			std::size_t getReferencedEntitySize(entityType entityID) {
@@ -107,6 +120,31 @@ namespace png {
 			}
 
 			//Input
+			#ifdef ENABLE_EDITOR
+			void getSceneMousePosition(Vector2DType* outPosition) {
+				double mouseX{}, mouseY{};
+				InputHandler::getScenePosition(mouseX, mouseY);
+
+				float fMouseX = static_cast<float>(mouseX);
+				float fMouseY = static_cast<float>(mouseY);
+				engineType::screenToWorldCoords(fMouseX, fMouseY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
+				outPosition->x = fMouseX - GLHelper::width / 2;
+				outPosition->y = -fMouseY + GLHelper::height / 2;
+			}
+			#else
+			void getSceneMousePosition(Vector2DType* outPosition) {
+				double mouseX{}, mouseY{};
+				InputHandler::getScenePosition(mouseX, mouseY);
+				float fMouseX = static_cast<float>(mouseX);
+				float fMouseY = static_cast<float>(mouseY);
+				engineType::screenToWorldCoords(fMouseX, fMouseY, GLHelper::width, GLHelper::height);
+				outPosition->x = fMouseX - GLHelper::width / 2;
+				outPosition->y = -(- fMouseY + GLHelper::height / 2);
+				
+			}
+			#endif // ENABLE_EDITOR
+
+
 			bool isMousePressed(int button) {
 				return InputEvents::MouseButtonEvent::isMouseButtonPressed(button);
 			}
@@ -123,13 +161,24 @@ namespace png {
 				return InputEvents::KeyEvent::isKeyPressed(button);
 			}
 
+			//Assets
+			void getTextureSize(entityType entityID, Vector2DType* texSize) {
+				std::string texName = scriptConnectorType::getInstance().getData<textureComponentType>(entityID).textureName;
+				textureType texData = scriptConnectorType::getInstance().getAssetData<textureType>(texName);
+				texSize->x = static_cast<float>(texData.width);
+				texSize->y = static_cast<float>(texData.height);
+			}
+
+
 			//Component
 			void positionComponentGetData(entityType entityID, positionComponentType* position) {
 				position->pos.x = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.x;
 				position->pos.y = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.y;
 			}
 			void positionComponenSetData(entityType entityID, positionComponentType* position) {
+				positionComponentType posData = scriptConnectorType::getInstance().getData<positionComponentType>(entityID);
 				positionComponentType newPosition = *position;
+				newPosition.layer = posData.layer;
 				scriptConnectorType::getInstance().setData<positionComponentType>(entityID, std::move(newPosition));
 			}
 
@@ -180,6 +229,43 @@ namespace png {
 			void audioComponentSetData(entityType entityID, audioComponentType* audio) {
 				audioComponentType newAudio = *audio;
 				scriptConnectorType::getInstance().setData<audioComponentType>(entityID, std::move(newAudio));
+			}
+
+			void textureComponentGetData(entityType entityID, textureComponentType* texture) {
+				const textureComponentType& data = scriptConnectorType::getInstance().getData<textureComponentType>(entityID);
+
+				texture->textureName = data.textureName;
+			}
+
+			void textureComponentSetData(entityType entityID, textureComponentType* texture) {
+				textureComponentType newTexture = *texture;
+				scriptConnectorType::getInstance().setData<textureComponentType>(entityID, std::move(newTexture));
+			}
+
+			std::chrono::steady_clock::time_point lastTransitionTime;
+
+			//Scene
+			void fromMenuToLevel() {
+				float transitionCd = 2.f;
+				auto currentTime = std::chrono::steady_clock::now();
+				std::chrono::duration<float> elapsed = currentTime - lastTransitionTime;
+
+				if (elapsed.count() < transitionCd) {
+					// If not enough time has passed, do nothing
+					return;
+				}
+
+				// Allow the transition if cooldown has passed
+				if (InputHandler::fade && InputHandler::playTransitionAudio) {
+					return; // Transition has already been triggered
+				}
+
+				InputHandler::fade = true;
+				InputHandler::playTransitionAudio = true;
+
+				lastTransitionTime = currentTime;
+
+				//scriptConnectorType::getInstance().changeScene("Game_Libra_01");
 			}
 		}
 	}

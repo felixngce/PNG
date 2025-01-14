@@ -63,7 +63,8 @@ namespace png {
 	int audioCheck(FMOD_RESULT result) {
 
 		if (result != FMOD_OK) {
-			//std::cout << "FMOD ERROR " << result << std::endl;
+			//
+			// "FMOD ERROR " << result << std::endl;
 			std::cerr << "FMOD error! (" << result << ") " << FMOD_ErrorString(result) << std::endl;
 			return -1;
 		}
@@ -112,7 +113,7 @@ namespace png {
 		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");
 		for (const fs::path& file : musicFiles) {
 			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::BGM);
-		
+
 		}
 		// Load audio from file
 		std::vector<fs::path> sfxFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
@@ -127,7 +128,7 @@ namespace png {
 	}
 
 
-	void assetsManagerType::terminate(){
+	void assetsManagerType::terminate() {
 		for (std::unique_ptr<assetsBaseType>& map : assetsTypeArray) {
 			map->unloadAllAssets();
 		}
@@ -173,14 +174,14 @@ namespace png {
 
 	// Load shaders
 	template<>
-	void assetsManagerType::loadAsset<shaderType>(shaderType& shader, const std::string vertFile,const std::string fragFile) {
+	void assetsManagerType::loadAsset<shaderType>(shaderType& shader, const std::string vertFile, const std::string fragFile) {
 
 		auto vertShaderSource = readShaderFile(vertFile);
 		auto fragShaderSource = readShaderFile(fragFile);
 
 		const char* vertShader = vertShaderSource.c_str();
 		const char* fragShader = fragShaderSource.c_str();
-		
+
 
 		shader.id = glCreateProgram();
 		shader.vertId = glCreateShader(GL_VERTEX_SHADER);
@@ -206,20 +207,65 @@ namespace png {
 	//Load audio
 	template<>
 	void assetsManagerType::loadAsset<audioType>(audioType& audio, std::string fileName, audioType::soundType type) {
-		
+
 		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 
 		FMOD_RESULT result = fmodSystem->createSound(fileName.c_str(), FMOD_DEFAULT, nullptr, &audio.sound);
 		std::cout << fileName << std::endl;
 		if (audioSystemType::errorCheck(result) != 0 || !audio.sound) {
-			std::cerr << "Failed to load sound: " << fileName << std::endl;		
+			std::cerr << "Failed to load sound: " << fileName << std::endl;
 		}
 		//Load volume 
 		audio.volume = 0.5f;
 		audio.type = type;
 		return;
 	}
-	
+	void assetsManagerType::deleteAllAudioAssets() {
+		try {
+			// Find the asset type for audio
+			const assetsIDType& audioAssetsID = getID<audioType>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[audioAssetsID];
+			assetsType<audioType>* typedAsset = dynamic_cast<assetsType<audioType>*>(asset.get());
+
+			if (typedAsset == nullptr) {
+				throw std::runtime_error("Failed dynamic_cast for audio assets type");
+			}
+
+			//// Unload and clear all audio assets
+			//for (const auto& pair : typedAsset->getAllAssets()) {
+			//	unloadAsset(pair.second); // Unload each audio asset
+			//}
+			auto& editableAssets = getAllEditableAssets<audioType>();
+			editableAssets.clear();
+
+			std::cout << "All audio assets successfully deleted." << std::endl;
+		}
+		catch (const std::exception& e) {
+			std::cerr << "Error deleting all audio assets: " << e.what() << std::endl;
+		}
+	}
+
+	template<>
+	void assetsManagerType::loadAllAssets<audioType>() {
+		// Load audio from file
+		//assetsIDType assetsID = getID<audioType>();
+		//std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+		//assetsType<audioType>* typedAsset = dynamic_cast<assetsType<audioType>*>(asset.get());
+
+		//typedAsset
+
+		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");
+		for (const fs::path& file : musicFiles) {
+			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::BGM);
+
+		}
+		// Load audio from file
+		std::vector<fs::path> sfxFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
+		for (const fs::path& file : sfxFiles) {
+			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::SFX);
+		}
+	}
+
 	template<typename T>
 	void unloadAsset(T&){
 		throw("dont have the unload function for this asset type");
@@ -240,7 +286,8 @@ namespace png {
 	}
 
 	template <>
-	void unloadAsset(meshType& mesh){
+	void unloadAsset(meshType& ){
+		//(void)mesh;
 		//TODO: fill in the unload function
 	}
 

@@ -38,7 +38,17 @@ namespace png {
 		GLuint ebo;
 		GLuint idxCount;
 	};
+	struct audioType {
+		enum soundType {
+			BGM,
+			SFX
+		};
+		std::string audioFileName{};
+		FMOD::Sound* sound{};
+		soundType type = SFX;
+		float volume{};
 
+	};
 	struct shaderType {
 		GLuint id;
 		GLuint vertId;
@@ -51,19 +61,6 @@ namespace png {
 		GLuint quadVAO;
 		int width;
 		int height;
-	};
-
-	struct audioType {
-		//temp object
-		enum soundType {
-			BGM,
-			SFX
-		};
-		std::string audioFileName{};
-		FMOD::Sound* sound;
-		soundType type;
-		float volume{};
-		
 	};
 
 	class assetsBaseType {
@@ -125,6 +122,9 @@ namespace png {
 		}
 
 		const std::unordered_map<std::string, T>& getAllAssets() const {
+			return nameToAssetDataMap;
+		}
+		std::unordered_map<std::string, T>& getAllEditableAssets() {
 			return nameToAssetDataMap;
 		}
 
@@ -242,6 +242,19 @@ namespace png {
 			}
 		}
 
+		template <typename T>
+		std::unordered_map<std::string, T>& getAllEditableAssets() {
+			assetsIDType assetsID = getID<T>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
+
+			if (typedAsset == nullptr) {
+				throw std::runtime_error("Failed dynamic_cast for asset type");
+			}
+
+			// Return a non-const reference to the asset map (modifiable access)
+			return typedAsset->getAllEditableAssets();
+		}
 		/*
 			Gets no. of loaded assets for the specified type.
 			Get using assetsManager.getAssetCount<type>();
@@ -256,9 +269,15 @@ namespace png {
 				throw("Failed dynamic_cast for asset type");
 			}
 			else {
-				return typedAsset->getAssetCount();
+				return static_cast<int>(typedAsset->getAssetCount());
 			}
 		}
+
+		template<typename T>
+		void loadAllAssets();
+
+		void deleteAllAudioAssets();
+
 		FMOD::System* getFMODSystem() const {
 			return fmodSystem;
 		}
@@ -297,6 +316,7 @@ namespace png {
 		void loadAsset(T& asset, std::string fileName, audioType::soundType type) {
 			throw("No loadAsset Function for assets type");
 		}
+
 
 
 

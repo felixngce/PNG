@@ -23,6 +23,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 #include "NewInputHandler.h"
 #include "Assets.h"
+#include "CurrentContext.h"
 
 #define MAX_CHANNELS 32
 #define AUDIO_PATH "../Extern/Assets/Audio/"
@@ -103,7 +104,7 @@ namespace png {
 
         bgmVolume = 0.75f;
         sfxVolume = 0.75f;
-        selectedBGMName.push_back("03.Gift_Linear");
+        selectedBGMName.push_back("Meaning_BGM-1_Loop_A_120bpm");
         
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 
@@ -146,11 +147,12 @@ namespace png {
 
             // Configure channel settings
             if (channel) {
-				float masterVolume = audioType::BGM ? bgmVolume : sfxVolume;
+				float masterVolume = (audioAsset.type == audioType::BGM) ? bgmVolume : sfxVolume;
 				std::cout << "Playing audio '" << audioName << "' with volume " << masterVolume * audioAsset.volume << std::endl;
 				channel->setVolume(masterVolume * audioAsset.volume); // Volume range: 0.0f to 1.0f
                 channel->setMode(FMOD_LOOP_NORMAL); // Enables looping
                 channel->setLoopCount(audioAsset.type == audioType::BGM ? -1 : 0); // Infinite loop for BGM, once for SFX
+                currBGMChannelId = audioAsset.type == audioType::BGM ? sgpImplementation->mnNextChannelId : currBGMChannelId;
                 sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
             }
         }
@@ -164,6 +166,13 @@ namespace png {
     // update implemenation instance
   
     void audioSystemType::update() {
+        currentContextType& currentContext = currentContextType::getInstance();
+        
+		if (currentContext.getSceneContext().currState() == testSceneStateType::kStop)
+		{
+			sgpImplementation->stopBGM();
+			return;
+		}
         if (sgpImplementation) {
             sgpImplementation->update();
 
@@ -208,8 +217,28 @@ namespace png {
         }
 
     }
+    int audioSystemType::getChannelIdBySoundAsset(FMOD::Sound* assetSound) {
+        try {
+            for (auto& [channelId, channel] : sgpImplementation->mChannels) {
+                if (channel) {
+                    bool isPlaying = false;
+                    channel->isPlaying(&isPlaying);
 
-
+                    FMOD::Sound* currentSound = nullptr;
+                    channel->getCurrentSound(&currentSound);
+                    if (isPlaying && currentSound) {
+                        if (currentSound == assetSound) {
+                            return channelId;
+                        }
+                    }
+                }
+            }
+        }
+        catch (const std::exception& ex) {
+            std::cerr << "Error: Failed to get channel ID" << ex.what() << std::endl;
+        }
+        return 0;
+    }
     // set vol and pos of sound
     // sets which channel to change and the changes needed
     void audioSystemType::setChannel3dPosition(int nChannelId, const vector3& vPosition)
@@ -223,13 +252,14 @@ namespace png {
     }
 
     // set volume of a channel
-    void audioSystemType::setChannelVolume(int nChannelId, float fVolumedB)
+    void audioSystemType::setChannelVolume(int nChannelId, float fVolumedB, float fVolume)
     {
+        //auto& audioAsset = assetsManager.getAsset<audioType>(audioName);
         auto it = sgpImplementation->mChannels.find(nChannelId);
         if (it == sgpImplementation->mChannels.end())
             return; // channel not found
 
-        audioSystemType::errorCheck(it->second->setVolume(dBToVolume(fVolumedB)));
+        audioSystemType::errorCheck(it->second->setVolume(dBToVolume(fVolumedB, fVolume)));
     }
 
     // loading and playing events from bank
@@ -375,9 +405,10 @@ namespace png {
     }
 
     // converts dB vol to linear volume for FMOD
-    float audioSystemType::dBToVolume(float dB)
+    float audioSystemType::dBToVolume(float dB, float indVol)
     {
-        return powf(10.0f, 0.05f * dB);
+        std::cout << dB * indVol << std::endl;
+        return dB * indVol;
     }
 
     // convert linear to dB
@@ -419,7 +450,9 @@ namespace png {
     // change Master BGM volume
     void audioSystemType::adjustBGM(float volume)
     {
+
         bgmVolume = volume;
+
     }
 
     // change master SFX volume
@@ -455,6 +488,18 @@ namespace png {
         }
         return 0;
     }
+    void audioSystemType::pauseAllChannels() {
+        for (auto& channel : sgpImplementation->mChannels) {
+            channel.second->setPaused(true);
+        }
+    }
+
+    void audioSystemType::unpauseAllChannels() {
+        for (auto& channel : sgpImplementation->mChannels) {
+            channel.second->setPaused(false);
+        }
+    }
+
 
 
     // terminate

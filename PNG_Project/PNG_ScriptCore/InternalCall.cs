@@ -38,6 +38,14 @@ namespace png
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void audioComponentSetData(ulong entityID, ref audioType audio);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void textureComponentGetData(ulong entityID, out textureType texture);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void textureComponentSetData(ulong entityID, ref textureType texture);
+
+
+
 
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
@@ -50,7 +58,12 @@ namespace png
         internal extern static ulong loadPrefab(string prefabName);
 
 
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static vector2DType getTextureSize(ulong entityID, out vector2DType texSize);
 
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+       internal extern static vector2DType getSceneMousePosition(out vector2DType position);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isMousePressed(int button);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
@@ -61,6 +74,10 @@ namespace png
         internal extern static bool isKeyReleased(int button);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isKeyPressed(int button);
+
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void fromMenuToLevel();
 
     }
 }

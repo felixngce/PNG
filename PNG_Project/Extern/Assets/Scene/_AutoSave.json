@@ -6,33 +6,35 @@
                 "id": 0
             },
             "Color Component": {
-                "r": 0.5698422193527222,
-                "g": 0.07844211906194687,
-                "b": 0.9691411256790161,
+                "r": 0.494103342294693,
+                "g": 0.9467301964759827,
+                "b": 0.7549160122871399,
                 "a": 1.0
             },
             "Position Component": {
-                "x": -136.011474609375,
-                "y": -40.505706787109375
+                "x": -404.873046875,
+                "y": 406.1578369140625,
+                "z": 0
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0199999809265137,
+                    "x": 1.0,
                     "y": 1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Libra_Logo"
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": -107374176.0,
-                "Height": -107374176.0
-            },
-            "Script Component": {
-                "Script Name": "png.testObject",
-                "Referenced Entities": []
+                "Width": 128.0,
+                "Height": 128.0
             }
         }
     ]

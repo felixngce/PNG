@@ -48,16 +48,18 @@ namespace png {
 		virtual void update() override;
 		virtual void render();
 		virtual void terminate() override;
+		void toggleFade();
+		bool getFade();
 
 	protected:
-		void RenderText(const std::string& text, float x, float y, float scale, glm::vec3 color, size_t index);
+		void drawFadeInOut();
 		void createSquareMesh();
 		void createDebuggingLinesMesh();
 		void setupQuadGeometry();
 		void setupFrameBuffer();
-
+		void clearFrameBufferColor();
 		void populateMatchingEntities();
-
+		
 		//void setupColorPickingFrameBuffer();
 		//void encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b);
 		//entityType decodeColorToEntityID(float r, float g, float b);
@@ -67,8 +69,8 @@ namespace png {
 		//void renderColorPicker();
 		void displayFrameBuffer(GLuint frameBufferTexture);
 		void spawn2500Entities();
-
 		void cleanup();
+		bool fadeIn = true;
 
 	private:	
 		//textureType texture;
@@ -103,10 +105,12 @@ namespace png {
 		void update() override;
 		//void render() override;
 		void terminate() override;
-	private:
+	
 
-		GLuint colorPickingFrameBuffer;
-		GLuint colorPickingFrameBufferTexture;
+	private:
+		
+		GLuint colorPickingFrameBuffer{};
+		GLuint colorPickingFrameBufferTexture{};
 		void renderColorPicker();
 		//void createDebuggingLinesMesh();
 		void setupColorPickingFrameBuffer();
@@ -114,9 +118,14 @@ namespace png {
 		entityType decodeColorToEntityID(float r, float g, float b);
 		entityType getEntityUnderMouse(int mouseX, int mouseY, int screenHeight, GLuint pickingTexture);
 		void drawSelectedEntityOutline(entityType entityID);
+		void renderLinesOnAxis();
+		void createLineAxisBuffer();
+		meshType lineMesh{};
 
 
 	};
+
+
 
 
 

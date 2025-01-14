@@ -33,11 +33,11 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // Use (void) to silence unused warnings.
 #define assertm(exp, msg) assert(((void)msg, exp))
 static std::filesystem::path assetsPath = "../Extern/Assets";
-
+std::string gui::contentBrowserPanel::currSceneName = "";
 extern std::vector<std::size_t> entitiesArr{};
 
 //Constructor of contentBrowserPanel class
-gui::contentBrowserPanel::contentBrowserPanel() : mCurrentDirectory{assetsPath}{ }
+gui::contentBrowserPanel::contentBrowserPanel() : mCurrentDirectory{ assetsPath } { }
 
 void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should only be called after this
     /* ImGui Init */
@@ -133,6 +133,7 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
     /* ImGui code here -
     To create a new window and output text
     */
+    (void)eventManagerRf;
     ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
     //ImGui::Begin("Assets Explorer", 0);
    
@@ -166,11 +167,25 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
                     pngDebug::output("All Objects Deleted");
                     entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
                     png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
-                    relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    png::currentContextType::getInstance().getEditorContext().reloadScript = true;
+                    //relativePathString.substr(relativePathString.find_last_of("\\") + 1);
                     factoryRf.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+                    std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    size_t dotPosition = fileName.find_last_of('.');
+
+                    // Remove the extension if a dot is found
+                    if (dotPosition != std::string::npos) {
+                        fileName = fileName.substr(0, dotPosition);
+                        currSceneName = fileName;
+                    }
+
+					
+
                 }
                 if (s == "Prefab") {
-                    factoryRf.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1, relativePathString.find_last_of(".") - (relativePathString.find_last_of("\\") + 1)));
+                    //relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+                    factoryRf.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
                 }
             }
         }

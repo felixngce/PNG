@@ -43,7 +43,7 @@ namespace png {
 		virtual void terminate() = 0;
 
 		virtual void setSignature(componentIDType);
-		virtual const signatureType& getSignature();
+		virtual const signatureType getSignature();
 	private:
 		signatureType systemSignature;
 	};

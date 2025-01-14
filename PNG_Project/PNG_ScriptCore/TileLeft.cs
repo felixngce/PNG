@@ -1,0 +1,73 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace png
+{
+    public class tileLeft : tile
+    {
+        protected override void onCreate()
+        {
+            base.onCreate();
+        }
+
+        protected override void onUpdate(double dt)
+        {
+            base.onUpdate(dt);
+        }
+
+        protected override bool getIsPlaceable(boardGrid activeGrid)
+        {
+            if (grids == null || activeGrid.getActiveTile() == null) return false;
+
+            for (int i = 0; i < grids.Count(); i++)
+            {
+                coordinate activeGridCoord = activeGrid.getGridCoordinate();
+                coordinate itrGridCoord = grids[i].getGridCoordinate();
+
+                int flipSign = activeGrid.getGridCoordinate().side == boardSide.left ? 1 : -1;
+                coordinate targetGridCoord = new coordinate(activeGridCoord.x - (1 * flipSign), activeGridCoord.y, activeGridCoord.side);
+
+                // If target coord is out of bounds, it is not placeable
+                if (activeGrid.getGridCoordinate().side == boardSide.left && activeGridCoord.x - 1 < 0)
+                {
+                    return false;
+                }
+                else if (activeGrid.getGridCoordinate().side == boardSide.right && activeGridCoord.x + 1 >= 3)
+                {
+                    return false;
+                }
+
+                // If grid above it has an active tile, it is not placeable
+                if (itrGridCoord == targetGridCoord && grids[i].getActiveTile() != null) { return false; }
+            }
+            return true;
+        }
+
+        protected override void triggerEffect(boardGrid activeGrid)
+        {
+            if (grids == null) return;
+
+            // Filter the grids to get the grid on top of it
+            for (int i = 0; i < grids.Count(); i++)
+            {
+                coordinate activeGridCoord = activeGrid.getGridCoordinate();
+                coordinate itrGridCoord = grids[i].getGridCoordinate();
+                int flipSign = activeGrid.getGridCoordinate().side == boardSide.left ? 1 : -1;
+                coordinate targetGridCoord = new coordinate(activeGridCoord.x - (1 * flipSign), activeGridCoord.y, activeGridCoord.side);
+
+                // If iterated grid is above active grid, it means the target grid is found
+                if (itrGridCoord == targetGridCoord)
+                {
+                    //Console.WriteLine("from grid coord: " + activeGrid.getGridCoordinate().x + "/" + activeGrid.getGridCoordinate().y);
+                    //Console.WriteLine("to grid coord: " + grids[i].getGridCoordinate().x + "/" + grids[i].getGridCoordinate().y);
+                    boardController.Instance.handleTileShift(activeGrid, grids[i]);
+                    break;
+                }
+            }
+            base.triggerEffect(activeGrid);
+        }
+    }
+}

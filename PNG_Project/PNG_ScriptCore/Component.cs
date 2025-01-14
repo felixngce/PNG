@@ -130,4 +130,25 @@ namespace png
             }
         }
     }
+
+    public struct textureType
+    {
+        public string textureName;
+    }
+
+    public class textureComponentType : baseComponentType
+    {
+        public textureType texture
+        {
+            get
+            {
+                internalCall.textureComponentGetData(entity.entityID, out textureType texture);
+                return texture;
+            }
+            set
+            {
+                internalCall.textureComponentSetData(entity.entityID, ref value);
+            }
+        }
+    }
 }

@@ -21,6 +21,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <functional>
 
 #include "Factory.h"
+#include "Assets.h"
+#include "SceneManager.h"
 
 namespace png {
 	/*
@@ -36,7 +38,7 @@ namespace png {
 		\param factoryRf
 			reference to the component Factory
 		*/
-		void init(factoryType& factoryRf);
+		void init(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf);
 
 		/*
 		\brief
@@ -51,7 +53,19 @@ namespace png {
 		const T& getData(entityType entityID) {
 			return componentFactory->getComponentData<T>(entityID);
 		}
-
+		/*
+		\brief
+			Get the asset data of the given assetName
+			template type is the asset Type
+		\param assetName
+			Asset Name used as key to get the data
+		return
+			const reference of the data
+		*/
+		template<typename T>
+		const T& getAssetData(const std::string& assetName) {
+			return assetsManager->getAsset<T>(assetName);
+		}
 		/*
 		\brief
 			SEt the data of the selected entity of the type
@@ -89,6 +103,10 @@ namespace png {
 			entity ID of the entity created from the prefab
 		*/
 		entityType loadPrefab(std::string prefabName);
+
+		void changeScene(const std::string& sceneName) {
+			sceneManager->changeScene(sceneName);
+		}
 	protected:
 		/*
 		\brief
@@ -115,9 +133,11 @@ namespace png {
 		void addComponents();
 	private:
 		factoryType* componentFactory;
+		assetsManagerType* assetsManager;
+		sceneManagerType* sceneManager;
 		std::unordered_map<MonoType*, std::function<bool(entityType)>> entityHasMonoComponent;
 	private:
-		scriptConnectorType() : componentFactory{}, entityHasMonoComponent{} {};
+		scriptConnectorType() : componentFactory{}, assetsManager{}, sceneManager{},  entityHasMonoComponent {} {};
 	};
 
 	/*/
@@ -133,11 +153,15 @@ namespace png {
 			entityType loadPrefab(MonoString* prefabName);
 
 			//Input
+			void getSceneMousePosition(Vector2DType* posPtr);
 			bool isMousePressed(int button);
 			bool isMouseReleased(int button);
 			bool isKeyDown(int button);
 			bool isKeyReleased(int button);
 			bool isKeyPressed(int button);
+
+			//Assets
+			void getTextureSize(entityType entityID, Vector2DType* sizePtr);
 
 			//Component
 			void positionComponenSetData(entityType entityID, positionComponentType* position);
@@ -154,6 +178,12 @@ namespace png {
 
 			void audioComponentGetData(entityType entityID, audioComponentType* velocity);
 			void audioComponentSetData(entityType entityID, audioComponentType* velocity);
+
+			void textureComponentGetData(entityType entityID, textureComponentType* texture);
+			void textureComponentSetData(entityType entityID, textureComponentType* texture);
+
+			//Scene
+			void fromMenuToLevel();
 		}
 	}
 

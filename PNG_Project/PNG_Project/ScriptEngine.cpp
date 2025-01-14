@@ -77,6 +77,8 @@ namespace png {
 	}
 
 
+
+
 	void scriptEngineType::init() {
 		mono_set_assemblies_path("../Extern/mono/4.5");
 		// Store the root domain pointer
@@ -190,7 +192,7 @@ namespace png {
 
 		if (status != MONO_IMAGE_OK)
 		{
-			const char* errorMessage = mono_image_strerror(status);
+			//const char* errorMessage = mono_image_strerror(status);
 			// Log some error message using the errorMessage data
 			return nullptr;
 		}

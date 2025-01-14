@@ -216,8 +216,84 @@ Fri Nov 29 06:53:35 2024
 accessing invalid component
 Fri Nov 29 06:56:03 2024
 accessing invalid component
+Sat Nov 30 03:33:34 2024
+accessing invalid component
+Sat Nov 30 03:33:49 2024
+accessing invalid component
+Sat Nov 30 03:34:02 2024
+accessing invalid component
+Sat Nov 30 03:35:42 2024
+accessing invalid component
+Sat Nov 30 03:48:11 2024
+accessing invalid component
+Sat Nov 30 04:15:10 2024
+accessing invalid component
+Sat Nov 30 04:44:14 2024
+accessing invalid component
+Sat Nov 30 04:50:03 2024
+accessing invalid component
+Sat Nov 30 04:54:40 2024
+accessing invalid component
 Sat Nov 30 04:32:23 2024
 dersilize Prefab name error
 invalid string position
 invalid string position
 invalid string position
+Sat Nov 30 10:04:43 2024
+GLFW unable to create OpenGL context - abort program
+Sun Dec  1 00:26:22 2024
+Attempt to getData to asset
+Sun Dec  1 00:27:36 2024
+Attempt to getData to asset
+Sun Dec  1 00:28:44 2024
+Attempt to getData to asset
+Sun Dec  1 00:29:57 2024
+Attempt to getData to asset
+Sun Dec  1 00:32:23 2024
+Attempt to getData to asset
+Sun Dec  1 00:33:59 2024
+Attempt to getData to asset
+Sun Dec  1 00:36:14 2024
+Attempt to getData to asset
+Sun Dec  1 00:36:41 2024
+Attempt to getData to asset
+Sun Dec  1 00:37:10 2024
+Attempt to getData to asset
+Sun Dec  1 00:39:08 2024
+Attempt to getData to asset
+Sun Dec  1 00:39:43 2024
+Attempt to getData to asset
+Sun Dec  1 03:35:08 2024
+accessing invalid component
+Sun Dec  1 04:33:32 2024
+No mono Type found in this entity
+Sun Dec  1 04:34:10 2024
+No mono Type found in this entity
+Sun Dec  1 04:34:34 2024
+No mono Type found in this entity
+Sun Dec  1 04:37:19 2024
+No mono Type found in this entity
+No component found
+No component found
+Sun Dec  1 15:09:13 2024
+accessing invalid component
+Sun Dec  1 15:09:49 2024
+accessing invalid component
+Sun Dec  1 15:25:58 2024
+accessing invalid component
+Sun Dec  1 21:12:25 2024
+accessing invalid component
+Sun Dec  1 21:12:39 2024
+accessing invalid component
+Sun Dec  1 21:13:21 2024
+accessing invalid component
+Mon Dec  2 01:21:24 2024
+accessing invalid component
+Mon Dec  2 02:25:43 2024
+accessing invalid component
+Mon Dec  2 10:03:48 2024
+accessing invalid component
+Mon Dec  2 14:29:57 2024
+dont have the unload function for this asset type
+Mon Dec  2 14:30:18 2024
+dont have the unload function for this asset type

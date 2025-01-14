@@ -1,0 +1,254 @@
+/* Start Header
+*****************************************************************/
+/*!
+\file Assets.cpp
+\author Yuen Harriman, harriman.yuen@digipen.edu (70%)
+		Felix Ng Chin Ee, f.ng@digipen.edu, 2301432 (30%)
+\par f.ng@digipen.edu
+\date Sept 20, 2024
+\brief This contains implementations of functions required for
+managing all assets
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+#include "Assets.h"
+#include "../Rendering.h"
+#include "../Audio/Audio.h"
+#include "fmod_studio.hpp"
+#include "fmod.hpp"
+#include "fmod_errors.h"
+#include "../NewInputHandler.h"
+
+namespace png {
+	namespace fs = std::filesystem;
+	std::string readShaderFile(const std::string& filePath) {
+		std::ifstream fileStream(filePath, std::ios::in | std::ios::binary);
+		if (!fileStream) {
+			throw std::runtime_error("Failed to open file: " + filePath);
+		}
+
+		std::stringstream buffer;
+		buffer << fileStream.rdbuf();
+		return buffer.str();
+	}
+	void checkShaderCompilation(GLuint shader) {
+		GLint success;
+		glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
+		if (!success) {
+			char infoLog[512];
+			glGetShaderInfoLog(shader, 512, nullptr, infoLog);
+			std::cerr << "ERROR: Shader Compilation Failed\n" << infoLog << std::endl;
+			//pngDebug::output("ERROR: Shader Compilation Failed");
+
+		}
+	}
+
+	void checkProgramLinking(GLuint program) {
+		GLint success;
+		glGetProgramiv(program, GL_LINK_STATUS, &success);
+		if (!success) {
+			char infoLog[512];
+			glGetProgramInfoLog(program, 512, nullptr, infoLog);
+			//std::cerr << "ERROR: Program Linking Failed\n" << infoLog << std::endl;
+			//pngDebug::output("ERROR: Program Linking Failed");
+
+		}
+	}
+	// FMOD error checking and logs them
+	int audioCheck(FMOD_RESULT result) {
+
+		if (result != FMOD_OK) {
+			//std::cout << "FMOD ERROR " << result << std::endl;
+			std::cerr << "FMOD error! (" << result << ") " << FMOD_ErrorString(result) << std::endl;
+			return -1;
+		}
+		return 0;
+	}
+
+
+
+	void assetsBaseType::setID(assetsIDType newID) {
+		assetsID = newID;
+		return;
+	}
+
+	const assetsIDType& assetsBaseType::getID() {
+		return assetsID;
+	}
+
+	void assetsManagerType::init() {
+
+
+		//Initialize the assets map
+		this->createAssetsType<assetsType<meshType>>();
+		this->createAssetsType<assetsType<shaderType>>();
+		this->createAssetsType<assetsType<textureType>>();
+		this->createAssetsType<assetsType<audioType>>();
+
+		audioCheck(FMOD::System_Create(&fmodSystem));
+		//Initialise sound system with 32 channels
+		audioCheck(fmodSystem->init(32, FMOD_INIT_NORMAL, nullptr));
+
+		// Load Shaders from file
+		std::vector<fs::path> shaderFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Shaders", ".vert");
+		for (const fs::path& file : shaderFiles) {
+			fs::path fragPath = fileManagerType::getInstance().findFileInDirectory("../Extern/Assets/Shaders", file.stem().string() + ".frag");
+			this->addAsset<shaderType>(file.stem().string(), file.string(), fragPath.string());
+		}
+
+
+		// Load textures from file
+		std::vector<fs::path> spriteFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Sprites", ".png");
+		for (const fs::path& file : spriteFiles) {
+			this->addAsset<textureType>(file.stem().string(), file.string());
+		}
+
+		// Load audio from file
+		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");
+		for (const fs::path& file : musicFiles) {
+			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::BGM);
+		
+		}
+		// Load audio from file
+		std::vector<fs::path> sfxFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
+		for (const fs::path& file : sfxFiles) {
+			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::SFX);
+		}
+
+
+
+		//this->setAsset<meshType>("squareMesh", renderingSystemType::createSquareMesh());
+		return;
+	}
+
+
+	void assetsManagerType::terminate(){
+		for (std::unique_ptr<assetsBaseType>& map : assetsTypeArray) {
+			map->unloadAllAssets();
+		}
+	}
+
+
+	//Load textures
+	template<>
+	void assetsManagerType::loadAsset<textureType>(textureType& texture, std::string fileName) {
+		GLuint textureID{};
+		glGenTextures(1, &textureID);
+		glBindTexture(GL_TEXTURE_2D, textureID);
+
+		int width, height, nrChannels;
+		//stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
+
+		unsigned char* data = stbi_load(fileName.c_str(), &width, &height, &nrChannels, 0);
+		if (data) {
+			GLenum format = (nrChannels == 3) ? GL_RGB : GL_RGBA;
+			glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+			glGenerateMipmap(GL_TEXTURE_2D);
+
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		}
+		else {
+			//std::cerr << "Failed to load texture: " << filename << std::endl;
+			pngDebug::output("Failed to load texture");
+			pngDebug::output(fileName, true);
+			glDeleteTextures(1, &textureID);
+			textureID = 0;
+		}
+
+		stbi_image_free(data);  // Free the loaded image
+
+		texture.id = textureID;
+		texture.width = width;
+		texture.height = height;
+		return;
+	}
+
+	// Load shaders
+	template<>
+	void assetsManagerType::loadAsset<shaderType>(shaderType& shader, const std::string vertFile,const std::string fragFile) {
+
+		auto vertShaderSource = readShaderFile(vertFile);
+		auto fragShaderSource = readShaderFile(fragFile);
+
+		const char* vertShader = vertShaderSource.c_str();
+		const char* fragShader = fragShaderSource.c_str();
+		
+
+		shader.id = glCreateProgram();
+		shader.vertId = glCreateShader(GL_VERTEX_SHADER);
+		shader.fragId = glCreateShader(GL_FRAGMENT_SHADER);
+
+
+		glShaderSource(shader.vertId, 1, &vertShader, nullptr);
+		glCompileShader(shader.vertId);
+		checkShaderCompilation(shader.vertId);
+
+		glShaderSource(shader.fragId, 1, &fragShader, nullptr);
+		glCompileShader(shader.fragId);
+		checkShaderCompilation(shader.fragId);
+
+		glAttachShader(shader.id, shader.vertId);
+		glAttachShader(shader.id, shader.fragId);
+		glLinkProgram(shader.id);
+		checkProgramLinking(shader.id);
+
+		return;
+	}
+
+	//Load audio
+	template<>
+	void assetsManagerType::loadAsset<audioType>(audioType& audio, std::string fileName, audioType::soundType type) {
+		
+		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
+
+		FMOD_RESULT result = fmodSystem->createSound(fileName.c_str(), FMOD_DEFAULT, nullptr, &audio.sound);
+		std::cout << fileName << std::endl;
+		if (audioSystemType::errorCheck(result) != 0 || !audio.sound) {
+			std::cerr << "Failed to load sound: " << fileName << std::endl;		
+		}
+		//Load volume 
+		audio.volume = 0.5f;
+		audio.type = type;
+		return;
+	}
+	
+	template<typename T>
+	void unloadAsset(T&){
+		throw("dont have the unload function for this asset type");
+	}
+
+	//GPU auto clean up texture so there is no explicit unload needed
+	template <>
+	void unloadAsset(audioType& audio) {
+		audio.sound->release();
+
+		return;
+	}
+
+	template <>
+	void unloadAsset(textureType&) {
+
+		return;
+	}
+
+	template <>
+	void unloadAsset(meshType& mesh){
+		//TODO: fill in the unload function
+	}
+
+	template <>
+	void unloadAsset(shaderType& shader){
+		glUseProgram(0);
+		glDeleteProgram(shader.id);
+		glDeleteShader(shader.vertId);
+		glDeleteShader(shader.fragId);
+		//TODO: fill in the unload function
+	} 
+}
