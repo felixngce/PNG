@@ -409,6 +409,42 @@ namespace png {
 			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
 			selectedEntity = NO_ENTITY;
 		}
+		/////// object hierachy and layering /////////
+		ImGui::SeparatorText("Object Layer");
+
+		// Create the object list
+		if (selectedEntity) {
+			currItemIndex = static_cast<int>(selectedEntity);
+		}
+
+		// Display the "Background" option
+		if (ImGui::Selectable("Background", currItemIndex == -2)) {
+			currItemIndex = -2;
+			selectedEntity = NO_ENTITY;
+			for (int i = 0; i < 3; i++) {
+				color[i] = bg[i];
+			}
+		}
+
+		// Display the list of entities
+		std::string objectsName = "GameObject";
+		for (int i = 0; i < entitiesArr.size(); i++) {
+			bool isSelected = (currItemIndex == entitiesArr[i]);
+			if (ImGui::Selectable((objectsName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
+				currItemIndex = static_cast<int>(entitiesArr[i]);  // Update the selected item
+				selectedEntity = entitiesArr[i];  // Save the selected item
+			}
+
+			// Highlight the selected item
+			if (isSelected) {
+				ImGui::SetItemDefaultFocus();
+			}
+		}
+		
+		
+
+
+
 		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();
 		gui::begin("Text");
