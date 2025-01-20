@@ -102,7 +102,7 @@ namespace png {
 }
 
 	void GLHelper::windowConfigInit() {
-		std::string content = fileManagerType::getInstance().readFile("./config.txt");
+		std::string content = fileManagerType::getInstance().readFile("../Extern/Assets/Window/config.txt");
 		std::stringstream ss(content);
 		std::string line{};
 		if (std::getline(ss, line)) {

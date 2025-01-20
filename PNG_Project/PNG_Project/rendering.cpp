@@ -37,6 +37,7 @@
 #include "NewInputHandler.h"
 #include "Assets.h"
 #include "Font.h"
+#include "HUDSystem.h"
 
 
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
@@ -248,7 +249,7 @@ namespace png {
 		GLint colorCPickerLocation = glGetUniformLocation(colorPickerShader.id, "objectColor");
 
 		
-		glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+		glm::mat4 vp = HUDSystem::projectionMatrix() * HUDSystem::viewMatrix();
 
 		glUniformMatrix4fv(projUniformLocation, 1, GL_FALSE, glm::value_ptr(vp));
 
@@ -306,9 +307,9 @@ namespace png {
 	
 	void renderingSystemType::render() {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
-		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
-		//glClearColor(1.f, 1.f, 1.f, 1.f);
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
+		//glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
+		glClearColor(0.f, 0.f, 0.f, 0.f);
+		//glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 
 		//=================================================== BACKGROUND RENDERING ===========================================================//
 		// Render the background quad
@@ -386,7 +387,7 @@ namespace png {
 			glUniform1i(textureLocation, 0); // Texture unit 0
 
 
-			glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+			glm::mat4 vp = HUDSystem::projectionMatrix() * HUDSystem::viewMatrix();
 
 			glUniformMatrix4fv(soloProjLocation, 1, GL_FALSE, glm::value_ptr(vp));
 
@@ -580,12 +581,12 @@ namespace png {
 					entityType clickedID = getEntityUnderMouse(static_cast<int>(xpos), static_cast<int>(ypos), GLHelper::height, colorPickingFrameBufferTexture);
 					if (mouseEvent->action == InputEvents::Action::PRESS) {
 
-						InputHandler::isEntityDragging = clickedID == engineType::getSelectedEntity() ? true : false;
+						InputHandler::isEntityDragging = clickedID == HUDSystem::getSelectedEntity() ? true : false;
 					}
 					else if (mouseEvent->action == InputEvents::Action::RELEASE) {
 						//Set new entity 
 						if(componentFactory.entityIsValid(clickedID))
-						engineType::setSelectedEntity(clickedID);
+						HUDSystem::setSelectedEntity(clickedID);
 						InputHandler::isEntityDragging = false;
 					}
 				}
@@ -644,7 +645,7 @@ namespace png {
 				GLint projColoredLocation = glGetUniformLocation(basicColored.id, "projection");
 				GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
 				//Draw debug lines
-				glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+				glm::mat4 vp = HUDSystem::projectionMatrix() * HUDSystem::viewMatrix();
 				glDisable(GL_LINE_SMOOTH);
 				glLineWidth(5.0f);
 
@@ -755,7 +756,7 @@ namespace png {
 			GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
 			//Draw debug lines
 			//glm::mat4 vp = engineType::projectionMatrix() * glm::transpose(engineType::viewMatrix());
-			glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+			glm::mat4 vp = HUDSystem::projectionMatrix() * HUDSystem::viewMatrix();
 
 			GLuint err;
 			glUseProgram(basicColored.id);  // Activate the shader program before rendering
@@ -1122,7 +1123,7 @@ namespace png {
 			for (int i = 0; i < maxEntity; i++) {
 				if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 					componentFactory.removeEntity(i);
-					engineType::setSelectedEntity(NO_ENTITY);
+					HUDSystem::setSelectedEntity(NO_ENTITY);
 				}
 			}
 			entitiesSpawned = false;

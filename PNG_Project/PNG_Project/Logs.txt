@@ -297,3 +297,5 @@ Mon Dec  2 14:29:57 2024
 dont have the unload function for this asset type
 Mon Dec  2 14:30:18 2024
 dont have the unload function for this asset type
+Fri Jan 17 12:38:27 2025
+Attempt to getData to asset

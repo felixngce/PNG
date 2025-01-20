@@ -40,24 +40,24 @@ extern std::vector<std::size_t> entitiesArr{};
 gui::contentBrowserPanel::contentBrowserPanel() : mCurrentDirectory{ assetsPath } { }
 
 void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should only be called after this
-    /* ImGui Init */
-    IMGUI_CHECKVERSION();
-    ImGui::CreateContext();
+    ///* ImGui Init */
+    //IMGUI_CHECKVERSION();
+    //ImGui::CreateContext();
 
-    //ImGui::StyleColorsLight();
+    ////ImGui::StyleColorsLight();
 
-    
+    //
 
-    ImGuiIO& io = ImGui::GetIO();
-    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-    io.ConfigDebugIsDebuggerPresent = true;
+    //ImGuiIO& io = ImGui::GetIO();
+    //io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    //io.ConfigDebugIsDebuggerPresent = true;
   
-    io.FontGlobalScale = 1.0f;
-    gui::styles();
-    
+    //io.FontGlobalScale = 1.0f;
+    //gui::styles();
+    //
 
-    ImGui_ImplGlfw_InitForOpenGL(window, true);
-    ImGui_ImplOpenGL3_Init("#version 450");
+    //ImGui_ImplGlfw_InitForOpenGL(window, true);
+    //ImGui_ImplOpenGL3_Init("#version 450");
     /*************/
 
 }
@@ -134,8 +134,8 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
     To create a new window and output text
     */
     (void)eventManagerRf;
-    ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
-    //ImGui::Begin("Assets Explorer", 0);
+    //ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
+    ImGui::Begin("Assets Explorer", 0);
    
     if (mCurrentDirectory != std::filesystem::path(assetsPath) ){
         if (ImGui::Button("<-")) {
@@ -199,7 +199,7 @@ void gui::beginWMenu(const char* windowName) { // Define the start of a window w
     To create a new window and output text
     */
     //ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove);
-    ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoMove);
+    ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar);
 
 }
     

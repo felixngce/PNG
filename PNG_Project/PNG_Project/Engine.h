@@ -38,7 +38,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Events.h"
 #include "SystemManager.h"
 #include "GuiFile.h"
-#include "Camera.h"
+#include "HUDSystem.h"
 #include "CurrentContext.h"
 #include "SceneManager.h"
 
@@ -46,7 +46,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 namespace png {
 
 	extern char globalText[256];
-
 	class assetsManagerType;
 	
 	enum engineStateType {
@@ -66,7 +65,7 @@ namespace png {
 	public:
 		
 		engineType() : running{}, window{}, componentFactory{}, systemManager{ componentFactory, assetsManager, sceneManager }, eventManager{ componentFactory, sceneManager },
-			phySystemInstance{ componentFactory }, sceneManager {componentFactory} {}
+			phySystemInstance{ componentFactory }, sceneManager{ componentFactory }, levelEditor{ componentFactory, assetsManager, sceneManager , systemManager, eventManager} {}
 		engineStateType init();
 		void run();
 		void unload();
@@ -78,36 +77,6 @@ namespace png {
 		engineModeType getEngineMode() { return engineMode; } 
 		void setEngineMode(engineModeType mode) { engineMode = mode;}
 
-		//TODO: Put in imgui layer
-		static entityType getSelectedEntity() { return selectedEntity; }
-		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
-	
-		static glm::mat4 viewMatrix() {
-			return camera.getViewMatrix();
-		}
-		static glm::mat4 projectionMatrix() {
-			return camera.getProjectionMatrix();
-		}
-		static void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
-			camera.screenToWorldCoords(x, y, screenWidth, screenHeight);
-		}
-		static void setCameraPosition(float x, float y) {
-			camera.setPosition(x, y);
-		}
-		static void getCameraPosition(float& x, float& y) {
-			glm::vec3 pos = camera.getPosition();
-			x = pos.x;
-			y = pos.y;
-		}
-
-		static float getOrthographicSize() {
-			return camera.getOrthographicSize();
-		}
-
-		static void setOrthographicSize(float size) {
-			camera.setOrthographicSize(size);
-		}
-		//////
 		//TODO: Put in public context
 		static ImVec2 getAvailableSize() { return ImGui::GetContentRegionAvail();}
 		static ImVec2 getWindowPosition() { return ImGui::GetCursorScreenPos(); }
@@ -120,19 +89,18 @@ namespace png {
 
 	private:
 		bool running{};
-		static Camera camera;
-		static entityType selectedEntity;
 		engineModeType engineMode{};
 		///////////////
 		physicsSystem phySystemInstance;//Why is this here???
 		GLHelper* window;
 
 		factoryType componentFactory;
-		//HUDSystem levelEditor;
 		assetsManagerType assetsManager;
 		systemManagerType systemManager;
 		sceneManagerType sceneManager;
 		eventManagerType eventManager;
+		HUDSystem levelEditor;
+		//guiManagerType guiManager;
 		currentContextType& currentContext = currentContextType::getInstance();
 	};
 
