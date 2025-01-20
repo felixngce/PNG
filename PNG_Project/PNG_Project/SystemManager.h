@@ -136,7 +136,7 @@ namespace png {
 		transformationSystemType transformationSystem;
 
 		/**************************************************************************/
-		/*!
+		/*
 			\brief
 			The logic system responsible for executing game logic,
 			such as behaviors, AI, and event handling.

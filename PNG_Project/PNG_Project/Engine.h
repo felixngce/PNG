@@ -136,7 +136,7 @@ namespace png {
 		currentContextType& currentContext = currentContextType::getInstance();
 	};
 
-	class FPSControlType {
+	/*class FPSControlType {
 	public:
 		void start();
 		void end();
@@ -156,7 +156,7 @@ namespace png {
 		int frameCount;
 		double totalElapsedTime;
 		double FPS;
-	};
+	};*/
 	
 
 }

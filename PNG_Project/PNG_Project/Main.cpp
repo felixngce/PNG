@@ -24,6 +24,7 @@
 //Set to be the entry point of the engine for now
 #include "Engine.h"
 #include "Debug.h"
+#include "CurrentContext.h"
 
 #include <iostream>
 #include <exception>
@@ -49,7 +50,7 @@ int WinMain() {
 
 
     try {
-        FPSControlType& fpsControl = FPSControlType::getInstance();
+        
         engineType coreEngine{};
         // Set error callback (optional but useful for debugging)
 
@@ -61,13 +62,14 @@ int WinMain() {
         /* Loop until the user closes the window */
         while (coreEngine.engineRunning())
         {
+            double temp = currentContextType::getInstance().getFPSControl().fixedDT;
             //Start time of game loop, Ensure always at the top
-            fpsControl.start();
+            currentContextType::getInstance().getFPSControl().start();
 
             coreEngine.run();
 
             //End Time of Game loop. Always at the bottom
-            fpsControl.end();
+            currentContextType::getInstance().getFPSControl().end();
         }
 
         coreEngine.unload();

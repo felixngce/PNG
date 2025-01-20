@@ -1272,8 +1272,7 @@ namespace png {
 		pngDebug::output(ssdf, r, g, blue);
 		*/
 		/////////////////////////// FPS //////////////////////////////
-		png::FPSControlType& fpsControl = FPSControlType::getInstance();
-		double currentFPS = fpsControl.getFPS();
+		double currentFPS = currentContext.getFPSControl().getCurrentFPS();
 
 		std::string fps{ "Average FPS: " };
 
@@ -1326,9 +1325,9 @@ namespace png {
 
 		glfwPollEvents();
 
+		currentContext.update();
 		systemManager.update();
 	
-
 		gui::end();
 
 		gui::render();
@@ -1391,37 +1390,37 @@ namespace png {
 	}
 
 
-	void FPSControlType::start() {
-		startTime = glfwGetTime();
-		return;
-	}
+	//void FPSControlType::start() {
+	//	startTime = glfwGetTime();
+	//	return;
+	//}
 
-	void FPSControlType::end() {
-		endTime = glfwGetTime();
-		elapsedTime = endTime - startTime;
-		//if (elapsedTime < targetFrameTime) {
-		//	double sleepTime = (targetFrameTime - elapsedTime) / 2;
-		//	std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
-		//}
-		elapsedTime = glfwGetTime() - startTime;
-		totalElapsedTime += elapsedTime;
-		++frameCount;
-		if (totalElapsedTime > 1.0) {
-			FPS = frameCount / totalElapsedTime;
-			frameCount = 0;
-			totalElapsedTime = 0;
-		}
-	}
+	//void FPSControlType::end() {
+	//	endTime = glfwGetTime();
+	//	elapsedTime = endTime - startTime;
+	//	//if (elapsedTime < targetFrameTime) {
+	//	//	double sleepTime = (targetFrameTime - elapsedTime) / 2;
+	//	//	std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
+	//	//}
+	//	elapsedTime = glfwGetTime() - startTime;
+	//	totalElapsedTime += elapsedTime;
+	//	++frameCount;
+	//	if (totalElapsedTime > 1.0) {
+	//		FPS = frameCount / totalElapsedTime;
+	//		frameCount = 0;
+	//		totalElapsedTime = 0;
+	//	}
+	//}
 
-	double FPSControlType::getElapsedTime() {
-		return glfwGetTime() - startTime;
-	}
+	//double FPSControlType::getElapsedTime() {
+	//	return glfwGetTime() - startTime;
+	//}
 
-	double FPSControlType::getCurrentTime() {
-		return glfwGetTime();
-	}
-	
-	double FPSControlType::getFPS() {
-		return FPS;
-	}
+	//double FPSControlType::getCurrentTime() {
+	//	return glfwGetTime();
+	//}
+	//
+	//double FPSControlType::getFPS() {
+	//	return FPS;
+	//}
 }

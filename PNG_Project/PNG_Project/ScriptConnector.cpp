@@ -236,7 +236,6 @@ namespace png {
 
 				texture->textureName = data.textureName;
 			}
-
 			void textureComponentSetData(entityType entityID, textureComponentType* texture) {
 				textureComponentType newTexture = *texture;
 				scriptConnectorType::getInstance().setData<textureComponentType>(entityID, std::move(newTexture));
