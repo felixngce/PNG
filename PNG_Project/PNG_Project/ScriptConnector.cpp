@@ -37,6 +37,10 @@ namespace png {
 		addComponents();
 	}
 
+	void scriptConnectorType::removeEntity(entityType entityID) {
+		componentFactory->removeEntity(entityID);
+	}
+
 	bool scriptConnectorType::hasMonoComponent(MonoType* monoType, entityType entityID)
 	{
 		if (entityHasMonoComponent.find(monoType) == entityHasMonoComponent.end()) {
@@ -92,6 +96,7 @@ namespace png {
 		ADD_COMPONENT(xformComponentType);
 		ADD_COMPONENT(colorComponentType);
 		ADD_COMPONENT(audioComponentType);
+		ADD_COMPONENT(textureComponentType);
 		managedType;
 	}
 
@@ -117,6 +122,9 @@ namespace png {
 				char* utf8String = mono_string_to_utf8(prefabName);
 				std::string cppString(utf8String);
 				return scriptConnectorType::getInstance().loadPrefab(cppString);
+			}
+			void removeEntity(entityType entityID) {
+				scriptConnectorType::getInstance().removeEntity(entityID);
 			}
 
 			//Input
@@ -231,13 +239,14 @@ namespace png {
 				scriptConnectorType::getInstance().setData<audioComponentType>(entityID, std::move(newAudio));
 			}
 
-			void textureComponentGetData(entityType entityID, textureComponentType* texture) {
+			void textureComponentGetData(entityType entityID, monoTextureComponentType* texture) {
 				const textureComponentType& data = scriptConnectorType::getInstance().getData<textureComponentType>(entityID);
 
-				texture->textureName = data.textureName;
+				texture->textureName = mono_string_new(scriptEngineType::getInstance().getAppDomain(), (data.textureName).c_str());
 			}
-			void textureComponentSetData(entityType entityID, textureComponentType* texture) {
-				textureComponentType newTexture = *texture;
+			void textureComponentSetData(entityType entityID, monoTextureComponentType* texture) {
+				textureComponentType newTexture{};
+				newTexture.textureName = mono_string_to_utf8(texture->textureName);
 				scriptConnectorType::getInstance().setData<textureComponentType>(entityID, std::move(newTexture));
 			}
 
