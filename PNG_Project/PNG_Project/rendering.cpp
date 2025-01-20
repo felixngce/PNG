@@ -287,7 +287,7 @@ namespace png {
 		//	InputHandler::getScenePosition(xpos, ypos);
 		//	entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);
 		//	if (componentFactory.entityIsValid(clickedID)) {
-		//		engineType::setSelectedEntity(clickedID);
+		//		HUDSystem::setSelectedEntity(clickedID);
 		//	}
 		//	//std::cout << "Clicked ID: " << clickedID << std::endl;
 		//	InputHandler::isLMouseReleased = false;
@@ -581,12 +581,12 @@ namespace png {
 					entityType clickedID = getEntityUnderMouse(static_cast<int>(xpos), static_cast<int>(ypos), GLHelper::height, colorPickingFrameBufferTexture);
 					if (mouseEvent->action == InputEvents::Action::PRESS) {
 
-						InputHandler::isEntityDragging = clickedID == engineType::getSelectedEntity() ? true : false;
+						InputHandler::isEntityDragging = clickedID == HUDSystem::getSelectedEntity() ? true : false;
 					}
 					else if (mouseEvent->action == InputEvents::Action::RELEASE) {
 						//Set new entity 
 						if(componentFactory.entityIsValid(clickedID))
-						engineType::setSelectedEntity(clickedID);
+						HUDSystem::setSelectedEntity(clickedID);
 						InputHandler::isEntityDragging = false;
 					}
 				}
@@ -612,7 +612,7 @@ namespace png {
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
 		//================ BATCH RENDERING ================//
-		//drawSelectedEntityOutline(engineType::getSelectedEntity());
+		//drawSelectedEntityOutline(HUDSystem::getSelectedEntity());
 		//static bool prevValue = true;
 		if (InputHandler::fade == true) {
 			renderingSystemType::drawFadeInOut();
@@ -1123,7 +1123,7 @@ namespace png {
 			for (int i = 0; i < maxEntity; i++) {
 				if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 					componentFactory.removeEntity(i);
-					engineType::setSelectedEntity(NO_ENTITY);
+					HUDSystem::setSelectedEntity(NO_ENTITY);
 				}
 			}
 			entitiesSpawned = false;

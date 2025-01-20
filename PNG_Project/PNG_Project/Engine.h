@@ -85,8 +85,8 @@ namespace png {
 		///////////
 		
 			//TODO: Put in imgui layer
-		static entityType getSelectedEntity() { return selectedEntity; }
-		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
+	/*	static entityType getSelectedEntity() { return selectedEntity; }
+		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }*/
 
 		static glm::mat4 viewMatrix() {
 			return camera.getViewMatrix();
@@ -115,7 +115,7 @@ namespace png {
 		}
 		//////
 		static Camera camera;
-		static entityType selectedEntity;
+		//static entityType selectedEntity;
 		
 
 	private:

@@ -40,40 +40,40 @@ namespace png
 		int countFilesInPath(const std::filesystem::path& directoryPath);
 		
 		void initialize(GLFWwindow* window);
-		bool Update(GLFWwindow* );
+		bool Update(GLFWwindow* , Camera&);
 		//void RenderUI(audioComponentType& audio);
 
 		//TODO: Put in imgui layer
 		static entityType getSelectedEntity() { return selectedEntity; }
 		static void setSelectedEntity(entityType entity) { selectedEntity = entity; }
 
-		static glm::mat4 viewMatrix() {
-			return camera.getViewMatrix();
-		}
-		static glm::mat4 projectionMatrix() {
-			return camera.getProjectionMatrix();
-		}
-		static void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
-			camera.screenToWorldCoords(x, y, screenWidth, screenHeight);
-		}
-		static void setCameraPosition(float x, float y) {
-			camera.setPosition(x, y);
-		}
-		static void getCameraPosition(float& x, float& y) {
-			glm::vec3 pos = camera.getPosition();
-			x = pos.x;
-			y = pos.y;
-		}
+		//static glm::mat4 viewMatrix() {
+		//	return camera.getViewMatrix();
+		//}
+		//static glm::mat4 projectionMatrix() {
+		//	return camera.getProjectionMatrix();
+		//}
+		//static void screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
+		//	camera.screenToWorldCoords(x, y, screenWidth, screenHeight);
+		//}
+		//static void setCameraPosition(float x, float y) {
+		//	camera.setPosition(x, y);
+		//}
+		//static void getCameraPosition(float& x, float& y) {
+		//	glm::vec3 pos = camera.getPosition();
+		//	x = pos.x;
+		//	y = pos.y;
+		//}
 
-		static float getOrthographicSize() {
-			return camera.getOrthographicSize();
-		}
+		//static float getOrthographicSize() {
+		//	return camera.getOrthographicSize();
+		//}
 
-		static void setOrthographicSize(float size) {
-			camera.setOrthographicSize(size);
-		}
-		//////
-		static Camera camera;
+		//static void setOrthographicSize(float size) {
+		//	camera.setOrthographicSize(size);
+		//}
+		////////
+		//static Camera camera;
 		static entityType selectedEntity;
 
 	private:
