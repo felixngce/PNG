@@ -40,24 +40,24 @@ extern std::vector<std::size_t> entitiesArr{};
 gui::contentBrowserPanel::contentBrowserPanel() : mCurrentDirectory{ assetsPath } { }
 
 void gui::init(GLFWwindow* window) {//Initialise ImGui //ImGui functions should only be called after this
-    ///* ImGui Init */
-    //IMGUI_CHECKVERSION();
-    //ImGui::CreateContext();
+    /* ImGui Init */
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
 
-    ////ImGui::StyleColorsLight();
+    //ImGui::StyleColorsLight();
 
-    //
+    
 
-    //ImGuiIO& io = ImGui::GetIO();
-    //io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-    //io.ConfigDebugIsDebuggerPresent = true;
+    ImGuiIO& io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    io.ConfigDebugIsDebuggerPresent = true;
   
-    //io.FontGlobalScale = 1.0f;
-    //gui::styles();
-    //
+    io.FontGlobalScale = 1.0f;
+    gui::styles();
+    
 
-    //ImGui_ImplGlfw_InitForOpenGL(window, true);
-    //ImGui_ImplOpenGL3_Init("#version 450");
+    ImGui_ImplGlfw_InitForOpenGL(window, true);
+    ImGui_ImplOpenGL3_Init("#version 450");
     /*************/
 
 }

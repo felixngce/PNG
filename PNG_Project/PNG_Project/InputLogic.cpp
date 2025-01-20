@@ -80,10 +80,10 @@ namespace png {
 
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), [this](const InputEvents::Event& event) {
 			if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseScrollEvent*>(&event)) {
-				float camOrthoSize = HUDSystem::getOrthographicSize();
+				float camOrthoSize = engineType::getOrthographicSize();
 				float newOrthoSize = camOrthoSize + (float)mouseEvent->yoffset * -10.f;
 				newOrthoSize = std::clamp(newOrthoSize, 10.f, 3000.f);
-				HUDSystem::setOrthographicSize(newOrthoSize);
+				engineType::setOrthographicSize(newOrthoSize);
 			}
 		});
 	}
@@ -97,8 +97,8 @@ namespace png {
 			InputHandler::getScenePosition(mouseX, mouseY);
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
 			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
-			HUDSystem::screenToWorldCoords(mouseOffsetX, mouseOffsetY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
-			inputLogicSystemType::addOntoEntityPos(HUDSystem::getSelectedEntity(), mouseOffsetX, mouseOffsetY);
+			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
+			inputLogicSystemType::addOntoEntityPos(engineType::getSelectedEntity(), mouseOffsetX, mouseOffsetY);
 
 		}
 
@@ -107,11 +107,11 @@ namespace png {
 			InputHandler::getScenePosition(mouseX, mouseY);
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
 			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
-			HUDSystem::screenToWorldCoords(mouseOffsetX, mouseOffsetY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
+			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
 			
 			float camX{}, camY{};
-			HUDSystem::getCameraPosition(camX, camY);
-			HUDSystem::setCameraPosition(camX - mouseOffsetX, camY - mouseOffsetY);
+			engineType::getCameraPosition(camX, camY);
+			engineType::setCameraPosition(camX - mouseOffsetX, camY - mouseOffsetY);
 		}
 	}
 
