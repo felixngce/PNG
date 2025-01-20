@@ -854,7 +854,7 @@ namespace png {
 
 		}
 
-		if (selectedEntity != NO_ENTITY) {
+		if (selectedEntity != NO_ENTITY && componentFactory.entityIsActive(selectedEntity)) {
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(selectedEntity);
 			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(selectedEntity);
 			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(selectedEntity);

@@ -75,6 +75,7 @@ namespace png {
 		ADD_INTERNAL_CALL(getReferencedEntity);
 		ADD_INTERNAL_CALL(getReferencedEntitySize);
 		ADD_INTERNAL_CALL(loadPrefab);
+		ADD_INTERNAL_CALL(removeEntity);
 
 		ADD_INTERNAL_CALL(getSceneMousePosition);
 		ADD_INTERNAL_CALL(isMousePressed);
