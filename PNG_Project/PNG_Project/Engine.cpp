@@ -82,7 +82,7 @@ namespace png {
 	float globalTextSizeX = 0.05f;
 	float globalTextSizeY = 0.1f;
 	float globalRed = 0.0f;
-	float globalGreen = 0.0f;
+	float globalGreen = 1.0f;
 	float globalBlue = 0.0f;
 	float globalAlpha = 0.5;
 	ImVec2 engineType::windowPos{ 0,0 };
@@ -96,10 +96,16 @@ namespace png {
 	Camera engineType::camera{0.f,0.f, glm::vec3(0.0f,0.0f,10.0f) };
 
 
-	std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
+	//std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
 	int fontSize = 48;
 	
-	std::string fontPath1 = "../Extern/Assets/Font/OpenSans-Regular.ttf";
+	std::vector<std::string> fontPaths = {
+		 "../Extern/Assets/Font/BrawlerRegular.ttf",
+		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
+		 "../Extern/Assets/Font/Libra.ttf"
+	};
+	static std::string selectedFont = fontPaths[0];
+	//std::string fontPath1 = "../Extern/Assets/Font/OpenSans-Regular.ttf";
 
 	engineStateType engineType::init() {
 		////test output is here
@@ -157,7 +163,7 @@ namespace png {
 		FontRenderer::Init();
 
 
-		if (!FontRenderer::LoadFont(fontPath, fontSize, 27)) {
+		if (!FontRenderer::LoadFont(fontPaths[0], fontSize, 27)) {
 			std::cerr << "Failed" << std::endl;
 		}
 		//================ FONT RENDERING ================//
@@ -417,7 +423,7 @@ namespace png {
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();
-
+		////////////////////////////////////////////////////////////////////////////////////
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
 		if (!s1.getCurrSceneName().empty()) {
@@ -436,8 +442,28 @@ namespace png {
 		if (ImGui::Button("BOLD")) {
 			globalAlpha = 1.0f;
 		}
+		if (ImGui::Button("UNBOLD")) {
+			globalAlpha = 0.1f;
+		}
+		
+		if (ImGui::BeginCombo("Select Your Fonts: ", selectedFont.c_str())) {
+			for (const auto& fontPath : fontPaths) {
+				bool is_selected = (selectedFont == fontPath);
+
+				// add the font path
+				if (ImGui::Selectable(fontPath.c_str(), is_selected)) {
+					selectedFont = fontPath;
+				}
+				if (is_selected) {
+					ImGui::SetItemDefaultFocus();
+				}
+
+			}
+			ImGui::EndCombo;
+		}
 
 		gui::end();
+		//////////////////////////////////////////////////////////////////////////////////////////////
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
 		/*ImVec2 vol;

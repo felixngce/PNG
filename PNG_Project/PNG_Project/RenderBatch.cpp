@@ -316,9 +316,11 @@ namespace png {
 
 		float startX = startPosition.x;
 		float startY = startPosition.y;
-		(void)tex_index;
-		(void)color;
-
+		float colorR = color.r;
+		float colorG = color.g;
+		float colorB = color.b;
+		float colorA = color.a;
+		
 		//float scalingFactor = size.y/10;
 		for (char c : text) {
 			// Retrieve the character data for the current character
@@ -334,7 +336,7 @@ namespace png {
 
 				//float glyphY = startY - (ch.Bearing.y * scalingFactor);    // Adjust y position using BearingY
 
-				DrawQuad(glm::vec2(startX, startY), glm::vec2(size.x, size.y), glm::vec4(1.0f,1.0f,1.0f,1.0f), 27, 
+				DrawQuad(glm::vec2(startX, startY), glm::vec2(size.x, size.y), glm::vec4(colorR,colorG,colorB,colorA), 27, 
 							ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
 							ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
 
