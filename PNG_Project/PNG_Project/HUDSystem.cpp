@@ -15,7 +15,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 *****************************************************************/
 
 #include "HUDSystem.h"
-
+#include "Engine.h"
 #include "Debug.h"
 #include "GuiFile.h"
 #include "HUDSystem.h"
@@ -34,8 +34,8 @@ namespace png
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
 	char globalText[256];
-	ImVec2 HUDSystem::windowPos{ 0,0 };
-	ImVec2 HUDSystem::windowSize{ 0,0 };
+	ImVec2 engineType::windowPos{ 0,0 };
+	ImVec2 engineType::windowSize{ 0,0 };
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
 	static bool recalculate = true;       // Trigger recalculation
 
@@ -1241,16 +1241,16 @@ namespace png
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 
 		//phySystemInstance.update();
+		currentContext.update();
 
 		glfwPollEvents();
 
-		currentContext.update();
 		systemManager.update();
 
 		gui::end();
 
 		gui::render();
-		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+		//ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
 		if (currentContext.getEditorContext().reloadIndex == true) {
 			HUDSystem::selectedEntity = NO_ENTITY;

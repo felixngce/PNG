@@ -78,7 +78,7 @@ namespace png
 
 	private:
 		//GLuint loadTexture(fileManagerType);
-		static ImVec2 windowPos, windowSize;
+		//static ImVec2 windowPos, windowSize;
 		sceneManagerType& sceneManager;
 		systemManagerType& systemManager;
 		eventManagerType& eventManager;
