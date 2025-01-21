@@ -35,6 +35,7 @@ namespace png {
 	//ID for each component, starting from 1
 	enum class componentIDType : std::size_t {
 		kNone,
+		kName,
 		kColor,
 		kPosition,
 		kXForm,
@@ -46,10 +47,9 @@ namespace png {
 		kScript
 	};
 
-	//struct textureComponentType {
-	//	//GLuint textureID;
-	//	std::string texturePath;
-	//};
+	struct nameComponentType {
+		std::string name;
+	};
 
 	struct colorComponentType {
 		float r, g, b, a;

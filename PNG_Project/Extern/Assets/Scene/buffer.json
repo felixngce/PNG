@@ -5,6 +5,9 @@
                 "signature": "00000000000000000000000111101110",
                 "id": 0
             },
+            "Name Component": {
+                "Entity Name": ""
+            },
             "Color Component": {
                 "r": 0.39741116762161255,
                 "g": 0.3072856068611145,
@@ -16,12 +19,9 @@
                 "y": 0.0,
                 "z": 1
             },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
+            "Velocity Component": {
+                "x": 0.0,
+                "y": 0.0
             },
             "Texture Component": {
                 "texture Name": "WorldMap"
@@ -30,17 +30,15 @@
                 "Rows": 1,
                 "Columns": 1,
                 "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 1920.0,
-                "Height": 1080.0
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000000111101110",
                 "id": 1
+            },
+            "Name Component": {
+                "Entity Name": ""
             },
             "Color Component": {
                 "r": 0.12058847397565842,
@@ -53,12 +51,9 @@
                 "y": 0.0,
                 "z": 1
             },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
+            "Velocity Component": {
+                "x": 0.0,
+                "y": 0.0
             },
             "Texture Component": {
                 "texture Name": "Menu_Frame"
@@ -67,17 +62,15 @@
                 "Rows": 1,
                 "Columns": 1,
                 "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 1888.0,
-                "Height": 1049.0
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000000111101110",
                 "id": 2
+            },
+            "Name Component": {
+                "Entity Name": ""
             },
             "Color Component": {
                 "r": 0.22329427301883698,
@@ -90,12 +83,9 @@
                 "y": -150.0,
                 "z": 1
             },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.399999976158142,
-                    "y": 1.399999976158142
-                },
-                "Rotation": 0.0
+            "Velocity Component": {
+                "x": 0.0,
+                "y": 0.0
             },
             "Texture Component": {
                 "texture Name": "Libra_Logo"
@@ -104,17 +94,15 @@
                 "Rows": 1,
                 "Columns": 1,
                 "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 560.0,
-                "Height": 201.59999084472656
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000001111101110",
                 "id": 3
+            },
+            "Name Component": {
+                "Entity Name": ""
             },
             "Color Component": {
                 "r": 0.8843867182731628,
@@ -127,12 +115,9 @@
                 "y": 100.0,
                 "z": 1
             },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
+            "Velocity Component": {
+                "x": 0.0,
+                "y": 0.0
             },
             "Texture Component": {
                 "texture Name": "Play_Button_Default_Small"
@@ -146,16 +131,15 @@
                 "isGrid": false,
                 "Width": 400.0,
                 "Height": 121.0
-            },
-            "Script Component": {
-                "Script Name": "png.SceneController",
-                "Referenced Entities": []
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000000111101110",
                 "id": 4
+            },
+            "Name Component": {
+                "Entity Name": ""
             },
             "Color Component": {
                 "r": 0.33173173666000366,
@@ -168,12 +152,9 @@
                 "y": 280.0,
                 "z": 1
             },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
+            "Velocity Component": {
+                "x": 0.0,
+                "y": 0.0
             },
             "Texture Component": {
                 "texture Name": "Quit_Button_Default_Small"
@@ -182,11 +163,6 @@
                 "Rows": 1,
                 "Columns": 1,
                 "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 400.0,
-                "Height": 121.0
             }
         }
     ]

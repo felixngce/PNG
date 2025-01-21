@@ -374,6 +374,29 @@ namespace png {
 			}
 			dataRef.audioName = component["audio Name"].GetString();
 		}
+
+		void serializeComponentData(const nameComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
+
+			rapidjson::Value value;
+			value.SetString(rapidjson::StringRef(data.name.c_str(), data.name.size()));
+			component.AddMember("Entity Name", value, allocator);
+
+			entityObject.AddMember("Name Component", component, allocator);
+		}
+		void deserializeComponentData(nameComponentType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("Name Component") || !entityObject["Name Component"].IsObject()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& component = entityObject["Name Component"];
+
+			if (!component.HasMember("Entity Name") || !component["Entity Name"].IsString()) {
+				std::cerr << "No member audio Name " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.name = component["audio Name"].GetString();
+		}
 	}
 
 }

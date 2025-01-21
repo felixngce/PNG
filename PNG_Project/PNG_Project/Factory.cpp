@@ -27,6 +27,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 namespace png {
 	void factoryType::init() {
+		createComponent<componentDataType<nameComponentType>>(componentIDType::kName);
 		createComponent<componentDataType<colorComponentType>>(componentIDType::kColor);
 		createComponent<componentDataType<positionComponentType>>(componentIDType::kPosition);
 		createComponent<componentDataType<xformComponentType>>(componentIDType::kXForm);
