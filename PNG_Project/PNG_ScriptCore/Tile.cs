@@ -59,12 +59,12 @@ namespace png
         {
             //To Kah Loke: To change/access component data, need to use the get/set function within the component like below
 
-            textureComponentType tileTex = getComponent<textureComponentType>(); //Get the Component
-            textureType newTex = tileTex.texture; //Get the type within the component -> to use the get/set function
-            newTex.textureName = "Tile_White_Star"; //make changes
-            tileTex.texture = newTex;//pass it back
+            //textureComponentType tileTex = getComponent<textureComponentType>(); //Get the Component
+            //textureType newTex = tileTex.texture; //Get the type within the component -> to use the get/set function
+            //newTex.textureName = "Tile_White_Star"; //make changes
+            //tileTex.texture = newTex;//pass it back
 
-            //internalCall.removeEntity(entityID);
+            internalCall.removeEntity(entityID);
             boardController.instance.checkBoardSymmetry();
 
         }
