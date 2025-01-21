@@ -46,6 +46,13 @@ prior written consent of DigiPen Institute of Technology is prohibited
 namespace png {
 
 	extern char globalText[256];
+	extern float globalTextSizeX;
+	extern float globalTextSizeY;
+	extern float globalRed;
+	extern float globalGreen;
+	extern float globalBlue;
+	extern float globalAlpha;
+
 
 	class assetsManagerType;
 	

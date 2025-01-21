@@ -214,12 +214,30 @@ namespace png {
         glClear(GL_COLOR_BUFFER_BIT);
 
         // Render each character to the framebuffer
-        float x = 0;
+        float x = 0.0f;
+        float y = 0.0f;
+
+        // Calculate total ascent and descent for vertical centering
+        float maxAscent = 0.0f;
+        float maxDescent = 0.0f;
+
         for (char c : word) {
             Character ch = CharMapList[0][c];
 
-            float xpos = x + ch.Bearing.x;
-            float ypos = height - static_cast<float>(ch.Bearing.y);
+            float ascent = ch.Bearing.y;
+            float descent = (ch.Size.y - ch.Bearing.y);
+
+            if (ascent > maxAscent)
+                maxAscent = ascent;
+            if (descent > maxDescent)
+                maxDescent = descent;
+        }
+
+        for (char c : word) {
+            Character ch = CharMapList[0][c];
+
+            float xpos = ch.Bearing.x;
+            float ypos = (ch.Size.y - ch.Bearing.y);
 
             float w = static_cast<float>(ch.Size.x);
             float h = static_cast<float>(ch.Size.y);
@@ -236,7 +254,7 @@ namespace png {
             };
 
             // Bind character texture
-            //glBindTexture(GL_TEXTURE_2D, ch.TextureID);
+            glBindTexture(GL_TEXTURE_2D, ch.TextureID);
 
             // Render character quad
             glBindBuffer(GL_ARRAY_BUFFER, RenderBatch::s_Data.QuadVB);

@@ -79,6 +79,12 @@ namespace png {
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
 	char globalText[256];
+	float globalTextSizeX = 0.05f;
+	float globalTextSizeY = 0.1f;
+	float globalRed = 0.0f;
+	float globalGreen = 0.0f;
+	float globalBlue = 0.0f;
+	float globalAlpha = 0.5;
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
@@ -411,6 +417,7 @@ namespace png {
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
 		gui::end();
+
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
 		if (!s1.getCurrSceneName().empty()) {
@@ -418,8 +425,18 @@ namespace png {
 		}
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
 		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
-		/*static bool add = false;
-		add = ImGui::Button("Add Text");*/
+		if (ImGui::Button("Size +")) {
+			globalTextSizeX = globalTextSizeX + 0.005;
+			globalTextSizeY = globalTextSizeY + 0.01;
+		}
+		if (ImGui::Button("Size -")) {
+			globalTextSizeX = globalTextSizeX - 0.005;
+			globalTextSizeY = globalTextSizeY - 0.01;
+		}
+		if (ImGui::Button("BOLD")) {
+			globalAlpha = 1.0f;
+		}
+
 		gui::end();
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
