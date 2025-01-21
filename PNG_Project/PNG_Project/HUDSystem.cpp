@@ -773,7 +773,7 @@ namespace png
 
 		}
 
-		if (HUDSystem::selectedEntity != NO_ENTITY) {
+		if (HUDSystem::selectedEntity != NO_ENTITY && componentFactory.entityIsActive(selectedEntity)) {
 			xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(HUDSystem::selectedEntity);
 			positionComponentType posData = componentFactory.getComponentData<positionComponentType>(HUDSystem::selectedEntity);
 			colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(HUDSystem::selectedEntity);
