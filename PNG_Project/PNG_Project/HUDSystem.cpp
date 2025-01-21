@@ -1241,35 +1241,19 @@ namespace png
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 
 		//phySystemInstance.update();
-		currentContext.update();
-
-		glfwPollEvents();
-
-		systemManager.update();
-
-		gui::end();
-
-		gui::render();
-		//ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-
 		if (currentContext.getEditorContext().reloadIndex == true) {
 			HUDSystem::selectedEntity = NO_ENTITY;
 			currItemIndex = NO_ENTITY;
 			currentContext.getEditorContext().reloadIndex = false;
 		}
 		/* End of ImGui code chunk*/
+		glClear(GL_COLOR_BUFFER_BIT);
 
 
 
 
 
 
-		/* Swap front and back buffers */
-		glfwSwapBuffers(window);
-		/****** Render End*******/
-
-		/* Poll for and process events */
-		eventManager.dispatchEvent();
 		//GLint w{ GLHelper::width }, h{ GLHelper::height };
 		////static GLint old_w{}, old_h{};
 		////// update viewport settings in vps only if window's dimension change
@@ -1353,7 +1337,6 @@ namespace png
 //		glfwMakeContextCurrent(window);
 //	
 //		//glClearColor(bg[0], bg[1], bg[2], 1.f);
-//		//glClear(GL_COLOR_BUFFER_BIT);
 //		static bool hasBeenPaused = false;
 //
 //		//ALT TAB

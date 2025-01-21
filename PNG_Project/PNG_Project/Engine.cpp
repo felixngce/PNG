@@ -172,6 +172,24 @@ namespace png {
 	void engineType::run() {
 
 		levelEditor.Update(window->ptr_window, camera);
+		currentContext.update();
+
+		glfwPollEvents();
+
+		systemManager.update();
+
+		gui::end();
+
+		gui::render();
+		//ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+	
+		/* Swap front and back buffers */
+		glfwSwapBuffers(window->ptr_window);
+		/****** Render End*******/
+
+		/* Poll for and process events */
+		eventManager.dispatchEvent();
 
 		//Check for whether engine continue
 		if (glfwWindowShouldClose(window->ptr_window)) {
