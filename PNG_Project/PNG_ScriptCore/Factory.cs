@@ -28,5 +28,10 @@ namespace png
         {
             return new entityType(internalCall.loadPrefab(prefabName));
         }
+
+        public static void removeEntity(ulong entityID)
+        {
+            internalCall.removeEntity(entityID);
+        }
     }
 }

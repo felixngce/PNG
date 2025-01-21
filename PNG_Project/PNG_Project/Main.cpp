@@ -62,7 +62,6 @@ int WinMain() {
         /* Loop until the user closes the window */
         while (coreEngine.engineRunning())
         {
-            double temp = currentContextType::getInstance().getFPSControl().fixedDT;
             //Start time of game loop, Ensure always at the top
             currentContextType::getInstance().getFPSControl().start();
 

@@ -25,6 +25,12 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "SceneManager.h"
 
 namespace png {
+	//Mono Component Type
+	//A intermidiate component type to convert between mono type to c++ type
+	struct monoTextureComponentType {
+		MonoString* textureName;
+	};
+
 	/*
 		Script Connector connects c# function back to c++. It allows C# mono environment to use and reference function in the game engine
 	*/
@@ -39,6 +45,13 @@ namespace png {
 			reference to the component Factory
 		*/
 		void init(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf);
+		/*
+		\brief 
+			Call the removeEntity function in componentFactory
+		\param entityID
+			entityType, Id of entity
+		*/
+		void removeEntity(entityType entityID);
 
 		/*
 		\brief
@@ -104,6 +117,7 @@ namespace png {
 		*/
 		entityType loadPrefab(std::string prefabName);
 
+
 		void changeScene(const std::string& sceneName) {
 			sceneManager->changeScene(sceneName);
 		}
@@ -151,6 +165,7 @@ namespace png {
 			entityType getReferencedEntity(entityType entityID, int index);
 			std::size_t getReferencedEntitySize(entityType entityID);
 			entityType loadPrefab(MonoString* prefabName);
+			void removeEntity(entityType entityID);
 
 			//Input
 			void getSceneMousePosition(Vector2DType* posPtr);
@@ -179,8 +194,8 @@ namespace png {
 			void audioComponentGetData(entityType entityID, audioComponentType* velocity);
 			void audioComponentSetData(entityType entityID, audioComponentType* velocity);
 
-			void textureComponentGetData(entityType entityID, textureComponentType* texture);
-			void textureComponentSetData(entityType entityID, textureComponentType* texture);
+			void textureComponentGetData(entityType entityID, monoTextureComponentType* texture);
+			void textureComponentSetData(entityType entityID, monoTextureComponentType* texture);
 
 			//Scene
 			void fromMenuToLevel();
