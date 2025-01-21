@@ -36,13 +36,7 @@ namespace png {
 		createComponent<componentDataType<spriteSheetComponentType>>(componentIDType::kSpriteSheet);
 		createComponent<componentDataType<boxCollider2DComponentType>>(componentIDType::kBoxCollider2D);
 		createComponent<componentDataType<scriptComponentType>>(componentIDType::kScript);
-
-
-		//loadPrefab();
-
-		/*if (sceneName.empty()) {
-			sceneName = "./scene_01.json";
-		}*/
+		createComponent<componentDataType<nameComponentType>>(componentIDType::kName);
 
 		return;
 	}
