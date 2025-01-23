@@ -439,6 +439,12 @@ namespace png {
 			globalTextSizeX = globalTextSizeX - 0.005;
 			globalTextSizeY = globalTextSizeY - 0.01;
 		}
+		static bool check = true;
+		ImGui::InputFloat("X-Axis Scaling", &globalTextSizeX, 0.005f, 1.0f, "% .3f");
+		ImGui::InputFloat("Y-Axis Scaling", &globalTextSizeY, 0.01f, 1.0f, "% .3f");
+		if (ImGui::Checkbox("Scale Together", &check)){
+			// IDK PLEASE THINK OF A SOLUTION ASAP ON HOW TO MAKE  X N Y SYNC
+				}
 		if (ImGui::Button("BOLD")) {
 			globalAlpha = 1.0f;
 		}

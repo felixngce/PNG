@@ -612,7 +612,12 @@ namespace png {
 		float userInputGreen(globalGreen);
 		float userInputBlue(globalBlue);
 		float userInputAlpha(globalAlpha);
-		RenderBatch::DrawString(userInput, glm::vec2(-0.99f, 0.1f), glm::vec2(userInputTextX, userInputTextY), glm::vec4(userInputRed, userInputGreen, userInputBlue, userInputAlpha), 27);
+		
+		RenderBatch::DrawString(userInput,  
+								glm::vec2(-0.99f, 0.1f),
+								glm::vec2(userInputTextX, userInputTextY), 
+								glm::vec4(userInputRed, userInputGreen, userInputBlue, userInputAlpha), 
+								27);
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
