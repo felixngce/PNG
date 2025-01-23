@@ -85,27 +85,22 @@ namespace png {
 	float globalGreen = 1.0f;
 	float globalBlue = 0.0f;
 	float globalAlpha = 0.5;
+	static int item_current = 2;
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
 	static bool recalculate = true;       // Trigger recalculation
 
 
-	//bool itemSelected;
-
 	Camera engineType::camera{0.f,0.f, glm::vec3(0.0f,0.0f,10.0f) };
 
 
-	//std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
 	int fontSize = 48;
-	
-	std::vector<std::string> fontPaths = {
-		 "../Extern/Assets/Font/BrawlerRegular.ttf",
+	const char* fontPaths[] = {
+		"../Extern/Assets/Font/BrawlerRegular.ttf",
 		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
 		 "../Extern/Assets/Font/Libra.ttf"
 	};
-	static std::string selectedFont = fontPaths[0];
-	//std::string fontPath1 = "../Extern/Assets/Font/OpenSans-Regular.ttf";
 
 	engineStateType engineType::init() {
 		////test output is here
@@ -162,9 +157,8 @@ namespace png {
 		RenderBatch::Init();
 		FontRenderer::Init();
 
-
-		if (!FontRenderer::LoadFont(fontPaths[0], fontSize, 27)) {
-			std::cerr << "Failed" << std::endl;
+		if (!FontRenderer::ReloadFont("../path/to/default/font.ttf", fontSize, 27)) {
+			std::cerr << "Failed to initialize default font." << std::endl;
 		}
 		//================ FONT RENDERING ================//
 
@@ -445,28 +439,21 @@ namespace png {
 		if (ImGui::Checkbox("Scale Together", &check)){
 			// IDK PLEASE THINK OF A SOLUTION ASAP ON HOW TO MAKE  X N Y SYNC
 				}
+
 		if (ImGui::Button("BOLD")) {
 			globalAlpha = 1.0f;
 		}
 		if (ImGui::Button("UNBOLD")) {
 			globalAlpha = 0.1f;
 		}
-		
-		if (ImGui::BeginCombo("Select Your Fonts: ", selectedFont.c_str())) {
-			for (const auto& fontPath : fontPaths) {
-				bool is_selected = (selectedFont == fontPath);
 
-				// add the font path
-				if (ImGui::Selectable(fontPath.c_str(), is_selected)) {
-					selectedFont = fontPath;
-				}
-				if (is_selected) {
-					ImGui::SetItemDefaultFocus();
-				}
 
+		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
+			if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+				std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
 			}
-			ImGui::EndCombo;
 		}
+		
 
 		gui::end();
 		//////////////////////////////////////////////////////////////////////////////////////////////

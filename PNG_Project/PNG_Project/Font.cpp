@@ -165,7 +165,41 @@ namespace png {
         return true;
     }
 
+    std::unordered_map<char, Character> FontRenderer::glyphCache;
+    unsigned int FontRenderer::textureAtlasID = 0;
+    int FontRenderer::lineHeight = 0;
+    int FontRenderer::ascent = 0;
+    int FontRenderer::descent = 0;
 
+    // Implementation of ClearCache
+    void FontRenderer::ClearCache() {
+        // Step 1: Clear the glyph cache
+        glyphCache.clear();
+
+        // Step 2: Delete the texture atlas if it's created
+        if (textureAtlasID != 0) {
+            glDeleteTextures(1, &textureAtlasID);
+            textureAtlasID = 0;
+        }
+
+        // Step 3: Reset font metrics
+        lineHeight = 0;
+        ascent = 0;
+        descent = 0;
+    }
+
+    bool FontRenderer::ReloadFont(const std::string& fontPath, int fontSize, int textureSize) {
+        // Step 1: Clear the existing cache
+        ClearCache();
+
+        // Step 2: Load the new font
+        // Replace this with your actual font loading logic
+        bool success = LoadFont(fontPath.c_str(), fontSize, textureSize);
+        if (!success) {
+            std::cerr << "Failed to reload font: " << fontPath << std::endl;
+            return false;
+        }
+    }
 
 
     void FontRenderer::SetupRenderData()
