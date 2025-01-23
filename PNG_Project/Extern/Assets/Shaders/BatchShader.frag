@@ -10,13 +10,12 @@ uniform sampler2D u_Textures[32];
 
 void main(){
 	int index = int(v_TexIndex);
+	vec4 texColor = vec4(1.0); // Default white color for no texture
 
-	if (index == 0 )
-	{
-		o_Color = v_Color;
-	}
-	else
-	{
-		o_Color = texture(u_Textures[index], v_TexCoord) * vec4(1.0f,1.0f,1.0f,1.0f);
-	}
+	if (index > 0 && index < 32) {
+        texColor = texture(u_Textures[index], v_TexCoord);
+    }
+
+	o_Color = texture(u_Textures[index], v_TexCoord) * texColor;
+	
 }

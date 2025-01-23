@@ -328,18 +328,15 @@ namespace png {
 			}
 
 			if (FontRenderer::CharMapList[0].find(c) != FontRenderer::CharMapList[0].end()) {
-
 				Character ch = FontRenderer::CharMapList[0][c];
 
-				//float glyphY = startY - (ch.Bearing.y * scalingFactor);    // Adjust y position using BearingY
+				DrawQuad(glm::vec2(startX, startY), glm::vec2(size.x, size.y),
+					color,  // Ensure this is the correct color
+					tex_index,
+					ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
+					ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
 
-				DrawQuad(glm::vec2(startX, startPosition.y), glm::vec2(size.x, size.y), glm::vec4(color.r,colorG,color.b,color.a), 27, 
-							ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
-							ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
-
-
-				// Advance the position for the next character
-				startX += size.x; // Adjust spacing if necessary
+				startX += size.x;
 			}
 		}
 	}
