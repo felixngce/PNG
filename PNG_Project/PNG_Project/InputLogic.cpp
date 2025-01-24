@@ -98,7 +98,7 @@ namespace png {
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
 			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
 			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
-			inputLogicSystemType::addOntoEntityPos(engineType::getSelectedEntity(), mouseOffsetX, mouseOffsetY);
+			inputLogicSystemType::addOntoEntityPos(HUDSystem::getSelectedEntity(), mouseOffsetX, mouseOffsetY);
 
 		}
 

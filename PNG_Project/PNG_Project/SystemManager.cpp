@@ -25,13 +25,10 @@ prior written consent of DigiPen Institute of Technology is prohibited
 // file headers
 #include "SystemManager.h"
 #include "InputLogic.h"
-#include <chrono>
 
 #include "Audio.h"
 #include "CurrentContext.h"
 
-using Clock = std::chrono::high_resolution_clock;
-using TimePoint = std::chrono::time_point<Clock>;
 
 namespace png {
 	systemManagerType::systemManagerType(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf) : 	 
@@ -51,15 +48,6 @@ namespace png {
 		#endif
 	}
 
-	
-	double measureTime(std::function<void()> systemFunction) {
-		
-		auto start = Clock::now();
-		systemFunction(); // Run the system's function
-		auto end = Clock::now();
-		std::chrono::duration<double, std::milli> duration = end - start;
-		return duration.count(); // Time in milliseconds
-	}
 	void systemManagerType::init() {
 		//physicsSystem.init();
 		inputLogicSystem->init();
@@ -74,31 +62,38 @@ namespace png {
 	}
 
 	void systemManagerType::update() {
+		//!!For any system that requires time, ensure to use the loop that sychonize fixed DT and actual DT (Example usage in logic system)
+
 		currentContextType& currentContext = currentContextType::getInstance();
 		double time{};
 		std::string str;
 
-		time = measureTime([this]() {inputLogicSystem->update(); });
+		time = currentContext.getFPSControl().measureTime([this]() {inputLogicSystem->update(); });
 		str = "Input Logic System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
-		time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {logicSystem.update(); }) : 0;
+		for (int step{}; step < currentContext.getFPSControl().noOfSteps; ++step) {
+			time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? currentContext.getFPSControl().measureTime([this]() {logicSystem.update(); }) : 0;
+		}
+		
 		str = "Logic System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
-		time = measureTime([this]() {transformationSystem.update(); });
+		time = currentContext.getFPSControl().measureTime([this]() {transformationSystem.update(); });
 		str = "Transformation System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
-		time = measureTime([this]() {animationSystem.update(); });
-		str = "Transformation System time/frame: " + std::to_string(time);
+		for (int step{}; step < currentContext.getFPSControl().noOfSteps; ++step) {
+			time = currentContext.getFPSControl().measureTime([this]() {animationSystem.update(); });
+		}
+		str = "Animation System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
-		time = measureTime([this]() {renderingSystem->update(); });
+		time = currentContext.getFPSControl().measureTime([this]() {renderingSystem->update(); });
 		str = "Rendering System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
-		time = measureTime([this]() {audioSystem.update(); });
+		time = currentContext.getFPSControl().measureTime([this]() {audioSystem.update(); });
 		//time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
 		//if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 
