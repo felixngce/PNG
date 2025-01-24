@@ -20,6 +20,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "GuiFile.h"
 #include "HUDSystem.h"
 #include "ScriptEngine.h"
+#include "DragAndDrop.h"
 
 namespace png
 {
@@ -178,7 +179,7 @@ namespace png
 		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);*/
 		static bool hasBeenPaused = false;
-
+		/*
 		//ALT TAB
 		if (!inputLogicSystemType::isFocused(window)) {
 			glfwIconifyWindow(window);
@@ -202,6 +203,7 @@ namespace png
 				hasBeenPaused = false;
 			}
 		}
+		*/
 
 		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
@@ -506,6 +508,21 @@ namespace png
 		//ImGui::Begin("Assets Explorer", 0);
 		static std::filesystem::path assetsPath = "../Extern/Assets";
 		static std::filesystem::path mCurrentDirectory = "../Extern/Assets";
+
+
+		// Process dropped files
+		if (!png::DragAndDrop::getDroppedFiles().empty()) {
+			std::cout << "Processing dropped files...\n";
+			png::DragAndDrop::processDroppedFiles(assetsPath.string());
+			/*
+			// Refresh entities array if needed
+			for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
+				if (componentFactory.entityIsActive(i)) {
+					entitiesArr.emplace_back(i);
+				}
+			}*/
+			std::cout << "Assets refreshed.\n";
+		}
 		if (mCurrentDirectory != std::filesystem::path(assetsPath)) {
 			if (ImGui::Button("<-")) {
 				mCurrentDirectory = mCurrentDirectory.parent_path();
