@@ -629,13 +629,14 @@ namespace png
 		// Confirm Deletion Popup
 		if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 			// Render the message only once per popup session
-			ImGui::Text("Are you sure you want to delete: %s?", itemToDelete.c_str());
+			std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
+			ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
 
 			// "Yes" button deletes the file
 			if (ImGui::Button("Yes")) {
 				try {
 					std::filesystem::remove(itemToDelete);
-					std::cout << "Deleted file: " << itemToDelete << std::endl;
+					std::cout << "Deleted file: " << fileName << std::endl;
 				}
 				catch (const std::filesystem::filesystem_error& e) {
 					std::cerr << "Error deleting file: " << e.what() << std::endl;
