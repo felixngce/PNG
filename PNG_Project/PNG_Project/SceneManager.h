@@ -39,7 +39,7 @@ namespace png{
 		\brief
 			Unload the current scene and load the new Scene
 		\param newScene
-			scene name of new scene
+			scene name of new scene 
 		*/
 		/**************************************************************************/
 		void changeSceneWithTransition(const std::string& newScene, float transitionTime);
@@ -61,6 +61,8 @@ namespace png{
 		*/
 		/**************************************************************************/
 		void loadScene(const std::string& newScene);
+
+		std::string getCurrentScene();
 
 		/**************************************************************************/
 		/*!

@@ -64,7 +64,7 @@ namespace png
             //newTex.textureName = "Tile_White_Star"; //make changes
             //tileTex.texture = newTex;//pass it back
 
-            internalCall.removeEntity(entityID);
+            factoryType.removeEntity(entityID);
             boardController.instance.checkBoardSymmetry();
 
         }

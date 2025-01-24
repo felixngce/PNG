@@ -55,6 +55,14 @@ namespace png {
 		return componentFactory->loadPrefab(prefabName);
 	}
 
+	std::string scriptConnectorType::getCurrentScene() {
+		return sceneManager->getCurrentScene();
+	}
+
+	void scriptConnectorType::loadScene(std::string scene, double transitionTime) {
+		
+	}
+
 	void scriptConnectorType::addFunction() {
 		ADD_INTERNAL_CALL(positionComponentGetData);
 		ADD_INTERNAL_CALL(positionComponenSetData);
@@ -87,6 +95,7 @@ namespace png {
 		ADD_INTERNAL_CALL(getTextureSize);
 
 		ADD_INTERNAL_CALL(fromMenuToLevel);
+		ADD_INTERNAL_CALL(getCurrentScene);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -275,6 +284,12 @@ namespace png {
 				lastTransitionTime = currentTime;
 
 				//scriptConnectorType::getInstance().changeScene("Game_Libra_01");
+			}
+			MonoString* getCurrentScene() {
+				return mono_string_new(scriptEngineType::getInstance().getAppDomain(), scriptConnectorType::getInstance().getCurrentScene().c_str());
+			}
+			void loadScene(MonoString* scene, double transitionTime) {
+				scriptConnectorType::getInstance().changeScene()
 			}
 		}
 	}

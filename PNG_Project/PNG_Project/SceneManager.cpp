@@ -30,6 +30,7 @@ namespace png {
 
 	//void sceneManagerType::changeSceneWithTransition(const std::string& newScene) {
 	//	//invokeOnUnloadScene();
+	// 
 	//	//invokeOnLoadScene();
 
 	//	currentScene = newScene;
@@ -53,6 +54,10 @@ namespace png {
 		//invokeOnLoadScene(); //not implemented function
 
 		currentScene = newScene;
+	}
+
+	std::string sceneManagerType::getCurrentScene() {
+		return currentScene;
 	}
 
 	void sceneManagerType::processEvent(baseEventType event) {
