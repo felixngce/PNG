@@ -329,6 +329,117 @@ namespace png
 			HUDSystem::selectedEntity = NO_ENTITY;
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
+
+		/////// object hierachy and layering /////////
+		/// TODO ///
+		/*
+		do the parent child file
+		renaming of object
+		*/
+
+		ImGui::SeparatorText("Object Layer");
+
+		// Temporary buffer for renaming
+		static char renameBuffer[128] = ""; // buffer for renaming
+		static int draggingIndex = -1; // variable for drag and drop reordering
+
+		// Create the object list
+		if (selectedEntity) {
+			currItemIndex = static_cast<int>(selectedEntity);
+		}
+
+		// Display the "Background" option
+		if (ImGui::Selectable("Background", currItemIndex == -2)) {
+			currItemIndex = -2;
+			selectedEntity = NO_ENTITY;
+			for (int i = 0; i < 3; i++) {
+				color[i] = bg[i];
+			}
+		}
+
+		// Display the list of entities
+		std::string objectsName = "GameObject"; // string name
+		for (int i = 0; i < entitiesArr.size(); i++) {
+			ImGui::PushID(i);
+			bool isSelected = (currItemIndex == entitiesArr[i]);
+
+			// display entity name
+			if (ImGui::Selectable((objectsName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
+				currItemIndex = static_cast<int>(entitiesArr[i]);  // Update the selected item
+				selectedEntity = entitiesArr[i];  // Save the selected item
+			}
+
+			// Handle drag-and-drop reordering
+			if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
+				draggingIndex = i; // Start dragging this item
+
+				// Provide drag payload (index of the dragged object)
+				ImGui::SetDragDropPayload("ENTITY_REORDER", &i, sizeof(int));
+
+				// Visual feedback during drag
+				ImGui::Text(("Dragging: " + objectsName).c_str());
+				ImGui::EndDragDropSource();
+			}
+
+			if (ImGui::BeginDragDropTarget()) {
+				if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ENTITY_REORDER")) {
+					int sourceIndex = *(const int*)payload->Data;
+
+					// Swap the objects in the array
+					std::swap(entitiesArr[sourceIndex], entitiesArr[i]);
+
+					// Update selection index if necessary
+
+					if (selectedEntity == entitiesArr[sourceIndex]) {
+						selectedEntity = entitiesArr[i]; // Update to the new position of the swapped entity
+					}
+					else if (selectedEntity == entitiesArr[i]) {
+						selectedEntity = entitiesArr[sourceIndex];
+					}
+
+					draggingIndex = -1; // Reset dragging state
+				}
+				ImGui::EndDragDropTarget();
+			}
+
+			ImGui::PopID();
+
+
+			// rename the layer
+			//for (int i = 0; i < objectsName.size(); ++i) {
+			//	bool isSelected = (selectedEntity == i);
+
+			//	// Display object name
+			//	ImGui::Text((std::to_string(i) + ": " + objectsName[i]).c_str());
+			//	ImGui::SameLine();
+
+			//	// Select the object
+			//	if (ImGui::Selectable(("Select##" + std::to_string(i)).c_str(), isSelected)) {
+			//		selectedEntity = i;
+
+			//		// Copy the current name into the buffer for editing
+			//		strncpy(renameBuffer, objectsName[i].c_str(), sizeof(renameBuffer));
+			//		renameBuffer[sizeof(renameBuffer) - 1] = '\0'; // Null-terminate the buffer
+			//	}
+
+			//	// If this object is selected, show an InputText for renaming
+			//	if (isSelected) {
+			//		ImGui::PushID(i); // Ensure unique ID for the input field
+			//		if (ImGui::InputText("##Rename", renameBuffer, IM_ARRAYSIZE(renameBuffer),
+			//			ImGuiInputTextFlags_EnterReturnsTrue)) {
+			//			// Update the object's name when Enter is pressed
+			//			objectsName[i] = std::string(renameBuffer);
+			//		}
+			//		ImGui::PopID();
+			//	}
+			//}
+
+
+
+
+		}
+
+		////////////////////////////////////////////////////////////////////
 		gui::end();
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
