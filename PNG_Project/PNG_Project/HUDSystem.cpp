@@ -40,6 +40,10 @@ namespace png
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
 	static bool recalculate = true;       // Trigger recalculation
 
+	static bool deletionTrigger = false;
+	static std::string itemToDelete;
+	static bool popupOpened = false; // Track whether the popup was already opened
+
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -141,6 +145,9 @@ namespace png
 		static float pos[2] = { 0 , 0 };
 		static float zComp{};
 		static float color[4] = { 0, 0, 0, 0 };
+
+
+
 
 		static size_t ssRowsVar = 0;
 		static size_t ssColumnsVar = 0;
@@ -596,7 +603,61 @@ namespace png
 
 					}
 				}
+				// Add a right-click context menu for files
+				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
+	
+
+					// Set up the delete action
+					if (ImGui::MenuItem("Delete File")) {
+						deletionTrigger = true;              // Trigger the confirmation
+						itemToDelete = path.string();         // Save the file path
+						ImGui::CloseCurrentPopup();           // Close the context menu
+					}
+					ImGui::EndPopup();
+				}
+
+				// Open the confirmation popup if triggered
+				if (deletionTrigger && !popupOpened) {
+					ImGui::OpenPopup("Confirm Deletion");
+					popupOpened = true;
+				}
+
+				
+				
 			}
+		}
+		// Confirm Deletion Popup
+		if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+			// Render the message only once per popup session
+			ImGui::Text("Are you sure you want to delete: %s?", itemToDelete.c_str());
+
+			// "Yes" button deletes the file
+			if (ImGui::Button("Yes")) {
+				try {
+					std::filesystem::remove(itemToDelete);
+					std::cout << "Deleted file: " << itemToDelete << std::endl;
+				}
+				catch (const std::filesystem::filesystem_error& e) {
+					std::cerr << "Error deleting file: " << e.what() << std::endl;
+				}
+				// Reset state after deletion
+				deletionTrigger = false;
+				popupOpened = false;
+
+				ImGui::CloseCurrentPopup();
+			}
+
+			ImGui::SameLine();
+
+			// "No" button cancels the operation
+			if (ImGui::Button("No")) {
+				// Reset state after cancellation
+				deletionTrigger = false;
+				popupOpened = false;
+
+				ImGui::CloseCurrentPopup();
+			}
+			ImGui::EndPopup();
 		}
 		ImGui::End();
 		/*End Assets Explorer Here*/
