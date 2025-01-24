@@ -163,7 +163,6 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     <ClCompile Include="CurrentContext.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Debug.cpp" />
-    <ClCompile Include="DragAndDrop.cpp" />
     <ClCompile Include="Events.cpp" />
     <ClCompile Include="Font.cpp" />
     <ClCompile Include="GuiFile.cpp" />
@@ -210,7 +209,6 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     <ClInclude Include="CurrentContext.h" />
     <ClInclude Include="Debug.h" />
     <ClInclude Include="Component.h" />
-    <ClInclude Include="DragAndDrop.h" />
     <ClInclude Include="Engine.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="Events.h" />
