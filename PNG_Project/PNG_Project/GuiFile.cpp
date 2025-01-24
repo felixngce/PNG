@@ -134,8 +134,8 @@ void gui::contentBrowserPanel::fileExplorer(png::factoryType& factoryRf, png::ev
     To create a new window and output text
     */
     (void)eventManagerRf;
-    ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
-    //ImGui::Begin("Assets Explorer", 0);
+    //ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
+    ImGui::Begin("Assets Explorer", 0);
    
     if (mCurrentDirectory != std::filesystem::path(assetsPath) ){
         if (ImGui::Button("<-")) {
@@ -199,7 +199,7 @@ void gui::beginWMenu(const char* windowName) { // Define the start of a window w
     To create a new window and output text
     */
     //ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove);
-    ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoMove);
+    ImGui::Begin(windowName, nullptr, ImGuiWindowFlags_MenuBar);
 
 }
     

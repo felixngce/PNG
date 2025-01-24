@@ -1,4 +1,20 @@
-﻿using System;
+﻿/* Start Header
+*****************************************************************/
+/*!
+\file Entity.cs
+\author Harriman Yuen, harriman.yuen, 2301447 (100%)
+\par harriman.yuen@digipen.edu
+\date Nov 29, 2024
+\brief This contains definition of the Entity and its related function
+
+Copyright (C) 2024 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
+using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using static png.entityType;
@@ -74,6 +90,12 @@ namespace png
             }
         }
 
+        /*
+        \brief
+            To get the number of referenced entities
+        \return
+            the number of referenced entities
+        */
         private ulong getEntitiesSize()
         {
             return internalCall.getReferencedEntitySize(entityID);

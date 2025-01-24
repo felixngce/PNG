@@ -51,7 +51,7 @@ namespace png {
 		}
 	}
 	void logicSystemType::update() {
-		double dt = FPSControlType::getInstance().getElapsedTime();
+		double dt = currentContextType::getInstance().getFPSControl().fixedDT;
 
 		//For Hot reload of script
 		if (currentContextType::getInstance().getEditorContext().reloadScript) {

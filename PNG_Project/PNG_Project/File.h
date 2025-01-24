@@ -27,16 +27,62 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <functional>
 
 namespace png {
+
     class fileManagerType {
     public:
         static fileManagerType& getInstance() { static fileManagerType instance; return instance; }
-
+        
+        /*
+        \brief
+            To read text file to convert the content into std::string
+        \param filepath
+            the full file path for the file to be read
+        \return
+            content in std::string. Return empty string if failed.
+        */
         std::string readFile(const std::string&);
+
+        /*
+        \brief
+            To write text file to from content in string
+        \param filepath
+            the full file path for the file to be written
+        \param content
+            Content to be written into the text file
+        \return
+            return true if file is succesfullly written and false otherwise
+        */
         bool writeFile(const std::string&, const std::string&);
+
+        /*
+        \brief
+            To iterate through all the file in the directory and operate the given on each of the file
+        \param directory
+            directory that contains the file to be iterated
+        \param func
+            function object that operate on each of file in the directory
+        */
         void forEachFileInDirectory(const std::string& directory, const std::function<void(const std::filesystem::directory_entry&)>func);
         std::vector<std::filesystem::path> getFilesByExtension(const std::string& dirPath, const std::string& extension);
         std::filesystem::path findFileInDirectory(const std::string& dirPath, const std::string& targetFileName);
+
+        /*
+        \brief
+            It convert the rapid json buffer into string and write into the specific json file
+        \param filePath
+            the full file path of the JSON file
+        \param document 
+            buffer that hold all the content to be written into JSON file
+        */
         bool writeJSON(const std::string&, const rapidjson::Document&);
+        /*
+        \brief
+            It convert the rapid string content from the JSON file into rapidjson document
+        \param filePath
+            the full file path of the JSON file
+        \param document
+            buffer that hold all the content
+        */
         bool readJSON(const std::string&, rapidjson::Document&);
         bool readShaderFile(const std::string& filePath, std::string& shader);
     private:

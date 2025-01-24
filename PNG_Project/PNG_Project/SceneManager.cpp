@@ -50,7 +50,7 @@ namespace png {
 		std::string fullpath = "../Extern/Assets/Scene/" + newScene + ".json";
 		componentFactory.deserializeAllEntity(fullpath);
 
-		//invokeOnLoadScene();
+		//invokeOnLoadScene(); //not implemented function
 
 		currentScene = newScene;
 	}
