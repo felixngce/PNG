@@ -44,7 +44,9 @@ namespace png {
 		kSpriteSheet,
 		kBoxCollider2D,
 		kScript,
-		kName
+		kName,
+		kAnimator,
+		
 	};
 
 	struct nameComponentType {
@@ -100,6 +102,10 @@ namespace png {
 	struct scriptComponentType {
 		std::string scriptName;
 		std::vector<entityType> referencedEntity;
+	};
+
+	struct animatorComponentType {
+		std::string controller;
 	};
 	////////////
 	

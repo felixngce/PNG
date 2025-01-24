@@ -37,6 +37,7 @@ namespace png {
 		createComponent<componentDataType<boxCollider2DComponentType>>(componentIDType::kBoxCollider2D);
 		createComponent<componentDataType<scriptComponentType>>(componentIDType::kScript);
 		createComponent<componentDataType<nameComponentType>>(componentIDType::kName);
+		createComponent<componentDataType<animatorComponentType>>(componentIDType::kAnimator);
 
 		return;
 	}

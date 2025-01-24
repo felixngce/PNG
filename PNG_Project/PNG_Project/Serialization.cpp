@@ -389,13 +389,36 @@ namespace png {
 				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-			const rapidjson::Value& component = entityObject["Audio Component"];
+			const rapidjson::Value& component = entityObject["Name Component"];
 
 			if (!component.HasMember("Entity Name") || !component["Entity Name"].IsString()) {
+				std::cerr << "No member Name " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.name = component["Entity Name"].GetString();
+		}
+
+		void serializeComponentData(const animatorComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
+			rapidjson::Value value;
+			value.SetString(rapidjson::StringRef(data.controller.c_str(), data.controller.size()));
+			component.AddMember("Controller Name", value, allocator);
+
+			entityObject.AddMember("Controller Component", component, allocator);
+		}
+
+		void deserializeComponentData(animatorComponentType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("Controller Component") || !entityObject["Controller Component"].IsObject()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& component = entityObject["Controller Component"];
+
+			if (!component.HasMember("Controller Name") || !component["Controller Name"].IsString()) {
 				std::cerr << "No member audio Name " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-			dataRef.name = component["audio Name"].GetString();
+			dataRef.controller = component["Controller Name"].GetString();
 		}
 	}
 

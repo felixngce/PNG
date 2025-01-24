@@ -220,6 +220,12 @@ namespace png {
 		audio.type = type;
 		return;
 	}
+
+	//template<>
+	//void assetsManagerType::deleteAllAudioAssets<audioType>() {
+
+	//}
+
 	void assetsManagerType::deleteAllAudioAssets() {
 		try {
 			// Find the asset type for audio
