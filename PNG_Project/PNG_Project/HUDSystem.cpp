@@ -333,10 +333,11 @@ namespace png
 		/////// object hierachy and layering /////////
 		/// TODO ///
 		/*
-		do the parent child file
 		renaming of object
 		*/
 
+		ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(12.0f, 12.0f)); // Custom spacing
+															// default is 8.0f, 4.0f
 		ImGui::SeparatorText("Object Layer");
 
 		// Temporary buffer for renaming
@@ -406,38 +407,14 @@ namespace png
 
 
 			// rename the layer
-			//for (int i = 0; i < objectsName.size(); ++i) {
-			//	bool isSelected = (selectedEntity == i);
-
-			//	// Display object name
-			//	ImGui::Text((std::to_string(i) + ": " + objectsName[i]).c_str());
-			//	ImGui::SameLine();
-
-			//	// Select the object
-			//	if (ImGui::Selectable(("Select##" + std::to_string(i)).c_str(), isSelected)) {
-			//		selectedEntity = i;
-
-			//		// Copy the current name into the buffer for editing
-			//		strncpy(renameBuffer, objectsName[i].c_str(), sizeof(renameBuffer));
-			//		renameBuffer[sizeof(renameBuffer) - 1] = '\0'; // Null-terminate the buffer
-			//	}
-
-			//	// If this object is selected, show an InputText for renaming
-			//	if (isSelected) {
-			//		ImGui::PushID(i); // Ensure unique ID for the input field
-			//		if (ImGui::InputText("##Rename", renameBuffer, IM_ARRAYSIZE(renameBuffer),
-			//			ImGuiInputTextFlags_EnterReturnsTrue)) {
-			//			// Update the object's name when Enter is pressed
-			//			objectsName[i] = std::string(renameBuffer);
-			//		}
-			//		ImGui::PopID();
-			//	}
-			//}
+			
 
 
 
 
 		}
+
+		ImGui::PopStyleVar(); // Restore original spacing
 
 		////////////////////////////////////////////////////////////////////
 		gui::end();
