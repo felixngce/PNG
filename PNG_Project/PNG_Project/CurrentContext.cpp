@@ -26,6 +26,24 @@ namespace png {
 		return testSceneState;
 	}
 
+	void sceneContextType::setTransitionState(transitionStateType state){
+		transitionState = state;
+	}
+
+	transitionStateType sceneContextType::getTransitionState()
+	{
+		return transitionState;
+	}
+
+	void sceneContextType::setTransitionTime(double length){
+		transitionTime = length;
+	}
+
+	double sceneContextType::getTransitionTime()
+	{
+		return transitionTime;
+	}
+
 	void fpsControlType::start() {
 		prevTimeStart = timeStart;
 		timeStart = glfwGetTime();

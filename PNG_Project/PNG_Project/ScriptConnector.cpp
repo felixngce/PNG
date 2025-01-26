@@ -59,8 +59,8 @@ namespace png {
 		return sceneManager->getCurrentScene();
 	}
 
-	void scriptConnectorType::loadScene(std::string scene, double transitionTime) {
-		
+	void scriptConnectorType::transitionScene(std::string scene, double transitionTime) {
+		sceneManager->transitionScene(scene, transitionTime);
 	}
 
 	void scriptConnectorType::addFunction() {
@@ -94,8 +94,9 @@ namespace png {
 
 		ADD_INTERNAL_CALL(getTextureSize);
 
-		ADD_INTERNAL_CALL(fromMenuToLevel);
+		//ADD_INTERNAL_CALL(fromMenuToLevel);
 		ADD_INTERNAL_CALL(getCurrentScene);
+		ADD_INTERNAL_CALL(loadScene);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -289,7 +290,8 @@ namespace png {
 				return mono_string_new(scriptEngineType::getInstance().getAppDomain(), scriptConnectorType::getInstance().getCurrentScene().c_str());
 			}
 			void loadScene(MonoString* scene, double transitionTime) {
-				scriptConnectorType::getInstance().changeScene()
+				std::string sceneName{ mono_string_to_utf8(scene) };
+				scriptConnectorType::getInstance().transitionScene(sceneName, transitionTime);
 			}
 		}
 	}

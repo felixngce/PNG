@@ -118,12 +118,7 @@ namespace png {
 		entityType loadPrefab(std::string prefabName);
 
 		std::string getCurrentScene();
-		void loadScene(std::string scene, double transitionTime);
-
-
-		void changeScene(const std::string& sceneName) {
-			sceneManager->changeScene(sceneName);
-		}
+		void transitionScene(std::string scene, double transitionTime);
 	protected:
 		/*
 		\brief

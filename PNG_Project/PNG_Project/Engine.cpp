@@ -157,7 +157,7 @@ namespace png {
 		//================ FONT RENDERING ================//
 
 
-		sceneManager.loadScene("Main_Menu");
+		sceneManager.transitionScene("Main_Menu");
 		//sceneManager.loadScene("Game_Libra_01");
 		currentContext.getEditorContext().reloadScript = true;
 
@@ -302,11 +302,15 @@ namespace png {
 			InputHandler::playTransitionAudio = false;
 		}
 
+		for (int step{}; step < currentContext.getFPSControl().noOfSteps; ++step) {
+			sceneManager.update(currentContextType::getInstance().getFPSControl().fixedDT);
+		}
+		
 
-		if (InputHandler::faded == true) {
+		/*if (InputHandler::faded == true) {
 			sceneManager.changeScene("Game_Libra_01");
 			InputHandler::faded = false;
-		}
+		}*/
 		/*------------------------------------------- end of scene manager code ------------------------------------*/
 
 		gui::load();

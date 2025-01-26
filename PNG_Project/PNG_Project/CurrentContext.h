@@ -29,13 +29,31 @@ namespace png {
 		kPause,
 		kPlay,
 	};
+
+	enum class transitionStateType {
+		kNone,
+		kOnExit,
+		kOnEnter,
+	};
 	
 	class sceneContextType {
 	public:
 		void setState(testSceneStateType);
 		testSceneStateType currState();
+
+		void setTransitionState(transitionStateType state);
+		transitionStateType getTransitionState();
+
+		void setTransitionTime(double length);
+		double getTransitionTime();
+	public:
+		double accumulatedTransTime{};
 	private:
 		testSceneStateType testSceneState{testSceneStateType::kStop};
+
+		transitionStateType transitionState{ transitionStateType::kNone };
+		double transitionTime{};
+		
 	};
 	
 	struct windowContextType {

@@ -21,29 +21,28 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Factory.h"
 
 namespace png{
+	//To myself: Do FSM like wtf u doing??? 
 	class sceneManagerType {
 	public:
 		sceneManagerType(factoryType& factoryRf) : componentFactory{factoryRf}{}
 
-		/**************************************************************************/
-		/*
-		\brief
-			Unload the current scene and load the new Scene
-		\param newScene
-			scene name of new scene
-		*/
-		/**************************************************************************/
-		void changeScene(const std::string& newScene);
-		/**************************************************************************/
-		/*
-		\brief
-			Unload the current scene and load the new Scene
-		\param newScene
-			scene name of new scene 
-		*/
-		/**************************************************************************/
-		void changeSceneWithTransition(const std::string& newScene, float transitionTime);
+		void update(double dt);
 
+		std::string getCurrentScene();
+
+		void transitionScene(std::string newScene, double transitionTime = 0);
+
+		/**************************************************************************/
+		/*!
+			\brief
+			Processes an event for the logic system.
+
+			\param event
+			The event to be processed.
+		 */
+		 /**************************************************************************/
+		void processEvent(baseEventType event);
+	private:
 		/**************************************************************************/
 		/*
 		\brief
@@ -61,21 +60,18 @@ namespace png{
 		*/
 		/**************************************************************************/
 		void loadScene(const std::string& newScene);
-
-		std::string getCurrentScene();
-
 		/**************************************************************************/
-		/*!
-			\brief
-			Processes an event for the logic system.
-
-			\param event
-			The event to be processed.
-		 */
-		 /**************************************************************************/
-		void processEvent(baseEventType event);
+		/*
+		\brief
+			Unload the current scene and load the new Scene
+		\param newScene
+			scene name of new scene
+		*/
+		/**************************************************************************/
+		void changeScene(const std::string& newScene);
 	private:
 		factoryType& componentFactory;
 		std::string currentScene;
+		std::string nextScene;
 	};
 }
