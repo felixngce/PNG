@@ -231,10 +231,10 @@ namespace png
 		}
 
 
-		if (InputHandler::faded == true) {
+		/*if (InputHandler::faded == true) {
 			sceneManager.changeScene("Game_Libra_01");
 			InputHandler::faded = false;
-		}
+		}*/
 		/*------------------------------------------- end of scene manager code ------------------------------------*/
 
 		gui::load();

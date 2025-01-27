@@ -94,7 +94,6 @@ namespace png {
 
 		ADD_INTERNAL_CALL(getTextureSize);
 
-		//ADD_INTERNAL_CALL(fromMenuToLevel);
 		ADD_INTERNAL_CALL(getCurrentScene);
 		ADD_INTERNAL_CALL(loadScene);
 	}
@@ -264,28 +263,6 @@ namespace png {
 			std::chrono::steady_clock::time_point lastTransitionTime;
 
 			//Scene
-			void fromMenuToLevel() {
-				float transitionCd = 2.f;
-				auto currentTime = std::chrono::steady_clock::now();
-				std::chrono::duration<float> elapsed = currentTime - lastTransitionTime;
-
-				if (elapsed.count() < transitionCd) {
-					// If not enough time has passed, do nothing
-					return;
-				}
-
-				// Allow the transition if cooldown has passed
-				if (InputHandler::fade && InputHandler::playTransitionAudio) {
-					return; // Transition has already been triggered
-				}
-
-				InputHandler::fade = true;
-				InputHandler::playTransitionAudio = true;
-
-				lastTransitionTime = currentTime;
-
-				//scriptConnectorType::getInstance().changeScene("Game_Libra_01");
-			}
 			MonoString* getCurrentScene() {
 				return mono_string_new(scriptEngineType::getInstance().getAppDomain(), scriptConnectorType::getInstance().getCurrentScene().c_str());
 			}
