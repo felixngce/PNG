@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public static class Scene
+    public static class sceneType
     {
         /*
          \brief

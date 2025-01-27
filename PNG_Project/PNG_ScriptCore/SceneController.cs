@@ -24,7 +24,7 @@ namespace png
             {
                 if(inputType.isMousePressed(0))
                 {
-                    Scene.loadScene("Game_Libra_01", 3.0);
+                    sceneType.loadScene("Game_Libra_01", 3.0);
                 }
                 else if(inputType.isMouseReleased(0))
                 {
