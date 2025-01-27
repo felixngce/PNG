@@ -82,8 +82,8 @@ namespace png {
 	float globalTextSizeX = 0.05f;
 	float globalTextSizeY = 0.1f;
 	float globalRed = 0.0f;
-	float globalGreen = 0.0f;
-	float globalBlue = 1.0f;
+	float globalGreen = 1.0f;
+	float globalBlue = 0.0f;
 	float globalAlpha = 0.5f;
 	static int item_current = 2;
 	ImVec2 engineType::windowPos{ 0,0 };
@@ -453,11 +453,14 @@ namespace png {
 			}
 		}
 
-		static float col1[3] = { globalRed, globalGreen, globalBlue };
-		static float col2[4] = { globalRed, globalGreen, globalBlue, globalAlpha };
-		ImGui::ColorEdit3("color 1", col1);
 
+		static float col2[4] = { globalRed, globalGreen, globalBlue, globalAlpha };
 		ImGui::ColorEdit4("color 2", col2);
+
+		ImGui::InputFloat("Red", &globalRed, 0.0f, 255.0f, "% 0.3f");
+		ImGui::InputFloat("Green", &globalGreen, 0.0f, 255.f, "% 0.3f");
+		ImGui::InputFloat("Blue", &globalBlue, 0.0f, 255.0f, "% 0.3f");
+
 		
 
 		gui::end();
