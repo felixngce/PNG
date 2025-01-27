@@ -84,7 +84,7 @@ namespace png {
 	float globalRed = 0.0f;
 	float globalGreen = 0.0f;
 	float globalBlue = 1.0f;
-	float globalAlpha = 0.5;
+	float globalAlpha = 0.5f;
 	static int item_current = 2;
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
@@ -444,7 +444,7 @@ namespace png {
 			globalAlpha = 1.0f;
 		}
 		if (ImGui::Button("UNBOLD")) {
-			globalAlpha = 0.1f;
+			globalAlpha = 0.5f;
 		}
 
 		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {

@@ -14,8 +14,13 @@ void main(){
 
 	if (index > 0 && index < 32) {
         texColor = texture(u_Textures[index], v_TexCoord);
+		o_Color = texColor;
     }
 
-	o_Color = texture(u_Textures[index], v_TexCoord) * texColor;
+	if (index > 26){
+		o_Color = vec4(v_Color.rgb, texColor.r * v_Color.a);
+	}
+
+	//o_Color = texture(u_Textures[index], v_TexCoord) * texColor;
 	
 }

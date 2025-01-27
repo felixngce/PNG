@@ -1,5 +1,6 @@
 /*!************************************************************************
-\file   RenderBatch.cpp
+\file   Render
+.cpp
 \author Peh Jun Wei Gabriel, peh.j, 2301454
 \par    peh.j@digipen.edu
 \date   04/11/2024
