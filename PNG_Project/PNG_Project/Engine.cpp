@@ -65,20 +65,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 namespace png {
-
-
-
-
-
 	Camera engineType::camera{0.f,0.f, glm::vec3(0.0f,0.0f,10.0f) };
-
-
-	int fontSize = 48;
-	const char* fontPaths[] = {
-		"../Extern/Assets/Font/BrawlerRegular.ttf",
-		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
-		 "../Extern/Assets/Font/Libra.ttf"
-	};
 
 	engineStateType engineType::init() {
 		////test output is here
@@ -99,9 +86,6 @@ namespace png {
 		png::physicsSystem phySystemInstancing(componentFactory);
 		scriptEngineType::getInstance().init();
 		systemManager.init();
-		
-		
-
 
 		
 		//input handling
@@ -137,9 +121,6 @@ namespace png {
 		RenderBatch::Init();
 		FontRenderer::Init();
 
-		if (!FontRenderer::ReloadFont("../path/to/default/font.ttf", fontSize, 27)) {
-			std::cerr << "Failed to initialize default font." << std::endl;
-		}
 		//================ FONT RENDERING ================//
 
 
