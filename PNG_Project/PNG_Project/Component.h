@@ -30,8 +30,6 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 #include "Matrix3x3.h"
 #include "Matrix4x4.h"
-//debug
-#include <iostream>
 
 namespace png {
 	//ID for each component, starting from 1
@@ -45,13 +43,13 @@ namespace png {
 		kTexture,
 		kSpriteSheet,
 		kBoxCollider2D,
-		kScript
+		kScript,
+		kName
 	};
 
-	//struct textureComponentType {
-	//	//GLuint textureID;
-	//	std::string texturePath;
-	//};
+	struct nameComponentType {
+		std::string name;
+	};
 
 	struct colorComponentType {
 		float r, g, b, a;
@@ -214,19 +212,51 @@ namespace png {
 		const T& getData(entityType entityID) {
 			return dataArray[entityID];
 		}
+		/*
+		\brief
+			Get the type index of the component type
+		\return
+			type index of the component type
+		*/
 		std::type_index getType() const override {
 			return typeid(T);
 		}
+		/*
+		\brief
+			To serialize the data of the specific component of 1 entity
+		\param entityObject
+			the JSON object that is going to hold the data of the entity
+		\param document
+			JSON memory allocator to store the data
+		\param entityID
+			entity ID
+		*/
 		void serializeComponent(rapidjson::Value& EntityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator, entityType entityID) override {
 			serialization::serializeComponentData(dataArray[entityID], EntityObject, allocator);
 			return;
 		}
+		/*
+		\brief
+			To deserialize the data of the specific component of 1 entity
+		\param entityObject
+			the JSON object that is going to hold the data of the entity
+		\param entityID
+			Id of the entity
+		*/
 		void deserializeComponent(rapidjson::Value& entityObject, entityType entityID) override{
 			T componentData{};
 			serialization::deserializeComponentData(componentData, entityObject);
 			setData(entityID, std::move(componentData));
 			return;
 		}
+		/*
+		\brief
+			To Copy specific component data from 1 entity to another 
+		\param dstEntityID
+			the ID of the destination entity
+		\param srcEntityID
+			the ID of the origin entity
+		*/
 		void cloneData(entityType dstEntityID, entityType srcEntityID) override{
 			T clonedData(getData(srcEntityID));
 			setData(dstEntityID, std::move(clonedData));

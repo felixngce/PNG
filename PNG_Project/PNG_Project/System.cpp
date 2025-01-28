@@ -1,5 +1,5 @@
 /*!*************************************************************************
-\file   SystemManager.cpp
+\file   System.cpp
 \author Felix Ng Chin Ee, f.ng, 2301432
 \par    f.ng@digipen.edu
 \date   03/10/2024

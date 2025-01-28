@@ -56,6 +56,8 @@ namespace png
         internal extern static ulong getReferencedEntitySize(ulong entityID);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static ulong loadPrefab(string prefabName);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static ulong removeEntity(ulong entityID);
 
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
@@ -78,6 +80,10 @@ namespace png
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void fromMenuToLevel();
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static string getCurrentScene();
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void loadScene(string scene, double transitionTime);
 
     }
 }

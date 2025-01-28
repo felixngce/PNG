@@ -37,6 +37,10 @@ namespace png {
 		addComponents();
 	}
 
+	void scriptConnectorType::removeEntity(entityType entityID) {
+		componentFactory->removeEntity(entityID);
+	}
+
 	bool scriptConnectorType::hasMonoComponent(MonoType* monoType, entityType entityID)
 	{
 		if (entityHasMonoComponent.find(monoType) == entityHasMonoComponent.end()) {
@@ -49,6 +53,14 @@ namespace png {
 
 	entityType scriptConnectorType::loadPrefab(std::string prefabName) {
 		return componentFactory->loadPrefab(prefabName);
+	}
+
+	std::string scriptConnectorType::getCurrentScene() {
+		return sceneManager->getCurrentScene();
+	}
+
+	void scriptConnectorType::transitionScene(std::string scene, double transitionTime) {
+		sceneManager->transitionScene(scene, transitionTime);
 	}
 
 	void scriptConnectorType::addFunction() {
@@ -71,6 +83,7 @@ namespace png {
 		ADD_INTERNAL_CALL(getReferencedEntity);
 		ADD_INTERNAL_CALL(getReferencedEntitySize);
 		ADD_INTERNAL_CALL(loadPrefab);
+		ADD_INTERNAL_CALL(removeEntity);
 
 		ADD_INTERNAL_CALL(getSceneMousePosition);
 		ADD_INTERNAL_CALL(isMousePressed);
@@ -81,7 +94,8 @@ namespace png {
 
 		ADD_INTERNAL_CALL(getTextureSize);
 
-		ADD_INTERNAL_CALL(fromMenuToLevel);
+		ADD_INTERNAL_CALL(getCurrentScene);
+		ADD_INTERNAL_CALL(loadScene);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -92,6 +106,7 @@ namespace png {
 		ADD_COMPONENT(xformComponentType);
 		ADD_COMPONENT(colorComponentType);
 		ADD_COMPONENT(audioComponentType);
+		ADD_COMPONENT(textureComponentType);
 		managedType;
 	}
 
@@ -117,6 +132,9 @@ namespace png {
 				char* utf8String = mono_string_to_utf8(prefabName);
 				std::string cppString(utf8String);
 				return scriptConnectorType::getInstance().loadPrefab(cppString);
+			}
+			void removeEntity(entityType entityID) {
+				scriptConnectorType::getInstance().removeEntity(entityID);
 			}
 
 			//Input
@@ -231,41 +249,26 @@ namespace png {
 				scriptConnectorType::getInstance().setData<audioComponentType>(entityID, std::move(newAudio));
 			}
 
-			void textureComponentGetData(entityType entityID, textureComponentType* texture) {
+			void textureComponentGetData(entityType entityID, monoTextureComponentType* texture) {
 				const textureComponentType& data = scriptConnectorType::getInstance().getData<textureComponentType>(entityID);
 
-				texture->textureName = data.textureName;
+				texture->textureName = mono_string_new(scriptEngineType::getInstance().getAppDomain(), (data.textureName).c_str());
 			}
-
-			void textureComponentSetData(entityType entityID, textureComponentType* texture) {
-				textureComponentType newTexture = *texture;
+			void textureComponentSetData(entityType entityID, monoTextureComponentType* texture) {
+				textureComponentType newTexture{};
+				newTexture.textureName = mono_string_to_utf8(texture->textureName);
 				scriptConnectorType::getInstance().setData<textureComponentType>(entityID, std::move(newTexture));
 			}
 
 			std::chrono::steady_clock::time_point lastTransitionTime;
 
 			//Scene
-			void fromMenuToLevel() {
-				float transitionCd = 2.f;
-				auto currentTime = std::chrono::steady_clock::now();
-				std::chrono::duration<float> elapsed = currentTime - lastTransitionTime;
-
-				if (elapsed.count() < transitionCd) {
-					// If not enough time has passed, do nothing
-					return;
-				}
-
-				// Allow the transition if cooldown has passed
-				if (InputHandler::fade && InputHandler::playTransitionAudio) {
-					return; // Transition has already been triggered
-				}
-
-				InputHandler::fade = true;
-				InputHandler::playTransitionAudio = true;
-
-				lastTransitionTime = currentTime;
-
-				//scriptConnectorType::getInstance().changeScene("Game_Libra_01");
+			MonoString* getCurrentScene() {
+				return mono_string_new(scriptEngineType::getInstance().getAppDomain(), scriptConnectorType::getInstance().getCurrentScene().c_str());
+			}
+			void loadScene(MonoString* scene, double transitionTime) {
+				std::string sceneName{ mono_string_to_utf8(scene) };
+				scriptConnectorType::getInstance().transitionScene(sceneName, transitionTime);
 			}
 		}
 	}

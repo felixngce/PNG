@@ -34,10 +34,32 @@ namespace png {
 
 		/*
 		\brief
-			Initialize the object in C#. Calling the constructor in C#
+			Initialize the object in C#. Calling the defualt constructor in C#
+		\Return
+			instance of the class in C#
 		*/
 		MonoObject* instantiate();
+		/*
+		\brief
+			Find the function in C# by name and its param count
+		\param functionNAme
+			name of the function
+		\param paramCount
+			the number of parameter of the function
+		\Return
+			c# function that want to be found
+		*/
 		MonoMethod* getMethod(std::string functionName, int paramCount);
+		/*
+		\brief
+			Invoke the C# function of the instance 
+		\param method
+			name of the function
+		\param object
+			the c# instance of the class
+		\param
+			pointer of the parameter
+		*/
 		void invokeMethod(MonoMethod* method, MonoObject* object, void** param);
 	private:
 		std::string nameSpace;
@@ -50,9 +72,34 @@ namespace png {
 	*/
 	class scriptInstanceType {
 	public:
+		/*
+		\brief
+			initiate the entity instance.
+			Invoke the default constructor of the class and intiialize all the method of the instance
+		\param newScriptClass
+			the C# entityType class
+		\param entityID
+			id the of enttiy to initialize the C# instance
+		*/
 		scriptInstanceType(scriptClassType* newScriptClass, entityType entityID);
+		/*
+		\brief 
+			construct the entity with the entity ID by calling the 1 param constructor
+		\param entityID
+			Id of the entity
+		*/
 		void invokeCtorWithParam(entityType entityID);
+		/*
+		\brief
+			Invole onCreate function in c#
+		*/
 		void invokeOnCreate();
+		/*
+		\brief
+			Invole onUpdate function in c#
+		\param dt
+			delta time
+		*/
 		void invokeOnUpdate(double dt);
 	private:
 		scriptClassType* scriptClass;

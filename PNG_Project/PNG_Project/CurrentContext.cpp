@@ -15,21 +15,72 @@ prior written consent of DigiPen Institute of Technology is prohibited
 /*End Header
 *****************************************************************/
 #include "CurrentContext.h"
-
+#include <iostream>
 #include "ImGui/imgui.h"
 
 namespace png {
-	void currentContextType::init() {
-		//Init for level editor data
-		getEditorContext().hasBackground = false;
-	}
-	
-
 	void sceneContextType::setState(testSceneStateType newState) {
 		testSceneState = newState;
 	}
 	testSceneStateType sceneContextType::currState() {
 		return testSceneState;
+	}
+
+	void sceneContextType::setTransitionState(transitionStateType state){
+		transitionState = state;
+	}
+
+	transitionStateType sceneContextType::getTransitionState()
+	{
+		return transitionState;
+	}
+
+	void sceneContextType::setTransitionTime(double length){
+		transitionTime = length;
+	}
+
+	double sceneContextType::getTransitionTime()
+	{
+		return transitionTime;
+	}
+
+	void fpsControlType::start() {
+		prevTimeStart = timeStart;
+		timeStart = glfwGetTime();
+		return;
+	}
+	void fpsControlType::end() {
+		timeEnd = glfwGetTime();
+		return;
+	}
+	void fpsControlType::update() {
+		noOfSteps = 0;
+		deltaTime = timeEnd - prevTimeStart;
+		accumulatedTime += deltaTime;
+		while (accumulatedTime >= fixedDT) {
+			accumulatedTime -= fixedDT;
+			noOfSteps++;
+		}
+	}
+
+	double fpsControlType::getCurrentFPS() {
+		return 1.0 / deltaTime;
+	}
+
+	double fpsControlType::measureTime(std::function<void()> func) {
+		double startTime = glfwGetTime();
+		func();
+		double endTime = glfwGetTime();
+		return endTime - startTime;
+	}
+	
+	void currentContextType::init() {
+		//Init for level editor data
+		getEditorContext().hasBackground = false;
+	}
+	
+	void currentContextType::update() {
+		fpsControl.update();
 	}
 
 }

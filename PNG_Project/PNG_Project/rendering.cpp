@@ -37,6 +37,7 @@
 #include "NewInputHandler.h"
 #include "Assets.h"
 #include "Font.h"
+#include "HUDSystem.h"
 
 
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
@@ -210,9 +211,6 @@ namespace png {
 		}
 		//=================================================== INSTANCING LOGIC ===========================================================//
 		render();
-		if (InputHandler::fade == true) {
-			renderingSystemType::drawFadeInOut();
-		}
 		displayFrameBuffer(frameBufferTexture);
 
 		// Sends game frame to imgui to render as texture
@@ -286,7 +284,7 @@ namespace png {
 		//	InputHandler::getScenePosition(xpos, ypos);
 		//	entityType clickedID = getEntityUnderMouse(xpos, ypos, GLHelper::height, colorPickingFrameBufferTexture);
 		//	if (componentFactory.entityIsValid(clickedID)) {
-		//		engineType::setSelectedEntity(clickedID);
+		//		HUDSystem::setSelectedEntity(clickedID);
 		//	}
 		//	//std::cout << "Clicked ID: " << clickedID << std::endl;
 		//	InputHandler::isLMouseReleased = false;
@@ -306,9 +304,9 @@ namespace png {
 	
 	void renderingSystemType::render() {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
-		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
-		//glClearColor(1.f, 1.f, 1.f, 1.f);
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
+		//glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
+		glClearColor(0.f, 0.f, 0.f, 0.f);
+		//glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 
 		//=================================================== BACKGROUND RENDERING ===========================================================//
 		// Render the background quad
@@ -506,29 +504,18 @@ namespace png {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 		shaderType basicSpriteAlpha = assetsManager.getAsset<shaderType>("Basic_Sprite_Alpha");
 		textureType fadeTexture = assetsManager.getAsset<textureType>("Black_Texture");
-		static float alpha = 0.0f;
+		sceneContextType& sceneContext = currentContextType::getInstance().getSceneContext();
+		float alpha = static_cast<float>(sceneContext.accumulatedTransTime / sceneContext.getTransitionTime());
 		audioType currBGMAudio = assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm");
 
 		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 	//	static bool fadeIn = true;
-		if (fadeIn) {
-			alpha += 0.005f;
+		//????? MOve to Audio????
+		if (sceneContext.getTransitionState() == transitionStateType::kOnExit) {
 			audioSystemType::setChannelVolume(bgmChannelId, audioSystemType::getBGM() * (1 - alpha), currBGMAudio.volume);
-			if (alpha >= 1.0f) {
-				alpha = 1.0f;
-				fadeIn = false;
-				InputHandler::faded = true;
-			}
 		}
 		else {
-			alpha -= 0.005f;
 			audioSystemType::setChannelVolume(bgmChannelId, audioSystemType::getBGM() * (1 - alpha), currBGMAudio.volume);
-			if (alpha <= 0.0f) {
-				alpha = 0.0f;
-				fadeIn = true;
-
-				InputHandler::fade = false;
-			}
 		}
 
 		glUseProgram(basicSpriteAlpha.id);
@@ -580,12 +567,12 @@ namespace png {
 					entityType clickedID = getEntityUnderMouse(static_cast<int>(xpos), static_cast<int>(ypos), GLHelper::height, colorPickingFrameBufferTexture);
 					if (mouseEvent->action == InputEvents::Action::PRESS) {
 
-						InputHandler::isEntityDragging = clickedID == engineType::getSelectedEntity() ? true : false;
+						InputHandler::isEntityDragging = clickedID == HUDSystem::getSelectedEntity() ? true : false;
 					}
 					else if (mouseEvent->action == InputEvents::Action::RELEASE) {
 						//Set new entity 
 						if(componentFactory.entityIsValid(clickedID))
-						engineType::setSelectedEntity(clickedID);
+						HUDSystem::setSelectedEntity(clickedID);
 						InputHandler::isEntityDragging = false;
 					}
 				}
@@ -622,9 +609,9 @@ namespace png {
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
 		//================ BATCH RENDERING ================//
-		//drawSelectedEntityOutline(engineType::getSelectedEntity());
+		//drawSelectedEntityOutline(HUDSystem::getSelectedEntity());
 		//static bool prevValue = true;
-		if (InputHandler::fade == true) {
+		if (currentContextType::getInstance().getSceneContext().getTransitionState() != transitionStateType::kNone) {
 			renderingSystemType::drawFadeInOut();
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -1133,7 +1120,7 @@ namespace png {
 			for (int i = 0; i < maxEntity; i++) {
 				if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 					componentFactory.removeEntity(i);
-					engineType::setSelectedEntity(NO_ENTITY);
+					HUDSystem::setSelectedEntity(NO_ENTITY);
 				}
 			}
 			entitiesSpawned = false;
