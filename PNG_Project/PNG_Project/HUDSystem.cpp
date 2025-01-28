@@ -43,7 +43,7 @@ namespace png
 	static bool deletionTrigger = false;
 	static std::string itemToDelete;
 	static bool popupOpened = false; // Track whether the popup was already opened
-
+	
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -110,6 +110,7 @@ namespace png
 	}
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
 		static size_t initialAudioCount{};
+		static size_t initialTextureCount{};
 
 		static float sfxVol = 0.5;
 		static float masterSFXVol = 0.5;
@@ -154,9 +155,12 @@ namespace png
 		static float animationSpeedVar{};
 		assetsManager.getFMODSystem();
 		static std::unordered_map<std::string, audioType> audioBGMMap{};
+		static std::unordered_map<std::string, textureType> textureMap{};
 
 		auto audioMap = assetsManager.getAllAssets<audioType>();
+		auto textMap = assetsManager.getAllAssets<textureType>();
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
+		initialTextureCount = countFilesInPath("../Extern/Assets/Sprites");
 
 		if (initialAudioCount != assetsManager.getAssetCount<audioType>()) {
 			assetsManager.deleteAllAudioAssets();
@@ -181,7 +185,30 @@ namespace png
 			selectedSFXAudio = NO_ENTITY;
 			selectedBGMAudio = NO_ENTITY;
 		}
+		//!! NEED TO CHANGE THE ASSET COUNTER TO READ .ico extension
+		if (initialTextureCount != assetsManager.getAssetCount<textureType>() + 1) {
+			assetsManager.deleteAllTextureAssets();
+			assetsManager.loadAllAssets<textureType>();
+			// Recalculate the texture count after reloading
+			initialTextureCount = assetsManager.getAssetCount<textureType>();
 
+			// UPDATE
+			texCount = 0;
+			texKeys.clear();
+			textureMap.clear();
+			textMap = assetsManager.getAllAssets<textureType>();
+
+			std::cout << "text map: " << textMap.size() << '\n';
+			for (std::unordered_map<std::string, textureType>::iterator i = textMap.begin(); i != textMap.end() && (texCount) < assetsManager.getAssetCount<textureType>(); ++i) {
+				textureMap.insert({ i->first, i->second });
+				texKeys.emplace_back(i->first);
+				texCount++;
+				std::cout << "text count: " << texCount << '\n';
+				//add texture map
+			}
+			selectedTex = NO_ENTITY;
+		}
+		
 		glfwMakeContextCurrent(window);
 		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);*/
