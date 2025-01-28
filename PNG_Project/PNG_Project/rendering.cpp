@@ -593,7 +593,18 @@ namespace png {
 		RenderBatch::BeginBatch();
 
 		std::string userInput(globalText);
-		RenderBatch::DrawString(userInput, glm::vec2(-0.99f, 0.9f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
+		float userInputTextX(globalTextSizeX);
+		float userInputTextY(globalTextSizeY);
+		float userInputRed(globalRed);
+		float userInputGreen(globalGreen);
+		float userInputBlue(globalBlue);
+		float userInputAlpha(globalAlpha);
+		
+		RenderBatch::DrawString(userInput,  
+								glm::vec2(-0.99f, 0.1f),
+								glm::vec2(userInputTextX, userInputTextY), 
+								glm::vec4(userInputRed, userInputGreen, userInputBlue, userInputAlpha), 
+								27);
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
