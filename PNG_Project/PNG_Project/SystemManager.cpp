@@ -35,7 +35,7 @@ namespace png {
 		transformationSystem{factoryRf, assetsManagerRf}, 
 
 		audioSystem{ factoryRf, assetsManagerRf },
-		logicSystem{factoryRf, assetsManagerRf, sceneManagerRf },
+		logicSystem{factoryRf, assetsManagerRf, sceneManagerRf, audioSystem },
 		animationSystem{factoryRf, assetsManagerRf } {
 		#ifdef ENABLE_EDITOR
 			renderingSystem = std::make_unique<editorRenderingSystemType>(factoryRf, assetsManagerRf);
