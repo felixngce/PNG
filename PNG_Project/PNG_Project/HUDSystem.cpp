@@ -146,6 +146,7 @@ namespace png
 		static float animationSpeedVar{};
 		assetsManager.getFMODSystem();
 		static std::unordered_map<std::string, audioType> audioBGMMap{};
+		//static std::unordered_map<std::string> objectNameMap{};
 
 		auto audioMap = assetsManager.getAllAssets<audioType>();
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
@@ -331,18 +332,22 @@ namespace png
 		/////////////////////////////////////////////////////////////////////////////////////
 
 		/////// object hierachy and layering /////////
-		/// TODO ///
-		/*
-		renaming of object
-		*/
-
 		ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(12.0f, 12.0f)); // Custom spacing
 															// default is 8.0f, 4.0f
+
 		ImGui::SeparatorText("Object Layer");
 
 		// Temporary buffer for renaming
 		static char renameBuffer[128] = ""; // buffer for renaming
-		static int draggingIndex = -1; // variable for drag and drop reordering
+		static int draggingIndex = -1;		// variable for drag and drop reordering
+
+		static int renamingIndex = -1; // to track the object being renamed
+
+		static int newEntityID = 0;         // ID counter for new objects
+		static std::vector<std::string> objectNames;
+		
+
+		
 
 		// Create the object list
 		if (selectedEntity) {
@@ -358,14 +363,21 @@ namespace png
 			}
 		}
 
+
 		// Display the list of entities
 		std::string objectsName = "GameObject"; // string name
+		if (objectNames.empty()) {
+			for (int i = 0; i < entitiesArr.size(); i++) {
+				objectNames.push_back(objectsName + std::to_string(entitiesArr[i]));
+			}
+		}
+		
 		for (int i = 0; i < entitiesArr.size(); i++) {
 			ImGui::PushID(i);
 			bool isSelected = (currItemIndex == entitiesArr[i]);
-
+			
 			// display entity name
-			if (ImGui::Selectable((objectsName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
+			if (ImGui::Selectable((objectNames[i]).c_str(), isSelected)) {
 				currItemIndex = static_cast<int>(entitiesArr[i]);  // Update the selected item
 				selectedEntity = entitiesArr[i];  // Save the selected item
 			}
@@ -378,7 +390,7 @@ namespace png
 				ImGui::SetDragDropPayload("ENTITY_REORDER", &i, sizeof(int));
 
 				// Visual feedback during drag
-				ImGui::Text(("Dragging: " + objectsName).c_str());
+				ImGui::Text(("Dragging: " + objectNames[i]).c_str());
 				ImGui::EndDragDropSource();
 			}
 
@@ -388,6 +400,7 @@ namespace png
 
 					// Swap the objects in the array
 					std::swap(entitiesArr[sourceIndex], entitiesArr[i]);
+					std::swap(objectNames[sourceIndex], objectNames[i]);
 
 					// Update selection index if necessary
 
@@ -403,17 +416,48 @@ namespace png
 				ImGui::EndDragDropTarget();
 			}
 
+			// Rename functionality
+			ImGui::SameLine();
+			if (renamingIndex == i) {
+				// Input text for renaming
+				ImGui::InputText("##Rename", renameBuffer, IM_ARRAYSIZE(renameBuffer));
+				ImGui::SameLine();
+
+				// Button to confirm renaming
+				if (ImGui::Button("Rename")) {
+					objectNames[i] = std::string(renameBuffer); // Update the object's name
+					renamingIndex = -1;                        // Exit rename mode
+				}
+
+				ImGui::SameLine();
+
+				// Cancel button
+				if (ImGui::Button("Cancel")) {
+					renamingIndex = -1; // Exit rename mode
+				}
+			}
+			else {
+				// Button to start renaming
+				if (ImGui::Button("Edit")) {
+					renamingIndex = i; // Enter rename mode for this item
+					strncpy_s(renameBuffer, objectNames[i].c_str(), sizeof(renameBuffer)); // Copy current name into buffer
+					renameBuffer[sizeof(renameBuffer) - 1] = '\0'; // Ensure null termination
+				}
+			}
+
 			ImGui::PopID();
 
 
-			// rename the layer
-			
-
-
-
-
 		}
-
+		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+			//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager
+			///hii im here 
+			// if selected Entity != NO_ENTITY. dnt rename
+			// size of object name > selected entity
+			if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
+				objectNames[selectedEntity] = renameBuffer;
+			}
+		}
 		ImGui::PopStyleVar(); // Restore original spacing
 
 		////////////////////////////////////////////////////////////////////
