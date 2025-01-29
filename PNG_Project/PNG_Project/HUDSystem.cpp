@@ -34,7 +34,16 @@ namespace png
 	//std::string VectorTests;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
+
 	char globalText[256];
+	float globalTextSizeX = 0.05f;
+	float globalTextSizeY = 0.1f;
+	float globalRed = 0.0f;
+	float globalGreen = 1.0f;
+	float globalBlue = 0.0f;
+	float globalAlpha = 0.5f;
+	static int item_current = 2;
+
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
@@ -44,6 +53,14 @@ namespace png
 	static std::string itemToDelete;
 	static bool popupOpened = false; // Track whether the popup was already opened
 
+
+
+	int fontSize = 48;
+	const char* fontPaths[] = {
+		"../Extern/Assets/Font/BrawlerRegular.ttf",
+		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
+		 "../Extern/Assets/Font/Libra.ttf"
+	};
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -110,6 +127,7 @@ namespace png
 	}
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
 		static size_t initialAudioCount{};
+		static size_t initialTextureCount{};
 
 		static float sfxVol = 0.5;
 		static float masterSFXVol = 0.5;
@@ -154,9 +172,12 @@ namespace png
 		static float animationSpeedVar{};
 		assetsManager.getFMODSystem();
 		static std::unordered_map<std::string, audioType> audioBGMMap{};
+		static std::unordered_map<std::string, textureType> textureMap{};
 
 		auto audioMap = assetsManager.getAllAssets<audioType>();
+		auto textMap = assetsManager.getAllAssets<textureType>();
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
+		initialTextureCount = countFilesInPath("../Extern/Assets/Sprites");
 
 		if (initialAudioCount != assetsManager.getAssetCount<audioType>()) {
 			assetsManager.deleteAllAudioAssets();
@@ -181,7 +202,30 @@ namespace png
 			selectedSFXAudio = NO_ENTITY;
 			selectedBGMAudio = NO_ENTITY;
 		}
+		//!! NEED TO CHANGE THE ASSET COUNTER TO READ .ico extension
+		if (initialTextureCount != assetsManager.getAssetCount<textureType>() + 1) {
+			assetsManager.deleteAllTextureAssets();
+			assetsManager.loadAllAssets<textureType>();
+			// Recalculate the texture count after reloading
+			initialTextureCount = assetsManager.getAssetCount<textureType>();
 
+			// UPDATE
+			texCount = 0;
+			texKeys.clear();
+			textureMap.clear();
+			textMap = assetsManager.getAllAssets<textureType>();
+
+			std::cout << "text map: " << textMap.size() << '\n';
+			for (std::unordered_map<std::string, textureType>::iterator i = textMap.begin(); i != textMap.end() && (texCount) < assetsManager.getAssetCount<textureType>(); ++i) {
+				textureMap.insert({ i->first, i->second });
+				texKeys.emplace_back(i->first);
+				texCount++;
+				std::cout << "text count: " << texCount << '\n';
+				//add texture map
+			}
+			selectedTex = NO_ENTITY;
+		}
+		
 		glfwMakeContextCurrent(window);
 		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);*/
@@ -450,6 +494,7 @@ namespace png
 
 		////////////////////////////////////////////////////////////////////
 		gui::end();
+		////////////////////////////////////////////////////////////////////////////////////
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
 		if (!s1.getCurrSceneName().empty()) {
@@ -457,8 +502,44 @@ namespace png
 		}
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
 		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
-		/*static bool add = false;
-		add = ImGui::Button("Add Text");*/
+		if (ImGui::Button("Size +")) {
+			globalTextSizeX = globalTextSizeX + 0.005;
+			globalTextSizeY = globalTextSizeY + 0.01;
+		}
+		if (ImGui::Button("Size -")) {
+			globalTextSizeX = globalTextSizeX - 0.005;
+			globalTextSizeY = globalTextSizeY - 0.01;
+		}
+		static bool check = true;
+		ImGui::InputFloat("X-Axis Scaling", &globalTextSizeX, 0.005f, 1.0f, "% .3f");
+		ImGui::InputFloat("Y-Axis Scaling", &globalTextSizeY, 0.01f, 1.0f, "% .3f");
+		if (ImGui::Checkbox("Scale Together", &check)) {
+			// IDK PLEASE THINK OF A SOLUTION ASAP ON HOW TO MAKE  X N Y SYNC
+		}
+
+		if (ImGui::Button("BOLD")) {
+			globalAlpha = 1.0f;
+		}
+		if (ImGui::Button("UNBOLD")) {
+			globalAlpha = 0.5f;
+		}
+
+		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
+			if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+				std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
+			}
+		}
+
+
+		static float col2[4] = { globalRed, globalGreen, globalBlue, globalAlpha };
+		ImGui::ColorEdit4("color 2", col2);
+
+		ImGui::InputFloat("Red", &globalRed, 0.0f, 255.0f, "% 0.3f");
+		ImGui::InputFloat("Green", &globalGreen, 0.0f, 255.f, "% 0.3f");
+		ImGui::InputFloat("Blue", &globalBlue, 0.0f, 255.0f, "% 0.3f");
+
+
+
 		gui::end();
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
