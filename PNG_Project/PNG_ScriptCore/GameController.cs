@@ -26,7 +26,7 @@ namespace png
                 Instance = this;
             }
 
-            new boardController();
+            new BoardController();
             winOverlayPos = getComponent<positionComponentType>();
             if (winOverlayPos == null)
             {
@@ -38,10 +38,10 @@ namespace png
         void onUpdate(double dt)
         {
             // Cheat code to instantly trigger win overlay
-            if (!isSliding && inputType.isKeyPressed(keycodeType.kW))
-            {
-                handleWin();
-            }
+            //if (!isSliding && inputType.isKeyPressed(keycodeType.kW))
+            //{
+            //    handleWin();
+            //}
 
             if (isSliding)
             {

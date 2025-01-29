@@ -30,7 +30,9 @@ namespace png
             {
                 if (inputType.isMousePressed(0) && gameController.Instance.canDragTile(entityID))
                 {
-                    Console.WriteLine(gameController.Instance.getIsWin());
+                    // Show placeable grid hints
+                    BoardController.instance.highlightPlaceableGrids(this);
+
                     //Console.WriteLine("Pressed");
                     tilePos.pos = mousePos;
                     gameController.Instance.setDragTile(entityID);
@@ -38,6 +40,9 @@ namespace png
                 // Check if tile on any grid
                 else if (inputType.isMouseReleased(0))
                 {
+                    // Hide placeable grid hints
+                    //boardController.instance.unhighlightAllGrids();
+
                     //Console.WriteLine("Released");
                     getGrids();
 
@@ -50,28 +55,22 @@ namespace png
         }
 
         // To override on individual tiles for varying effects
-        protected virtual bool getIsPlaceable(boardGrid targetGrid)
+        public virtual bool getIsPlaceable(boardGrid targetGrid)
         {
             return true;
         }
 
-        protected virtual void triggerEffect(boardGrid targetGrid) 
+        protected virtual void triggerEffect(boardGrid targetGrid, bool isRemovedAfterEffect) 
         {
-            //To Kah Loke: To change/access component data, need to use the get/set function within the component like below
-
-            //textureComponentType tileTex = getComponent<textureComponentType>(); //Get the Component
-            //textureType newTex = tileTex.texture; //Get the type within the component -> to use the get/set function
-            //newTex.textureName = "Tile_White_Star"; //make changes
-            //tileTex.texture = newTex;//pass it back
-            factoryType.removeEntity(entityID);
-            boardController.instance.checkBoardSymmetry();
+            BoardController.instance.checkBoardSymmetry();
+            if (isRemovedAfterEffect) factoryType.removeEntity(entityID);
         }
 
         private void getGrids()
         {
-            if (grids == null && boardController.Instance != null)
+            if (grids == null && BoardController.Instance != null)
             {
-                boardGrid[] allGrids = boardController.Instance.getAllGrids();
+                boardGrid[] allGrids = BoardController.Instance.getAllGrids();
                 //Console.WriteLine(allGrids.Count());
                 grids = new boardGrid[allGrids.Count()];
                 grids = allGrids;
@@ -87,11 +86,12 @@ namespace png
                     tilePos.pos = grids[i].getGridPos();
                     //Console.WriteLine("Placed grid coord: " + grids[i].getGridCoordinate().x + "/" + grids[i].getGridCoordinate().y);
                     // Trigger any effect the tile has
-                    triggerEffect(grids[i]);
+                    triggerEffect(grids[i], true);
                     break;
                 }
                 else if (i == grids.Count() - 1)
                 {
+                    // Return tile to inventory box
                     tilePos.pos = inventoryPos;
                 }
             }

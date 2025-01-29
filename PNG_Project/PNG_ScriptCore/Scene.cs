@@ -33,7 +33,5 @@ namespace png
         {
             return internalCall.getCurrentScene();
         }
-
-
     }
 }

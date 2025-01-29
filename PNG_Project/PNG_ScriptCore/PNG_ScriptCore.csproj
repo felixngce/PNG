@@ -53,7 +53,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Board.cs" />
+    <Compile Include="RightBoard.cs" />
+    <Compile Include="LeftBoard.cs" />
     <Compile Include="BoardController.cs" />
     <Compile Include="BoardGrid.cs" />
     <Compile Include="Component.cs" />

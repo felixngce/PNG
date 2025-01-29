@@ -9,11 +9,10 @@ namespace png
     internal class SceneController : entityType
     {
         protected positionComponentType entityPos;
-        //static bool isLClick;
+
         void onCreate()
         {
             entityPos = getComponent<positionComponentType>();
-            //isLClick = false;
         }
 
         void onUpdate(double dt)
@@ -24,15 +23,13 @@ namespace png
             {
                 if(inputType.isMousePressed(0))
                 {
-                    sceneType.loadScene("Game_Libra_01", 3.0);
+                    sceneType.loadScene("Game_Libra_01", 1.0);
                 }
                 else if(inputType.isMouseReleased(0))
                 {
                     return;
                 }
-
-            }
-            
+            }        
         }
 
         protected bool isAonB(vector2DType aPos, vector2DType bPos, float gridWidth, float gridHeight)
