@@ -87,7 +87,7 @@ namespace png
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void playBGM(string audioName); 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void stopBGM(string audioName);
+        internal extern static void stopBGM();
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void playSFX(string audioName);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
@@ -97,9 +97,9 @@ namespace png
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static double getBGMVol();
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void setSFXVol(string audioName, double volume);
+        internal extern static void setSFXVol(double volume);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static double getSFXVol(string audioName);
+        internal extern static double getSFXVol();
 
     }
 }

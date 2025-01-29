@@ -65,7 +65,6 @@ namespace png
             //tileTex.texture = newTex;//pass it back
             factoryType.removeEntity(entityID);
             boardController.instance.checkBoardSymmetry();
-            audioType.playSFX("Mini-Level-Starting-Breath_1");
         }
 
         private void getGrids()

@@ -11,9 +11,9 @@ namespace png
         {
             internalCall.playBGM(audioName);
         }
-        public static void stopBGM(string audioName)
+        public static void stopBGM()
         {
-            internalCall.stopSFX(audioName);
+            internalCall.stopBGM();
         }
         public static void playSFX(string audioName)
         {
@@ -32,13 +32,13 @@ namespace png
         {
             return internalCall.getBGMVol();
         }
-        public static void setSFXVol(string audioName, double volume)
+        public static void setSFXVol(double volume)
         {
-            internalCall.setSFXVol(audioName, volume);
+            internalCall.setSFXVol(volume);
         }
-        public static double getSFXVol(string audioName)
+        public static double getSFXVol()
         {
-            return internalCall.getSFXVol(audioName);
+            return internalCall.getSFXVol();
         }
     }
 }

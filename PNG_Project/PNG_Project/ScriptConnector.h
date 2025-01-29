@@ -135,13 +135,13 @@ namespace png {
 		void transitionScene(std::string scene, double transitionTime);
 
 		void playBGM(std::string audioName);
-		void stopBGM(std::string audioName);
+		void stopBGM();
 		void playSFX(std::string audioName);
 		void stopSFX(std::string audioName);
 		void setBGMVol(double volume);
 		double getBGMVol();
-		void setSFXVol(std::string audioName, double volume);
-		double getSFXVol(std::string audioName);
+		void setSFXVol(double volume);
+		double getSFXVol();
 	protected:
 		/*
 		\brief
@@ -225,13 +225,13 @@ namespace png {
 
 			//Audio
 			void playBGM(MonoString* audioName);
-			void stopBGM(MonoString* audioName);
+			void stopBGM();
 			void playSFX(MonoString* audioName);
 			void stopSFX(MonoString* audioName);
 			void setBGMVol(double volume);
 			double getBGMVol();
-			void setSFXVol(MonoString* audioName, double volume);
-			double getSFXVol(MonoString* audioName);
+			void setSFXVol(double volume);
+			double getSFXVol();
 		}
 	}
 

@@ -65,10 +65,11 @@ namespace png {
 	}
 
 	void scriptConnectorType::playBGM(std::string audioName){
-		audioSystem->playAudio(audioName);
+		audioSystem->changeBGM(audioName);
 	}
 
-	void scriptConnectorType::stopBGM(std::string audioName){
+	void scriptConnectorType::stopBGM(){
+		audioSystem->pauseAllChannels();
 	}
 
 	void scriptConnectorType::playSFX(std::string audioName){
@@ -76,6 +77,7 @@ namespace png {
 	}
 
 	void scriptConnectorType::stopSFX(std::string audioName){
+
 	}
 
 	void scriptConnectorType::setBGMVol(double volume){
@@ -86,11 +88,11 @@ namespace png {
 		return static_cast<double>(audioSystem->getBGM());
 	}
 
-	void scriptConnectorType::setSFXVol(std::string audioName, double volume){
+	void scriptConnectorType::setSFXVol(double volume){
 		audioSystem->adjustSFX(static_cast<float>(volume));
 	}
 
-	double scriptConnectorType::getSFXVol(std::string audioName){
+	double scriptConnectorType::getSFXVol(){
 		return static_cast<double>(audioSystem->getSFX());
 	}
 
@@ -306,8 +308,8 @@ namespace png {
 			void playBGM(MonoString* audioName) {
 				scriptConnectorType::getInstance().playBGM(std::string{ mono_string_to_utf8(audioName) });
 			}
-			void stopBGM(MonoString* audioName){
-				scriptConnectorType::getInstance().stopBGM(std::string{ mono_string_to_utf8(audioName) });
+			void stopBGM(){
+				scriptConnectorType::getInstance().stopBGM();
 			}
 			void playSFX(MonoString* audioName){
 				scriptConnectorType::getInstance().playSFX(std::string{ mono_string_to_utf8(audioName) });
@@ -321,11 +323,11 @@ namespace png {
 			double getBGMVol(){
 				return scriptConnectorType::getInstance().getBGMVol();
 			}
-			void setSFXVol(MonoString* audioName, double volume){
-				scriptConnectorType::getInstance().setSFXVol(std::string{ mono_string_to_utf8(audioName) }, volume);
+			void setSFXVol(double volume){
+				scriptConnectorType::getInstance().setSFXVol(volume);
 			}
-			double getSFXVol(MonoString* audioName){
-				return scriptConnectorType::getInstance().getSFXVol(std::string{ mono_string_to_utf8(audioName) });
+			double getSFXVol(){
+				return scriptConnectorType::getInstance().getSFXVol();
 			}
 		}
 	}
