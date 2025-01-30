@@ -346,7 +346,11 @@ namespace png
 		static int newEntityID = 0;         // ID counter for new objects
 		static std::vector<std::string> objectNames;
 		
-
+		// Ensure objectNames matches entitiesArr size
+		// so we can add object
+		while (objectNames.size() < entitiesArr.size()) {
+			objectNames.push_back("GameObject" + std::to_string(entitiesArr[objectNames.size()]));
+		}
 		
 
 		// Create the object list
@@ -449,6 +453,7 @@ namespace png
 
 
 		}
+		// rename!!
 		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
 			//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager
 			///hii im here 
@@ -458,6 +463,11 @@ namespace png
 				objectNames[selectedEntity] = renameBuffer;
 			}
 		}
+
+
+
+
+
 		ImGui::PopStyleVar(); // Restore original spacing
 
 		////////////////////////////////////////////////////////////////////
