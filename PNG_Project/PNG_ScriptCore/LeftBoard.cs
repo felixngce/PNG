@@ -9,22 +9,22 @@ namespace png
 {
     public class LeftBoard : entityType
     {
-        private boardGrid[] boardGrids;
-        private entityType[] refGrids;
+        private boardGrid[] boardGrids = Array.Empty<boardGrid>();
+        private entityType[] refGrids = Array.Empty<entityType>();
 
-        public LeftBoard(boardGrid[] boardGrids)
-        {
-            this.boardGrids = boardGrids;
-        }
+        //public LeftBoard(boardGrid[] boardGrids)
+        //{
+        //    this.boardGrids = boardGrids;
+        //}
 
-        void onCreate()
+        public void onCreate()
         {
             refGrids = new entityType[getEntitiesSize()];
             getReferencedEntities(ref refGrids);
             BoardController.Instance.SetLEntities(ref refGrids);
         }
 
-        void onUpdate(double dt)
+        public void onUpdate(double dt)
         {
             
         }

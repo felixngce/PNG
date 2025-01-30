@@ -147,11 +147,11 @@ namespace png
 
     public static class inputType
     {
-        public static bool isMousePressed(keycodeType button)
+        public static bool isMousePressed(mouse button)
         {
             return internalCall.isMousePressed((int)button);
         }
-        public static bool isMouseReleased(keycodeType button)
+        public static bool isMouseReleased(mouse button)
         {
             return internalCall.isMouseReleased((int)button);
         }

@@ -9,13 +9,13 @@ namespace png
 {
     public class RightBoard : entityType
     {
-        private boardGrid[] boardGrids;
-        private entityType[] refGrids;
+        private boardGrid[] boardGrids = Array.Empty<boardGrid>();
+        private entityType[] refGrids = Array.Empty<entityType>();
 
-        public RightBoard(boardGrid[] boardGrids)
-        {
-            this.boardGrids = boardGrids;
-        }
+        //public RightBoard(boardGrid[] boardGrids)
+        //{
+        //    this.boardGrids = boardGrids;
+        //}
 
         void onCreate()
         {

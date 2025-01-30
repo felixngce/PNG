@@ -358,7 +358,7 @@ namespace png {
 			const rapidjson::Value& array = component["Referenced Entities"].GetArray();
 
 			dataRef.referencedEntity.clear();
-			for (std::size_t i{}; i < array.Size(); i++) {
+			for (rapidjson::SizeType i{}; i < array.Size(); i++) {
 				dataRef.referencedEntity.emplace_back(array[i].GetUint64());
 			}
 		}

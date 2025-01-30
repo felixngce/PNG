@@ -9,12 +9,22 @@ namespace png
 {
     public class boardGrid : entityType
     {
+        void onCreate()
+        {
+
+        }
+
+        void onUpdate(double dt)
+        {
+
+        }
+
         private entityType activeTileEntity;
         private coordinate coord;
         private vector2DType gridPos;
         private int gridType; //0 = empty, 1 = Star, 2 = Arrow
 
-        public boardGrid(entityType activeTileEntity, coordinate coord, vector2DType gridPos, int gridType, ulong entityID)// : base(entityID)
+        public boardGrid(entityType activeTileEntity, coordinate coord, vector2DType gridPos, int gridType, ulong entityID) : base(entityID)
         {
             this.activeTileEntity = activeTileEntity;
             this.coord = coord;

@@ -10,25 +10,53 @@ namespace png
 {
     public class BoardController
     {
-        private LeftBoard lBoard;
-        private RightBoard rBoard;
+        //private LeftBoard lBoard;
+        //private RightBoard rBoard;
 
-        private entityType[] lEntities;
-        private entityType[] rEntities;
+        private boardGrid[] leftGrids = Array.Empty<boardGrid>();
+        private boardGrid[] rightGrids = Array.Empty<boardGrid>();
 
-        public void SetLEntities(ref entityType[] gridEntities)
+        public void SetLEntities(ref entityType[] leftEntities)
         {
-            for (int i = 0; i < gridEntities.Count(); i++)
+            int rowColSize = (int)Math.Sqrt((double)(leftEntities.Count()));
+            Array.Resize(ref leftGrids, leftEntities.Count());
+
+            for (int y = 0; y < rowColSize; y++)
             {
-                lEntities[i] = gridEntities[i];
+                for (int x = 0; x < rowColSize; x++)
+                {
+                    boardSide side = boardSide.left;
+                    coordinate coord = new coordinate(x, y, side);
+                    int entityIndex = (y * rowColSize) + x;
+                    int gridType = getGridType(entityIndex, side);
+                    entityType tileEntity = getActiveTile(entityIndex, side);
+
+                    boardGrid grid = new boardGrid(tileEntity, coord, leftEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, leftEntities[entityIndex].entityID);
+                    //Console.WriteLine("l: " + coord.x + "/" + coord.y + ": type : " + gridType);
+                    leftGrids[entityIndex] = grid;
+                }
             }
         }
 
-        public void SetREntities(ref entityType[] gridEntities)
+        public void SetREntities(ref entityType[] rightEntities)
         {
-            for (int i = 0; i < gridEntities.Count(); i++)
+            int rowColSize = (int)Math.Sqrt((double)(rightEntities.Count()));
+            Array.Resize(ref leftGrids, rightEntities.Count());
+
+            for (int y = 0; y < rowColSize; y++)
             {
-                rEntities[i] = gridEntities[i];
+                for (int x = 0; x < rowColSize; x++)
+                {
+                    boardSide side = boardSide.right;
+                    coordinate coord = new coordinate(x, y, side);
+                    int entityIndex = (y * rowColSize) + x;
+                    int gridType = getGridType(entityIndex, side);
+                    entityType tileEntity = getActiveTile(entityIndex, side);
+
+                    boardGrid grid = new boardGrid(tileEntity, coord, rightEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, rightEntities[entityIndex].entityID);
+                    //Console.WriteLine("l: " + coord.x + "/" + coord.y + ": type : " + gridType);
+                    rightGrids[entityIndex] = grid;
+                }
             }
         }
 
@@ -67,25 +95,11 @@ namespace png
             //lEntities = new entityType[] { entID3, entID4, entID5, entID6, entID7, entID8, entID9, entID10, entID11 };
 
             // Initializing left grids
-            boardGrid[] leftGrids = new boardGrid[lEntities.Count()];
+            //boardGrid[] leftGrids = new boardGrid[lEntities.Count()];
 
-            for (int y = 0; y < 3; y++)
-            {
-                for (int x = 0; x < 3; x++)
-                {
-                    boardSide side = boardSide.left;
-                    coordinate coord = new coordinate(x, y, side);
-                    int entityIndex = (y * 3) + x;
-                    int gridType = getGridType(entityIndex, side);
-                    entityType tileEntity = getActiveTile(entityIndex, side);
+            
 
-                    boardGrid grid = new boardGrid(tileEntity, coord, lEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, lEntities[entityIndex].entityID);
-                    //Console.WriteLine("l: " + coord.x + "/" + coord.y + ": type : " + gridType);
-                    leftGrids[entityIndex] = grid;
-                }
-            }
-
-            lBoard = new LeftBoard(leftGrids);
+            //lBoard = new LeftBoard(leftGrids);
             #endregion
 
             #region Right Board Grids
@@ -102,25 +116,11 @@ namespace png
             //rEntities = new entityType[] { entID12, entID13, entID14, entID15, entID16, entID17, entID18, entID19, entID20 };
 
             // Initializing right grids
-            boardGrid[] rightGrids = new boardGrid[rEntities.Count()];
+            //boardGrid[] rightGrids = new boardGrid[rEntities.Count()];
 
-            for (int y = 0; y < 3; y++)
-            {
-                for (int x = 0; x < 3; x++)
-                {
-                    boardSide side = boardSide.right;
-                    coordinate coord = new coordinate(x, y, side);
-                    int entityIndex = (y * 3) + x;
-                    int gridType = getGridType(entityIndex, side);
-                    entityType tileEntity = getActiveTile(entityIndex, side);
+            
 
-                    boardGrid grid = new boardGrid(tileEntity, coord, rEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, rEntities[entityIndex].entityID);
-                    //Console.WriteLine("r: " + coord.x + "/" + coord.y + ": type : " + gridType);
-                    rightGrids[entityIndex] = grid;
-                }
-            }
-
-            rBoard = new RightBoard(rightGrids);
+            //rBoard = new RightBoard(rightGrids);
             #endregion
 
             //for (int i = 0; i < lEntities.Count(); i++)
@@ -153,15 +153,17 @@ namespace png
         #region Visual Aids
         public void highlightPlaceableGrids(tile tile)
         {
-            entityType[] lGrids = lBoard.GetRefGrids();
-            entityType[] rGrids = rBoard.GetRefGrids();
+            //entityType[] lGrids = lBoard.GetRefGrids();
+            //entityType[] rGrids = rBoard.GetRefGrids();
 
-            for (int i = 0; i < lGrids.Length; i++)
+            
+
+            for (int i = 0; i < leftGrids.Length; i++)
             {
                 //lGrids[i].toggleHighlight(tile.getIsPlaceable(lGrids[i]));
             }
 
-            for (int j = 0; j < rGrids.Length; j++)
+            for (int j = 0; j < rightGrids.Length; j++)
             {
                 //rGrids[j].toggleHighlight(tile.getIsPlaceable(rGrids[j]));
             }
@@ -169,15 +171,15 @@ namespace png
 
         public void unhighlightAllGrids()
         {
-            entityType[] lGrids = lBoard.GetRefGrids();
-            entityType[] rGrids = rBoard.GetRefGrids();
+            //entityType[] lGrids = lBoard.GetRefGrids();
+            //entityType[] rGrids = rBoard.GetRefGrids();
 
-            for (int i = 0; i < lGrids.Length; i++)
+            for (int i = 0; i < leftGrids.Length; i++)
             {
                 //lGrids[i].toggleHighlight(false);
             }
 
-            for (int j = 0; j < rGrids.Length; j++)
+            for (int j = 0; j < rightGrids.Length; j++)
             {
                 //rGrids[j].toggleHighlight(false);
             }
@@ -186,12 +188,12 @@ namespace png
 
         public void checkBoardSymmetry()
         {
-            boardGrid[] lGrids = lBoard.GetBoardGrids();
-            boardGrid[] rGrids = rBoard.GetBoardGrids();
+            //boardGrid[] lGrids = lBoard.GetBoardGrids();
+            //boardGrid[] rGrids = rBoard.GetBoardGrids();
 
-            for (int i = 0; i < lGrids.Count(); i++)
+            for (int i = 0; i < leftGrids.Count(); i++)
             {
-                if (lGrids[i].getGridType() != rGrids[i].getGridType())
+                if (leftGrids[i].getGridType() != rightGrids[i].getGridType())
                 {
                     // No win
                     return;
@@ -298,7 +300,7 @@ namespace png
 
         public boardGrid[] getAllGrids() 
         {
-            return lBoard.GetBoardGrids().Concat(rBoard.GetBoardGrids()).ToArray();
+            return leftGrids.Concat(rightGrids).ToArray();
         }
     }
 }
