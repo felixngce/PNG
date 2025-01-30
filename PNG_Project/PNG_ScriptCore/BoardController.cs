@@ -41,7 +41,7 @@ namespace png
         public void SetREntities(ref entityType[] rightEntities)
         {
             int rowColSize = (int)Math.Sqrt((double)(rightEntities.Count()));
-            Array.Resize(ref leftGrids, rightEntities.Count());
+            Array.Resize(ref rightGrids, rightEntities.Count());
 
             for (int y = 0; y < rowColSize; y++)
             {

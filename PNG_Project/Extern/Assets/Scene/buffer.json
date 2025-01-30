@@ -129,8 +129,18 @@
                 "Height": 483.0
             },
             "Script Component": {
-                "Script Name": "png.none",
-                "Referenced Entities": []
+                "Script Name": "png.RightBoard",
+                "Referenced Entities": [
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20
+                ]
             }
         },
         {
@@ -848,8 +858,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -120.0,
-                "y": 400.0,
+                "x": -140.81637573242188,
+                "y": 393.75506591796875,
                 "z": 4
             },
             "Transform Matrix": {
@@ -889,8 +899,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 0.0,
-                "y": 400.0,
+                "x": 2.0817010402679443,
+                "y": 391.67327880859375,
                 "z": 4
             },
             "Transform Matrix": {
@@ -930,8 +940,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 120.0,
-                "y": 400.0,
+                "x": 144.97962951660156,
+                "y": 391.6734619140625,
                 "z": 4
             },
             "Transform Matrix": {
