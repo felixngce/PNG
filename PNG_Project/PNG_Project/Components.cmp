@@ -1,0 +1,13 @@
+{
+    "Components": {
+        "2": "Color",
+        "3": "Position", 
+        "4": "Transform", 
+        "5": "Velocity", 
+        "6": "Transform Matrix", 
+        "7": "Texture", 
+        "8": "Spritesheet", 
+        "9": "BoxCollider", 
+        "10": "Script"
+    }
+}

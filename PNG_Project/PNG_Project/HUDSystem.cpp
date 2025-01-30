@@ -20,9 +20,58 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "GuiFile.h"
 #include "HUDSystem.h"
 #include "ScriptEngine.h"
-
+#include "Component.h"
 namespace png
 {
+
+	//ALL STATIC DATA
+	#define IM_MIN(A, B)            (((A) < (B)) ? (A) : (B))
+
+	size_t HUDSystem::initialAudioCount;
+
+	float HUDSystem::sfxVol;
+	float HUDSystem::masterSFXVol;
+	float HUDSystem::masterBGMVol;
+	//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+	//static std::vector<std::size_t> prefabArr;
+	int HUDSystem::selectedPrefab;
+	int HUDSystem::prefabCount;
+
+	int HUDSystem::entityCount;
+	int HUDSystem::currItemIndex;
+	int HUDSystem::texItemIndex;
+	std::string HUDSystem::curScript;
+	int HUDSystem::audioBGMItemIndex;
+	int HUDSystem::audioSFXItemIndex;
+	/*End Assets Explorer Here*/
+	std::map<componentIDType, std::string> HUDSystem::components;
+	std::vector<std::string> HUDSystem::texKeys;
+	std::vector<std::string> HUDSystem::audioKeys;
+	std::vector<std::string> HUDSystem::audioBGMKeys;
+	int HUDSystem::texCount;
+	int HUDSystem::audioSFXCount;
+	int HUDSystem::audioBGMCount;
+	int HUDSystem::selectedTex;
+	int HUDSystem::selectedSFXAudio;
+	int HUDSystem::selectedBGMAudio;
+	//static int selectedPrefab = NO_ENTITY;
+	bool HUDSystem::checkBox;
+	std::vector<float> HUDSystem::extremeSizes;
+	//ImGuiSliderFlags s = 3;
+	float HUDSystem::scale[2];
+	float HUDSystem::rot[1];
+	float HUDSystem::pos[2];
+	float HUDSystem::zComp;
+	float HUDSystem::color[4];
+
+	size_t HUDSystem::ssRowsVar;
+	size_t HUDSystem::ssColumnsVar;
+	float HUDSystem::animationSpeedVar;
+	std::unordered_map<std::string, audioType> HUDSystem::audioBGMMap;
+
+	std::unordered_map < std::string, png::textureType, std::hash<std::string>, std::equal_to < std::string>, std::allocator<std::pair<std::string const, textureType>>> HUDSystem::texMap;
+
+
 	//const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	float bg[3];
@@ -36,9 +85,12 @@ namespace png
 	char globalText[256];
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
-	static float cachedCamInputWidth = 0.0f; // Cache for input width
-	static bool recalculate = true;       // Trigger recalculation
-
+	float HUDSystem::cachedCamInputWidth = 0.0f; // Cache for input width
+	bool HUDSystem::recalculate = true;       // Trigger recalculation
+	std::string HUDSystem::curRefEntity{};
+	entityType HUDSystem::curRefEntityID{ NO_ENTITY };
+	std::string HUDSystem::curNewRefEntity{};
+	entityType HUDSystem::curNewRefEntityID{ NO_ENTITY };
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -54,7 +106,63 @@ namespace png
 	////ImVec2 HUDSystem::windowSize{ 0,0 };
 	//static float cachedCamInputWidth = 0.0f; // Cache for input width
 	//static bool recalculate = true;       // Trigger recalculation
+	struct ExampleSelectionWithDeletion : ImGuiSelectionBasicStorage
+	{
+		// Find which item should be Focused after deletion.
+		// Call _before_ item submission. Retunr an index in the before-deletion item list, your item loop should call SetKeyboardFocusHere() on it.
+		// The subsequent ApplyDeletionPostLoop() code will use it to apply Selection.
+		// - We cannot provide this logic in core Dear ImGui because we don't have access to selection data.
+		// - We don't actually manipulate the ImVector<> here, only in ApplyDeletionPostLoop(), but using similar API for consistency and flexibility.
+		// - Important: Deletion only works if the underlying ImGuiID for your items are stable: aka not depend on their index, but on e.g. item id/ptr.
+		// FIXME-MULTISELECT: Doesn't take account of the possibility focus target will be moved during deletion. Need refocus or scroll offset.
+		int ApplyDeletionPreLoop(ImGuiMultiSelectIO* ms_io, int items_count)
+		{
+			if (Size == 0)
+				return -1;
 
+			// If focused item is not selected...
+			const int focused_idx = (int)ms_io->NavIdItem;  // Index of currently focused item
+			if (ms_io->NavIdSelected == false)  // This is merely a shortcut, == Contains(adapter->IndexToStorage(items, focused_idx))
+			{
+				ms_io->RangeSrcReset = true;    // Request to recover RangeSrc from NavId next frame. Would be ok to reset even when NavIdSelected==true, but it would take an extra frame to recover RangeSrc when deleting a selected item.
+				return focused_idx;             // Request to focus same item after deletion.
+			}
+
+			// If focused item is selected: land on first unselected item after focused item.
+			for (int idx = focused_idx + 1; idx < items_count; idx++)
+				if (!Contains(GetStorageIdFromIndex(idx)))
+					return idx;
+
+			// If focused item is selected: otherwise return last unselected item before focused item.
+			for (int idx = IM_MIN(focused_idx, items_count) - 1; idx >= 0; idx--)
+				if (!Contains(GetStorageIdFromIndex(idx)))
+					return idx;
+
+			return -1;
+		}
+		template<typename ITEM_TYPE>
+		void ApplyDeletionPostLoop(ImGuiMultiSelectIO* ms_io, ImVector<ITEM_TYPE>& items, int item_curr_idx_to_select)
+		{
+			// Rewrite item list (delete items) + convert old selection index (before deletion) to new selection index (after selection).
+			// If NavId was not part of selection, we will stay on same item.
+			ImVector<ITEM_TYPE> new_items;
+			new_items.reserve(items.Size - Size);
+			int item_next_idx_to_select = -1;
+			for (int idx = 0; idx < items.Size; idx++)
+			{
+				if (!Contains(GetStorageIdFromIndex(idx)))
+					new_items.push_back(items[idx]);
+				if (item_curr_idx_to_select == idx)
+					item_next_idx_to_select = new_items.Size - 1;
+			}
+			items.swap(new_items);
+
+			// Update selection
+			Clear();
+			if (item_next_idx_to_select != -1 && ms_io->NavIdSelected)
+				SetItemSelected(GetStorageIdFromIndex(item_next_idx_to_select), true);
+		}
+	};
 
 	void HUDSystem::initialize(GLFWwindow* window) {
 		//IMGUI_CHECKVERSION();
@@ -84,6 +192,60 @@ namespace png
 		ImGui_ImplOpenGL3_Init("#version 450");
 		//sceneManager.loadScene("Main_Menu");
 
+		sfxVol = 0.5;
+		masterSFXVol = 0.5;
+		masterBGMVol = 0.5;
+		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//static std::vector<std::size_t> prefabArr;
+		selectedPrefab = NO_ENTITY;
+		prefabCount = 0;
+
+		entityCount = 0;
+		currItemIndex = NO_ENTITY;
+		texItemIndex = NO_ENTITY;
+		curScript = "";
+		audioBGMItemIndex = NO_ENTITY;
+		audioSFXItemIndex = NO_ENTITY;
+		/*End Assets Explorer Here*/
+
+		texCount = 0;
+		audioSFXCount = 0;
+		audioBGMCount = 0;
+		selectedTex = 0;
+		selectedSFXAudio = 0;
+		selectedBGMAudio = 0;
+		//static int selectedPrefab = NO_ENTITY;
+		checkBox = false;
+		extremeSizes = gui::getWindowSize();
+		//ImGuiSliderFlags s = 3;
+		//scale[2] = { 0, 0 };
+		scale[0] = 0;
+		scale[1] = 0;
+		rot[0] = 0 ;
+
+		pos[0] = 0;
+		pos[1] = 0;
+		
+		color[0] = 0;
+		color[1] = 0;
+		color[2] = 0;
+		color[3] = 0;
+
+		ssRowsVar = 0;
+		ssColumnsVar = 0;
+		animationSpeedVar = {};
+		///To be replaced
+		components =  {			
+			{png::componentIDType::kColor, "Color"},
+			{png::componentIDType::kPosition, "Position"},
+			{png::componentIDType::kXForm, "XForm"},
+			{png::componentIDType::kVelocity, "Velocity"},
+			{png::componentIDType::kXFormMatrix, "XFormMatrix"},
+			{png::componentIDType::kTexture, "Texture"},
+			{png::componentIDType::kSpriteSheet, "SpriteSheet"},
+			{png::componentIDType::kBoxCollider2D, "BoxCollider2D"},
+			{png::componentIDType::kScript, "Script"}
+		};
 
 	}
 	int HUDSystem::countFilesInPath(const std::filesystem::path& directoryPath) {
@@ -104,48 +266,9 @@ namespace png
 		return fileCount;
 	}
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
-		static size_t initialAudioCount{};
-
-		static float sfxVol = 0.5;
-		static float masterSFXVol = 0.5;
-		static float masterBGMVol = 0.5;
-		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
-		//static std::vector<std::size_t> prefabArr;
-		static int selectedPrefab = NO_ENTITY;
-		static int prefabCount = 0;
-
-		static int entityCount = 0;
-		static int currItemIndex = NO_ENTITY;
-		static int texItemIndex = NO_ENTITY;
-		static std::string curScript = "";
-		static int audioBGMItemIndex = NO_ENTITY;
-		static int audioSFXItemIndex = NO_ENTITY;
-		/*End Assets Explorer Here*/
-
-		static std::vector<std::string> texKeys;
-		static std::vector<std::string> audioKeys;
-		static std::vector<std::string> audioBGMKeys;
-		static int texCount = 0;
-		static int audioSFXCount = 0;
-		static int audioBGMCount = 0;
-		static int selectedTex = 0;
-		static int selectedSFXAudio = 0;
-		static int selectedBGMAudio = 0;
-		//static int selectedPrefab = NO_ENTITY;
-		static bool checkBox = false;
-		static std::vector<float> extremeSizes = gui::getWindowSize();
-		//ImGuiSliderFlags s = 3;
-		static float scale[2] = { 0, 0 };
-		static float rot[1] = { 0 };
-		static float pos[2] = { 0 , 0 };
-		static float zComp{};
-		static float color[4] = { 0, 0, 0, 0 };
-
-		static size_t ssRowsVar = 0;
-		static size_t ssColumnsVar = 0;
-		static float animationSpeedVar{};
+		
 		assetsManager.getFMODSystem();
-		static std::unordered_map<std::string, audioType> audioBGMMap{};
+		
 
 		auto audioMap = assetsManager.getAllAssets<audioType>();
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
@@ -800,101 +923,255 @@ namespace png
 
 		}
 		//ideally add or delete component
+		//bool node_open = ImGui::TreeNode("Node##1");
+		//ImGui::SameLine(0.0f, 1.0f); 
+		//bool node_open2 = node_open;
+		//if (ImGui::SmallButton("Add Component##1")) {
+		//	node_open2 = !node_open2;
+		//}
+		//if (node_open || node_open2)
+		//{
+		//	// Placeholder tree data
+		//	for (int i = 0; i < 6; i++)
+		//		ImGui::BulletText("%d.%s",i, "Component");
+		//	ImGui::TreePop();
+		//}
 
-		ImGui::SeparatorText("Set Camera Position");
-		if (recalculate) {
-			cachedCamInputWidth = ImGui::GetContentRegionAvail().x / 3.0f;
+		if (ImGui::TreeNode("Multi-Select (advanced)"))
+		{
+			// Options
+			enum WidgetType { WidgetType_Selectable, WidgetType_TreeNode };
+			static bool use_clipper = true;
+			static bool use_deletion = true;
+			static bool use_drag_drop = true;
+			static bool show_in_table = false;
+			static bool show_color_button = true;
+			static ImGuiMultiSelectFlags flags = ImGuiMultiSelectFlags_ClearOnEscape | ImGuiMultiSelectFlags_BoxSelect1d;
+			static WidgetType widget_type = WidgetType_Selectable;
+
+			if (ImGui::TreeNode("Options"))
+			{
+				widget_type = WidgetType_Selectable; 
+				ImGui::SameLine();
+				//HelpMarker("TreeNode() is technically supported but... using this correctly is more complicated (you need some sort of linear/random access to your tree, which is suited to advanced trees setups already implementing filters and clipper. We will work toward simplifying and demoing this.\n\nFor now the tree demo is actually a little bit meaningless because it is an empty tree with only root nodes.");
+				ImGui::Checkbox("Enable deletion", &use_deletion);
+				ImGui::Checkbox("Enable drag & drop", &use_drag_drop);
+				ImGui::Checkbox("Show in a table", &show_in_table);
+				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_SingleSelect", &flags, ImGuiMultiSelectFlags_SingleSelect);
+				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoSelectAll", &flags, ImGuiMultiSelectFlags_NoSelectAll);
+				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoRangeSelect", &flags, ImGuiMultiSelectFlags_NoRangeSelect);
+				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoAutoSelect", &flags, ImGuiMultiSelectFlags_NoAutoSelect);
+				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoAutoClear", &flags, ImGuiMultiSelectFlags_NoAutoClear);
+				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoAutoClearOnReselect", &flags, ImGuiMultiSelectFlags_NoAutoClearOnReselect);
+				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_BoxSelect1d", &flags, ImGuiMultiSelectFlags_BoxSelect1d);/*
+				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_BoxSelect2d", &flags, ImGuiMultiSelectFlags_BoxSelect2d);
+				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_BoxSelectNoScroll", &flags, ImGuiMultiSelectFlags_BoxSelectNoScroll);*/
+				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ClearOnEscape", &flags, ImGuiMultiSelectFlags_ClearOnEscape);
+				/*ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ClearOnClickVoid", &flags, ImGuiMultiSelectFlags_ClearOnClickVoid);
+				if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ScopeWindow", &flags, ImGuiMultiSelectFlags_ScopeWindow) && (flags & ImGuiMultiSelectFlags_ScopeWindow))
+					flags &= ~ImGuiMultiSelectFlags_ScopeRect;
+				if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ScopeRect", &flags, ImGuiMultiSelectFlags_ScopeRect) && (flags & ImGuiMultiSelectFlags_ScopeRect))
+					flags &= ~ImGuiMultiSelectFlags_ScopeWindow;*/
+			/*	if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_SelectOnClick", &flags, ImGuiMultiSelectFlags_SelectOnClick) && (flags & ImGuiMultiSelectFlags_SelectOnClick))
+					flags &= ~ImGuiMultiSelectFlags_SelectOnClickRelease;
+				if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_SelectOnClickRelease", &flags, ImGuiMultiSelectFlags_SelectOnClickRelease) && (flags & ImGuiMultiSelectFlags_SelectOnClickRelease))
+					flags &= ~ImGuiMultiSelectFlags_SelectOnClick;*/
+				//ImGui::SameLine(); HelpMarker("Allow dragging an unselected item without altering selection.");
+				ImGui::TreePop();
+			}
+
+			// Initialize default list with 1000 items.
+			// Use default selection.Adapter: Pass index to SetNextItemSelectionUserData(), store index in Selection
+			static ImVector<int> items;
+			static int items_next_id = 0;
+			if (items_next_id == 0) { for (int n = 0; n < 10; n++) { items.push_back(items_next_id++); } }
+			static ExampleSelectionWithDeletion selection;
+			static bool request_deletion_from_menu = false; // Queue deletion triggered from context menu
+			static const char* ExampleNames[] =
+			{
+				"Artichoke", "Arugula", "Asparagus", "Avocado", "Bamboo Shoots", "Bean Sprouts", "Beans", "Beet", "Belgian Endive", "Bell Pepper",
+				"Bitter Gourd", "Bok Choy", "Broccoli", "Brussels Sprouts", "Burdock Root", "Cabbage", "Calabash", "Capers", "Carrot", "Cassava",
+				"Cauliflower", "Celery", "Celery Root", "Celcuce", "Chayote", "Chinese Broccoli", "Corn", "Cucumber"
+			};
+			ImGui::Text("Selection size: %d/%d", selection.Size, items.Size);
+
+			const float items_height = (widget_type == WidgetType_TreeNode) ? ImGui::GetTextLineHeight() : ImGui::GetTextLineHeightWithSpacing();
+			ImGui::SetNextWindowContentSize(ImVec2(0.0f, items.Size * items_height));
+			if (ImGui::BeginChild("##Basket", ImVec2(-FLT_MIN, ImGui::GetFontSize() * 20), ImGuiChildFlags_FrameStyle | ImGuiChildFlags_ResizeY))
+			{
+				ImVec2 color_button_sz(ImGui::GetFontSize(), ImGui::GetFontSize());
+				if (widget_type == WidgetType_TreeNode)
+					ImGui::PushStyleVarY(ImGuiStyleVar_ItemSpacing, 0.0f);
+
+				ImGuiMultiSelectIO* ms_io = ImGui::BeginMultiSelect(flags, selection.Size, items.Size);
+				selection.ApplyRequests(ms_io);
+
+				const bool want_delete = (ImGui::Shortcut(ImGuiKey_Delete, ImGuiInputFlags_Repeat) && (selection.Size > 0)) || request_deletion_from_menu;
+				const int item_curr_idx_to_focus = want_delete ? selection.ApplyDeletionPreLoop(ms_io, items.Size) : -1;
+				request_deletion_from_menu = false;
+
+				if (show_in_table)
+				{
+					if (widget_type == WidgetType_TreeNode)
+						ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(0.0f, 0.0f));
+					ImGui::BeginTable("##Split", 2, ImGuiTableFlags_Resizable | ImGuiTableFlags_NoSavedSettings | ImGuiTableFlags_NoPadOuterX);
+					ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 0.70f);
+					ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 0.30f);
+					//ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacingY, 0.0f);
+				}
+
+				ImGuiListClipper clipper;
+				if (use_clipper)
+				{
+					clipper.Begin(items.Size);
+					if (item_curr_idx_to_focus != -1)
+						clipper.IncludeItemByIndex(item_curr_idx_to_focus); // Ensure focused item is not clipped.
+					if (ms_io->RangeSrcItem != -1)
+						clipper.IncludeItemByIndex((int)ms_io->RangeSrcItem); // Ensure RangeSrc item is not clipped.
+				}
+
+				while (!use_clipper || clipper.Step())
+				{
+					const int item_begin = use_clipper ? clipper.DisplayStart : 0;
+					const int item_end = use_clipper ? clipper.DisplayEnd : items.Size;
+					for (int n = item_begin; n < item_end; n++)
+					{
+						if (show_in_table)
+							ImGui::TableNextColumn();
+
+						const int item_id = items[n];
+						const char* item_category = ExampleNames[item_id % IM_ARRAYSIZE(ExampleNames)];
+						char label[64];
+						sprintf_s(label, "Object %05d: %s", item_id, item_category);
+
+						// IMPORTANT: for deletion refocus to work we need object ID to be stable,
+						// aka not depend on their index in the list. Here we use our persistent item_id
+						// instead of index to build a unique ID that will persist.
+						// (If we used PushID(index) instead, focus wouldn't be restored correctly after deletion).
+						ImGui::PushID(item_id);
+
+		
+						// Submit item
+						bool item_is_selected = selection.Contains((ImGuiID)n);
+						bool item_is_open = false;
+						ImGui::SetNextItemSelectionUserData(n);
+						if (widget_type == WidgetType_Selectable)
+						{
+							ImGui::Selectable(label, item_is_selected, ImGuiSelectableFlags_None);
+						}
+						else if (widget_type == WidgetType_TreeNode)
+						{
+							ImGuiTreeNodeFlags tree_node_flags = ImGuiTreeNodeFlags_SpanAvailWidth | ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_OpenOnDoubleClick;
+							if (item_is_selected)
+								tree_node_flags |= ImGuiTreeNodeFlags_Selected;
+							item_is_open = ImGui::TreeNodeEx(label, tree_node_flags);
+						}
+
+						// Focus (for after deletion)
+						if (item_curr_idx_to_focus == n)
+							ImGui::SetKeyboardFocusHere(-1);
+
+						// Drag and Drop
+						if (use_drag_drop && ImGui::BeginDragDropSource())
+						{
+							// Create payload with full selection OR single unselected item.
+							// (the later is only possible when using ImGuiMultiSelectFlags_SelectOnClickRelease)
+							if (ImGui::GetDragDropPayload() == NULL)
+							{
+								ImVector<int> payload_items;
+								void* it = NULL;
+								ImGuiID id = 0;
+								if (!item_is_selected)
+									payload_items.push_back(item_id);
+								else
+									while (selection.GetNextSelectedItem(&it, &id))
+										payload_items.push_back((int)id);
+								ImGui::SetDragDropPayload("MULTISELECT_DEMO_ITEMS", payload_items.Data, (size_t)payload_items.size_in_bytes());
+							}
+
+							// Display payload content in tooltip
+							const ImGuiPayload* payload = ImGui::GetDragDropPayload();
+							const int* payload_items = (int*)payload->Data;
+							const int payload_count = (int)payload->DataSize / (int)sizeof(int);
+							if (payload_count == 1)
+								ImGui::Text("Object %05d: %s", payload_items[0], ExampleNames[payload_items[0] % IM_ARRAYSIZE(ExampleNames)]);
+							else
+								ImGui::Text("Dragging %d objects", payload_count);
+
+							ImGui::EndDragDropSource();
+						}
+
+						if (widget_type == WidgetType_TreeNode && item_is_open)
+							ImGui::TreePop();
+
+						// Right-click: context menu
+						if (ImGui::BeginPopupContextItem())
+						{
+							ImGui::BeginDisabled(!use_deletion || selection.Size == 0);
+							sprintf_s(label, "Delete %d item(s)###DeleteSelected", selection.Size);
+							if (ImGui::Selectable(label))
+								request_deletion_from_menu = true;
+							ImGui::EndDisabled();
+							ImGui::Selectable("Close");
+							ImGui::EndPopup();
+						}
+
+						// Demo content within a table
+						if (show_in_table)
+						{
+							ImGui::TableNextColumn();
+							ImGui::SetNextItemWidth(-FLT_MIN);
+							ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(0, 0));
+							ImGui::InputText("###NoLabel", (char*)(void*)item_category, strlen(item_category), ImGuiInputTextFlags_ReadOnly);
+							ImGui::PopStyleVar();
+						}
+
+						ImGui::PopID();
+					}
+					if (!use_clipper)
+						break;
+				}
+
+				if (show_in_table)
+				{
+					ImGui::EndTable();
+					if (widget_type == WidgetType_TreeNode)
+						ImGui::PopStyleVar();
+				}
+
+				// Apply multi-select requests
+				ms_io = ImGui::EndMultiSelect();
+				selection.ApplyRequests(ms_io);
+				if (want_delete)
+					selection.ApplyDeletionPostLoop(ms_io, items, item_curr_idx_to_focus);
+
+				if (widget_type == WidgetType_TreeNode)
+					ImGui::PopStyleVar();
+			}
+			ImGui::EndChild();
+			ImGui::TreePop();
 		}
+	
 
-		ImGui::PushItemWidth(cachedCamInputWidth - 10); // Slightly reduce to account for spacing
-		ImGui::InputFloat("##X", &camera.getPosition().x, 10.0f, 10.0f, "%.0f");
-		ImGui::SameLine();
-		ImGui::InputFloat("##Y", &camera.getPosition().y, 10.0f, 10.0f, "%.0f");
-		ImGui::SameLine();
-		ImGui::InputFloat("##Z", &camera.getOrthographicSize(), 10.0f, 10.0f, "%.0f");
-		ImGui::PopItemWidth(); // Reset width for subsequent widgets
-
-		camera.setOrthographicSize(std::clamp(camera.getOrthographicSize(), 10.f, 3000.f));
-
+		HUDSystem::cameraFn(camera);
 		ImGui::SeparatorText("Settings");
 
-
+		HUDSystem::rotationFn();
+		
 		/// <summary>
 		/// COLOR PICKER FOR BACKGROUND & OBJECTS (IF TEXTURE COLOR IS MODIFIABLE)
 		/// </summary>
 		//ImGui::ColorPicker4("Color Picker", color);
-
-		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
-			if (HUDSystem::selectedEntity != NO_ENTITY) {
-				xformComponentType xformData;
-				xformData.rotation = rot[0];
-				xformData.scale.x = scale[0];
-				xformData.scale.y = scale[1];
-				componentFactory.setComponent<xformComponentType>(HUDSystem::selectedEntity, xformData);
-			}
-		}
-
-		ImGui::SeparatorText("Position");
-
-		float inspectorWidth = ImGui::GetContentRegionAvail().x / 3.0f - 10; // Adjust width
-		ImGui::PushItemWidth(inspectorWidth);
-
-		// InputFloat fields for position
-		bool posChanged = false;
-		bool zChanged = false;
-		if (ImGui::InputFloat("##posX", &pos[0], 10.0f, 10.0f, "%.2f")) {
-			posChanged = true;
-		}
-		ImGui::SameLine();
-		if (ImGui::InputFloat("##posY", &pos[1], 10.0f, 10.0f, "%.2f")) {
-			posChanged = true;
-		}
-		ImGui::SameLine();
-		if (ImGui::InputFloat("##posZ", &zComp, 1.0f, 1.0f, "%1.f")) {
-			zChanged = true;
-		}
-
-		if (posChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-			positionComponentType posData;
-			posData.pos.x = pos[0];
-			posData.pos.y = pos[1];
-			posData.layer = static_cast<std::size_t>(zComp);
-			componentFactory.setComponent<positionComponentType>(HUDSystem::selectedEntity, posData);
-		}
-
-		if (zChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-			positionComponentType posData;
-			posData.pos.x = pos[0];
-			posData.pos.y = pos[1];
-			posData.layer = static_cast<std::size_t>(zComp);
-			componentFactory.setComponent<positionComponentType>(HUDSystem::selectedEntity, posData);
-		}
-
-
+		HUDSystem::positionFn();
+		
 
 		/// <summary>
 		/// SCALE, ROTATE & TRANSLATE SLIDERS OF TEXTURE/OBJECT
 		/// </summary>
-		ImGui::SeparatorText("Scale");
-		bool scaleChanged = false;
-		if (ImGui::InputFloat("###ScaleX", &scale[0], 0.5f, 0.5f, "%.2f")) {
-			scaleChanged = true;
-		}
-		ImGui::SameLine();
-		if (ImGui::InputFloat("##ScaleY", &scale[1], 0.5f, 0.5f, "%.2f")) {
-			scaleChanged = true;
-		}
-
-		if (scaleChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-			xformComponentType xformData;
-			xformData.scale.x = scale[0];
-			xformData.scale.y = scale[1];
-			xformData.rotation = rot[0];
-			componentFactory.setComponent<xformComponentType>(HUDSystem::selectedEntity, xformData);
-		}
-
+		HUDSystem::scaleFn();
+		
 		ImGui::PopItemWidth();
-
+		//Removed (?)
 		if (HUDSystem::selectedEntity == NO_ENTITY) { //Change the color for background only when nothing is selected
 			if (currItemIndex == -2) {
 				for (int i = 0; i < 3; i++) {
@@ -912,82 +1189,10 @@ namespace png
 			componentFactory.setComponent<colorComponentType>(HUDSystem::selectedEntity, clr);
 		}
 		std::string objectName = "GameObject";
-		// Load all texture assets for material
-		auto texMap = assetsManager.getAllAssets<textureType>();
-		if (texKeys.size() == 0) {
-			for (std::unordered_map<std::string, textureType>::iterator i = texMap.begin(); i != texMap.end(); ++i) {
-				texKeys.emplace_back(i->first);
-				//texCount = 0;
-			}
-		}
+		
+		HUDSystem::textureFn();
 
-		// Recalculate texItemIndex and selectedTex based on the current HUDSystem::selectedEntity
-		if (HUDSystem::selectedEntity != NO_ENTITY) {
-			if (componentFactory.hasComponent<textureComponentType>(HUDSystem::selectedEntity)) {
-				auto& texComponent = componentFactory.getComponentData<textureComponentType>(HUDSystem::selectedEntity);
-
-				// Find the index of the currently assigned texture in texMap
-				int index = 0;
-				bool found = false;
-				for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
-					if (it->first == texComponent.textureName) {
-						texItemIndex = index;   // Update the selected index
-						selectedTex = index;    // Update the selected texture index
-						found = true;
-						break;
-					}
-				}
-				if (!found) {
-					// Texture not found in texMap
-					texItemIndex = NO_ENTITY;
-					selectedTex = NO_ENTITY;
-				}
-			}
-			else {
-				// No texture assigned to this entity
-				texItemIndex = NO_ENTITY;
-				selectedTex = NO_ENTITY;
-			}
-		}
-		else {
-			// No entity selected
-			texItemIndex = NO_ENTITY;
-			selectedTex = NO_ENTITY;
-		}
-
-		// Prepare the texture name to display
-		std::string currentTextureName = "Select Texture";
-		if (texItemIndex >= 0 && static_cast<std::size_t>(texItemIndex) < texMap.size()) {
-			auto it = texMap.begin();
-			std::advance(it, texItemIndex);
-			currentTextureName = it->first;
-		}
-
-		// Display the combo box
-		if (ImGui::BeginCombo("Material", currentTextureName.c_str())) {
-			int index = 0;
-			for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
-				bool isSelected = (texItemIndex == index);
-				if (ImGui::Selectable(it->first.c_str(), isSelected)) {
-					texItemIndex = index;  // Update the selected item
-					selectedTex = index;   // Save the selected item
-
-					textureComponentType texComponentData{};
-					texComponentData.textureName = it->first;
-
-					if (HUDSystem::selectedEntity != NO_ENTITY) {
-						componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity, texComponentData);
-					}
-				}
-
-				if (isSelected) {
-					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-				}
-			}
-			ImGui::EndCombo();
-		}
-
-
+		
 		ImGui::SeparatorText("SpriteSheet");
 		// InputFloat fields for position
 		bool ssRowsChanged = false;
@@ -1060,81 +1265,12 @@ namespace png
 			ImGui::EndCombo();
 		}
 
-		static std::string curRefEntity{};
-		static entityType curRefEntityID{ NO_ENTITY };
-		static std::string curNewRefEntity{};
-		static entityType curNewRefEntityID{ NO_ENTITY };
-		if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
-			const std::vector<entityType>& referencedEntityList = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity).referencedEntity;
-			if (ImGui::BeginCombo("Ref Entity", curRefEntity.empty() ? "Select Ref Entity" : curRefEntity.c_str(), ImGuiComboFlags_WidthFitPreview)) {
-				std::for_each(std::begin(referencedEntityList), std::end(referencedEntityList), [](const entityType& entity) {
-					bool isSelected = !curRefEntity.empty();
-					if (ImGui::Selectable(std::to_string(entity).c_str(), isSelected)) {
-						curRefEntity = std::to_string(entity);
-						curRefEntityID = entity;
-					}
-					});
-				ImGui::EndCombo();
-			}
-			ImGui::SameLine();
-
-			if (ImGui::Button("Remove Ref")) {
-				std::vector<entityType> newRefEntity(referencedEntityList.end() - referencedEntityList.begin());
-				std::vector<entityType>::const_iterator end = std::copy_if(referencedEntityList.begin(), referencedEntityList.end(), newRefEntity.begin(), [](const entityType& ID) {return ID != curRefEntityID; });
-				newRefEntity.resize(end - newRefEntity.begin());
-				scriptComponentType newComponent{ componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity).scriptName, std::move(newRefEntity) };
-				componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, std::move(newComponent));
-				curRefEntity = "";
-				curRefEntityID = NO_ENTITY;
-				currentContext.getEditorContext().reloadScript = true;
-			}
-
-			if (ImGui::BeginCombo("Existing Entity", curNewRefEntity.empty() ? "Select New Ref Entity" : curNewRefEntity.c_str(), ImGuiComboFlags_WidthFitPreview)) {
-				for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
-					bool isSelected = !curNewRefEntity.empty();
-					if (componentFactory.entityIsActive(i)) {
-						if (ImGui::Selectable(std::to_string(i).c_str(), isSelected)) {
-							curNewRefEntity = std::to_string(i);
-							curNewRefEntityID = i;
-						}
-					}
-
-				}
-				ImGui::EndCombo();
-			}
-			ImGui::SameLine();
-
-			if (ImGui::Button("Add Ref")) {
-				if (std::find(std::begin(referencedEntityList), std::end(referencedEntityList), curNewRefEntityID) == referencedEntityList.end()) {
-					std::vector<entityType> newRefEntity(referencedEntityList.end() - referencedEntityList.begin());
-					std::copy(std::begin(referencedEntityList), std::end(referencedEntityList), std::begin(newRefEntity));
-					newRefEntity.emplace_back(curNewRefEntityID);
-					scriptComponentType newComponent{ componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity).scriptName, std::move(newRefEntity) };
-					componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, std::move(newComponent));
-					curNewRefEntity = "";
-					curNewRefEntityID = NO_ENTITY;
-					currentContext.getEditorContext().reloadScript = true;
-				}
-			}
-		}
+		HUDSystem::scriptFn();
 
 
 		ImGui::Checkbox("Render Background", &currentContext.getEditorContext().hasBackground);
 		ImGui::Checkbox("Render Debug Drawing", &currentContext.getEditorContext().hasDebug);
-		ImGui::Checkbox("is Grid?", &checkBox);
-
-		if (checkBox && HUDSystem::selectedEntity != NO_ENTITY) {
-			boxCollider2DComponentType xBoxData;
-			xBoxData.isGrid = checkBox;
-			componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
-
-
-		}
-		else if (!checkBox && HUDSystem::selectedEntity != NO_ENTITY) {
-			boxCollider2DComponentType xBoxData;
-			xBoxData.isGrid = checkBox;
-			componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
-		}
+		HUDSystem::gridFn();
 		if (texCount >= assetsManager.getAssetCount<textureType>() - 1) texCount = 0;
 
 		// Create the ImGui Combo dropdown list
@@ -1263,6 +1399,246 @@ namespace png
 		////	old_h = h;
 		////}
 		return true;
+	}
+
+	void HUDSystem::rotationFn() {
+
+		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
+			if (HUDSystem::selectedEntity != NO_ENTITY) {
+				xformComponentType xformData;
+				xformData.rotation = rot[0];
+				xformData.scale.x = scale[0];
+				xformData.scale.y = scale[1];
+				componentFactory.setComponent<xformComponentType>(HUDSystem::selectedEntity, xformData);
+			}
+		}
+
+	}
+	void HUDSystem::positionFn() {
+		ImGui::SeparatorText("Position");
+
+		float inspectorWidth = ImGui::GetContentRegionAvail().x / 3.0f - 10; // Adjust width
+		ImGui::PushItemWidth(inspectorWidth);
+
+		// InputFloat fields for position
+		bool posChanged = false;
+		bool zChanged = false;
+		if (ImGui::InputFloat("##posX", &pos[0], 10.0f, 10.0f, "%.2f")) {
+			posChanged = true;
+		}
+		ImGui::SameLine();
+		if (ImGui::InputFloat("##posY", &pos[1], 10.0f, 10.0f, "%.2f")) {
+			posChanged = true;
+		}
+		ImGui::SameLine();
+		if (ImGui::InputFloat("##posZ", &zComp, 1.0f, 1.0f, "%1.f")) {
+			zChanged = true;
+		}
+
+		if (posChanged && HUDSystem::selectedEntity != NO_ENTITY) {
+			positionComponentType posData;
+			posData.pos.x = pos[0];
+			posData.pos.y = pos[1];
+			posData.layer = static_cast<std::size_t>(zComp);
+			componentFactory.setComponent<positionComponentType>(HUDSystem::selectedEntity, posData);
+		}
+
+		if (zChanged && HUDSystem::selectedEntity != NO_ENTITY) {
+			positionComponentType posData;
+			posData.pos.x = pos[0];
+			posData.pos.y = pos[1];
+			posData.layer = static_cast<std::size_t>(zComp);
+			componentFactory.setComponent<positionComponentType>(HUDSystem::selectedEntity, posData);
+		}
+
+	}
+	void HUDSystem::scaleFn() {
+		ImGui::SeparatorText("Scale");
+		bool scaleChanged = false;
+		if (ImGui::InputFloat("###ScaleX", &scale[0], 0.5f, 0.5f, "%.2f")) {
+			scaleChanged = true;
+		}
+		ImGui::SameLine();
+		if (ImGui::InputFloat("##ScaleY", &scale[1], 0.5f, 0.5f, "%.2f")) {
+			scaleChanged = true;
+		}
+
+		if (scaleChanged && HUDSystem::selectedEntity != NO_ENTITY) {
+			xformComponentType xformData;
+			xformData.scale.x = scale[0];
+			xformData.scale.y = scale[1];
+			xformData.rotation = rot[0];
+			componentFactory.setComponent<xformComponentType>(HUDSystem::selectedEntity, xformData);
+		}
+
+	}
+	void HUDSystem::cameraFn(Camera& camera) {
+		ImGui::SeparatorText("Set Camera Position");
+		if (recalculate) {
+			cachedCamInputWidth = ImGui::GetContentRegionAvail().x / 3.0f;
+		}
+
+		ImGui::PushItemWidth(cachedCamInputWidth - 10); // Slightly reduce to account for spacing
+		ImGui::InputFloat("##X", &camera.getPosition().x, 10.0f, 10.0f, "%.0f");
+		ImGui::SameLine();
+		ImGui::InputFloat("##Y", &camera.getPosition().y, 10.0f, 10.0f, "%.0f");
+		ImGui::SameLine();
+		ImGui::InputFloat("##Z", &camera.getOrthographicSize(), 10.0f, 10.0f, "%.0f");
+		ImGui::PopItemWidth(); // Reset width for subsequent widgets
+
+		camera.setOrthographicSize(std::clamp(camera.getOrthographicSize(), 10.f, 3000.f));
+
+	}
+	void HUDSystem::textureFn() {
+
+		// Load all texture assets for material
+		texMap = assetsManager.getAllAssets<textureType>();
+		if (texKeys.size() == 0) {
+			for (std::unordered_map<std::string, textureType>::iterator i = texMap.begin(); i != texMap.end(); ++i) {
+				texKeys.emplace_back(i->first);
+				//texCount = 0;
+			}
+		}
+
+		// Recalculate texItemIndex and selectedTex based on the current HUDSystem::selectedEntity
+		if (HUDSystem::selectedEntity != NO_ENTITY) {
+			if (componentFactory.hasComponent<textureComponentType>(HUDSystem::selectedEntity)) {
+				auto& texComponent = componentFactory.getComponentData<textureComponentType>(HUDSystem::selectedEntity);
+
+				// Find the index of the currently assigned texture in texMap
+				int index = 0;
+				bool found = false;
+				for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
+					if (it->first == texComponent.textureName) {
+						texItemIndex = index;   // Update the selected index
+						selectedTex = index;    // Update the selected texture index
+						found = true;
+						break;
+					}
+				}
+				if (!found) {
+					// Texture not found in texMap
+					texItemIndex = NO_ENTITY;
+					selectedTex = NO_ENTITY;
+				}
+			}
+			else {
+				// No texture assigned to this entity
+				texItemIndex = NO_ENTITY;
+				selectedTex = NO_ENTITY;
+			}
+		}
+		else {
+			// No entity selected
+			texItemIndex = NO_ENTITY;
+			selectedTex = NO_ENTITY;
+		}
+
+		// Prepare the texture name to display
+		std::string currentTextureName = "Select Texture";
+		if (texItemIndex >= 0 && static_cast<std::size_t>(texItemIndex) < texMap.size()) {
+			auto it = texMap.begin();
+			std::advance(it, texItemIndex);
+			currentTextureName = it->first;
+		}
+
+		// Display the combo box
+		if (ImGui::BeginCombo("Material", currentTextureName.c_str())) {
+			int index = 0;
+			for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
+				bool isSelected = (texItemIndex == index);
+				if (ImGui::Selectable(it->first.c_str(), isSelected)) {
+					texItemIndex = index;  // Update the selected item
+					selectedTex = index;   // Save the selected item
+
+					textureComponentType texComponentData{};
+					texComponentData.textureName = it->first;
+
+					if (HUDSystem::selectedEntity != NO_ENTITY) {
+						componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity, texComponentData);
+					}
+				}
+
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				}
+			}
+			ImGui::EndCombo();
+		}
+
+
+	}
+	void HUDSystem::gridFn() {
+		ImGui::Checkbox("is Grid?", &checkBox);
+
+		if (checkBox && HUDSystem::selectedEntity != NO_ENTITY) {
+			boxCollider2DComponentType xBoxData;
+			xBoxData.isGrid = checkBox;
+			componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
+
+
+		}
+		else if (!checkBox && HUDSystem::selectedEntity != NO_ENTITY) {
+			boxCollider2DComponentType xBoxData;
+			xBoxData.isGrid = checkBox;
+			componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
+		}
+	}
+	void HUDSystem::scriptFn() {
+
+		if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
+			const std::vector<entityType>& referencedEntityList = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity).referencedEntity;
+			if (ImGui::BeginCombo("Ref Entity", curRefEntity.empty() ? "Select Ref Entity" : curRefEntity.c_str(), ImGuiComboFlags_WidthFitPreview)) {
+				std::for_each(std::begin(referencedEntityList), std::end(referencedEntityList), [](const entityType& entity) {
+					bool isSelected = !curRefEntity.empty();
+					if (ImGui::Selectable(std::to_string(entity).c_str(), isSelected)) {
+						curRefEntity = std::to_string(entity);
+						curRefEntityID = entity;
+					}
+					});
+				ImGui::EndCombo();
+			}
+			ImGui::SameLine();
+
+			if (ImGui::Button("Remove Ref")) {
+				std::vector<entityType> newRefEntity(referencedEntityList.end() - referencedEntityList.begin());
+				std::vector<entityType>::const_iterator end = std::copy_if(referencedEntityList.begin(), referencedEntityList.end(), newRefEntity.begin(), [](const entityType& ID) {return ID != curRefEntityID; });
+				newRefEntity.resize(end - newRefEntity.begin());
+				scriptComponentType newComponent{ componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity).scriptName, std::move(newRefEntity) };
+				componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, std::move(newComponent));
+				curRefEntity = "";
+				curRefEntityID = NO_ENTITY;
+				currentContext.getEditorContext().reloadScript = true;
+			}
+
+			if (ImGui::BeginCombo("Existing Entity", curNewRefEntity.empty() ? "Select New Ref Entity" : curNewRefEntity.c_str(), ImGuiComboFlags_WidthFitPreview)) {
+				for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
+					bool isSelected = !curNewRefEntity.empty();
+					if (componentFactory.entityIsActive(i)) {
+						if (ImGui::Selectable(std::to_string(i).c_str(), isSelected)) {
+							curNewRefEntity = std::to_string(i);
+							curNewRefEntityID = i;
+						}
+					}
+
+				}
+				ImGui::EndCombo();
+			}
+			ImGui::SameLine();
+
+			if (ImGui::Button("Add Ref")) {
+				if (std::find(std::begin(referencedEntityList), std::end(referencedEntityList), curNewRefEntityID) == referencedEntityList.end()) {
+					std::vector<entityType> newRefEntity(referencedEntityList.end() - referencedEntityList.begin());
+					std::copy(std::begin(referencedEntityList), std::end(referencedEntityList), std::begin(newRefEntity));
+					newRefEntity.emplace_back(curNewRefEntityID);
+					scriptComponentType newComponent{ componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity).scriptName, std::move(newRefEntity) };
+					componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, std::move(newComponent));
+					curNewRefEntity = "";
+					curNewRefEntityID = NO_ENTITY;
+					currentContext.getEditorContext().reloadScript = true;
+				}
+			}
+		}
 	}
 //		static size_t initialAudioCount{};
 //

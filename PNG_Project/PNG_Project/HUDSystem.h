@@ -76,7 +76,74 @@ namespace png
 		//static Camera camera;
 		static entityType selectedEntity;
 
+		//Drawing ImGui Functions
+		void rotationFn();
+		void positionFn();
+		void scaleFn();
+		void cameraFn(Camera& camera);
+		void textureFn();
+		void gridFn();
+		void scriptFn();
+
+
+
 	private:
+		
+		//Map of Functions
+
+		static std::unordered_map < std::string, png::textureType, std::hash<std::string>, std::equal_to < std::string>, std::allocator<std::pair<std::string const, textureType>>> texMap;
+		//ALL STATIC DATA
+		static size_t initialAudioCount;
+		static std::string curRefEntity;
+		static entityType curRefEntityID;
+		static std::string curNewRefEntity;
+		static entityType curNewRefEntityID;
+
+		static float cachedCamInputWidth; // Cache for input width
+		static bool recalculate;       // Trigger recalculation
+		static float sfxVol;
+		static float masterSFXVol;
+		static float masterBGMVol;
+		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//static std::vector<std::size_t> prefabArr;
+		static int selectedPrefab;
+		static int prefabCount;
+
+		static int entityCount;
+		static int currItemIndex;
+		static int texItemIndex;
+		static std::string curScript;
+		static int audioBGMItemIndex;
+		static int audioSFXItemIndex;
+		/*End Assets Explorer Here*/
+		
+		static std::map<componentIDType, std::string> components;
+
+		static std::vector<std::string> texKeys;
+		static std::vector<std::string> audioKeys;
+		static std::vector<std::string> audioBGMKeys;
+		static int texCount;
+		static int audioSFXCount;
+		static int audioBGMCount;
+		static int selectedTex;
+		static int selectedSFXAudio;
+		static int selectedBGMAudio;
+		//static int selectedPrefab = NO_ENTITY;
+		static bool checkBox;
+		static std::vector<float> extremeSizes;
+		//ImGuiSliderFlags s = 3;
+		static float scale[2];
+		static float rot[1];
+		static float pos[2];
+		static float zComp;
+		static float color[4];
+
+		static size_t ssRowsVar;
+		static size_t ssColumnsVar;
+		static float animationSpeedVar;
+		static std::unordered_map<std::string, audioType> audioBGMMap;
+
+
 		//GLuint loadTexture(fileManagerType);
 		//static ImVec2 windowPos, windowSize;
 		sceneManagerType& sceneManager;
