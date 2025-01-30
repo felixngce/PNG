@@ -3,7 +3,11 @@
 /*!
 \file   HUDSystem.cpp
 \author Soo En Serene, s.enserene, 2301500
+		Yu XiaoTing, xiaoting.yu, 2301512
+		Tay Hui Shi Sherrayne Chloe, tay.h, 2301535
 \par    s.enserene@digipen.edu
+		xiaoting.yu@digipen.edu
+		tay.h@digipen.edu
 \date   Sept 21, 2024
 \brief  This file defines functions for HUD system.
 
@@ -421,33 +425,33 @@ namespace png
 			}
 
 			// Rename functionality
-			ImGui::SameLine();
-			if (renamingIndex == i) {
-				// Input text for renaming
-				ImGui::InputText("##Rename", renameBuffer, IM_ARRAYSIZE(renameBuffer));
-				ImGui::SameLine();
+			//ImGui::SameLine();
+			//if (renamingIndex == i) {
+			//	// Input text for renaming
+			//	ImGui::InputText("##Rename", renameBuffer, IM_ARRAYSIZE(renameBuffer));
+			//	ImGui::SameLine();
 
-				// Button to confirm renaming
-				if (ImGui::Button("Rename")) {
-					objectNames[i] = std::string(renameBuffer); // Update the object's name
-					renamingIndex = -1;                        // Exit rename mode
-				}
+			//	// Button to confirm renaming
+			//	if (ImGui::Button("Rename")) {
+			//		objectNames[i] = std::string(renameBuffer); // Update the object's name
+			//		renamingIndex = -1;                        // Exit rename mode
+			//	}
 
-				ImGui::SameLine();
+			//	ImGui::SameLine();
 
-				// Cancel button
-				if (ImGui::Button("Cancel")) {
-					renamingIndex = -1; // Exit rename mode
-				}
-			}
-			else {
-				// Button to start renaming
-				if (ImGui::Button("Edit")) {
-					renamingIndex = i; // Enter rename mode for this item
-					strncpy_s(renameBuffer, objectNames[i].c_str(), sizeof(renameBuffer)); // Copy current name into buffer
-					renameBuffer[sizeof(renameBuffer) - 1] = '\0'; // Ensure null termination
-				}
-			}
+			//	// Cancel button
+			//	if (ImGui::Button("Cancel")) {
+			//		renamingIndex = -1; // Exit rename mode
+			//	}
+			//}
+			//else {
+			//	// Button to start renaming
+			//	if (ImGui::Button("Edit")) {
+			//		renamingIndex = i; // Enter rename mode for this item
+			//		strncpy_s(renameBuffer, objectNames[i].c_str(), sizeof(renameBuffer)); // Copy current name into buffer
+			//		renameBuffer[sizeof(renameBuffer) - 1] = '\0'; // Ensure null termination
+			//	}
+			//}
 
 			ImGui::PopID();
 
