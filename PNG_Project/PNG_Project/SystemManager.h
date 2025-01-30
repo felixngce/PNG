@@ -136,15 +136,6 @@ namespace png {
 		transformationSystemType transformationSystem;
 
 		/**************************************************************************/
-		/*
-			\brief
-			The logic system responsible for executing game logic,
-			such as behaviors, AI, and event handling.
-		 */
-		 /**************************************************************************/
-		logicSystemType logicSystem;
-
-		/**************************************************************************/
 		/*!
 			\brief
 			The audio system responsible for managing and updating audio playback
@@ -152,6 +143,15 @@ namespace png {
 		 */
 		 /**************************************************************************/
 		audioSystemType audioSystem;
+
+		/**************************************************************************/
+		/*
+			\brief
+			The logic system responsible for executing game logic,
+			such as behaviors, AI, and event handling.
+		 */
+		 /**************************************************************************/
+		logicSystemType logicSystem;
 		animationSystemType animationSystem;
 	};
 }

@@ -58,6 +58,8 @@ namespace png {
 		static void SetupRenderData();
 		static GLuint DrawText(const std::string& word, int fontSize, const glm::vec4 color);
 		static void RenderTextAsQuad(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color);
+		static void ClearCache();
+		static bool ReloadFont(const std::string& fontPath, int fontSize, int textureSize);
 
 		static std::vector<FT_Face> faceList;
 		static FT_Library ft;
@@ -65,7 +67,16 @@ namespace png {
 		static GLuint VAO, VBO;
 
 	private:
+		// Cache for pre-rendered glyphs
+		static std::unordered_map<char, Character> glyphCache;
 
+		// OpenGL texture ID for the glyph atlas
+		static unsigned int textureAtlasID;
+
+		// Font-specific metrics
+		static int lineHeight;
+		static int ascent;
+		static int descent;
 
 	};
 

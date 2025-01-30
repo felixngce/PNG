@@ -160,6 +160,10 @@ namespace png {
             std::cerr << "Error: Failed to play audio '" << audioName << "'. " << ex.what() << std::endl;
         }
     }
+
+    void audioSystemType::stopBGM(){
+        sgpImplementation->stopBGM();
+    }
     
     bool isSoundPlaying = false;
     bool isSubSoundPlaying = false;
