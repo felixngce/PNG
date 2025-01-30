@@ -153,44 +153,33 @@ namespace png
         #region Visual Aids
         public void highlightPlaceableGrids(tile tile)
         {
-            //entityType[] lGrids = lBoard.GetRefGrids();
-            //entityType[] rGrids = rBoard.GetRefGrids();
-
-            
-
             for (int i = 0; i < leftGrids.Length; i++)
             {
-                //lGrids[i].toggleHighlight(tile.getIsPlaceable(lGrids[i]));
+                leftGrids[i].toggleHighlight(tile.getIsPlaceable(leftGrids[i]));
             }
 
             for (int j = 0; j < rightGrids.Length; j++)
             {
-                //rGrids[j].toggleHighlight(tile.getIsPlaceable(rGrids[j]));
+                rightGrids[j].toggleHighlight(tile.getIsPlaceable(rightGrids[j]));
             }
         }
 
         public void unhighlightAllGrids()
         {
-            //entityType[] lGrids = lBoard.GetRefGrids();
-            //entityType[] rGrids = rBoard.GetRefGrids();
-
             for (int i = 0; i < leftGrids.Length; i++)
             {
-                //lGrids[i].toggleHighlight(false);
+                leftGrids[i].toggleHighlight(false);
             }
 
             for (int j = 0; j < rightGrids.Length; j++)
             {
-                //rGrids[j].toggleHighlight(false);
+                rightGrids[j].toggleHighlight(false);
             }
         }
         #endregion
 
         public void checkBoardSymmetry()
         {
-            //boardGrid[] lGrids = lBoard.GetBoardGrids();
-            //boardGrid[] rGrids = rBoard.GetBoardGrids();
-
             for (int i = 0; i < leftGrids.Count(); i++)
             {
                 if (leftGrids[i].getGridType() != rightGrids[i].getGridType())

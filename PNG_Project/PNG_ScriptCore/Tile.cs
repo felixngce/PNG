@@ -41,7 +41,7 @@ namespace png
                 else if (inputType.isMouseReleased(0))
                 {
                     // Hide placeable grid hints
-                    //boardController.instance.unhighlightAllGrids();
+                    BoardController.instance.unhighlightAllGrids();
 
                     //Console.WriteLine("Released");
                     getGrids();
