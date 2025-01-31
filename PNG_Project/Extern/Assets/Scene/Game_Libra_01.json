@@ -72,11 +72,11 @@
                 "Columns": 1,
                 "animationSpeed": 5.0
             },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 352.0,
-                "Height": 483.0
-            }
+          "Box Collider Component": {
+            "isGrid": false,
+            "Width": 352.0,
+            "Height": 483.0
+          }
         },
         {
             "entity": {

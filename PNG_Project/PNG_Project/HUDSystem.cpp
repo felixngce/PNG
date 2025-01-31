@@ -148,9 +148,18 @@ namespace png
 		static size_t ssRowsVar = 0;
 		static size_t ssColumnsVar = 0;
 		static float animationSpeedVar{};
+
+		// Temporary buffer for renaming object
+		static char renameBuffer[128] = ""; // buffer for renaming
+		static int draggingIndex = -1;		// variable for drag and drop reordering
+		static int renamingIndex = -1;		// to track the object being renamed
+		static int newEntityID = 0;         // ID counter for new objects
+
 		assetsManager.getFMODSystem();
+
 		static std::unordered_map<std::string, audioType> audioBGMMap{};
-		//static std::unordered_map<std::string> objectNameMap{};
+		static std::vector<std::string> objectNames;
+		static std::unordered_map<entityType, std::string> objectNameMap{};
 
 		auto audioMap = assetsManager.getAllAssets<audioType>();
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
@@ -228,7 +237,7 @@ namespace png
 
 
 		if (InputHandler::faded == true) {
-			sceneManager.changeScene("Game_Libra_01");
+			sceneManager.changeScene("Game_Libra_02");
 			InputHandler::faded = false;
 		}
 		/*------------------------------------------- end of scene manager code ------------------------------------*/
@@ -333,6 +342,27 @@ namespace png
 			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
 			HUDSystem::selectedEntity = NO_ENTITY;
 		}
+
+
+		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < componentFactory.getMaxEntity(); ++i) {
+			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
+			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.entityIsActive(i)) {
+				//(componentFactory.isEntity(i))
+				entityCount++;
+				entitiesArr.emplace_back(i);
+
+
+
+			}
+
+
+			if (entityCount == componentFactory.getEntityCount()) {
+				break;
+			}
+		}
+		for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i) {
+			prefabArr.emplace_back(i);
+		}
 		/////////////////////////////////////////////////////////////////////////////////////
 
 		/////// object hierachy and layering /////////
@@ -340,20 +370,20 @@ namespace png
 															// default is 8.0f, 4.0f
 
 		ImGui::SeparatorText("Object Layer");
-
-		// Temporary buffer for renaming
-		static char renameBuffer[128] = ""; // buffer for renaming
-		static int draggingIndex = -1;		// variable for drag and drop reordering
-
-		static int renamingIndex = -1; // to track the object being renamed
-
-		static int newEntityID = 0;         // ID counter for new objects
-		static std::vector<std::string> objectNames;
 		
 		// Ensure objectNames matches entitiesArr size
 		// so we can add object
-		while (objectNames.size() < entitiesArr.size()) {
-			objectNames.push_back("GameObject" + std::to_string(entitiesArr[objectNames.size()]));
+		
+ 		for (int l = 0; objectNames.size() < entitiesArr.size() ; l++) {
+			if (componentFactory.entityIsActive(l)) {
+				if (componentFactory.hasComponent<nameComponentType>(l)) {
+					std::string h = componentFactory.getComponentData<nameComponentType>(l).name;
+					objectNames.push_back(h);
+				}
+				else {
+					objectNames.push_back("Unknown" + std::to_string(l));
+				}
+			}
 		}
 		
 
@@ -377,6 +407,10 @@ namespace png
 		if (objectNames.empty()) {
 			for (int i = 0; i < entitiesArr.size(); i++) {
 				objectNames.push_back(objectsName + std::to_string(entitiesArr[i]));
+				std::string name = objectNames[i];
+				nameComponentType nameComponent;
+				nameComponent.name = name;
+				componentFactory.setComponent<nameComponentType>(i, nameComponent);
 			}
 		}
 		
@@ -407,7 +441,7 @@ namespace png
 					int sourceIndex = *(const int*)payload->Data;
 
 					// Swap the objects in the array
-					std::swap(entitiesArr[sourceIndex], entitiesArr[i]);
+					//std::swap(entitiesArr[sourceIndex], entitiesArr[i]);
 					std::swap(objectNames[sourceIndex], objectNames[i]);
 
 					// Update selection index if necessary
@@ -415,9 +449,9 @@ namespace png
 					if (selectedEntity == entitiesArr[sourceIndex]) {
 						selectedEntity = entitiesArr[i]; // Update to the new position of the swapped entity
 					}
-					else if (selectedEntity == entitiesArr[i]) {
+					/*else if (selectedEntity == entitiesArr[i]) {
 						selectedEntity = entitiesArr[sourceIndex];
-					}
+					}*/
 
 					draggingIndex = -1; // Reset dragging state
 				}
@@ -459,17 +493,18 @@ namespace png
 		}
 		// rename!!
 		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-			//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager
-			///hii im here 
+			//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
 			// if selected Entity != NO_ENTITY. dnt rename
 			// size of object name > selected entity
 			if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
 				objectNames[selectedEntity] = renameBuffer;
+				std::string name = renameBuffer;
+				nameComponentType nameComponent;
+				nameComponent.name = name;
+
+				componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
 			}
 		}
-
-
-
 
 
 		ImGui::PopStyleVar(); // Restore original spacing
@@ -509,27 +544,6 @@ namespace png
 		//static std::vector<std::size_t> entitiesArr;
 		//System gets each entity's data based on matching signature
 
-		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < componentFactory.getMaxEntity(); ++i) {
-			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
-			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.entityIsActive(i)) {
-				//(componentFactory.isEntity(i))
-				entityCount++;
-				entitiesArr.emplace_back(i);
-
-
-
-
-
-			}
-
-
-			if (entityCount == componentFactory.getEntityCount()) {
-				break;
-			}
-		}
-		for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i) {
-			prefabArr.emplace_back(i);
-		}
 
 		/*Start Assets Explorer Here*/
 		//static gui::contentBrowserPanel s;
@@ -599,6 +613,7 @@ namespace png
 						}
 						HUDSystem::selectedEntity = NO_ENTITY;
 						entitiesArr.clear();
+						objectNames.clear();
 						//renderingSystemType::drawFadeInOut();
 						//RenderBatch::DrawQuad({ 0, 0 }, { GLHelper::width, GLHelper::height }, { 255, 0, 0, 255 }, 0, 0, 0, GLHelper::width, 0, GLHelper::width, GLHelper::height, 0, GLHelper::height);
 
@@ -1268,7 +1283,7 @@ namespace png
 		ImGui::Checkbox("Render Background", &currentContext.getEditorContext().hasBackground);
 		ImGui::Checkbox("Render Debug Drawing", &currentContext.getEditorContext().hasDebug);
 		ImGui::Checkbox("is Grid?", &checkBox);
-
+		//componentFactory.Component<nameComponentType>(selectedEntity, "Name");
 		if (checkBox && HUDSystem::selectedEntity != NO_ENTITY) {
 			boxCollider2DComponentType xBoxData;
 			xBoxData.isGrid = checkBox;
@@ -2136,7 +2151,7 @@ namespace png
 //				xformData.rotation = rot[0];
 //				xformData.scale.x = scale[0];
 //				xformData.scale.y = scale[1];
-//				componentFactory.setComponent<xformComponentType>(selectedEntity, xformData);
+
 //			}
 //		}
 //

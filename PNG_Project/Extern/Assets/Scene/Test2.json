@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 0
             },
             "Color Component": {
@@ -35,49 +35,15 @@
                 "isGrid": false,
                 "Width": 1920.0,
                 "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "GameObject01"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 1
-            },
-            "Color Component": {
-                "r": 0.12058847397565842,
-                "g": 0.48236560821533203,
-                "b": 0.2188948094844818,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 1
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Menu_Frame"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 1888.0,
-                "Height": 1049.0
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000111101110",
-                "id": 2
             },
             "Color Component": {
                 "r": 0.22329427301883698,
@@ -109,12 +75,15 @@
                 "isGrid": false,
                 "Width": 560.0,
                 "Height": 201.59999084472656
+            },
+            "Name Component": {
+                "Entity Name": "GameObject3"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
-                "id": 3
+                "signature": "00000000000000000000011111101110",
+                "id": 2
             },
             "Color Component": {
                 "r": 0.8843867182731628,
@@ -150,12 +119,15 @@
             "Script Component": {
                 "Script Name": "png.SceneController",
                 "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "TESTINGGG"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
-                "id": 4
+                "signature": "00000000000000000000010111101110",
+                "id": 3
             },
             "Color Component": {
                 "r": 0.33173173666000366,
@@ -187,6 +159,237 @@
                 "isGrid": false,
                 "Width": 400.0,
                 "Height": 121.0
+            },
+            "Name Component": {
+                "Entity Name": "GameObject2"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 4
+            },
+            "Color Component": {
+                "r": 0.44307246804237366,
+                "g": 0.04618767648935318,
+                "b": 0.4145790636539459,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -797.9260864257813,
+                "y": -111.05899047851563,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 5
+            },
+            "Color Component": {
+                "r": 0.2467288374900818,
+                "g": 0.6742784976959229,
+                "b": 0.9019396305084229,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -722.8513793945313,
+                "y": 142.50860595703125,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            },
+            "Name Component": {
+                "Entity Name": "shjfhskd"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 6
+            },
+            "Color Component": {
+                "r": 0.4710295796394348,
+                "g": 0.1225765123963356,
+                "b": 0.2851307690143585,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 314.277587890625,
+                "y": -366.06585693359375,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            },
+            "Name Component": {
+                "Entity Name": "Hello"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 7
+            },
+            "Color Component": {
+                "r": 0.8410688638687134,
+                "g": 0.05419961363077164,
+                "b": 0.9253087639808655,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -166.737548828125,
+                "y": -268.027099609375,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 8
+            },
+            "Color Component": {
+                "r": 0.8313271403312683,
+                "g": 0.11749954521656036,
+                "b": 0.09070879220962524,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -689.5143432617188,
+                "y": -85.77835083007813,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 9
+            },
+            "Color Component": {
+                "r": 0.3913995027542114,
+                "g": 0.6411253809928894,
+                "b": 0.9898908138275146,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -715.0985717773438,
+                "y": -322.45599365234375,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
             }
         }
     ]
