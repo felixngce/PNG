@@ -220,6 +220,28 @@ namespace png {
 		audio.type = type;
 		return;
 	}
+
+	void assetsManagerType::deleteAllTextureAssets() {
+		try {
+		
+			const assetsIDType& assetsID = getID<textureType>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<textureType>* typedAsset = dynamic_cast<assetsType<textureType>*>(asset.get());
+
+			if (typedAsset == nullptr) {
+				throw std::runtime_error("Failed dynamic_cast for assets type");
+			}
+
+	
+			auto& editableAssets = getAllEditableAssets<textureType>();
+			editableAssets.clear();
+
+			std::cout << "All assets successfully deleted." << std::endl;
+		}
+		catch (const std::exception& e) {
+			std::cerr << "Error deleting all assets: " << e.what() << std::endl;
+		}
+	}
 	void assetsManagerType::deleteAllAudioAssets() {
 		try {
 			// Find the asset type for audio
@@ -264,6 +286,41 @@ namespace png {
 		for (const fs::path& file : sfxFiles) {
 			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::SFX);
 		}
+	}
+
+	template<>
+	void assetsManagerType::loadAllAssets<textureType>() {
+		// Load audio from file
+		//assetsIDType assetsID = getID<audioType>();
+		//std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+		//assetsType<audioType>* typedAsset = dynamic_cast<assetsType<audioType>*>(asset.get());
+
+		//typedAsset
+
+		std::vector<fs::path> textureFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Sprites", ".png");
+		for (const fs::path& file : textureFiles) {
+			this->addAsset<textureType>(file.stem().string(), file.string());
+
+		}
+
+		std::vector<fs::path> textureFiles2 = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Sprites", ".jpg");
+		for (const fs::path& file : textureFiles2) {
+			this->addAsset<textureType>(file.stem().string(), file.string());
+
+		}
+
+		std::vector<fs::path> textureFiles3 = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Sprites", ".jpeg");
+		for (const fs::path& file : textureFiles3) {
+			this->addAsset<textureType>(file.stem().string(), file.string());
+
+		}
+		std::vector<fs::path> textureFiles4 = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Sprites", ".ico");
+		for (const fs::path& file : textureFiles4) {
+			this->addAsset<textureType>(file.stem().string(), file.string());
+
+		}
+
+
 	}
 
 	template<typename T>

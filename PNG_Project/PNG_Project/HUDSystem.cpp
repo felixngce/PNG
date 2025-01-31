@@ -24,6 +24,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "GuiFile.h"
 #include "HUDSystem.h"
 #include "ScriptEngine.h"
+#include "DragAndDrop.h"
 
 namespace png
 {
@@ -37,12 +38,33 @@ namespace png
 	//std::string VectorTests;
 	static std::vector<std::size_t> entitiesArr{};
 	static std::vector<prefabIDType> prefabArr{};
+
 	char globalText[256];
+	float globalTextSizeX = 0.05f;
+	float globalTextSizeY = 0.1f;
+	float globalRed = 0.0f;
+	float globalGreen = 1.0f;
+	float globalBlue = 0.0f;
+	float globalAlpha = 0.5f;
+	static int item_current = 2;
+
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
 	static bool recalculate = true;       // Trigger recalculation
 
+	static bool deletionTrigger = false;
+	static std::string itemToDelete;
+	static bool popupOpened = false; // Track whether the popup was already opened
+
+
+
+	int fontSize = 48;
+	const char* fontPaths[] = {
+		"../Extern/Assets/Font/BrawlerRegular.ttf",
+		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
+		 "../Extern/Assets/Font/Libra.ttf"
+	};
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -109,6 +131,7 @@ namespace png
 	}
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
 		static size_t initialAudioCount{};
+		static size_t initialTextureCount{};
 
 		static float sfxVol = 0.5;
 		static float masterSFXVol = 0.5;
@@ -145,6 +168,9 @@ namespace png
 		static float zComp{};
 		static float color[4] = { 0, 0, 0, 0 };
 
+
+
+
 		static size_t ssRowsVar = 0;
 		static size_t ssColumnsVar = 0;
 		static float animationSpeedVar{};
@@ -158,11 +184,14 @@ namespace png
 		assetsManager.getFMODSystem();
 
 		static std::unordered_map<std::string, audioType> audioBGMMap{};
+		static std::unordered_map<std::string, textureType> textureMap{};
 		static std::vector<std::string> objectNames;
 		static std::unordered_map<entityType, std::string> objectNameMap{};
 
 		auto audioMap = assetsManager.getAllAssets<audioType>();
+		auto textMap = assetsManager.getAllAssets<textureType>();
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
+		initialTextureCount = countFilesInPath("../Extern/Assets/Sprites");
 
 		if (initialAudioCount != assetsManager.getAssetCount<audioType>()) {
 			assetsManager.deleteAllAudioAssets();
@@ -187,12 +216,35 @@ namespace png
 			selectedSFXAudio = NO_ENTITY;
 			selectedBGMAudio = NO_ENTITY;
 		}
+		//!! NEED TO CHANGE THE ASSET COUNTER TO READ .ico extension
+		if (initialTextureCount != assetsManager.getAssetCount<textureType>() + 1) {
+			assetsManager.deleteAllTextureAssets();
+			assetsManager.loadAllAssets<textureType>();
+			// Recalculate the texture count after reloading
+			initialTextureCount = assetsManager.getAssetCount<textureType>();
 
+			// UPDATE
+			texCount = 0;
+			texKeys.clear();
+			textureMap.clear();
+			textMap = assetsManager.getAllAssets<textureType>();
+
+			std::cout << "text map: " << textMap.size() << '\n';
+			for (std::unordered_map<std::string, textureType>::iterator i = textMap.begin(); i != textMap.end() && (texCount) < assetsManager.getAssetCount<textureType>(); ++i) {
+				textureMap.insert({ i->first, i->second });
+				texKeys.emplace_back(i->first);
+				texCount++;
+				std::cout << "text count: " << texCount << '\n';
+				//add texture map
+			}
+			selectedTex = NO_ENTITY;
+		}
+		
 		glfwMakeContextCurrent(window);
 		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);*/
 		static bool hasBeenPaused = false;
-
+		/*
 		//ALT TAB
 		if (!inputLogicSystemType::isFocused(window)) {
 			glfwIconifyWindow(window);
@@ -216,6 +268,7 @@ namespace png
 				hasBeenPaused = false;
 			}
 		}
+		*/
 
 		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
@@ -236,11 +289,11 @@ namespace png
 		}
 
 
-		if (InputHandler::faded == true) {
+		/*if (InputHandler::faded == true) {
 			sceneManager.changeScene("Game_Libra_01");
 			objectNames.clear();
 			InputHandler::faded = false;
-		}
+		}*/
 		/*------------------------------------------- end of scene manager code ------------------------------------*/
 
 		gui::load();
@@ -516,6 +569,7 @@ namespace png
 
 		////////////////////////////////////////////////////////////////////
 		gui::end();
+		////////////////////////////////////////////////////////////////////////////////////
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
 		if (!s1.getCurrSceneName().empty()) {
@@ -523,8 +577,44 @@ namespace png
 		}
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
 		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
-		/*static bool add = false;
-		add = ImGui::Button("Add Text");*/
+		if (ImGui::Button("Size +")) {
+			globalTextSizeX = globalTextSizeX + 0.005;
+			globalTextSizeY = globalTextSizeY + 0.01;
+		}
+		if (ImGui::Button("Size -")) {
+			globalTextSizeX = globalTextSizeX - 0.005;
+			globalTextSizeY = globalTextSizeY - 0.01;
+		}
+		static bool check = true;
+		ImGui::InputFloat("X-Axis Scaling", &globalTextSizeX, 0.005f, 1.0f, "% .3f");
+		ImGui::InputFloat("Y-Axis Scaling", &globalTextSizeY, 0.01f, 1.0f, "% .3f");
+		if (ImGui::Checkbox("Scale Together", &check)) {
+			// IDK PLEASE THINK OF A SOLUTION ASAP ON HOW TO MAKE  X N Y SYNC
+		}
+
+		if (ImGui::Button("BOLD")) {
+			globalAlpha = 1.0f;
+		}
+		if (ImGui::Button("UNBOLD")) {
+			globalAlpha = 0.5f;
+		}
+
+		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
+			if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+				std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
+			}
+		}
+
+
+		static float col2[4] = { globalRed, globalGreen, globalBlue, globalAlpha };
+		ImGui::ColorEdit4("color 2", col2);
+
+		ImGui::InputFloat("Red", &globalRed, 0.0f, 255.0f, "% 0.3f");
+		ImGui::InputFloat("Green", &globalGreen, 0.0f, 255.f, "% 0.3f");
+		ImGui::InputFloat("Blue", &globalBlue, 0.0f, 255.0f, "% 0.3f");
+
+
+
 		gui::end();
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
@@ -560,6 +650,21 @@ namespace png
 		//ImGui::Begin("Assets Explorer", 0);
 		static std::filesystem::path assetsPath = "../Extern/Assets";
 		static std::filesystem::path mCurrentDirectory = "../Extern/Assets";
+
+
+		// Process dropped files
+		if (!png::DragAndDrop::getDroppedFiles().empty()) {
+			std::cout << "Processing dropped files...\n";
+			png::DragAndDrop::processDroppedFiles(assetsPath.string());
+			/*
+			// Refresh entities array if needed
+			for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
+				if (componentFactory.entityIsActive(i)) {
+					entitiesArr.emplace_back(i);
+				}
+			}*/
+			std::cout << "Assets refreshed.\n";
+		}
 		if (mCurrentDirectory != std::filesystem::path(assetsPath)) {
 			if (ImGui::Button("<-")) {
 				mCurrentDirectory = mCurrentDirectory.parent_path();
@@ -634,7 +739,62 @@ namespace png
 
 					}
 				}
+				// Add a right-click context menu for files
+				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
+	
+
+					// Set up the delete action
+					if (ImGui::MenuItem("Delete File")) {
+						deletionTrigger = true;              // Trigger the confirmation
+						itemToDelete = path.string();         // Save the file path
+						ImGui::CloseCurrentPopup();           // Close the context menu
+					}
+					ImGui::EndPopup();
+				}
+
+				// Open the confirmation popup if triggered
+				if (deletionTrigger && !popupOpened) {
+					ImGui::OpenPopup("Confirm Deletion");
+					popupOpened = true;
+				}
+
+				
+				
 			}
+		}
+		// Confirm Deletion Popup
+		if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+			// Render the message only once per popup session
+			std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
+			ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
+
+			// "Yes" button deletes the file
+			if (ImGui::Button("Yes")) {
+				try {
+					std::filesystem::remove(itemToDelete);
+					std::cout << "Deleted file: " << fileName << std::endl;
+				}
+				catch (const std::filesystem::filesystem_error& e) {
+					std::cerr << "Error deleting file: " << e.what() << std::endl;
+				}
+				// Reset state after deletion
+				deletionTrigger = false;
+				popupOpened = false;
+
+				ImGui::CloseCurrentPopup();
+			}
+
+			ImGui::SameLine();
+
+			// "No" button cancels the operation
+			if (ImGui::Button("No")) {
+				// Reset state after cancellation
+				deletionTrigger = false;
+				popupOpened = false;
+
+				ImGui::CloseCurrentPopup();
+			}
+			ImGui::EndPopup();
 		}
 		ImGui::End();
 		/*End Assets Explorer Here*/

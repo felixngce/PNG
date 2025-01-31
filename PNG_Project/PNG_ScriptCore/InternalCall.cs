@@ -33,11 +33,11 @@ namespace png
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void velocityComponentSetData(ulong entityID, ref velocityType velocity);
 
-        [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void audioComponentGetData(ulong entityID, out audioType audio);
+        //[MethodImplAttribute(MethodImplOptions.InternalCall)]
+        //internal extern static void audioComponentGetData(ulong entityID, out audioType audio);
 
-        [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void audioComponentSetData(ulong entityID, ref audioType audio);
+        //[MethodImplAttribute(MethodImplOptions.InternalCall)]
+        //internal extern static void audioComponentSetData(ulong entityID, ref audioType audio);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void textureComponentGetData(ulong entityID, out textureType texture);
 
@@ -79,7 +79,27 @@ namespace png
 
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void fromMenuToLevel();
+        internal extern static string getCurrentScene();
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void loadScene(string scene, double transitionTime);
+
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void playBGM(string audioName); 
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void stopBGM();
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void playSFX(string audioName);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void stopSFX(string audioName);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void setBGMVol(double volume);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static double getBGMVol();
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void setSFXVol(double volume);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static double getSFXVol();
 
     }
 }

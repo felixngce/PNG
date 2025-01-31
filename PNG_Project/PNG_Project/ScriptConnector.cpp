@@ -29,10 +29,11 @@ prior written consent of DigiPen Institute of Technology is prohibited
 									entityHasMonoComponent[managedType] = [](entityType entityID) {return scriptConnectorType::getInstance().hasComponent<componentName>(entityID);}\
 
 namespace png {
-	void png::scriptConnectorType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf) {
+	void png::scriptConnectorType::init(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf, audioSystemType& audioSystemRf) {
 		componentFactory = &factoryRf;
 		assetsManager = &assetsManagerRf;
 		sceneManager = &sceneManagerRf;
+		audioSystem = &audioSystemRf;
 		addFunction();
 		addComponents();
 	}
@@ -55,6 +56,46 @@ namespace png {
 		return componentFactory->loadPrefab(prefabName);
 	}
 
+	std::string scriptConnectorType::getCurrentScene() {
+		return sceneManager->getCurrentScene();
+	}
+
+	void scriptConnectorType::transitionScene(std::string scene, double transitionTime) {
+		sceneManager->transitionScene(scene, transitionTime);
+	}
+
+	void scriptConnectorType::playBGM(std::string audioName){
+		audioSystem->changeBGM(audioName);
+	}
+
+	void scriptConnectorType::stopBGM(){
+		audioSystem->pauseAllChannels();
+	}
+
+	void scriptConnectorType::playSFX(std::string audioName){
+		audioSystem->playAudio(audioName);
+	}
+
+	void scriptConnectorType::stopSFX(std::string audioName){
+
+	}
+
+	void scriptConnectorType::setBGMVol(double volume){
+		audioSystem->adjustBGM(static_cast<float>(volume));
+	}
+
+	double scriptConnectorType::getBGMVol(){
+		return static_cast<double>(audioSystem->getBGM());
+	}
+
+	void scriptConnectorType::setSFXVol(double volume){
+		audioSystem->adjustSFX(static_cast<float>(volume));
+	}
+
+	double scriptConnectorType::getSFXVol(){
+		return static_cast<double>(audioSystem->getSFX());
+	}
+
 	void scriptConnectorType::addFunction() {
 		ADD_INTERNAL_CALL(positionComponentGetData);
 		ADD_INTERNAL_CALL(positionComponenSetData);
@@ -64,9 +105,6 @@ namespace png {
 
 		ADD_INTERNAL_CALL(colorComponentGetData);
 		ADD_INTERNAL_CALL(colorComponentSetData);
-
-		ADD_INTERNAL_CALL(audioComponentGetData);
-		ADD_INTERNAL_CALL(audioComponentSetData);
 
 		ADD_INTERNAL_CALL(textureComponentGetData);
 		ADD_INTERNAL_CALL(textureComponentSetData);
@@ -86,7 +124,17 @@ namespace png {
 
 		ADD_INTERNAL_CALL(getTextureSize);
 
-		ADD_INTERNAL_CALL(fromMenuToLevel);
+		ADD_INTERNAL_CALL(getCurrentScene);
+		ADD_INTERNAL_CALL(loadScene);
+
+		ADD_INTERNAL_CALL(playBGM);
+		ADD_INTERNAL_CALL(stopBGM);
+		ADD_INTERNAL_CALL(playSFX);
+		ADD_INTERNAL_CALL(stopSFX);
+		ADD_INTERNAL_CALL(setBGMVol);
+		ADD_INTERNAL_CALL(getBGMVol);
+		ADD_INTERNAL_CALL(setSFXVol);
+		ADD_INTERNAL_CALL(getSFXVol);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -96,7 +144,6 @@ namespace png {
 		ADD_COMPONENT(positionComponentType);
 		ADD_COMPONENT(xformComponentType);
 		ADD_COMPONENT(colorComponentType);
-		ADD_COMPONENT(audioComponentType);
 		ADD_COMPONENT(textureComponentType);
 		managedType;
 	}
@@ -111,9 +158,6 @@ namespace png {
 			}
 			entityType getReferencedEntity(entityType entityID, int index) {
 				const std::vector<entityType>& array = scriptConnectorType::getInstance().getData<scriptComponentType>(entityID).referencedEntity;
-				for (auto& id : array) {
-					std::cout << "ID: " << id << "\n";
-				}
 				return array[index];
 			}
 			std::size_t getReferencedEntitySize(entityType entityID) {
@@ -251,30 +295,39 @@ namespace png {
 				scriptConnectorType::getInstance().setData<textureComponentType>(entityID, std::move(newTexture));
 			}
 
-			std::chrono::steady_clock::time_point lastTransitionTime;
-
 			//Scene
-			void fromMenuToLevel() {
-				float transitionCd = 2.f;
-				auto currentTime = std::chrono::steady_clock::now();
-				std::chrono::duration<float> elapsed = currentTime - lastTransitionTime;
+			MonoString* getCurrentScene() {
+				return mono_string_new(scriptEngineType::getInstance().getAppDomain(), scriptConnectorType::getInstance().getCurrentScene().c_str());
+			}
+			void loadScene(MonoString* scene, double transitionTime) {
+				std::string sceneName{ mono_string_to_utf8(scene) };
+				scriptConnectorType::getInstance().transitionScene(sceneName, transitionTime);
+			}
 
-				if (elapsed.count() < transitionCd) {
-					// If not enough time has passed, do nothing
-					return;
-				}
-
-				// Allow the transition if cooldown has passed
-				if (InputHandler::fade && InputHandler::playTransitionAudio) {
-					return; // Transition has already been triggered
-				}
-
-				InputHandler::fade = true;
-				InputHandler::playTransitionAudio = true;
-
-				lastTransitionTime = currentTime;
-
-				//scriptConnectorType::getInstance().changeScene("Game_Libra_01");
+			//Audio
+			void playBGM(MonoString* audioName) {
+				scriptConnectorType::getInstance().playBGM(std::string{ mono_string_to_utf8(audioName) });
+			}
+			void stopBGM(){
+				scriptConnectorType::getInstance().stopBGM();
+			}
+			void playSFX(MonoString* audioName){
+				scriptConnectorType::getInstance().playSFX(std::string{ mono_string_to_utf8(audioName) });
+			}
+			void stopSFX(MonoString* audioName){
+				scriptConnectorType::getInstance().playSFX(std::string{ mono_string_to_utf8(audioName) });
+			}
+			void setBGMVol(double volume){
+				scriptConnectorType::getInstance().setBGMVol(volume);
+			}
+			double getBGMVol(){
+				return scriptConnectorType::getInstance().getBGMVol();
+			}
+			void setSFXVol(double volume){
+				scriptConnectorType::getInstance().setSFXVol(volume);
+			}
+			double getSFXVol(){
+				return scriptConnectorType::getInstance().getSFXVol();
 			}
 		}
 	}

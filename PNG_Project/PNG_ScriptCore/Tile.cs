@@ -63,10 +63,8 @@ namespace png
             //textureType newTex = tileTex.texture; //Get the type within the component -> to use the get/set function
             //newTex.textureName = "Tile_White_Star"; //make changes
             //tileTex.texture = newTex;//pass it back
-
-            internalCall.removeEntity(entityID);
+            factoryType.removeEntity(entityID);
             boardController.instance.checkBoardSymmetry();
-
         }
 
         private void getGrids()

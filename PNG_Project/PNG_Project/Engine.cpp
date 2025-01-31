@@ -60,25 +60,12 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Audio.h"
 #include "ScriptEngine.h"
 #include "File.h"
-
+#include "DragAndDrop.h"
 
 
 
 namespace png {
-
-
-
-
-
-	//bool itemSelected;
-
 	Camera engineType::camera{0.f,0.f, glm::vec3(0.0f,0.0f,10.0f) };
-
-
-	std::string fontPath = "../Extern/Assets/Font/BrawlerRegular.ttf";
-	int fontSize = 48;
-	
-	std::string fontPath1 = "../Extern/Assets/Font/OpenSans-Regular.ttf";
 
 	engineStateType engineType::init() {
 		////test output is here
@@ -99,9 +86,6 @@ namespace png {
 		png::physicsSystem phySystemInstancing(componentFactory);
 		scriptEngineType::getInstance().init();
 		systemManager.init();
-		
-		
-
 
 		
 		//input handling
@@ -121,6 +105,7 @@ namespace png {
 		
 		//glfwSetWindowFocusCallback(window->ptr_window, inputLogicSystemType::windowFocusCallback);
 
+		DragAndDrop::init(window->ptr_window);
 		/*****************************/
 
 		currentContext.init();
@@ -136,15 +121,11 @@ namespace png {
 		RenderBatch::Init();
 		FontRenderer::Init();
 
-
-		if (!FontRenderer::LoadFont(fontPath, fontSize, 27)) {
-			std::cerr << "Failed" << std::endl;
-		}
 		//================ FONT RENDERING ================//
 
 
-		sceneManager.loadScene("Main_Menu");
-		//sceneManager.loadScene("Game_Libra_02");
+		sceneManager.transitionScene("Main_Menu");
+		//sceneManager.loadScene("Game_Libra_01");
 		currentContext.getEditorContext().reloadScript = true;
 
 		running = true;
@@ -176,6 +157,10 @@ namespace png {
 
 		glfwPollEvents();
 
+		currentContext.update();
+		for (int step{}; step < currentContext.getFPSControl().noOfSteps; ++step) {
+			sceneManager.update(currentContextType::getInstance().getFPSControl().fixedDT);
+		}
 		systemManager.update();
 
 		gui::end();
