@@ -148,13 +148,13 @@
                 "Height": 121.0
             },
             "Script Component": {
-                "Script Name": "png.SceneController",
+                "Script Name": "png.MainStartButton",
                 "Referenced Entities": []
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 4
             },
             "Color Component": {
@@ -187,6 +187,10 @@
                 "isGrid": false,
                 "Width": 400.0,
                 "Height": 121.0
+            },
+            "Script Component": {
+                "Script Name": "png.MainQuitButton",
+                "Referenced Entities": []
             }
         }
     ]

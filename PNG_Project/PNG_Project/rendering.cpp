@@ -506,7 +506,7 @@ namespace png {
 		textureType fadeTexture = assetsManager.getAsset<textureType>("Black_Texture");
 		sceneContextType& sceneContext = currentContextType::getInstance().getSceneContext();
 		float alpha = static_cast<float>(sceneContext.accumulatedTransTime / sceneContext.getTransitionTime());
-		audioType currBGMAudio = assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm");
+		audioType currBGMAudio = assetsManager.getAsset<audioType>("MainBGM");
 
 		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 	//	static bool fadeIn = true;

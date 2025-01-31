@@ -74,67 +74,6 @@ namespace png
             }
         }
 
-        public BoardController() 
-        {
-            //OnControllerCreate();
-        }
-
-        public void OnControllerCreate()
-        {
-            #region Left Board Grids
-            // Referencing left grid entities
-            //entityType entID3 = new entityType(3);
-            //entityType entID4 = new entityType(4);
-            //entityType entID5 = new entityType(5);
-            //entityType entID6 = new entityType(6);
-            //entityType entID7 = new entityType(7);
-            //entityType entID8 = new entityType(8);
-            //entityType entID9 = new entityType(9);
-            //entityType entID10 = new entityType(10);
-            //entityType entID11 = new entityType(11);
-            //lEntities = new entityType[] { entID3, entID4, entID5, entID6, entID7, entID8, entID9, entID10, entID11 };
-
-            // Initializing left grids
-            //boardGrid[] leftGrids = new boardGrid[lEntities.Count()];
-
-            
-
-            //lBoard = new LeftBoard(leftGrids);
-            #endregion
-
-            #region Right Board Grids
-            // Referencing right grid entities
-            //entityType entID12 = new entityType(12);
-            //entityType entID13 = new entityType(13);
-            //entityType entID14 = new entityType(14);
-            //entityType entID15 = new entityType(15);
-            //entityType entID16 = new entityType(16);
-            //entityType entID17 = new entityType(17);
-            //entityType entID18 = new entityType(18);
-            //entityType entID19 = new entityType(19);
-            //entityType entID20 = new entityType(20);
-            //rEntities = new entityType[] { entID12, entID13, entID14, entID15, entID16, entID17, entID18, entID19, entID20 };
-
-            // Initializing right grids
-            //boardGrid[] rightGrids = new boardGrid[rEntities.Count()];
-
-            
-
-            //rBoard = new RightBoard(rightGrids);
-            #endregion
-
-            //for (int i = 0; i < lEntities.Count(); i++)
-            //{
-            //    Console.WriteLine(lEntities[i].entityID.ToString());
-            //}
-
-
-            //for (int i = 0; i < rEntities.Count(); i++)
-            //{
-            //    Console.WriteLine(rEntities[i].entityID.ToString());
-            //}
-        }
-
         public void handleTileShift(boardGrid fromGrid, boardGrid toGrid)
         {
             if (fromGrid == null) return;

@@ -155,6 +155,28 @@ namespace png
         {
             return internalCall.isMouseReleased((int)button);
         }
+        public static bool isMouseClicked(mouse button)
+        {
+            #region Left mouse
+            switch (button)
+            {
+                case mouse.kMOUSE_BUTTON_LEFT:
+                    if (isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && !leftMouseCLicked) {
+                        leftMouseCLicked = true;
+                        return true;
+                    }
+                    if (isMouseReleased(mouse.kMOUSE_BUTTON_LEFT) && leftMouseCLicked)
+                    {
+                        leftMouseCLicked = false;
+                    }
+                    return false;
+                case mouse.kMOUSE_BUTTON_RIGHT:
+                    return false;
+                default: return false;
+            }
+            #endregion
+
+        }
         public static bool isKeyDown(keycodeType button)
         {
             return internalCall.isKeyDown((int)button);
@@ -167,5 +189,7 @@ namespace png
         {
             return internalCall.isKeyReleased((int)button);
         }
+
+        private static bool leftMouseCLicked = false;
     }
 }

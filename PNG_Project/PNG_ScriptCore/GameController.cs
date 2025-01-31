@@ -26,13 +26,14 @@ namespace png
                 Instance = this;
             }
 
-            new BoardController();
             winOverlayPos = getComponent<positionComponentType>();
             if (winOverlayPos == null)
             {
                 Console.WriteLine("Position component is missing!");
                 return;
             }
+
+            audioType.playBGM("StageABGM");
         }
 
         void onUpdate(double dt)
@@ -72,6 +73,7 @@ namespace png
         public void handleWin()
         {
             Console.WriteLine("WIN");
+            audioType.playSFX("LevelSolved");
             isWin = true;
             isSliding = true; // Trigger sliding on win
         }

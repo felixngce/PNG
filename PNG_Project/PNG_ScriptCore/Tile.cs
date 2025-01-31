@@ -12,7 +12,7 @@ namespace png
         protected positionComponentType tilePos;
         protected vector2DType inventoryPos;
         protected boardGrid[] grids;
-
+        protected bool isPressing = false; // Handle checking is mouse is held
 
         protected virtual void onCreate()
         {
@@ -28,8 +28,16 @@ namespace png
             // Check if mouse on tile
             if (isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
             {
-                if (inputType.isMousePressed(0) && gameController.Instance.canDragTile(entityID))
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
+                    // Play SFX
+                    audioType.playSFX("TilePickUp"); // Play one shot
+                }
+
+                if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && gameController.Instance.canDragTile(entityID))
+                {
+                    isPressing = true;
+
                     // Show placeable grid hints
                     BoardController.instance.highlightPlaceableGrids(this);
 
@@ -38,8 +46,10 @@ namespace png
                     gameController.Instance.setDragTile(entityID);
                 }
                 // Check if tile on any grid
-                else if (inputType.isMouseReleased(0))
+                else if (inputType.isMouseReleased(0) && isPressing)
                 {
+                    isPressing = false;
+
                     // Hide placeable grid hints
                     BoardController.instance.unhighlightAllGrids();
 
@@ -83,6 +93,9 @@ namespace png
             {
                 if (getIsPlaceable(grids[i]) && isAonB(tilePos.pos, grids[i].getGridPos(), texSize.x, texSize.y))
                 {
+                    // Play SFX
+                    audioType.playSFX("TileDrop");
+
                     tilePos.pos = grids[i].getGridPos();
                     //Console.WriteLine("Placed grid coord: " + grids[i].getGridCoordinate().x + "/" + grids[i].getGridCoordinate().y);
                     // Trigger any effect the tile has
@@ -91,6 +104,9 @@ namespace png
                 }
                 else if (i == grids.Count() - 1)
                 {
+                    // Play SFX
+                    audioType.playSFX("TileDrop"); // Reject tile sfx
+
                     // Return tile to inventory box
                     tilePos.pos = inventoryPos;
                 }
