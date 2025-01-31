@@ -237,7 +237,8 @@ namespace png
 
 
 		if (InputHandler::faded == true) {
-			sceneManager.changeScene("Game_Libra_02");
+			sceneManager.changeScene("Game_Libra_01");
+			objectNames.clear();
 			InputHandler::faded = false;
 		}
 		/*------------------------------------------- end of scene manager code ------------------------------------*/
@@ -317,6 +318,7 @@ namespace png
 		if (ImGui::Button("Play")) {
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
 				componentFactory.serializeAllEntity("buffer");
+				objectNames.clear();
 			}
 
 			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
@@ -339,7 +341,10 @@ namespace png
 					componentFactory.removeEntity(i);
 				}
 			}
+			
 			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
+			
+
 			HUDSystem::selectedEntity = NO_ENTITY;
 		}
 
