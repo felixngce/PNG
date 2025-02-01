@@ -32,6 +32,12 @@ namespace png {
     GLuint FontRenderer::VAO;
     GLuint FontRenderer::VBO;
 
+    std::unordered_map<char, Character> FontRenderer::glyphCache;
+    unsigned int FontRenderer::textureAtlasID = 0;
+    int FontRenderer::lineHeight = 0;
+    int FontRenderer::ascent = 0;
+    int FontRenderer::descent = 0;
+
 
 
     void FontRenderer::Init()
@@ -77,6 +83,10 @@ namespace png {
 
         // Set the font size
         FT_Set_Pixel_Sizes(face, 0, fontSize);
+        FontRenderer::ascent = face->ascender >> 6;
+        FontRenderer::descent = abs(face->descender >> 6);
+        FontRenderer::lineHeight = (face->height >> 6);
+
 
         // Create a texture atlas
         GLuint textureAtlas;
@@ -165,12 +175,6 @@ namespace png {
         return true;
     }
 
-    std::unordered_map<char, Character> FontRenderer::glyphCache;
-    unsigned int FontRenderer::textureAtlasID = 0;
-    int FontRenderer::lineHeight = 0;
-    int FontRenderer::ascent = 0;
-    int FontRenderer::descent = 0;
-
     // Implementation of ClearCache
     void FontRenderer::ClearCache() {
         // Step 1: Clear the glyph cache
@@ -216,7 +220,7 @@ namespace png {
         glBindVertexArray(0);
     }
 
-    GLuint FontRenderer::DrawText(const std::string& word, int fontSize, const glm::vec4 color) {
+    GLuint FontRenderer::DrawText(const std::string& word, float x, float y, int fontSize, const glm::vec4 color) {
         int width = 0;
         int height = 0;
         (void) fontSize;
@@ -247,31 +251,11 @@ namespace png {
         glClearColor(0.0f, 0.0f, 0.0f, 0.0f); // Transparent background
         glClear(GL_COLOR_BUFFER_BIT);
 
-        // Render each character to the framebuffer
-        float x = 0.0f;
-        float y = 0.0f;
-
-        // Calculate total ascent and descent for vertical centering
-        float maxAscent = 0.0f;
-        float maxDescent = 0.0f;
-
         for (char c : word) {
             Character ch = CharMapList[0][c];
 
-            float ascent = ch.Bearing.y;
-            float descent = (ch.Size.y - ch.Bearing.y);
-
-            if (ascent > maxAscent)
-                maxAscent = ascent;
-            if (descent > maxDescent)
-                maxDescent = descent;
-        }
-
-        for (char c : word) {
-            Character ch = CharMapList[0][c];
-
-            float xpos = ch.Bearing.x;
-            float ypos = (ch.Size.y - ch.Bearing.y);
+            float xpos = x + ch.Bearing.x;
+            float ypos = y + (ch.Size.y - ch.Bearing.y);
 
             float w = static_cast<float>(ch.Size.x);
             float h = static_cast<float>(ch.Size.y);
@@ -310,7 +294,7 @@ namespace png {
 
     void FontRenderer::RenderTextAsQuad(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color) {
         // Generate texture for the text
-        GLuint wordTexture = FontRenderer::DrawText(text, 50, color); // Example font size and color
+        GLuint wordTexture = FontRenderer::DrawText(text, position.x, position.y, 50, color); // Example font size and color
 
         // Bind texture to a slot in the texture array
         int textureIndex = 1;  // Assume this slot is available and set up in the shader (e.g., slot 1 for the text)

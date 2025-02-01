@@ -44,7 +44,8 @@ namespace png {
 		kSpriteSheet,
 		kBoxCollider2D,
 		kScript,
-		kName
+		kName,
+		kText
 	};
 
 	struct nameComponentType {
@@ -92,7 +93,7 @@ namespace png {
 		bool isPlaying;
 	};
 	
-	struct boxCollider2DComponentType {
+	struct boxCollider2DComponentType {		
 		float width, height;
 		bool isGrid;
 	};
@@ -100,6 +101,13 @@ namespace png {
 	struct scriptComponentType {
 		std::string scriptName;
 		std::vector<entityType> referencedEntity;
+	};
+
+	struct textComponentType {
+		std::string text;
+		Vector2DType pos;
+		Vector2DType scale;
+
 	};
 	////////////
 	

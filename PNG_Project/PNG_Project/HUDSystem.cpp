@@ -578,12 +578,12 @@ namespace png
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
 		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
 		if (ImGui::Button("Size +")) {
-			globalTextSizeX = globalTextSizeX + 0.005;
-			globalTextSizeY = globalTextSizeY + 0.01;
+			globalTextSizeX = globalTextSizeX + 0.005f;
+			globalTextSizeY = globalTextSizeY + 0.01f;
 		}
 		if (ImGui::Button("Size -")) {
-			globalTextSizeX = globalTextSizeX - 0.005;
-			globalTextSizeY = globalTextSizeY - 0.01;
+			globalTextSizeX = globalTextSizeX - 0.005f;
+			globalTextSizeY = globalTextSizeY - 0.01f;
 		}
 		static bool check = true;
 		ImGui::InputFloat("X-Axis Scaling", &globalTextSizeX, 0.005f, 1.0f, "% .3f");
@@ -1503,7 +1503,8 @@ namespace png
 		gui::begin("Debugging Window");
 		ImGui::BeginChild("scrolling");
 		//Possible code to use/ Reference. 
-		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
+		//ImGui::DockSpaceOverViewport( 1, ImGui::Get
+		// Viewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
 
 
 
