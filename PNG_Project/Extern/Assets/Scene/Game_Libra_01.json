@@ -55,7 +55,7 @@
             "Position Component": {
                 "x": -288.0,
                 "y": -24.0,
-                "z": 1
+                "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
@@ -106,7 +106,7 @@
             "Position Component": {
                 "x": 288.0,
                 "y": -24.0,
-                "z": 1
+                "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
@@ -157,7 +157,7 @@
             "Position Component": {
                 "x": -400.0,
                 "y": 152.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -194,7 +194,7 @@
             "Position Component": {
                 "x": -288.0,
                 "y": 152.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -231,7 +231,7 @@
             "Position Component": {
                 "x": -176.0,
                 "y": 152.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -268,7 +268,7 @@
             "Position Component": {
                 "x": -400.0,
                 "y": 44.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -305,7 +305,7 @@
             "Position Component": {
                 "x": -288.0,
                 "y": 44.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -342,7 +342,7 @@
             "Position Component": {
                 "x": -176.0,
                 "y": 44.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -379,7 +379,7 @@
             "Position Component": {
                 "x": -400.0,
                 "y": -64.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -416,7 +416,7 @@
             "Position Component": {
                 "x": -288.0,
                 "y": -64.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -453,7 +453,7 @@
             "Position Component": {
                 "x": -176.0,
                 "y": -64.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -490,7 +490,7 @@
             "Position Component": {
                 "x": 400.0,
                 "y": 152.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -527,7 +527,7 @@
             "Position Component": {
                 "x": 288.0,
                 "y": 152.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -564,7 +564,7 @@
             "Position Component": {
                 "x": 176.0,
                 "y": 152.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -601,7 +601,7 @@
             "Position Component": {
                 "x": 400.0,
                 "y": 44.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -638,7 +638,7 @@
             "Position Component": {
                 "x": 288.0,
                 "y": 44.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -675,7 +675,7 @@
             "Position Component": {
                 "x": 176.0,
                 "y": 44.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -712,7 +712,7 @@
             "Position Component": {
                 "x": 400.0,
                 "y": -64.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -749,7 +749,7 @@
             "Position Component": {
                 "x": 288.0,
                 "y": -64.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -786,7 +786,7 @@
             "Position Component": {
                 "x": 176.0,
                 "y": -64.0,
-                "z": 2
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -823,7 +823,7 @@
             "Position Component": {
                 "x": 0.0,
                 "y": 400.0,
-                "z": 1
+                "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
@@ -860,7 +860,7 @@
             "Position Component": {
                 "x": -120.0,
                 "y": 400.0,
-                "z": 4
+                "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
@@ -901,7 +901,7 @@
             "Position Component": {
                 "x": 0.0,
                 "y": 400.0,
-                "z": 4
+                "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
@@ -942,7 +942,7 @@
             "Position Component": {
                 "x": 120.0,
                 "y": 400.0,
-                "z": 4
+                "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
@@ -983,7 +983,7 @@
             "Position Component": {
                 "x": -288.0,
                 "y": 152.0,
-                "z": 3
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1020,7 +1020,7 @@
             "Position Component": {
                 "x": -176.0,
                 "y": 44.0,
-                "z": 3
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1057,7 +1057,7 @@
             "Position Component": {
                 "x": -400.0,
                 "y": -64.0,
-                "z": 3
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1094,7 +1094,7 @@
             "Position Component": {
                 "x": -288.0,
                 "y": -64.0,
-                "z": 3
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1131,7 +1131,7 @@
             "Position Component": {
                 "x": 400.0,
                 "y": 152.0,
-                "z": 3
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1168,7 +1168,7 @@
             "Position Component": {
                 "x": 176.0,
                 "y": 152.0,
-                "z": 3
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1205,7 +1205,7 @@
             "Position Component": {
                 "x": 288.0,
                 "y": 44.0,
-                "z": 3
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1242,7 +1242,7 @@
             "Position Component": {
                 "x": 400.0,
                 "y": -64.0,
-                "z": 3
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1279,7 +1279,7 @@
             "Position Component": {
                 "x": 0.0,
                 "y": -400.0,
-                "z": 1
+                "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1357,7 +1357,7 @@
             "Position Component": {
                 "x": 720.0,
                 "y": 400.0,
-                "z": 0
+                "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1382,6 +1382,80 @@
             "Script Component": {
                 "Script Name": "png.RestartButton",
                 "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 36
+            },
+            "Color Component": {
+                "r": 0.8080750107765198,
+                "g": 0.6786431074142456,
+                "b": 0.6146389245986938,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 64.0,
+                "z": 1
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Gradient_Lighting"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1920.0,
+                "Height": 869.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 37
+            },
+            "Color Component": {
+                "r": 0.6788294315338135,
+                "g": 0.38464635610580444,
+                "b": 0.19224590063095093,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 2
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Line_Of_Symmetry"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 6.0,
+                "Height": 515.0
             }
         }
     ]

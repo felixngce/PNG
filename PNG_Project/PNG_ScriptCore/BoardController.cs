@@ -25,6 +25,7 @@ namespace png
             {
                 for (int x = 0; x < rowColSize; x++)
                 {
+                    inputType.isKeyDown(keycodeType.k0);
                     boardSide side = boardSide.left;
                     coordinate coord = new coordinate(x, y, side);
                     int entityIndex = (y * rowColSize) + x;
@@ -81,6 +82,8 @@ namespace png
 
             if (fromActiveTile != null && toGrid != null)
             {
+                audioType.playSFX("TileShortPush");
+
                 toGrid.handleTileMove(fromActiveTile);
                 fromGrid.setActiveTile(null);
 

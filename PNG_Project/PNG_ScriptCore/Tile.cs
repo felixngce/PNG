@@ -105,7 +105,7 @@ namespace png
                 else if (i == grids.Count() - 1)
                 {
                     // Play SFX
-                    audioType.playSFX("TileDrop"); // Reject tile sfx
+                    audioType.playSFX("TileReject");
 
                     // Return tile to inventory box
                     tilePos.pos = inventoryPos;

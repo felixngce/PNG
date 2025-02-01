@@ -24,9 +24,9 @@ namespace png
             {
                 toggleHighlight(true);
 
-                if (inputType.isMousePressed(0))
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
-                    //audioType.playSFX("MagicSFX1");
+                    audioType.playSFX("Restart");
                     sceneType.loadScene(sceneType.getCurrentScene(), 1.0);
                 }
             }

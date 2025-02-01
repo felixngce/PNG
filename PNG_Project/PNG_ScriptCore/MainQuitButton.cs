@@ -21,7 +21,7 @@ namespace png
             internalCall.getTextureSize(entityID, out vector2DType texSize);
             if (isAonB(mousePos, btnPos.pos, texSize.x, texSize.y))
             {
-                if (inputType.isMousePressed(0))
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("UIClick");
                     // Exit Game
