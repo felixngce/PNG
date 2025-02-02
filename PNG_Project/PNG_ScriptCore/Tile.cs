@@ -24,9 +24,8 @@ namespace png
         {
             internalCall.getSceneMousePosition(out vector2DType mousePos);
             internalCall.getTextureSize(entityID, out vector2DType texSize);
+            getGrids();
 
-
-            
             // Check if mouse on tile
             if (isPressing || isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
             {
@@ -54,9 +53,6 @@ namespace png
 
                     // Hide placeable grid hints
                     BoardController.instance.unhighlightAllGrids();
-
-                    //Console.WriteLine("Released");
-                    getGrids();
 
                     // Handle placing tile to grid logic
                     handleTilePlacement(texSize);

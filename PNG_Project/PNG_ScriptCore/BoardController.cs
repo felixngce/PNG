@@ -15,6 +15,7 @@ namespace png
 
         private boardGrid[] leftGrids = Array.Empty<boardGrid>();
         private boardGrid[] rightGrids = Array.Empty<boardGrid>();
+        private boardGrid[] combinedGrid = Array.Empty<boardGrid>();
 
         public void SetLEntities(ref entityType[] leftEntities)
         {
