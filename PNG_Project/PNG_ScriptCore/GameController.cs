@@ -90,6 +90,7 @@ namespace png
 
         public bool canDragTile(ulong entityID)
         {
+            //Check whether level is ongoing and if player not dragging any tile or dragging the current tile
             return !getIsWin() && (tileDragID == 0 || tileDragID == entityID);
         }
     }

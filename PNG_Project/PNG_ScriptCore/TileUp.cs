@@ -20,6 +20,8 @@ namespace png
 
         public override bool getIsPlaceable(boardGrid activeGrid)
         {
+            if (grids == null) inputType.isKeyDown(keycodeType.k0);
+
             if (grids == null || activeGrid.getActiveTile() == null) return false;
 
             for (int i = 0; i < grids.Count(); i++)

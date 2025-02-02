@@ -24,9 +24,11 @@ namespace png
         {
             internalCall.getSceneMousePosition(out vector2DType mousePos);
             internalCall.getTextureSize(entityID, out vector2DType texSize);
+
+
             
             // Check if mouse on tile
-            if (isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
+            if (isPressing || isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
             {
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
@@ -46,7 +48,7 @@ namespace png
                     gameController.Instance.setDragTile(entityID);
                 }
                 // Check if tile on any grid
-                else if (inputType.isMouseReleased(0) && isPressing)
+                else if (inputType.isMouseReleased(mouse.kMOUSE_BUTTON_LEFT) && isPressing)
                 {
                     isPressing = false;
 
