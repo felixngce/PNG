@@ -506,7 +506,7 @@ namespace png {
 		textureType fadeTexture = assetsManager.getAsset<textureType>("Black_Texture");
 		sceneContextType& sceneContext = currentContextType::getInstance().getSceneContext();
 		float alpha = static_cast<float>(sceneContext.accumulatedTransTime / sceneContext.getTransitionTime());
-		audioType currBGMAudio = assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm");
+		audioType currBGMAudio = assetsManager.getAsset<audioType>("MainBGM");
 
 		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 	//	static bool fadeIn = true;
@@ -561,18 +561,21 @@ namespace png {
 
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), [this](const InputEvents::Event& event) {
 			if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseButtonEvent*>(&event)) {
-				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT && InputHandler::isMouseInScene) {
+				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT && InputHandler::isMouseInScene && currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kStop){
 					double xpos{}, ypos{};
 					InputHandler::getScenePosition(xpos, ypos);
 					entityType clickedID = getEntityUnderMouse(static_cast<int>(xpos), static_cast<int>(ypos), GLHelper::height, colorPickingFrameBufferTexture);
+					if (InputEvents::MouseButtonEvent::isMouseButtonClicked(mouseEvent->button)) {
+						//Set new entity 
+						if (componentFactory.entityIsValid(clickedID))
+							HUDSystem::setSelectedEntity(clickedID);
+					}
+					
 					if (mouseEvent->action == InputEvents::Action::PRESS) {
 
 						InputHandler::isEntityDragging = clickedID == HUDSystem::getSelectedEntity() ? true : false;
 					}
 					else if (mouseEvent->action == InputEvents::Action::RELEASE) {
-						//Set new entity 
-						if(componentFactory.entityIsValid(clickedID))
-						HUDSystem::setSelectedEntity(clickedID);
 						InputHandler::isEntityDragging = false;
 					}
 				}

@@ -18,7 +18,7 @@ namespace png
             base.onUpdate(dt);
         }
 
-        protected override bool getIsPlaceable(boardGrid activeGrid)
+        public override bool getIsPlaceable(boardGrid activeGrid)
         {
             if (grids == null || activeGrid.getActiveTile() == null) return false;
 
@@ -37,7 +37,7 @@ namespace png
             return true;
         }
 
-        protected override void triggerEffect(boardGrid activeGrid)
+        protected override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
             if (grids == null) return;
 
@@ -53,11 +53,11 @@ namespace png
                 {
                     //Console.WriteLine("from grid coord: " + activeGrid.getGridCoordinate().x + "/" + activeGrid.getGridCoordinate().y);
                     //Console.WriteLine("to grid coord: " + grids[i].getGridCoordinate().x + "/" + grids[i].getGridCoordinate().y);
-                    boardController.Instance.handleTileShift(activeGrid, grids[i]);
+                    BoardController.Instance.handleTileShift(activeGrid, grids[i]);
                     break;
                 }
             }
-            base.triggerEffect(activeGrid);
+            base.triggerEffect(activeGrid, true);
         }
     }
 }

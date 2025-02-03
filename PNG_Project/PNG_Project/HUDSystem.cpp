@@ -285,10 +285,10 @@ namespace png
 		/* -------------------------------------------start of scene manager code -------------------------------------------*/
 
 		//TEMPORARY FOR PRTOTOTYPE
-		if (InputHandler::playTransitionAudio == true) {
-			systemManager.playAudio("Meaning_BGM-1_Loop_A_120bpm");
-			InputHandler::playTransitionAudio = false;
-		}
+		//if (InputHandler::playTransitionAudio == true) {
+		//	systemManager.playAudio("Meaning_BGM-1_Loop_A_120bpm");
+		//	InputHandler::playTransitionAudio = false;
+		//}
 
 
 		/*if (InputHandler::faded == true) {

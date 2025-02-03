@@ -30,6 +30,10 @@ namespace png
             transform.rotation += (float)1.0f * (float)dt;
             //Pass Back the updated
             xFormComponent.transform = transform;
+
+            entityType[] grid = new entityType[9];
+            getReferencedEntities(ref grid);
+
         }
     }
 }

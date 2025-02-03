@@ -16,7 +16,7 @@ namespace png
         \param scene
             string, scene name (without .png)
         \param transitionTime
-            double, The fade in fade out transition timing. Defalut is no transition if you dont put the argument
+            double, The fade in fade out transition timing. Default is no transition if you don't put the argument
         \return NIL
         */
         public static void loadScene(string scene, double transitionTime = 0)
@@ -33,7 +33,5 @@ namespace png
         {
             return internalCall.getCurrentScene();
         }
-
-
     }
 }

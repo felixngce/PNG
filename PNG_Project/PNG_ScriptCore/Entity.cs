@@ -96,7 +96,7 @@ namespace png
         \return
             the number of referenced entities
         */
-        private ulong getEntitiesSize()
+        protected ulong getEntitiesSize()
         {
             return internalCall.getReferencedEntitySize(entityID);
         }
