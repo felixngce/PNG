@@ -180,30 +180,40 @@ namespace png {
         // Step 1: Clear the glyph cache
         glyphCache.clear();
 
-        // Step 2: Delete the texture atlas if it's created
+        // Step 2: Delete the texture atlas if it exists
         if (textureAtlasID != 0) {
             glDeleteTextures(1, &textureAtlasID);
             textureAtlasID = 0;
         }
 
-        // Step 3: Reset font metrics
+        // Step 3: Clear character maps
+        CharMapList.clear();
+        faceList.clear();
+
+        // Step 4: Reset font metrics
         lineHeight = 0;
         ascent = 0;
         descent = 0;
+
+        std::cout << "FontRenderer: Cleared cache and reset font data." << std::endl;
     }
 
-    bool FontRenderer::ReloadFont(const std::string& fontPath, int fontSize, int textureSize) {
-        // Step 1: Clear the existing cache
+
+    bool FontRenderer::ReloadFont(const std::string& fontPath, int fontSize, int textureSlot) {
+        // Step 1: Clear the existing cache before loading a new font
         ClearCache();
 
         // Step 2: Load the new font
-        // Replace this with your actual font loading logic
-        bool success = LoadFont(fontPath.c_str(), fontSize, textureSize);
+        bool success = LoadFont(fontPath, fontSize, textureSlot);
         if (!success) {
-            std::cerr << "Failed to reload font: " << fontPath << std::endl;
+            std::cerr << "FontRenderer: Failed to reload font: " << fontPath << std::endl;
             return false;
         }
+
+        std::cout << "FontRenderer: Successfully reloaded font: " << fontPath << std::endl;
+        return true;
     }
+
 
 
     void FontRenderer::SetupRenderData()

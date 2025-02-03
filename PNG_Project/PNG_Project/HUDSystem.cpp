@@ -25,6 +25,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "HUDSystem.h"
 #include "ScriptEngine.h"
 #include "DragAndDrop.h"
+#include "iostream"
 
 namespace png
 {
@@ -46,7 +47,7 @@ namespace png
 	float globalGreen = 1.0f;
 	float globalBlue = 0.0f;
 	float globalAlpha = 0.5f;
-	static int item_current = 2;
+
 
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
@@ -58,13 +59,14 @@ namespace png
 	static bool popupOpened = false; // Track whether the popup was already opened
 
 
-
+	static int item_current = 0;  // Set to default font index (0 for the first font)
 	int fontSize = 48;
 	const char* fontPaths[] = {
 		"../Extern/Assets/Font/BrawlerRegular.ttf",
 		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
 		 "../Extern/Assets/Font/Libra.ttf"
 	};
+
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -599,12 +601,22 @@ namespace png
 			globalAlpha = 0.5f;
 		}
 
-		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
-			if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
-				std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
+		// Ensure the initial font is loaded before displaying the UI
+		static bool isFontLoaded = false;
+		if (!isFontLoaded) {
+			if (FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+				isFontLoaded = true; // Mark font as loaded
 			}
 		}
 
+		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
+			if (item_current >= 0 && item_current < IM_ARRAYSIZE(fontPaths)) {
+				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
+				if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
+				}
+			}
+		}
 
 		static float col2[4] = { globalRed, globalGreen, globalBlue, globalAlpha };
 		ImGui::ColorEdit4("color 2", col2);
