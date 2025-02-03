@@ -14,7 +14,8 @@
 #include "Serialization.h"
 
 #include "Component.h"
-
+#include "Controller.h"
+#include "Assets.h"
 namespace png {
 	namespace serialization {
 		void serializeComponentData(const positionComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
@@ -259,7 +260,7 @@ namespace png {
 			rapidjson::Value value;
 			value.SetString(rapidjson::StringRef(data.textureName.c_str(), data.textureName.size()));
 			component.AddMember("texture Name", value, allocator);
-
+			
 			entityObject.AddMember("Texture Component", component, allocator);
 		}
 		void deserializeComponentData(textureComponentType& dataRef, rapidjson::Value& entityObject) {
@@ -420,6 +421,170 @@ namespace png {
 			}
 			dataRef.controller = component["Controller Name"].GetString();
 		}
+
+		template <typename T>
+		std::string deserializeValue(rapidjson::Value& value) {
+			// Check if the field is a float
+			if (value.IsFloat()) {
+				float floatValue = value.GetFloat();
+				return std::to_string(floatValue);
+			}
+			// Check if the field is a string
+			else if (value.IsString()) {
+				return value.GetString();
+			}
+			// Check if the field is a boolean
+			else if (value.IsBool()) {
+				return std::to_string(value.GetBool());
+			} 
+			else {
+				std::cerr << "Unsupported type" << std::endl;
+				return "";
+			}
+		}
+
+
+		// serialization functions for assets
+		void serializeAssetData(const controllerType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			//rapidjson::Value component{ rapidjson::kObjectType };
+			//rapidjson::Value value;
+			//value.SetString(rapidjson::StringRef(data.controller.c_str(), data.controller.size()));
+			//component.AddMember("Controller Name", value, allocator);
+
+			//entityObject.AddMember("Controller Component", component, allocator);
+		}
+
+		void deserializeAssetData(controllerType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("controller name") || !entityObject["controller name"].IsObject()) {
+				std::cerr << "No Controller Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			} 
+
+
+			if (!entityObject.HasMember("parameters") || !entityObject["Controller Name"].IsArray()) {
+				std::cerr << "No member audio Name " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+
+
+			//dataRef.controller = component["Controller Name"].GetString();
+		}
+
+
+		//Deserializing each section of Animation Controller
+
+		void deserializeAssetData(parameterControllerType& dataRef,rapidjson::Value& paramObj) {
+			
+
+			if (!paramObj.HasMember("name") || !paramObj["name"].IsString()) {
+				std::cerr << "No Parameter Name" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.name = paramObj["name"].GetString();
+
+			if (!paramObj.HasMember("type") || !paramObj["name"].IsString()) {
+				std::cerr << "No Parameter Type" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.type = paramObj["type"].GetString();
+
+			if (!paramObj.HasMember("defaultValue")) {
+				dataRef.defaultValue = deserializeValue<std::string>(paramObj["defaultValue"]);
+				std::cerr << "No Parameter Default Value" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			
+
+
+		}
+
+
+		void deserializeAssetData(conditionsControllerType& dataRef, rapidjson::Value& conditionObj) {
+			if (!conditionObj.HasMember("parameter") || !conditionObj["parameter"].IsString()) {
+				std::cerr << "No Parameter" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.parameter = conditionObj["parameter"].GetString();
+
+			if (!conditionObj.HasMember("comparison") || !conditionObj["comparison"].IsString()) {
+				std::cerr << "No Comparison Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.comparison = conditionObj["comparison"].GetString();
+
+			if (!conditionObj.HasMember("value")) {
+				dataRef.value = deserializeValue<std::string>(conditionObj["value"]);
+				std::cerr << "No Condition Value" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+		}
+
+
+		void deserializeAssetData(transitionControllerType& dataRef, rapidjson::Value& transitionObj) {
+			if (!transitionObj.HasMember("toState") || !transitionObj["toState"].IsString()) {
+				std::cerr << "No To State" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.toState = transitionObj["toState"].GetString();
+
+			if (!transitionObj.HasMember("exitTime") || !transitionObj["exitTime"].IsFloat()) {
+				std::cerr << "No Exit Time" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.exitTime = transitionObj["exitTime"].GetFloat();
+
+			if (!transitionObj.HasMember("transitionDuration") || !transitionObj["transitionDuration"].IsFloat()) {
+				std::cerr << "No Transition Duration" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.transitionDuration = transitionObj["transitionDuration"].GetFloat();
+
+		}
+
+		void deserializeAssetData(stateControllerType& dataRef,rapidjson::Value& stateObj) {
+			if (!stateObj.HasMember("name") || !stateObj["name"].IsString()) {
+				std::cerr << "No State Name" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.name = stateObj["name"].GetString();
+
+			if (!stateObj.HasMember("animationClip") || !stateObj["animationClip"].IsString()) {
+				std::cerr << "No Animation Clip" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.animationClip = stateObj["animationClip"].GetString();
+
+			if (!stateObj.HasMember("loop") || !stateObj["loop"].IsBool()) {
+				std::cerr << "No Loop" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.loop = stateObj["loop"].GetBool();
+
+			//if (!stateObj.HasMember("transitions") || !stateObj["transitions"].IsArray()) {
+			//	std::cerr << "No Transitions" << "Function: " << __FUNCSIG__ << std::endl;
+			//	return;
+			//}
+
+			//const rapidjson::Value& transitions = stateObj["transitions"];
+			//for (auto& transition : transitions.GetArray()) {
+			//	transitionControllerType newTransition;
+			//	deserializeAssetData(newTransition, transition);
+			//	dataRef.transitions.push_back(newTransition);
+			//}
+		}
+
 	}
 
 }

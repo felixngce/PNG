@@ -55,6 +55,14 @@ namespace png {
 		return componentFactory->loadPrefab(prefabName);
 	}
 
+	std::string scriptConnectorType::getCurrentScene() {
+		return sceneManager->getCurrentScene();
+	}
+
+	void scriptConnectorType::transitionScene(std::string scene, double transitionTime) {
+		sceneManager->transitionScene(scene, transitionTime);
+	}
+
 	void scriptConnectorType::addFunction() {
 		ADD_INTERNAL_CALL(positionComponentGetData);
 		ADD_INTERNAL_CALL(positionComponenSetData);
@@ -86,7 +94,8 @@ namespace png {
 
 		ADD_INTERNAL_CALL(getTextureSize);
 
-		ADD_INTERNAL_CALL(fromMenuToLevel);
+		ADD_INTERNAL_CALL(getCurrentScene);
+		ADD_INTERNAL_CALL(loadScene);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -254,27 +263,12 @@ namespace png {
 			std::chrono::steady_clock::time_point lastTransitionTime;
 
 			//Scene
-			void fromMenuToLevel() {
-				float transitionCd = 2.f;
-				auto currentTime = std::chrono::steady_clock::now();
-				std::chrono::duration<float> elapsed = currentTime - lastTransitionTime;
-
-				if (elapsed.count() < transitionCd) {
-					// If not enough time has passed, do nothing
-					return;
-				}
-
-				// Allow the transition if cooldown has passed
-				if (InputHandler::fade && InputHandler::playTransitionAudio) {
-					return; // Transition has already been triggered
-				}
-
-				InputHandler::fade = true;
-				InputHandler::playTransitionAudio = true;
-
-				lastTransitionTime = currentTime;
-
-				//scriptConnectorType::getInstance().changeScene("Game_Libra_01");
+			MonoString* getCurrentScene() {
+				return mono_string_new(scriptEngineType::getInstance().getAppDomain(), scriptConnectorType::getInstance().getCurrentScene().c_str());
+			}
+			void loadScene(MonoString* scene, double transitionTime) {
+				std::string sceneName{ mono_string_to_utf8(scene) };
+				scriptConnectorType::getInstance().transitionScene(sceneName, transitionTime);
 			}
 		}
 	}

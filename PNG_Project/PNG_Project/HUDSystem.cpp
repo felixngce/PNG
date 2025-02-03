@@ -20,6 +20,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "GuiFile.h"
 #include "HUDSystem.h"
 #include "ScriptEngine.h"
+#include "DragAndDrop.h"
 
 namespace png
 {
@@ -38,6 +39,10 @@ namespace png
 	ImVec2 engineType::windowSize{ 0,0 };
 	static float cachedCamInputWidth = 0.0f; // Cache for input width
 	static bool recalculate = true;       // Trigger recalculation
+
+	static bool deletionTrigger = false;
+	static std::string itemToDelete;
+	static bool popupOpened = false; // Track whether the popup was already opened
 
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
@@ -141,6 +146,9 @@ namespace png
 		static float zComp{};
 		static float color[4] = { 0, 0, 0, 0 };
 
+
+
+
 		static size_t ssRowsVar = 0;
 		static size_t ssColumnsVar = 0;
 		static float animationSpeedVar{};
@@ -178,7 +186,7 @@ namespace png
 		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);*/
 		static bool hasBeenPaused = false;
-
+		/*
 		//ALT TAB
 		if (!inputLogicSystemType::isFocused(window)) {
 			glfwIconifyWindow(window);
@@ -202,6 +210,7 @@ namespace png
 				hasBeenPaused = false;
 			}
 		}
+		*/
 
 		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
@@ -222,10 +231,10 @@ namespace png
 		}
 
 
-		if (InputHandler::faded == true) {
+		/*if (InputHandler::faded == true) {
 			sceneManager.changeScene("Game_Libra_01");
 			InputHandler::faded = false;
-		}
+		}*/
 		/*------------------------------------------- end of scene manager code ------------------------------------*/
 
 		gui::load();
@@ -329,6 +338,117 @@ namespace png
 			HUDSystem::selectedEntity = NO_ENTITY;
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
+
+		/////// object hierachy and layering /////////
+		/// TODO ///
+		/*
+		do the parent child file
+		renaming of object
+		*/
+
+		ImGui::SeparatorText("Object Layer");
+
+		// Temporary buffer for renaming
+		static char renameBuffer[128] = ""; // buffer for renaming
+		static int draggingIndex = -1; // variable for drag and drop reordering
+
+		// Create the object list
+		if (selectedEntity) {
+			currItemIndex = static_cast<int>(selectedEntity);
+		}
+
+		// Display the "Background" option
+		if (ImGui::Selectable("Background", currItemIndex == -2)) {
+			currItemIndex = -2;
+			selectedEntity = NO_ENTITY;
+			for (int i = 0; i < 3; i++) {
+				color[i] = bg[i];
+			}
+		}
+
+		// Display the list of entities
+		std::string objectsName = "GameObject"; // string name
+		for (int i = 0; i < entitiesArr.size(); i++) {
+			ImGui::PushID(i);
+			bool isSelected = (currItemIndex == entitiesArr[i]);
+
+			// display entity name
+			if (ImGui::Selectable((objectsName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
+				currItemIndex = static_cast<int>(entitiesArr[i]);  // Update the selected item
+				selectedEntity = entitiesArr[i];  // Save the selected item
+			}
+
+			// Handle drag-and-drop reordering
+			if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
+				draggingIndex = i; // Start dragging this item
+
+				// Provide drag payload (index of the dragged object)
+				ImGui::SetDragDropPayload("ENTITY_REORDER", &i, sizeof(int));
+
+				// Visual feedback during drag
+				ImGui::Text(("Dragging: " + objectsName).c_str());
+				ImGui::EndDragDropSource();
+			}
+
+			if (ImGui::BeginDragDropTarget()) {
+				if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ENTITY_REORDER")) {
+					int sourceIndex = *(const int*)payload->Data;
+
+					// Swap the objects in the array
+					std::swap(entitiesArr[sourceIndex], entitiesArr[i]);
+
+					// Update selection index if necessary
+
+					if (selectedEntity == entitiesArr[sourceIndex]) {
+						selectedEntity = entitiesArr[i]; // Update to the new position of the swapped entity
+					}
+					else if (selectedEntity == entitiesArr[i]) {
+						selectedEntity = entitiesArr[sourceIndex];
+					}
+
+					draggingIndex = -1; // Reset dragging state
+				}
+				ImGui::EndDragDropTarget();
+			}
+
+			ImGui::PopID();
+
+
+			// rename the layer
+			//for (int i = 0; i < objectsName.size(); ++i) {
+			//	bool isSelected = (selectedEntity == i);
+
+			//	// Display object name
+			//	ImGui::Text((std::to_string(i) + ": " + objectsName[i]).c_str());
+			//	ImGui::SameLine();
+
+			//	// Select the object
+			//	if (ImGui::Selectable(("Select##" + std::to_string(i)).c_str(), isSelected)) {
+			//		selectedEntity = i;
+
+			//		// Copy the current name into the buffer for editing
+			//		strncpy(renameBuffer, objectsName[i].c_str(), sizeof(renameBuffer));
+			//		renameBuffer[sizeof(renameBuffer) - 1] = '\0'; // Null-terminate the buffer
+			//	}
+
+			//	// If this object is selected, show an InputText for renaming
+			//	if (isSelected) {
+			//		ImGui::PushID(i); // Ensure unique ID for the input field
+			//		if (ImGui::InputText("##Rename", renameBuffer, IM_ARRAYSIZE(renameBuffer),
+			//			ImGuiInputTextFlags_EnterReturnsTrue)) {
+			//			// Update the object's name when Enter is pressed
+			//			objectsName[i] = std::string(renameBuffer);
+			//		}
+			//		ImGui::PopID();
+			//	}
+			//}
+
+
+
+
+		}
+
+		////////////////////////////////////////////////////////////////////
 		gui::end();
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
@@ -395,6 +515,21 @@ namespace png
 		//ImGui::Begin("Assets Explorer", 0);
 		static std::filesystem::path assetsPath = "../Extern/Assets";
 		static std::filesystem::path mCurrentDirectory = "../Extern/Assets";
+
+
+		// Process dropped files
+		if (!png::DragAndDrop::getDroppedFiles().empty()) {
+			std::cout << "Processing dropped files...\n";
+			png::DragAndDrop::processDroppedFiles(assetsPath.string());
+			/*
+			// Refresh entities array if needed
+			for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
+				if (componentFactory.entityIsActive(i)) {
+					entitiesArr.emplace_back(i);
+				}
+			}*/
+			std::cout << "Assets refreshed.\n";
+		}
 		if (mCurrentDirectory != std::filesystem::path(assetsPath)) {
 			if (ImGui::Button("<-")) {
 				mCurrentDirectory = mCurrentDirectory.parent_path();
@@ -468,7 +603,62 @@ namespace png
 
 					}
 				}
+				// Add a right-click context menu for files
+				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
+	
+
+					// Set up the delete action
+					if (ImGui::MenuItem("Delete File")) {
+						deletionTrigger = true;              // Trigger the confirmation
+						itemToDelete = path.string();         // Save the file path
+						ImGui::CloseCurrentPopup();           // Close the context menu
+					}
+					ImGui::EndPopup();
+				}
+
+				// Open the confirmation popup if triggered
+				if (deletionTrigger && !popupOpened) {
+					ImGui::OpenPopup("Confirm Deletion");
+					popupOpened = true;
+				}
+
+				
+				
 			}
+		}
+		// Confirm Deletion Popup
+		if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+			// Render the message only once per popup session
+			std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
+			ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
+
+			// "Yes" button deletes the file
+			if (ImGui::Button("Yes")) {
+				try {
+					std::filesystem::remove(itemToDelete);
+					std::cout << "Deleted file: " << fileName << std::endl;
+				}
+				catch (const std::filesystem::filesystem_error& e) {
+					std::cerr << "Error deleting file: " << e.what() << std::endl;
+				}
+				// Reset state after deletion
+				deletionTrigger = false;
+				popupOpened = false;
+
+				ImGui::CloseCurrentPopup();
+			}
+
+			ImGui::SameLine();
+
+			// "No" button cancels the operation
+			if (ImGui::Button("No")) {
+				// Reset state after cancellation
+				deletionTrigger = false;
+				popupOpened = false;
+
+				ImGui::CloseCurrentPopup();
+			}
+			ImGui::EndPopup();
 		}
 		ImGui::End();
 		/*End Assets Explorer Here*/

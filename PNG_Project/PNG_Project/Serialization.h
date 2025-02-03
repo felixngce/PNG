@@ -15,7 +15,7 @@
 
 #include <rapidjson/writer.h>
 #include <rapidjson/document.h>
-
+#include <string>
 namespace png {
 	//Forward Declaration
 	struct positionComponentType;
@@ -31,7 +31,19 @@ namespace png {
 	struct nameComponentType;
 	struct animatorComponentType;
 
+	// Assets Forward Declaration
+	struct parameterControllerType;
+	struct conditionsControllerType;
+	struct transitionControllerType;
+	struct stateControllerType;
+	struct controllerType;
+
 	namespace serialization {
+
+		//Return a string representation of the value
+		template<typename T>
+		std::string deserializeValue(rapidjson::Value& value);
+
 		void serializeComponentData(const positionComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
 		void deserializeComponentData(positionComponentType&, rapidjson::Value&);
 
@@ -67,5 +79,12 @@ namespace png {
 
 		void serializeComponentData(const animatorComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeComponentData(animatorComponentType& dataRef, rapidjson::Value& entityObject);
+
+		void deserializeAssetData(controllerType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(parameterControllerType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(conditionsControllerType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(transitionControllerType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(stateControllerType& data, rapidjson::Value& entityObject);
+
 	}
 }

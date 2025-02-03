@@ -1,4 +1,6 @@
 #include "Animation.h"
+
+#include <vector>
 /*!************************************************************************
 \file   Animation.cpp
 \author Felix Ng Chin Ee, 2301432, f.ng

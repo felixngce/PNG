@@ -117,10 +117,8 @@ namespace png {
 		*/
 		entityType loadPrefab(std::string prefabName);
 
-
-		void changeScene(const std::string& sceneName) {
-			sceneManager->changeScene(sceneName);
-		}
+		std::string getCurrentScene();
+		void transitionScene(std::string scene, double transitionTime);
 	protected:
 		/*
 		\brief
@@ -199,6 +197,9 @@ namespace png {
 
 			//Scene
 			void fromMenuToLevel();
+			MonoString* getCurrentScene();
+			void loadScene(MonoString* scene, double transitionTime);
+
 		}
 	}
 

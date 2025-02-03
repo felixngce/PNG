@@ -24,9 +24,7 @@ namespace png
             {
                 if(inputType.isMousePressed(0))
                 {
-
-                    internalCall.fromMenuToLevel();
-                  
+                    sceneType.loadScene("Game_Libra_01", 3.0);
                 }
                 else if(inputType.isMouseReleased(0))
                 {

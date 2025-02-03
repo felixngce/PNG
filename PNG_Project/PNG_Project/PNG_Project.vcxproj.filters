@@ -84,7 +84,16 @@
     </ClCompile>
     <ClCompile Include="InputLogic.cpp" />
     <ClCompile Include="SceneManager.cpp" />
-    <ClCompile Include="Animation.cpp" />
+    <ClCompile Include="DragAndDrop.cpp" />
+    <ClCompile Include="Animation.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Controller.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimationClip.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -211,7 +220,16 @@
     <ClInclude Include="InputLogic.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="SceneManager.h" />
-    <ClInclude Include="Animation.h" />
+    <ClInclude Include="DragAndDrop.h" />
+    <ClInclude Include="Animation.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Controller.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimationClip.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -313,6 +331,9 @@
     </Filter>
     <Filter Include="Shaders">
       <UniqueIdentifier>{449614ee-c103-4a02-91c1-485a0e5f293c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Animation">
+      <UniqueIdentifier>{e3262188-18d5-493b-ba0c-348a8de8a5a2}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
