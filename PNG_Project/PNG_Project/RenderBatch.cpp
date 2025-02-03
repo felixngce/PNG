@@ -355,7 +355,7 @@ namespace png {
 
 
 			// now advance cursors for next glyph (note that advance is number of 1/64 pixels)
-			startX += size.x; // bitshift by 6 to get value in pixels (2^6 = 64)
+			startX += size.x; 
 		}
 	}
 

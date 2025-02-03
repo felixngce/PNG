@@ -46,7 +46,9 @@ namespace png
 	float globalRed = 0.0f;
 	float globalGreen = 1.0f;
 	float globalBlue = 0.0f;
-	float globalAlpha = 0.5f;
+	float globalAlpha = 0.8f;
+	float globalX = -0.99f;
+	float globalY = 0.1f;
 
 
 	ImVec2 engineType::windowPos{ 0,0 };
@@ -66,7 +68,7 @@ namespace png
 		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
 		 "../Extern/Assets/Font/Libra.ttf"
 	};
-
+	const char* fontPathss = "../Extern/Assets/Font/Libra.ttf";
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -579,6 +581,10 @@ namespace png
 		}
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
 		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
+
+		ImGui::InputFloat("X-Axis Position", &globalX, 0.005f, 1.0f, "% .3f");
+		ImGui::InputFloat("Y-Axis Position", &globalY, 0.005f, 1.0f, "% .3f");
+
 		if (ImGui::Button("Size +")) {
 			globalTextSizeX = globalTextSizeX + 0.005f;
 			globalTextSizeY = globalTextSizeY + 0.01f;
@@ -592,6 +598,7 @@ namespace png
 		ImGui::InputFloat("Y-Axis Scaling", &globalTextSizeY, 0.01f, 1.0f, "% .3f");
 		if (ImGui::Checkbox("Scale Together", &check)) {
 			// IDK PLEASE THINK OF A SOLUTION ASAP ON HOW TO MAKE  X N Y SYNC
+
 		}
 
 		if (ImGui::Button("BOLD")) {
@@ -624,6 +631,25 @@ namespace png
 		ImGui::InputFloat("Red", &globalRed, 0.0f, 255.0f, "% 0.3f");
 		ImGui::InputFloat("Green", &globalGreen, 0.0f, 255.f, "% 0.3f");
 		ImGui::InputFloat("Blue", &globalBlue, 0.0f, 255.0f, "% 0.3f");
+		ImGui::InputFloat("Alpha", &globalAlpha, 0.0f, 255.0f, "% 0.3f");
+
+
+		// CHANGING INTO SCRIPT
+		bool textColumnsChange = false;
+		if (textColumnsChange) {
+			textComponentType textComponentExample;
+			textComponentExample.text = "HelloWorld";
+			textComponentExample.ttf = "../Extern/Assets/Font/Libra.ttf";
+			textComponentExample.pos = { 0,0 };
+			textComponentExample.scale = { 10,10 };
+
+			componentFactory.setComponent<textComponentType>(HUDSystem::selectedEntity, textComponentExample);
+
+			if (ImGui::Button("Create Text")) {
+				//componentFactory.addEntity @SERENE HERE
+
+			}
+		}
 
 
 
