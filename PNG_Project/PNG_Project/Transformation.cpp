@@ -63,6 +63,9 @@ namespace png {
 
 				//float scaleX = xformData.scale.x * (width / GLHelper::width);  // Scale relative to the width
 				//float scaleY = xformData.scale.y * (height / GLHelper::height); // Scale relative to the height
+				if (texData.textureName == "") {
+					continue;
+				}
 				textureType texAssetData = assetsManager.getAsset<textureType>(texData.textureName);
 
 				float scaleX = texAssetData.width  * xformData.scale.x;

@@ -327,7 +327,7 @@ namespace png {
 
 
 		void addSquareEntity();
-		void addTextEntity(textComponentType textComponentExample);
+		void addTextEntity(textComponentType& textComponentExample);
 	private:
 		/*********************************Helper************************************/
 		/*

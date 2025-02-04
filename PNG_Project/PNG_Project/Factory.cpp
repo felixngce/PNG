@@ -361,7 +361,7 @@ namespace png {
 	}
 
 	
-	void factoryType::addTextEntity(textComponentType textComponentExample) {
+	void factoryType::addTextEntity(textComponentType& textComponentExample) {
 		entityType sqrEntityId{};
 		sqrEntityId = addEntity();
 
@@ -410,7 +410,7 @@ namespace png {
 		setComponent<xformMatrixComponentType>(sqrEntityId, xformMatrix);
 
 		textureComponentType texture{};
-		texture.textureName = "Tile_Cracked_Star_Fill";
+		texture.textureName = "";
 		setComponent<textureComponentType>(sqrEntityId, texture);
 
 		spriteSheetComponentType spriteSheet{};

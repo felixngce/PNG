@@ -638,19 +638,21 @@ namespace png
 		static bool textColumnsChange = false;	
 		
 		
-		textComponentType textComponentExample;
-		if (textColumnsChange) {
-			textComponentType textComponentExample;
-			textComponentExample.text = globalText;
-			textComponentExample.ttf = fontPaths[item_current];
+		//textComponentType textComponentExample;
+		/*if (textColumnsChange) {
 
-			//componentFactory.setComponent<textComponentType>(componentIDType::kText);
-
-			
-		}
+		}*/
 		if (ImGui::Button("Create Text")) {
 			//componentFactory.addEntity @SERENE HERE
+
 			if (globalText != NULL || globalText != "") {
+				textComponentType textComponentExample;
+				textComponentExample.text = globalText;
+				textComponentExample.ttf = fontPaths[item_current];
+
+				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
+
+
 				textColumnsChange = true;
 				componentFactory.addTextEntity(textComponentExample);
 				objectNames.clear();
