@@ -56,6 +56,7 @@ namespace png
                 }
             }
             #endregion
+
             #region Start Game
             if (exiting)
             {
