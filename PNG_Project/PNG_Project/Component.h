@@ -43,7 +43,7 @@ namespace png {
 		kTexture,
 		kSpriteSheet,
 		kBoxCollider2D,
-		kScript
+		kScript,
 		kName,
 		kAnimator,
 		kText

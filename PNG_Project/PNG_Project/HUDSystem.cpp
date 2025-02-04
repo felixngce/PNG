@@ -369,7 +369,6 @@ namespace png
 		static std::string curAnimationController{};
 		/*End Assets Explorer Here*/
 
-		static float animationSpeedVar{};
 		assetsManager.getFMODSystem();
 		
 
