@@ -336,7 +336,46 @@ namespace png
 		//double mousePosy;
 		//InputHandler::getMousePosition(mousePosx, mousePosy);
 		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
+		if (ImGui::BeginDragDropTarget()) {
+			if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ASSET_TO_DOCKSPACE")) {
+				std::string droppedFile = (const char*)payload->Data;  // Get file path
+				std::cout << "dropped file name: " << droppedFile << std::endl;
+				if (droppedFile.find("Scene") != std::string::npos) {
+					//std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("/") + 1);
+					
+					std::cout << "Loading Scene: " << droppedFile << std::endl;
+					entitiesArr.clear();
+					objectNames.clear();
+					componentFactory.deserializeAllEntity(droppedFile);
+					std::cout << "Scene Loaded: " << droppedFile << std::endl;
+					/*std::string fileNameScene = droppedFile.substr(0, droppedFile.find_last_of("\\"));
+					std::cout << "Scene Loaded: " << fileNameScene << std::endl;
 
+					sceneManager.changeScene(fileNameScene);*/
+				}
+				else if (droppedFile.find("Prefab") != std::string::npos) {
+					//std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("/") + 1);
+					std::cout << "Instantiating Prefab: " << droppedFile << std::endl;
+					int newEntityID = static_cast<int>(entitiesArr.size());
+					entitiesArr.push_back(newEntityID);
+
+					std::string newObjectName = "GameObject" + std::to_string(newEntityID);
+					objectNames.push_back(newObjectName);
+
+					nameComponentType nameComponent;
+					nameComponent.name = newObjectName;
+					componentFactory.setComponent<nameComponentType>(newEntityID, nameComponent);
+
+					componentFactory.loadPrefab(droppedFile);
+					std::cout << "Prefab Instantiated: " << newObjectName << " from " << droppedFile << std::endl;
+				}
+				else {
+					std::string fileNameScene = droppedFile.substr(0, droppedFile.find_last_of("/"));
+					std::cout << "Unhandled asset type: " << fileNameScene << std::endl;
+				}
+			}
+			ImGui::EndDragDropTarget();
+		}
 
 
 		gui::end();
@@ -751,6 +790,14 @@ namespace png
 
 					}
 				}
+				// Enable drag-and-drop for assets
+				if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
+					std::string filePath = path.string();
+					ImGui::SetDragDropPayload("ASSET_TO_DOCKSPACE", filePath.c_str(), filePath.size() + 1);
+
+					ImGui::Text(("Dragging: " + relativePathString).c_str());
+					ImGui::EndDragDropSource();
+				}
 				// Add a right-click context menu for files
 				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
 	
@@ -808,6 +855,7 @@ namespace png
 			}
 			ImGui::EndPopup();
 		}
+
 		ImGui::End();
 		/*End Assets Explorer Here*/
 

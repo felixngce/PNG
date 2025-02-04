@@ -203,6 +203,7 @@ namespace png {
 	entityType factoryType::loadPrefab(std::string prefabName) {
 		std::string fullPath = "../Extern/Assets/Prefab/" + prefabName + ".json";
 		rapidjson::Document document;
+		std::cout << "prefab name: " << fullPath << '\n';
 		if (fileManagerType::getInstance().readJSON(fullPath, document)) return deserializeEntity(document);
 		else return SIZE_MAX;
 	}
