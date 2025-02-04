@@ -99,6 +99,8 @@ namespace png {
 		setSignature(componentIDType::kPosition);
 		setSignature(componentIDType::kXForm);
 		setSignature(componentIDType::kTexture);
+		//Added
+		//setSignature(componentIDType::kText);
 
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
@@ -183,7 +185,8 @@ namespace png {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
 				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
-				//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
+				//added
+				//textComponentType textData = componentFactory.getComponentData<textComponentType>(i);
 
 				//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
 
@@ -608,16 +611,47 @@ namespace png {
 		float userInputGreen(globalGreen);
 		float userInputBlue(globalBlue);
 		float userInputAlpha(globalAlpha);
+		float userInputX(globalX);
+		float userInputY(globalY);
+
+		for (size_t i = 0; i < componentFactory.getMaxEntity(); i++) {
+			if (componentFactory.hasComponent<textComponentType>(i)
+				&& componentFactory.hasComponent<positionComponentType>(i)
+				&& componentFactory.hasComponent<xformComponentType>(i)
+				&& componentFactory.hasComponent<colorComponentType>(i))
+			{
+				textComponentType text = componentFactory.getComponentData<textComponentType>(i);
+				positionComponentType pos = componentFactory.getComponentData<positionComponentType>(i);
+				xformComponentType scale = componentFactory.getComponentData<xformComponentType>(i);
+				colorComponentType color = componentFactory.getComponentData<colorComponentType>(i);
+				
+				// Scaling the value to fit 
+				pos.pos.x = pos.pos.x / 1000;
+				pos.pos.y = pos.pos.y / 1000;
+				scale.scale.x = scale.scale.x / 20;
+				scale.scale.y = scale.scale.y / 10;
+				
+				glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
+				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
+				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
+
+				
+				RenderBatch::DrawString(text.text, glm::vec2(pos.pos.x, pos.pos.y),
+					glm::vec2(scale.scale.x, scale.scale.y),
+					glm::vec4(color.r, color.g, color.b, color.a), 27);
+			}
+		}
 		
-		RenderBatch::DrawString(userInput,  
-								glm::vec2(-0.99f, 0.1f),
+	/*	RenderBatch::DrawString(userInput,  
+								glm::vec2(userInputX, userInputY),
 								glm::vec2(userInputTextX, userInputTextY), 
 								glm::vec4(userInputRed, userInputGreen, userInputBlue, userInputAlpha), 
-								27);
+								27);*/
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
 		//================ BATCH RENDERING ================//
+		
 		//drawSelectedEntityOutline(HUDSystem::getSelectedEntity());
 		//static bool prevValue = true;
 		if (currentContextType::getInstance().getSceneContext().getTransitionState() != transitionStateType::kNone) {

@@ -194,8 +194,6 @@ namespace png {
         lineHeight = 0;
         ascent = 0;
         descent = 0;
-
-        std::cout << "FontRenderer: Cleared cache and reset font data." << std::endl;
     }
 
 
@@ -206,11 +204,8 @@ namespace png {
         // Step 2: Load the new font
         bool success = LoadFont(fontPath, fontSize, textureSlot);
         if (!success) {
-            std::cerr << "FontRenderer: Failed to reload font: " << fontPath << std::endl;
             return false;
         }
-
-        std::cout << "FontRenderer: Successfully reloaded font: " << fontPath << std::endl;
         return true;
     }
 

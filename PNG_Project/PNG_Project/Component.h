@@ -108,9 +108,7 @@ namespace png {
 
 	struct textComponentType {
 		std::string text;
-		Vector2DType pos;
-		Vector2DType scale;
-
+		std::string ttf;
 	};
 	////////////
 	
