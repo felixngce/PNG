@@ -94,7 +94,7 @@ namespace InputEvents {
     public:
         using EventCallback = std::function<void(const Event&)>;
 
-        void registerListener(const std::type_index& eventType, EventCallback callback);
+        void registerListener(const std::type_index& eventType, EventCallback callback, ...);
         void dispatch(const Event& event);
 
     private:

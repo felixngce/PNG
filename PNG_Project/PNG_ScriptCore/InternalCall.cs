@@ -80,6 +80,10 @@ namespace png
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void fromMenuToLevel();
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static string getCurrentScene();
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void loadScene(string scene, double transitionTime);
 
     }
 }

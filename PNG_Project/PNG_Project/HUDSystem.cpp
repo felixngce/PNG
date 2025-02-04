@@ -22,6 +22,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "ScriptEngine.h"
 #include "Component.h"
 #include <set>
+#include "DragAndDrop.h"
+
 namespace png
 {
 
@@ -93,6 +95,13 @@ namespace png
 	entityType HUDSystem::curRefEntityID{ NO_ENTITY };
 	std::string HUDSystem::curNewRefEntity{};
 	entityType HUDSystem::curNewRefEntityID{ NO_ENTITY };
+
+	static bool deletionTrigger = false;
+	static std::string itemToDelete;
+	static bool popupOpened = false; // Track whether the popup was already opened
+
+	static bool clipEditorOpen = false;
+
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -165,6 +174,94 @@ namespace png
 				SetItemSelected(GetStorageIdFromIndex(item_next_idx_to_select), true);
 		}
 	};
+	void DrawGraphBackground() {
+		// Get the current window's position and size
+		ImVec2 windowPos = ImGui::GetWindowPos();
+		ImVec2 windowSize = ImGui::GetWindowSize();
+
+		// Set the size of the grid cells and the spacing between them
+		const float cellSize = 20.0f;  // Each grid cell size (smaller size for more cells)
+		const int gridGroupSize = 10;  // 10x10 grid group (cells per group)
+		const float lineWidth = 1.0f;  // Line thickness for both outer and inner lines
+
+		// Get the draw list for the current window
+		ImDrawList* drawList = ImGui::GetWindowDrawList();
+
+		// Background color (grey)
+		ImU32 bgColor = IM_COL32(96, 92, 92, 255);  // Light grey background
+		// Outer grid line color (black with full opacity)
+		ImU32 outerLineColor = IM_COL32(0, 0, 0, 255);
+		// Inner grid line color (faded black, reduced opacity)
+		ImU32 innerLineColor = IM_COL32(0, 0, 0, 50);
+
+		// Draw the background color for the entire window
+		drawList->AddRectFilled(windowPos, ImVec2(windowPos.x + windowSize.x, windowPos.y + windowSize.y), bgColor);
+
+		// Loop to draw the 10x10 grid groups (thicker lines for outer groups)
+		for (float x = 0.0f; x < windowSize.x; x += cellSize * gridGroupSize) {
+			for (float y = 0.0f; y < windowSize.y; y += cellSize * gridGroupSize) {
+				// Draw the thicker outer black line that separates the groups (use outerLineColor)
+				drawList->AddLine(ImVec2(windowPos.x + x, windowPos.y + y),
+					ImVec2(windowPos.x + x, windowPos.y + y + windowSize.y),
+					outerLineColor, lineWidth); // Vertical line
+
+				drawList->AddLine(ImVec2(windowPos.x + x, windowPos.y + y),
+					ImVec2(windowPos.x + x + windowSize.x, windowPos.y + y),
+					outerLineColor, lineWidth); // Horizontal line
+			}
+		}
+
+		// Loop to draw the thinner lines that separate individual cells (faded inner lines)
+		for (float x = 0.0f; x < windowSize.x; x += cellSize) {
+			for (float y = 0.0f; y < windowSize.y; y += cellSize) {
+				// Draw the inner grid lines (use innerLineColor to make them more faded)
+				drawList->AddLine(ImVec2(windowPos.x + x, windowPos.y + y),
+					ImVec2(windowPos.x + x, windowPos.y + y + windowSize.y),
+					innerLineColor, lineWidth); // Vertical line
+
+				drawList->AddLine(ImVec2(windowPos.x + x, windowPos.y + y),
+					ImVec2(windowPos.x + x + windowSize.x, windowPos.y + y),
+					innerLineColor, lineWidth); // Horizontal line
+			}
+		}
+	}
+
+	void openAnimationClipEditor() {
+		// This is a simple setup, you can extend it to include an actual animation clip editor UI
+		ImGui::SetNextWindowSize(ImVec2(800, 400)); // Set the size of the animation clip editor window
+		ImGui::Begin("Animation Clip Editor");
+
+		// Display the name of the selected state
+		//ImGui::Text("Editing animation for state: %s", selectedState.name.c_str());
+
+		// Add a timeline for keyframes (dummy example)
+		float timelineStart = 0.0f;
+		float timelineEnd = 10.0f;
+		ImGui::SliderFloat("Timeline", &timelineStart, 0.0f, 10.0f);
+
+		// Display keyframes in the timeline (for now it's just a static list, replace with actual keyframes)
+		ImGui::Text("Keyframes:");
+		ImGui::Indent();
+		for (int i = 0; i < 5; ++i) {
+			ImGui::Text("Keyframe %d: %.2f", i, timelineStart + i);
+		}
+		ImGui::Unindent();
+
+		// Add buttons for adding/removing keyframes
+		if (ImGui::Button("Add Keyframe")) {
+			// Add a keyframe at the current timeline position
+			std::cout << "Adding keyframe at time: " << timelineStart << std::endl;
+		}
+
+		if (ImGui::Button("Remove Keyframe")) {
+			// Remove the keyframe (if any)
+			std::cout << "Removing keyframe at time: " << timelineStart << std::endl;
+		}
+
+		// You can extend this window with more controls to manipulate the animation, such as easing, duration, etc.
+
+		ImGui::End();
+	}
 
 	void HUDSystem::initialize(GLFWwindow* window) {
 		//IMGUI_CHECKVERSION();
@@ -269,6 +366,10 @@ namespace png
 	}
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
 		
+		static std::string curAnimationController{};
+		/*End Assets Explorer Here*/
+
+		static float animationSpeedVar{};
 		assetsManager.getFMODSystem();
 		
 
@@ -303,7 +404,7 @@ namespace png
 		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);*/
 		static bool hasBeenPaused = false;
-
+		/*
 		//ALT TAB
 		if (!inputLogicSystemType::isFocused(window)) {
 			glfwIconifyWindow(window);
@@ -327,6 +428,7 @@ namespace png
 				hasBeenPaused = false;
 			}
 		}
+		*/
 
 		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
 
@@ -347,10 +449,10 @@ namespace png
 		}
 
 
-		if (InputHandler::faded == true) {
+		/*if (InputHandler::faded == true) {
 			sceneManager.changeScene("Game_Libra_01");
 			InputHandler::faded = false;
-		}
+		}*/
 		/*------------------------------------------- end of scene manager code ------------------------------------*/
 
 		gui::load();
@@ -454,6 +556,117 @@ namespace png
 			HUDSystem::selectedEntity = NO_ENTITY;
 		}
 		/////////////////////////////////////////////////////////////////////////////////////
+
+		/////// object hierachy and layering /////////
+		/// TODO ///
+		/*
+		do the parent child file
+		renaming of object
+		*/
+
+		ImGui::SeparatorText("Object Layer");
+
+		// Temporary buffer for renaming
+		static char renameBuffer[128] = ""; // buffer for renaming
+		static int draggingIndex = -1; // variable for drag and drop reordering
+
+		// Create the object list
+		if (selectedEntity) {
+			currItemIndex = static_cast<int>(selectedEntity);
+		}
+
+		// Display the "Background" option
+		if (ImGui::Selectable("Background", currItemIndex == -2)) {
+			currItemIndex = -2;
+			selectedEntity = NO_ENTITY;
+			for (int i = 0; i < 3; i++) {
+				color[i] = bg[i];
+			}
+		}
+
+		// Display the list of entities
+		std::string objectsName = "GameObject"; // string name
+		for (int i = 0; i < entitiesArr.size(); i++) {
+			ImGui::PushID(i);
+			bool isSelected = (currItemIndex == entitiesArr[i]);
+
+			// display entity name
+			if (ImGui::Selectable((objectsName + std::to_string(entitiesArr[i])).c_str(), isSelected)) {
+				currItemIndex = static_cast<int>(entitiesArr[i]);  // Update the selected item
+				selectedEntity = entitiesArr[i];  // Save the selected item
+			}
+
+			// Handle drag-and-drop reordering
+			if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
+				draggingIndex = i; // Start dragging this item
+
+				// Provide drag payload (index of the dragged object)
+				ImGui::SetDragDropPayload("ENTITY_REORDER", &i, sizeof(int));
+
+				// Visual feedback during drag
+				ImGui::Text(("Dragging: " + objectsName).c_str());
+				ImGui::EndDragDropSource();
+			}
+
+			if (ImGui::BeginDragDropTarget()) {
+				if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ENTITY_REORDER")) {
+					int sourceIndex = *(const int*)payload->Data;
+
+					// Swap the objects in the array
+					std::swap(entitiesArr[sourceIndex], entitiesArr[i]);
+
+					// Update selection index if necessary
+
+					if (selectedEntity == entitiesArr[sourceIndex]) {
+						selectedEntity = entitiesArr[i]; // Update to the new position of the swapped entity
+					}
+					else if (selectedEntity == entitiesArr[i]) {
+						selectedEntity = entitiesArr[sourceIndex];
+					}
+
+					draggingIndex = -1; // Reset dragging state
+				}
+				ImGui::EndDragDropTarget();
+			}
+
+			ImGui::PopID();
+
+
+			// rename the layer
+			//for (int i = 0; i < objectsName.size(); ++i) {
+			//	bool isSelected = (selectedEntity == i);
+
+			//	// Display object name
+			//	ImGui::Text((std::to_string(i) + ": " + objectsName[i]).c_str());
+			//	ImGui::SameLine();
+
+			//	// Select the object
+			//	if (ImGui::Selectable(("Select##" + std::to_string(i)).c_str(), isSelected)) {
+			//		selectedEntity = i;
+
+			//		// Copy the current name into the buffer for editing
+			//		strncpy(renameBuffer, objectsName[i].c_str(), sizeof(renameBuffer));
+			//		renameBuffer[sizeof(renameBuffer) - 1] = '\0'; // Null-terminate the buffer
+			//	}
+
+			//	// If this object is selected, show an InputText for renaming
+			//	if (isSelected) {
+			//		ImGui::PushID(i); // Ensure unique ID for the input field
+			//		if (ImGui::InputText("##Rename", renameBuffer, IM_ARRAYSIZE(renameBuffer),
+			//			ImGuiInputTextFlags_EnterReturnsTrue)) {
+			//			// Update the object's name when Enter is pressed
+			//			objectsName[i] = std::string(renameBuffer);
+			//		}
+			//		ImGui::PopID();
+			//	}
+			//}
+
+
+
+
+		}
+
+		////////////////////////////////////////////////////////////////////
 		gui::end();
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
@@ -520,6 +733,21 @@ namespace png
 		//ImGui::Begin("Assets Explorer", 0);
 		static std::filesystem::path assetsPath = "../Extern/Assets";
 		static std::filesystem::path mCurrentDirectory = "../Extern/Assets";
+
+
+		// Process dropped files
+		if (!png::DragAndDrop::getDroppedFiles().empty()) {
+			std::cout << "Processing dropped files...\n";
+			png::DragAndDrop::processDroppedFiles(assetsPath.string());
+			/*
+			// Refresh entities array if needed
+			for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
+				if (componentFactory.entityIsActive(i)) {
+					entitiesArr.emplace_back(i);
+				}
+			}*/
+			std::cout << "Assets refreshed.\n";
+		}
 		if (mCurrentDirectory != std::filesystem::path(assetsPath)) {
 			if (ImGui::Button("<-")) {
 				mCurrentDirectory = mCurrentDirectory.parent_path();
@@ -593,14 +821,140 @@ namespace png
 
 					}
 				}
+				// Add a right-click context menu for files
+				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
+
+
+					// Set up the delete action
+					if (ImGui::MenuItem("Delete File")) {
+						deletionTrigger = true;              // Trigger the confirmation
+						itemToDelete = path.string();         // Save the file path
+						ImGui::CloseCurrentPopup();           // Close the context menu
+					}
+					ImGui::EndPopup();
+				}
+
+				// Open the confirmation popup if triggered
+				if (deletionTrigger && !popupOpened) {
+					ImGui::OpenPopup("Confirm Deletion");
+					popupOpened = true;
+				}
+
+
+
 			}
+		}
+		// Confirm Deletion Popup
+		if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+			// Render the message only once per popup session
+			std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
+			ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
+
+			// "Yes" button deletes the file
+			if (ImGui::Button("Yes")) {
+				try {
+					std::filesystem::remove(itemToDelete);
+					std::cout << "Deleted file: " << fileName << std::endl;
+				}
+				catch (const std::filesystem::filesystem_error& e) {
+					std::cerr << "Error deleting file: " << e.what() << std::endl;
+				}
+				// Reset state after deletion
+				deletionTrigger = false;
+				popupOpened = false;
+
+				ImGui::CloseCurrentPopup();
+			}
+
+			ImGui::SameLine();
+
+			// "No" button cancels the operation
+			if (ImGui::Button("No")) {
+				// Reset state after cancellation
+				deletionTrigger = false;
+				popupOpened = false;
+
+				ImGui::CloseCurrentPopup();
+			}
+			ImGui::EndPopup();
 		}
 		ImGui::End();
 		/*End Assets Explorer Here*/
 
+		/*Animation Controller Editor starts here*/
+		const std::unordered_map<std::string, controllerAssetType> controllerClassMap = assetsManager.getAllAssets<controllerAssetType>();
+		if (componentFactory.hasComponent<animatorComponentType>(HUDSystem::selectedEntity)) {
+		std::string controllerName = componentFactory.getComponentData<animatorComponentType>(HUDSystem::selectedEntity).controller;
+		controllerAssetType selectedController = assetsManager.getAsset<controllerAssetType>(controllerName);
+		ImVec2 ctrllerWindowSize = { 1000.f, 1000.f };
+		ImGui::SetWindowSize(ctrllerWindowSize);
+			ImGui::Begin("Animation Controller", nullptr);
+			DrawGraphBackground();
+			ImVec2 windowPos = ImGui::GetWindowPos();
+			ImVec2 mousePos = ImGui::GetMousePos();
+			std::cout << selectedController.states.size() << std::endl;
+			for (size_t i = 0; i < selectedController.states.size(); i++) {
 
+				auto& state = selectedController.states[i];
+				ImVec2 statePos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 +windowPos.y + static_cast<float>(i) * 100 + 50};
+				// Draw the rectangle for the state
+				ImVec2 statePos2{ statePos.x + 120, statePos.y + 40 };
+				if (selectedController.states[i].name == selectedController.entryState)
+					ImGui::GetWindowDrawList()->AddRectFilled(statePos, statePos2, IM_COL32(0, 255, 0, 255));
+				else
+					ImGui::GetWindowDrawList()->AddRectFilled(statePos, statePos2, IM_COL32(128, 128, 128, 255));
 
+				// Draw the name of the state inside the rectangle
+				ImGui::GetWindowDrawList()->AddText({statePos.x + 30, statePos.y + 10}, IM_COL32(0, 0, 0, 255), state.name.c_str());
 
+				statePos = { 0,0 };
+
+				if (ImGui::IsMouseClicked(0) && ImGui::IsMouseHoveringRect(statePos, statePos2)) {
+					// This state was clicked, open the animation clip editor window for this state
+					clipEditorOpen = true;
+
+				}
+			}
+			// Draw arrows between the states
+			for (size_t i = 0; i < selectedController.states.size() - 1; i++) {
+				ImVec2 startPos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };               // Starting state position
+				ImVec2 endPos = { 50 + static_cast<float>(i + 1) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i + 1) * 100 + 50 };             // Ending state position
+
+				// Calculate the midpoint between the two states
+				ImVec2 midStart = ImVec2(startPos.x + 60, startPos.y + 20);  // Center of the starting state
+				ImVec2 midEnd = ImVec2(endPos.x + 60, endPos.y + 20);      // Center of the ending state
+
+				// Draw a white line between the two states
+				ImGui::GetWindowDrawList()->AddLine(midStart, midEnd, IM_COL32(255, 255, 255, 255), 2.0f);
+
+				// Calculate the direction vector from midStart to midEnd
+				ImVec2 direction = ImVec2(midEnd.x - midStart.x, midEnd.y - midStart.y);
+
+				// Normalize the direction vector
+				float length = sqrt(direction.x * direction.x + direction.y * direction.y);
+				direction = ImVec2(direction.x / length, direction.y / length);
+
+				// Perpendicular vector for the arrowhead
+				ImVec2 perpendicular = ImVec2(-direction.y, direction.x);
+
+				// Arrowhead size
+				float arrowSize = 10.0f;
+
+				// Calculate the positions of the arrowhead (perpendicular direction from the end of the line)
+				ImVec2 arrowLeft = ImVec2(midEnd.x - direction.x * arrowSize + perpendicular.x * 5, midEnd.y - direction.y * arrowSize + perpendicular.y * 5);
+				ImVec2 arrowRight = ImVec2(midEnd.x - direction.x * arrowSize - perpendicular.x * 5, midEnd.y - direction.y * arrowSize - perpendicular.y * 5);
+
+				// Draw the arrowhead (filled triangle)
+				ImGui::GetWindowDrawList()->AddTriangleFilled(midEnd, arrowLeft, arrowRight, IM_COL32(255, 255, 255, 255));
+			}
+			ImGui::End();
+
+		}
+
+		if (clipEditorOpen) {
+			openAnimationClipEditor();
+		}
+	
 
 		//std::string objectName = "GameObject";
 		// Load all texture assets for material
@@ -1324,6 +1678,49 @@ namespace png
 			}
 
 
+			ImGui::EndCombo();
+		}
+
+		ImGui::SeparatorText("Animator");
+		//Selction for animation controller
+		if (ImGui::BeginCombo("Controller", curAnimationController.empty() ? "Select Controller" : curAnimationController.c_str())) {
+			std::for_each(std::begin(controllerClassMap), std::end(controllerClassMap), [this](const std::pair<const std::string, controllerAssetType>& controllerClass) {
+				bool isSelected = !curAnimationController.empty();
+				if (ImGui::Selectable(controllerClass.first.c_str(), isSelected)) {
+					//std::cout << controllerClass.second.controllerName << std::endl;
+					//std::cout << controllerClass.second.entryState << std::endl;
+					//std::for_each(controllerClass.second.parameters.begin(), controllerClass.second.parameters.end(), [this](const parameterControllerType& parameter) {
+					//	std::cout << parameter.name << std::endl;
+					//	std::cout << parameter.type << std::endl;
+					//	std::cout << parameter.defaultValue << std::endl;
+					//	});
+					//std::cout << "Loop:" << std::endl;
+					//std::for_each(controllerClass.second.states.begin(), controllerClass.second.states.end(), [this](const stateControllerType& state) {
+					//	std::cout << state.name << std::endl;
+					//	std::cout << state.animationClip << std::endl;
+					//	std::cout << state.loop << std::endl;
+					//	std::for_each(state.transitions.begin(), state.transitions.end(), [this](const transitionControllerType& transition) {
+					//		std::cout << transition.toState << std::endl;
+					//		std::cout << transition.exitTime << std::endl;
+					//		std::cout << transition.transitionDuration << std::endl;
+					//		std::for_each(transition.conditions.begin(), transition.conditions.end(), [this](const conditionsControllerType& condition) {
+					//			std::cout << condition.parameter << std::endl;
+					//			std::cout << condition.comparison << std::endl;
+					//			std::cout << condition.value << std::endl;
+					//			});
+					//		});
+					//	});
+					curAnimationController = controllerClass.first;
+					if (HUDSystem::selectedEntity != NO_ENTITY) {
+						animatorComponentType animatorComponent{};
+						animatorComponent.controller = controllerClass.first;
+						componentFactory.setComponent<animatorComponentType>(HUDSystem::selectedEntity, animatorComponent);
+					}
+				}
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				}
+				});
 			ImGui::EndCombo();
 		}
 

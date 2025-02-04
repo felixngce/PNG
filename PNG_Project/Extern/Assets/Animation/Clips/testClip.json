@@ -1,0 +1,82 @@
+{
+    "animationClips": [
+      {
+        "stateName": "Idle",
+  
+        "clipPath": "Assets/Animations/Idle.anim",
+  
+        "duration": 3.0,
+  
+        "loop": true,
+  
+        "events": [
+          {
+            "time": 0.0,
+            "type": "function",
+            "functionName": "startIdleFX" 
+          },
+          {
+            "time": 1.5,
+            "type": "function",
+            "functionName": "playFootstepSound"
+          },
+          {
+            "time": 2.5,
+            "type": "function",
+            "functionName": "spawnParticles"
+          }
+        ],
+  
+        "textures": [
+          {
+            "texturePath": "Assets/Textures/Idle_Base.png",
+            "startTime": 0.0,
+            "endTime": 1.0
+          },
+          {
+            "texturePath": "Assets/Textures/Idle_Blink.png",
+            "startTime": 1.0,
+            "endTime": 1.5
+          },
+          {
+            "texturePath": "Assets/Textures/Idle_Base.png",
+            "startTime": 1.5,
+            "endTime": 3.0
+          }
+        ]
+      },
+      {
+        "stateName": "Move",
+  
+        "clipPath": "Assets/Animations/tileMoving.anim",
+  
+        "duration": 2.0,
+        "loop": true,
+  
+        "events": [
+          {
+            "time": 0.0,
+            "type": "function",
+            "functionName": "playMovingSound"
+          },
+          {
+            "time": 1.0,
+            "type": "function",
+            "functionName": "shakeCamera"
+          }
+        ],
+        "textures": [
+          {
+            "texturePath": "Assets/Textures/MoveStage1.png",
+            "startTime": 0.0,
+            "endTime": 1.0
+          },
+          {
+            "texturePath": "Assets/Textures/MoveStage2.png",
+            "startTime": 1.0,
+            "endTime": 2.0
+          }
+        ]
+      }
+    ]
+  }

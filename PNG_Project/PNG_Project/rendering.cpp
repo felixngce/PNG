@@ -211,9 +211,6 @@ namespace png {
 		}
 		//=================================================== INSTANCING LOGIC ===========================================================//
 		render();
-		if (InputHandler::fade == true) {
-			renderingSystemType::drawFadeInOut();
-		}
 		displayFrameBuffer(frameBufferTexture);
 
 		// Sends game frame to imgui to render as texture
@@ -507,29 +504,18 @@ namespace png {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 		shaderType basicSpriteAlpha = assetsManager.getAsset<shaderType>("Basic_Sprite_Alpha");
 		textureType fadeTexture = assetsManager.getAsset<textureType>("Black_Texture");
-		static float alpha = 0.0f;
+		sceneContextType& sceneContext = currentContextType::getInstance().getSceneContext();
+		float alpha = static_cast<float>(sceneContext.accumulatedTransTime / sceneContext.getTransitionTime());
 		audioType currBGMAudio = assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm");
 
 		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 	//	static bool fadeIn = true;
-		if (fadeIn) {
-			alpha += 0.005f;
+		//????? MOve to Audio????
+		if (sceneContext.getTransitionState() == transitionStateType::kOnExit) {
 			audioSystemType::setChannelVolume(bgmChannelId, audioSystemType::getBGM() * (1 - alpha), currBGMAudio.volume);
-			if (alpha >= 1.0f) {
-				alpha = 1.0f;
-				fadeIn = false;
-				InputHandler::faded = true;
-			}
 		}
 		else {
-			alpha -= 0.005f;
 			audioSystemType::setChannelVolume(bgmChannelId, audioSystemType::getBGM() * (1 - alpha), currBGMAudio.volume);
-			if (alpha <= 0.0f) {
-				alpha = 0.0f;
-				fadeIn = true;
-
-				InputHandler::fade = false;
-			}
 		}
 
 		glUseProgram(basicSpriteAlpha.id);
@@ -614,7 +600,7 @@ namespace png {
 		//================ BATCH RENDERING ================//
 		//drawSelectedEntityOutline(HUDSystem::getSelectedEntity());
 		//static bool prevValue = true;
-		if (InputHandler::fade == true) {
+		if (currentContextType::getInstance().getSceneContext().getTransitionState() != transitionStateType::kNone) {
 			renderingSystemType::drawFadeInOut();
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);

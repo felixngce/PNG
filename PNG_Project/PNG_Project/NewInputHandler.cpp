@@ -367,7 +367,7 @@ void onMouseMove(const InputEvents::Event& event) {
 }
 
 // Function to register a listener for a specific event type in Dispatcher
-void InputEvents::Dispatcher::registerListener(const std::type_index& eventType, EventCallback callback) {
+void InputEvents::Dispatcher::registerListener(const std::type_index& eventType, EventCallback callback,...) {
     listeners[eventType].push_back(std::move(callback)); // Add listener to event type
 }
 
