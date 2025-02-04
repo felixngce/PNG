@@ -200,12 +200,8 @@
                 "Width": 400.0,
                 "Height": 121.0
             },
-            "Script Component": {
-                "Script Name": "png.MainQuitButton",
-                "Referenced Entities": []
-            },
             "Name Component": {
-                "Entity Name": "Quit Button"
+                "Entity Name": ""
             }
         }
     ]
