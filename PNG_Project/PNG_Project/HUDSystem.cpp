@@ -25,6 +25,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "HUDSystem.h"
 #include "ScriptEngine.h"
 #include "DragAndDrop.h"
+#include "iostream"
 
 namespace png
 {
@@ -45,8 +46,10 @@ namespace png
 	float globalRed = 0.0f;
 	float globalGreen = 1.0f;
 	float globalBlue = 0.0f;
-	float globalAlpha = 0.5f;
-	static int item_current = 2;
+	float globalAlpha = 0.8f;
+	float globalX = -0.99f;
+	float globalY = 0.1f;
+
 
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
@@ -58,11 +61,12 @@ namespace png
 	static bool popupOpened = false; // Track whether the popup was already opened
 
 
-
+	static int item_current = 0;  // Set to default font index (0 for the first font)
 	int fontSize = 48;
 	const char* fontPaths[] = {
 		"../Extern/Assets/Font/BrawlerRegular.ttf",
 		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
+		  "../Extern/Assets/Font/OpenSans-Bold.ttf",
 		 "../Extern/Assets/Font/Libra.ttf"
 	};
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
@@ -283,10 +287,10 @@ namespace png
 		/* -------------------------------------------start of scene manager code -------------------------------------------*/
 
 		//TEMPORARY FOR PRTOTOTYPE
-		if (InputHandler::playTransitionAudio == true) {
-			systemManager.playAudio("Meaning_BGM-1_Loop_A_120bpm");
-			InputHandler::playTransitionAudio = false;
-		}
+		//if (InputHandler::playTransitionAudio == true) {
+		//	systemManager.playAudio("Meaning_BGM-1_Loop_A_120bpm");
+		//	InputHandler::playTransitionAudio = false;
+		//}
 
 
 		/*if (InputHandler::faded == true) {
@@ -599,20 +603,26 @@ namespace png
 			strncpy_s(buf, sizeof(buf), s1.getCurrSceneName().c_str(), _TRUNCATE); // Safely copy and truncate if necessary
 		}
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
-		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
+
+		ImGui::InputFloat("X-Axis Position", &globalX, 0.005f, 1.0f, "% .3f");
+		ImGui::InputFloat("Y-Axis Position", &globalY, 0.005f, 1.0f, "% .3f");
+
+		//ImGui::InputInt("X-Axis Position", )
+
 		if (ImGui::Button("Size +")) {
-			globalTextSizeX = globalTextSizeX + 0.005;
-			globalTextSizeY = globalTextSizeY + 0.01;
+			globalTextSizeX = globalTextSizeX + 0.005f;
+			globalTextSizeY = globalTextSizeY + 0.01f;
 		}
 		if (ImGui::Button("Size -")) {
-			globalTextSizeX = globalTextSizeX - 0.005;
-			globalTextSizeY = globalTextSizeY - 0.01;
+			globalTextSizeX = globalTextSizeX - 0.005f;
+			globalTextSizeY = globalTextSizeY - 0.01f;
 		}
 		static bool check = true;
 		ImGui::InputFloat("X-Axis Scaling", &globalTextSizeX, 0.005f, 1.0f, "% .3f");
 		ImGui::InputFloat("Y-Axis Scaling", &globalTextSizeY, 0.01f, 1.0f, "% .3f");
 		if (ImGui::Checkbox("Scale Together", &check)) {
 			// IDK PLEASE THINK OF A SOLUTION ASAP ON HOW TO MAKE  X N Y SYNC
+
 		}
 
 		if (ImGui::Button("BOLD")) {
@@ -622,23 +632,16 @@ namespace png
 			globalAlpha = 0.5f;
 		}
 
-		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
-			if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
-				std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
-			}
-		}
-
-
 		static float col2[4] = { globalRed, globalGreen, globalBlue, globalAlpha };
 		ImGui::ColorEdit4("color 2", col2);
 
 		ImGui::InputFloat("Red", &globalRed, 0.0f, 255.0f, "% 0.3f");
 		ImGui::InputFloat("Green", &globalGreen, 0.0f, 255.f, "% 0.3f");
 		ImGui::InputFloat("Blue", &globalBlue, 0.0f, 255.0f, "% 0.3f");
+		ImGui::InputFloat("Alpha", &globalAlpha, 0.0f, 255.0f, "% 0.3f");
 
+gui::end();
 
-
-		gui::end();
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
 		/*ImVec2 vol;
@@ -1072,6 +1075,7 @@ namespace png
 		if (ImGui::Button("Add Game Object")) {
 			componentFactory.addSquareEntity();
 			pngDebug::output("Object Added");
+			objectNames.clear();
 
 		}
 		if (ImGui::Button("Clone Game Object")) {
@@ -1556,6 +1560,45 @@ namespace png
 		}
 		*/
 
+		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
+
+		// Ensure the initial font is loaded before displaying the UI
+		static bool isFontLoaded = false;
+		if (!isFontLoaded) {
+			if (FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+				isFontLoaded = true; // Mark font as loaded
+			}
+		}
+
+		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
+			if (item_current >= 0 && item_current < IM_ARRAYSIZE(fontPaths)) {
+				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
+				if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
+				}
+			}
+		}
+
+
+		// CHANGING INTO SCRIPT
+		static bool textColumnsChange = false;
+		if (ImGui::Button("Create Text")) {
+			//componentFactory.addEntity @SERENE HERE
+
+			if (globalText != NULL || globalText != "") {
+				textComponentType textComponentExample;
+				textComponentExample.text = globalText;
+				textComponentExample.ttf = fontPaths[item_current];
+				//positionComponentType texpos
+				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
+
+
+				textColumnsChange = true;
+				componentFactory.addTextEntity(textComponentExample);
+				objectNames.clear();
+			}
+		}
+
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		gui::end();
 
@@ -1563,7 +1606,8 @@ namespace png
 		gui::begin("Debugging Window");
 		ImGui::BeginChild("scrolling");
 		//Possible code to use/ Reference. 
-		//ImGui::DockSpaceOverViewport( 1, ImGui::GetMainViewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
+		//ImGui::DockSpaceOverViewport( 1, ImGui::Get
+		// Viewport());// , ImGuiDockNodeFlags_PassthruCentralNode);
 
 
 

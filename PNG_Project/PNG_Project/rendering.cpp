@@ -99,6 +99,8 @@ namespace png {
 		setSignature(componentIDType::kPosition);
 		setSignature(componentIDType::kXForm);
 		setSignature(componentIDType::kTexture);
+		//Added
+		//setSignature(componentIDType::kText);
 
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
@@ -183,7 +185,8 @@ namespace png {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
 				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
-				//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
+				//added
+				//textComponentType textData = componentFactory.getComponentData<textComponentType>(i);
 
 				//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
 
@@ -506,7 +509,7 @@ namespace png {
 		textureType fadeTexture = assetsManager.getAsset<textureType>("Black_Texture");
 		sceneContextType& sceneContext = currentContextType::getInstance().getSceneContext();
 		float alpha = static_cast<float>(sceneContext.accumulatedTransTime / sceneContext.getTransitionTime());
-		audioType currBGMAudio = assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm");
+		audioType currBGMAudio = assetsManager.getAsset<audioType>("MainBGM");
 
 		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 	//	static bool fadeIn = true;
@@ -561,18 +564,21 @@ namespace png {
 
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), [this](const InputEvents::Event& event) {
 			if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseButtonEvent*>(&event)) {
-				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT && InputHandler::isMouseInScene) {
+				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT && InputHandler::isMouseInScene && currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kStop){
 					double xpos{}, ypos{};
 					InputHandler::getScenePosition(xpos, ypos);
 					entityType clickedID = getEntityUnderMouse(static_cast<int>(xpos), static_cast<int>(ypos), GLHelper::height, colorPickingFrameBufferTexture);
+					if (InputEvents::MouseButtonEvent::isMouseButtonClicked(mouseEvent->button)) {
+						//Set new entity 
+						if (componentFactory.entityIsValid(clickedID))
+							HUDSystem::setSelectedEntity(clickedID);
+					}
+					
 					if (mouseEvent->action == InputEvents::Action::PRESS) {
 
 						InputHandler::isEntityDragging = clickedID == HUDSystem::getSelectedEntity() ? true : false;
 					}
 					else if (mouseEvent->action == InputEvents::Action::RELEASE) {
-						//Set new entity 
-						if(componentFactory.entityIsValid(clickedID))
-						HUDSystem::setSelectedEntity(clickedID);
 						InputHandler::isEntityDragging = false;
 					}
 				}
@@ -599,16 +605,47 @@ namespace png {
 		float userInputGreen(globalGreen);
 		float userInputBlue(globalBlue);
 		float userInputAlpha(globalAlpha);
+		float userInputX(globalX);
+		float userInputY(globalY);
+
+		for (size_t i = 0; i < componentFactory.getMaxEntity(); i++) {
+			if (componentFactory.hasComponent<textComponentType>(i)
+				&& componentFactory.hasComponent<positionComponentType>(i)
+				&& componentFactory.hasComponent<xformComponentType>(i)
+				&& componentFactory.hasComponent<colorComponentType>(i))
+			{
+				textComponentType text = componentFactory.getComponentData<textComponentType>(i);
+				positionComponentType pos = componentFactory.getComponentData<positionComponentType>(i);
+				xformComponentType scale = componentFactory.getComponentData<xformComponentType>(i);
+				colorComponentType color = componentFactory.getComponentData<colorComponentType>(i);
+				
+				// Scaling the value to fit 
+				pos.pos.x = pos.pos.x / 1000;
+				pos.pos.y = pos.pos.y / 1000;
+				scale.scale.x = scale.scale.x / 20;
+				scale.scale.y = scale.scale.y / 10;
+				
+				glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
+				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
+				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
+
+				
+				RenderBatch::DrawString(text.text, glm::vec2(pos.pos.x, pos.pos.y),
+					glm::vec2(scale.scale.x, scale.scale.y),
+					glm::vec4(color.r, color.g, color.b, color.a), 27);
+			}
+		}
 		
-		RenderBatch::DrawString(userInput,  
-								glm::vec2(-0.99f, 0.1f),
+	/*	RenderBatch::DrawString(userInput,  
+								glm::vec2(userInputX, userInputY),
 								glm::vec2(userInputTextX, userInputTextY), 
 								glm::vec4(userInputRed, userInputGreen, userInputBlue, userInputAlpha), 
-								27);
+								27);*/
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
 		//================ BATCH RENDERING ================//
+		
 		//drawSelectedEntityOutline(HUDSystem::getSelectedEntity());
 		//static bool prevValue = true;
 		if (currentContextType::getInstance().getSceneContext().getTransitionState() != transitionStateType::kNone) {

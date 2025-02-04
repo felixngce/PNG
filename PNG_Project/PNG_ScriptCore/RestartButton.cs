@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public class restartButton : entityType
+    public class RestartButton : entityType
     {
         protected positionComponentType btnPos;
 
@@ -20,12 +20,28 @@ namespace png
         {
             internalCall.getSceneMousePosition(out vector2DType mousePos);
             internalCall.getTextureSize(entityID, out vector2DType texSize);
-
-            if (inputType.isKeyPressed(keycodeType.kR) || isAonB(mousePos, btnPos.pos, texSize.x, texSize.y) && inputType.isMousePressed(0))
+            if (isAonB(mousePos, btnPos.pos, texSize.x, texSize.y))
             {
-                //sceneManager.loadScene("Game_Libra_01");
-                //currentContext.getEditorContext().reloadScript = true;
+                toggleHighlight(true);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                {
+                    audioType.playSFX("Restart");
+                    sceneType.loadScene(sceneType.getCurrentScene(), 1.0);
+                }
             }
+            else
+            {
+                toggleHighlight(false);
+            }
+        }
+
+        public void toggleHighlight(bool isHighlight)
+        {
+            textureComponentType tileTex = getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Restart_Button_Glow" : "Reset_Button";
+            tileTex.texture = newTex;
         }
 
         bool isAonB(vector2DType aPos, vector2DType bPos, float gridWidth, float gridHeight)

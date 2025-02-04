@@ -157,7 +157,7 @@
                 "Height": 121.0
             },
             "Script Component": {
-                "Script Name": "png.SceneController",
+                "Script Name": "png.MainStartButton",
                 "Referenced Entities": []
             },
             "Name Component": {
@@ -199,6 +199,10 @@
                 "isGrid": false,
                 "Width": 400.0,
                 "Height": 121.0
+            },
+            "Script Component": {
+                "Script Name": "png.MainQuitButton",
+                "Referenced Entities": []
             },
             "Name Component": {
                 "Entity Name": "Quit Button"

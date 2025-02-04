@@ -350,6 +350,17 @@ namespace png {
 				return;
 			}
 			dataRef.scriptName = component["Script Name"].GetString();
+
+			if (!component.HasMember("Referenced Entities") || !component["Referenced Entities"].IsArray()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& array = component["Referenced Entities"].GetArray();
+
+			dataRef.referencedEntity.clear();
+			for (rapidjson::SizeType i{}; i < array.Size(); i++) {
+				dataRef.referencedEntity.emplace_back(array[i].GetUint64());
+			}
 		}
 		
 		void serializeComponentData(const audioComponentType & data, rapidjson::Value & entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&allocator) {
@@ -397,6 +408,27 @@ namespace png {
 			}
 			dataRef.name = component["Entity Name"].GetString();
 		}
-	}
+		void serializeComponentData(const textComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
 
+			rapidjson::Value value;
+			value.SetString(rapidjson::StringRef(data.text.c_str(), data.text.size()));
+			component.AddMember("Text", value, allocator);
+
+			entityObject.AddMember("Text Component", component, allocator);
+		}
+		void deserializeComponentData(textComponentType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("Text Component") || !entityObject["Text Component"].IsObject()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& component = entityObject["Text Component"];
+
+			if (!component.HasMember("Text") || !component["Text"].IsString()) {
+				std::cerr << "No member texture Name " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.text = component["Text"].GetString();
+		}
+	}
 }
