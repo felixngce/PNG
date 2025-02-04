@@ -580,10 +580,11 @@ namespace png
 			strncpy_s(buf, sizeof(buf), s1.getCurrSceneName().c_str(), _TRUNCATE); // Safely copy and truncate if necessary
 		}
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
-		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
 
 		ImGui::InputFloat("X-Axis Position", &globalX, 0.005f, 1.0f, "% .3f");
 		ImGui::InputFloat("Y-Axis Position", &globalY, 0.005f, 1.0f, "% .3f");
+
+		//ImGui::InputInt("X-Axis Position", )
 
 		if (ImGui::Button("Size +")) {
 			globalTextSizeX = globalTextSizeX + 0.005f;
@@ -633,32 +634,7 @@ namespace png
 		ImGui::InputFloat("Blue", &globalBlue, 0.0f, 255.0f, "% 0.3f");
 		ImGui::InputFloat("Alpha", &globalAlpha, 0.0f, 255.0f, "% 0.3f");
 
-
-		// CHANGING INTO SCRIPT
-		static bool textColumnsChange = false;	
-		
-		
-		//textComponentType textComponentExample;
-		/*if (textColumnsChange) {
-
-		}*/
-		if (ImGui::Button("Create Text")) {
-			//componentFactory.addEntity @SERENE HERE
-
-			if (globalText != NULL || globalText != "") {
-				textComponentType textComponentExample;
-				textComponentExample.text = globalText;
-				textComponentExample.ttf = fontPaths[item_current];
-
-				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
-
-
-				textColumnsChange = true;
-				componentFactory.addTextEntity(textComponentExample);
-				objectNames.clear();
-			}
-		}
-		gui::end();
+gui::end();
 
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
@@ -1541,6 +1517,30 @@ namespace png
 
 			ImGui::EndCombo();
 		}
+
+		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
+
+		// CHANGING INTO SCRIPT
+		static bool textColumnsChange = false;
+
+		if (ImGui::Button("Create Text")) {
+			//componentFactory.addEntity @SERENE HERE
+
+			if (globalText != NULL || globalText != "") {
+				textComponentType textComponentExample;
+				textComponentExample.text = globalText;
+				textComponentExample.ttf = fontPaths[item_current];
+				//positionComponentType texpos
+				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
+
+
+				textColumnsChange = true;
+				componentFactory.addTextEntity(textComponentExample);
+				objectNames.clear();
+			}
+		}
+
+
 
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		gui::end();

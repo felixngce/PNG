@@ -618,14 +618,21 @@ namespace png {
 				positionComponentType pos = componentFactory.getComponentData<positionComponentType>(i);
 				xformComponentType scale = componentFactory.getComponentData<xformComponentType>(i);
 				colorComponentType color = componentFactory.getComponentData<colorComponentType>(i);
-				//10 /100
+				
+				// Scaling the value to fit 
+				pos.pos.x = pos.pos.x / 1000;
+				pos.pos.y = pos.pos.y / 1000;
+				scale.scale.x = scale.scale.x / 20;
+				scale.scale.y = scale.scale.y / 10;
+				
 				glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
 				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
 				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
 
-				RenderBatch::DrawString(text.text, glm::vec2(userInputX, userInputY),
-					glm::vec2(userInputTextX, userInputTextY),
-					glm::vec4(userInputRed, userInputGreen, userInputBlue, userInputAlpha), 27);
+				
+				RenderBatch::DrawString(text.text, glm::vec2(pos.pos.x, pos.pos.y),
+					glm::vec2(scale.scale.x, scale.scale.y),
+					glm::vec4(color.r, color.g, color.b, color.a), 27);
 			}
 		}
 		
