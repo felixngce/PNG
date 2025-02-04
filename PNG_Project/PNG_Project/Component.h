@@ -43,16 +43,19 @@ namespace png {
 		kTexture,
 		kSpriteSheet,
 		kBoxCollider2D,
-		kScript
+		kScript, 
+		kText
 	};
-
-	//struct textureComponentType {
-	//	//GLuint textureID;
-	//	std::string texturePath;
-	//};
 
 	struct colorComponentType {
 		float r, g, b, a;
+	};
+
+	struct textComponentType {
+		std::string text; //(Choose either 1)
+		char* textType2;  //( or 2)
+		//Probably a font file or sth here
+		std::string fontFilePath;
 	};
 
 	

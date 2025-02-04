@@ -61,6 +61,30 @@ namespace png {
 			return;
 		}
 
+		void serializeComponentData(const textComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
+
+			rapidjson::Value value;
+			value.SetString(rapidjson::StringRef(data.text.c_str(), data.text.size()));
+			component.AddMember("Text", value, allocator);
+
+			entityObject.AddMember("Text Component", component, allocator);
+		}
+		void deserializeComponentData(textComponentType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("Text Component") || !entityObject["Text Component"].IsObject()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& component = entityObject["Text Component"];
+
+			if (!component.HasMember("Text") || !component["Text"].IsString()) {
+				std::cerr << "No member texture Name " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.text= component["Text"].GetString();
+		}
+
+
 		void serializeComponentData(const xformComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 

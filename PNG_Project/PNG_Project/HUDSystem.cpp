@@ -21,6 +21,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "HUDSystem.h"
 #include "ScriptEngine.h"
 #include "Component.h"
+#include <set>
 namespace png
 {
 
@@ -63,6 +64,7 @@ namespace png
 	float HUDSystem::pos[2];
 	float HUDSystem::zComp;
 	float HUDSystem::color[4];
+
 
 	size_t HUDSystem::ssRowsVar;
 	size_t HUDSystem::ssColumnsVar;
@@ -937,48 +939,48 @@ namespace png
 		//	ImGui::TreePop();
 		//}
 
-		if (ImGui::TreeNode("Multi-Select (advanced)"))
+		if (ImGui::TreeNode("Add Components"))
 		{
 			// Options
 			enum WidgetType { WidgetType_Selectable, WidgetType_TreeNode };
-			static bool use_clipper = true;
-			static bool use_deletion = true;
-			static bool use_drag_drop = true;
+			static bool use_clipper = false;
+			static bool use_deletion = false;
+			static bool use_drag_drop = false;
 			static bool show_in_table = false;
-			static bool show_color_button = true;
+			static bool show_color_button = false;
 			static ImGuiMultiSelectFlags flags = ImGuiMultiSelectFlags_ClearOnEscape | ImGuiMultiSelectFlags_BoxSelect1d;
 			static WidgetType widget_type = WidgetType_Selectable;
 
-			if (ImGui::TreeNode("Options"))
-			{
-				widget_type = WidgetType_Selectable; 
-				ImGui::SameLine();
-				//HelpMarker("TreeNode() is technically supported but... using this correctly is more complicated (you need some sort of linear/random access to your tree, which is suited to advanced trees setups already implementing filters and clipper. We will work toward simplifying and demoing this.\n\nFor now the tree demo is actually a little bit meaningless because it is an empty tree with only root nodes.");
-				ImGui::Checkbox("Enable deletion", &use_deletion);
-				ImGui::Checkbox("Enable drag & drop", &use_drag_drop);
-				ImGui::Checkbox("Show in a table", &show_in_table);
-				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_SingleSelect", &flags, ImGuiMultiSelectFlags_SingleSelect);
-				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoSelectAll", &flags, ImGuiMultiSelectFlags_NoSelectAll);
-				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoRangeSelect", &flags, ImGuiMultiSelectFlags_NoRangeSelect);
-				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoAutoSelect", &flags, ImGuiMultiSelectFlags_NoAutoSelect);
-				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoAutoClear", &flags, ImGuiMultiSelectFlags_NoAutoClear);
-				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoAutoClearOnReselect", &flags, ImGuiMultiSelectFlags_NoAutoClearOnReselect);
-				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_BoxSelect1d", &flags, ImGuiMultiSelectFlags_BoxSelect1d);/*
-				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_BoxSelect2d", &flags, ImGuiMultiSelectFlags_BoxSelect2d);
-				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_BoxSelectNoScroll", &flags, ImGuiMultiSelectFlags_BoxSelectNoScroll);*/
-				ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ClearOnEscape", &flags, ImGuiMultiSelectFlags_ClearOnEscape);
-				/*ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ClearOnClickVoid", &flags, ImGuiMultiSelectFlags_ClearOnClickVoid);
-				if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ScopeWindow", &flags, ImGuiMultiSelectFlags_ScopeWindow) && (flags & ImGuiMultiSelectFlags_ScopeWindow))
-					flags &= ~ImGuiMultiSelectFlags_ScopeRect;
-				if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ScopeRect", &flags, ImGuiMultiSelectFlags_ScopeRect) && (flags & ImGuiMultiSelectFlags_ScopeRect))
-					flags &= ~ImGuiMultiSelectFlags_ScopeWindow;*/
-			/*	if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_SelectOnClick", &flags, ImGuiMultiSelectFlags_SelectOnClick) && (flags & ImGuiMultiSelectFlags_SelectOnClick))
-					flags &= ~ImGuiMultiSelectFlags_SelectOnClickRelease;
-				if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_SelectOnClickRelease", &flags, ImGuiMultiSelectFlags_SelectOnClickRelease) && (flags & ImGuiMultiSelectFlags_SelectOnClickRelease))
-					flags &= ~ImGuiMultiSelectFlags_SelectOnClick;*/
-				//ImGui::SameLine(); HelpMarker("Allow dragging an unselected item without altering selection.");
-				ImGui::TreePop();
-			}
+			//if (ImGui::TreeNode("Options"))
+			//{
+			//	widget_type = WidgetType_Selectable; 
+			//	ImGui::SameLine();
+			//	//HelpMarker("TreeNode() is technically supported but... using this correctly is more complicated (you need some sort of linear/random access to your tree, which is suited to advanced trees setups already implementing filters and clipper. We will work toward simplifying and demoing this.\n\nFor now the tree demo is actually a little bit meaningless because it is an empty tree with only root nodes.");
+			//	ImGui::Checkbox("Enable deletion", &use_deletion);
+			//	ImGui::Checkbox("Enable drag & drop", &use_drag_drop);
+			//	ImGui::Checkbox("Show in a table", &show_in_table);
+			//	ImGui::CheckboxFlags("ImGuiMultiSelectFlags_SingleSelect", &flags, ImGuiMultiSelectFlags_SingleSelect);
+			//	ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoSelectAll", &flags, ImGuiMultiSelectFlags_NoSelectAll);
+			//	ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoRangeSelect", &flags, ImGuiMultiSelectFlags_NoRangeSelect);
+			//	ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoAutoSelect", &flags, ImGuiMultiSelectFlags_NoAutoSelect);
+			//	ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoAutoClear", &flags, ImGuiMultiSelectFlags_NoAutoClear);
+			//	ImGui::CheckboxFlags("ImGuiMultiSelectFlags_NoAutoClearOnReselect", &flags, ImGuiMultiSelectFlags_NoAutoClearOnReselect);
+			//	ImGui::CheckboxFlags("ImGuiMultiSelectFlags_BoxSelect1d", &flags, ImGuiMultiSelectFlags_BoxSelect1d);/*
+			//	ImGui::CheckboxFlags("ImGuiMultiSelectFlags_BoxSelect2d", &flags, ImGuiMultiSelectFlags_BoxSelect2d);
+			//	ImGui::CheckboxFlags("ImGuiMultiSelectFlags_BoxSelectNoScroll", &flags, ImGuiMultiSelectFlags_BoxSelectNoScroll);*/
+			//	ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ClearOnEscape", &flags, ImGuiMultiSelectFlags_ClearOnEscape);
+			//	/*ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ClearOnClickVoid", &flags, ImGuiMultiSelectFlags_ClearOnClickVoid);
+			//	if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ScopeWindow", &flags, ImGuiMultiSelectFlags_ScopeWindow) && (flags & ImGuiMultiSelectFlags_ScopeWindow))
+			//		flags &= ~ImGuiMultiSelectFlags_ScopeRect;
+			//	if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_ScopeRect", &flags, ImGuiMultiSelectFlags_ScopeRect) && (flags & ImGuiMultiSelectFlags_ScopeRect))
+			//		flags &= ~ImGuiMultiSelectFlags_ScopeWindow;*/
+			///*	if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_SelectOnClick", &flags, ImGuiMultiSelectFlags_SelectOnClick) && (flags & ImGuiMultiSelectFlags_SelectOnClick))
+			//		flags &= ~ImGuiMultiSelectFlags_SelectOnClickRelease;
+			//	if (ImGui::CheckboxFlags("ImGuiMultiSelectFlags_SelectOnClickRelease", &flags, ImGuiMultiSelectFlags_SelectOnClickRelease) && (flags & ImGuiMultiSelectFlags_SelectOnClickRelease))
+			//		flags &= ~ImGuiMultiSelectFlags_SelectOnClick;*/
+			//	//ImGui::SameLine(); HelpMarker("Allow dragging an unselected item without altering selection.");
+			//	ImGui::TreePop();
+			//}
 
 			// Initialize default list with 1000 items.
 			// Use default selection.Adapter: Pass index to SetNextItemSelectionUserData(), store index in Selection
@@ -987,12 +989,19 @@ namespace png
 			if (items_next_id == 0) { for (int n = 0; n < 10; n++) { items.push_back(items_next_id++); } }
 			static ExampleSelectionWithDeletion selection;
 			static bool request_deletion_from_menu = false; // Queue deletion triggered from context menu
-			static const char* ExampleNames[] =
+			/*static const char* ExampleNames[] =
 			{
 				"Artichoke", "Arugula", "Asparagus", "Avocado", "Bamboo Shoots", "Bean Sprouts", "Beans", "Beet", "Belgian Endive", "Bell Pepper",
 				"Bitter Gourd", "Bok Choy", "Broccoli", "Brussels Sprouts", "Burdock Root", "Cabbage", "Calabash", "Capers", "Carrot", "Cassava",
 				"Cauliflower", "Celery", "Celery Root", "Celcuce", "Chayote", "Chinese Broccoli", "Corn", "Cucumber"
-			};
+			};*/
+
+			//< componentIDType(static_cast<componentIDType>(-1))
+			//const char* ExampleNames;#
+			std::vector <std::string> ExampleNames;
+			for (std::map<componentIDType, std::string>::iterator i = components.begin(); i != components.end(); ++i) {
+				ExampleNames.emplace_back(i->second);
+			}
 			ImGui::Text("Selection size: %d/%d", selection.Size, items.Size);
 
 			const float items_height = (widget_type == WidgetType_TreeNode) ? ImGui::GetTextLineHeight() : ImGui::GetTextLineHeightWithSpacing();
@@ -1040,9 +1049,12 @@ namespace png
 							ImGui::TableNextColumn();
 
 						const int item_id = items[n];
-						const char* item_category = ExampleNames[item_id % IM_ARRAYSIZE(ExampleNames)];
+						//const char* item_category = ExampleNames[item_id % IM_ARRAYSIZE(ExampleNames)];
+						const char* item_category = ExampleNames[item_id % ExampleNames.size()].c_str();
+						//const char* item_category = ExampleNames[item_id].c_str();
 						char label[64];
-						sprintf_s(label, "Object %05d: %s", item_id, item_category);
+						//sprintf_s(label, "Object %05d: %s", item_id, item_category);
+						sprintf_s(label, "%02d. %s Component", item_id, item_category);
 
 						// IMPORTANT: for deletion refocus to work we need object ID to be stable,
 						// aka not depend on their index in the list. Here we use our persistent item_id
@@ -1058,6 +1070,7 @@ namespace png
 						if (widget_type == WidgetType_Selectable)
 						{
 							ImGui::Selectable(label, item_is_selected, ImGuiSelectableFlags_None);
+							
 						}
 						else if (widget_type == WidgetType_TreeNode)
 						{
@@ -1066,55 +1079,55 @@ namespace png
 								tree_node_flags |= ImGuiTreeNodeFlags_Selected;
 							item_is_open = ImGui::TreeNodeEx(label, tree_node_flags);
 						}
+						
+						//// Focus (for after deletion)
+						//if (item_curr_idx_to_focus == n)
+						//	ImGui::SetKeyboardFocusHere(-1);
 
-						// Focus (for after deletion)
-						if (item_curr_idx_to_focus == n)
-							ImGui::SetKeyboardFocusHere(-1);
+						//// Drag and Drop
+						//if (use_drag_drop && ImGui::BeginDragDropSource())
+						//{
+						//	// Create payload with full selection OR single unselected item.
+						//	// (the later is only possible when using ImGuiMultiSelectFlags_SelectOnClickRelease)
+						//	if (ImGui::GetDragDropPayload() == NULL)
+						//	{
+						//		ImVector<int> payload_items;
+						//		void* it = NULL;
+						//		ImGuiID id = 0;
+						//		if (!item_is_selected)
+						//			payload_items.push_back(item_id);
+						//		else
+						//			while (selection.GetNextSelectedItem(&it, &id))
+						//				payload_items.push_back((int)id);
+						//		ImGui::SetDragDropPayload("MULTISELECT_DEMO_ITEMS", payload_items.Data, (size_t)payload_items.size_in_bytes());
+						//	}
 
-						// Drag and Drop
-						if (use_drag_drop && ImGui::BeginDragDropSource())
-						{
-							// Create payload with full selection OR single unselected item.
-							// (the later is only possible when using ImGuiMultiSelectFlags_SelectOnClickRelease)
-							if (ImGui::GetDragDropPayload() == NULL)
-							{
-								ImVector<int> payload_items;
-								void* it = NULL;
-								ImGuiID id = 0;
-								if (!item_is_selected)
-									payload_items.push_back(item_id);
-								else
-									while (selection.GetNextSelectedItem(&it, &id))
-										payload_items.push_back((int)id);
-								ImGui::SetDragDropPayload("MULTISELECT_DEMO_ITEMS", payload_items.Data, (size_t)payload_items.size_in_bytes());
-							}
+						//	// Display payload content in tooltip
+						//	const ImGuiPayload* payload = ImGui::GetDragDropPayload();
+						//	const int* payload_items = (int*)payload->Data;
+						//	const int payload_count = (int)payload->DataSize / (int)sizeof(int);
+						//	if (payload_count == 1)
+						//		ImGui::Text("Object %05d: %s", payload_items[0], ExampleNames[payload_items[0] % IM_ARRAYSIZE(ExampleNames)]);
+						//	else
+						//		ImGui::Text("Dragging %d objects", payload_count);
 
-							// Display payload content in tooltip
-							const ImGuiPayload* payload = ImGui::GetDragDropPayload();
-							const int* payload_items = (int*)payload->Data;
-							const int payload_count = (int)payload->DataSize / (int)sizeof(int);
-							if (payload_count == 1)
-								ImGui::Text("Object %05d: %s", payload_items[0], ExampleNames[payload_items[0] % IM_ARRAYSIZE(ExampleNames)]);
-							else
-								ImGui::Text("Dragging %d objects", payload_count);
-
-							ImGui::EndDragDropSource();
-						}
+						//	ImGui::EndDragDropSource();
+						//}
 
 						if (widget_type == WidgetType_TreeNode && item_is_open)
 							ImGui::TreePop();
 
-						// Right-click: context menu
-						if (ImGui::BeginPopupContextItem())
-						{
-							ImGui::BeginDisabled(!use_deletion || selection.Size == 0);
-							sprintf_s(label, "Delete %d item(s)###DeleteSelected", selection.Size);
-							if (ImGui::Selectable(label))
-								request_deletion_from_menu = true;
-							ImGui::EndDisabled();
-							ImGui::Selectable("Close");
-							ImGui::EndPopup();
-						}
+						//// Right-click: context menu
+						//if (ImGui::BeginPopupContextItem())
+						//{
+						//	ImGui::BeginDisabled(!use_deletion || selection.Size == 0);
+						//	sprintf_s(label, "Delete %d item(s)###DeleteSelected", selection.Size);
+						//	if (ImGui::Selectable(label))
+						//		request_deletion_from_menu = true;
+						//	ImGui::EndDisabled();
+						//	ImGui::Selectable("Close");
+						//	ImGui::EndPopup();
+						//}
 
 						// Demo content within a table
 						if (show_in_table)
@@ -1131,7 +1144,15 @@ namespace png
 					if (!use_clipper)
 						break;
 				}
-
+				//ImGui::SameLine();
+				if (ImGui::Button("Add")) {
+					//std::set<ImGuiID>selected = selection._Storage();
+					///// FIGURE OUTT HOW TO ADD THE SELECTED TO A SET OF DATA HERE AND MANIPULATE THE SCREEN
+					///// CURRENTLY THINKING TO ADD A VECTOR, ADD TO THE VECTOR IN SELECTION AND THEN WHEN THIS IS PRESSED, ADD TO ANOTHER LIST. 
+					///// SINCE EVERY ENTITY HAS A COMPONENT LIST, IT WILL BE QUITE EXPENSIVE.
+					///// BUT SINCE IT GOES THROUGH LESS COMPUTATION FOR WHATEVER IT DOESNT NEED MAYBE IT WILL BE LESS. 
+					///// WILL HAVE TO CHANGE THE WAY DATA IS RETRIEVED AND DISPLAYED (SAVE THINGS)
+				}
 				if (show_in_table)
 				{
 					ImGui::EndTable();
@@ -1142,8 +1163,8 @@ namespace png
 				// Apply multi-select requests
 				ms_io = ImGui::EndMultiSelect();
 				selection.ApplyRequests(ms_io);
-				if (want_delete)
-					selection.ApplyDeletionPostLoop(ms_io, items, item_curr_idx_to_focus);
+			/*	if (want_delete)
+					selection.ApplyDeletionPostLoop(ms_io, items, item_curr_idx_to_focus);*/
 
 				if (widget_type == WidgetType_TreeNode)
 					ImGui::PopStyleVar();
@@ -1151,11 +1172,11 @@ namespace png
 			ImGui::EndChild();
 			ImGui::TreePop();
 		}
-	
+		
 
 		HUDSystem::cameraFn(camera);
 		ImGui::SeparatorText("Settings");
-
+		 
 		HUDSystem::rotationFn();
 		
 		/// <summary>
@@ -1215,7 +1236,7 @@ namespace png
 			spriteSheetData.animationSpeed = animationSpeedVar;
 			componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
 		}
-
+		
 		if (ssColumnsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
 			spriteSheetComponentType spriteSheetData;
 			spriteSheetData.rows = ssRowsVar;
