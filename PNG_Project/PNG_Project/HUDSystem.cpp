@@ -428,6 +428,21 @@ namespace png
 															// default is 8.0f, 4.0f
 
 		ImGui::SeparatorText("Object Layer");
+
+		// rename!!
+		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+			//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
+			// if selected Entity != NO_ENTITY. dnt rename
+			// size of object name > selected entity
+			if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
+				objectNames[selectedEntity] = renameBuffer;
+				std::string name = renameBuffer;
+				nameComponentType nameComponent;
+				nameComponent.name = name;
+
+				componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
+			}
+		}
 		
 		// Ensure objectNames matches entitiesArr size
 		// so we can add object
@@ -549,20 +564,7 @@ namespace png
 
 
 		}
-		// rename!!
-		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-			//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
-			// if selected Entity != NO_ENTITY. dnt rename
-			// size of object name > selected entity
-			if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
-				objectNames[selectedEntity] = renameBuffer;
-				std::string name = renameBuffer;
-				nameComponentType nameComponent;
-				nameComponent.name = name;
-
-				componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
-			}
-		}
+		
 
 
 		ImGui::PopStyleVar(); // Restore original spacing
@@ -1126,6 +1128,8 @@ namespace png
 
 		}
 		//ideally add or delete component
+
+		
 
 		ImGui::SeparatorText("Set Camera Position");
 		if (recalculate) {
