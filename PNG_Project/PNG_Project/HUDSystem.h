@@ -37,6 +37,8 @@ namespace png
 	extern float globalGreen;
 	extern float globalBlue;
 	extern float globalAlpha;
+	extern float globalX;
+	extern float globalY;
 
 	class fileManagerType;
 	class HUDSystem {

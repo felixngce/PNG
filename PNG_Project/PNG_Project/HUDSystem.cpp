@@ -46,7 +46,9 @@ namespace png
 	float globalRed = 0.0f;
 	float globalGreen = 1.0f;
 	float globalBlue = 0.0f;
-	float globalAlpha = 0.5f;
+	float globalAlpha = 0.8f;
+	float globalX = -0.99f;
+	float globalY = 0.1f;
 
 
 	ImVec2 engineType::windowPos{ 0,0 };
@@ -64,9 +66,9 @@ namespace png
 	const char* fontPaths[] = {
 		"../Extern/Assets/Font/BrawlerRegular.ttf",
 		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
+		  "../Extern/Assets/Font/OpenSans-Bold.ttf",
 		 "../Extern/Assets/Font/Libra.ttf"
 	};
-
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -413,6 +415,7 @@ namespace png
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
 				componentFactory.serializeAllEntity("buffer");
 				objectNames.clear();
+				entitiesArr.clear();
 			}
 
 			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
@@ -426,6 +429,7 @@ namespace png
 		}
 		ImGui::SameLine();
 		if (ImGui::Button("Stop")) {
+			entitiesArr.clear();
 			currentContext.getSceneContext().setState(testSceneStateType::kStop);
 			for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
 				if (componentFactory.getEntityCount() == 0) {
@@ -468,8 +472,38 @@ namespace png
 		ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(12.0f, 12.0f)); // Custom spacing
 															// default is 8.0f, 4.0f
 
-		ImGui::SeparatorText("Object Layer");
+		//ImGui::SeparatorText("Change Object Name:");
+
+		// rename!!
+		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+		//	//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
+		//	// if selected Entity != NO_ENTITY. dnt rename
+		//	// size of object name > selected entity
+		//	if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
+		//		objectNames[selectedEntity] = renameBuffer;
+		//		std::string name = renameBuffer;
+		//		nameComponentType nameComponent;
+		//		nameComponent.name = name;
+
+		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
+		//	}
+		//}
+
+		// rename
+		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+		//	if (selectedEntity != NO_ENTITY && selectedEntity >= 0 && selectedEntity < objectNames.size()) {
+		//		objectNames[selectedEntity] = renameBuffer;
+
+		//		// Update the component system
+		//		nameComponentType nameComponent;
+		//		nameComponent.name = std::string(renameBuffer);
+		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
+
+		//	}
+		//}
 		
+		ImGui::SeparatorText("Object Layer");
+
 		// Ensure objectNames matches entitiesArr size
 		// so we can add object
 		
@@ -487,8 +521,12 @@ namespace png
 		
 
 		// Create the object list
-		if (selectedEntity) {
+		/*if (selectedEntity) {
 			currItemIndex = static_cast<int>(selectedEntity);
+		}*/
+
+		if (HUDSystem::selectedEntity) {
+			currItemIndex = static_cast<int>(HUDSystem::selectedEntity);
 		}
 
 		// Display the "Background" option
@@ -590,20 +628,7 @@ namespace png
 
 
 		}
-		// rename!!
-		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-			//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
-			// if selected Entity != NO_ENTITY. dnt rename
-			// size of object name > selected entity
-			if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
-				objectNames[selectedEntity] = renameBuffer;
-				std::string name = renameBuffer;
-				nameComponentType nameComponent;
-				nameComponent.name = name;
-
-				componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
-			}
-		}
+		
 
 
 		ImGui::PopStyleVar(); // Restore original spacing
@@ -617,7 +642,12 @@ namespace png
 			strncpy_s(buf, sizeof(buf), s1.getCurrSceneName().c_str(), _TRUNCATE); // Safely copy and truncate if necessary
 		}
 		buf[sizeof(buf) - 1] = '\0'; // Ensure null-termination
-		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
+
+		ImGui::InputFloat("X-Axis Position", &globalX, 0.005f, 1.0f, "% .3f");
+		ImGui::InputFloat("Y-Axis Position", &globalY, 0.005f, 1.0f, "% .3f");
+
+		//ImGui::InputInt("X-Axis Position", )
+
 		if (ImGui::Button("Size +")) {
 			globalTextSizeX = globalTextSizeX + 0.005f;
 			globalTextSizeY = globalTextSizeY + 0.01f;
@@ -631,6 +661,7 @@ namespace png
 		ImGui::InputFloat("Y-Axis Scaling", &globalTextSizeY, 0.01f, 1.0f, "% .3f");
 		if (ImGui::Checkbox("Scale Together", &check)) {
 			// IDK PLEASE THINK OF A SOLUTION ASAP ON HOW TO MAKE  X N Y SYNC
+
 		}
 
 		if (ImGui::Button("BOLD")) {
@@ -640,33 +671,16 @@ namespace png
 			globalAlpha = 0.5f;
 		}
 
-		// Ensure the initial font is loaded before displaying the UI
-		static bool isFontLoaded = false;
-		if (!isFontLoaded) {
-			if (FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
-				isFontLoaded = true; // Mark font as loaded
-			}
-		}
-
-		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
-			if (item_current >= 0 && item_current < IM_ARRAYSIZE(fontPaths)) {
-				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
-				if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
-					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
-				}
-			}
-		}
-
 		static float col2[4] = { globalRed, globalGreen, globalBlue, globalAlpha };
 		ImGui::ColorEdit4("color 2", col2);
 
 		ImGui::InputFloat("Red", &globalRed, 0.0f, 255.0f, "% 0.3f");
 		ImGui::InputFloat("Green", &globalGreen, 0.0f, 255.f, "% 0.3f");
 		ImGui::InputFloat("Blue", &globalBlue, 0.0f, 255.0f, "% 0.3f");
+		ImGui::InputFloat("Alpha", &globalAlpha, 0.0f, 255.0f, "% 0.3f");
 
+gui::end();
 
-
-		gui::end();
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
 		/*ImVec2 vol;
@@ -752,6 +766,7 @@ namespace png
 						entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
 						png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
 						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						objectNames.clear();
 
 						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
 						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
@@ -1108,6 +1123,7 @@ namespace png
 		if (ImGui::Button("Add Game Object")) {
 			componentFactory.addSquareEntity();
 			pngDebug::output("Object Added");
+			objectNames.clear();
 
 		}
 		if (ImGui::Button("Clone Game Object")) {
@@ -1141,6 +1157,7 @@ namespace png
 				selectedTex = NO_ENTITY;
 				texItemIndex = NO_ENTITY;
 				currItemIndex = NO_ENTITY;
+				objectNames.clear();
 				//ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 
 			}
@@ -1155,8 +1172,39 @@ namespace png
 			entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
 			HUDSystem::selectedEntity = NO_ENTITY;
 			currItemIndex = NO_ENTITY;
+			objectNames.clear();
 			//ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 
+		}
+
+		ImGui::SeparatorText("Change Object Name");
+
+		// rename!!
+		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+		//	//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
+		//	// if selected Entity != NO_ENTITY. dnt rename
+		//	// size of object name > selected entity
+		//	if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
+		//		objectNames[selectedEntity] = renameBuffer;
+		//		std::string name = renameBuffer;
+		//		nameComponentType nameComponent;
+		//		nameComponent.name = name;
+
+		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
+		//	}
+		//}
+
+		// rename
+		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+			if (selectedEntity != NO_ENTITY && selectedEntity >= 0 && selectedEntity < objectNames.size()) {
+				objectNames[selectedEntity] = renameBuffer;
+
+				// Update the component system
+				nameComponentType nameComponent;
+				nameComponent.name = std::string(renameBuffer);
+				componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
+
+			}
 		}
 
 		if (HUDSystem::selectedEntity != NO_ENTITY && componentFactory.entityIsActive(selectedEntity)) {
@@ -1186,6 +1234,8 @@ namespace png
 
 		}
 		//ideally add or delete component
+
+		
 
 		ImGui::SeparatorText("Set Camera Position");
 		if (recalculate) {
@@ -1527,6 +1577,7 @@ namespace png
 		if (HUDSystem::selectedEntity) {
 			currItemIndex = static_cast<int>(HUDSystem::selectedEntity);
 		}
+		/*
 		if (ImGui::BeginCombo("Object", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(HUDSystem::selectedEntity)).c_str() : currItemIndex == -2 ? "Background" : "Select Object")) {
 			if (ImGui::Selectable("Background", true)) {
 				currItemIndex = -2;
@@ -1554,6 +1605,46 @@ namespace png
 
 
 			ImGui::EndCombo();
+		}
+		*/
+
+		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
+
+		// Ensure the initial font is loaded before displaying the UI
+		static bool isFontLoaded = false;
+		if (!isFontLoaded) {
+			if (FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+				isFontLoaded = true; // Mark font as loaded
+			}
+		}
+
+		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
+			if (item_current >= 0 && item_current < IM_ARRAYSIZE(fontPaths)) {
+				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
+				if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
+				}
+			}
+		}
+
+
+		// CHANGING INTO SCRIPT
+		static bool textColumnsChange = false;
+		if (ImGui::Button("Create Text")) {
+			//componentFactory.addEntity @SERENE HERE
+
+			if (globalText != NULL || globalText != "") {
+				textComponentType textComponentExample;
+				textComponentExample.text = globalText;
+				textComponentExample.ttf = fontPaths[item_current];
+				//positionComponentType texpos
+				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
+
+
+				textColumnsChange = true;
+				componentFactory.addTextEntity(textComponentExample);
+				objectNames.clear();
+			}
 		}
 
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);

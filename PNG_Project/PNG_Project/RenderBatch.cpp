@@ -355,9 +355,57 @@ namespace png {
 
 
 			// now advance cursors for next glyph (note that advance is number of 1/64 pixels)
-			startX += size.x; // bitshift by 6 to get value in pixels (2^6 = 64)
+			startX += size.x; 
 		}
 	}
+
+
+	void RenderBatch::DrawStrings(const std::vector<std::string>& text, const std::vector<glm::vec2>& position, const std::vector<glm::vec2>& size, const std::vector<glm::vec4>& color, std::vector< int >tex_index) {
+		for (int i = 0; i < tex_index.size(); i++) {
+			float startX = position[i].x;
+			float startY = position[i].y;
+
+
+			for (char c : text[i])
+			{
+				if (s_Data.IndexCount >= MaxIndexCount) {
+					EndBatch();
+					Flush();
+					BeginBatch();
+				}
+
+				Character ch = FontRenderer::CharMapList[0][c];
+
+				float xpos = startX + ch.Bearing.x;
+				float ypos = startY - (ch.Size.y - ch.Bearing.y);
+
+				float w = ch.Size.x;
+				float h = ch.Size.y;
+
+				// update VBO for each character
+				float vertices[6][4] = {
+					{ xpos,     ypos + h,   0.0f, 0.0f },
+					{ xpos,     ypos,       0.0f, 1.0f },
+					{ xpos + w, ypos,       1.0f, 1.0f },
+
+					{ xpos,     ypos + h,   0.0f, 0.0f },
+					{ xpos + w, ypos,       1.0f, 1.0f },
+					{ xpos + w, ypos + h,   1.0f, 0.0f }
+				};
+
+				DrawQuad(glm::vec2(startX, startY), glm::vec2(size[i].x, size[i].y),
+					color[i],  // Ensure this is the correct color
+					tex_index[i],
+					ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
+					ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
+
+
+				// now advance cursors for next glyph (note that advance is number of 1/64 pixels)
+				startX += size[i].x;
+			}
+		}
+		}
+		
 
 }
 

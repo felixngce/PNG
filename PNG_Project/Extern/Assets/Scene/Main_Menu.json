@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 0
             },
             "Color Component": {
@@ -35,11 +35,14 @@
                 "isGrid": false,
                 "Width": 1920.0,
                 "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "Backing"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 1
             },
             "Color Component": {
@@ -72,11 +75,14 @@
                 "isGrid": false,
                 "Width": 1888.0,
                 "Height": 1049.0
+            },
+            "Name Component": {
+                "Entity Name": "Boarder"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 2
             },
             "Color Component": {
@@ -109,11 +115,14 @@
                 "isGrid": false,
                 "Width": 560.0,
                 "Height": 201.59999084472656
+            },
+            "Name Component": {
+                "Entity Name": "Libra Logo"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 3
             },
             "Color Component": {
@@ -150,11 +159,14 @@
             "Script Component": {
                 "Script Name": "png.MainStartButton",
                 "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Start Button"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 4
             },
             "Color Component": {
@@ -188,9 +200,8 @@
                 "Width": 400.0,
                 "Height": 121.0
             },
-            "Script Component": {
-                "Script Name": "png.MainQuitButton",
-                "Referenced Entities": []
+            "Name Component": {
+                "Entity Name": "Quit Button"
             }
         }
     ]

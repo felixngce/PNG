@@ -29,7 +29,7 @@ namespace png {
 	struct scriptComponentType;
 	struct audioComponentType;
 	struct nameComponentType;
-
+	struct textComponentType;
 
 	namespace serialization {
 		void serializeComponentData(const positionComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
@@ -64,5 +64,8 @@ namespace png {
 
 		void serializeComponentData(const nameComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeComponentData(nameComponentType& dataRef, rapidjson::Value& entityObject);
+
+		void serializeComponentData(const textComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(textComponentType& dataRef, rapidjson::Value& entityObject);
 	}
 }
