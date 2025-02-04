@@ -372,6 +372,7 @@ namespace png
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kStop) {
 				componentFactory.serializeAllEntity("buffer");
 				objectNames.clear();
+				entitiesArr.clear();
 			}
 
 			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
@@ -385,6 +386,7 @@ namespace png
 		}
 		ImGui::SameLine();
 		if (ImGui::Button("Stop")) {
+			entitiesArr.clear();
 			currentContext.getSceneContext().setState(testSceneStateType::kStop);
 			for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
 				if (componentFactory.getEntityCount() == 0) {
@@ -430,17 +432,30 @@ namespace png
 		ImGui::SeparatorText("Object Layer");
 
 		// rename!!
-		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-			//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
-			// if selected Entity != NO_ENTITY. dnt rename
-			// size of object name > selected entity
-			if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
-				objectNames[selectedEntity] = renameBuffer;
-				std::string name = renameBuffer;
-				nameComponentType nameComponent;
-				nameComponent.name = name;
+		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+		//	//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
+		//	// if selected Entity != NO_ENTITY. dnt rename
+		//	// size of object name > selected entity
+		//	if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
+		//		objectNames[selectedEntity] = renameBuffer;
+		//		std::string name = renameBuffer;
+		//		nameComponentType nameComponent;
+		//		nameComponent.name = name;
 
+		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
+		//	}
+		//}
+
+		// rename
+		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+			if (selectedEntity != NO_ENTITY && selectedEntity >= 0 && selectedEntity < objectNames.size()) {
+				objectNames[selectedEntity] = renameBuffer;
+
+				// Update the component system
+				nameComponentType nameComponent;
+				nameComponent.name = std::string(renameBuffer);
 				componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
+
 			}
 		}
 		
@@ -461,8 +476,12 @@ namespace png
 		
 
 		// Create the object list
-		if (selectedEntity) {
+		/*if (selectedEntity) {
 			currItemIndex = static_cast<int>(selectedEntity);
+		}*/
+
+		if (HUDSystem::selectedEntity) {
+			currItemIndex = static_cast<int>(HUDSystem::selectedEntity);
 		}
 
 		// Display the "Background" option
@@ -1083,6 +1102,7 @@ namespace png
 				selectedTex = NO_ENTITY;
 				texItemIndex = NO_ENTITY;
 				currItemIndex = NO_ENTITY;
+				objectNames.clear();
 				//ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 
 			}
@@ -1097,6 +1117,7 @@ namespace png
 			entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
 			HUDSystem::selectedEntity = NO_ENTITY;
 			currItemIndex = NO_ENTITY;
+			objectNames.clear();
 			//ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 
 		}
@@ -1471,6 +1492,7 @@ namespace png
 		if (HUDSystem::selectedEntity) {
 			currItemIndex = static_cast<int>(HUDSystem::selectedEntity);
 		}
+		/*
 		if (ImGui::BeginCombo("Object", (currItemIndex >= 0) && (entityCount) ? (objectName + std::to_string(HUDSystem::selectedEntity)).c_str() : currItemIndex == -2 ? "Background" : "Select Object")) {
 			if (ImGui::Selectable("Background", true)) {
 				currItemIndex = -2;
@@ -1499,6 +1521,7 @@ namespace png
 
 			ImGui::EndCombo();
 		}
+		*/
 
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		gui::end();
