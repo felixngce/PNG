@@ -99,6 +99,8 @@ namespace png {
 		setSignature(componentIDType::kPosition);
 		setSignature(componentIDType::kXForm);
 		setSignature(componentIDType::kTexture);
+		//Added
+		//setSignature(componentIDType::kText);
 
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
@@ -183,7 +185,8 @@ namespace png {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
 				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
-				//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
+				//added
+				//textComponentType textData = componentFactory.getComponentData<textComponentType>(i);
 
 				//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
 

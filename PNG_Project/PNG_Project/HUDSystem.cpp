@@ -635,22 +635,28 @@ namespace png
 
 
 		// CHANGING INTO SCRIPT
-		bool textColumnsChange = false;
+		static bool textColumnsChange = false;	
+		
+		
+		textComponentType textComponentExample;
 		if (textColumnsChange) {
-			textComponentType textComponentExample;
 			textComponentExample.text = "HelloWorld";
 			textComponentExample.ttf = "../Extern/Assets/Font/Libra.ttf";
 			textComponentExample.pos = { 0,0 };
 			textComponentExample.scale = { 10,10 };
 
-			componentFactory.setComponent<textComponentType>(HUDSystem::selectedEntity, textComponentExample);
+			//componentFactory.setComponent<textComponentType>(componentIDType::kText);
 
-			if (ImGui::Button("Create Text")) {
-				//componentFactory.addEntity @SERENE HERE
-
+			
+		}
+		if (ImGui::Button("Create Text")) {
+			//componentFactory.addEntity @SERENE HERE
+			if (globalText != NULL || globalText != "") {
+				textColumnsChange = true;
+				componentFactory.addTextEntity(textComponentExample);
+				objectNames.clear();
 			}
 		}
-
 
 
 		gui::end();
@@ -1086,6 +1092,7 @@ namespace png
 		if (ImGui::Button("Add Game Object")) {
 			componentFactory.addSquareEntity();
 			pngDebug::output("Object Added");
+			objectNames.clear();
 
 		}
 		if (ImGui::Button("Clone Game Object")) {
@@ -1133,6 +1140,7 @@ namespace png
 			entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
 			HUDSystem::selectedEntity = NO_ENTITY;
 			currItemIndex = NO_ENTITY;
+			objectNames.clear();
 			//ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 
 		}
