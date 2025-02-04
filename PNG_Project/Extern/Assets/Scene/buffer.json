@@ -76,7 +76,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 2
             },
             "Color Component": {
@@ -109,6 +109,14 @@
                 "isGrid": false,
                 "Width": 560.0,
                 "Height": 201.59999084472656
+            },
+            "Script Component": {
+                "Script Name": "png.MainMenuController",
+                "Referenced Entities": [
+                    3,
+                    4,
+                    5
+                ]
             }
         },
         {
@@ -148,7 +156,7 @@
                 "Height": 121.0
             },
             "Script Component": {
-                "Script Name": "png.MainStartButton",
+                "Script Name": "png.none",
                 "Referenced Entities": []
             }
         },
@@ -165,7 +173,7 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 280.0,
+                "y": 276.0,
                 "z": 1
             },
             "Transform Matrix": {
@@ -189,8 +197,45 @@
                 "Height": 121.0
             },
             "Script Component": {
-                "Script Name": "png.MainQuitButton",
+                "Script Name": "png.none",
                 "Referenced Entities": []
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 5
+            },
+            "Color Component": {
+                "r": 0.08970966935157776,
+                "g": 0.987553596496582,
+                "b": 0.5327094197273254,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 20.292783737182617,
+                "y": 33.755340576171875,
+                "z": 10
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 4.0,
+                    "y": 5.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Black_Texture"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 2004.0,
+                "Height": 1260.0
             }
         }
     ]

@@ -53,7 +53,10 @@ namespace png {
 	};
 
 	struct colorComponentType {
-		float r, g, b, a;
+		float r;
+		float g;
+		float b; 
+		float a = 1;
 	};
 
 	

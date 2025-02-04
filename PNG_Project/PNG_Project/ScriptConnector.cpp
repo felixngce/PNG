@@ -60,8 +60,8 @@ namespace png {
 		return sceneManager->getCurrentScene();
 	}
 
-	void scriptConnectorType::transitionScene(std::string scene, double transitionTime) {
-		sceneManager->transitionScene(scene, transitionTime);
+	void scriptConnectorType::transitionScene(std::string scene) {
+		sceneManager->changeScene(scene);
 	}
 
 	void scriptConnectorType::playBGM(std::string audioName){
@@ -80,8 +80,11 @@ namespace png {
 
 	}
 
-	void scriptConnectorType::setBGMVol(double volume){
-		audioSystem->adjustBGM(static_cast<float>(volume));
+	void scriptConnectorType::setBGMVol(std::string audioName, double volume){
+		audioType& currBGMAudio = assetsManager->getAsset<audioType>(audioName);
+		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
+		audioSystemType::adjustBGM(volume);
+		audioSystemType::setChannelVolume(bgmChannelId, static_cast<float>(volume), currBGMAudio.volume);
 	}
 
 	double scriptConnectorType::getBGMVol(){
@@ -299,9 +302,9 @@ namespace png {
 			MonoString* getCurrentScene() {
 				return mono_string_new(scriptEngineType::getInstance().getAppDomain(), scriptConnectorType::getInstance().getCurrentScene().c_str());
 			}
-			void loadScene(MonoString* scene, double transitionTime) {
+			void loadScene(MonoString* scene) {
 				std::string sceneName{ mono_string_to_utf8(scene) };
-				scriptConnectorType::getInstance().transitionScene(sceneName, transitionTime);
+				scriptConnectorType::getInstance().transitionScene(sceneName);
 			}
 
 			//Audio
@@ -317,8 +320,8 @@ namespace png {
 			void stopSFX(MonoString* audioName){
 				scriptConnectorType::getInstance().playSFX(std::string{ mono_string_to_utf8(audioName) });
 			}
-			void setBGMVol(double volume){
-				scriptConnectorType::getInstance().setBGMVol(volume);
+			void setBGMVol(MonoString* audioName, double volume){
+				scriptConnectorType::getInstance().setBGMVol(std::string{ mono_string_to_utf8(audioName) }, volume);
 			}
 			double getBGMVol(){
 				return scriptConnectorType::getInstance().getBGMVol();

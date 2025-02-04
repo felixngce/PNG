@@ -32,8 +32,6 @@ namespace png
                 Console.WriteLine("Position component is missing!");
                 return;
             }
-
-            audioType.playBGM("StageABGM");
         }
 
         void onUpdate(double dt)

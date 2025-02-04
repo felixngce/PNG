@@ -1380,8 +1380,10 @@
                 "Height": 115.20000457763672
             },
             "Script Component": {
-                "Script Name": "png.RestartButton",
-                "Referenced Entities": []
+                "Script Name": "png.Libra01",
+                "Referenced Entities": [
+                    38
+                ]
             }
         },
         {
@@ -1396,8 +1398,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 0.0,
-                "y": 64.0,
+                "x": -24.571430206298828,
+                "y": 102.28570556640625,
                 "z": 1
             },
             "Transform Matrix": {
@@ -1456,6 +1458,43 @@
                 "isGrid": false,
                 "Width": 6.0,
                 "Height": 515.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 38
+            },
+            "Color Component": {
+                "r": 0.04705847427248955,
+                "g": 0.9504079222679138,
+                "b": 0.671869158744812,
+                "a": 0.5080000162124634
+            },
+            "Position Component": {
+                "x": -743.5095825195313,
+                "y": -15.371955871582031,
+                "z": 10
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 7.0,
+                    "y": 4.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Black_Texture"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 3507.0,
+                "Height": 1134.0
             }
         }
     ]
