@@ -640,8 +640,6 @@ namespace png
 			textComponentType textComponentExample;
 			textComponentExample.text = globalText;
 			textComponentExample.ttf = fontPaths[item_current];
-			textComponentExample.pos = { globalX,globalY };
-			textComponentExample.scale = { globalTextSizeX,globalTextSizeY };
 
 			componentFactory.setComponent<textComponentType>(HUDSystem::selectedEntity, textComponentExample);
 
@@ -650,10 +648,8 @@ namespace png
 
 			}
 		}
-
-
-
 		gui::end();
+
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
 		/*ImVec2 vol;

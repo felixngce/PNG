@@ -604,6 +604,25 @@ namespace png {
 		float userInputAlpha(globalAlpha);
 		float userInputX(globalX);
 		float userInputY(globalY);
+
+		for (size_t i = 0; i < componentFactory.getMaxEntity(); i++) {
+			if (componentFactory.hasComponent<textComponentType>(i)
+				&& componentFactory.hasComponent<positionComponentType>(i)
+				&& componentFactory.hasComponent<xformComponentType>(i)
+				&& componentFactory.hasComponent<colorComponentType>(i))
+			{
+				textComponentType text = componentFactory.getComponentData<textComponentType>(i);
+				positionComponentType pos = componentFactory.getComponentData<positionComponentType>(i);
+				xformComponentType scale = componentFactory.getComponentData<xformComponentType>(i);
+				colorComponentType color = componentFactory.getComponentData<colorComponentType>(i);
+
+				glm::vec2 glmPos = { pos.pos.x, pos.pos.y };
+				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
+				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
+
+				RenderBatch::DrawString(text.text, glmPos, glmScale, glmColor, 27);
+			}
+		}
 		
 		RenderBatch::DrawString(userInput,  
 								glm::vec2(userInputX, userInputY),
@@ -614,6 +633,7 @@ namespace png {
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
 		//================ BATCH RENDERING ================//
+		
 		//drawSelectedEntityOutline(HUDSystem::getSelectedEntity());
 		//static bool prevValue = true;
 		if (currentContextType::getInstance().getSceneContext().getTransitionState() != transitionStateType::kNone) {
