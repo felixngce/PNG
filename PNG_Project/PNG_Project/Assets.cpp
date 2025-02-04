@@ -90,7 +90,7 @@ namespace png {
 		this->createAssetsType<assetsType<shaderType>>();
 		this->createAssetsType<assetsType<textureType>>();
 		this->createAssetsType<assetsType<audioType>>();
-		this->createAssetsType<assetsType<controllerType>>();
+		this->createAssetsType<assetsType<controllerAssetType>>();
 
 		audioCheck(FMOD::System_Create(&fmodSystem));
 		//Initialise sound system with 32 channels
@@ -125,7 +125,7 @@ namespace png {
 		// Load Animation Controllers from file
 		std::vector<fs::path> controllerFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Animation/Controllers", ".json");
 		for (const fs::path& file : controllerFiles) {
-			this->addAsset<controllerType>(file.stem().string(), file.string());
+			this->addAsset<controllerAssetType>(file.stem().string(), file.string());
 		}
 
 
@@ -230,7 +230,7 @@ namespace png {
 
 	// Load Animation Controller
 	template<>
-	void assetsManagerType::loadAsset<controllerType>(controllerType& controller, std::string fileName) {
+	void assetsManagerType::loadAsset<controllerAssetType>(controllerAssetType& controller, std::string fileName) {
 		// Load the animation controller from file
 		std::ifstream fileStream(fileName);
 		if (!fileStream) {
@@ -375,7 +375,7 @@ namespace png {
 		//TODO: fill in the unload function
 	} 
 	template<>
-	void unloadAsset(controllerType& controller) {
+	void unloadAsset(controllerAssetType& controller) {
 		
 	}
 }

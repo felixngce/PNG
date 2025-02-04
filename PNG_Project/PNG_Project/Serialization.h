@@ -36,7 +36,7 @@ namespace png {
 	struct conditionsControllerType;
 	struct transitionControllerType;
 	struct stateControllerType;
-	struct controllerType;
+	struct controllerAssetType;
 
 	namespace serialization {
 
@@ -80,7 +80,7 @@ namespace png {
 		void serializeComponentData(const animatorComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeComponentData(animatorComponentType& dataRef, rapidjson::Value& entityObject);
 
-		void deserializeAssetData(controllerType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(controllerAssetType& data, rapidjson::Value& entityObject);
 		void deserializeAssetData(parameterControllerType& data, rapidjson::Value& entityObject);
 		void deserializeAssetData(conditionsControllerType& data, rapidjson::Value& entityObject);
 		void deserializeAssetData(transitionControllerType& data, rapidjson::Value& entityObject);

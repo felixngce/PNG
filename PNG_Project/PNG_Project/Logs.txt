@@ -307,3 +307,5 @@ Tue Feb  4 01:32:26 2025
 dont have the unload function for this asset type
 Tue Feb  4 01:34:21 2025
 dont have the unload function for this asset type
+Tue Feb  4 11:23:00 2025
+accessing invalid component

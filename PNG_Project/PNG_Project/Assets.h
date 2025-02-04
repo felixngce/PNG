@@ -65,11 +65,12 @@ namespace png {
 		int height;
 	};
 
-	struct controllerType {
+	struct controllerAssetType {
 		std::string controllerName;
 		std::string entryState;
 		std::vector<parameterControllerType> parameters;
 		std::vector<stateControllerType> states;
+
 	};
 
 

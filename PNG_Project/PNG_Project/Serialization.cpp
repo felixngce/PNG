@@ -429,6 +429,10 @@ namespace png {
 				float floatValue = value.GetFloat();
 				return std::to_string(floatValue);
 			}
+			else if (value.IsDouble()) {
+				double doubleValue = value.GetDouble();
+				return std::to_string(doubleValue);
+			}
 			// Check if the field is a string
 			else if (value.IsString()) {
 				return value.GetString();
@@ -445,7 +449,7 @@ namespace png {
 
 
 		// serialization functions for assets
-		void serializeAssetData(const controllerType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+		void serializeAssetData(const controllerAssetType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			//rapidjson::Value component{ rapidjson::kObjectType };
 			//rapidjson::Value value;
 			//value.SetString(rapidjson::StringRef(data.controller.c_str(), data.controller.size()));
@@ -454,17 +458,18 @@ namespace png {
 			//entityObject.AddMember("Controller Component", component, allocator);
 		}
 
-		void deserializeAssetData(controllerType& dataRef, rapidjson::Value& entityObject) {
-			if (!entityObject.HasMember("controller name") || !entityObject["controller name"].IsObject()) {
+		void deserializeAssetData(controllerAssetType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("controller name") || !entityObject["controller name"].IsString()) {
 				std::cerr << "No Controller Object" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			} 
+			dataRef.controllerName = entityObject["controller name"].GetString();
 
-
-			if (!entityObject.HasMember("parameters") || !entityObject["Controller Name"].IsArray()) {
-				std::cerr << "No member audio Name " << "Function: " << __FUNCSIG__ << std::endl;
+			if (!entityObject.HasMember("entryState") || !entityObject["entryState"].IsString()) {
+				std::cerr << "No Entry State " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
+			dataRef.entryState = entityObject["entryState"].GetString();
 
 
 
@@ -492,10 +497,12 @@ namespace png {
 			dataRef.type = paramObj["type"].GetString();
 
 			if (!paramObj.HasMember("defaultValue")) {
-				dataRef.defaultValue = deserializeValue<std::string>(paramObj["defaultValue"]);
 				std::cerr << "No Parameter Default Value" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
+
+			dataRef.defaultValue = deserializeValue<std::string>(paramObj["defaultValue"]);
+
 			
 
 
@@ -518,10 +525,11 @@ namespace png {
 			dataRef.comparison = conditionObj["comparison"].GetString();
 
 			if (!conditionObj.HasMember("value")) {
-				dataRef.value = deserializeValue<std::string>(conditionObj["value"]);
 				std::cerr << "No Condition Value" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
+			dataRef.value = deserializeValue<std::string>(conditionObj["value"]);
+
 
 		}
 

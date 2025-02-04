@@ -12,16 +12,10 @@ machine related functions.
 **************************************************************************/
 namespace png {
 
-	class controllerClassType {
-	public:
-		controllerClassType(assetsManagerType assetsManager, std::string name) {
-			controller = assetsManager.getAsset<controllerType>(name);
-		}
-		~controllerClassType() = default;
+	controllerType::controllerType(controllerAssetType cat) 
+		: name{ cat.controllerName }, currState{ cat.entryState }, entryState{cat.entryState} {
+	}
 
-	private:
-		controllerType controller;
-	};
 
 
 
