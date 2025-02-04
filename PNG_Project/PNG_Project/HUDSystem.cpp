@@ -66,9 +66,9 @@ namespace png
 	const char* fontPaths[] = {
 		"../Extern/Assets/Font/BrawlerRegular.ttf",
 		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
+		  "../Extern/Assets/Font/OpenSans-Bold.ttf",
 		 "../Extern/Assets/Font/Libra.ttf"
 	};
-	const char* fontPathss = "../Extern/Assets/Font/Libra.ttf";
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -638,10 +638,10 @@ namespace png
 		bool textColumnsChange = false;
 		if (textColumnsChange) {
 			textComponentType textComponentExample;
-			textComponentExample.text = "HelloWorld";
-			textComponentExample.ttf = "../Extern/Assets/Font/Libra.ttf";
-			textComponentExample.pos = { 0,0 };
-			textComponentExample.scale = { 10,10 };
+			textComponentExample.text = globalText;
+			textComponentExample.ttf = fontPaths[item_current];
+			textComponentExample.pos = { globalX,globalY };
+			textComponentExample.scale = { globalTextSizeX,globalTextSizeY };
 
 			componentFactory.setComponent<textComponentType>(HUDSystem::selectedEntity, textComponentExample);
 
