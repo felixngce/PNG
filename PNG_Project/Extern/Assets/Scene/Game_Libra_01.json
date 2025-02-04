@@ -46,7 +46,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 1
             },
             "Color Component": {
@@ -80,13 +80,17 @@
                 "Width": 352.0,
                 "Height": 483.0
             },
+            "Script Component": {
+                "Script Name": "png.LeftBoard",
+                "Referenced Entities": []
+            },
             "Name Component": {
                 "Entity Name": "Backing 01"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 2
             },
             "Color Component": {
@@ -119,6 +123,10 @@
                 "isGrid": false,
                 "Width": 352.0,
                 "Height": 483.0
+            },
+            "Script Component": {
+                "Script Name": "png.RightBoard",
+                "Referenced Entities": []
             },
             "Name Component": {
                 "Entity Name": "Backing 02"
@@ -1549,8 +1557,8 @@
                 "a": 0.5080000162124634
             },
             "Position Component": {
-                "x": -743.5095825195313,
-                "y": -15.371955871582031,
+                "x": -891.509521484375,
+                "y": 60.6280517578125,
                 "z": 10
             },
             "Transform Matrix": {
