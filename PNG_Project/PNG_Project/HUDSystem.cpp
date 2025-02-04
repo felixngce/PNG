@@ -609,23 +609,6 @@ namespace png
 			globalAlpha = 0.5f;
 		}
 
-		// Ensure the initial font is loaded before displaying the UI
-		static bool isFontLoaded = false;
-		if (!isFontLoaded) {
-			if (FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
-				isFontLoaded = true; // Mark font as loaded
-			}
-		}
-
-		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
-			if (item_current >= 0 && item_current < IM_ARRAYSIZE(fontPaths)) {
-				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
-				if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
-					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
-				}
-			}
-		}
-
 		static float col2[4] = { globalRed, globalGreen, globalBlue, globalAlpha };
 		ImGui::ColorEdit4("color 2", col2);
 
@@ -1520,9 +1503,26 @@ gui::end();
 
 		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
 
+		// Ensure the initial font is loaded before displaying the UI
+		static bool isFontLoaded = false;
+		if (!isFontLoaded) {
+			if (FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+				isFontLoaded = true; // Mark font as loaded
+			}
+		}
+
+		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
+			if (item_current >= 0 && item_current < IM_ARRAYSIZE(fontPaths)) {
+				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
+				if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
+					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
+				}
+			}
+		}
+
+
 		// CHANGING INTO SCRIPT
 		static bool textColumnsChange = false;
-
 		if (ImGui::Button("Create Text")) {
 			//componentFactory.addEntity @SERENE HERE
 
@@ -1539,8 +1539,6 @@ gui::end();
 				objectNames.clear();
 			}
 		}
-
-
 
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		gui::end();
