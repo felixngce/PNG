@@ -357,6 +357,9 @@ namespace png {
 
 		boxCollider2DComponentType boxCollider{};
 		setComponent<boxCollider2DComponentType>(sqrEntityId, boxCollider);
+
+		nameComponentType name{};
+		setComponent<nameComponentType>(sqrEntityId, name);
 	}
 
 

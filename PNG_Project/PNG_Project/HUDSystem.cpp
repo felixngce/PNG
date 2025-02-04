@@ -429,7 +429,7 @@ namespace png
 		ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(12.0f, 12.0f)); // Custom spacing
 															// default is 8.0f, 4.0f
 
-		ImGui::SeparatorText("Object Layer");
+		//ImGui::SeparatorText("Change Object Name:");
 
 		// rename!!
 		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
@@ -447,18 +447,20 @@ namespace png
 		//}
 
 		// rename
-		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-			if (selectedEntity != NO_ENTITY && selectedEntity >= 0 && selectedEntity < objectNames.size()) {
-				objectNames[selectedEntity] = renameBuffer;
+		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+		//	if (selectedEntity != NO_ENTITY && selectedEntity >= 0 && selectedEntity < objectNames.size()) {
+		//		objectNames[selectedEntity] = renameBuffer;
 
-				// Update the component system
-				nameComponentType nameComponent;
-				nameComponent.name = std::string(renameBuffer);
-				componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
+		//		// Update the component system
+		//		nameComponentType nameComponent;
+		//		nameComponent.name = std::string(renameBuffer);
+		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
 
-			}
-		}
+		//	}
+		//}
 		
+		ImGui::SeparatorText("Object Layer");
+
 		// Ensure objectNames matches entitiesArr size
 		// so we can add object
 		
@@ -722,6 +724,7 @@ namespace png
 						entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
 						png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
 						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						objectNames.clear();
 
 						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
 						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
@@ -1120,6 +1123,36 @@ namespace png
 			objectNames.clear();
 			//ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 
+		}
+
+		ImGui::SeparatorText("Change Object Name");
+
+		// rename!!
+		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+		//	//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
+		//	// if selected Entity != NO_ENTITY. dnt rename
+		//	// size of object name > selected entity
+		//	if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
+		//		objectNames[selectedEntity] = renameBuffer;
+		//		std::string name = renameBuffer;
+		//		nameComponentType nameComponent;
+		//		nameComponent.name = name;
+
+		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
+		//	}
+		//}
+
+		// rename
+		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
+			if (selectedEntity != NO_ENTITY && selectedEntity >= 0 && selectedEntity < objectNames.size()) {
+				objectNames[selectedEntity] = renameBuffer;
+
+				// Update the component system
+				nameComponentType nameComponent;
+				nameComponent.name = std::string(renameBuffer);
+				componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
+
+			}
 		}
 
 		if (HUDSystem::selectedEntity != NO_ENTITY && componentFactory.entityIsActive(selectedEntity)) {
