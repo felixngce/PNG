@@ -100,5 +100,17 @@ namespace png
         {
             return internalCall.getReferencedEntitySize(entityID);
         }
+
+        public void getTextureSize(out vector2DType texSize)
+        {
+            if (!hasComponent<textureComponentType>())
+            {
+                texSize = new vector2DType();
+            }
+            else
+            {
+                internalCall.getTextureSize(entityID, out texSize);
+            }
+        }
     }
 }

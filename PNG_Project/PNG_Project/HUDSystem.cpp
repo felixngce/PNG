@@ -425,7 +425,9 @@ namespace png
 
 
 		gui::beginWMenu("Tabs");
-		static char buf[64] = "Default";
+		char buf[64];
+		std::string sceneName = sceneManager.getCurrentScene();
+		strncpy_s(buf, sizeof(buf), sceneName.c_str(), _TRUNCATE);
 		if (ImGui::BeginMenuBar())
 		{
 			if (ImGui::BeginMenu("Menu"))
@@ -477,8 +479,8 @@ namespace png
 			}
 			
 			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
-			
-
+			currentContextType::getInstance().getEditorContext().reloadScript = true;
+			currentContextType::getInstance().getEditorContext().reloadIndex = true;
 			HUDSystem::selectedEntity = NO_ENTITY;
 		}
 
@@ -789,14 +791,7 @@ gui::end();
 
 
 					if (s == "Scene") {
-						for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
-							if (componentFactory.getEntityCount() == 0) {
-								break;
-							}
-							if (componentFactory.entityIsActive(i)) {
-								componentFactory.removeEntity(i);
-							}
-						}
+						
 						//componentFactory.removeEntity(HUDSystem::selectedEntity);
 						//pngDebug::output("All Objects Deleted");
 						entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
@@ -807,21 +802,27 @@ gui::end();
 						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
 						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
 						//InputHandler::fade = true;
-
-						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+						
+						
+						/*for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
+							if (componentFactory.getEntityCount() == 0) {
+								break;
+							}
+							if (componentFactory.entityIsActive(i)) {
+								componentFactory.removeEntity(i);
+							}
+						}
+						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));*/
+						
+						
 						std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 						size_t dotPosition = fileName.find_last_of('.');
-						//systemManager.renderingSystem->toggleFade();
-						//InputHandler::fade = false;
-
-						/*for (int i = 0; i < 10; i++) {
-						  systemManager.renderingSystem->drawFadeInOut();
-						}*/
 
 						// Remove the extension if a dot is found
 						if (dotPosition != std::string::npos) {
 							fileName = fileName.substr(0, dotPosition);
 							std::string currSceneName = fileName;
+							sceneManager.changeScene(currSceneName);
 						}
 						HUDSystem::selectedEntity = NO_ENTITY;
 						entitiesArr.clear();
@@ -959,7 +960,8 @@ gui::end();
 				//audioAsset.
 				//componentFactory.setComponent<audioComponentType>();
 				//componentFactory.setComponent<xformComponentType>(HUDSystem::selectedEntity, xformData);
-				audioType currBGMAudio = assetsManager.getAsset<audioType>(audioBGMKeys[selectedBGMAudio]);
+				std::string audioName = audioBGMKeys[selectedBGMAudio];
+				audioType currBGMAudio = assetsManager.getAsset<audioType>(audioName);
 				int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 
 				audioSystemType::adjustBGM(masterBGMVol);
@@ -1457,6 +1459,20 @@ gui::end();
 				}
 			}
 			ImGui::EndCombo();
+		}
+
+		//Slider for alpha value
+		float alpha = 1.f;
+		if (HUDSystem::selectedEntity != NO_ENTITY) {
+			colorComponentType colorComponent = componentFactory.getComponentData<colorComponentType>(HUDSystem::selectedEntity);
+			alpha = colorComponent.a;
+		}
+		if (ImGui::SliderFloat("Alpha", &alpha, 0.0f, 1.0f, "%.3f")) {
+			if (HUDSystem::selectedEntity != NO_ENTITY) {
+				colorComponentType colorComponent = componentFactory.getComponentData<colorComponentType>(HUDSystem::selectedEntity);
+				colorComponent.a = alpha;
+				componentFactory.setComponent<colorComponentType>(HUDSystem::selectedEntity, colorComponent);
+			}
 		}
 
 

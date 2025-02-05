@@ -110,7 +110,10 @@ namespace png {
 	}
 
 	entityType factoryType::addEntity() {
-		return entityManager.createEntity();
+		entityType newID = entityManager.createEntity();
+		nameComponentType newName = { "" };
+		setComponent<nameComponentType>(newID, newName);
+		return newID;
 	}
 
 	entityType factoryType::cloneEntity(entityType entityID) {

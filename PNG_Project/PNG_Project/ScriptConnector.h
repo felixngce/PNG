@@ -129,16 +129,14 @@ namespace png {
 			initiate the process of scene transition
 		\param scene
 			std::string, next scene name
-		\param transition time
-			double, the transition time in between in second
 		*/
-		void transitionScene(std::string scene, double transitionTime);
+		void transitionScene(std::string scene);
 
 		void playBGM(std::string audioName);
 		void stopBGM();
 		void playSFX(std::string audioName);
 		void stopSFX(std::string audioName);
-		void setBGMVol(double volume);
+		void setBGMVol(std::string, double volume);
 		double getBGMVol();
 		void setSFXVol(double volume);
 		double getSFXVol();
@@ -221,14 +219,14 @@ namespace png {
 
 			//Scene
 			MonoString* getCurrentScene();
-			void loadScene(MonoString* scene, double transitionTime);
+			void loadScene(MonoString* scene);
 
 			//Audio
 			void playBGM(MonoString* audioName);
 			void stopBGM();
 			void playSFX(MonoString* audioName);
 			void stopSFX(MonoString* audioName);
-			void setBGMVol(double volume);
+			void setBGMVol(MonoString* audioName, double volume);
 			double getBGMVol();
 			void setSFXVol(double volume);
 			double getSFXVol();
