@@ -330,23 +330,20 @@ namespace png {
 			Character ch = FontRenderer::CharMapList[0][c];
 
 			float xpos = startX + (ch.Bearing.x * size.x) / 2.f;
-			//float ypos = startY - (ch.Bearing.y * size.y) / 2.f - (ch.Size.y - ch.Bearing.y) * size.y;
-			//float ypos = startY - (ch.Bearing.y/100000.f * size.y) / 2.f;
-			float ypos = startY + ((ch.Size.y * size.y) / 4.f) - (ch.Bearing.y * size.y / 4.f);
+
+			float ypos = startY + ((ch.Size.y * size.y) / 8.f) - (ch.Bearing.y * size.y / 3.5f);
 
 			float w = ch.Size.x * size.x / 10.f;
 			float h = ch.Size.y * size.y / 10.f;
 
-
-			DrawQuad(glm::vec2(startX, ypos), glm::vec2(w,h),
+			DrawQuad(glm::vec2(startX, ypos + h), glm::vec2(w,h),
 				color,  // Ensure this is the correct color
 				tex_index,
 				ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
 				ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
-
-
-			// now advance cursors for next glyph (note that advance is number of 1/64 pixels)
-			startX += size.x;
+			
+			// this line set the x-bearing(advance for the next ch)
+			startX += (ch.Advance / 640.f ) * size.x;
 		}
 	}
 }
