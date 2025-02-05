@@ -329,18 +329,19 @@ namespace png {
 
 			Character ch = FontRenderer::CharMapList[0][c];
 
-			float xpos = startX + (ch.Bearing.x * size.x) / 2.f;
+			bool isWideChar = (c == 'w' || c == 'm');
+			float xpos = startX + (ch.Bearing.x * size.x) / (isWideChar ? 60.f : 100.f);
+
 
 			// cringe fixed
 			bool isDescender = (c == 'p' || c == 'q' || c == 'g' || c == 'j' || c == 'y');
-
 			float ypos = startY + ((ch.Size.y * size.y) / 8.f) - ((ch.Bearing.y * size.y) / (isDescender ? 2.8f : 3.5f));
 
 
 			float w = ch.Size.x * size.x / 10.f;
 			float h = ch.Size.y * size.y / 10.f;
 
-			DrawQuad(glm::vec2(startX, ypos + h), glm::vec2(w,h),
+			DrawQuad(glm::vec2(xpos, ypos + h), glm::vec2(w,h),
 				color,  // Ensure this is the correct color
 				tex_index,
 				ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
