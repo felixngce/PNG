@@ -1885,77 +1885,7 @@ gui::end();
 			selectedTex = NO_ENTITY;
 		}
 
-		// Prepare the texture name to display
-		std::string currentTextureName = "Select Texture";
-		if (texItemIndex >= 0 && static_cast<std::size_t>(texItemIndex) < texMap.size()) {
-			auto it = texMap.begin();
-			std::advance(it, texItemIndex);
-			currentTextureName = it->first;
-		}
-
-		// Display the combo box
-		if (ImGui::BeginCombo("Material", currentTextureName.c_str())) {
-			int index = 0;
-			for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
-				bool isSelected = (texItemIndex == index);
-				if (ImGui::Selectable(it->first.c_str(), isSelected)) {
-					texItemIndex = index;  // Update the selected item
-					selectedTex = index;   // Save the selected item
-
-					textureComponentType texComponentData{};
-					texComponentData.textureName = it->first;
-
-					if (HUDSystem::selectedEntity != NO_ENTITY) {
-						componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity, texComponentData);
-					}
-				}
-
-				if (isSelected) {
-					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-				}
-			}
-			ImGui::EndCombo();
-		}
-
-
-		ImGui::SeparatorText("SpriteSheet");
-		// InputFloat fields for position
-		bool ssRowsChanged = false;
-		bool ssColumnsChanged = false;
-		bool ssAnimationSpeed = false;
-		if (ImGui::InputScalar("##SSrows", ImGuiDataType_U64, &ssRowsVar)) {
-			ssRowsChanged = true;
-		}
-		if (ImGui::InputScalar("##SScolumns", ImGuiDataType_U64, &ssColumnsVar)) {
-			ssColumnsChanged = true;
-		}
-		if (ImGui::InputFloat("##SSanimationSpeed", &animationSpeedVar, 0.5f, 0.5f, "%.1f")) {
-			ssAnimationSpeed = true;
-		}
-
-		if (ssRowsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-			spriteSheetComponentType spriteSheetData;
-			spriteSheetData.rows = ssRowsVar;
-			spriteSheetData.columns = ssColumnsVar;
-			spriteSheetData.animationSpeed = animationSpeedVar;
-			componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
-		}
-
-		if (ssColumnsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-			spriteSheetComponentType spriteSheetData;
-			spriteSheetData.rows = ssRowsVar;
-			spriteSheetData.columns = ssColumnsVar;
-			spriteSheetData.animationSpeed = animationSpeedVar;
-			componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
-		}
-		if (ssAnimationSpeed && HUDSystem::selectedEntity != NO_ENTITY) {
-			spriteSheetComponentType spriteSheetData;
-			spriteSheetData.rows = ssRowsVar;
-			spriteSheetData.columns = ssColumnsVar;
-			spriteSheetData.animationSpeed = animationSpeedVar;
-			componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
-		}
-
+		
 
 		if (HUDSystem::selectedEntity != NO_ENTITY) {
 			// Retrieve the script component of the selected entity
