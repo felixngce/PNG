@@ -65,6 +65,7 @@ namespace png
 	int fontSize = 48;
 	const char* fontPaths[] = {
 		"../Extern/Assets/Font/BrawlerRegular.ttf",
+		"../Extern/Assets/Font/Brawler-Bold.ttf",
 		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
 		  "../Extern/Assets/Font/OpenSans-Bold.ttf",
 		 "../Extern/Assets/Font/Libra.ttf"

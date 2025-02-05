@@ -635,12 +635,6 @@ namespace png {
 					glm::vec4(color.r, color.g, color.b, color.a), 27);
 			}
 		}
-		
-	/*	RenderBatch::DrawString(userInput,  
-								glm::vec2(userInputX, userInputY),
-								glm::vec2(userInputTextX, userInputTextY), 
-								glm::vec4(userInputRed, userInputGreen, userInputBlue, userInputAlpha), 
-								27);*/
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();

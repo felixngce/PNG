@@ -107,7 +107,6 @@ namespace png {
 		std::string text;
 		std::string ttf;
 	};
-	////////////
 	
 	/*
 		Base Class for different type of component array
