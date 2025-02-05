@@ -319,7 +319,6 @@ namespace png {
 		float startX = position.x;
 		float startY = position.y;
 		
-
 		for (char c : text)
 		{
 			if (s_Data.IndexCount >= MaxIndexCount) {
@@ -330,24 +329,16 @@ namespace png {
 
 			Character ch = FontRenderer::CharMapList[0][c];
 
-			float xpos = startX + ch.Bearing.x;
-			float ypos = startY - (ch.Size.y - ch.Bearing.y);
+			float xpos = startX + (ch.Bearing.x * size.x) / 2.f;
+			//float ypos = startY - (ch.Bearing.y * size.y) / 2.f - (ch.Size.y - ch.Bearing.y) * size.y;
+			//float ypos = startY - (ch.Bearing.y/100000.f * size.y) / 2.f;
+			float ypos = startY + ((ch.Size.y * size.y) / 4.f) - (ch.Bearing.y * size.y / 4.f);
 
-			float w = ch.Size.x;
-			float h = ch.Size.y;
+			float w = ch.Size.x * size.x / 10.f;
+			float h = ch.Size.y * size.y / 10.f;
 
-			// update VBO for each character
-			float vertices[6][4] = {
-				{ xpos,     ypos + h,   0.0f, 0.0f },
-				{ xpos,     ypos,       0.0f, 1.0f },
-				{ xpos + w, ypos,       1.0f, 1.0f },
 
-				{ xpos,     ypos + h,   0.0f, 0.0f },
-				{ xpos + w, ypos,       1.0f, 1.0f },
-				{ xpos + w, ypos + h,   1.0f, 0.0f }
-			};
-
-			DrawQuad(glm::vec2(startX, startY), glm::vec2(size.x, size.y),
+			DrawQuad(glm::vec2(startX, ypos), glm::vec2(w,h),
 				color,  // Ensure this is the correct color
 				tex_index,
 				ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
@@ -355,7 +346,7 @@ namespace png {
 
 
 			// now advance cursors for next glyph (note that advance is number of 1/64 pixels)
-			startX += size.x; 
+			startX += size.x;
 		}
 	}
 }
