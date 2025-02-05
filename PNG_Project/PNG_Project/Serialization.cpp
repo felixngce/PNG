@@ -352,6 +352,17 @@ namespace png {
 				return;
 			}
 			dataRef.scriptName = component["Script Name"].GetString();
+
+			if (!component.HasMember("Referenced Entities") || !component["Referenced Entities"].IsArray()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& array = component["Referenced Entities"].GetArray();
+
+			dataRef.referencedEntity.clear();
+			for (rapidjson::SizeType i{}; i < array.Size(); i++) {
+				dataRef.referencedEntity.emplace_back(array[i].GetUint64());
+			}
 		}
 		
 		void serializeComponentData(const audioComponentType & data, rapidjson::Value & entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&allocator) {
@@ -421,6 +432,9 @@ namespace png {
 				return;
 			}
 			dataRef.controller = component["Controller Name"].GetString();
+				return;
+			}
+			dataRef.name = component["Entity Name"].GetString();
 		}
 		void serializeComponentData(const textComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
@@ -429,13 +443,7 @@ namespace png {
 			value.SetString(rapidjson::StringRef(data.text.c_str(), data.text.size()));
 			component.AddMember("Text", value, allocator);
 
-			
-			rapidjson::Value value2;
-			value2.SetString(rapidjson::StringRef(data.fontFilePath.c_str(), data.fontFilePath.size()));
-			component.AddMember("Font Type", value2, allocator);
-			
 			entityObject.AddMember("Text Component", component, allocator);
-
 		}
 		void deserializeComponentData(textComponentType& dataRef, rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("Text Component") || !entityObject["Text Component"].IsObject()) {
@@ -445,16 +453,10 @@ namespace png {
 			const rapidjson::Value& component = entityObject["Text Component"];
 
 			if (!component.HasMember("Text") || !component["Text"].IsString()) {
-				std::cerr << "No member Text " << "Function: " << __FUNCSIG__ << std::endl;
+				std::cerr << "No member texture Name " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-
 			dataRef.text = component["Text"].GetString();
-			if (!component.HasMember("Font Type") || !component["Font Type"].IsString()) {
-				std::cerr << "No member Font Type " << "Function: " << __FUNCSIG__ << std::endl;
-				return;
-			}
-			dataRef.fontFilePath = component["Font Type"].GetString();
 		}
 
 		template <typename T>
@@ -629,5 +631,4 @@ namespace png {
 		}
 
 	}
-
 }

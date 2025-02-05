@@ -1,5 +1,6 @@
 /*!************************************************************************
-\file   RenderBatch.cpp
+\file   Render
+.cpp
 \author Peh Jun Wei Gabriel, peh.j, 2301454
 \par    peh.j@digipen.edu
 \date   04/11/2024
@@ -229,6 +230,7 @@ namespace png {
 		s_Data.TextureSlotIndex = 1;
 	}
 
+	
 	void RenderBatch::DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index) {
 		if (s_Data.IndexCount >= MaxIndexCount) {
 			EndBatch();
@@ -272,7 +274,7 @@ namespace png {
 	}
 
 	void RenderBatch::DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index,
-								float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) {
+		float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) {
 		if (s_Data.IndexCount >= MaxIndexCount) {
 			EndBatch();
 			Flush();
@@ -312,38 +314,98 @@ namespace png {
 		s_Data.IndexCount += 6;
 	}
 
-	void RenderBatch::DrawString(const std::string& text, const glm::vec2& startPosition, const glm::vec2& size, const glm::vec4& color, int tex_index) {
+	void RenderBatch::DrawString(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index) {
 
-		float startX = startPosition.x;
-		float startY = startPosition.y;
-		(void)tex_index;
-		(void)color;
+		float startX = position.x;
+		float startY = position.y;
+		
 
-		//float scalingFactor = size.y/10;
-		for (char c : text) {
-			// Retrieve the character data for the current character
+		for (char c : text)
+		{
 			if (s_Data.IndexCount >= MaxIndexCount) {
 				EndBatch();
 				Flush();
 				BeginBatch();
 			}
 
-			if (FontRenderer::CharMapList[0].find(c) != FontRenderer::CharMapList[0].end()) {
+			Character ch = FontRenderer::CharMapList[0][c];
+
+			float xpos = startX + ch.Bearing.x;
+			float ypos = startY - (ch.Size.y - ch.Bearing.y);
+
+			float w = ch.Size.x;
+			float h = ch.Size.y;
+
+			// update VBO for each character
+			float vertices[6][4] = {
+				{ xpos,     ypos + h,   0.0f, 0.0f },
+				{ xpos,     ypos,       0.0f, 1.0f },
+				{ xpos + w, ypos,       1.0f, 1.0f },
+
+				{ xpos,     ypos + h,   0.0f, 0.0f },
+				{ xpos + w, ypos,       1.0f, 1.0f },
+				{ xpos + w, ypos + h,   1.0f, 0.0f }
+			};
+
+			DrawQuad(glm::vec2(startX, startY), glm::vec2(size.x, size.y),
+				color,  // Ensure this is the correct color
+				tex_index,
+				ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
+				ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
+
+
+			// now advance cursors for next glyph (note that advance is number of 1/64 pixels)
+			startX += size.x; 
+		}
+	}
+
+
+	void RenderBatch::DrawStrings(const std::vector<std::string>& text, const std::vector<glm::vec2>& position, const std::vector<glm::vec2>& size, const std::vector<glm::vec4>& color, std::vector< int >tex_index) {
+		for (int i = 0; i < tex_index.size(); i++) {
+			float startX = position[i].x;
+			float startY = position[i].y;
+
+
+			for (char c : text[i])
+			{
+				if (s_Data.IndexCount >= MaxIndexCount) {
+					EndBatch();
+					Flush();
+					BeginBatch();
+				}
 
 				Character ch = FontRenderer::CharMapList[0][c];
 
-				//float glyphY = startY - (ch.Bearing.y * scalingFactor);    // Adjust y position using BearingY
+				float xpos = startX + ch.Bearing.x;
+				float ypos = startY - (ch.Size.y - ch.Bearing.y);
 
-				DrawQuad(glm::vec2(startX, startY), glm::vec2(size.x, size.y), glm::vec4(1.0f,1.0f,1.0f,1.0f), 27, 
-							ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
-							ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
+				float w = ch.Size.x;
+				float h = ch.Size.y;
+
+				// update VBO for each character
+				float vertices[6][4] = {
+					{ xpos,     ypos + h,   0.0f, 0.0f },
+					{ xpos,     ypos,       0.0f, 1.0f },
+					{ xpos + w, ypos,       1.0f, 1.0f },
+
+					{ xpos,     ypos + h,   0.0f, 0.0f },
+					{ xpos + w, ypos,       1.0f, 1.0f },
+					{ xpos + w, ypos + h,   1.0f, 0.0f }
+				};
+
+				DrawQuad(glm::vec2(startX, startY), glm::vec2(size[i].x, size[i].y),
+					color[i],  // Ensure this is the correct color
+					tex_index[i],
+					ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
+					ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
 
 
-				// Advance the position for the next character
-				startX += size.x; // Adjust spacing if necessary
+				// now advance cursors for next glyph (note that advance is number of 1/64 pixels)
+				startX += size[i].x;
 			}
 		}
-	}
+		}
+		
 
 }
 

@@ -1,0 +1,97 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using static System.TimeZoneInfo;
+
+namespace png
+{
+    public class Libra01 : entityType
+    {
+        protected positionComponentType restartBtnPos;
+
+        entityType[] transEntity = null;
+        bool restarting = false;
+        bool entering = true;
+
+        void onCreate()
+        {
+            restartBtnPos = getComponent<positionComponentType>();
+            getReferencedEntities(ref transEntity);
+
+            audioType.playBGM("StageABGM");
+        }
+
+        void onUpdate(double dt)
+        {
+            #region onEnter Transition
+            if (entering)
+            {
+                entering = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, 1.0);
+            }
+            #endregion
+            else {
+                inputType.getCurMousePos(out vector2DType mousePos);
+                getTextureSize(out vector2DType textureSize);
+                if (Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
+                {
+                    toggleHighlight(true);
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        audioType.playSFX("Restart");
+                        restarting = true;
+                    }
+                }
+                else
+                {
+                    toggleHighlight(false);
+                }
+
+                if (restarting)
+                {
+                    sceneType.endSceneTransition(sceneType.getCurrentScene(), endTransitionFunction, transEntity, dt, 1.0);
+                }
+            }
+            
+        }
+
+        public void toggleHighlight(bool isHighlight)
+        {
+            textureComponentType tileTex = getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Restart_Button_Glow" : "Reset_Button";
+            tileTex.texture = newTex;
+        }
+
+        void endTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
+            #region visual Transition
+            colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = (float)(accumulatedTime / transitionTime);
+            colorClass.color = color;
+            #endregion
+
+            #region Audio Transition
+            audioType.setBGMVol(1.0 - accumulatedTime / transitionTime);
+            #endregion
+        }
+
+        void enterTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
+            #region visual Transition
+            colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 1.0f - (float)(accumulatedTime / transitionTime);
+            colorClass.color = color;
+            #endregion
+
+            #region Audio Transition
+            audioType.setBGMVol(accumulatedTime / transitionTime);
+            #endregion
+        }
+    }
+}

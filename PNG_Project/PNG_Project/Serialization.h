@@ -30,13 +30,14 @@ namespace png {
 	struct audioComponentType;
 	struct nameComponentType;
 	struct animatorComponentType;
-
+	struct textComponentType;
 	// Assets Forward Declaration
 	struct parameterControllerType;
 	struct conditionsControllerType;
 	struct transitionControllerType;
 	struct stateControllerType;
 	struct controllerAssetType;
+	
 
 	namespace serialization {
 
@@ -86,5 +87,7 @@ namespace png {
 		void deserializeAssetData(transitionControllerType& data, rapidjson::Value& entityObject);
 		void deserializeAssetData(stateControllerType& data, rapidjson::Value& entityObject);
 
+		void serializeComponentData(const textComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(textComponentType& dataRef, rapidjson::Value& entityObject);
 	}
 }

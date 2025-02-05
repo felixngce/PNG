@@ -10,20 +10,88 @@ namespace png
     public static class sceneType
     {
         /*
-         \brief
-            To load a new scene and decide the transition time. There is only 1 type of transition right now. You can decide the length
-            of the transition.
-        \param scene
-            string, scene name (without .png)
+        \brief
+            Every transition function should follow this singature to create customed transition animation when exiting and entering scene
+        \param entites
+            entityType array, entity needed for transition animation
+        \param accumulatedTime
+            double, current elapsed time in the transition
         \param transitionTime
-            double, The fade in fade out transition timing. Defalut is no transition if you dont put the argument
+            double, time of a completed transition
+        */
+        public delegate void tranFuncType(entityType[] entities, double accumulatedTime, double transitionTime);
+
+        /*
+         \brief
+            To call the customed end scene transition function once activated. Should be put in onUpdate() to update transition every frame.
+        \param scene
+            string, next scene name (without .png)
+        \param transitionFunc
+            customed transition function that follow the signature of delegate tranFuncType(above)
+        \param transitionEntities
+            entityType array, entities array that are used for transition animation
+        \param
+            double the delta time every frame
+        \param transitionTime
+            double, The complete transition time. Default is no transition if you don't put the argument
         \return NIL
         */
-        public static void loadScene(string scene, double transitionTime = 0)
+        public static void endSceneTransition(string scene, tranFuncType transitionFunc, entityType[] transitionEntities, double dt, double transitionTime = 0)
         {
-            internalCall.loadScene(scene, transitionTime);
+            if (exiting)
+            {
+                accumulatedTransTime += dt;
+                if (accumulatedTransTime >= transTime)
+                {
+                    internalCall.loadScene(scene);
+                    exiting = false;
+                }
+
+                transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);
+            }
+            else
+            {
+                accumulatedTransTime = 0;
+                transTime = transitionTime;
+                exiting = true;
+            }
         }
         /*
+         \brief
+            To call the customed enter scene transition function once activated. Should be put in onUpdate() to update transition every frame.
+        \param transitionFunc
+            customed transition function that follow the signature of delegate tranFuncType(above)
+        \param transitionEntities
+            entityType array, entities array that are used for transition animation
+        \param
+            double, the delta time every frame
+        \param transitionTime
+            double, The complete transition time. Default is no transition if you don't put the argument
+        \return
+            bool, return true if transition is completed and false otherwise
+        */
+        public static bool enterSceneTransition(tranFuncType transitionFunc, entityType[] transitionEntities, double dt, double transitionTime = 0)
+        {
+            if (entering)
+            {
+                accumulatedTransTime += dt;
+                if (accumulatedTransTime >= transTime)
+                {
+                    entering = false;
+                    return true;
+                }
+
+                transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);
+            }
+            else
+            {
+                accumulatedTransTime = 0;
+                transTime = transitionTime;
+                entering = true;
+            }
+            return false;
+        }
+        /* 
         \brief
             To get the current scene that you are on
         \return
@@ -34,6 +102,9 @@ namespace png
             return internalCall.getCurrentScene();
         }
 
-
+        private static double accumulatedTransTime;
+        private static double transTime;
+        private static bool exiting;
+        private static bool entering;
     }
 }

@@ -53,7 +53,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Board.cs" />
+    <Compile Include="Audio.cs" />
+    <Compile Include="MainMenuController.cs" />
+    <Compile Include="Libra01.cs" />
+    <Compile Include="RightBoard.cs" />
+    <Compile Include="LeftBoard.cs" />
     <Compile Include="BoardController.cs" />
     <Compile Include="BoardGrid.cs" />
     <Compile Include="Component.cs" />
@@ -74,6 +78,7 @@
     <Compile Include="TileLeft.cs" />
     <Compile Include="TileRight.cs" />
     <Compile Include="TileUp.cs" />
+    <Compile Include="Utility.cs" />
     <Compile Include="Vector2D.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -26,7 +26,6 @@ namespace png
                 Instance = this;
             }
 
-            new boardController();
             winOverlayPos = getComponent<positionComponentType>();
             if (winOverlayPos == null)
             {
@@ -38,10 +37,10 @@ namespace png
         void onUpdate(double dt)
         {
             // Cheat code to instantly trigger win overlay
-            if (!isSliding && inputType.isKeyPressed(keycodeType.kW))
-            {
-                handleWin();
-            }
+            //if (!isSliding && inputType.isKeyPressed(keycodeType.kW))
+            //{
+            //    handleWin();
+            //}
 
             if (isSliding)
             {
@@ -72,6 +71,7 @@ namespace png
         public void handleWin()
         {
             Console.WriteLine("WIN");
+            audioType.playSFX("LevelSolved");
             isWin = true;
             isSliding = true; // Trigger sliding on win
         }
@@ -88,6 +88,7 @@ namespace png
 
         public bool canDragTile(ulong entityID)
         {
+            //Check whether level is ongoing and if player not dragging any tile or dragging the current tile
             return !getIsWin() && (tileDragID == 0 || tileDragID == entityID);
         }
     }

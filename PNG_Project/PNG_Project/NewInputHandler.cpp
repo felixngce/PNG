@@ -58,6 +58,9 @@ ImVec2 InputHandler::mouseDragOffset{ 0,0 };
 ImVec2 InputHandler::mouseScreenPos{ 0,0 };
 ImVec2 InputHandler::mousePrevPos{ 0,0 };
 
+bool InputEvents::MouseButtonEvent::leftButtonClicked = false;
+bool InputEvents::MouseButtonEvent::rightButtonClicked = false;
+bool InputEvents::MouseButtonEvent::midButtonClicked = false;
 
 /**
  * @brief Initializes input callbacks for a GLFW window.
@@ -207,6 +210,44 @@ bool InputEvents::MouseButtonEvent::isMouseButtonReleased(int button) {
     // Get the state of the specified mouse button
     int state = glfwGetMouseButton(glfwGetCurrentContext(), button);
     return state == GLFW_RELEASE;
+}
+
+bool InputEvents::MouseButtonEvent::isMouseButtonClicked(int button)
+{
+    switch (button)
+    {
+    case GLFW_MOUSE_BUTTON_LEFT:
+        if (isMouseButtonPressed(GLFW_MOUSE_BUTTON_LEFT) && !leftButtonClicked) {
+            leftButtonClicked = true;
+            return true;
+        }
+        if (isMouseButtonReleased(GLFW_MOUSE_BUTTON_LEFT) && leftButtonClicked)
+        {
+            leftButtonClicked = false;
+        }
+        return false;
+    case GLFW_MOUSE_BUTTON_RIGHT:
+        if (isMouseButtonPressed(GLFW_MOUSE_BUTTON_RIGHT) && !rightButtonClicked) {
+            rightButtonClicked = true;
+            return true;
+        }
+        if (isMouseButtonReleased(GLFW_MOUSE_BUTTON_RIGHT) && rightButtonClicked)
+        {
+            rightButtonClicked = false;
+        }
+        return false;
+    case GLFW_MOUSE_BUTTON_MIDDLE :
+        if (isMouseButtonPressed(GLFW_MOUSE_BUTTON_MIDDLE) && !midButtonClicked) {
+            midButtonClicked = true;
+            return true;
+        }
+        if (isMouseButtonReleased(GLFW_MOUSE_BUTTON_RIGHT) && midButtonClicked)
+        {
+            midButtonClicked = false;
+        }
+        return false;
+    default: return false;
+    }
 }
 
 // Scroll callback function for mouse wheel scroll events

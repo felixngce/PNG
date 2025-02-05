@@ -96,9 +96,21 @@ namespace png
         \return
             the number of referenced entities
         */
-        private ulong getEntitiesSize()
+        protected ulong getEntitiesSize()
         {
             return internalCall.getReferencedEntitySize(entityID);
+        }
+
+        public void getTextureSize(out vector2DType texSize)
+        {
+            if (!hasComponent<textureComponentType>())
+            {
+                texSize = new vector2DType();
+            }
+            else
+            {
+                internalCall.getTextureSize(entityID, out texSize);
+            }
         }
     }
 }

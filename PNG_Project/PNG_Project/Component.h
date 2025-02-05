@@ -54,15 +54,12 @@ namespace png {
 	};
 
 	struct colorComponentType {
-		float r, g, b, a;
+		float r;
+		float g;
+		float b; 
+		float a = 1;
 	};
 
-	struct textComponentType {
-		std::string text; //(Choose either 1)
-		//char* textType2;  //( or 2)
-		//Probably a font file or sth here
-		std::string fontFilePath;
-	};
 
 	
 	struct positionComponentType {
@@ -101,7 +98,7 @@ namespace png {
 		bool isPlaying;
 	};
 	
-	struct boxCollider2DComponentType {
+	struct boxCollider2DComponentType {		
 		float width, height;
 		bool isGrid;
 	};
@@ -113,6 +110,11 @@ namespace png {
 
 	struct animatorComponentType {
 		std::string controller;
+	}
+	
+	struct textComponentType {
+		std::string text;
+		std::string ttf;
 	};
 	////////////
 	
