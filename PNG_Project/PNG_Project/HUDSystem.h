@@ -84,8 +84,9 @@ namespace png
 		void textureFn();
 		void gridFn();
 		void scriptFn();
-
-
+		void animationFn();
+		void animationControllerFn();
+		void spritesheetFn();
 
 	private:
 		
@@ -118,7 +119,8 @@ namespace png
 		/*End Assets Explorer Here*/
 		
 		static std::map<componentIDType, std::string> components;
-
+		static std::string curAnimationController;
+		
 		static std::vector<std::string> texKeys;
 		static std::vector<std::string> audioKeys;
 		static std::vector<std::string> audioBGMKeys;
