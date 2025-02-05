@@ -88,6 +88,7 @@ namespace png
 		void animationControllerFn();
 		void spritesheetFn();
 
+		void addComponentFn(componentIDType id);
 	private:
 		
 		//Map of Functions
@@ -120,6 +121,7 @@ namespace png
 		
 		static std::map<componentIDType, std::string> components;
 		static std::string curAnimationController;
+		static std::vector<std::string> selectedComponents;
 		
 		static std::vector<std::string> texKeys;
 		static std::vector<std::string> audioKeys;

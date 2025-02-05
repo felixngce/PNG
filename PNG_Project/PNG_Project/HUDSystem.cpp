@@ -48,6 +48,7 @@ namespace png
 	int HUDSystem::audioSFXItemIndex;
 	/*End Assets Explorer Here*/
 	std::map<componentIDType, std::string> HUDSystem::components;
+	std::vector<std::string> HUDSystem::selectedComponents;
 	std::vector<std::string> HUDSystem::texKeys;
 	std::vector<std::string> HUDSystem::audioKeys;
 	std::vector<std::string> HUDSystem::audioBGMKeys;
@@ -1371,6 +1372,7 @@ namespace png
 				{
 					const int item_begin = use_clipper ? clipper.DisplayStart : 0;
 					const int item_end = use_clipper ? clipper.DisplayEnd : items.Size;
+					
 					for (int n = item_begin; n < item_end; n++)
 					{
 						if (show_in_table)
@@ -1398,7 +1400,14 @@ namespace png
 						if (widget_type == WidgetType_Selectable)
 						{
 							ImGui::Selectable(label, item_is_selected, ImGuiSelectableFlags_None);
-							
+							if (item_is_selected) {
+								selectedComponents.emplace_back(ExampleNames[item_id % ExampleNames.size()]);
+							}
+							else {
+								auto test = std::find(selectedComponents.begin(), selectedComponents.end(), ExampleNames[item_id % ExampleNames.size()]);
+								if (test != selectedComponents.end())
+								selectedComponents.erase(test);
+							}
 						}
 						else if (widget_type == WidgetType_TreeNode)
 						{
@@ -1480,6 +1489,15 @@ namespace png
 					///// SINCE EVERY ENTITY HAS A COMPONENT LIST, IT WILL BE QUITE EXPENSIVE.
 					///// BUT SINCE IT GOES THROUGH LESS COMPUTATION FOR WHATEVER IT DOESNT NEED MAYBE IT WILL BE LESS. 
 					///// WILL HAVE TO CHANGE THE WAY DATA IS RETRIEVED AND DISPLAYED (SAVE THINGS)
+					int n = 0;
+					for (std::map<componentIDType, std::string>::iterator i = components.begin(); i != components.end(); ++i) {
+						
+						if (selectedComponents[n++] == i->second) {
+							
+							addComponentFn(i->first);
+						}
+					}
+
 				}
 				ImGui::SameLine();
 				if (ImGui::Button("Delete")) {
@@ -2103,6 +2121,110 @@ namespace png
 			spriteSheetData.animationSpeed = animationSpeedVar;
 			componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
 		}
+
+	}
+
+	void HUDSystem::addComponentFn(componentIDType id){
+		if (selectedEntity == NO_ENTITY) {
+			return;
+		}
+		switch (id) {
+		case png::componentIDType::kNone: {
+			break;
+			}
+		case png::componentIDType::kColor: {
+			colorComponentType comp;
+			comp.a = 255;
+			comp.r = 255;
+			comp.g = 255;
+			comp.b = 255;
+			componentFactory.setComponent<colorComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kPosition: {
+			positionComponentType comp;
+			comp.pos = { 10, 10 };
+			comp.layer = 1;
+			componentFactory.setComponent<positionComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kXForm: {
+			xformComponentType comp;
+			comp.rotation = 255;
+			comp.scale = { 10, 10 };
+			componentFactory.setComponent<xformComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kVelocity: {
+			velocityComponentType comp;
+			comp.velocity = { 10, 10 };
+			componentFactory.setComponent<velocityComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kXFormMatrix: {
+			xformMatrixComponentType comp;
+			comp.xformMatrix = { 0, 0 , 0, 0, 0, 0 , 0, 0, 0, 0 , 0, 0, 0, 0 , 0, 0 };
+			componentFactory.setComponent<xformMatrixComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kTexture: {
+			textureComponentType comp;
+			comp.textureName = "";
+			componentFactory.setComponent<textureComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kSpriteSheet: {
+			spriteSheetComponentType comp;
+			comp.animationSpeed = 0;
+			comp.columns = 1;
+			comp.rows = 1;
+			componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kBoxCollider2D: {
+			boxCollider2DComponentType comp;
+			comp.height = 10;
+			comp.isGrid = true;
+			comp.width = 10;
+			componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kScript: {
+			scriptComponentType comp;
+			comp.referencedEntity = {};
+			comp.scriptName = true;
+			componentFactory.setComponent<scriptComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kName: {
+			nameComponentType comp;
+			std::string s = "New Object " + std::to_string(selectedEntity);
+			comp.name = s;
+			componentFactory.setComponent<nameComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kAnimator: { 
+			///TO CHECK W FELIX WHAT COMPONENTS ARE REQUIRED FOR A ANIMATOR
+			animatorComponentType comp;;
+			comp.controller = {};
+			componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);
+			break;
+		}
+		case png::componentIDType::kText: {
+			textComponentType comp;
+			comp.text = "";
+			comp.ttf = ""; // insert default tff here
+			componentFactory.setComponent<textComponentType>(selectedEntity, comp);
+			break;
+		}
+		}
+		/*if (ssAnimationSpeed && HUDSystem::selectedEntity != NO_ENTITY) {
+			spriteSheetComponentType spriteSheetData;
+			spriteSheetData.rows = ssRowsVar;
+			spriteSheetData.columns = ssColumnsVar;
+			spriteSheetData.animationSpeed = animationSpeedVar;
+			componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		}*/
 
 	}
 
