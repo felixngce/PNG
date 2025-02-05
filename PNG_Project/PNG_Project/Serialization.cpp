@@ -432,10 +432,9 @@ namespace png {
 				return;
 			}
 			dataRef.controller = component["Controller Name"].GetString();
-				return;
-			}
-			dataRef.name = component["Entity Name"].GetString();
+			return;
 		}
+		
 		void serializeComponentData(const textComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 

@@ -36,6 +36,7 @@ namespace png
 	#define IM_MIN(A, B)            (((A) < (B)) ? (A) : (B))
 
 	size_t HUDSystem::initialAudioCount;
+	size_t HUDSystem::initialTextureCount;
 
 	float HUDSystem::sfxVol;
 	float HUDSystem::masterSFXVol;
@@ -369,7 +370,10 @@ namespace png
 			{png::componentIDType::kTexture, "Texture"},
 			{png::componentIDType::kSpriteSheet, "SpriteSheet"},
 			{png::componentIDType::kBoxCollider2D, "BoxCollider2D"},
-			{png::componentIDType::kScript, "Script"}
+			{png::componentIDType::kScript, "Script"},
+			{ png::componentIDType::kText, "Text" },
+			{ png::componentIDType::kName, "Name" },
+			{ png::componentIDType::kAnimator, "Animator" }
 		};
 
 	}
@@ -399,9 +403,14 @@ namespace png
 		static int newEntityID = 0;         // ID counter for new objects
 
 		assetsManager.getFMODSystem();
-
+		auto textMap = assetsManager.getAllAssets<textureType>();
+		auto textureMap = assetsManager.getAllAssets<textureType>();
+		//initialACount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
 		static std::vector<std::string> objectNames;
 		static std::unordered_map<entityType, std::string> objectNameMap{};
+		auto audioMap = assetsManager.getAllAssets<audioType>();
+		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
+		initialTextureCount = countFilesInPath("../Extern/Assets/Sprites");
 
 		if (initialAudioCount != assetsManager.getAssetCount<audioType>()) {
 			assetsManager.deleteAllAudioAssets();

@@ -110,7 +110,7 @@ namespace png {
 
 	struct animatorComponentType {
 		std::string controller;
-	}
+	};
 	
 	struct textComponentType {
 		std::string text;

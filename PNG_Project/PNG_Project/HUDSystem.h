@@ -104,6 +104,7 @@ namespace png
 		static std::unordered_map < std::string, png::textureType, std::hash<std::string>, std::equal_to < std::string>, std::allocator<std::pair<std::string const, textureType>>> texMap;
 		//ALL STATIC DATA
 		static size_t initialAudioCount;
+		static size_t initialTextureCount;
 		static std::string curRefEntity;
 		static entityType curRefEntityID;
 		static std::string curNewRefEntity;
