@@ -123,7 +123,7 @@ void gui::begin(const char * windowName){ // Define the start of a window with w
     //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
     //ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoMove);
     //Uncomment to move windows
-    ImGui::Begin(windowName, 0);
+    ImGui::Begin(windowName, 0, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |ImGuiWindowFlags_AlwaysAutoResize);
 
 }
 /*

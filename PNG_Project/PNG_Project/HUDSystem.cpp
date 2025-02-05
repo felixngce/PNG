@@ -1754,15 +1754,16 @@ namespace png
 	}
 	void HUDSystem::scaleFn() {
 		ImGui::SeparatorText("Scale");
+		ImGui::PushItemWidth(150.f);
 		bool scaleChanged = false;
 		if (ImGui::InputFloat("###ScaleX", &scale[0], 0.5f, 0.5f, "%.2f")) {
 			scaleChanged = true;
 		}
 		ImGui::SameLine();
-		if (ImGui::InputFloat("##ScaleY", &scale[1], 0.5f, 0.5f, "%.2f")) {
+		if (ImGui::InputFloat("##ScaleY", &scale[1], 0.5f, 0.5f, "%.2f" )) {
 			scaleChanged = true;
 		}
-
+		ImGui::PopItemWidth();
 		if (scaleChanged && HUDSystem::selectedEntity != NO_ENTITY) {
 			xformComponentType xformData;
 			xformData.scale.x = scale[0];
@@ -1775,10 +1776,11 @@ namespace png
 	void HUDSystem::cameraFn(Camera& camera) {
 		ImGui::SeparatorText("Set Camera Position");
 		if (recalculate) {
-			cachedCamInputWidth = ImGui::GetContentRegionAvail().x / 3.0f;
+			cachedCamInputWidth = ImGui::GetContentRegionAvail().x / 9.0f;
 		}
 
-		ImGui::PushItemWidth(cachedCamInputWidth - 10); // Slightly reduce to account for spacing
+		//ImGui::PushItemWidth(cachedCamInputWidth/ - 90.f); // Slightly reduce to account for spacing
+		ImGui::PushItemWidth(110.f);
 		ImGui::InputFloat("##X", &camera.getPosition().x, 10.0f, 10.0f, "%.0f");
 		ImGui::SameLine();
 		ImGui::InputFloat("##Y", &camera.getPosition().y, 10.0f, 10.0f, "%.0f");
