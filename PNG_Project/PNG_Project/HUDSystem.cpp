@@ -59,6 +59,9 @@ namespace png
 	static bool deletionTrigger = false;
 	static std::string itemToDelete;
 	static bool popupOpened = false; // Track whether the popup was already opened
+	// Global variable to track popup state
+	bool showUnhandledAssetPopup = false;
+	std::string unhandledAssetName;
 
 
 	static int item_current = 0;  // Set to default font index (0 for the first font)
@@ -339,7 +342,80 @@ namespace png
 		//double mousePosy;
 		//InputHandler::getMousePosition(mousePosx, mousePosy);
 		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
+		if (ImGui::BeginDragDropTarget()) {
+			if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ASSET_TO_DOCKSPACE")) {
+				std::string droppedFile = (const char*)payload->Data;  // Get file path
+				std::cout << "dropped file name: " << droppedFile << std::endl;
+				if (droppedFile.find("Sprites") != std::string::npos) {
+					std::string fileNameTexture = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					fileNameTexture = fileNameTexture.substr(0, fileNameTexture.find_last_of("."));
+					std::cout << "im a sprite" << std::endl;
+					componentFactory.addTextureEntity(fileNameTexture);
+					std::cout << "object added" << std::endl;
+					pngDebug::output("Object Added");
+					objectNames.clear();
+				}
 
+				else if (droppedFile.find("Scene") != std::string::npos) {
+
+					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					fileNameScene = fileNameScene.substr(0, fileNameScene.find_last_of("."));
+					std::cout << "Loading Scene: " << fileNameScene << std::endl;
+					/*entitiesArr.clear();
+					objectNames.clear();
+					componentFactory.deserializeAllEntity(droppedFile);
+					std::cout << "Scene Loaded: " << droppedFile << std::endl; */
+					sceneManager.changeScene(fileNameScene);
+					std::cout << "Scene Loaded: " << fileNameScene << std::endl;
+
+					
+				}
+				
+				else if (droppedFile.find("Prefab") != std::string::npos) {
+					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					fileNameScene = fileNameScene.substr(0, fileNameScene.find_last_of("."));
+					std::cout << "fileNameScene: " << fileNameScene << std::endl;
+					std::cout << "Instantiating Prefab: " << fileNameScene << std::endl;
+					int newEntityID = static_cast<int>(entitiesArr.size());
+					entitiesArr.push_back(newEntityID);
+
+					std::string newObjectName = "GameObject" + std::to_string(newEntityID);
+					objectNames.push_back(newObjectName);
+
+					nameComponentType nameComponent;
+					nameComponent.name = newObjectName;
+					componentFactory.setComponent<nameComponentType>(newEntityID, nameComponent);
+
+					//componentFactory.loadPrefab(fileNameScene);
+					std::cout << "Prefab Instantiated: " << newObjectName << " from " << fileNameScene << std::endl;
+				}
+				else {
+					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					std::cout << "Unhandled asset type: " << fileNameScene << std::endl;
+					// Set the popup state
+					unhandledAssetName = fileNameScene;
+					showUnhandledAssetPopup = true;
+				}
+				
+			}
+			
+			ImGui::EndDragDropTarget();
+		}
+		if (showUnhandledAssetPopup) {
+			ImGui::OpenPopup("Unhandled Asset Type");
+		}
+
+		if (ImGui::BeginPopupModal("Unhandled Asset Type", NULL, ImGuiWindowFlags_AlwaysAutoResize)) {
+			ImGui::Text("Drag and dropping of asset type is not supported:\n%s", unhandledAssetName.c_str());
+			ImGui::Separator();
+
+			if (ImGui::Button("OK", ImVec2(120, 0))) {
+				showUnhandledAssetPopup = false;
+				ImGui::CloseCurrentPopup();
+			}
+
+			ImGui::EndPopup();
+		}
 
 
 		gui::end();
@@ -729,6 +805,14 @@ gui::end();
 
 					}
 				}
+				// Enable drag-and-drop for assets
+				if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
+					std::string filePath = path.string();
+					ImGui::SetDragDropPayload("ASSET_TO_DOCKSPACE", filePath.c_str(), filePath.size() + 1);
+
+					ImGui::Text(("Dragging: " + relativePathString).c_str());
+					ImGui::EndDragDropSource();
+				}
 				// Add a right-click context menu for files
 				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
 	
@@ -786,6 +870,7 @@ gui::end();
 			}
 			ImGui::EndPopup();
 		}
+
 		ImGui::End();
 		/*End Assets Explorer Here*/
 
