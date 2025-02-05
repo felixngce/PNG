@@ -52,7 +52,7 @@ namespace png {
 	void sceneManagerType::update(double dt){
 		sceneContextType& sceneContext = currentContextType::getInstance().getSceneContext();
 
-		/*if (sceneContext.getTransitionState() == transitionStateType::kOnExit) {
+		if (sceneContext.getTransitionState() == transitionStateType::kOnExit) {
 			sceneContext.accumulatedTransTime += dt;
 			if (sceneContext.accumulatedTransTime >= sceneContext.getTransitionTime()) {
 				sceneContext.accumulatedTransTime = sceneContext.getTransitionTime();
@@ -66,19 +66,19 @@ namespace png {
 				sceneContext.accumulatedTransTime = 0;
 				sceneContext.setTransitionState(transitionStateType::kNone);
 			}
-		}*/
+		}
 	}
 
 	std::string sceneManagerType::getCurrentScene() {
 		return currentScene;
 	}
 
-	/*void sceneManagerType::transitionScene(std::string newScene, double transitionTime) {
+	void sceneManagerType::transitionScene(std::string newScene, double transitionTime) {
 		nextScene = newScene;
 		currentContextType::getInstance().getSceneContext().setTransitionState(transitionStateType::kOnExit);
 		currentContextType::getInstance().getSceneContext().setTransitionTime(transitionTime);
 		currentContextType::getInstance().getSceneContext().accumulatedTransTime = 0;
-	}*/
+	}
 
 	void sceneManagerType::processEvent(baseEventType event) {
 		switch (event.getType())

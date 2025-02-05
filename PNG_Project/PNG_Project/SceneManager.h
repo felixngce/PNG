@@ -21,8 +21,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Factory.h"
 
 namespace png{
-	//To myself: Do FSM like wtf u doing???
-	//Actl other also nvr do FSM...hmmm....
+	//To myself: Do FSM like wtf u doing??? 
 	class sceneManagerType {
 	public:
 		sceneManagerType(factoryType& factoryRf) : componentFactory{factoryRf}{}
@@ -31,7 +30,7 @@ namespace png{
 
 		std::string getCurrentScene();
 
-		//void transitionScene(std::string newScene, double transitionTime = 0);
+		void transitionScene(std::string newScene, double transitionTime = 0);
 
 		/**************************************************************************/
 		/*!
@@ -43,15 +42,6 @@ namespace png{
 		 */
 		 /**************************************************************************/
 		void processEvent(baseEventType event);
-		/**************************************************************************/
-		/*
-		\brief
-			Unload the current scene and load the new Scene
-		\param newScene
-			scene name of new scene
-		*/
-		/**************************************************************************/
-		void changeScene(const std::string& newScene);
 	private:
 		/**************************************************************************/
 		/*
@@ -70,6 +60,15 @@ namespace png{
 		*/
 		/**************************************************************************/
 		void loadScene(const std::string& newScene);
+		/**************************************************************************/
+		/*
+		\brief
+			Unload the current scene and load the new Scene
+		\param newScene
+			scene name of new scene
+		*/
+		/**************************************************************************/
+		void changeScene(const std::string& newScene);
 	private:
 		factoryType& componentFactory;
 		std::string currentScene;

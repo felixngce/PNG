@@ -9,7 +9,6 @@ namespace png
     public static class audioType{
         public static void playBGM(string audioName)
         {
-            currentBGM = audioName;
             internalCall.playBGM(audioName);
         }
         public static void stopBGM()
@@ -27,7 +26,7 @@ namespace png
 
         public static void setBGMVol(double volume)
         {
-            internalCall.setBGMVol(currentBGM, volume);
+            internalCall.setBGMVol(volume);
         }
         public static double getBGMVol()
         {
@@ -41,7 +40,5 @@ namespace png
         {
             return internalCall.getSFXVol();
         }
-
-        private static string currentBGM;
     }
 }

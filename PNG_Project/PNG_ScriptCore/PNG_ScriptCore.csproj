@@ -54,8 +54,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Audio.cs" />
-    <Compile Include="MainMenuController.cs" />
-    <Compile Include="Libra01.cs" />
+    <Compile Include="MainQuitButton.cs" />
+    <Compile Include="MainStartButton.cs" />
+    <Compile Include="RestartButton.cs" />
     <Compile Include="RightBoard.cs" />
     <Compile Include="LeftBoard.cs" />
     <Compile Include="BoardController.cs" />
@@ -78,7 +79,6 @@
     <Compile Include="TileLeft.cs" />
     <Compile Include="TileRight.cs" />
     <Compile Include="TileUp.cs" />
-    <Compile Include="Utility.cs" />
     <Compile Include="Vector2D.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

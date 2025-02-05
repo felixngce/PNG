@@ -368,8 +368,6 @@ namespace png {
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
 			
 			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
-			shaderType& alphaShader = assetsManager.getAsset<shaderType>("Basic_Sprite_Alpha"); //For basic solo draw calls
-
 			// Configure OpenGL states for line rendering
 
 			//glLineWidth(2.0f);            // Set a visible line width
@@ -377,15 +375,14 @@ namespace png {
 			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 			glDisable(GL_CULL_FACE);      // Disable face culling to ensure lines are visible
 			glEnable(GL_DEPTH_TEST);       // Enable depth testing if not already enabled
-			glUseProgram(alphaShader.id);  // Activate the shader program before rendering
+			glUseProgram(basicShader.id);  // Activate the shader program before rendering
 
 			glBindVertexArray(squareMesh.vao);
 
 			// Set uniform locations once
-			GLint soloProjLocation = glGetUniformLocation(alphaShader.id, "projection");
-			GLint modelLocation = glGetUniformLocation(alphaShader.id, "model");
-			GLint textureLocation = glGetUniformLocation(alphaShader.id, "instTex");
-			GLint alphaLocation = glGetUniformLocation(alphaShader.id, "alpha");
+			GLint soloProjLocation = glGetUniformLocation(basicShader.id, "projection");
+			GLint modelLocation = glGetUniformLocation(basicShader.id, "model");
+			GLint textureLocation = glGetUniformLocation(basicShader.id, "instTex");
 
 			glUniform1i(textureLocation, 0); // Texture unit 0
 
@@ -425,15 +422,12 @@ namespace png {
 				//positionData += " Rotation: " + std::to_string(xformData.rotation);
 				//pngDebug::output(positionData, true);
 
-				//Add alpha to tex
-				glUniform1i(textureLocation, 0);
-				glUniform1f(alphaLocation, colorData.a);
-
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
 
 				glActiveTexture(GL_TEXTURE0);
 				
 				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
+
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 				while (((err = glGetError())) != GL_NO_ERROR) {
@@ -1081,7 +1075,6 @@ namespace png {
 		glEnableVertexArrayAttrib(debugSquareMesh.vao, 9);
 		glVertexArrayVertexBuffer(debugSquareMesh.vao, 4, debugSquareMesh.vbo, sizeof(glm::vec2) * debugOuterPos.size(), sizeof(glm::vec3));
 		glVertexArrayAttribFormat(debugSquareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
-		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
 		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
 
 		glCreateBuffers(1, &debugSquareMesh.ebo);

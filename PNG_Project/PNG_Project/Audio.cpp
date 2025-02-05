@@ -104,7 +104,7 @@ namespace png {
 
         bgmVolume = 0.75f;
         sfxVolume = 0.75f;
-        //selectedBGMName.push_back("MainBGM");
+        selectedBGMName.push_back("MainBGM");
         
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 
@@ -454,6 +454,7 @@ namespace png {
     // change Master BGM volume
     void audioSystemType::adjustBGM(float volume)
     {
+
         bgmVolume = volume;
 
     }

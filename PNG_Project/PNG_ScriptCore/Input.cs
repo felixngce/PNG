@@ -147,11 +147,6 @@ namespace png
 
     public static class inputType
     {
-        public static void getCurMousePos(out vector2DType mousePos)
-        {
-            internalCall.getSceneMousePosition(out mousePos);
-        }
-
         public static bool isMousePressed(mouse button)
         {
             return internalCall.isMousePressed((int)button);

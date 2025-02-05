@@ -116,6 +116,9 @@ namespace png
 	static bool deletionTrigger = false;
 	static std::string itemToDelete;
 	static bool popupOpened = false; // Track whether the popup was already opened
+	// Global variable to track popup state
+	bool showUnhandledAssetPopup = false;
+	std::string unhandledAssetName;
 
 	static bool clipEditorOpen = false;
 	std::string HUDSystem::curAnimationController{};
@@ -553,7 +556,79 @@ namespace png
 		//double mousePosy;
 		//InputHandler::getMousePosition(mousePosx, mousePosy);
 		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
+		if (ImGui::BeginDragDropTarget()) {
+			if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ASSET_TO_DOCKSPACE")) {
+				std::string droppedFile = (const char*)payload->Data;  // Get file path
+				std::cout << "dropped file name: " << droppedFile << std::endl;
+				if (droppedFile.find("Sprites") != std::string::npos) {
+					std::string fileNameTexture = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					fileNameTexture = fileNameTexture.substr(0, fileNameTexture.find_last_of("."));
+					std::cout << "im a sprite" << std::endl;
+					componentFactory.addTextureEntity(fileNameTexture);
+					std::cout << "object added" << std::endl;
+					pngDebug::output("Object Added");
+					objectNames.clear();
+				}
 
+				else if (droppedFile.find("Scene") != std::string::npos) {
+					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					
+					std::cout << "Loading Scene: " << droppedFile << std::endl;
+					entitiesArr.clear();
+					objectNames.clear();
+					componentFactory.deserializeAllEntity(droppedFile);
+					std::cout << "Scene Loaded: " << droppedFile << std::endl; 
+					/*std::string fileNameScene = droppedFile.substr(0, droppedFile.find_last_of("\\"));
+					std::cout << "Scene Loaded: " << fileNameScene << std::endl;
+
+					sceneManager.changeScene(fileNameScene);*/
+				}
+				
+				else if (droppedFile.find("Prefab") != std::string::npos) {
+					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					fileNameScene = fileNameScene.substr(0, fileNameScene.find_last_of("."));
+					std::cout << "fileNameScene: " << fileNameScene << std::endl;
+					std::cout << "Instantiating Prefab: " << fileNameScene << std::endl;
+					int newEntityID = static_cast<int>(entitiesArr.size());
+					entitiesArr.push_back(newEntityID);
+
+					std::string newObjectName = "GameObject" + std::to_string(newEntityID);
+					objectNames.push_back(newObjectName);
+
+					nameComponentType nameComponent;
+					nameComponent.name = newObjectName;
+					componentFactory.setComponent<nameComponentType>(newEntityID, nameComponent);
+
+					//componentFactory.loadPrefab(fileNameScene);
+					std::cout << "Prefab Instantiated: " << newObjectName << " from " << fileNameScene << std::endl;
+				}
+				else {
+					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					std::cout << "Unhandled asset type: " << fileNameScene << std::endl;
+					// Set the popup state
+					unhandledAssetName = fileNameScene;
+					showUnhandledAssetPopup = true;
+				}
+				
+			}
+			
+			ImGui::EndDragDropTarget();
+		}
+		if (showUnhandledAssetPopup) {
+			ImGui::OpenPopup("Unhandled Asset Type");
+		}
+
+		if (ImGui::BeginPopupModal("Unhandled Asset Type", NULL, ImGuiWindowFlags_AlwaysAutoResize)) {
+			ImGui::Text("Drag and dropping of asset type is not supported:\n%s", unhandledAssetName.c_str());
+			ImGui::Separator();
+
+			if (ImGui::Button("OK", ImVec2(120, 0))) {
+				showUnhandledAssetPopup = false;
+				ImGui::CloseCurrentPopup();
+			}
+
+			ImGui::EndPopup();
+		}
 
 
 		gui::end();
@@ -565,9 +640,7 @@ namespace png
 
 
 		gui::beginWMenu("Tabs");
-		char buf[64];
-		std::string sceneName = sceneManager.getCurrentScene();
-		strncpy_s(buf, sizeof(buf), sceneName.c_str(), _TRUNCATE);
+		static char buf[64] = "Default";
 		if (ImGui::BeginMenuBar())
 		{
 			if (ImGui::BeginMenu("Menu"))
@@ -619,8 +692,8 @@ namespace png
 			}
 			
 			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
-			currentContextType::getInstance().getEditorContext().reloadScript = true;
-			currentContextType::getInstance().getEditorContext().reloadIndex = true;
+			
+
 			HUDSystem::selectedEntity = NO_ENTITY;
 		}
 
@@ -951,7 +1024,14 @@ gui::end();
 
 
 					if (s == "Scene") {
-						
+						for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
+							if (componentFactory.getEntityCount() == 0) {
+								break;
+							}
+							if (componentFactory.entityIsActive(i)) {
+								componentFactory.removeEntity(i);
+							}
+						}
 						//componentFactory.removeEntity(HUDSystem::selectedEntity);
 						//pngDebug::output("All Objects Deleted");
 						entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
@@ -962,27 +1042,21 @@ gui::end();
 						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
 						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
 						//InputHandler::fade = true;
-						
-						
-						/*for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
-							if (componentFactory.getEntityCount() == 0) {
-								break;
-							}
-							if (componentFactory.entityIsActive(i)) {
-								componentFactory.removeEntity(i);
-							}
-						}
-						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));*/
-						
-						
+
+						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
 						std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 						size_t dotPosition = fileName.find_last_of('.');
+						//systemManager.renderingSystem->toggleFade();
+						//InputHandler::fade = false;
+
+						/*for (int i = 0; i < 10; i++) {
+						  systemManager.renderingSystem->drawFadeInOut();
+						}*/
 
 						// Remove the extension if a dot is found
 						if (dotPosition != std::string::npos) {
 							fileName = fileName.substr(0, dotPosition);
 							std::string currSceneName = fileName;
-							sceneManager.changeScene(currSceneName);
 						}
 						HUDSystem::selectedEntity = NO_ENTITY;
 						entitiesArr.clear();
@@ -1001,6 +1075,14 @@ gui::end();
 						std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 
 					}
+				}
+				// Enable drag-and-drop for assets
+				if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
+					std::string filePath = path.string();
+					ImGui::SetDragDropPayload("ASSET_TO_DOCKSPACE", filePath.c_str(), filePath.size() + 1);
+
+					ImGui::Text(("Dragging: " + relativePathString).c_str());
+					ImGui::EndDragDropSource();
 				}
 				// Add a right-click context menu for files
 				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
@@ -1059,6 +1141,7 @@ gui::end();
 			}
 			ImGui::EndPopup();
 		}
+
 		ImGui::End();
 		/*End Assets Explorer Here*/
 
@@ -1112,8 +1195,7 @@ gui::end();
 				//audioAsset.
 				//componentFactory.setComponent<audioComponentType>();
 				//componentFactory.setComponent<xformComponentType>(HUDSystem::selectedEntity, xformData);
-				std::string audioName = audioBGMKeys[selectedBGMAudio];
-				audioType currBGMAudio = assetsManager.getAsset<audioType>(audioName);
+				audioType currBGMAudio = assetsManager.getAsset<audioType>(audioBGMKeys[selectedBGMAudio]);
 				int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 
 				audioSystemType::adjustBGM(masterBGMVol);
@@ -1760,6 +1842,120 @@ gui::end();
 		}
 		std::string objectName = "GameObject";
 		
+		// Load all texture assets for material
+		auto texMap = assetsManager.getAllAssets<textureType>();
+		if (texKeys.size() == 0) {
+			for (std::unordered_map<std::string, textureType>::iterator i = texMap.begin(); i != texMap.end(); ++i) {
+				texKeys.emplace_back(i->first);
+				//texCount = 0;
+			}
+		}
+
+		// Recalculate texItemIndex and selectedTex based on the current HUDSystem::selectedEntity
+		if (HUDSystem::selectedEntity != NO_ENTITY) {
+			if (componentFactory.hasComponent<textureComponentType>(HUDSystem::selectedEntity)) {
+				auto& texComponent = componentFactory.getComponentData<textureComponentType>(HUDSystem::selectedEntity);
+
+				// Find the index of the currently assigned texture in texMap
+				int index = 0;
+				bool found = false;
+				for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
+					if (it->first == texComponent.textureName) {
+						texItemIndex = index;   // Update the selected index
+						selectedTex = index;    // Update the selected texture index
+						found = true;
+						break;
+					}
+				}
+				if (!found) {
+					// Texture not found in texMap
+					texItemIndex = NO_ENTITY;
+					selectedTex = NO_ENTITY;
+				}
+			}
+			else {
+				// No texture assigned to this entity
+				texItemIndex = NO_ENTITY;
+				selectedTex = NO_ENTITY;
+			}
+		}
+		else {
+			// No entity selected
+			texItemIndex = NO_ENTITY;
+			selectedTex = NO_ENTITY;
+		}
+
+		// Prepare the texture name to display
+		std::string currentTextureName = "Select Texture";
+		if (texItemIndex >= 0 && static_cast<std::size_t>(texItemIndex) < texMap.size()) {
+			auto it = texMap.begin();
+			std::advance(it, texItemIndex);
+			currentTextureName = it->first;
+		}
+
+		// Display the combo box
+		if (ImGui::BeginCombo("Material", currentTextureName.c_str())) {
+			int index = 0;
+			for (auto it = texMap.begin(); it != texMap.end(); ++it, ++index) {
+				bool isSelected = (texItemIndex == index);
+				if (ImGui::Selectable(it->first.c_str(), isSelected)) {
+					texItemIndex = index;  // Update the selected item
+					selectedTex = index;   // Save the selected item
+
+					textureComponentType texComponentData{};
+					texComponentData.textureName = it->first;
+
+					if (HUDSystem::selectedEntity != NO_ENTITY) {
+						componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity, texComponentData);
+					}
+				}
+
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				}
+			}
+			ImGui::EndCombo();
+		}
+
+
+		ImGui::SeparatorText("SpriteSheet");
+		// InputFloat fields for position
+		bool ssRowsChanged = false;
+		bool ssColumnsChanged = false;
+		bool ssAnimationSpeed = false;
+		if (ImGui::InputScalar("##SSrows", ImGuiDataType_U64, &ssRowsVar)) {
+			ssRowsChanged = true;
+		}
+		if (ImGui::InputScalar("##SScolumns", ImGuiDataType_U64, &ssColumnsVar)) {
+			ssColumnsChanged = true;
+		}
+		if (ImGui::InputFloat("##SSanimationSpeed", &animationSpeedVar, 0.5f, 0.5f, "%.1f")) {
+			ssAnimationSpeed = true;
+		}
+
+		if (ssRowsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
+			spriteSheetComponentType spriteSheetData;
+			spriteSheetData.rows = ssRowsVar;
+			spriteSheetData.columns = ssColumnsVar;
+			spriteSheetData.animationSpeed = animationSpeedVar;
+			componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		}
+
+		if (ssColumnsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
+			spriteSheetComponentType spriteSheetData;
+			spriteSheetData.rows = ssRowsVar;
+			spriteSheetData.columns = ssColumnsVar;
+			spriteSheetData.animationSpeed = animationSpeedVar;
+			componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		}
+		if (ssAnimationSpeed && HUDSystem::selectedEntity != NO_ENTITY) {
+			spriteSheetComponentType spriteSheetData;
+			spriteSheetData.rows = ssRowsVar;
+			spriteSheetData.columns = ssColumnsVar;
+			spriteSheetData.animationSpeed = animationSpeedVar;
+			componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		}
+
 
 		if (HUDSystem::selectedEntity != NO_ENTITY) {
 			// Retrieve the script component of the selected entity

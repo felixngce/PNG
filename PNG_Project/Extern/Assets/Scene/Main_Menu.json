@@ -82,7 +82,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 2
             },
             "Color Component": {
@@ -115,14 +115,6 @@
                 "isGrid": false,
                 "Width": 560.0,
                 "Height": 201.59999084472656
-            },
-            "Script Component": {
-                "Script Name": "png.MainMenuController",
-                "Referenced Entities": [
-                    3,
-                    4,
-                    5
-                ]
             },
             "Name Component": {
                 "Entity Name": "Libra Logo"
@@ -165,7 +157,7 @@
                 "Height": 121.0
             },
             "Script Component": {
-                "Script Name": "png.none",
+                "Script Name": "png.MainStartButton",
                 "Referenced Entities": []
             },
             "Name Component": {
@@ -174,7 +166,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 4
             },
             "Color Component": {
@@ -185,7 +177,7 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 276.0,
+                "y": 280.0,
                 "z": 1
             },
             "Transform Matrix": {
@@ -208,52 +200,8 @@
                 "Width": 400.0,
                 "Height": 121.0
             },
-            "Script Component": {
-                "Script Name": "png.none",
-                "Referenced Entities": []
-            },
             "Name Component": {
                 "Entity Name": "Quit Button"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000010111101110",
-                "id": 5
-            },
-            "Color Component": {
-                "r": 0.08970966935157776,
-                "g": 0.987553596496582,
-                "b": 0.5327094197273254,
-                "a": 0.0
-            },
-            "Position Component": {
-                "x": -161.707275390625,
-                "y": 113.75534057617188,
-                "z": 10
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 4.0,
-                    "y": 5.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Black_Texture"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 2004.0,
-                "Height": 1260.0
-            },
-            "Name Component": {
-                "Entity Name": "Transition"
             }
         }
     ]
