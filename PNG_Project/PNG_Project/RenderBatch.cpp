@@ -331,7 +331,11 @@ namespace png {
 
 			float xpos = startX + (ch.Bearing.x * size.x) / 2.f;
 
-			float ypos = startY + ((ch.Size.y * size.y) / 8.f) - (ch.Bearing.y * size.y / 3.5f);
+			// cringe fixed
+			bool isDescender = (c == 'p' || c == 'q' || c == 'g' || c == 'j' || c == 'y');
+
+			float ypos = startY + ((ch.Size.y * size.y) / 8.f) - ((ch.Bearing.y * size.y) / (isDescender ? 2.8f : 3.5f));
+
 
 			float w = ch.Size.x * size.x / 10.f;
 			float h = ch.Size.y * size.y / 10.f;
