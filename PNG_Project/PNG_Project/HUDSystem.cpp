@@ -474,10 +474,13 @@ namespace png
 			if (componentFactory.entityIsActive(l)) {
 				if (componentFactory.hasComponent<nameComponentType>(l)) {
 					std::string h = componentFactory.getComponentData<nameComponentType>(l).name;
+					if (h.empty()) {
+						h = "Object" + std::to_string(l);
+					}
 					objectNames.push_back(h);
 				}
 				else {
-					objectNames.push_back("Unknown" + std::to_string(l));
+					objectNames.push_back("Object" + std::to_string(l));
 				}
 			}
 		}
