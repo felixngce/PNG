@@ -356,17 +356,18 @@ namespace png
 				}
 
 				else if (droppedFile.find("Scene") != std::string::npos) {
+
 					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
-					
-					std::cout << "Loading Scene: " << droppedFile << std::endl;
-					entitiesArr.clear();
+					fileNameScene = fileNameScene.substr(0, fileNameScene.find_last_of("."));
+					std::cout << "Loading Scene: " << fileNameScene << std::endl;
+					/*entitiesArr.clear();
 					objectNames.clear();
 					componentFactory.deserializeAllEntity(droppedFile);
-					std::cout << "Scene Loaded: " << droppedFile << std::endl; 
-					/*std::string fileNameScene = droppedFile.substr(0, droppedFile.find_last_of("\\"));
+					std::cout << "Scene Loaded: " << droppedFile << std::endl; */
+					sceneManager.changeScene(fileNameScene);
 					std::cout << "Scene Loaded: " << fileNameScene << std::endl;
 
-					sceneManager.changeScene(fileNameScene);*/
+					
 				}
 				
 				else if (droppedFile.find("Prefab") != std::string::npos) {
