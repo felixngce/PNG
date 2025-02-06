@@ -1151,13 +1151,11 @@ gui::end();
 							for (int entityId : entitiesToUpdate) {
 								// Check if the entity has the texture component
 								if (componentFactory.hasComponent<textureComponentType>(entityId)) {
-									// Remove the texture component
-									componentFactory.removeComponent<textureComponentType>(entityId);
-									std::cout << "Removed texture component from entity " << entityId << std::endl;
-									std::cout << "d\n";
-									entitiesArr.erase(
-										std::remove(entitiesArr.begin(), entitiesArr.end(), entityId),
-										entitiesArr.end());
+									//change texture
+									textureComponentType texture{};
+									texture.textureName = "Tile_Cracked_Star_Fill";
+									componentFactory.setComponent<textureComponentType>(entityId, texture);
+
 								}
 								
 							}
