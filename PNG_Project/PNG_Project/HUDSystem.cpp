@@ -365,7 +365,7 @@ namespace png
 					objectNames.clear();
 					componentFactory.deserializeAllEntity(droppedFile);
 					std::cout << "Scene Loaded: " << droppedFile << std::endl; */
-					sceneManager.changeScene(fileNameScene);
+					sceneManager.activateChangeScene(fileNameScene);
 					std::cout << "Scene Loaded: " << fileNameScene << std::endl;
 
 					
@@ -894,43 +894,7 @@ gui::end();
 			ImGui::End();
 			/*End Assets Explorer Here*/
 		}
-		// Confirm Deletion Popup
-		if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-			// Render the message only once per popup session
-			std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
-			ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
-
-			// "Yes" button deletes the file
-			if (ImGui::Button("Yes")) {
-				try {
-					std::filesystem::remove(itemToDelete);
-					std::cout << "Deleted file: " << fileName << std::endl;
-				}
-				catch (const std::filesystem::filesystem_error& e) {
-					std::cerr << "Error deleting file: " << e.what() << std::endl;
-				}
-				// Reset state after deletion
-				deletionTrigger = false;
-				popupOpened = false;
-
-				ImGui::CloseCurrentPopup();
-			}
-
-			ImGui::SameLine();
-
-			// "No" button cancels the operation
-			if (ImGui::Button("No")) {
-				// Reset state after cancellation
-				deletionTrigger = false;
-				popupOpened = false;
-
-				ImGui::CloseCurrentPopup();
-			}
-			ImGui::EndPopup();
-		}
-
-		ImGui::End();
-		/*End Assets Explorer Here*/
+		
 
 
 
