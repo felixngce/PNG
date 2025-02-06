@@ -13,7 +13,8 @@ namespace png
 
         entityType[] transEntity = null;
         bool exiting = false;
-        bool onUI = false;
+        bool onUIStart = false;
+        bool onUIQuit = false;
 
         private positionComponentType startBtn;
         private positionComponentType quitBtn;
@@ -37,15 +38,24 @@ namespace png
 
         void onUpdate(double dt)
         {
+            #region Start Game
+            if (exiting)
+            {
+                sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+            }
+            #endregion
+
             #region UI
             inputType.getCurMousePos(out vector2DType mousePos);
             getTextureSize(out vector2DType textureSize);
+
+            if (exiting) return;
             if (Utility.isAonB(mousePos, startBtn.pos, textureSize.x, textureSize.y))
             {
-                if (!onUI)
+                if (!onUIStart)
                 {
                     audioType.playSFX("UIHover");
-                    onUI = true;
+                    onUIStart = true;
                 }
                 toggleHighlightStartButton(true);
 
@@ -58,21 +68,22 @@ namespace png
             else
             {
                 toggleHighlightStartButton(false);
-                onUI = false;
+                onUIStart = false;
             }
 
             if (Utility.isAonB(mousePos, quitBtn.pos, textureSize.x, textureSize.y))
             {
-                if (!onUI)
+                if (!onUIQuit)
                 {
                     audioType.playSFX("UIHover");
-                    onUI = true;
+                    onUIQuit = true;
                 }
                 toggleHighlightQuitButton(true);
 
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("QuitGame");
+                    //exiting = true;
                     // Exit Game
                 }
             }
@@ -80,13 +91,6 @@ namespace png
             {
                 toggleHighlightQuitButton(false);
                 //onUI = false;
-            }
-            #endregion
-
-            #region Start Game
-            if (exiting)
-            {
-                sceneType.endSceneTransition("Game_Libra_01", transitionFunction, transEntity, dt, 2.5);
             }
             #endregion
         }

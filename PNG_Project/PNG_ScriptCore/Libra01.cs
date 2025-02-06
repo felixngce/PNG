@@ -35,6 +35,16 @@ namespace png
 
         void onUpdate(double dt)
         {
+            //Activate transition if restarting
+            #region restart Transition
+            if (restarting)
+            {
+                sceneType.endSceneTransition(sceneType.getCurrentScene(), endTransitionFunction, transEntity, dt, 1.0);
+            }
+            #endregion
+
+            if (restarting) return;
+
             //Activate onEnter Transition
             #region onEnter Transition
             if (entering)
@@ -68,19 +78,11 @@ namespace png
                     onUI = false;
                 }
 
-                //Activate transition if restarting
-                #region restart Transition
-                if (restarting)
-                {
-                    sceneType.endSceneTransition(sceneType.getCurrentScene(), endTransitionFunction, transEntity, dt, 1.0);
-                }
-                #endregion
-
                 //Activate transition if exiting
                 #region onExit transition
                 if (gameController.Instance.endAnimation())
                 {
-                    sceneType.endSceneTransition("Game_Libra_1-1", endTransitionFunction, transEntity, dt, 2.0);
+                    sceneType.endSceneTransition("Game_Libra-8", endTransitionFunction, transEntity, dt, 2.0);
                 }
                 #endregion
             }
