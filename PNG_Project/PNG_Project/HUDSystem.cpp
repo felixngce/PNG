@@ -475,6 +475,7 @@ namespace png
 		ImGui::SameLine();
 		if (ImGui::Button("Stop")) {
 			entitiesArr.clear();
+			objectNames.clear();
 			currentContext.getSceneContext().setState(testSceneStateType::kStop);
 			for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
 				if (componentFactory.getEntityCount() == 0) {
@@ -805,26 +806,6 @@ gui::end();
 
 						}
 					}
-					// Add a right-click context menu for files
-					if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
-
-
-						// Set up the delete action
-						if (ImGui::MenuItem("Delete File")) {
-							deletionTrigger = true;              // Trigger the confirmation
-							itemToDelete = path.string();         // Save the file path
-							ImGui::CloseCurrentPopup();           // Close the context menu
-						}
-						ImGui::EndPopup();
-					}
-
-					// Open the confirmation popup if triggered
-					if (deletionTrigger && !popupOpened) {
-						ImGui::OpenPopup("Confirm Deletion");
-						popupOpened = true;
-					}
-
-
 
 				}
 				// Enable drag-and-drop for assets
