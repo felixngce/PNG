@@ -61,7 +61,7 @@ namespace png {
 	}
 
 	void scriptConnectorType::transitionScene(std::string scene) {
-		sceneManager->changeScene(scene);
+		sceneManager->activateChangeScene(scene);
 	}
 
 	void scriptConnectorType::playBGM(std::string audioName){

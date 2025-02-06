@@ -331,9 +331,14 @@ namespace png
 
 
 		gui::beginWMenu("Tabs");
-		char buf[64];
-		std::string sceneName = sceneManager.getCurrentScene();
-		strncpy_s(buf, sizeof(buf), sceneName.c_str(), _TRUNCATE);
+		static char buf[64];
+		std::string sceneName{};
+		//To fix:dynamicaaly change the prompt when change scene
+		if (currentContextType::getInstance().getEditorContext().reloadIndex) {
+			sceneName = sceneManager.getCurrentScene();
+			strncpy_s(buf, sizeof(buf), sceneName.c_str(), _TRUNCATE);
+		}
+		
 		if (ImGui::BeginMenuBar())
 		{
 			if (ImGui::BeginMenu("Menu"))
@@ -590,162 +595,159 @@ namespace png
 			prefabArr.emplace_back(i);
 		}
 
-		/*Start Assets Explorer Here*/
-		//static gui::contentBrowserPanel s;
-		//s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);
-			/*Start Assets Explorer Here*/
-	/*static gui::contentBrowserPanel s;
-	s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);*/
-		ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
-		//ImGui::Begin("Assets Explorer", 0);
-		static std::filesystem::path assetsPath = "../Extern/Assets";
-		static std::filesystem::path mCurrentDirectory = "../Extern/Assets";
+		//Start Of Assets Explorer
+		if (currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kStop) {
+			ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
+			//ImGui::Begin("Assets Explorer", 0);
+			static std::filesystem::path assetsPath = "../Extern/Assets";
+			static std::filesystem::path mCurrentDirectory = "../Extern/Assets";
 
 
-		// Process dropped files
-		if (!png::DragAndDrop::getDroppedFiles().empty()) {
-			std::cout << "Processing dropped files...\n";
-			png::DragAndDrop::processDroppedFiles(assetsPath.string());
-			/*
-			// Refresh entities array if needed
-			for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
-				if (componentFactory.entityIsActive(i)) {
-					entitiesArr.emplace_back(i);
-				}
-			}*/
-			std::cout << "Assets refreshed.\n";
-		}
-		if (mCurrentDirectory != std::filesystem::path(assetsPath)) {
-			if (ImGui::Button("<-")) {
-				mCurrentDirectory = mCurrentDirectory.parent_path();
+			// Process dropped files
+			if (!png::DragAndDrop::getDroppedFiles().empty()) {
+				std::cout << "Processing dropped files...\n";
+				png::DragAndDrop::processDroppedFiles(assetsPath.string());
+				/*
+				// Refresh entities array if needed
+				for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
+					if (componentFactory.entityIsActive(i)) {
+						entitiesArr.emplace_back(i);
+					}
+				}*/
+				std::cout << "Assets refreshed.\n";
 			}
-		}
-
-		for (auto& directoryEntry : std::filesystem::directory_iterator(mCurrentDirectory)) {
-			const auto path = directoryEntry.path();
-			auto relativePath = std::filesystem::relative(path, assetsPath); // assetsPath/path
-			std::string relativePathString = relativePath.string();
-			if (directoryEntry.is_directory()) {
-				if (ImGui::Button(relativePathString.c_str())) {
-
-					mCurrentDirectory /= path.filename();
+			if (mCurrentDirectory != std::filesystem::path(assetsPath)) {
+				if (ImGui::Button("<-")) {
+					mCurrentDirectory = mCurrentDirectory.parent_path();
 				}
 			}
-			else {
-				if (ImGui::Button(relativePathString.c_str())) {
-					std::string s = relativePathString.substr(0, relativePathString.find_first_of("\\"));
+
+			for (auto& directoryEntry : std::filesystem::directory_iterator(mCurrentDirectory)) {
+				const auto path = directoryEntry.path();
+				auto relativePath = std::filesystem::relative(path, assetsPath); // assetsPath/path
+				std::string relativePathString = relativePath.string();
+				if (directoryEntry.is_directory()) {
+					if (ImGui::Button(relativePathString.c_str())) {
+
+						mCurrentDirectory /= path.filename();
+					}
+				}
+				else {
+					if (ImGui::Button(relativePathString.c_str())) {
+						std::string s = relativePathString.substr(0, relativePathString.find_first_of("\\"));
 
 
 
-					if (s == "Scene") {
-						
-						//componentFactory.removeEntity(HUDSystem::selectedEntity);
-						//pngDebug::output("All Objects Deleted");
-						entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
-						png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
-						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+						if (s == "Scene") {
 
-						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
-						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
-						//InputHandler::fade = true;
-						
-						
-						/*for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
-							if (componentFactory.getEntityCount() == 0) {
-								break;
+							//componentFactory.removeEntity(HUDSystem::selectedEntity);
+							//pngDebug::output("All Objects Deleted");
+							entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
+							png::currentContextType::getInstance().getEditorContext().reloadIndex = true;
+							//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+
+							//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
+							//std::this_thread::sleep_for(std::chrono::duration<double>(1));
+							//InputHandler::fade = true;
+
+
+							/*for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
+								if (componentFactory.getEntityCount() == 0) {
+									break;
+								}
+								if (componentFactory.entityIsActive(i)) {
+									componentFactory.removeEntity(i);
+								}
 							}
-							if (componentFactory.entityIsActive(i)) {
-								componentFactory.removeEntity(i);
+							componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));*/
+
+
+							std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+							size_t dotPosition = fileName.find_last_of('.');
+
+							// Remove the extension if a dot is found
+							if (dotPosition != std::string::npos) {
+								fileName = fileName.substr(0, dotPosition);
+								std::string currSceneName = fileName;
+								sceneManager.activateChangeScene(currSceneName);
 							}
+							HUDSystem::selectedEntity = NO_ENTITY;
+							entitiesArr.clear();
+							//renderingSystemType::drawFadeInOut();
+							//RenderBatch::DrawQuad({ 0, 0 }, { GLHelper::width, GLHelper::height }, { 255, 0, 0, 255 }, 0, 0, 0, GLHelper::width, 0, GLHelper::width, GLHelper::height, 0, GLHelper::height);
+
 						}
-						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));*/
-						
-						
-						std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
-						size_t dotPosition = fileName.find_last_of('.');
+						if (s == "Prefab") {
+							//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+							std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+							componentFactory.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
 
-						// Remove the extension if a dot is found
-						if (dotPosition != std::string::npos) {
-							fileName = fileName.substr(0, dotPosition);
-							std::string currSceneName = fileName;
-							sceneManager.changeScene(currSceneName);
 						}
-						HUDSystem::selectedEntity = NO_ENTITY;
-						entitiesArr.clear();
-						//renderingSystemType::drawFadeInOut();
-						//RenderBatch::DrawQuad({ 0, 0 }, { GLHelper::width, GLHelper::height }, { 255, 0, 0, 255 }, 0, 0, 0, GLHelper::width, 0, GLHelper::width, GLHelper::height, 0, GLHelper::height);
+						if (s == "Audio") {
+							std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 
+						}
 					}
-					if (s == "Prefab") {
-						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
-						std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
-						componentFactory.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+					// Add a right-click context menu for files
+					if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
 
-					}
-					if (s == "Audio") {
-						std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 
+						// Set up the delete action
+						if (ImGui::MenuItem("Delete File")) {
+							deletionTrigger = true;              // Trigger the confirmation
+							itemToDelete = path.string();         // Save the file path
+							ImGui::CloseCurrentPopup();           // Close the context menu
+						}
+						ImGui::EndPopup();
 					}
+
+					// Open the confirmation popup if triggered
+					if (deletionTrigger && !popupOpened) {
+						ImGui::OpenPopup("Confirm Deletion");
+						popupOpened = true;
+					}
+
+
+
 				}
-				// Add a right-click context menu for files
-				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
-	
-
-					// Set up the delete action
-					if (ImGui::MenuItem("Delete File")) {
-						deletionTrigger = true;              // Trigger the confirmation
-						itemToDelete = path.string();         // Save the file path
-						ImGui::CloseCurrentPopup();           // Close the context menu
-					}
-					ImGui::EndPopup();
-				}
-
-				// Open the confirmation popup if triggered
-				if (deletionTrigger && !popupOpened) {
-					ImGui::OpenPopup("Confirm Deletion");
-					popupOpened = true;
-				}
-
-				
-				
 			}
+			// Confirm Deletion Popup
+			if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+				// Render the message only once per popup session
+				std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
+				ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
+
+				// "Yes" button deletes the file
+				if (ImGui::Button("Yes")) {
+					try {
+						std::filesystem::remove(itemToDelete);
+						std::cout << "Deleted file: " << fileName << std::endl;
+					}
+					catch (const std::filesystem::filesystem_error& e) {
+						std::cerr << "Error deleting file: " << e.what() << std::endl;
+					}
+					// Reset state after deletion
+					deletionTrigger = false;
+					popupOpened = false;
+
+					ImGui::CloseCurrentPopup();
+				}
+
+				ImGui::SameLine();
+
+				// "No" button cancels the operation
+				if (ImGui::Button("No")) {
+					// Reset state after cancellation
+					deletionTrigger = false;
+					popupOpened = false;
+
+					ImGui::CloseCurrentPopup();
+				}
+				ImGui::EndPopup();
+			}
+			ImGui::End();
+			/*End Assets Explorer Here*/
 		}
-		// Confirm Deletion Popup
-		if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-			// Render the message only once per popup session
-			std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
-			ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
-
-			// "Yes" button deletes the file
-			if (ImGui::Button("Yes")) {
-				try {
-					std::filesystem::remove(itemToDelete);
-					std::cout << "Deleted file: " << fileName << std::endl;
-				}
-				catch (const std::filesystem::filesystem_error& e) {
-					std::cerr << "Error deleting file: " << e.what() << std::endl;
-				}
-				// Reset state after deletion
-				deletionTrigger = false;
-				popupOpened = false;
-
-				ImGui::CloseCurrentPopup();
-			}
-
-			ImGui::SameLine();
-
-			// "No" button cancels the operation
-			if (ImGui::Button("No")) {
-				// Reset state after cancellation
-				deletionTrigger = false;
-				popupOpened = false;
-
-				ImGui::CloseCurrentPopup();
-			}
-			ImGui::EndPopup();
-		}
-		ImGui::End();
-		/*End Assets Explorer Here*/
 
 
 

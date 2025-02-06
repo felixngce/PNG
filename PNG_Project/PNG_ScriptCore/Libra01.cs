@@ -33,9 +33,10 @@ namespace png
             }
             #endregion
             else {
+                //Check for clicking of restart button
                 inputType.getCurMousePos(out vector2DType mousePos);
                 getTextureSize(out vector2DType textureSize);
-                if (Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
+                if (!gameController.Instance.getIsWin() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
                 {
                     toggleHighlight(true);
 
@@ -50,9 +51,15 @@ namespace png
                     toggleHighlight(false);
                 }
 
+                //Activate transition if restarting
                 if (restarting)
                 {
                     sceneType.endSceneTransition(sceneType.getCurrentScene(), endTransitionFunction, transEntity, dt, 1.0);
+                }
+
+                if (gameController.Instance.endAnimation())
+                {
+                    sceneType.endSceneTransition("Game_Libra_1-1", endTransitionFunction, transEntity, dt, 1.0);
                 }
             }
             

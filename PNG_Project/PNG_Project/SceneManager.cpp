@@ -27,6 +27,7 @@ namespace png {
 		currentContextType::getInstance().getEditorContext().reloadScript = true;
 		currentContextType::getInstance().getEditorContext().reloadIndex = true;
 		currentContextType::getInstance().getSceneContext().setTransitionState(transitionStateType::kOnEnter);
+		sceneChangeFlag = false;
 	}
 
 	void sceneManagerType::unloadScene() {
@@ -49,36 +50,24 @@ namespace png {
 		currentScene = newScene;
 	}
 
-	void sceneManagerType::update(double dt){
+	void sceneManagerType::update(){
 		sceneContextType& sceneContext = currentContextType::getInstance().getSceneContext();
 
-		/*if (sceneContext.getTransitionState() == transitionStateType::kOnExit) {
-			sceneContext.accumulatedTransTime += dt;
-			if (sceneContext.accumulatedTransTime >= sceneContext.getTransitionTime()) {
-				sceneContext.accumulatedTransTime = sceneContext.getTransitionTime();
-				changeScene(nextScene);
-			}
+		if (sceneChangeFlag == true) {
+			changeScene(nextScene);
 		}
-
-		if (sceneContext.getTransitionState() == transitionStateType::kOnEnter) {
-			sceneContext.accumulatedTransTime -= dt;
-			if (sceneContext.accumulatedTransTime <= 0) {
-				sceneContext.accumulatedTransTime = 0;
-				sceneContext.setTransitionState(transitionStateType::kNone);
-			}
-		}*/
 	}
 
 	std::string sceneManagerType::getCurrentScene() {
 		return currentScene;
 	}
 
-	/*void sceneManagerType::transitionScene(std::string newScene, double transitionTime) {
+	void sceneManagerType::activateChangeScene(const std::string& newScene){
+		sceneChangeFlag = true;
 		nextScene = newScene;
-		currentContextType::getInstance().getSceneContext().setTransitionState(transitionStateType::kOnExit);
-		currentContextType::getInstance().getSceneContext().setTransitionTime(transitionTime);
-		currentContextType::getInstance().getSceneContext().accumulatedTransTime = 0;
-	}*/
+	}
+
+
 
 	void sceneManagerType::processEvent(baseEventType event) {
 		switch (event.getType())
