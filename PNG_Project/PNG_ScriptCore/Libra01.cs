@@ -16,6 +16,9 @@ namespace png
         bool restarting = false;
         bool entering = true;
 
+        int[] leftTileMap = {};
+        int[] rightTileMap = {};
+
         void onCreate()
         {
             restartBtnPos = getComponent<positionComponentType>();
@@ -25,7 +28,8 @@ namespace png
             //Play BGM
             audioType.playBGM("StageABGM");
 
-            //Read the level file
+            //Initialize the level data
+
         }
 
         void onUpdate(double dt)
