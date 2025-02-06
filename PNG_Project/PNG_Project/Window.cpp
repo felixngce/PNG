@@ -86,9 +86,9 @@ namespace png {
 		// Throwing to Log file instead.
 		glfwSetErrorCallback(errorCallback);
 
-		const char* errorMsg;
+		/*const char* errorMsg;
 		glfwGetError(&errorMsg);
-		std::cerr << "GLFW Error: " << (errorMsg ? errorMsg : "Unknown error") << std::endl;
+		std::cerr << "GLFW Error: " << (errorMsg ? errorMsg : "Unknown error") << std::endl;*/
 
 		throw("GLFW unable to create OpenGL context - abort program"); 
 	}
