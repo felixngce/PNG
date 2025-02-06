@@ -562,7 +562,7 @@
             "Position Component": {
                 "x": 300.0,
                 "y": 370.0,
-                "z": 1
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -599,7 +599,7 @@
             "Position Component": {
                 "x": 298.0,
                 "y": 374.0,
-                "z": 1
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
