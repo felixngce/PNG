@@ -598,16 +598,17 @@ namespace png {
 		//================ BATCH RENDERING ================//
 		RenderBatch::BeginBatch();
 
-		std::string userInput(globalText);
-		float userInputTextX(globalTextSizeX);
-		float userInputTextY(globalTextSizeY);
-		float userInputRed(globalRed);
-		float userInputGreen(globalGreen);
-		float userInputBlue(globalBlue);
-		float userInputAlpha(globalAlpha);
-		float userInputX(globalX);
-		float userInputY(globalY);
-		float userEnable(globalEnable);
+		//std::string userInput(globalText);
+		//float userInputTextX(globalTextSizeX);
+		//float userInputTextY(globalTextSizeY);
+		//float userInputRed(globalRed);
+		//float userInputGreen(globalGreen);
+		//float userInputBlue(globalBlue);
+		//float userInputAlpha(globalAlpha);
+		//float userInputX(globalX);
+		//float userInputY(globalY);
+		//float userEnable(globalEnable);
+		//std::string fpsStr(fpsString);
 
 		for (size_t i = 0; i < componentFactory.getMaxEntity(); i++) {
 			if (componentFactory.hasComponent<textComponentType>(i)
@@ -644,9 +645,9 @@ namespace png {
 				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
 			
 
-			RenderBatch::DrawString("take from hudsystem current FPS", glm::vec2(globalX + 0.08f, globalY),
-				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
-				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
+			//RenderBatch::DrawString(fpsCharArray, glm::vec2(globalX + 0.08f, globalY),
+			//	glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
+			//	glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
 		}
 		////////////////////////////////////////////////////////////////////////
 
