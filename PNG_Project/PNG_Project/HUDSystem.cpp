@@ -1491,10 +1491,14 @@ namespace png
 					///// WILL HAVE TO CHANGE THE WAY DATA IS RETRIEVED AND DISPLAYED (SAVE THINGS)
 					int n = 0;
 					for (std::map<componentIDType, std::string>::iterator i = components.begin(); i != components.end(); ++i) {
-						
-						if (selectedComponents[n++] == i->second) {
-							
+
+						if (n >= selectedComponents.size()) {
+							break;
+						}
+						if (selectedComponents[n] == i->second) {
+
 							addComponentFn(i->first);
+							n++;
 						}
 					}
 
@@ -1510,9 +1514,12 @@ namespace png
 					int n = 0;
 					for (std::map<componentIDType, std::string>::iterator i = components.begin(); i != components.end(); ++i) {
 
-						if (selectedComponents[n++] == i->second) {
-
+						if (n >= selectedComponents.size()) {
+							break;
+						}
+						if (selectedComponents[n] == i->second) {
 							delComponentFn(i->first);
+							n++;
 						}
 					}
 				}
@@ -1522,7 +1529,7 @@ namespace png
 					if (widget_type == WidgetType_TreeNode)
 						ImGui::PopStyleVar();
 				}
-
+				selectedComponents.clear();
 				// Apply multi-select requests
 				ms_io = ImGui::EndMultiSelect();
 				selection.ApplyRequests(ms_io);
