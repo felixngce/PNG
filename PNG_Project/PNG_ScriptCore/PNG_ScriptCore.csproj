@@ -70,13 +70,11 @@
     <Compile Include="None.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Scene.cs" />
-    <Compile Include="SceneController.cs" />
-    <Compile Include="TestObject.cs" />
-    <Compile Include="TestObject2.cs" />
     <Compile Include="Tile.cs" />
     <Compile Include="TileDown.cs" />
     <Compile Include="TileLeft.cs" />
     <Compile Include="TileRight.cs" />
+    <Compile Include="TileStar.cs" />
     <Compile Include="TileUp.cs" />
     <Compile Include="Utility.cs" />
     <Compile Include="Vector2D.cs" />

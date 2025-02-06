@@ -19,13 +19,18 @@ namespace png
         void onCreate()
         {
             restartBtnPos = getComponent<positionComponentType>();
+            //Get the transition entity (black texture)
             getReferencedEntities(ref transEntity);
 
+            //Play BGM
             audioType.playBGM("StageABGM");
+
+            //Read the level file
         }
 
         void onUpdate(double dt)
         {
+            //Activate onEnter Transition
             #region onEnter Transition
             if (entering)
             {
@@ -52,17 +57,22 @@ namespace png
                 }
 
                 //Activate transition if restarting
+                #region restart Transition
                 if (restarting)
                 {
                     sceneType.endSceneTransition(sceneType.getCurrentScene(), endTransitionFunction, transEntity, dt, 1.0);
                 }
+                #endregion
 
+                //Activate transition if exiting
+                #region onExit transition
                 if (gameController.Instance.endAnimation())
                 {
                     sceneType.endSceneTransition("Game_Libra_1-1", endTransitionFunction, transEntity, dt, 1.0);
                 }
+                #endregion
             }
-            
+
         }
 
         public void toggleHighlight(bool isHighlight)
