@@ -26,6 +26,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "ScriptEngine.h"
 #include "DragAndDrop.h"
 #include "iostream"
+#include <cstdio>  // For snprintf
 
 namespace png
 {
@@ -50,6 +51,8 @@ namespace png
 	float globalX = -0.98f;
 	float globalY = -0.85f;
 	bool globalEnable = true;
+	char globalFps[16];
+
 
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
@@ -1678,6 +1681,9 @@ gui::end();
 		*/
 		/////////////////////////// FPS //////////////////////////////
 		double currentFPS = currentContext.getFPSControl().getCurrentFPS();
+
+
+		std::snprintf(globalFps, sizeof(globalFps), "%.2f", currentFPS);  // Format to 2 decimal places
 
 		std::string fps{ "Average FPS: " };
 

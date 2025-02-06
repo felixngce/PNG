@@ -651,9 +651,9 @@ namespace png {
 				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
 			
 
-			//RenderBatch::DrawString(fpsCharArray, glm::vec2(globalX + 0.08f, globalY),
-			//	glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
-			//	glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
+			RenderBatch::DrawString(globalFps, glm::vec2(globalX + 0.08f, globalY),
+				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
+				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
 		}
 		////////////////////////////////////////////////////////////////////////
 
