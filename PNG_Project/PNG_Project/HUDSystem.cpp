@@ -211,6 +211,12 @@ namespace png
 				SetItemSelected(GetStorageIdFromIndex(item_next_idx_to_select), true);
 		}
 	};
+	void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
+		if (key == GLFW_KEY_Q && action == GLFW_PRESS) {
+			globalEnable = !globalEnable; // Toggles between true and false
+		}
+	}
+
 	void DrawGraphBackground() {
 		// Get the current window's position and size
 		ImVec2 windowPos = ImGui::GetWindowPos();
@@ -890,7 +896,7 @@ namespace png
 
 		////////////////////////////////////////////////////////////////////
 		gui::end();
-		////////////////////////////////////////////////////////////////////////////////////
+		/*
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
 		if (!s1.getCurrSceneName().empty()) {
@@ -935,6 +941,7 @@ namespace png
 		ImGui::InputFloat("Alpha", &globalAlpha, 0.0f, 255.0f, "% 0.3f");
 
 		gui::end();
+		*/
 
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
@@ -1955,7 +1962,8 @@ namespace png
 
 		
 		// FPS Enable/Disable
-		ImGui::Checkbox("FPS", &globalEnable);
+		glfwSetKeyCallback(window, key_callback);
+
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		gui::end();
 		gui::begin("Debugging Window");
