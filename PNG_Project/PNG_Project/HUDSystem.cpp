@@ -876,7 +876,7 @@ namespace png
 
 		////////////////////////////////////////////////////////////////////
 		gui::end();
-		////////////////////////////////////////////////////////////////////////////////////
+		/*
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
 		if (!s1.getCurrSceneName().empty()) {
@@ -920,7 +920,8 @@ namespace png
 		ImGui::InputFloat("Blue", &globalBlue, 0.0f, 255.0f, "% 0.3f");
 		ImGui::InputFloat("Alpha", &globalAlpha, 0.0f, 255.0f, "% 0.3f");
 
-gui::end();
+		gui::end();
+		*/
 
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
