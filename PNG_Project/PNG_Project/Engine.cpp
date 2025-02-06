@@ -124,7 +124,7 @@ namespace png {
 		//================ FONT RENDERING ================//
 
 
-		sceneManager.transitionScene("Main_Menu");
+		sceneManager.activateChangeScene("Main_Menu");
 		//sceneManager.loadScene("Game_Libra_01");
 		currentContext.getEditorContext().reloadScript = true;
 
@@ -158,10 +158,8 @@ namespace png {
 		glfwPollEvents();
 
 		currentContext.update();
-		for (int step{}; step < currentContext.getFPSControl().noOfSteps; ++step) {
-			sceneManager.update(currentContextType::getInstance().getFPSControl().fixedDT);
-		}
 		systemManager.update();
+		sceneManager.update();
 
 		gui::end();
 

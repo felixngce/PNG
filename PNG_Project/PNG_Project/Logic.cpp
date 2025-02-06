@@ -69,6 +69,9 @@ namespace png {
 			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				scriptEngineType::getInstance().instanceOnUpdate(i, dt);
 			}
+			if (currentContextType::getInstance().getEditorContext().reloadScript) {
+				break;
+			}
 		}
 	}
 

@@ -1,0 +1,118 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using static System.TimeZoneInfo;
+
+namespace png
+{
+    public class Libra01 : entityType
+    {
+        protected positionComponentType restartBtnPos;
+
+        entityType[] transEntity = null;
+        bool restarting = false;
+        bool entering = true;
+
+        int[] leftTileMap = {};
+        int[] rightTileMap = {};
+
+        void onCreate()
+        {
+            restartBtnPos = getComponent<positionComponentType>();
+            //Get the transition entity (black texture)
+            getReferencedEntities(ref transEntity);
+
+            //Play BGM
+            audioType.playBGM("StageABGM");
+
+            //Initialize the level data
+
+        }
+
+        void onUpdate(double dt)
+        {
+            //Activate onEnter Transition
+            #region onEnter Transition
+            if (entering)
+            {
+                entering = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, 1.0);
+            }
+            #endregion
+            else {
+                //Check for clicking of restart button
+                inputType.getCurMousePos(out vector2DType mousePos);
+                getTextureSize(out vector2DType textureSize);
+                if (!gameController.Instance.getIsWin() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
+                {
+                    toggleHighlight(true);
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        audioType.playSFX("Restart");
+                        restarting = true;
+                    }
+                }
+                else
+                {
+                    toggleHighlight(false);
+                }
+
+                //Activate transition if restarting
+                #region restart Transition
+                if (restarting)
+                {
+                    sceneType.endSceneTransition(sceneType.getCurrentScene(), endTransitionFunction, transEntity, dt, 1.0);
+                }
+                #endregion
+
+                //Activate transition if exiting
+                #region onExit transition
+                if (gameController.Instance.endAnimation())
+                {
+                    sceneType.endSceneTransition("Game_Libra_1-1", endTransitionFunction, transEntity, dt, 1.0);
+                }
+                #endregion
+            }
+
+        }
+
+        public void toggleHighlight(bool isHighlight)
+        {
+            textureComponentType tileTex = getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Restart_Button_Glow" : "Reset_Button";
+            tileTex.texture = newTex;
+        }
+
+        void endTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
+            #region visual Transition
+            colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = (float)(accumulatedTime / transitionTime);
+            colorClass.color = color;
+            #endregion
+
+            #region Audio Transition
+            audioType.setBGMVol(1.0 - accumulatedTime / transitionTime);
+            #endregion
+        }
+
+        void enterTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
+            #region visual Transition
+            colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 1.0f - (float)(accumulatedTime / transitionTime);
+            colorClass.color = color;
+            #endregion
+
+            #region Audio Transition
+            audioType.setBGMVol(accumulatedTime / transitionTime);
+            #endregion
+        }
+    }
+}

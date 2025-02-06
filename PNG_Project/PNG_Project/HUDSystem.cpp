@@ -59,6 +59,9 @@ namespace png
 	static bool deletionTrigger = false;
 	static std::string itemToDelete;
 	static bool popupOpened = false; // Track whether the popup was already opened
+	// Global variable to track popup state
+	bool showUnhandledAssetPopup = false;
+	std::string unhandledAssetName;
 
 
 	static int item_current = 0;  // Set to default font index (0 for the first font)
@@ -190,8 +193,9 @@ namespace png
 
 		static std::unordered_map<std::string, audioType> audioBGMMap{};
 		static std::unordered_map<std::string, textureType> textureMap{};
-		static std::vector<std::string> objectNames;
-		static std::unordered_map<entityType, std::string> objectNameMap{};
+		//static std::vector<std::string> objectNames;
+		static std::unordered_map<entityType, std::string> objectNames;
+		//static std::unordered_map<entityType, std::string> objectNameMap{};
 
 		auto audioMap = assetsManager.getAllAssets<audioType>();
 		auto textMap = assetsManager.getAllAssets<textureType>();
@@ -339,7 +343,80 @@ namespace png
 		//double mousePosy;
 		//InputHandler::getMousePosition(mousePosx, mousePosy);
 		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
+		if (ImGui::BeginDragDropTarget()) {
+			if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ASSET_TO_DOCKSPACE")) {
+				std::string droppedFile = (const char*)payload->Data;  // Get file path
+				std::cout << "dropped file name: " << droppedFile << std::endl;
+				if (droppedFile.find("Sprites") != std::string::npos) {
+					std::string fileNameTexture = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					fileNameTexture = fileNameTexture.substr(0, fileNameTexture.find_last_of("."));
+					std::cout << "im a sprite" << std::endl;
+					componentFactory.addTextureEntity(fileNameTexture);
+					std::cout << "object added" << std::endl;
+					pngDebug::output("Object Added");
+					objectNames.clear();
+				}
 
+				else if (droppedFile.find("Scene") != std::string::npos) {
+
+					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					fileNameScene = fileNameScene.substr(0, fileNameScene.find_last_of("."));
+					std::cout << "Loading Scene: " << fileNameScene << std::endl;
+					/*entitiesArr.clear();
+					objectNames.clear();
+					componentFactory.deserializeAllEntity(droppedFile);
+					std::cout << "Scene Loaded: " << droppedFile << std::endl; */
+					sceneManager.activateChangeScene(fileNameScene);
+					std::cout << "Scene Loaded: " << fileNameScene << std::endl;
+
+					
+				}
+				
+				else if (droppedFile.find("Prefab") != std::string::npos) {
+					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					fileNameScene = fileNameScene.substr(0, fileNameScene.find_last_of("."));
+					std::cout << "fileNameScene: " << fileNameScene << std::endl;
+					std::cout << "Instantiating Prefab: " << fileNameScene << std::endl;
+					int newEntityID = static_cast<int>(entitiesArr.size());
+					entitiesArr.push_back(newEntityID);
+
+					std::string newObjectName = "GameObject" + std::to_string(newEntityID);
+					/*objectNames.push_back(newObjectName);*/
+					objectNames[newEntityID] = newObjectName;
+					nameComponentType nameComponent;
+					nameComponent.name = newObjectName;
+					componentFactory.setComponent<nameComponentType>(newEntityID, nameComponent);
+
+					//componentFactory.loadPrefab(fileNameScene);
+					std::cout << "Prefab Instantiated: " << newObjectName << " from " << fileNameScene << std::endl;
+				}
+				else {
+					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
+					std::cout << "Unhandled asset type: " << fileNameScene << std::endl;
+					// Set the popup state
+					unhandledAssetName = fileNameScene;
+					showUnhandledAssetPopup = true;
+				}
+				
+			}
+			
+			ImGui::EndDragDropTarget();
+		}
+		if (showUnhandledAssetPopup) {
+			ImGui::OpenPopup("Unhandled Asset Type");
+		}
+
+		if (ImGui::BeginPopupModal("Unhandled Asset Type", NULL, ImGuiWindowFlags_AlwaysAutoResize)) {
+			ImGui::Text("Drag and dropping of asset type is not supported:\n%s", unhandledAssetName.c_str());
+			ImGui::Separator();
+
+			if (ImGui::Button("OK", ImVec2(120, 0))) {
+				showUnhandledAssetPopup = false;
+				ImGui::CloseCurrentPopup();
+			}
+
+			ImGui::EndPopup();
+		}
 
 
 		gui::end();
@@ -351,7 +428,14 @@ namespace png
 
 
 		gui::beginWMenu("Tabs");
-		static char buf[64] = "Default";
+		static char buf[64];
+		std::string sceneName{};
+		//To fix:dynamicaaly change the prompt when change scene
+		if (currentContextType::getInstance().getEditorContext().reloadIndex) {
+			sceneName = sceneManager.getCurrentScene();
+			strncpy_s(buf, sizeof(buf), sceneName.c_str(), _TRUNCATE);
+		}
+		
 		if (ImGui::BeginMenuBar())
 		{
 			if (ImGui::BeginMenu("Menu"))
@@ -392,6 +476,7 @@ namespace png
 		ImGui::SameLine();
 		if (ImGui::Button("Stop")) {
 			entitiesArr.clear();
+			objectNames.clear();
 			currentContext.getSceneContext().setState(testSceneStateType::kStop);
 			for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
 				if (componentFactory.getEntityCount() == 0) {
@@ -403,8 +488,8 @@ namespace png
 			}
 			
 			componentFactory.deserializeAllEntity("../Extern/Assets/Scene/buffer.json");
-			
-
+			currentContextType::getInstance().getEditorContext().reloadScript = true;
+			currentContextType::getInstance().getEditorContext().reloadIndex = true;
 			HUDSystem::selectedEntity = NO_ENTITY;
 		}
 
@@ -434,35 +519,7 @@ namespace png
 		ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(12.0f, 12.0f)); // Custom spacing
 															// default is 8.0f, 4.0f
 
-		//ImGui::SeparatorText("Change Object Name:");
-
-		// rename!!
-		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-		//	//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
-		//	// if selected Entity != NO_ENTITY. dnt rename
-		//	// size of object name > selected entity
-		//	if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
-		//		objectNames[selectedEntity] = renameBuffer;
-		//		std::string name = renameBuffer;
-		//		nameComponentType nameComponent;
-		//		nameComponent.name = name;
-
-		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
-		//	}
-		//}
-
-		// rename
-		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-		//	if (selectedEntity != NO_ENTITY && selectedEntity >= 0 && selectedEntity < objectNames.size()) {
-		//		objectNames[selectedEntity] = renameBuffer;
-
-		//		// Update the component system
-		//		nameComponentType nameComponent;
-		//		nameComponent.name = std::string(renameBuffer);
-		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
-
-		//	}
-		//}
+		
 		
 		ImGui::SeparatorText("Object Layer");
 
@@ -473,10 +530,13 @@ namespace png
 			if (componentFactory.entityIsActive(l)) {
 				if (componentFactory.hasComponent<nameComponentType>(l)) {
 					std::string h = componentFactory.getComponentData<nameComponentType>(l).name;
-					objectNames.push_back(h);
+					if (h.empty()) {
+						h = "Object" + std::to_string(l);
+					}
+					objectNames[l] = h;
 				}
 				else {
-					objectNames.push_back("Unknown" + std::to_string(l));
+					objectNames[l] = "Object" + std::to_string(l);
 				}
 			}
 		}
@@ -502,51 +562,66 @@ namespace png
 
 
 		// Display the list of entities
-		std::string objectsName = "GameObject"; // string name
-		if (objectNames.empty()) {
-			for (int i = 0; i < entitiesArr.size(); i++) {
-				objectNames.push_back(objectsName + std::to_string(entitiesArr[i]));
-				std::string name = objectNames[i];
+		//std::string objectsName = "GameObject"; // string name
+	
+		//if (objectNames.empty()) {
+		//	for (int i = 0; i < entitiesArr.size(); i++) {
+		//		//objectNames.push_back(objectsName + std::to_string(entitiesArr[i]));
+		//		std::string name = objectNames[i];
+		//		nameComponentType nameComponent;
+		//		nameComponent.name = name;
+		//		componentFactory.setComponent<nameComponentType>(i, nameComponent);
+		//	}
+		//}
+
+		for (int entityID : entitiesArr) {
+			if (objectNames.find(entityID) == objectNames.end()) {
+				objectNames[entityID] = "Object" + std::to_string(entityID);
+
+				// Update the component system
 				nameComponentType nameComponent;
-				nameComponent.name = name;
-				componentFactory.setComponent<nameComponentType>(i, nameComponent);
+				nameComponent.name = objectNames[entityID];
+				componentFactory.setComponent<nameComponentType>(entityID, nameComponent);
 			}
 		}
 		
 		for (int i = 0; i < entitiesArr.size(); i++) {
-			ImGui::PushID(i);
-			bool isSelected = (currItemIndex == entitiesArr[i]);
+			int entityID = entitiesArr[i];
+			ImGui::PushID(entityID);
+			bool isSelected = (currItemIndex == entityID);
+
+			std::string entityName = objectNames[entityID]; // fetch name using Entity ID
 			
 			// display entity name
-			if (ImGui::Selectable((objectNames[i]).c_str(), isSelected)) {
-				currItemIndex = static_cast<int>(entitiesArr[i]);  // Update the selected item
-				selectedEntity = entitiesArr[i];  // Save the selected item
+			if (ImGui::Selectable(entityName.c_str(), isSelected)) {
+				currItemIndex = entityID;  // Update the selected item
+				selectedEntity = entityID;  // Save the selected item
 			}
 
 			// Handle drag-and-drop reordering
 			if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
-				draggingIndex = i; // Start dragging this item
+				draggingIndex = entityID; // Start dragging this item
 
 				// Provide drag payload (index of the dragged object)
-				ImGui::SetDragDropPayload("ENTITY_REORDER", &i, sizeof(int));
+				ImGui::SetDragDropPayload("ENTITY_REORDER", &entityID, sizeof(int));
 
 				// Visual feedback during drag
-				ImGui::Text(("Dragging: " + objectNames[i]).c_str());
+				ImGui::Text(("Dragging: " + entityName).c_str());
 				ImGui::EndDragDropSource();
 			}
 
 			if (ImGui::BeginDragDropTarget()) {
 				if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ENTITY_REORDER")) {
-					int sourceIndex = *(const int*)payload->Data;
+					int sourceID = *(const int*)payload->Data;
 
 					// Swap the objects in the array
 					//std::swap(entitiesArr[sourceIndex], entitiesArr[i]);
-					std::swap(objectNames[sourceIndex], objectNames[i]);
+					std::swap(objectNames[sourceID], objectNames[entityID]);
 
 					// Update selection index if necessary
 
-					if (selectedEntity == entitiesArr[sourceIndex]) {
-						selectedEntity = entitiesArr[i]; // Update to the new position of the swapped entity
+					if (selectedEntity == sourceID) {
+						selectedEntity = entityID; // Update to the new position of the swapped entity
 					}
 					/*else if (selectedEntity == entitiesArr[i]) {
 						selectedEntity = entitiesArr[sourceIndex];
@@ -556,35 +631,6 @@ namespace png
 				}
 				ImGui::EndDragDropTarget();
 			}
-
-			// Rename functionality
-			//ImGui::SameLine();
-			//if (renamingIndex == i) {
-			//	// Input text for renaming
-			//	ImGui::InputText("##Rename", renameBuffer, IM_ARRAYSIZE(renameBuffer));
-			//	ImGui::SameLine();
-
-			//	// Button to confirm renaming
-			//	if (ImGui::Button("Rename")) {
-			//		objectNames[i] = std::string(renameBuffer); // Update the object's name
-			//		renamingIndex = -1;                        // Exit rename mode
-			//	}
-
-			//	ImGui::SameLine();
-
-			//	// Cancel button
-			//	if (ImGui::Button("Cancel")) {
-			//		renamingIndex = -1; // Exit rename mode
-			//	}
-			//}
-			//else {
-			//	// Button to start renaming
-			//	if (ImGui::Button("Edit")) {
-			//		renamingIndex = i; // Enter rename mode for this item
-			//		strncpy_s(renameBuffer, objectNames[i].c_str(), sizeof(renameBuffer)); // Copy current name into buffer
-			//		renameBuffer[sizeof(renameBuffer) - 1] = '\0'; // Ensure null termination
-			//	}
-			//}
 
 			ImGui::PopID();
 
@@ -667,62 +713,51 @@ gui::end();
 		//System gets each entity's data based on matching signature
 
 
-		/*Start Assets Explorer Here*/
-		//static gui::contentBrowserPanel s;
-		//s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);
-			/*Start Assets Explorer Here*/
-	/*static gui::contentBrowserPanel s;
-	s.gui::contentBrowserPanel::fileExplorer(componentFactory, eventManager);*/
-		ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
-		//ImGui::Begin("Assets Explorer", 0);
-		static std::filesystem::path assetsPath = "../Extern/Assets";
-		static std::filesystem::path mCurrentDirectory = "../Extern/Assets";
+		//Start Of Assets Explorer
+		if (currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kStop) {
+			ImGui::Begin("Assets Explorer", 0, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize);
+			//ImGui::Begin("Assets Explorer", 0);
+			static std::filesystem::path assetsPath = "../Extern/Assets";
+			static std::filesystem::path mCurrentDirectory = "../Extern/Assets";
 
 
-		// Process dropped files
-		if (!png::DragAndDrop::getDroppedFiles().empty()) {
-			std::cout << "Processing dropped files...\n";
-			png::DragAndDrop::processDroppedFiles(assetsPath.string());
-			/*
-			// Refresh entities array if needed
-			for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
-				if (componentFactory.entityIsActive(i)) {
-					entitiesArr.emplace_back(i);
-				}
-			}*/
-			std::cout << "Assets refreshed.\n";
-		}
-		if (mCurrentDirectory != std::filesystem::path(assetsPath)) {
-			if (ImGui::Button("<-")) {
-				mCurrentDirectory = mCurrentDirectory.parent_path();
+			// Process dropped files
+			if (!png::DragAndDrop::getDroppedFiles().empty()) {
+				std::cout << "Processing dropped files...\n";
+				png::DragAndDrop::processDroppedFiles(assetsPath.string());
+				/*
+				// Refresh entities array if needed
+				for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
+					if (componentFactory.entityIsActive(i)) {
+						entitiesArr.emplace_back(i);
+					}
+				}*/
+				std::cout << "Assets refreshed.\n";
 			}
-		}
-
-		for (auto& directoryEntry : std::filesystem::directory_iterator(mCurrentDirectory)) {
-			const auto path = directoryEntry.path();
-			auto relativePath = std::filesystem::relative(path, assetsPath); // assetsPath/path
-			std::string relativePathString = relativePath.string();
-			if (directoryEntry.is_directory()) {
-				if (ImGui::Button(relativePathString.c_str())) {
-
-					mCurrentDirectory /= path.filename();
+			if (mCurrentDirectory != std::filesystem::path(assetsPath)) {
+				if (ImGui::Button("<-")) {
+					mCurrentDirectory = mCurrentDirectory.parent_path();
 				}
 			}
-			else {
-				if (ImGui::Button(relativePathString.c_str())) {
-					std::string s = relativePathString.substr(0, relativePathString.find_first_of("\\"));
+
+			for (auto& directoryEntry : std::filesystem::directory_iterator(mCurrentDirectory)) {
+				const auto path = directoryEntry.path();
+				auto relativePath = std::filesystem::relative(path, assetsPath); // assetsPath/path
+				std::string relativePathString = relativePath.string();
+				if (directoryEntry.is_directory()) {
+					if (ImGui::Button(relativePathString.c_str())) {
+
+						mCurrentDirectory /= path.filename();
+					}
+				}
+				else {
+					if (ImGui::Button(relativePathString.c_str())) {
+						std::string s = relativePathString.substr(0, relativePathString.find_first_of("\\"));
 
 
 
 					if (s == "Scene") {
-						for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
-							if (componentFactory.getEntityCount() == 0) {
-								break;
-							}
-							if (componentFactory.entityIsActive(i)) {
-								componentFactory.removeEntity(i);
-							}
-						}
+						
 						//componentFactory.removeEntity(HUDSystem::selectedEntity);
 						//pngDebug::output("All Objects Deleted");
 						entitiesArr.erase(entitiesArr.begin(), entitiesArr.end());
@@ -730,42 +765,57 @@ gui::end();
 						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 						objectNames.clear();
 
-						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
-						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
-						//InputHandler::fade = true;
+							//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
+							//std::this_thread::sleep_for(std::chrono::duration<double>(1));
+							//InputHandler::fade = true;
 
-						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));
-						std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
-						size_t dotPosition = fileName.find_last_of('.');
-						//systemManager.renderingSystem->toggleFade();
-						//InputHandler::fade = false;
 
-						/*for (int i = 0; i < 10; i++) {
-						  systemManager.renderingSystem->drawFadeInOut();
-						}*/
+							/*for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
+								if (componentFactory.getEntityCount() == 0) {
+									break;
+								}
+								if (componentFactory.entityIsActive(i)) {
+									componentFactory.removeEntity(i);
+								}
+							}
+							componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));*/
 
-						// Remove the extension if a dot is found
-						if (dotPosition != std::string::npos) {
-							fileName = fileName.substr(0, dotPosition);
-							std::string currSceneName = fileName;
+
+							std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+							size_t dotPosition = fileName.find_last_of('.');
+
+							// Remove the extension if a dot is found
+							if (dotPosition != std::string::npos) {
+								fileName = fileName.substr(0, dotPosition);
+								std::string currSceneName = fileName;
+								sceneManager.activateChangeScene(currSceneName);
+							}
+							HUDSystem::selectedEntity = NO_ENTITY;
+							entitiesArr.clear();
+							//renderingSystemType::drawFadeInOut();
+							//RenderBatch::DrawQuad({ 0, 0 }, { GLHelper::width, GLHelper::height }, { 255, 0, 0, 255 }, 0, 0, 0, GLHelper::width, 0, GLHelper::width, GLHelper::height, 0, GLHelper::height);
+
 						}
-						HUDSystem::selectedEntity = NO_ENTITY;
-						entitiesArr.clear();
-						objectNames.clear();
-						//renderingSystemType::drawFadeInOut();
-						//RenderBatch::DrawQuad({ 0, 0 }, { GLHelper::width, GLHelper::height }, { 255, 0, 0, 255 }, 0, 0, 0, GLHelper::width, 0, GLHelper::width, GLHelper::height, 0, GLHelper::height);
+						if (s == "Prefab") {
+							//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+							std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+							componentFactory.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
 
-					}
-					if (s == "Prefab") {
-						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
-						std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
-						componentFactory.loadPrefab(relativePathString.substr(relativePathString.find_last_of("\\") + 1));
+						}
+						if (s == "Audio") {
+							std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 
+						}
 					}
-					if (s == "Audio") {
-						std::string test = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 
-					}
+				}
+				// Enable drag-and-drop for assets
+				if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
+					std::string filePath = path.string();
+					ImGui::SetDragDropPayload("ASSET_TO_DOCKSPACE", filePath.c_str(), filePath.size() + 1);
+
+					ImGui::Text(("Dragging: " + relativePathString).c_str());
+					ImGui::EndDragDropSource();
 				}
 				// Add a right-click context menu for files
 				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
@@ -789,43 +839,44 @@ gui::end();
 				
 				
 			}
-		}
-		// Confirm Deletion Popup
-		if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-			// Render the message only once per popup session
-			std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
-			ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
+			// Confirm Deletion Popup
+			if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+				// Render the message only once per popup session
+				std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
+				ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
 
-			// "Yes" button deletes the file
-			if (ImGui::Button("Yes")) {
-				try {
-					std::filesystem::remove(itemToDelete);
-					std::cout << "Deleted file: " << fileName << std::endl;
+				// "Yes" button deletes the file
+				if (ImGui::Button("Yes")) {
+					try {
+						std::filesystem::remove(itemToDelete);
+						std::cout << "Deleted file: " << fileName << std::endl;
+					}
+					catch (const std::filesystem::filesystem_error& e) {
+						std::cerr << "Error deleting file: " << e.what() << std::endl;
+					}
+					// Reset state after deletion
+					deletionTrigger = false;
+					popupOpened = false;
+
+					ImGui::CloseCurrentPopup();
 				}
-				catch (const std::filesystem::filesystem_error& e) {
-					std::cerr << "Error deleting file: " << e.what() << std::endl;
+
+				ImGui::SameLine();
+
+				// "No" button cancels the operation
+				if (ImGui::Button("No")) {
+					// Reset state after cancellation
+					deletionTrigger = false;
+					popupOpened = false;
+
+					ImGui::CloseCurrentPopup();
 				}
-				// Reset state after deletion
-				deletionTrigger = false;
-				popupOpened = false;
-
-				ImGui::CloseCurrentPopup();
+				ImGui::EndPopup();
 			}
-
-			ImGui::SameLine();
-
-			// "No" button cancels the operation
-			if (ImGui::Button("No")) {
-				// Reset state after cancellation
-				deletionTrigger = false;
-				popupOpened = false;
-
-				ImGui::CloseCurrentPopup();
-			}
-			ImGui::EndPopup();
+			ImGui::End();
+			/*End Assets Explorer Here*/
 		}
-		ImGui::End();
-		/*End Assets Explorer Here*/
+		
 
 
 
@@ -876,7 +927,8 @@ gui::end();
 				//audioAsset.
 				//componentFactory.setComponent<audioComponentType>();
 				//componentFactory.setComponent<xformComponentType>(HUDSystem::selectedEntity, xformData);
-				audioType currBGMAudio = assetsManager.getAsset<audioType>(audioBGMKeys[selectedBGMAudio]);
+				std::string audioName = audioBGMKeys[selectedBGMAudio];
+				audioType currBGMAudio = assetsManager.getAsset<audioType>(audioName);
 				int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 
 				audioSystemType::adjustBGM(masterBGMVol);
@@ -1132,24 +1184,11 @@ gui::end();
 
 		ImGui::SeparatorText("Change Object Name");
 
-		// rename!!
-		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-		//	//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
-		//	// if selected Entity != NO_ENTITY. dnt rename
-		//	// size of object name > selected entity
-		//	if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
-		//		objectNames[selectedEntity] = renameBuffer;
-		//		std::string name = renameBuffer;
-		//		nameComponentType nameComponent;
-		//		nameComponent.name = name;
-
-		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
-		//	}
-		//}
+		
 
 		// rename
 		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-			if (selectedEntity != NO_ENTITY && selectedEntity >= 0 && selectedEntity < objectNames.size()) {
+			if (selectedEntity != NO_ENTITY && objectNames.find(selectedEntity) != objectNames.end()) {
 				objectNames[selectedEntity] = renameBuffer;
 
 				// Update the component system
@@ -1374,6 +1413,20 @@ gui::end();
 				}
 			}
 			ImGui::EndCombo();
+		}
+
+		//Slider for alpha value
+		float alpha = 1.f;
+		if (HUDSystem::selectedEntity != NO_ENTITY) {
+			colorComponentType colorComponent = componentFactory.getComponentData<colorComponentType>(HUDSystem::selectedEntity);
+			alpha = colorComponent.a;
+		}
+		if (ImGui::SliderFloat("Alpha", &alpha, 0.0f, 1.0f, "%.3f")) {
+			if (HUDSystem::selectedEntity != NO_ENTITY) {
+				colorComponentType colorComponent = componentFactory.getComponentData<colorComponentType>(HUDSystem::selectedEntity);
+				colorComponent.a = alpha;
+				componentFactory.setComponent<colorComponentType>(HUDSystem::selectedEntity, colorComponent);
+			}
 		}
 
 
