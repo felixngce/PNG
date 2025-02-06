@@ -345,7 +345,10 @@ namespace png
 			{png::componentIDType::kTexture, "Texture"},
 			{png::componentIDType::kSpriteSheet, "SpriteSheet"},
 			{png::componentIDType::kBoxCollider2D, "BoxCollider2D"},
-			{png::componentIDType::kScript, "Script"}
+			{png::componentIDType::kScript, "Script"},
+			{png::componentIDType::kName, "Name"},
+			{ png::componentIDType::kAnimator, "Animator" },
+			{png::componentIDType::kText, "Text"}
 		};
 
 	}
@@ -578,13 +581,13 @@ namespace png
 		}
 
 		// Display the "Background" option
-		if (ImGui::Selectable("Background", currItemIndex == -2)) {
+		/*if (ImGui::Selectable("Background", currItemIndex == -2)) {
 			currItemIndex = -2;
 			selectedEntity = NO_ENTITY;
 			for (int i = 0; i < 3; i++) {
 				color[i] = bg[i];
 			}
-		}
+		}*/
 
 		// Display the list of entities
 		std::string objectsName = "GameObject"; // string name
@@ -1203,11 +1206,15 @@ namespace png
 			if (componentFactory.hasComponent<colorComponentType>(HUDSystem::selectedEntity)) {
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(HUDSystem::selectedEntity);
 
+
 				color[0] = colorData.r;
 				color[1] = colorData.g;
 				color[2] = colorData.b;
 				color[3] = colorData.a;
-				//colorFn();
+				/// <summary>
+				/// COLOR PICKER FOR BACKGROUND & OBJECTS (IF TEXTURE COLOR IS MODIFIABLE)
+				/// </summary>
+				colorFn();
 			}
 			if (componentFactory.hasComponent<textureComponentType>(HUDSystem::selectedEntity)) {
 				textureComponentType texData = componentFactory.getComponentData<textureComponentType>(HUDSystem::selectedEntity);
@@ -1268,7 +1275,7 @@ namespace png
 		//	ImGui::TreePop();
 		//}
 
-		if (ImGui::TreeNode("Add Components"))
+		if (ImGui::TreeNode("Edit Components"))
 		{
 			// Options
 			enum WidgetType { WidgetType_Selectable, WidgetType_TreeNode };
@@ -1313,9 +1320,13 @@ namespace png
 
 			// Initialize default list with 1000 items.
 			// Use default selection.Adapter: Pass index to SetNextItemSelectionUserData(), store index in Selection
+			std::vector <std::string> ExampleNames;
+			for (std::map<componentIDType, std::string>::iterator i = components.begin(); i != components.end(); ++i) {
+				ExampleNames.emplace_back(i->second);
+			}
 			static ImVector<int> items;
 			static int items_next_id = 0;
-			if (items_next_id == 0) { for (int n = 0; n < 10; n++) { items.push_back(items_next_id++); } }
+			if (items_next_id == 0) { for (int n = 0; n < ExampleNames.size(); n++) { items.push_back(items_next_id++); } }
 			static ExampleSelectionWithDeletion selection;
 			static bool request_deletion_from_menu = false; // Queue deletion triggered from context menu
 			/*static const char* ExampleNames[] =
@@ -1327,11 +1338,8 @@ namespace png
 
 			//< componentIDType(static_cast<componentIDType>(-1))
 			//const char* ExampleNames;#
-			std::vector <std::string> ExampleNames;
-			for (std::map<componentIDType, std::string>::iterator i = components.begin(); i != components.end(); ++i) {
-				ExampleNames.emplace_back(i->second);
-			}
-			ImGui::Text("Selection size: %d/%d", selection.Size, items.Size);
+			
+			ImGui::Text("Selected Items: %d/%d", selection.Size, items.Size);
 
 			const float items_height = (widget_type == WidgetType_TreeNode) ? ImGui::GetTextLineHeight() : ImGui::GetTextLineHeightWithSpacing();
 			ImGui::SetNextWindowContentSize(ImVec2(0.0f, items.Size * items_height));
@@ -1548,10 +1556,6 @@ namespace png
 		ImGui::SeparatorText("Settings");
 		 
 		
-		/// <summary>
-		/// COLOR PICKER FOR BACKGROUND & OBJECTS (IF TEXTURE COLOR IS MODIFIABLE)
-		/// </summary>
-		//ImGui::ColorPicker4("Color Picker", color);
 		
 		/// <summary>
 		/// SCALE, ROTATE & TRANSLATE SLIDERS OF TEXTURE/OBJECT
@@ -1567,49 +1571,8 @@ namespace png
 			}
 
 		}
-		else {
-			colorComponentType clr{};
-			clr.r = color[0];
-			clr.g = color[1];
-			clr.b = color[2];
-			clr.a = color[3];
-			componentFactory.setComponent<colorComponentType>(HUDSystem::selectedEntity, clr);
-		}
 		std::string objectName = "GameObject";
 		
-
-		if (HUDSystem::selectedEntity != NO_ENTITY) {
-			// Retrieve the script component of the selected entity
-			if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
-				auto& scriptComponent = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity);
-				curScript = scriptComponent.scriptName; // Update `curScript` to match the current entity
-			}
-			else {
-				curScript.clear(); // Clear if no script is associated with this entity
-			}
-		}
-
-		const std::unordered_map<std::string, std::unique_ptr<scriptClassType>>& scriptClassMap = scriptEngineType::getInstance().getEntityClassesMap();
-		//Selction for script
-		if (ImGui::BeginCombo("Script", curScript.empty() ? "Select Script" : curScript.c_str())) {
-			std::for_each(std::begin(scriptClassMap), std::end(scriptClassMap), [this](const std::pair<const std::string, std::unique_ptr<scriptClassType>>& scriptClass) {
-				bool isSelected = !curScript.empty();
-				if (ImGui::Selectable(scriptClass.first.c_str(), isSelected)) {
-					curScript = scriptClass.first;
-					if (HUDSystem::selectedEntity != NO_ENTITY) {
-						currentContext.getEditorContext().reloadScript = true;
-						scriptComponentType scriptComponent{};
-						scriptComponent.scriptName = scriptClass.first;
-						scriptComponent.referencedEntity = std::vector<entityType>();
-						componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, scriptComponent);
-					}
-				}
-				if (isSelected) {
-					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
-				}
-				});
-			ImGui::EndCombo();
-		}
 
 		//HUDSystem::scriptFn();
 
@@ -1651,10 +1614,11 @@ namespace png
 
 		//	ImGui::EndCombo();
 		//}
+		if (componentFactory.hasComponent<animatorComponentType>(HUDSystem::selectedEntity)) {
 
-		animationFn();
-
-
+			animationFn();
+		}
+		gui::end();
 		gui::begin("Debugging Window");
 		ImGui::BeginChild("scrolling");
 		//Possible code to use/ Reference. 
@@ -1828,6 +1792,8 @@ namespace png
 		if (!componentFactory.hasComponent<textureComponentType>(HUDSystem::selectedEntity)) {
 			return;
 		}
+		ImGui::SeparatorText("Texture");
+
 		// Load all texture assets for material
 		texMap = assetsManager.getAllAssets<textureType>();
 		if (texKeys.size() == 0) {
@@ -1907,6 +1873,7 @@ namespace png
 	}
 	void HUDSystem::gridFn() {
 		if (componentFactory.hasComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity)) {
+			ImGui::SeparatorText("");
 
 			ImGui::Checkbox("is Grid?", &checkBox);
 
@@ -1924,7 +1891,20 @@ namespace png
 			}
 		}
 	}
+	void HUDSystem::colorFn() {
+
+		ImGui::ColorPicker4("Color Picker", color);
+
+		colorComponentType clr{};
+		clr.r = color[0];
+		clr.g = color[1];
+		clr.b = color[2];
+		clr.a = color[3];
+		componentFactory.setComponent<colorComponentType>(HUDSystem::selectedEntity, clr);
+
+	}
 	void HUDSystem::scriptFn() {
+		ImGui::SeparatorText("Script");
 
 		if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
 			const std::vector<entityType>& referencedEntityList = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity).referencedEntity;
@@ -1977,6 +1957,42 @@ namespace png
 					curNewRefEntityID = NO_ENTITY;
 					currentContext.getEditorContext().reloadScript = true;
 				}
+			}
+		}
+
+
+		if (HUDSystem::selectedEntity != NO_ENTITY) {
+			// Retrieve the script component of the selected entity
+			if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
+				auto& scriptComponent = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity);
+				curScript = scriptComponent.scriptName; // Update `curScript` to match the current entity
+			}
+			else {
+				curScript.clear(); // Clear if no script is associated with this entity
+			}
+		}
+		if (HUDSystem::selectedEntity != NO_ENTITY && componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
+
+			const std::unordered_map<std::string, std::unique_ptr<scriptClassType>>& scriptClassMap = scriptEngineType::getInstance().getEntityClassesMap();
+			//Selction for script
+			if (ImGui::BeginCombo("Script", curScript.empty() ? "Select Script" : curScript.c_str())) {
+				std::for_each(std::begin(scriptClassMap), std::end(scriptClassMap), [this](const std::pair<const std::string, std::unique_ptr<scriptClassType>>& scriptClass) {
+					bool isSelected = !curScript.empty();
+					if (ImGui::Selectable(scriptClass.first.c_str(), isSelected)) {
+						curScript = scriptClass.first;
+						if (HUDSystem::selectedEntity != NO_ENTITY) {
+							currentContext.getEditorContext().reloadScript = true;
+							scriptComponentType scriptComponent{};
+							scriptComponent.scriptName = scriptClass.first;
+							scriptComponent.referencedEntity = std::vector<entityType>();
+							componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, scriptComponent);
+						}
+					}
+					if (isSelected) {
+						ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+					}
+					});
+				ImGui::EndCombo();
 			}
 		}
 	}
@@ -2102,7 +2118,7 @@ namespace png
 		}
 
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
-		gui::end();
+		
 	}
 
 	void HUDSystem::spritesheetFn() {
@@ -2333,7 +2349,7 @@ namespace png
 				return;
 			}
 			animatorComponentType comp;;
-			comp.controller = {};
+			comp.controller = "testController";
 			componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);
 			break;
 		}

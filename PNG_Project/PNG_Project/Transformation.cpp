@@ -45,8 +45,14 @@ namespace png {
 				xformMatrixComponentType xformMatrixData{};
 
 				Matrix4x4::Mtx44Identity(xformMatrixData.xformMatrix);
+				setSignature(componentIDType::kXForm);
+
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
+				setSignature(componentIDType::kPosition);
+
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
+				setSignature(componentIDType::kColor);
+
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
 				setSignature(componentIDType::kTexture);
 				textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
