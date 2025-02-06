@@ -348,7 +348,8 @@ namespace png {
 				ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
 			
 			// this line set the x-bearing(advance for the next ch)
-			startX += (ch.Advance / 640.f ) * size.x;
+			startX += ((isWideChar ? ch.Advance * 0.9f : ch.Advance) / 640.f) * size.x;
+
 		}
 	}
 }

@@ -1680,10 +1680,10 @@ gui::end();
 		pngDebug::output(ssdf, r, g, blue);
 		*/
 		/////////////////////////// FPS //////////////////////////////
-		double currentFPS = currentContext.getFPSControl().getCurrentFPS();
+		int currentFPS = currentContext.getFPSControl().getCurrentFPS();
 
 
-		std::snprintf(globalFps, sizeof(globalFps), "%.2f", currentFPS);  // Format to 2 decimal places
+		std::snprintf(globalFps, sizeof(globalFps), "%d", currentFPS);  // Format to 2 decimal places
 
 		std::string fps{ "Average FPS: " };
 
