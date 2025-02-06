@@ -37,6 +37,7 @@ namespace png
 	#define IM_MIN(A, B)            (((A) < (B)) ? (A) : (B))
 
 	size_t HUDSystem::initialAudioCount;
+	size_t HUDSystem::initialTextureCount;
 
 	float HUDSystem::sfxVol;
 	float HUDSystem::masterSFXVol;
@@ -418,7 +419,7 @@ namespace png
 		static int newEntityID = 0;         // ID counter for new objects
 
 		//static std::unordered_map<std::string, audioType> audioBGMMap{};
-		//static std::unordered_map<std::string, textureType> textureMap{};
+		static std::unordered_map<std::string, textureType> textureMap{};
 		//static std::vector<std::string> objectNames;
 		static std::unordered_map<entityType, std::string> objectNames;
 		//static std::unordered_map<entityType, std::string> objectNameMap{};
