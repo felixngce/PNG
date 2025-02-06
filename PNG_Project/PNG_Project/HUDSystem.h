@@ -39,6 +39,7 @@ namespace png
 	extern float globalAlpha;
 	extern float globalX;
 	extern float globalY;
+	extern bool globalEnable;
 
 	class fileManagerType;
 	class HUDSystem {

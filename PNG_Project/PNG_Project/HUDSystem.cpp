@@ -43,13 +43,13 @@ namespace png
 	char globalText[256];
 	float globalTextSizeX = 0.05f;
 	float globalTextSizeY = 0.1f;
-	float globalRed = 0.0f;
-	float globalGreen = 1.0f;
-	float globalBlue = 0.0f;
-	float globalAlpha = 0.8f;
-	float globalX = -0.99f;
-	float globalY = 0.1f;
-
+	float globalRed = 0.847f;
+	float globalGreen = 0.729f;
+	float globalBlue = 0.463f;
+	float globalAlpha = 1.f;
+	float globalX = -0.98f;
+	float globalY = -0.85f;
+	bool globalEnable = true;
 
 	ImVec2 engineType::windowPos{ 0,0 };
 	ImVec2 engineType::windowSize{ 0,0 };
@@ -1593,13 +1593,15 @@ gui::end();
 				//positionComponentType texpos
 				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
 
-
 				textColumnsChange = true;
 				componentFactory.addTextEntity(textComponentExample);
 				objectNames.clear();
 			}
 		}
 
+		
+		// FPS Enable/Disable
+		ImGui::Checkbox("FPS", &globalEnable);
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		gui::end();
 

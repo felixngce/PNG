@@ -607,6 +607,7 @@ namespace png {
 		float userInputAlpha(globalAlpha);
 		float userInputX(globalX);
 		float userInputY(globalY);
+		float userEnable(globalEnable);
 
 		for (size_t i = 0; i < componentFactory.getMaxEntity(); i++) {
 			if (componentFactory.hasComponent<textComponentType>(i)
@@ -635,6 +636,19 @@ namespace png {
 					glm::vec4(color.r, color.g, color.b, color.a), 27);
 			}
 		}
+
+		////////////////////Rendering FPS in Game/////////////////////////////
+		if (globalEnable) {
+			RenderBatch::DrawString("FPS: ", glm::vec2(globalX, globalY),
+				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
+				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
+			
+
+			RenderBatch::DrawString("take from hudsystem current FPS", glm::vec2(globalX + 0.08f, globalY),
+				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
+				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
+		}
+		////////////////////////////////////////////////////////////////////////
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
