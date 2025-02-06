@@ -1462,11 +1462,14 @@ gui::end();
 				animationSpeedVar = spriteSheetData.animationSpeed;
 				spritesheetFn();
 			}
-			//@xiaoting incomplete
+			
 			if (componentFactory.hasComponent<nameComponentType>(HUDSystem::selectedEntity)) {
 				nameComponentType nameData = componentFactory.getComponentData<nameComponentType>(HUDSystem::selectedEntity);
-				//This part change to ur own variable, not a declaration of a string
-				std::string nameBox = nameData.name;
+				
+				//std::string nameBox = nameData.name;
+				//renameBuffer = nameData.name.c_str();
+				strncpy_s(renameBuffer, nameData.name.c_str(), sizeof(renameBuffer));
+				renameBuffer[sizeof(renameBuffer) - 1] = '\0';
 
 				ImGui::SeparatorText("Change Object Name");
 				// rename
