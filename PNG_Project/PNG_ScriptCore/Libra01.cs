@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace png
 {
     /// <summary>
-    ///     Attached to restart button obj
+    ///     Attached to restart button obj, to change
     /// </summary>
     public class Libra01 : entityType
     {
@@ -19,15 +19,19 @@ namespace png
         private bool isDelayTransition = false;
 
         entityType[] transEntity = null;
-        bool restarting = false;
+        public bool restarting = false; // to change
         bool entering = true;
         bool onUI = false;
 
         int[] leftTileMap = { };
         int[] rightTileMap = { };
 
+        public static Libra01 Instance;
+
         void onCreate()
         {
+            Instance = this; // To remove
+
             restartBtnPos = getComponent<positionComponentType>();
             //Get the transition entity (black texture)
             getReferencedEntities(ref transEntity);
@@ -47,7 +51,7 @@ namespace png
                 if (elapsedTime >= delayTime)
                 {
                     isDelayTransition = false;
-                    sceneType.endSceneTransition("Game_Libra-8", endTransitionFunction, transEntity, dt, 2.0);
+                    sceneType.endSceneTransition(getSceneToLoad(), endTransitionFunction, transEntity, dt, 2.0);
                 }
             }
 
@@ -139,6 +143,20 @@ namespace png
             #region Audio Transition
             audioType.setBGMVol(accumulatedTime / transitionTime);
             #endregion
+        }
+
+        // TO CHANGE
+        private string getSceneToLoad()
+        {
+            if (sceneType.getCurrentScene() == "Game_Libra-1")
+            {
+                return "Game_Libra-8";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-8")
+            {
+                return "Main_Menu";
+            }
+            return "Main_Menu"; // default
         }
     }
 }

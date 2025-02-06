@@ -10,7 +10,6 @@ namespace png
     {
         protected override void onCreate()
         {
-            gridType = 1;
             base.onCreate();
         }
 
@@ -28,6 +27,13 @@ namespace png
         protected override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
             isDraggable = false;
+
+            // Scale
+            xformComponentType transform = getComponent<xformComponentType>();
+            xFormType tileTransform = transform.transform;
+            tileTransform.scale = new vector2DType(1, 1);
+            transform.transform = tileTransform;
+
             BoardController.Instance.placeTile(activeGrid, this);
             activeGrid.setGridType(1);
             base.triggerEffect(activeGrid, false);

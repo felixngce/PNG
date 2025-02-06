@@ -24,6 +24,7 @@ namespace png
         protected virtual void onUpdate(double dt)
         {
             if (!isDraggable) return;
+            if (Libra01.Instance.restarting) return; // To change
 
             internalCall.getSceneMousePosition(out vector2DType mousePos);
             internalCall.getTextureSize(entityID, out vector2DType texSize);
