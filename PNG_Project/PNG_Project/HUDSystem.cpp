@@ -209,6 +209,12 @@ namespace png
 				SetItemSelected(GetStorageIdFromIndex(item_next_idx_to_select), true);
 		}
 	};
+	void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
+		if (key == GLFW_KEY_Q && action == GLFW_PRESS) {
+			globalEnable = !globalEnable; // Toggles between true and false
+		}
+	}
+
 	void DrawGraphBackground() {
 		// Get the current window's position and size
 		ImVec2 windowPos = ImGui::GetWindowPos();
@@ -1930,7 +1936,8 @@ gui::end();
 
 		
 		// FPS Enable/Disable
-		ImGui::Checkbox("FPS", &globalEnable);
+		glfwSetKeyCallback(window, key_callback);
+
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		gui::end();
 		gui::begin("Debugging Window");
