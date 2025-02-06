@@ -213,8 +213,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 0.0,
-                "y": 400.0,
+                "x": -270.0,
+                "y": 370.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -287,8 +287,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 0.0,
-                "y": 400.0,
+                "x": -270.0,
+                "y": 370.0,
                 "z": 5
             },
             "Transform Matrix": {
@@ -523,8 +523,8 @@
                 "a": 0.6449999809265137
             },
             "Position Component": {
-                "x": -855.795166015625,
-                "y": -42.80029296875,
+                "x": -297.512939453125,
+                "y": 6.791533946990967,
                 "z": 10
             },
             "Transform Matrix": {
@@ -546,6 +546,43 @@
                 "isGrid": false,
                 "Width": 3507.0,
                 "Height": 1134.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000000111101110",
+                "id": 14
+            },
+            "Color Component": {
+                "r": 0.10244125127792358,
+                "g": 0.2989562749862671,
+                "b": 0.6931788921356201,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 320.0,
+                "y": 370.0,
+                "z": 1
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.4000000059604645,
+                    "y": 0.4000000059604645
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Objective_Box"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 524.4000244140625,
+                "Height": 230.8000030517578
             }
         }
     ]
