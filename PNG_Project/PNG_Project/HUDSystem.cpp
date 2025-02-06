@@ -380,8 +380,8 @@ namespace png
 					entitiesArr.push_back(newEntityID);
 
 					std::string newObjectName = "GameObject" + std::to_string(newEntityID);
-					objectNames.push_back(newObjectName);
-
+					/*objectNames.push_back(newObjectName);*/
+					objectNames[newEntityID] = newObjectName;
 					nameComponentType nameComponent;
 					nameComponent.name = newObjectName;
 					componentFactory.setComponent<nameComponentType>(newEntityID, nameComponent);
