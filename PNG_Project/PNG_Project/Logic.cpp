@@ -52,11 +52,12 @@ namespace png {
 	}
 	void logicSystemType::update() {
 		double dt = currentContextType::getInstance().getFPSControl().fixedDT;
-#ifdef ENABLE_EDITOR
+
 		//For Hot reload of script
 		if (currentContextType::getInstance().getEditorContext().reloadScript) {
 			for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
 				if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+
 					const scriptComponentType& script = componentFactory.getComponentData<scriptComponentType>(i);
 					scriptEngineType::getInstance().createInstance(i, script.scriptName);
 				}
@@ -75,7 +76,7 @@ namespace png {
 			}
 
 		}
-#endif	
+
 	}
 
 	void logicSystemType::terminate() {
