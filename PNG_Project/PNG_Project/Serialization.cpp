@@ -352,6 +352,17 @@ namespace png {
 				return;
 			}
 			dataRef.scriptName = component["Script Name"].GetString();
+
+			if (!component.HasMember("Referenced Entities") || !component["Referenced Entities"].IsArray()) {
+				std::cerr << "No Component Object" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& array = component["Referenced Entities"].GetArray();
+
+			dataRef.referencedEntity.clear();
+			for (rapidjson::SizeType i{}; i < array.Size(); i++) {
+				dataRef.referencedEntity.emplace_back(array[i].GetUint64());
+			}
 		}
 		
 		void serializeComponentData(const audioComponentType & data, rapidjson::Value & entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&allocator) {
@@ -629,5 +640,4 @@ namespace png {
 		}
 
 	}
-
 }

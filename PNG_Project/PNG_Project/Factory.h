@@ -69,6 +69,13 @@ namespace png {
 		entityType addEntity();
 		/*
 		\brief
+			Add entity by texture
+		\return
+			the Id of the new entity
+		*/
+		void addTextureEntity(std::string textureName);
+		/*
+		\brief
 			Clone Entity from existing entity
 		\param entityID
 			ID of the entity to be cloned
@@ -327,6 +334,7 @@ namespace png {
 
 
 		void addSquareEntity();
+		void addTextEntity(textComponentType& textComponentExample);
 	private:
 		/*********************************Helper************************************/
 		/*

@@ -287,6 +287,9 @@ namespace png {
 		template<typename T>
 		void loadAllAssets();
 
+		
+		void deleteAllTextureAssets();
+
 		void deleteAllAudioAssets();
 
 		FMOD::System* getFMODSystem() const {

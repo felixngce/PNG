@@ -107,29 +107,29 @@ namespace png
         }
     }
 
-    public struct audioType
-    {
-        public string audioName;
-        public string type;
-        public float volume;
-        public bool isPlaying;
-    }
+    //public struct audioType
+    //{
+    //    public string audioName;
+    //    public string type;
+    //    public float volume;
+    //    public bool isPlaying;
+    //}
 
-    public class audioComponentType : baseComponentType
-    {
-        public audioType audio
-        {
-            get
-            {
-                internalCall.audioComponentGetData(entity.entityID, out audioType audio);
-                return audio;
-            }
-            set
-            {
-                internalCall.audioComponentSetData(entity.entityID, ref value);
-            }
-        }
-    }
+    //public class audioComponentType : baseComponentType
+    //{
+    //    public audioType audio
+    //    {
+    //        get
+    //        {
+    //            internalCall.audioComponentGetData(entity.entityID, out audioType audio);
+    //            return audio;
+    //        }
+    //        set
+    //        {
+    //            internalCall.audioComponentSetData(entity.entityID, ref value);
+    //        }
+    //    }
+    //}
 
     public struct textureType
     {

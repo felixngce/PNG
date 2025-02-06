@@ -104,7 +104,7 @@ namespace png {
 
         bgmVolume = 0.75f;
         sfxVolume = 0.75f;
-        selectedBGMName.push_back("Meaning_BGM-1_Loop_A_120bpm");
+        //selectedBGMName.push_back("MainBGM");
         
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 
@@ -160,6 +160,10 @@ namespace png {
             std::cerr << "Error: Failed to play audio '" << audioName << "'. " << ex.what() << std::endl;
         }
     }
+
+    void audioSystemType::stopBGM(){
+        sgpImplementation->stopBGM();
+    }
     
     bool isSoundPlaying = false;
     bool isSubSoundPlaying = false;
@@ -183,35 +187,35 @@ namespace png {
                     playAudio(bgm);
                 }
 
-                /*
-                Ideally whenever we want to play a sound, we send an event with the sound name to audio system.
-                Audio system will then call playAudio so there's no file path hardcode in here.
-                */
+                ///*
+                //Ideally whenever we want to play a sound, we send an event with the sound name to audio system.
+                //Audio system will then call playAudio so there's no file path hardcode in here.
+                //*/
 
-                if (InputHandler::audio5) {
-                    InputHandler::audio7 = false;
-                    InputHandler::audio6 = false;
-                    playAudio("Mini-Level-Starting-Breath_1");
+                //if (InputHandler::audio5) {
+                //    InputHandler::audio7 = false;
+                //    InputHandler::audio6 = false;
+                //    playAudio("Mini-Level-Starting-Breath_1");
 
-                    InputHandler::audio5 = false;
-                }
+                //    InputHandler::audio5 = false;
+                //}
 
-                if (InputHandler::audio6) {
-                    InputHandler::audio5 = false;
-                    InputHandler::audio7 = false;
-                    playAudio("Mini-Level-Starting-Breath_2");
+                //if (InputHandler::audio6) {
+                //    InputHandler::audio5 = false;
+                //    InputHandler::audio7 = false;
+                //    playAudio("Mini-Level-Starting-Breath_2");
 
-                    InputHandler::audio6 = false;
+                //    InputHandler::audio6 = false;
 
-                }
-                if (InputHandler::audio7) {
-                    InputHandler::audio5 = false;
-                    InputHandler::audio6 = false;
+                //}
+                //if (InputHandler::audio7) {
+                //    InputHandler::audio5 = false;
+                //    InputHandler::audio6 = false;
 
-                    playAudio("Mini-Level-Starting-Breath_3");
-                    InputHandler::audio7 = false;
+                //    playAudio("Mini-Level-Starting-Breath_3");
+                //    InputHandler::audio7 = false;
 
-                }
+                //}
             }
 
         }
@@ -450,7 +454,6 @@ namespace png {
     // change Master BGM volume
     void audioSystemType::adjustBGM(float volume)
     {
-
         bgmVolume = volume;
 
     }

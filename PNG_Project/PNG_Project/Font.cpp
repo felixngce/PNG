@@ -32,6 +32,12 @@ namespace png {
     GLuint FontRenderer::VAO;
     GLuint FontRenderer::VBO;
 
+    std::unordered_map<char, Character> FontRenderer::glyphCache;
+    unsigned int FontRenderer::textureAtlasID = 0;
+    int FontRenderer::lineHeight = 0;
+    int FontRenderer::ascent = 0;
+    int FontRenderer::descent = 0;
+
 
 
     void FontRenderer::Init()
@@ -77,6 +83,10 @@ namespace png {
 
         // Set the font size
         FT_Set_Pixel_Sizes(face, 0, fontSize);
+        FontRenderer::ascent = face->ascender >> 6;
+        FontRenderer::descent = abs(face->descender >> 6);
+        FontRenderer::lineHeight = (face->height >> 6);
+
 
         // Create a texture atlas
         GLuint textureAtlas;
@@ -165,6 +175,39 @@ namespace png {
         return true;
     }
 
+    // Implementation of ClearCache
+    void FontRenderer::ClearCache() {
+        // Step 1: Clear the glyph cache
+        glyphCache.clear();
+
+        // Step 2: Delete the texture atlas if it exists
+        if (textureAtlasID != 0) {
+            glDeleteTextures(1, &textureAtlasID);
+            textureAtlasID = 0;
+        }
+
+        // Step 3: Clear character maps
+        CharMapList.clear();
+        faceList.clear();
+
+        // Step 4: Reset font metrics
+        lineHeight = 0;
+        ascent = 0;
+        descent = 0;
+    }
+
+
+    bool FontRenderer::ReloadFont(const std::string& fontPath, int fontSize, int textureSlot) {
+        // Step 1: Clear the existing cache before loading a new font
+        ClearCache();
+
+        // Step 2: Load the new font
+        bool success = LoadFont(fontPath, fontSize, textureSlot);
+        if (!success) {
+            return false;
+        }
+        return true;
+    }
 
 
 
@@ -182,7 +225,7 @@ namespace png {
         glBindVertexArray(0);
     }
 
-    GLuint FontRenderer::DrawText(const std::string& word, int fontSize, const glm::vec4 color) {
+    GLuint FontRenderer::DrawText(const std::string& word, float x, float y, int fontSize, const glm::vec4 color) {
         int width = 0;
         int height = 0;
         (void) fontSize;
@@ -213,13 +256,11 @@ namespace png {
         glClearColor(0.0f, 0.0f, 0.0f, 0.0f); // Transparent background
         glClear(GL_COLOR_BUFFER_BIT);
 
-        // Render each character to the framebuffer
-        float x = 0;
         for (char c : word) {
             Character ch = CharMapList[0][c];
 
             float xpos = x + ch.Bearing.x;
-            float ypos = height - static_cast<float>(ch.Bearing.y);
+            float ypos = y + (ch.Size.y - ch.Bearing.y);
 
             float w = static_cast<float>(ch.Size.x);
             float h = static_cast<float>(ch.Size.y);
@@ -236,7 +277,7 @@ namespace png {
             };
 
             // Bind character texture
-            //glBindTexture(GL_TEXTURE_2D, ch.TextureID);
+            glBindTexture(GL_TEXTURE_2D, ch.TextureID);
 
             // Render character quad
             glBindBuffer(GL_ARRAY_BUFFER, RenderBatch::s_Data.QuadVB);
@@ -258,7 +299,7 @@ namespace png {
 
     void FontRenderer::RenderTextAsQuad(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color) {
         // Generate texture for the text
-        GLuint wordTexture = FontRenderer::DrawText(text, 50, color); // Example font size and color
+        GLuint wordTexture = FontRenderer::DrawText(text, position.x, position.y, 50, color); // Example font size and color
 
         // Bind texture to a slot in the texture array
         int textureIndex = 1;  // Assume this slot is available and set up in the shader (e.g., slot 1 for the text)

@@ -12,7 +12,7 @@ namespace png
         protected positionComponentType tilePos;
         protected vector2DType inventoryPos;
         protected boardGrid[] grids;
-
+        protected bool isPressing = false; // Handle checking is mouse is held
 
         protected virtual void onCreate()
         {
@@ -24,22 +24,35 @@ namespace png
         {
             internalCall.getSceneMousePosition(out vector2DType mousePos);
             internalCall.getTextureSize(entityID, out vector2DType texSize);
-            
+            getGrids();
+
             // Check if mouse on tile
-            if (isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
+            if (isPressing || isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
             {
-                if (inputType.isMousePressed(0) && gameController.Instance.canDragTile(entityID))
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
-                    Console.WriteLine(gameController.Instance.getIsWin());
+                    // Play SFX
+                    audioType.playSFX("TilePickUp"); // Play one shot
+                }
+
+                if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && gameController.Instance.canDragTile(entityID))
+                {
+                    isPressing = true;
+
+                    // Show placeable grid hints
+                    BoardController.instance.highlightPlaceableGrids(this);
+
                     //Console.WriteLine("Pressed");
                     tilePos.pos = mousePos;
                     gameController.Instance.setDragTile(entityID);
                 }
                 // Check if tile on any grid
-                else if (inputType.isMouseReleased(0))
+                else if (inputType.isMouseReleased(mouse.kMOUSE_BUTTON_LEFT) && isPressing)
                 {
-                    //Console.WriteLine("Released");
-                    getGrids();
+                    isPressing = false;
+
+                    // Hide placeable grid hints
+                    BoardController.instance.unhighlightAllGrids();
 
                     // Handle placing tile to grid logic
                     handleTilePlacement(texSize);
@@ -50,28 +63,22 @@ namespace png
         }
 
         // To override on individual tiles for varying effects
-        protected virtual bool getIsPlaceable(boardGrid targetGrid)
+        public virtual bool getIsPlaceable(boardGrid targetGrid)
         {
             return true;
         }
 
-        protected virtual void triggerEffect(boardGrid targetGrid) 
+        protected virtual void triggerEffect(boardGrid targetGrid, bool isRemovedAfterEffect) 
         {
-            //To Kah Loke: To change/access component data, need to use the get/set function within the component like below
-
-            //textureComponentType tileTex = getComponent<textureComponentType>(); //Get the Component
-            //textureType newTex = tileTex.texture; //Get the type within the component -> to use the get/set function
-            //newTex.textureName = "Tile_White_Star"; //make changes
-            //tileTex.texture = newTex;//pass it back
-            factoryType.removeEntity(entityID);
-            boardController.instance.checkBoardSymmetry();
+            BoardController.instance.checkBoardSymmetry();
+            if (isRemovedAfterEffect) factoryType.removeEntity(entityID);
         }
 
         private void getGrids()
         {
-            if (grids == null && boardController.Instance != null)
+            if (grids == null && BoardController.Instance != null)
             {
-                boardGrid[] allGrids = boardController.Instance.getAllGrids();
+                boardGrid[] allGrids = BoardController.Instance.getAllGrids();
                 //Console.WriteLine(allGrids.Count());
                 grids = new boardGrid[allGrids.Count()];
                 grids = allGrids;
@@ -84,14 +91,21 @@ namespace png
             {
                 if (getIsPlaceable(grids[i]) && isAonB(tilePos.pos, grids[i].getGridPos(), texSize.x, texSize.y))
                 {
+                    // Play SFX
+                    audioType.playSFX("TileDrop");
+
                     tilePos.pos = grids[i].getGridPos();
                     //Console.WriteLine("Placed grid coord: " + grids[i].getGridCoordinate().x + "/" + grids[i].getGridCoordinate().y);
                     // Trigger any effect the tile has
-                    triggerEffect(grids[i]);
+                    triggerEffect(grids[i], true);
                     break;
                 }
                 else if (i == grids.Count() - 1)
                 {
+                    // Play SFX
+                    audioType.playSFX("TileReject");
+
+                    // Return tile to inventory box
                     tilePos.pos = inventoryPos;
                 }
             }

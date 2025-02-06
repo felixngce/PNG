@@ -74,6 +74,7 @@ namespace png {
 		void terminate()override;
 
 		void playAudio(const std::string& audioName);
+		void stopBGM();
 		static int errorCheck(FMOD_RESULT result); // function for checking the error
 
 

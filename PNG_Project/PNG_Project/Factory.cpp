@@ -38,6 +38,7 @@ namespace png {
 		createComponent<componentDataType<scriptComponentType>>(componentIDType::kScript);
 		createComponent<componentDataType<nameComponentType>>(componentIDType::kName);
 		createComponent<componentDataType<animatorComponentType>>(componentIDType::kAnimator);
+		createComponent<componentDataType<textComponentType>>(componentIDType::kText);
 
 		return;
 	}
@@ -110,7 +111,10 @@ namespace png {
 	}
 
 	entityType factoryType::addEntity() {
-		return entityManager.createEntity();
+		entityType newID = entityManager.createEntity();
+		nameComponentType newName = { "" };
+		setComponent<nameComponentType>(newID, newName);
+		return newID;
 	}
 
 	entityType factoryType::cloneEntity(entityType entityID) {
@@ -204,6 +208,7 @@ namespace png {
 	entityType factoryType::loadPrefab(std::string prefabName) {
 		std::string fullPath = "../Extern/Assets/Prefab/" + prefabName + ".json";
 		rapidjson::Document document;
+		std::cout << "prefab name: " << fullPath << '\n';
 		if (fileManagerType::getInstance().readJSON(fullPath, document)) return deserializeEntity(document);
 		else return SIZE_MAX;
 	}
@@ -358,7 +363,155 @@ namespace png {
 
 		boxCollider2DComponentType boxCollider{};
 		setComponent<boxCollider2DComponentType>(sqrEntityId, boxCollider);
+
+		nameComponentType name{};
+		setComponent<nameComponentType>(sqrEntityId, name);
 	}
 
+	
+	void factoryType::addTextEntity(textComponentType& textComponentExample) {
+		entityType sqrEntityId{};
+		sqrEntityId = addEntity();
+
+		//Randomly generate pos for square	
+		// 
+
+		//float posX = getRandomFloat(-0.95f,0.95f);
+		//float posY = getRandomFloat(-0.95f, 0.95f);
+
+		boxCollider2DComponentType box;
+		//Initialise values
+		box.width = 0.0f;
+		box.height = 0.0f;
+		box.isGrid = false;
+
+		//float posX = 0.f;
+		//float posY = 0.f;
+
+		float posX = getRandomFloat(-GLHelper::width / 2.f, GLHelper::width / 2.f);
+		float posY = getRandomFloat(-GLHelper::height / 2.f, GLHelper::height / 2.f);
+
+
+		float r = getRandomFloat(0.0f, 1.0f);
+		float g = getRandomFloat(0.0f, 1.0f);
+		float b = getRandomFloat(0.0f, 1.0f);
+
+		Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+		positionComponentType pos{ posVec };
+		setComponent<positionComponentType>(sqrEntityId, pos);
+
+		//Color component
+		colorComponentType color{ r, g, b, 1.0f };
+		setComponent<colorComponentType>(sqrEntityId, color);
+
+		float scalex = 1.f;
+		float scaley = 1.f;
+
+
+		//xform component
+		Vector2DType scaleVec{ scalex, scaley };
+		float rotation = 0.0f;
+		xformComponentType xform{ scaleVec,rotation };
+		setComponent<xformComponentType>(sqrEntityId, xform);
+
+		xformMatrixComponentType xformMatrix{};
+		setComponent<xformMatrixComponentType>(sqrEntityId, xformMatrix);
+
+		textureComponentType texture{};
+		texture.textureName = "";
+		setComponent<textureComponentType>(sqrEntityId, texture);
+
+		spriteSheetComponentType spriteSheet{};
+		spriteSheet.rows = 1;
+		spriteSheet.columns = 1;
+		spriteSheet.animationSpeed = 5.0f;
+		setComponent<spriteSheetComponentType>(sqrEntityId, spriteSheet);
+
+
+		boxCollider2DComponentType boxCollider{};
+		setComponent<boxCollider2DComponentType>(sqrEntityId, boxCollider);
+
+
+		
+		setComponent<textComponentType>(sqrEntityId, textComponentExample);
+	}
+	void factoryType::addTextureEntity(std::string textureToUse) {
+		entityType sqrEntityId{};
+		sqrEntityId = addEntity();
+
+		//Randomly generate pos for square	
+		// 
+
+		//float posX = getRandomFloat(-0.95f,0.95f);
+		//float posY = getRandomFloat(-0.95f, 0.95f);
+
+		boxCollider2DComponentType box;
+		//Initialise values
+		box.width = 0.0f;
+		box.height = 0.0f;
+		box.isGrid = false;
+
+		//float posX = 0.f;
+		//float posY = 0.f;
+
+		float posX = getRandomFloat(-GLHelper::width / 2.f, GLHelper::width / 2.f);
+		float posY = getRandomFloat(-GLHelper::height / 2.f, GLHelper::height / 2.f);
+
+
+		float r = getRandomFloat(0.0f, 1.0f);
+		float g = getRandomFloat(0.0f, 1.0f);
+		float b = getRandomFloat(0.0f, 1.0f);
+
+		Vector2DType posVec{ static_cast<float>(posX), static_cast<float>(posY) };
+		positionComponentType pos{ posVec };
+		pos.layer = 50;
+		setComponent<positionComponentType>(sqrEntityId, pos);
+		
+		//Color component
+		colorComponentType color{ r, g, b, 1.0f };
+		setComponent<colorComponentType>(sqrEntityId, color);
+
+
+
+		//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
+		//setComponent<velocityComponentType>(sqrEntityId, velocity);
+
+		//float scalex = getRandomFloat(0.1f, 0.5f);
+		//float scaley = getRandomFloat(0.1f, 0.5f);
+
+
+		float scalex = 1.f;
+		float scaley = 1.f;
+
+
+		//xform component
+		Vector2DType scaleVec{ scalex, scaley };
+		float rotation = 0.0f;
+		xformComponentType xform{ scaleVec,rotation };
+		setComponent<xformComponentType>(sqrEntityId, xform);
+
+		xformMatrixComponentType xformMatrix{};
+		setComponent<xformMatrixComponentType>(sqrEntityId, xformMatrix);
+
+		textureComponentType texture{};
+		texture.textureName = textureToUse;
+		setComponent<textureComponentType>(sqrEntityId, texture);
+
+		spriteSheetComponentType spriteSheet{};
+		spriteSheet.rows = 1;
+		spriteSheet.columns = 1;
+		spriteSheet.animationSpeed = 5.0f;
+		setComponent<spriteSheetComponentType>(sqrEntityId, spriteSheet);
+
+
+		boxCollider2DComponentType boxCollider{};
+		setComponent<boxCollider2DComponentType>(sqrEntityId, boxCollider);
+
+		nameComponentType name{};
+		setComponent<nameComponentType>(sqrEntityId, name);
+	}
+
+
+	
 
 }

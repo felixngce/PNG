@@ -30,7 +30,19 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "CurrentContext.h"
 
 namespace png
-{	
+{
+	extern char globalText[256];
+	extern float globalTextSizeX;
+	extern float globalTextSizeY;
+	extern float globalRed;
+	extern float globalGreen;
+	extern float globalBlue;
+	extern float globalAlpha;
+	extern float globalX;
+	extern float globalY;
+	extern bool globalEnable;
+	extern char globalFps[16];
+
 	class fileManagerType;
 	class HUDSystem {
 	public:

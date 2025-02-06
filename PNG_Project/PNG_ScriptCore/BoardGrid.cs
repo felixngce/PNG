@@ -7,14 +7,24 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public class boardGrid
+    public class boardGrid : entityType
     {
+        void onCreate()
+        {
+
+        }
+
+        void onUpdate(double dt)
+        {
+
+        }
+
         private entityType activeTileEntity;
         private coordinate coord;
         private vector2DType gridPos;
         private int gridType; //0 = empty, 1 = Star, 2 = Arrow
 
-        public boardGrid(entityType activeTileEntity, coordinate coord, vector2DType gridPos, int gridType)
+        public boardGrid(entityType activeTileEntity, coordinate coord, vector2DType gridPos, int gridType, ulong entityID) : base(entityID)
         {
             this.activeTileEntity = activeTileEntity;
             this.coord = coord;
@@ -28,6 +38,14 @@ namespace png
             tilePos.pos = gridPos;
             //Console.WriteLine(coord.x + "/" + coord.y);
             activeTileEntity = tileEntity;
+        }
+
+        public void toggleHighlight(bool isHighlight)
+        {
+            textureComponentType tileTex = getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Grid_Glow" : "Grid_Empty";
+            tileTex.texture = newTex;
         }
 
         public entityType getActiveTile()

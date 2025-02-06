@@ -66,8 +66,12 @@ namespace InputEvents {
         Action action;
         static bool isMouseButtonPressed(int button);
         static bool isMouseButtonReleased(int button);
+        static bool isMouseButtonClicked(int button);
         MouseButtonEvent(int button, Action action) : button(button), action(action){}
-        
+    private:
+        static bool leftButtonClicked;
+        static bool rightButtonClicked;
+        static bool midButtonClicked;
     };
 
     class MouseScrollEvent : public Event {

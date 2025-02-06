@@ -44,7 +44,7 @@ namespace png {
 		\param factoryRf
 			reference to the component Factory
 		*/
-		void init(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf);
+		void init(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf, audioSystemType& audioSystem);
 		/*
 		\brief 
 			Call the removeEntity function in componentFactory
@@ -117,8 +117,29 @@ namespace png {
 		*/
 		entityType loadPrefab(std::string prefabName);
 
+		/*
+		\brief
+			Get the current scene from the scene manager
+		\return
+			std::string, scene name
+		*/
 		std::string getCurrentScene();
-		void transitionScene(std::string scene, double transitionTime);
+		/*
+		\brief
+			initiate the process of scene transition
+		\param scene
+			std::string, next scene name
+		*/
+		void transitionScene(std::string scene);
+
+		void playBGM(std::string audioName);
+		void stopBGM();
+		void playSFX(std::string audioName);
+		void stopSFX(std::string audioName);
+		void setBGMVol(std::string, double volume);
+		double getBGMVol();
+		void setSFXVol(double volume);
+		double getSFXVol();
 	protected:
 		/*
 		\brief
@@ -147,14 +168,15 @@ namespace png {
 		factoryType* componentFactory;
 		assetsManagerType* assetsManager;
 		sceneManagerType* sceneManager;
+		audioSystemType* audioSystem;
 		std::unordered_map<MonoType*, std::function<bool(entityType)>> entityHasMonoComponent;
 	private:
-		scriptConnectorType() : componentFactory{}, assetsManager{}, sceneManager{},  entityHasMonoComponent {} {};
+		scriptConnectorType() : componentFactory{}, assetsManager{}, sceneManager{}, audioSystem{}, entityHasMonoComponent {} {};
 	};
 
 	/*/
 		Interncall Section: Internal Call Function is directly matching the internal call function in c# so that mono can 
-		connect both function and c# able to call c++ function
+		connect both function and c# able to call c++ function. This is where the mono type convert to c++ type
 	*/
 	namespace scriptFunction {
 		namespace internalCall {
@@ -196,10 +218,18 @@ namespace png {
 			void textureComponentSetData(entityType entityID, monoTextureComponentType* texture);
 
 			//Scene
-			void fromMenuToLevel();
 			MonoString* getCurrentScene();
-			void loadScene(MonoString* scene, double transitionTime);
+			void loadScene(MonoString* scene);
 
+			//Audio
+			void playBGM(MonoString* audioName);
+			void stopBGM();
+			void playSFX(MonoString* audioName);
+			void stopSFX(MonoString* audioName);
+			void setBGMVol(MonoString* audioName, double volume);
+			double getBGMVol();
+			void setSFXVol(double volume);
+			double getSFXVol();
 		}
 	}
 

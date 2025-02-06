@@ -99,6 +99,8 @@ namespace png {
 		setSignature(componentIDType::kPosition);
 		setSignature(componentIDType::kXForm);
 		setSignature(componentIDType::kTexture);
+		//Added
+		//setSignature(componentIDType::kText);
 
 		//Initialize the rendering system
 		glClearColor(0.0, 0.0, 0.0, 0.0);
@@ -183,7 +185,8 @@ namespace png {
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
 				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
-				//textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
+				//added
+				//textComponentType textData = componentFactory.getComponentData<textComponentType>(i);
 
 				//textureType& texture = assetsManager.getAsset<textureType>(texData.textureName);
 
@@ -365,6 +368,8 @@ namespace png {
 		else if (entityCount < COUNT_TO_SWITCH_TO_INSTANCING && entityCount) {
 			
 			shaderType& basicShader = assetsManager.getAsset<shaderType>("Basic_Sprite"); //For basic solo draw calls
+			shaderType& alphaShader = assetsManager.getAsset<shaderType>("Basic_Sprite_Alpha"); //For basic solo draw calls
+
 			// Configure OpenGL states for line rendering
 
 			//glLineWidth(2.0f);            // Set a visible line width
@@ -372,14 +377,15 @@ namespace png {
 			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 			glDisable(GL_CULL_FACE);      // Disable face culling to ensure lines are visible
 			glEnable(GL_DEPTH_TEST);       // Enable depth testing if not already enabled
-			glUseProgram(basicShader.id);  // Activate the shader program before rendering
+			glUseProgram(alphaShader.id);  // Activate the shader program before rendering
 
 			glBindVertexArray(squareMesh.vao);
 
 			// Set uniform locations once
-			GLint soloProjLocation = glGetUniformLocation(basicShader.id, "projection");
-			GLint modelLocation = glGetUniformLocation(basicShader.id, "model");
-			GLint textureLocation = glGetUniformLocation(basicShader.id, "instTex");
+			GLint soloProjLocation = glGetUniformLocation(alphaShader.id, "projection");
+			GLint modelLocation = glGetUniformLocation(alphaShader.id, "model");
+			GLint textureLocation = glGetUniformLocation(alphaShader.id, "instTex");
+			GLint alphaLocation = glGetUniformLocation(alphaShader.id, "alpha");
 
 			glUniform1i(textureLocation, 0); // Texture unit 0
 
@@ -419,12 +425,15 @@ namespace png {
 				//positionData += " Rotation: " + std::to_string(xformData.rotation);
 				//pngDebug::output(positionData, true);
 
+				//Add alpha to tex
+				glUniform1i(textureLocation, 0);
+				glUniform1f(alphaLocation, colorData.a);
+
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
 
 				glActiveTexture(GL_TEXTURE0);
 				
 				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
-
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
 				while (((err = glGetError())) != GL_NO_ERROR) {
@@ -506,7 +515,7 @@ namespace png {
 		textureType fadeTexture = assetsManager.getAsset<textureType>("Black_Texture");
 		sceneContextType& sceneContext = currentContextType::getInstance().getSceneContext();
 		float alpha = static_cast<float>(sceneContext.accumulatedTransTime / sceneContext.getTransitionTime());
-		audioType currBGMAudio = assetsManager.getAsset<audioType>("Meaning_BGM-1_Loop_A_120bpm");
+		audioType currBGMAudio = assetsManager.getAsset<audioType>("MainBGM");
 
 		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 	//	static bool fadeIn = true;
@@ -561,18 +570,21 @@ namespace png {
 
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), [this](const InputEvents::Event& event) {
 			if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseButtonEvent*>(&event)) {
-				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT && InputHandler::isMouseInScene) {
+				if (mouseEvent->button == GLFW_MOUSE_BUTTON_LEFT && InputHandler::isMouseInScene && currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kStop){
 					double xpos{}, ypos{};
 					InputHandler::getScenePosition(xpos, ypos);
 					entityType clickedID = getEntityUnderMouse(static_cast<int>(xpos), static_cast<int>(ypos), GLHelper::height, colorPickingFrameBufferTexture);
+					if (InputEvents::MouseButtonEvent::isMouseButtonClicked(mouseEvent->button)) {
+						//Set new entity 
+						if (componentFactory.entityIsValid(clickedID))
+							HUDSystem::setSelectedEntity(clickedID);
+					}
+					
 					if (mouseEvent->action == InputEvents::Action::PRESS) {
 
 						InputHandler::isEntityDragging = clickedID == HUDSystem::getSelectedEntity() ? true : false;
 					}
 					else if (mouseEvent->action == InputEvents::Action::RELEASE) {
-						//Set new entity 
-						if(componentFactory.entityIsValid(clickedID))
-						HUDSystem::setSelectedEntity(clickedID);
 						InputHandler::isEntityDragging = false;
 					}
 				}
@@ -592,12 +604,63 @@ namespace png {
 		//================ BATCH RENDERING ================//
 		RenderBatch::BeginBatch();
 
-		std::string userInput(globalText);
-		RenderBatch::DrawString(userInput, glm::vec2(-0.99f, 0.9f), glm::vec2(0.05, 0.1), glm::vec4(0.f, 0.2f, 0.2f, 1.f), 27);
+		//std::string userInput(globalText);
+		//float userInputTextX(globalTextSizeX);
+		//float userInputTextY(globalTextSizeY);
+		//float userInputRed(globalRed);
+		//float userInputGreen(globalGreen);
+		//float userInputBlue(globalBlue);
+		//float userInputAlpha(globalAlpha);
+		//float userInputX(globalX);
+		//float userInputY(globalY);
+		//float userEnable(globalEnable);
+		//std::string fpsStr(fpsString);
+
+		for (size_t i = 0; i < componentFactory.getMaxEntity(); i++) {
+			if (componentFactory.hasComponent<textComponentType>(i)
+				&& componentFactory.hasComponent<positionComponentType>(i)
+				&& componentFactory.hasComponent<xformComponentType>(i)
+				&& componentFactory.hasComponent<colorComponentType>(i))
+			{
+				textComponentType text = componentFactory.getComponentData<textComponentType>(i);
+				positionComponentType pos = componentFactory.getComponentData<positionComponentType>(i);
+				xformComponentType scale = componentFactory.getComponentData<xformComponentType>(i);
+				colorComponentType color = componentFactory.getComponentData<colorComponentType>(i);
+				
+				// Scaling the value to fit 
+				pos.pos.x = pos.pos.x / 1000;
+				pos.pos.y = pos.pos.y / 1000;
+				scale.scale.x = scale.scale.x / 20;
+				scale.scale.y = scale.scale.y / 10;
+				
+				glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
+				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
+				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
+
+				
+				RenderBatch::DrawString(text.text, glm::vec2(pos.pos.x, pos.pos.y),
+					glm::vec2(scale.scale.x, scale.scale.y),
+					glm::vec4(color.r, color.g, color.b, color.a), 27);
+			}
+		}
+
+		////////////////////Rendering FPS in Game/////////////////////////////
+		if (globalEnable) {
+			RenderBatch::DrawString("FPS: ", glm::vec2(globalX, globalY),
+				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
+				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
+			
+
+			RenderBatch::DrawString(globalFps, glm::vec2(globalX + 0.08f, globalY),
+				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
+				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
+		}
+		////////////////////////////////////////////////////////////////////////
 
 		RenderBatch::EndBatch();
 		RenderBatch::Flush();
 		//================ BATCH RENDERING ================//
+		
 		//drawSelectedEntityOutline(HUDSystem::getSelectedEntity());
 		//static bool prevValue = true;
 		if (currentContextType::getInstance().getSceneContext().getTransitionState() != transitionStateType::kNone) {
@@ -1027,6 +1090,7 @@ namespace png {
 		glEnableVertexArrayAttrib(debugSquareMesh.vao, 9);
 		glVertexArrayVertexBuffer(debugSquareMesh.vao, 4, debugSquareMesh.vbo, sizeof(glm::vec2) * debugOuterPos.size(), sizeof(glm::vec3));
 		glVertexArrayAttribFormat(debugSquareMesh.vao, 9, 3, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
 		glVertexArrayAttribBinding(debugSquareMesh.vao, 9, 4);
 
 		glCreateBuffers(1, &debugSquareMesh.ebo);
