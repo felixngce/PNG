@@ -173,6 +173,7 @@ namespace png
 		eventManagerType& eventManager;
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
+	
 
 		currentContextType& currentContext = currentContextType::getInstance();
 
