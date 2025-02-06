@@ -1805,6 +1805,14 @@ gui::end();
 					///// SINCE EVERY ENTITY HAS A COMPONENT LIST, IT WILL BE QUITE EXPENSIVE.
 					///// BUT SINCE IT GOES THROUGH LESS COMPUTATION FOR WHATEVER IT DOESNT NEED MAYBE IT WILL BE LESS. 
 					///// WILL HAVE TO CHANGE THE WAY DATA IS RETRIEVED AND DISPLAYED (SAVE THINGS)
+					int n = 0;
+					for (std::map<componentIDType, std::string>::iterator i = components.begin(); i != components.end(); ++i) {
+
+						if (selectedComponents[n++] == i->second) {
+
+							delComponentFn(i->first);
+						}
+					}
 				}
 				if (show_in_table)
 				{
@@ -2509,6 +2517,78 @@ gui::end();
 
 	}
 
+
+	void HUDSystem::delComponentFn(componentIDType id) {
+		if (selectedEntity == NO_ENTITY) {
+			return;
+		}
+		switch (id) {
+		case png::componentIDType::kNone: {
+			break;
+		}
+		case png::componentIDType::kColor: {
+			componentFactory.removeComponent<colorComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kPosition: {
+			componentFactory.removeComponent<positionComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kXForm: {
+			componentFactory.removeComponent<xformComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kVelocity: {
+			componentFactory.removeComponent<velocityComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kXFormMatrix: {
+			componentFactory.removeComponent<xformMatrixComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kTexture: {
+			componentFactory.removeComponent<textureComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kSpriteSheet: {
+			componentFactory.removeComponent<spriteSheetComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kBoxCollider2D: {
+			componentFactory.removeComponent<boxCollider2DComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kScript: {
+			componentFactory.removeComponent<scriptComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kName: {
+			componentFactory.removeComponent<nameComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kAnimator: {
+			///TO CHECK W FELIX WHAT COMPONENTS ARE REQUIRED FOR A ANIMATOR
+			componentFactory.removeComponent<animatorComponentType>(selectedEntity);
+			break;
+		}
+		case png::componentIDType::kText: {
+			componentFactory.removeComponent<textComponentType>(selectedEntity);
+			break;
+		}
+		default: {
+			throw "Unknown Case of Component Selected";
+		}
+
+		}
+		/*if (ssAnimationSpeed && HUDSystem::selectedEntity != NO_ENTITY) {
+			spriteSheetComponentType spriteSheetData;
+			spriteSheetData.rows = ssRowsVar;
+			spriteSheetData.columns = ssColumnsVar;
+			spriteSheetData.animationSpeed = animationSpeedVar;
+			componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		}*/
+
+	}
 	void HUDSystem::addComponentFn(componentIDType id){
 		if (selectedEntity == NO_ENTITY) {
 			return;
@@ -2602,6 +2682,10 @@ gui::end();
 			componentFactory.setComponent<textComponentType>(selectedEntity, comp);
 			break;
 		}
+		default: {
+			throw "Unknown Case of Component Selected";
+		}
+
 		}
 		/*if (ssAnimationSpeed && HUDSystem::selectedEntity != NO_ENTITY) {
 			spriteSheetComponentType spriteSheetData;

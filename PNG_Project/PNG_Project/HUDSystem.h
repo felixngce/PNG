@@ -97,6 +97,8 @@ namespace png
 		void animationControllerFn();
 		void spritesheetFn();
 
+
+		void delComponentFn(componentIDType id);
 		void addComponentFn(componentIDType id);
 	private:
 		
