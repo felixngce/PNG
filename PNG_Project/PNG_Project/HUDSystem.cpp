@@ -1115,8 +1115,8 @@ gui::end();
 
 		//Animation Controller
 		
-
 		animationControllerFn();
+		
 		//std::string objectName = "GameObject";
 		// Load all texture assets for material
 
@@ -1986,9 +1986,11 @@ gui::end();
 				objectNames.clear();
 			}
 		}
+		if (componentFactory.hasComponent<animatorComponentType>(selectedEntity)) {
 
-		animationFn();
-
+			animationFn();
+		}
+		gui::end();
 
 		gui::begin("Debugging Window");
 		ImGui::BeginChild("scrolling");
@@ -2438,7 +2440,6 @@ gui::end();
 		}
 
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
-		gui::end();
 	}
 
 	void HUDSystem::spritesheetFn() {
@@ -2563,6 +2564,9 @@ gui::end();
 			break;
 			}
 		case png::componentIDType::kColor: {
+			if (componentFactory.hasComponent<colorComponentType>(selectedEntity)) {
+				return;
+			}
 			colorComponentType comp;
 			comp.a = 255;
 			comp.r = 255;
@@ -2572,6 +2576,9 @@ gui::end();
 			break;
 		}
 		case png::componentIDType::kPosition: {
+			if (componentFactory.hasComponent<positionComponentType>(selectedEntity)) {
+				return;
+			}
 			positionComponentType comp;
 			comp.pos = { 10, 10 };
 			comp.layer = 1;
@@ -2579,6 +2586,9 @@ gui::end();
 			break;
 		}
 		case png::componentIDType::kXForm: {
+			if (componentFactory.hasComponent<xformComponentType>(selectedEntity)) {
+				return;
+			}
 			xformComponentType comp;
 			comp.rotation = 255;
 			comp.scale = { 10, 10 };
@@ -2586,24 +2596,36 @@ gui::end();
 			break;
 		}
 		case png::componentIDType::kVelocity: {
+			if (componentFactory.hasComponent<velocityComponentType>(selectedEntity)) {
+				return;
+			}
 			velocityComponentType comp;
 			comp.velocity = { 10, 10 };
 			componentFactory.setComponent<velocityComponentType>(selectedEntity, comp);
 			break;
 		}
 		case png::componentIDType::kXFormMatrix: {
+			if (componentFactory.hasComponent<xformMatrixComponentType>(selectedEntity)) {
+				return;
+			}
 			xformMatrixComponentType comp;
 			comp.xformMatrix = { 0, 0 , 0, 0, 0, 0 , 0, 0, 0, 0 , 0, 0, 0, 0 , 0, 0 };
 			componentFactory.setComponent<xformMatrixComponentType>(selectedEntity, comp);
 			break;
 		}
 		case png::componentIDType::kTexture: {
+			if (componentFactory.hasComponent<textureComponentType>(selectedEntity)) {
+				return;
+			}
 			textureComponentType comp;
 			comp.textureName = "";
 			componentFactory.setComponent<textureComponentType>(selectedEntity, comp);
 			break;
 		}
 		case png::componentIDType::kSpriteSheet: {
+			if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
+				return;
+			}
 			spriteSheetComponentType comp;
 			comp.animationSpeed = 0;
 			comp.columns = 1;
@@ -2612,6 +2634,9 @@ gui::end();
 			break;
 		}
 		case png::componentIDType::kBoxCollider2D: {
+			if (componentFactory.hasComponent<boxCollider2DComponentType>(selectedEntity)) {
+				return;
+			}
 			boxCollider2DComponentType comp;
 			comp.height = 10;
 			comp.isGrid = true;
@@ -2620,13 +2645,19 @@ gui::end();
 			break;
 		}
 		case png::componentIDType::kScript: {
-			scriptComponentType comp;
+			
+			if (componentFactory.hasComponent<scriptComponentType>(selectedEntity)) {
+				return;
+			}scriptComponentType comp;
 			comp.referencedEntity = {};
 			comp.scriptName = true;
 			componentFactory.setComponent<scriptComponentType>(selectedEntity, comp);
 			break;
 		}
 		case png::componentIDType::kName: {
+			if (componentFactory.hasComponent<nameComponentType>(selectedEntity)) {
+				return;
+			}
 			nameComponentType comp;
 			std::string s = "New Object " + std::to_string(selectedEntity);
 			comp.name = s;
@@ -2634,9 +2665,12 @@ gui::end();
 			break;
 		}
 		case png::componentIDType::kAnimator: { 
+			if (componentFactory.hasComponent<animatorComponentType>(selectedEntity)) {
+				return;
+			}
 			///TO CHECK W FELIX WHAT COMPONENTS ARE REQUIRED FOR A ANIMATOR
 			animatorComponentType comp;;
-			comp.controller = {};
+			comp.controller = "testController";
 			componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);
 			break;
 		}
