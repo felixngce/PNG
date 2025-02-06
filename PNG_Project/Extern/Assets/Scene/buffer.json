@@ -255,6 +255,92 @@
             "Name Component": {
                 "Entity Name": "Transition"
             }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000110111101110",
+                "id": 6
+            },
+            "Color Component": {
+                "r": 0.28227245807647705,
+                "g": 0.13550227880477905,
+                "b": 0.4926984906196594,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -217.22216796875,
+                "y": -252.25904846191406,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 0.0
+            },
+            "Name Component": {
+                "Entity Name": ""
+            },
+            "Text Component": {
+                "Text": "asd"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000110111101110",
+                "id": 7
+            },
+            "Color Component": {
+                "r": 0.8248175978660583,
+                "g": 0.4548115134239197,
+                "b": 0.0038142800331115723,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -70.839111328125,
+                "y": 128.2967529296875,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 0.0
+            },
+            "Name Component": {
+                "Entity Name": ""
+            },
+            "Text Component": {
+                "Text": "gabriel"
+            }
         }
     ]
 }
