@@ -45,10 +45,10 @@ namespace png {
 				xformMatrixComponentType xformMatrixData{};
 
 				Matrix4x4::Mtx44Identity(xformMatrixData.xformMatrix);
-
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
+				setSignature(componentIDType::kTexture);
 				textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
 				//if (componentFactory.getSignature(i) & static_cast<std::bitset<32>>(componentFactory.getComponentID<textureComponentType>())) {
 
