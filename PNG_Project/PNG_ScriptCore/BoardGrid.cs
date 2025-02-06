@@ -52,6 +52,7 @@ namespace png
         {
             return activeTileEntity;
         }
+
         public void setActiveTile(entityType activeTileEntity)
         {
             this.activeTileEntity = activeTileEntity;

@@ -13,6 +13,7 @@ namespace png
         protected vector2DType inventoryPos;
         protected boardGrid[] grids;
         protected bool isPressing = false; // Handle checking is mouse is held
+        protected bool isDraggable = true;
 
         protected virtual void onCreate()
         {
@@ -22,6 +23,9 @@ namespace png
 
         protected virtual void onUpdate(double dt)
         {
+            if (!isDraggable) return;
+            if (Libra01.Instance.restarting) return; // To change
+
             internalCall.getSceneMousePosition(out vector2DType mousePos);
             internalCall.getTextureSize(entityID, out vector2DType texSize);
             getGrids();

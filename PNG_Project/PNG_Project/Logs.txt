@@ -359,3 +359,9 @@ Tue Feb  4 11:51:24 2025
 Attempt to getData to asset
 Tue Feb  4 15:56:38 2025
 Attempt to getData to asset
+string too long
+string too long
+Thu Feb  6 22:08:50 2025
+accessing invalid component
+Fri Feb  7 02:27:17 2025
+accessing invalid component
