@@ -579,13 +579,13 @@ namespace png
 					std::string fileNameScene = droppedFile.substr(droppedFile.find_last_of("\\") + 1);
 					fileNameScene = fileNameScene.substr(0, fileNameScene.find_last_of("."));
 					std::cout << "Loading Scene: " << fileNameScene << std::endl;
-					/*entitiesArr.clear();
+					entitiesArr.clear();
 					objectNames.clear();
 					componentFactory.deserializeAllEntity(droppedFile);
-					std::cout << "Scene Loaded: " << droppedFile << std::endl; */
-					sceneManager.changeScene(fileNameScene);
+					std::cout << "Scene Loaded: " << droppedFile << std::endl; 
+					/*sceneManager.changeScene(fileNameScene);
 					std::cout << "Scene Loaded: " << fileNameScene << std::endl;
-
+					*/
 					
 				}
 				
