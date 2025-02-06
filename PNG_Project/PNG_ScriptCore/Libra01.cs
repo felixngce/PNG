@@ -4,21 +4,27 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static System.TimeZoneInfo;
 
 namespace png
 {
+    /// <summary>
+    ///     Attached to restart button obj
+    /// </summary>
     public class Libra01 : entityType
     {
         protected positionComponentType restartBtnPos;
+
+        private float delayTime = 1f;
+        private double elapsedTime = 0f;
+        private bool isDelayTransition = false;
 
         entityType[] transEntity = null;
         bool restarting = false;
         bool entering = true;
         bool onUI = false;
 
-        int[] leftTileMap = {};
-        int[] rightTileMap = {};
+        int[] leftTileMap = { };
+        int[] rightTileMap = { };
 
         void onCreate()
         {
@@ -35,6 +41,16 @@ namespace png
 
         void onUpdate(double dt)
         {
+            if (isDelayTransition)
+            {
+                elapsedTime += dt;
+                if (elapsedTime >= delayTime)
+                {
+                    isDelayTransition = false;
+                    sceneType.endSceneTransition("Game_Libra-8", endTransitionFunction, transEntity, dt, 2.0);
+                }
+            }
+
             //Activate transition if restarting
             #region restart Transition
             if (restarting)
@@ -82,7 +98,7 @@ namespace png
                 #region onExit transition
                 if (gameController.Instance.endAnimation())
                 {
-                    sceneType.endSceneTransition("Game_Libra-8", endTransitionFunction, transEntity, dt, 2.0);
+                    isDelayTransition = true;
                 }
                 #endregion
             }

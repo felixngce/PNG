@@ -90,7 +90,7 @@ namespace png
             else
             {
                 toggleHighlightQuitButton(false);
-                //onUI = false;
+                onUIQuit = false;
             }
             #endregion
         }

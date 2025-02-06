@@ -51,7 +51,7 @@
             "Position Component": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 1
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -88,7 +88,7 @@
             "Position Component": {
                 "x": 0.0,
                 "y": -150.0,
-                "z": 1
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -133,7 +133,7 @@
             "Position Component": {
                 "x": 0.0,
                 "y": 100.0,
-                "z": 1
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -174,7 +174,7 @@
             "Position Component": {
                 "x": 0.0,
                 "y": 276.0,
-                "z": 1
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
@@ -236,6 +236,47 @@
                 "isGrid": false,
                 "Width": 2004.0,
                 "Height": 1260.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000001111101110",
+                "id": 6
+            },
+            "Color Component": {
+                "r": 0.1413162350654602,
+                "g": 0.8974632620811462,
+                "b": 0.011303246021270752,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 1390.0,
+                "y": 0.0,
+                "z": 2
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Stars_BG"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 4704.0,
+                "Height": 1080.0
+            },
+            "Script Component": {
+                "Script Name": "png.StartBGLoop",
+                "Referenced Entities": []
             }
         }
     ]
