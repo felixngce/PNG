@@ -2161,7 +2161,9 @@ gui::end();
 
 	}
 	void HUDSystem::textureFn() {
-
+		if (!componentFactory.hasComponent<textureComponentType>(HUDSystem::selectedEntity)) {
+			return;
+		}
 		// Load all texture assets for material
 		texMap = assetsManager.getAllAssets<textureType>();
 		if (texKeys.size() == 0) {
@@ -2240,19 +2242,22 @@ gui::end();
 
 	}
 	void HUDSystem::gridFn() {
-		ImGui::Checkbox("is Grid?", &checkBox);
+		if (componentFactory.hasComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity)) {
 
-		if (checkBox && HUDSystem::selectedEntity != NO_ENTITY) {
-			boxCollider2DComponentType xBoxData;
-			xBoxData.isGrid = checkBox;
-			componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
+			ImGui::Checkbox("is Grid?", &checkBox);
+
+			if (checkBox && HUDSystem::selectedEntity != NO_ENTITY) {
+				boxCollider2DComponentType xBoxData;
+				xBoxData.isGrid = checkBox;
+				componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 
 
-		}
-		else if (!checkBox && HUDSystem::selectedEntity != NO_ENTITY) {
-			boxCollider2DComponentType xBoxData;
-			xBoxData.isGrid = checkBox;
-			componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
+			}
+			else if (!checkBox && HUDSystem::selectedEntity != NO_ENTITY) {
+				boxCollider2DComponentType xBoxData;
+				xBoxData.isGrid = checkBox;
+				componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
+			}
 		}
 	}
 	void HUDSystem::scriptFn() {
