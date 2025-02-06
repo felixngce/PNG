@@ -2227,6 +2227,9 @@ namespace png
 			break;
 			}
 		case png::componentIDType::kColor: {
+			if (componentFactory.hasComponent<colorComponentType>(selectedEntity)) {
+				return;
+			}
 			colorComponentType comp;
 			comp.a = 255;
 			comp.r = 255;
@@ -2236,6 +2239,9 @@ namespace png
 			break;
 		}
 		case png::componentIDType::kPosition: {
+			if (componentFactory.hasComponent<positionComponentType>(selectedEntity)) {
+				return;
+			}
 			positionComponentType comp;
 			comp.pos = { 10, 10 };
 			comp.layer = 1;
@@ -2243,6 +2249,9 @@ namespace png
 			break;
 		}
 		case png::componentIDType::kXForm: {
+			if (componentFactory.hasComponent<xformComponentType>(selectedEntity)) {
+				return;
+			}
 			xformComponentType comp;
 			comp.rotation = 255;
 			comp.scale = { 10, 10 };
@@ -2250,24 +2259,36 @@ namespace png
 			break;
 		}
 		case png::componentIDType::kVelocity: {
+			if (componentFactory.hasComponent<velocityComponentType>(selectedEntity)) {
+				return;
+			}
 			velocityComponentType comp;
 			comp.velocity = { 10, 10 };
 			componentFactory.setComponent<velocityComponentType>(selectedEntity, comp);
 			break;
 		}
 		case png::componentIDType::kXFormMatrix: {
+			if (componentFactory.hasComponent<xformMatrixComponentType>(selectedEntity)) {
+				return;
+			}
 			xformMatrixComponentType comp;
 			comp.xformMatrix = { 0, 0 , 0, 0, 0, 0 , 0, 0, 0, 0 , 0, 0, 0, 0 , 0, 0 };
 			componentFactory.setComponent<xformMatrixComponentType>(selectedEntity, comp);
 			break;
 		}
 		case png::componentIDType::kTexture: {
+			if (componentFactory.hasComponent<textureComponentType>(selectedEntity)) {
+				return;
+			}
 			textureComponentType comp;
-			comp.textureName = "";
+			comp.textureName = "Tile_Cracked_Star_Fill";
 			componentFactory.setComponent<textureComponentType>(selectedEntity, comp);
 			break;
 		}
 		case png::componentIDType::kSpriteSheet: {
+			if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
+				return;
+			}
 			spriteSheetComponentType comp;
 			comp.animationSpeed = 0;
 			comp.columns = 1;
@@ -2276,6 +2297,9 @@ namespace png
 			break;
 		}
 		case png::componentIDType::kBoxCollider2D: {
+			if (componentFactory.hasComponent<boxCollider2DComponentType>(selectedEntity)) {
+				return;
+			}
 			boxCollider2DComponentType comp;
 			comp.height = 10;
 			comp.isGrid = true;
@@ -2284,6 +2308,9 @@ namespace png
 			break;
 		}
 		case png::componentIDType::kScript: {
+			if (componentFactory.hasComponent<scriptComponentType>(selectedEntity)) {
+				return;
+			}
 			scriptComponentType comp;
 			comp.referencedEntity = {};
 			comp.scriptName = true;
@@ -2291,6 +2318,9 @@ namespace png
 			break;
 		}
 		case png::componentIDType::kName: {
+			if (componentFactory.hasComponent<nameComponentType>(selectedEntity)) {
+				return;
+			}
 			nameComponentType comp;
 			std::string s = "New Object " + std::to_string(selectedEntity);
 			comp.name = s;
@@ -2299,12 +2329,18 @@ namespace png
 		}
 		case png::componentIDType::kAnimator: { 
 			///TO CHECK W FELIX WHAT COMPONENTS ARE REQUIRED FOR A ANIMATOR
+			if (componentFactory.hasComponent<animatorComponentType>(selectedEntity)) {
+				return;
+			}
 			animatorComponentType comp;;
 			comp.controller = {};
 			componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);
 			break;
 		}
 		case png::componentIDType::kText: {
+			if (componentFactory.hasComponent<textComponentType>(selectedEntity)) {
+				return;
+			}
 			textComponentType comp;
 			comp.text = "";
 			comp.ttf = ""; // insert default tff here
