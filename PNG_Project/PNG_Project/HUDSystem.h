@@ -103,12 +103,15 @@ namespace png
 
 		void delComponentFn(componentIDType id);
 		void addComponentFn(componentIDType id);
+		void openAnimationClipEditor();
 	private:
 		
 		//Map of Functions
 
 		static std::unordered_map < std::string, png::textureType, std::hash<std::string>, std::equal_to < std::string>, std::allocator<std::pair<std::string const, textureType>>> texMap;
 		//ALL STATIC DATA
+		static float timelineStart ;
+		static float timelineEnd;
 		static size_t initialAudioCount;
 		static size_t initialTextureCount;
 		static std::string curRefEntity;

@@ -75,6 +75,8 @@ namespace png
 	float HUDSystem::zComp;
 	float HUDSystem::color[4];
 
+	float HUDSystem::timelineStart = 0.0f;
+	float HUDSystem::timelineEnd = 10.0f;
 
 	size_t HUDSystem::ssRowsVar;
 	size_t HUDSystem::ssColumnsVar;
@@ -267,7 +269,7 @@ namespace png
 		}
 	}
 
-	void openAnimationClipEditor() {
+	void HUDSystem::openAnimationClipEditor() {
 		// This is a simple setup, you can extend it to include an actual animation clip editor UI
 		ImGui::SetNextWindowSize(ImVec2(800, 400)); // Set the size of the animation clip editor window
 		ImGui::Begin("Animation Clip Editor");
@@ -276,15 +278,19 @@ namespace png
 		//ImGui::Text("Editing animation for state: %s", selectedState.name.c_str());
 
 		// Add a timeline for keyframes (dummy example)
-		float timelineStart = 0.0f;
-		float timelineEnd = 10.0f;
+		
 		ImGui::SliderFloat("Timeline", &timelineStart, 0.0f, 10.0f);
 
 		// Display keyframes in the timeline (for now it's just a static list, replace with actual keyframes)
 		ImGui::Text("Keyframes:");
+		static std::vector<float> timelineStartVec{};
+		static std::vector<float> timelineEndVec{};
 		ImGui::Indent();
-		for (int i = 0; i < 5; ++i) {
+		/*for (int i = 0; i < 5; ++i) {
 			ImGui::Text("Keyframe %d: %.2f", i, timelineStart + i);
+		}*/
+		for (int i = 0; i < timelineStartVec.size(); i++) {
+			ImGui::Text("Keyframe %.2f: %.2f", timelineStartVec[i], timelineStartVec[i] + 1);
 		}
 		ImGui::Unindent();
 
@@ -292,11 +298,18 @@ namespace png
 		if (ImGui::Button("Add Keyframe")) {
 			// Add a keyframe at the current timeline position
 			std::cout << "Adding keyframe at time: " << timelineStart << std::endl;
+			timelineStartVec.push_back(timelineStart);
 		}
 
 		if (ImGui::Button("Remove Keyframe")) {
 			// Remove the keyframe (if any)
 			std::cout << "Removing keyframe at time: " << timelineStart << std::endl;
+			auto key = std::find(timelineStartVec.begin(), timelineStartVec.end(), timelineStart);
+			if(key!= timelineStartVec.end())
+			timelineStartVec.erase(key);
+			else {
+				std::cout << "Keyframe unfound" << std::endl;
+			}
 		}
 
 		// You can extend this window with more controls to manipulate the animation, such as easing, duration, etc.
@@ -429,7 +442,7 @@ namespace png
 		//static std::vector<std::string> objectNames;
 		static std::unordered_map<entityType, std::string> objectNames;
 		//static std::unordered_map<entityType, std::string> objectNameMap{};
-
+		
 		auto audioMap = assetsManager.getAllAssets<audioType>();
 		auto textMap = assetsManager.getAllAssets<textureType>();
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
@@ -537,6 +550,7 @@ namespace png
 			InputHandler::faded = false;
 		}*/
 		/*------------------------------------------- end of scene manager code ------------------------------------*/
+#ifdef ENABLE_EDITOR
 
 		gui::load();
 
@@ -548,12 +562,13 @@ namespace png
 		GLint viewport[4];
 		glGetIntegerv(GL_VIEWPORT, viewport);
 		availableSize = ImVec2(viewport[2] / 2.f, viewport[3] / 2.f);
-#ifdef ENABLE_EDITOR
+
 		InputHandler::isMouseInScreen(screenPos, availableSize); // Update scene mouse position
 #else
 		InputHandler::isMouseInScreen(window); // Update scene mouse position
 #endif
 		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
+#ifdef ENABLE_EDITOR
 
 		// Render the texture at the framebuffer's size
 		ImGui::Image(texID, availableSize);
@@ -563,6 +578,9 @@ namespace png
 
 		// Check if mouse is in the screen, print the x and y coordinates
 
+#else
+
+#endif
 		//
 		if (InputHandler::isEntityDragging) {
 			InputHandler::getScenePosition(InputHandler::mouseDragPressPosx, InputHandler::mouseDragPressPosy);
@@ -576,6 +594,8 @@ namespace png
 		//double mousePosy;
 		//InputHandler::getMousePosition(mousePosx, mousePosy);
 		//std::cout << "mousePosx = " << mousePosx << ", mousePosy = " << mousePosy;
+#ifdef ENABLE_EDITOR
+
 		if (ImGui::BeginDragDropTarget()) {
 			if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ASSET_TO_DOCKSPACE")) {
 				std::string droppedFile = (const char*)payload->Data;  // Get file path
@@ -921,7 +941,6 @@ namespace png
 		ImGui::InputFloat("Alpha", &globalAlpha, 0.0f, 255.0f, "% 0.3f");
 
 		gui::end();
-		*/
 
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
@@ -999,20 +1018,20 @@ namespace png
 						//relativePathString.substr(relativePathString.find_last_of("\\") + 1);
 						objectNames.clear();
 
-							//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
-							//std::this_thread::sleep_for(std::chrono::duration<double>(1));
-							//InputHandler::fade = true;
+						//double sleepTime = (fpsControl.getElapsedTime() - fpsControl.getCurrentTime()) / 2;
+						//std::this_thread::sleep_for(std::chrono::duration<double>(1));
+						//InputHandler::fade = true;
 
 
-							/*for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
-								if (componentFactory.getEntityCount() == 0) {
-									break;
-								}
-								if (componentFactory.entityIsActive(i)) {
-									componentFactory.removeEntity(i);
-								}
+						/*for (std::size_t i{}; i < componentFactory.getMaxEntity(); i++) {
+							if (componentFactory.getEntityCount() == 0) {
+								break;
 							}
-							componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));*/
+							if (componentFactory.entityIsActive(i)) {
+								componentFactory.removeEntity(i);
+							}
+						}
+						componentFactory.deserializeAllEntity("../Extern/Assets/Scene/" + relativePathString.substr(relativePathString.find_last_of("\\") + 1));*/
 
 
 							std::string fileName = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
@@ -1069,9 +1088,6 @@ namespace png
 					ImGui::OpenPopup("Confirm Deletion");
 					popupOpened = true;
 				}
-
-
-
 			}
 			// Confirm Deletion Popup
 			if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
@@ -1114,12 +1130,11 @@ namespace png
 
 
 		//Animation Controller
-		
-
 		animationControllerFn();
+
 		//std::string objectName = "GameObject";
 		// Load all texture assets for material
-
+#endif
 		for (std::unordered_map<std::string, audioType>::iterator i = audioMap.begin(); i != audioMap.end() && (audioSFXCount + audioBGMCount) < assetsManager.getAssetCount<audioType>(); ++i) {
 			audioKeys.emplace_back(i->first);
 			if ((i->second.type == audioType::SFX)) {
@@ -1132,6 +1147,7 @@ namespace png
 			}
 		}
 
+#ifdef ENABLE_EDITOR
 
 		//Select fixed
 		if (ImGui::BeginCombo("BGM", ((audioBGMItemIndex >= 0) && (assetsManager.getAssetCount<audioType>() > 0) && selectedBGMAudio < (audioBGMCount) ? (audioBGMKeys[selectedBGMAudio]).c_str() : "Select BGM Audio"))) {
@@ -1151,11 +1167,13 @@ namespace png
 			ImGui::EndCombo();
 
 		}/////////////////////////////
+#endif
 		//Select fixed
 		if (selectedBGMAudio != NO_ENTITY && selectedBGMAudio != audioBGMItemIndex) {
 			audioBGMItemIndex = selectedBGMAudio;  // Update the selected item	
 			audioSystemType::changeBGM(audioBGMKeys[selectedBGMAudio]);
 		}
+#ifdef ENABLE_EDITOR
 		if (ImGui::SliderFloat("BGM Master Volume", &masterBGMVol, 0.0, 1.0, "%.2f")) {
 			if (selectedBGMAudio != NO_ENTITY) {
 				//auto& audioAsset = assetsManager.getAsset<audioType>(audioBGMKeys[selectedBGMAudio]);
@@ -1213,6 +1231,7 @@ namespace png
 			ImGui::EndCombo();
 
 		}/////////////////////////////
+#endif
 		if (selectedSFXAudio != NO_ENTITY) {
 			if (selectedSFXAudio != audioSFXItemIndex) {
 				//audioBGMItemIndex = selectedBGMAudio;  // Update the selected item	
@@ -1265,7 +1284,7 @@ namespace png
 		//	}
 		//}
 		//
-
+#ifdef ENABLE_EDITOR
 		if (ImGui::SliderFloat("Audio Volume", &sfxVol, 0.0, 1.0, "%.2f")) {
 			if (selectedSFXAudio != NO_ENTITY) {
 				auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
@@ -1278,7 +1297,7 @@ namespace png
 				//componentFactory.setComponent<xformComponentType>(HUDSystem::selectedEntity, xformData);
 			}
 		}
-
+#endif
 		if (selectedSFXAudio != NO_ENTITY) {
 			auto audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
 			sfxVol = audioAsset.volume;
@@ -1287,7 +1306,9 @@ namespace png
 			auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedBGMAudio]);
 			bgmVol = audioAsset.volume;
 		}*/
+#ifdef ENABLE_EDITOR
 		gui::end();
+#endif
 		//gui::begin("Prefabs");
 
 		//static char prefabName[256] = "Prefab";
@@ -1355,7 +1376,7 @@ namespace png
 		//}
 
 		//gui::end();
-
+#ifdef ENABLE_EDITOR
 		gui::begin("Inspector");
 
 
@@ -1469,11 +1490,14 @@ namespace png
 				animationSpeedVar = spriteSheetData.animationSpeed;
 				spritesheetFn();
 			}
-			//@xiaoting incomplete
+			
 			if (componentFactory.hasComponent<nameComponentType>(HUDSystem::selectedEntity)) {
 				nameComponentType nameData = componentFactory.getComponentData<nameComponentType>(HUDSystem::selectedEntity);
-				//This part change to ur own variable, not a declaration of a string
-				std::string nameBox = nameData.name;
+				
+				//std::string nameBox = nameData.name;
+				//renameBuffer = nameData.name.c_str();
+				strncpy_s(renameBuffer, nameData.name.c_str(), sizeof(renameBuffer));
+				renameBuffer[sizeof(renameBuffer) - 1] = '\0';
 
 				ImGui::SeparatorText("Change Object Name");
 				// rename
@@ -2007,6 +2031,9 @@ namespace png
 		if (recalculate) {
 			recalculate = false;
 		}
+
+
+#endif
 		// update physics system
 		signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);
 		//signatureType renderSignature = systemManager.getSignature(systemIDType::renderingSysID);

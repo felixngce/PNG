@@ -69,38 +69,56 @@ namespace png {
 		std::string str;
 
 		time = currentContext.getFPSControl().measureTime([this]() {inputLogicSystem->update(); });
+#ifdef ENABLE_EDITOR
+
 		str = "Input Logic System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
+#endif
 		for (int step{}; step < currentContext.getFPSControl().noOfSteps; ++step) {
 			time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? currentContext.getFPSControl().measureTime([this]() {logicSystem.update(); }) : 0;
 		}
-		
+#ifdef ENABLE_EDITOR
+
 		str = "Logic System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
+#endif
+
 		time = currentContext.getFPSControl().measureTime([this]() {transformationSystem.update(); });
+#ifdef ENABLE_EDITOR
 		str = "Transformation System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
+#else
 
+#endif
 		for (int step{}; step < currentContext.getFPSControl().noOfSteps; ++step) {
 			time = currentContext.getFPSControl().measureTime([this]() {animationSystem.update(); });
 		}
+#ifdef ENABLE_EDITOR
+
 		str = "Animation System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
-
+#endif
 		time = currentContext.getFPSControl().measureTime([this]() {renderingSystem->update(); });
+#ifdef ENABLE_EDITOR
+
 		str = "Rendering System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
 
+#endif
 		time = currentContext.getFPSControl().measureTime([this]() {audioSystem.update(); });
 		//time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? measureTime([this]() {audioSystem.update(); }) : 0;
 		//if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 
 		//}
+#ifdef ENABLE_EDITOR
+
 		str = "Audio System time/frame: " + std::to_string(time);
 		pngDebug::output(str, 255, 255, 255);
+#else
 
+#endif
 		//physicsSystem.update();
 		//animationSystem.update();
 		//double inputLogicTime = measureTime([this]() {inputLogicSystem->update(); });

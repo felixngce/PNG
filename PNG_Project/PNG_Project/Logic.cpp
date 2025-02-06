@@ -57,6 +57,7 @@ namespace png {
 		if (currentContextType::getInstance().getEditorContext().reloadScript) {
 			for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
 				if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+
 					const scriptComponentType& script = componentFactory.getComponentData<scriptComponentType>(i);
 					scriptEngineType::getInstance().createInstance(i, script.scriptName);
 				}
@@ -69,10 +70,13 @@ namespace png {
 			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				scriptEngineType::getInstance().instanceOnUpdate(i, dt);
 			}
+
 			if (currentContextType::getInstance().getEditorContext().reloadScript) {
 				break;
 			}
+
 		}
+
 	}
 
 	void logicSystemType::terminate() {
