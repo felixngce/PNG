@@ -16,16 +16,25 @@ namespace png
         bool restarting = false;
         bool entering = true;
 
+        int[] leftTileMap = {};
+        int[] rightTileMap = {};
+
         void onCreate()
         {
             restartBtnPos = getComponent<positionComponentType>();
+            //Get the transition entity (black texture)
             getReferencedEntities(ref transEntity);
 
+            //Play BGM
             audioType.playBGM("StageABGM");
+
+            //Initialize the level data
+
         }
 
         void onUpdate(double dt)
         {
+            //Activate onEnter Transition
             #region onEnter Transition
             if (entering)
             {
@@ -33,9 +42,10 @@ namespace png
             }
             #endregion
             else {
+                //Check for clicking of restart button
                 inputType.getCurMousePos(out vector2DType mousePos);
                 getTextureSize(out vector2DType textureSize);
-                if (Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
+                if (!gameController.Instance.getIsWin() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
                 {
                     toggleHighlight(true);
 
@@ -50,12 +60,23 @@ namespace png
                     toggleHighlight(false);
                 }
 
+                //Activate transition if restarting
+                #region restart Transition
                 if (restarting)
                 {
                     sceneType.endSceneTransition(sceneType.getCurrentScene(), endTransitionFunction, transEntity, dt, 1.0);
                 }
+                #endregion
+
+                //Activate transition if exiting
+                #region onExit transition
+                if (gameController.Instance.endAnimation())
+                {
+                    sceneType.endSceneTransition("Game_Libra_1-1", endTransitionFunction, transEntity, dt, 1.0);
+                }
+                #endregion
             }
-            
+
         }
 
         public void toggleHighlight(bool isHighlight)

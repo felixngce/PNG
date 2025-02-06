@@ -21,10 +21,7 @@ namespace png
 
         void onCreate()
         {
-            if (Instance == null)
-            {
-                Instance = this;
-            }
+            Instance = this;
 
             winOverlayPos = getComponent<positionComponentType>();
             if (winOverlayPos == null)
@@ -61,6 +58,7 @@ namespace png
                     // Stop sliding
                     winOverlayVector.x = centerX;
                     isSliding = false; // Stop further updates
+                    
                 }
 
                 winOverlayPos.pos = winOverlayVector;
@@ -79,6 +77,11 @@ namespace png
         public bool getIsWin()
         {
             return isWin;
+        }
+
+        public bool endAnimation()
+        {
+            return isWin && !isSliding;
         }
 
         public void setDragTile(ulong entityID)
