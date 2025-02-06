@@ -118,8 +118,11 @@ namespace png
 	entityType HUDSystem::curNewRefEntityID{ NO_ENTITY };
 
 	static bool deletionTrigger = false;
+	static bool deletionTriggerTextureInUse = false;
 	static std::string itemToDelete;
 	static bool popupOpened = false; // Track whether the popup was already opened
+	static bool popupOpenedTextureInUse = false; // Track whether the popup was already opened
+	static std::vector<int> entitiesToUpdate;
 	// Global variable to track popup state
 	bool showUnhandledAssetPopup = false;
 	std::string unhandledAssetName;
@@ -1046,11 +1049,37 @@ gui::end();
 				}
 				// Add a right-click context menu for files
 				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
-
+					std::string currentfile = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+					itemToDelete = currentfile.substr(0, currentfile.find_last_of("."));
 
 					// Set up the delete action
 					if (ImGui::MenuItem("Delete File")) {
-						deletionTrigger = true;              // Trigger the confirmation
+						
+						
+
+						// Loop through all active entities
+						for (std::size_t i = 0; i < componentFactory.getMaxEntity(); ++i) {
+							if (!componentFactory.entityIsActive(i)) {
+								continue;  // Ignore inactive entities
+							}
+
+							// Check if the entity has a texture component
+							if (componentFactory.hasComponent<textureComponentType>(i)) {
+								const textureComponentType& texComp = componentFactory.getComponentData<textureComponentType>(i);
+								std::cout << "name: " << texComp.textureName << '\n';
+								std::cout << "name item to delete: " << itemToDelete << '\n';
+								// If this entity is using the texture we are deleting
+								if (texComp.textureName == itemToDelete) {
+									entitiesToUpdate.push_back(i);
+									deletionTriggerTextureInUse = true;
+
+								}	
+							}
+
+						}
+						if (entitiesToUpdate.empty()) {
+							deletionTrigger = true;              // Trigger the confirmation
+						}
 						itemToDelete = path.string();         // Save the file path
 						ImGui::CloseCurrentPopup();           // Close the context menu
 					}
@@ -1062,46 +1091,106 @@ gui::end();
 					ImGui::OpenPopup("Confirm Deletion");
 					popupOpened = true;
 				}
+				// Open the confirmation popup if triggered
+				if (deletionTriggerTextureInUse && !popupOpenedTextureInUse) {
+					ImGui::OpenPopup("Confirm In Usage Texture Deletion");
+					popupOpenedTextureInUse = true;
+				}
 
 
 
 			}
-			// Confirm Deletion Popup
-			if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-				// Render the message only once per popup session
-				std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
-				ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
+			if (deletionTrigger) {
+				// Confirm Deletion Popup
+				if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+					// Render the message only once per popup session
+					std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
+					ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
 
-				// "Yes" button deletes the file
-				if (ImGui::Button("Yes")) {
-					try {
-						std::filesystem::remove(itemToDelete);
-						std::cout << "Deleted file: " << fileName << std::endl;
+					// "Yes" button deletes the file
+					if (ImGui::Button("Yes")) {
+						try {
+							std::filesystem::remove(itemToDelete);
+							std::cout << "Deleted file: " << fileName << std::endl;
+						}
+						catch (const std::filesystem::filesystem_error& e) {
+							std::cerr << "Error deleting file: " << e.what() << std::endl;
+						}
+						// Reset state after deletion
+						deletionTrigger = false;
+						popupOpened = false;
+
+						ImGui::CloseCurrentPopup();
 					}
-					catch (const std::filesystem::filesystem_error& e) {
-						std::cerr << "Error deleting file: " << e.what() << std::endl;
+
+					ImGui::SameLine();
+
+					// "No" button cancels the operation
+					if (ImGui::Button("No")) {
+						// Reset state after cancellation
+						deletionTrigger = false;
+						popupOpened = false;
+
+						ImGui::CloseCurrentPopup();
 					}
-					// Reset state after deletion
-					deletionTrigger = false;
-					popupOpened = false;
-
-					ImGui::CloseCurrentPopup();
+				 ImGui::EndPopup();
 				}
+				/*End Assets Explorer Here*/
+			}
+			else if (deletionTriggerTextureInUse) {
+				// Confirm Deletion Popup
+				if (ImGui::BeginPopupModal("Confirm In Usage Texture Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+					// Render the message only once per popup session
+					std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
+					ImGui::Text("This texture is currently in use. Are you sure you want to delete: %s?", fileName.c_str());
+					std::cout << "entities to update: " << entitiesToUpdate.size() << '\n';
+					// "Yes" button deletes the file
+					if (ImGui::Button("Yes")) {
+						try {
+							// Loop through entities that are using the texture and delete/remove them
+							for (int entityId : entitiesToUpdate) {
+								// Check if the entity has the texture component
+								if (componentFactory.hasComponent<textureComponentType>(entityId)) {
+									// Remove the texture component
+									componentFactory.removeComponent<textureComponentType>(entityId);
+									std::cout << "Removed texture component from entity " << entityId << std::endl;
+									std::cout << "d\n";
+									entitiesArr.erase(
+										std::remove(entitiesArr.begin(), entitiesArr.end(), entityId),
+										entitiesArr.end());
+								}
+								
+							}
+							objectNames.clear();
+							std::filesystem::remove(itemToDelete);
+							std::cout << "Deleted file: " << fileName << std::endl;
+							entitiesToUpdate.clear();
+						}
+						catch (const std::filesystem::filesystem_error& e) {
+							std::cerr << "Error deleting file: " << e.what() << std::endl;
+						}
+						// Reset state after deletion
+						deletionTriggerTextureInUse = false;
+						popupOpenedTextureInUse = false;
 
-				ImGui::SameLine();
+						ImGui::CloseCurrentPopup();
+					}
 
-				// "No" button cancels the operation
-				if (ImGui::Button("No")) {
-					// Reset state after cancellation
-					deletionTrigger = false;
-					popupOpened = false;
+					ImGui::SameLine();
 
-					ImGui::CloseCurrentPopup();
+					// "No" button cancels the operation
+					if (ImGui::Button("No")) {
+						// Reset state after cancellation
+						deletionTriggerTextureInUse = false;
+						popupOpenedTextureInUse = false;
+
+						ImGui::CloseCurrentPopup();
+					}
+				  ImGui::EndPopup();
 				}
-				ImGui::EndPopup();
+				
 			}
 			ImGui::End();
-			/*End Assets Explorer Here*/
 		}
 		
 
