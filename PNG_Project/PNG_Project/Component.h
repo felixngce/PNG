@@ -58,10 +58,8 @@ namespace png {
 	};
 
 	struct textComponentType {
-		std::string text; //(Choose either 1)
-		//char* textType2;  //( or 2)
-		//Probably a font file or sth here
-		std::string fontFilePath;
+		std::string text;
+		std::string ttf;
 	};
 
 	

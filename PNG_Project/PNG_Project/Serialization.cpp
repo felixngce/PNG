@@ -431,7 +431,7 @@ namespace png {
 
 			
 			rapidjson::Value value2;
-			value2.SetString(rapidjson::StringRef(data.fontFilePath.c_str(), data.fontFilePath.size()));
+			value2.SetString(rapidjson::StringRef(data.ttf.c_str(), data.ttf.size()));
 			component.AddMember("Font Type", value2, allocator);
 			
 			entityObject.AddMember("Text Component", component, allocator);
@@ -454,7 +454,7 @@ namespace png {
 				std::cerr << "No member Font Type " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-			dataRef.fontFilePath = component["Font Type"].GetString();
+			dataRef.ttf = component["Font Type"].GetString();
 		}
 
 		template <typename T>

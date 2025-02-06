@@ -313,3 +313,7 @@ Thu Feb  6 10:48:56 2025
 accessing invalid component
 Thu Feb  6 10:52:36 2025
 accessing invalid component
+Thu Feb  6 17:58:33 2025
+Attempt to getData to asset
+Thu Feb  6 17:59:24 2025
+Attempt to getData to asset
