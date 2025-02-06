@@ -192,8 +192,9 @@ namespace png
 
 		static std::unordered_map<std::string, audioType> audioBGMMap{};
 		static std::unordered_map<std::string, textureType> textureMap{};
-		static std::vector<std::string> objectNames;
-		static std::unordered_map<entityType, std::string> objectNameMap{};
+		//static std::vector<std::string> objectNames;
+		static std::unordered_map<entityType, std::string> objectNames;
+		//static std::unordered_map<entityType, std::string> objectNameMap{};
 
 		auto audioMap = assetsManager.getAllAssets<audioType>();
 		auto textMap = assetsManager.getAllAssets<textureType>();
@@ -511,35 +512,7 @@ namespace png
 		ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(12.0f, 12.0f)); // Custom spacing
 															// default is 8.0f, 4.0f
 
-		//ImGui::SeparatorText("Change Object Name:");
-
-		// rename!!
-		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-		//	//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
-		//	// if selected Entity != NO_ENTITY. dnt rename
-		//	// size of object name > selected entity
-		//	if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
-		//		objectNames[selectedEntity] = renameBuffer;
-		//		std::string name = renameBuffer;
-		//		nameComponentType nameComponent;
-		//		nameComponent.name = name;
-
-		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
-		//	}
-		//}
-
-		// rename
-		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-		//	if (selectedEntity != NO_ENTITY && selectedEntity >= 0 && selectedEntity < objectNames.size()) {
-		//		objectNames[selectedEntity] = renameBuffer;
-
-		//		// Update the component system
-		//		nameComponentType nameComponent;
-		//		nameComponent.name = std::string(renameBuffer);
-		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
-
-		//	}
-		//}
+		
 		
 		ImGui::SeparatorText("Object Layer");
 
@@ -550,10 +523,13 @@ namespace png
 			if (componentFactory.entityIsActive(l)) {
 				if (componentFactory.hasComponent<nameComponentType>(l)) {
 					std::string h = componentFactory.getComponentData<nameComponentType>(l).name;
-					objectNames.push_back(h);
+					if (h.empty()) {
+						h = "Object" + std::to_string(l);
+					}
+					objectNames[l] = h;
 				}
 				else {
-					objectNames.push_back("Unknown" + std::to_string(l));
+					objectNames[l] = "Object" + std::to_string(l);
 				}
 			}
 		}
@@ -579,51 +555,66 @@ namespace png
 
 
 		// Display the list of entities
-		std::string objectsName = "GameObject"; // string name
-		if (objectNames.empty()) {
-			for (int i = 0; i < entitiesArr.size(); i++) {
-				objectNames.push_back(objectsName + std::to_string(entitiesArr[i]));
-				std::string name = objectNames[i];
+		//std::string objectsName = "GameObject"; // string name
+	
+		//if (objectNames.empty()) {
+		//	for (int i = 0; i < entitiesArr.size(); i++) {
+		//		//objectNames.push_back(objectsName + std::to_string(entitiesArr[i]));
+		//		std::string name = objectNames[i];
+		//		nameComponentType nameComponent;
+		//		nameComponent.name = name;
+		//		componentFactory.setComponent<nameComponentType>(i, nameComponent);
+		//	}
+		//}
+
+		for (int entityID : entitiesArr) {
+			if (objectNames.find(entityID) == objectNames.end()) {
+				objectNames[entityID] = "Object" + std::to_string(entityID);
+
+				// Update the component system
 				nameComponentType nameComponent;
-				nameComponent.name = name;
-				componentFactory.setComponent<nameComponentType>(i, nameComponent);
+				nameComponent.name = objectNames[entityID];
+				componentFactory.setComponent<nameComponentType>(entityID, nameComponent);
 			}
 		}
 		
 		for (int i = 0; i < entitiesArr.size(); i++) {
-			ImGui::PushID(i);
-			bool isSelected = (currItemIndex == entitiesArr[i]);
+			int entityID = entitiesArr[i];
+			ImGui::PushID(entityID);
+			bool isSelected = (currItemIndex == entityID);
+
+			std::string entityName = objectNames[entityID]; // fetch name using Entity ID
 			
 			// display entity name
-			if (ImGui::Selectable((objectNames[i]).c_str(), isSelected)) {
-				currItemIndex = static_cast<int>(entitiesArr[i]);  // Update the selected item
-				selectedEntity = entitiesArr[i];  // Save the selected item
+			if (ImGui::Selectable(entityName.c_str(), isSelected)) {
+				currItemIndex = entityID;  // Update the selected item
+				selectedEntity = entityID;  // Save the selected item
 			}
 
 			// Handle drag-and-drop reordering
 			if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
-				draggingIndex = i; // Start dragging this item
+				draggingIndex = entityID; // Start dragging this item
 
 				// Provide drag payload (index of the dragged object)
-				ImGui::SetDragDropPayload("ENTITY_REORDER", &i, sizeof(int));
+				ImGui::SetDragDropPayload("ENTITY_REORDER", &entityID, sizeof(int));
 
 				// Visual feedback during drag
-				ImGui::Text(("Dragging: " + objectNames[i]).c_str());
+				ImGui::Text(("Dragging: " + entityName).c_str());
 				ImGui::EndDragDropSource();
 			}
 
 			if (ImGui::BeginDragDropTarget()) {
 				if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ENTITY_REORDER")) {
-					int sourceIndex = *(const int*)payload->Data;
+					int sourceID = *(const int*)payload->Data;
 
 					// Swap the objects in the array
 					//std::swap(entitiesArr[sourceIndex], entitiesArr[i]);
-					std::swap(objectNames[sourceIndex], objectNames[i]);
+					std::swap(objectNames[sourceID], objectNames[entityID]);
 
 					// Update selection index if necessary
 
-					if (selectedEntity == entitiesArr[sourceIndex]) {
-						selectedEntity = entitiesArr[i]; // Update to the new position of the swapped entity
+					if (selectedEntity == sourceID) {
+						selectedEntity = entityID; // Update to the new position of the swapped entity
 					}
 					/*else if (selectedEntity == entitiesArr[i]) {
 						selectedEntity = entitiesArr[sourceIndex];
@@ -633,35 +624,6 @@ namespace png
 				}
 				ImGui::EndDragDropTarget();
 			}
-
-			// Rename functionality
-			//ImGui::SameLine();
-			//if (renamingIndex == i) {
-			//	// Input text for renaming
-			//	ImGui::InputText("##Rename", renameBuffer, IM_ARRAYSIZE(renameBuffer));
-			//	ImGui::SameLine();
-
-			//	// Button to confirm renaming
-			//	if (ImGui::Button("Rename")) {
-			//		objectNames[i] = std::string(renameBuffer); // Update the object's name
-			//		renamingIndex = -1;                        // Exit rename mode
-			//	}
-
-			//	ImGui::SameLine();
-
-			//	// Cancel button
-			//	if (ImGui::Button("Cancel")) {
-			//		renamingIndex = -1; // Exit rename mode
-			//	}
-			//}
-			//else {
-			//	// Button to start renaming
-			//	if (ImGui::Button("Edit")) {
-			//		renamingIndex = i; // Enter rename mode for this item
-			//		strncpy_s(renameBuffer, objectNames[i].c_str(), sizeof(renameBuffer)); // Copy current name into buffer
-			//		renameBuffer[sizeof(renameBuffer) - 1] = '\0'; // Ensure null termination
-			//	}
-			//}
 
 			ImGui::PopID();
 
@@ -1218,24 +1180,11 @@ gui::end();
 
 		ImGui::SeparatorText("Change Object Name");
 
-		// rename!!
-		//if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-		//	//objectNameManager.set(entityID, std::string(renameBuffer)); // Update name in custom manager 
-		//	// if selected Entity != NO_ENTITY. dnt rename
-		//	// size of object name > selected entity
-		//	if (selectedEntity != NO_ENTITY && objectNames.size() > selectedEntity) {
-		//		objectNames[selectedEntity] = renameBuffer;
-		//		std::string name = renameBuffer;
-		//		nameComponentType nameComponent;
-		//		nameComponent.name = name;
-
-		//		componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
-		//	}
-		//}
+		
 
 		// rename
 		if (ImGui::InputText("##Rename", renameBuffer, sizeof(renameBuffer))) {
-			if (selectedEntity != NO_ENTITY && selectedEntity >= 0 && selectedEntity < objectNames.size()) {
+			if (selectedEntity != NO_ENTITY && objectNames.find(selectedEntity) != objectNames.end()) {
 				objectNames[selectedEntity] = renameBuffer;
 
 				// Update the component system
