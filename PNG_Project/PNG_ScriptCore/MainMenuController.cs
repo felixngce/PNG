@@ -13,6 +13,7 @@ namespace png
 
         entityType[] transEntity = null;
         bool exiting = false;
+        bool onUI = false;
 
         private positionComponentType startBtn;
         private positionComponentType quitBtn;
@@ -41,34 +42,74 @@ namespace png
             getTextureSize(out vector2DType textureSize);
             if (Utility.isAonB(mousePos, startBtn.pos, textureSize.x, textureSize.y))
             {
+                if (!onUI)
+                {
+                    audioType.playSFX("UIHover");
+                    onUI = true;
+                }
+                toggleHighlightStartButton(true);
+
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
-                    audioType.playSFX("UIClick");
+                    audioType.playSFX("StartGame");
                     exiting = true;
                 }
             }
-            else if (Utility.isAonB(mousePos, quitBtn.pos, textureSize.x, textureSize.y))
+            else
             {
+                toggleHighlightStartButton(false);
+                onUI = false;
+            }
+
+            if (Utility.isAonB(mousePos, quitBtn.pos, textureSize.x, textureSize.y))
+            {
+                if (!onUI)
+                {
+                    audioType.playSFX("UIHover");
+                    onUI = true;
+                }
+                toggleHighlightQuitButton(true);
+
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
-                    audioType.playSFX("UIClick");
+                    audioType.playSFX("QuitGame");
                     // Exit Game
                 }
+            }
+            else
+            {
+                toggleHighlightQuitButton(false);
+                //onUI = false;
             }
             #endregion
 
             #region Start Game
             if (exiting)
             {
-                sceneType.endSceneTransition("Game_Libra_01", transitionFunction, transEntity, dt, 1.0);
+                sceneType.endSceneTransition("Game_Libra_01", transitionFunction, transEntity, dt, 2.5);
             }
             #endregion
+        }
 
+        void toggleHighlightStartButton(bool isHighlight)
+        {
+            textureComponentType tileTex = startBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Play_Button_Glow_Small" : "Play_Button_Default_Small";
+            tileTex.texture = newTex;
+        }
+
+        void toggleHighlightQuitButton(bool isHighlight)
+        {
+            textureComponentType tileTex = quitBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Quit_Button_Glow_Small" : "Quit_Button_Default_Small";
+            tileTex.texture = newTex;
         }
 
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
-            #region visual Transition
+            #region Visual Transition
             colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
             colorType color = colorClass.color;
             color.a = (float)(accumulatedTime / transitionTime);

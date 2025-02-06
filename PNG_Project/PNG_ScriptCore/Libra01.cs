@@ -15,6 +15,7 @@ namespace png
         entityType[] transEntity = null;
         bool restarting = false;
         bool entering = true;
+        bool onUI = false;
 
         int[] leftTileMap = {};
         int[] rightTileMap = {};
@@ -26,7 +27,7 @@ namespace png
             getReferencedEntities(ref transEntity);
 
             //Play BGM
-            audioType.playBGM("StageABGM");
+            audioType.playBGM("AirStageBGM");
 
             //Initialize the level data
 
@@ -47,6 +48,12 @@ namespace png
                 getTextureSize(out vector2DType textureSize);
                 if (!gameController.Instance.getIsWin() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
                 {
+                    if (!onUI)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUI = true;
+                    }
+
                     toggleHighlight(true);
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
@@ -58,6 +65,7 @@ namespace png
                 else
                 {
                     toggleHighlight(false);
+                    onUI = false;
                 }
 
                 //Activate transition if restarting
@@ -72,7 +80,7 @@ namespace png
                 #region onExit transition
                 if (gameController.Instance.endAnimation())
                 {
-                    sceneType.endSceneTransition("Game_Libra_1-1", endTransitionFunction, transEntity, dt, 1.0);
+                    sceneType.endSceneTransition("Game_Libra_1-1", endTransitionFunction, transEntity, dt, 2.0);
                 }
                 #endregion
             }
@@ -89,7 +97,7 @@ namespace png
 
         void endTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
-            #region visual Transition
+            #region Visual Transition
             colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
             colorType color = colorClass.color;
             color.a = (float)(accumulatedTime / transitionTime);
@@ -103,7 +111,7 @@ namespace png
 
         void enterTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
-            #region visual Transition
+            #region Visual Transition
             colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
             colorType color = colorClass.color;
             color.a = 1.0f - (float)(accumulatedTime / transitionTime);

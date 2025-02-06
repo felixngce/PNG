@@ -343,3 +343,5 @@ Fri Jan 31 12:27:34 2025
 Attempt to getData to asset
 string too long
 string too long
+Thu Feb  6 22:08:50 2025
+accessing invalid component
