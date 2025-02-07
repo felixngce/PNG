@@ -36,8 +36,9 @@ namespace png
 	//ALL STATIC DATA
 	#define IM_MIN(A, B)            (((A) < (B)) ? (A) : (B))
 
-	size_t HUDSystem::initialAudioCount;
-	size_t HUDSystem::initialTextureCount;
+	size_t HUDSystem::initialAudioCount = 0;
+	size_t HUDSystem::initialTextureCount = 0;
+	size_t HUDSystem::initialFontCount = 0;
 
 	float HUDSystem::sfxVol;
 	float HUDSystem::masterSFXVol;
@@ -57,6 +58,7 @@ namespace png
 	std::map<componentIDType, std::string> HUDSystem::components;
 	std::vector<std::string> HUDSystem::selectedComponents;
 	std::vector<std::string> HUDSystem::texKeys;
+	std::vector<std::string> HUDSystem::fontPaths;
 	std::vector<std::string> HUDSystem::audioKeys;
 	std::vector<std::string> HUDSystem::audioBGMKeys;
 	int HUDSystem::texCount;
@@ -74,6 +76,17 @@ namespace png
 	float HUDSystem::pos[2];
 	float HUDSystem::zComp;
 	float HUDSystem::color[4];
+
+	// Temporary buffer for renaming object
+	char HUDSystem::renameBuffer[128] = ""; // buffer for renaming
+	int HUDSystem::draggingIndex = -1;		// variable for drag and drop reordering
+	int HUDSystem::renamingIndex = -1;		// to track the object being renamed
+	int HUDSystem::newEntityID = 0;         // ID counter for new objects
+
+	//static std::unordered_map<std::string, audioType> audioBGMMap{};
+	std::unordered_map<std::string, textureType> HUDSystem::textureMap{};
+	//static std::vector<std::string> objectNames;
+	std::unordered_map<entityType, std::string> HUDSystem::objectNames;
 
 	float HUDSystem::timelineStart = 0.0f;
 	float HUDSystem::timelineEnd = 10.0f;
@@ -106,7 +119,7 @@ namespace png
 	float globalAlpha = 1.f;
 	float globalX = -0.98f;
 	float globalY = -0.85f;
-	bool globalEnable = true;
+	bool globalEnable = false;
 	char globalFps[16];
 
 
@@ -135,13 +148,14 @@ namespace png
 
 	static int item_current = 0;  // Set to default font index (0 for the first font)
 	int fontSize = 48;
-	const char* fontPaths[] = {
-		"../Extern/Assets/Font/BrawlerRegular.ttf",
-		"../Extern/Assets/Font/Brawler-Bold.ttf",
-		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
-		  "../Extern/Assets/Font/OpenSans-Bold.ttf",
-		 "../Extern/Assets/Font/Libra.ttf"
-	};
+	//const char* fontPaths[] = {
+	//	"../Extern/Assets/Font/BrawlerRegular.ttf",
+	//	"../Extern/Assets/Font/Brawler-Bold.ttf",
+	//	 "../Extern/Assets/Font/OpenSans-Regular.ttf",
+	//	  "../Extern/Assets/Font/OpenSans-Bold.ttf",
+	//	 "../Extern/Assets/Font/Libra.ttf"
+	//};
+	// 
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -214,6 +228,12 @@ namespace png
 				SetItemSelected(GetStorageIdFromIndex(item_next_idx_to_select), true);
 		}
 	};
+	void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
+		if (key == GLFW_KEY_Q && action == GLFW_PRESS) {
+			globalEnable = !globalEnable; // Toggles between true and false
+		}
+	}
+
 	void DrawGraphBackground() {
 		// Get the current window's position and size
 		ImVec2 windowPos = ImGui::GetWindowPos();
@@ -442,8 +462,11 @@ namespace png
 		
 		auto audioMap = assetsManager.getAllAssets<audioType>();
 		auto textMap = assetsManager.getAllAssets<textureType>();
+		auto fontfileMap = assetsManager.getAllAssets<fontType>();
+
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
 		initialTextureCount = countFilesInPath("../Extern/Assets/Sprites");
+		initialFontCount = countFilesInPath("../Extern/Assets/Font");
 
 		if (initialAudioCount != assetsManager.getAssetCount<audioType>()) {
 			assetsManager.deleteAllAudioAssets();
@@ -488,6 +511,29 @@ namespace png
 				texCount++;
 				std::cout << "text count: " << texCount << '\n';
 				//add texture map
+			}
+			selectedTex = NO_ENTITY;
+		}
+		if (initialFontCount != assetsManager.getAssetCount<fontType>()) {
+			assetsManager.deleteAllFontAssets();
+			assetsManager.loadAllAssets<fontType>();
+			// Recalculate the texture count after reloading
+			initialFontCount = assetsManager.getAssetCount<fontType>();
+
+			// UPDATE
+			/*fontCount = 0;*/
+			/*fontPaths.clear();*/
+			//fontfileMap.clear();
+			fontfileMap = assetsManager.getAllAssets<fontType>();
+
+			//std::cout << "font map: " << fontfileMap.size() << '\n';
+			for (std::unordered_map<std::string, fontType>::iterator i = fontfileMap.begin(); i != fontfileMap.end() && (texCount) < assetsManager.getAssetCount<fontType>(); ++i) {
+				//fontMap.insert({ i->first, i->second });
+				//fontKeys.emplace_back(i->first);
+				//fontCount++;
+				//std::cout << "text count: " << fontCount << '\n';
+				////add texture map
+
 			}
 			selectedTex = NO_ENTITY;
 		}
@@ -893,7 +939,7 @@ namespace png
 
 		////////////////////////////////////////////////////////////////////
 		gui::end();
-		////////////////////////////////////////////////////////////////////////////////////
+		/*
 		gui::begin("Text");
 		gui::contentBrowserPanel s1; // Create an instance of the contentBrowserPanel
 		if (!s1.getCurrSceneName().empty()) {
@@ -938,6 +984,7 @@ namespace png
 		ImGui::InputFloat("Alpha", &globalAlpha, 0.0f, 255.0f, "% 0.3f");
 
 		gui::end();
+		*/
 
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
@@ -1602,18 +1649,18 @@ namespace png
 			if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
 				scriptComponentType nameData = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity);
 				
-				std::string nameBox = nameData.scriptName;
+				curRefEntity= nameData.scriptName;
 				std::vector<entityType> s = nameData.referencedEntity;
 				scriptFn();
 			}
 			//@gabriel incomplete & wrong variable names, throws an error ? idk why
-			//if (componentFactory.hasComponent<textComponentType>(HUDSystem::selectedEntity)) {
-			//	textComponentType textData = componentFactory.getComponentData<textComponentType>(HUDSystem::selectedEntity);
-			//	//This part change to ur own variable, not a declaration of a string
-			//	std::string textBox = textData.text;
-			//	std::string textFile = textData.fontFilePath;
-			//	//textFn();
-			//}
+			if (componentFactory.hasComponent<textComponentType>(HUDSystem::selectedEntity)) {
+				textComponentType textData = componentFactory.getComponentData<textComponentType>(HUDSystem::selectedEntity);
+				//This part change to ur own variable, not a declaration of a string
+				std::string textBox = textData.text;
+				std::string textFile = textData.ttf;
+				textFn();
+			}
 			
 		}
 		//ideally add or delete component
@@ -2005,48 +2052,11 @@ namespace png
 		}
 		*/
 
-		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
 
-		// Ensure the initial font is loaded before displaying the UI
-		static bool isFontLoaded = false;
-		if (!isFontLoaded) {
-			if (FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
-				isFontLoaded = true; // Mark font as loaded
-			}
-		}
-
-		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
-			if (item_current >= 0 && item_current < IM_ARRAYSIZE(fontPaths)) {
-				FontRenderer::ClearCache();  // Custom function to clear the previous font texture
-				if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
-					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
-				}
-			}
-		}
-
-
-		// CHANGING INTO SCRIPT
-		static bool textColumnsChange = false;
-		if (ImGui::Button("Create Text")) {
-			//componentFactory.addEntity @SERENE HERE
-
-			//if (globalText != NULL || globalText != "") {
-			if (globalText != NULL && globalText[0] != '\0'){
-				textComponentType textComponentExample;
-				textComponentExample.text = globalText;
-				textComponentExample.ttf = fontPaths[item_current];
-				//positionComponentType texpos
-				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
-
-				textColumnsChange = true;
-				componentFactory.addTextEntity(textComponentExample);
-				objectNames.clear();
-			}
-		}
-
-		
+#endif
 		// FPS Enable/Disable
-		ImGui::Checkbox("FPS", &globalEnable);
+		glfwSetKeyCallback(window, key_callback);
+#ifdef ENABLE_EDITOR
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		gui::end();
 		gui::begin("Debugging Window");
@@ -2132,6 +2142,65 @@ namespace png
 		glClear(GL_COLOR_BUFFER_BIT);
 
 		return true;
+	}
+
+	void HUDSystem::textFn() {
+
+		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
+
+		// Ensure the initial font is loaded before displaying the UI
+		static bool isFontLoaded = false;
+		if (!isFontLoaded) {
+			std::unordered_map<std::string, fontType>fontPathMap = assetsManager.getAllAssets<fontType>();
+			for (std::unordered_map<std::string, fontType>::iterator asset = fontPathMap.begin(); asset != fontPathMap.end(); ++asset) {
+				fontPaths.emplace_back(asset->first);
+
+				std::string pathfile = "../Extern/Assets/Font/" + asset->first + ".ttf";
+				if (FontRenderer::ReloadFont(pathfile, fontSize, 27)) {
+					isFontLoaded = true; // Mark font as loaded
+				}
+			}
+			/*for_each(std::begin(fontPathMap), std::end(fontPathMap), [&](const std::pair<std::string, fontType>& asset) {
+				
+				
+			});*/
+		}
+
+		if (ImGui::Combo("Font Type", &item_current, 
+			[](void* data, int idx, const char** out_text) {
+				auto& vec = *static_cast<std::vector<std::string>*>(data);
+				if (idx < 0 || idx >= vec.size()) return false;
+				*out_text = vec[idx].c_str();
+				return true;
+			},
+			static_cast<void*>(&fontPaths), fontPaths.size())) {
+			if (item_current >= 0 && item_current < fontPaths.size()) {
+				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
+				std::string pathfile = "../Extern/Assets/Font/" + fontPaths[item_current] + ".ttf";
+				if (!FontRenderer::ReloadFont(pathfile, fontSize, 27)) {
+					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
+				}
+			}
+		}
+
+
+		// CHANGING INTO SCRIPT
+		static bool textColumnsChange = false;
+		if (ImGui::Button("Create Text")) {
+			//componentFactory.addEntity @SERENE HERE
+
+			if (globalText != NULL && globalText != "") {
+				textComponentType textComponentExample;
+				textComponentExample.text = globalText;
+				textComponentExample.ttf = fontPaths[item_current];
+				//positionComponentType texpos
+				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
+
+				textColumnsChange = true;
+				componentFactory.addTextEntity(textComponentExample);
+				objectNames.clear();
+			}
+		}
 	}
 
 	void HUDSystem::rotationFn() {

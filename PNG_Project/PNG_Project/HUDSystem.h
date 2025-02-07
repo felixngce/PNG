@@ -100,6 +100,7 @@ namespace png
 		void animationControllerFn();
 		void spritesheetFn();
 		void colorFn();
+		void textFn();
 
 		void delComponentFn(componentIDType id);
 		void addComponentFn(componentIDType id);
@@ -114,6 +115,7 @@ namespace png
 		static float timelineEnd;
 		static size_t initialAudioCount;
 		static size_t initialTextureCount;
+		static size_t initialFontCount;
 		static std::string curRefEntity;
 		static entityType curRefEntityID;
 		static std::string curNewRefEntity;
@@ -142,6 +144,7 @@ namespace png
 		static std::vector<std::string> selectedComponents;
 		
 		static std::vector<std::string> texKeys;
+		static std::vector<std::string> fontPaths;
 		static std::vector<std::string> audioKeys;
 		static std::vector<std::string> audioBGMKeys;
 		static int texCount;
@@ -166,6 +169,16 @@ namespace png
 		static std::unordered_map<std::string, audioType> audioBGMMap;
 
 
+		// Temporary buffer for renaming object
+		static char renameBuffer[128]; // buffer for renaming
+		static int draggingIndex;		// variable for drag and drop reordering
+		static int renamingIndex;		// to track the object being renamed
+		static int newEntityID;         // ID counter for new objects
+
+		//static std::unordered_map<std::string, audioType> audioBGMMap{};
+		static std::unordered_map<std::string, textureType> textureMap;
+		//static std::vector<std::string> objectNames;
+		static std::unordered_map<entityType, std::string> objectNames;
 		//GLuint loadTexture(fileManagerType);
 		//static ImVec2 windowPos, windowSize;
 		sceneManagerType& sceneManager;

@@ -65,6 +65,10 @@ namespace png {
 		int height;
 	};
 
+	struct fontType {
+		std::string fontFile;
+	};
+
 	struct controllerAssetType {
 		std::string controllerName;
 		std::string entryState;
@@ -289,6 +293,7 @@ namespace png {
 
 		
 		void deleteAllTextureAssets();
+		void deleteAllFontAssets();
 
 		void deleteAllAudioAssets();
 
@@ -351,6 +356,8 @@ namespace png {
 	void unloadAsset(audioType&);
 	template<>
 	void unloadAsset(textureType&);
+	template<>
+	void unloadAsset(fontType&);
 	template<>
 	void unloadAsset(meshType& mesh);
 	template<>
