@@ -137,7 +137,7 @@ namespace png
 	static std::string itemToDelete;
 	static bool popupOpened = false; // Track whether the popup was already opened
 	static bool popupOpenedTextureInUse = false; // Track whether the popup was already opened
-	static std::vector<int> entitiesToUpdate;
+	static std::vector<entityType> entitiesToUpdate;
 	// Global variable to track popup state
 	bool showUnhandledAssetPopup = false;
 	std::string unhandledAssetName;
@@ -229,6 +229,9 @@ namespace png
 		}
 	};
 	void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
+		(void)window;
+		(void)mods;
+		(void)scancode;
 		if (key == GLFW_KEY_Q && action == GLFW_PRESS) {
 			globalEnable = !globalEnable; // Toggles between true and false
 		}
@@ -663,7 +666,7 @@ namespace png
 					fileNameScene = fileNameScene.substr(0, fileNameScene.find_last_of("."));
 					std::cout << "fileNameScene: " << fileNameScene << std::endl;
 					std::cout << "Instantiating Prefab: " << fileNameScene << std::endl;
-					int newEntityID = static_cast<int>(entitiesArr.size());
+					newEntityID = static_cast<int>(entitiesArr.size());
 					entitiesArr.push_back(newEntityID);
 
 					std::string newObjectName = "GameObject" + std::to_string(newEntityID);
@@ -860,7 +863,7 @@ namespace png
 		//	}
 		//}
 
-		for (int entityID : entitiesArr) {
+		for (size_t entityID : entitiesArr) {
 			if (objectNames.find(entityID) == objectNames.end()) {
 				objectNames[entityID] = "Object" + std::to_string(entityID);
 
@@ -872,7 +875,7 @@ namespace png
 		}
 		
 		for (int i = 0; i < entitiesArr.size(); i++) {
-			int entityID = entitiesArr[i];
+			int entityID = static_cast<int>(entitiesArr[i]);
 			ImGui::PushID(entityID);
 			bool isSelected = (currItemIndex == entityID);
 
@@ -1205,7 +1208,7 @@ namespace png
 					if (ImGui::Button("Yes")) {
 						try {
 							// Loop through entities that are using the texture and delete/remove them
-							for (int entityId : entitiesToUpdate) {
+							for (size_t entityId : entitiesToUpdate) {
 								// Check if the entity has the texture component
 								if (componentFactory.hasComponent<textureComponentType>(entityId)) {
 									//change texture
@@ -2067,8 +2070,7 @@ namespace png
 		pngDebug::output(ssdf, r, g, blue);
 		*/
 		/////////////////////////// FPS //////////////////////////////
-		int currentFPS = currentContext.getFPSControl().getCurrentFPS();
-
+		int currentFPS = static_cast<int>(currentContext.getFPSControl().getCurrentFPS());
 
 		std::snprintf(globalFps, sizeof(globalFps), "%d", currentFPS);  // Format to 2 decimal places
 
@@ -2163,9 +2165,9 @@ namespace png
 				*out_text = vec[idx].c_str();
 				return true;
 			},
-			static_cast<void*>(&fontPaths), fontPaths.size())) {
+			static_cast<void*>(&fontPaths), static_cast<int>(fontPaths.size()))) {
 			if (item_current >= 0 && item_current < fontPaths.size()) {
-				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
+				FontRenderer::ClearCache();  // Custom function to clear the previaous font texture
 				std::string pathfile = "../Extern/Assets/Font/" + fontPaths[item_current] + ".ttf";
 				if (!FontRenderer::ReloadFont(pathfile, fontSize, 27)) {
 					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
@@ -2179,7 +2181,7 @@ namespace png
 		if (ImGui::Button("Create Text")) {
 			//componentFactory.addEntity @SERENE HERE
 
-			if (globalText != NULL && globalText != "") {
+			if (globalText != NULL && strcmp(globalText, "") != 0) {
 				textComponentType textComponentExample;
 				textComponentExample.text = globalText;
 				textComponentExample.ttf = fontPaths[item_current];
