@@ -43,7 +43,13 @@ namespace png {
 	const GLFWvidmode* GLHelper::monitorDimension = nullptr;
 	GLFWmonitor* GLHelper::ptr_monitor;
 	bool GLHelper::isFullScreen = false;
-	 GLFWwindow* GLHelper::windowStatus = nullptr;
+	GLFWwindow* GLHelper::windowStatus = nullptr;
+
+	void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
+		// Center the viewport
+
+		glViewport(0, 0, width, height); // Update viewport size
+	}
 
 	void errorCallback(int error, const char* description) {
 		std::cerr << "GLFW Error (" << error << "): " << description << std::endl;
@@ -95,7 +101,11 @@ namespace png {
 		throw("Failed to initialize GLAD");
 		
 	}
-	
+	//// Center the viewport
+	//int x = (GLHelper::width) / 2;
+	//int y = (GLHelper::height) / 2;
+	//glfwSetFramebufferSizeCallback(GLHelper::ptr_window, framebuffer_size_callback);
+
 	glViewport(0, 0, GLHelper::width, GLHelper::height);
 
 	return true;
@@ -153,10 +163,11 @@ namespace png {
 	void GLHelper::toggleFullscreen(GLFWwindow* window) {
 		if (glfwGetWindowMonitor(window)) {
 	
-			// Switch to windowed mode
+			glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+			GLHelper::ptr_window = window;// Switch to windowed mode
 			glfwSetWindowMonitor(window, nullptr, windowPosX, windowPosY, GLHelper::width, GLHelper::height, 0);
 			std::cout << "Switched to windowed mode.\n";
-
+			
 		}
 		else if (!glfwGetWindowMonitor(window)) {
 			// Save current window position and size

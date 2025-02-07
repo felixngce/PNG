@@ -102,7 +102,7 @@ namespace png {
 
 	// Get the projection matrix
 	glm::mat4 Camera::getProjectionMatrix() const {
-		float aspectRatio = width / height;
+		float aspectRatio = static_cast<float>(width)/ height;
 
 		float orthoHalfWidth = orthographicSize * aspectRatio;
 
