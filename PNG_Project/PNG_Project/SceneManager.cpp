@@ -51,8 +51,6 @@ namespace png {
 	}
 
 	void sceneManagerType::update(){
-		sceneContextType& sceneContext = currentContextType::getInstance().getSceneContext();
-
 		if (sceneChangeFlag == true) {
 			changeScene(nextScene);
 		}
