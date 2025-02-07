@@ -154,12 +154,20 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-2")
             {
-                return "Game_Libra-4";
-            }
-            else if (sceneType.getCurrentScene() == "Game_Libra-4")
-            {
                 return "Game_Libra-8";
             }
+            //else if (sceneType.getCurrentScene() == "Game_Libra-2")
+            //{
+            //    return "Game_Libra-3";
+            //}
+            //else if (sceneType.getCurrentScene() == "Game_Libra-3")
+            //{
+            //    return "Game_Libra-4";
+            //}
+            //else if (sceneType.getCurrentScene() == "Game_Libra-4")
+            //{
+            //    return "Game_Libra-8";
+            //}
             else if (sceneType.getCurrentScene() == "Game_Libra-8")
             {
                 return "Main_Menu";
