@@ -51,7 +51,7 @@ namespace png
                 if (elapsedTime >= delayTime)
                 {
                     isDelayTransition = false;
-                    sceneType.endSceneTransition(getSceneToLoad(), endTransitionFunction, transEntity, dt, 2.0);
+                    sceneType.endSceneTransition(getSceneToLoad(), endTransitionFunction, transEntity, dt, 1.5);
                 }
             }
 
@@ -149,6 +149,14 @@ namespace png
         private string getSceneToLoad()
         {
             if (sceneType.getCurrentScene() == "Game_Libra-1")
+            {
+                return "Game_Libra-2";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-2")
+            {
+                return "Game_Libra-4";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-4")
             {
                 return "Game_Libra-8";
             }
