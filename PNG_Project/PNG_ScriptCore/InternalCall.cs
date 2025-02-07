@@ -78,6 +78,8 @@ namespace png
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void loadScene(string scene);
 
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void quitGame();
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void playBGM(string audioName); 
