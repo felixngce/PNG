@@ -132,7 +132,7 @@ namespace png
 		static int prefabCount;
 
 		static int entityCount;
-		static int currItemIndex;
+		static entityType currItemIndex;
 		static int texItemIndex;
 		static std::string curScript;
 		static int audioBGMItemIndex;

@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000000101101110",
                 "id": 0
             },
             "Color Component": {
@@ -26,11 +26,6 @@
             "Texture Component": {
                 "texture Name": "WorldMap"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1920.0,
@@ -39,7 +34,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000000101101110",
                 "id": 1
             },
             "Color Component": {
@@ -63,11 +58,6 @@
             "Texture Component": {
                 "texture Name": "Menu_Frame"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1623.6800537109375,
@@ -76,7 +66,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000001101101110",
                 "id": 2
             },
             "Color Component": {
@@ -100,11 +90,6 @@
             "Texture Component": {
                 "texture Name": "Libra_Logo"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 560.0,
@@ -121,7 +106,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000001101101110",
                 "id": 3
             },
             "Color Component": {
@@ -145,11 +130,6 @@
             "Texture Component": {
                 "texture Name": "Play_Button_Default_Small"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 384.0,
@@ -162,7 +142,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000001101101110",
                 "id": 4
             },
             "Color Component": {
@@ -186,11 +166,6 @@
             "Texture Component": {
                 "texture Name": "Quit_Button_Default_Small"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 384.0,
@@ -203,7 +178,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000000101101110",
                 "id": 5
             },
             "Color Component": {
@@ -227,11 +202,6 @@
             "Texture Component": {
                 "texture Name": "Black_Texture"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 2004.0,
@@ -240,7 +210,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000001101101110",
                 "id": 6
             },
             "Color Component": {
@@ -263,11 +233,6 @@
             },
             "Texture Component": {
                 "texture Name": "Stars_BG"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
             },
             "Box Collider Component": {
                 "isGrid": false,

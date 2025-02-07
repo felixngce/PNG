@@ -501,6 +501,6 @@ namespace png {
 	} 
 	template<>
 	void unloadAsset(controllerAssetType& controller) {
-		
+		return;
 	}
 }

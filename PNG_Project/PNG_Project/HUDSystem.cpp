@@ -49,7 +49,7 @@ namespace png
 	int HUDSystem::prefabCount;
 
 	int HUDSystem::entityCount;
-	int HUDSystem::currItemIndex;
+	entityType HUDSystem::currItemIndex;
 	int HUDSystem::texItemIndex;
 	std::string HUDSystem::curScript;
 	int HUDSystem::audioBGMItemIndex;
@@ -451,6 +451,10 @@ namespace png
 		
 
 
+
+
+		//static std::unordered_map<std::string, audioType> audioBGMMap{};
+		//static std::vector<std::string> objectNames;
 		//static std::unordered_map<entityType, std::string> objectNameMap{};
 		
 		auto audioMap = assetsManager.getAllAssets<audioType>();
@@ -531,6 +535,23 @@ namespace png
 			selectedTex = NO_ENTITY;
 		}
 		
+		static bool isFontLoaded = false;
+		if (!isFontLoaded) {
+			std::unordered_map<std::string, fontType>fontPathMap = assetsManager.getAllAssets<fontType>();
+			for (std::unordered_map<std::string, fontType>::iterator asset = fontPathMap.begin(); asset != fontPathMap.end(); ++asset) {
+				fontPaths.emplace_back(asset->first);
+
+				std::string pathfile = "../Extern/Assets/Font/" + asset->first + ".ttf";
+				if (FontRenderer::ReloadFont(pathfile, fontSize, 27)) {
+					isFontLoaded = true; // Mark font as loaded
+				}
+			}
+			/*for_each(std::begin(fontPathMap), std::end(fontPathMap), [&](const std::pair<std::string, fontType>& asset) {
+
+
+			});*/
+		}
+
 		glfwMakeContextCurrent(window);
 		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);*/
@@ -863,7 +884,7 @@ namespace png
 		//	}
 		//}
 
-		for (size_t entityID : entitiesArr) {
+		for (entityType entityID : entitiesArr) {
 			if (objectNames.find(entityID) == objectNames.end()) {
 				objectNames[entityID] = "Object" + std::to_string(entityID);
 
@@ -875,8 +896,8 @@ namespace png
 		}
 		
 		for (int i = 0; i < entitiesArr.size(); i++) {
-			int entityID = static_cast<int>(entitiesArr[i]);
-			ImGui::PushID(entityID);
+			entityType entityID = entitiesArr[i];
+			ImGui::PushID(static_cast<int>(entityID));
 			bool isSelected = (currItemIndex == entityID);
 
 			std::string entityName = objectNames[entityID]; // fetch name using Entity ID
@@ -889,7 +910,7 @@ namespace png
 
 			// Handle drag-and-drop reordering
 			if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
-				draggingIndex = entityID; // Start dragging this item
+				draggingIndex = static_cast<int>(entityID); // Start dragging this item
 
 				// Provide drag payload (index of the dragged object)
 				ImGui::SetDragDropPayload("ENTITY_REORDER", &entityID, sizeof(int));
@@ -916,7 +937,7 @@ namespace png
 						selectedEntity = entitiesArr[sourceIndex];
 					}*/
 
-					draggingIndex = -1; // Reset dragging state
+					draggingIndex = static_cast<int>(SIZE_MAX); // Reset dragging state
 				}
 				ImGui::EndDragDropTarget();
 			}
@@ -1208,7 +1229,7 @@ namespace png
 					if (ImGui::Button("Yes")) {
 						try {
 							// Loop through entities that are using the texture and delete/remove them
-							for (size_t entityId : entitiesToUpdate) {
+							for (entityType entityId : entitiesToUpdate) {
 								// Check if the entity has the texture component
 								if (componentFactory.hasComponent<textureComponentType>(entityId)) {
 									//change texture
@@ -2072,6 +2093,7 @@ namespace png
 		/////////////////////////// FPS //////////////////////////////
 		int currentFPS = static_cast<int>(currentContext.getFPSControl().getCurrentFPS());
 
+
 		std::snprintf(globalFps, sizeof(globalFps), "%d", currentFPS);  // Format to 2 decimal places
 
 		std::string fps{ "Average FPS: " };
@@ -2141,23 +2163,7 @@ namespace png
 		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
 
 		// Ensure the initial font is loaded before displaying the UI
-		static bool isFontLoaded = false;
-		if (!isFontLoaded) {
-			std::unordered_map<std::string, fontType>fontPathMap = assetsManager.getAllAssets<fontType>();
-			for (std::unordered_map<std::string, fontType>::iterator asset = fontPathMap.begin(); asset != fontPathMap.end(); ++asset) {
-				fontPaths.emplace_back(asset->first);
-
-				std::string pathfile = "../Extern/Assets/Font/" + asset->first + ".ttf";
-				if (FontRenderer::ReloadFont(pathfile, fontSize, 27)) {
-					isFontLoaded = true; // Mark font as loaded
-				}
-			}
-			/*for_each(std::begin(fontPathMap), std::end(fontPathMap), [&](const std::pair<std::string, fontType>& asset) {
-				
-				
-			});*/
-		}
-
+	
 		if (ImGui::Combo("Font Type", &item_current, 
 			[](void* data, int idx, const char** out_text) {
 				auto& vec = *static_cast<std::vector<std::string>*>(data);

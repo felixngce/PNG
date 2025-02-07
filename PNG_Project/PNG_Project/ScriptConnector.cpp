@@ -83,7 +83,7 @@ namespace png {
 	void scriptConnectorType::setBGMVol(std::string audioName, double volume){
 		audioType& currBGMAudio = assetsManager->getAsset<audioType>(audioName);
 		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
-		audioSystemType::adjustBGM(volume);
+		audioSystemType::adjustBGM(static_cast<float>(volume));
 		audioSystemType::setChannelVolume(bgmChannelId, static_cast<float>(volume), currBGMAudio.volume);
 	}
 
