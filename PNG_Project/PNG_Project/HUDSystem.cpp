@@ -49,7 +49,7 @@ namespace png
 	int HUDSystem::prefabCount;
 
 	int HUDSystem::entityCount;
-	int HUDSystem::currItemIndex;
+	entityType HUDSystem::currItemIndex;
 	int HUDSystem::texItemIndex;
 	std::string HUDSystem::curScript;
 	int HUDSystem::audioBGMItemIndex;
@@ -137,7 +137,7 @@ namespace png
 	static std::string itemToDelete;
 	static bool popupOpened = false; // Track whether the popup was already opened
 	static bool popupOpenedTextureInUse = false; // Track whether the popup was already opened
-	static std::vector<int> entitiesToUpdate;
+	static std::vector<entityType> entitiesToUpdate;
 	// Global variable to track popup state
 	bool showUnhandledAssetPopup = false;
 	std::string unhandledAssetName;
@@ -448,6 +448,16 @@ namespace png
 		
 
 
+		// Temporary buffer for renaming object
+		static char renameBuffer[128] = ""; // buffer for renaming
+		static entityType draggingIndex = SIZE_MAX;		// variable for drag and drop reordering
+		static int renamingIndex = -1;		// to track the object being renamed
+		static int newEntityID = 0;         // ID counter for new objects
+
+		//static std::unordered_map<std::string, audioType> audioBGMMap{};
+		static std::unordered_map<std::string, textureType> textureMap{};
+		//static std::vector<std::string> objectNames;
+		static std::unordered_map<entityType, std::string> objectNames;
 		//static std::unordered_map<entityType, std::string> objectNameMap{};
 		
 		auto audioMap = assetsManager.getAllAssets<audioType>();
@@ -684,7 +694,7 @@ namespace png
 					fileNameScene = fileNameScene.substr(0, fileNameScene.find_last_of("."));
 					std::cout << "fileNameScene: " << fileNameScene << std::endl;
 					std::cout << "Instantiating Prefab: " << fileNameScene << std::endl;
-					int newEntityID = static_cast<int>(entitiesArr.size());
+					newEntityID = static_cast<int>(entitiesArr.size());
 					entitiesArr.push_back(newEntityID);
 
 					std::string newObjectName = "GameObject" + std::to_string(newEntityID);
@@ -881,7 +891,7 @@ namespace png
 		//	}
 		//}
 
-		for (int entityID : entitiesArr) {
+		for (entityType entityID : entitiesArr) {
 			if (objectNames.find(entityID) == objectNames.end()) {
 				objectNames[entityID] = "Object" + std::to_string(entityID);
 
@@ -893,8 +903,8 @@ namespace png
 		}
 		
 		for (int i = 0; i < entitiesArr.size(); i++) {
-			int entityID = entitiesArr[i];
-			ImGui::PushID(entityID);
+			entityType entityID = entitiesArr[i];
+			ImGui::PushID(static_cast<int>(entityID));
 			bool isSelected = (currItemIndex == entityID);
 
 			std::string entityName = objectNames[entityID]; // fetch name using Entity ID
@@ -934,7 +944,7 @@ namespace png
 						selectedEntity = entitiesArr[sourceIndex];
 					}*/
 
-					draggingIndex = -1; // Reset dragging state
+					draggingIndex = SIZE_MAX; // Reset dragging state
 				}
 				ImGui::EndDragDropTarget();
 			}
@@ -1226,7 +1236,7 @@ namespace png
 					if (ImGui::Button("Yes")) {
 						try {
 							// Loop through entities that are using the texture and delete/remove them
-							for (int entityId : entitiesToUpdate) {
+							for (entityType entityId : entitiesToUpdate) {
 								// Check if the entity has the texture component
 								if (componentFactory.hasComponent<textureComponentType>(entityId)) {
 									//change texture
@@ -2089,7 +2099,7 @@ namespace png
 		pngDebug::output(ssdf, r, g, blue);
 		*/
 		/////////////////////////// FPS //////////////////////////////
-		int currentFPS = currentContext.getFPSControl().getCurrentFPS();
+		int currentFPS = static_cast<int>(currentContext.getFPSControl().getCurrentFPS());
 
 
 		std::snprintf(globalFps, sizeof(globalFps), "%d", currentFPS);  // Format to 2 decimal places

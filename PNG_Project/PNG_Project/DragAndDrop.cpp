@@ -16,6 +16,7 @@ namespace png {
             droppedFiles.emplace_back(paths[i]);
             std::cout << "Dropped file: " << paths[i] << std::endl;
         }
+        window;
     }
 
     // Retrieve the list of dropped files

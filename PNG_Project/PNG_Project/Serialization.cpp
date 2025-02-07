@@ -496,12 +496,9 @@ namespace png {
 
 		// serialization functions for assets
 		void serializeAssetData(const controllerAssetType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
-			//rapidjson::Value component{ rapidjson::kObjectType };
-			//rapidjson::Value value;
-			//value.SetString(rapidjson::StringRef(data.controller.c_str(), data.controller.size()));
-			//component.AddMember("Controller Name", value, allocator);
-
-			//entityObject.AddMember("Controller Component", component, allocator);
+			(void*)(&data);
+			(void*)(&entityObject);
+			(void*)(&allocator);
 		}
 
 		void deserializeAssetData(controllerAssetType& dataRef, rapidjson::Value& entityObject) {
