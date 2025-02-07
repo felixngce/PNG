@@ -142,6 +142,12 @@ namespace png
 		  "../Extern/Assets/Font/OpenSans-Bold.ttf",
 		 "../Extern/Assets/Font/Libra.ttf"
 	};
+	void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
+		if (key == GLFW_KEY_Q && action == GLFW_PRESS) {
+			globalEnable = !globalEnable; // Toggles between true and false
+		}
+	}
+
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -2045,7 +2051,9 @@ namespace png
 
 		
 		// FPS Enable/Disable
-		ImGui::Checkbox("FPS", &globalEnable);
+		glfwSetKeyCallback(window, key_callback);
+
+		//ImGui::Checkbox("FPS", &globalEnable);
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		gui::end();
 		gui::begin("Debugging Window");
