@@ -89,6 +89,7 @@ namespace png {
 		this->createAssetsType<assetsType<meshType>>();
 		this->createAssetsType<assetsType<shaderType>>();
 		this->createAssetsType<assetsType<textureType>>();
+		this->createAssetsType<assetsType<fontType>>();
 		this->createAssetsType<assetsType<audioType>>();
 		this->createAssetsType<assetsType<controllerAssetType>>();
 
@@ -108,6 +109,12 @@ namespace png {
 		std::vector<fs::path> spriteFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Sprites", ".png");
 		for (const fs::path& file : spriteFiles) {
 			this->addAsset<textureType>(file.stem().string(), file.string());
+		}
+
+		// Load text from file
+		std::vector<fs::path> fontFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Font", ".ttf");
+		for (const fs::path& file : fontFiles) {
+			this->addAsset<fontType>(file.stem().string(), file.string());
 		}
 
 		// Load audio from file
@@ -228,6 +235,22 @@ namespace png {
 		return;
 	}
 
+	//Load audio
+	template<>
+	void assetsManagerType::loadAsset<fontType>(fontType& font, std::string fileName) {
+
+		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
+
+		//std::cout << fileName << std::endl;
+		//if (audioSystemType::errorCheck(result) != 0 || !audio.sound) {
+		//	std::cerr << "Failed to load sound: " << fileName << std::endl;
+		//}
+		////Load volume 
+		//audio.volume = 0.5f;
+		//audio.type = type;
+		return;
+	}
+
 	// Load Animation Controller
 	template<>
 	void assetsManagerType::loadAsset<controllerAssetType>(controllerAssetType& controller, std::string fileName) {
@@ -310,7 +333,28 @@ namespace png {
 			auto& editableAssets = getAllEditableAssets<textureType>();
 			editableAssets.clear();
 
-			std::cout << "All assets successfully deleted." << std::endl;
+			//std::cout << "All assets successfully deleted." << std::endl;
+		}
+		catch (const std::exception& e) {
+			std::cerr << "Error deleting all assets: " << e.what() << std::endl;
+		}
+	}
+	void assetsManagerType::deleteAllFontAssets() {
+		try {
+
+			const assetsIDType& assetsID = getID<fontType>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<fontType>* typedAsset = dynamic_cast<assetsType<fontType>*>(asset.get());
+
+			if (typedAsset == nullptr) {
+				throw std::runtime_error("Failed dynamic_cast for assets type");
+			}
+
+
+			auto& editableAssets = getAllEditableAssets<fontType>();
+			editableAssets.clear();
+
+			//std::cout << "All assets successfully deleted." << std::endl;
 		}
 		catch (const std::exception& e) {
 			std::cerr << "Error deleting all assets: " << e.what() << std::endl;
@@ -397,6 +441,25 @@ namespace png {
 
 	}
 
+	template<>
+	void assetsManagerType::loadAllAssets<fontType>() {
+		// Load audio from file
+		//assetsIDType assetsID = getID<audioType>();
+		//std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+		//assetsType<audioType>* typedAsset = dynamic_cast<assetsType<audioType>*>(asset.get());
+
+		//typedAsset
+
+		std::vector<fs::path> fontFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Font", ".ttf");
+		for (const fs::path& file : fontFiles) {
+			this->addAsset<fontType>(file.stem().string(), file.string());
+
+		}
+
+
+
+	}
+
 	template<typename T>
 	void unloadAsset(T&){
 		throw("dont have the unload function for this asset type");
@@ -412,6 +475,12 @@ namespace png {
 
 	template <>
 	void unloadAsset(textureType&) {
+
+		return;
+	}
+
+	template <>
+	void unloadAsset(fontType&) {
 
 		return;
 	}
