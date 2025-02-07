@@ -538,6 +538,23 @@ namespace png
 			selectedTex = NO_ENTITY;
 		}
 		
+		static bool isFontLoaded = false;
+		if (!isFontLoaded) {
+			std::unordered_map<std::string, fontType>fontPathMap = assetsManager.getAllAssets<fontType>();
+			for (std::unordered_map<std::string, fontType>::iterator asset = fontPathMap.begin(); asset != fontPathMap.end(); ++asset) {
+				fontPaths.emplace_back(asset->first);
+
+				std::string pathfile = "../Extern/Assets/Font/" + asset->first + ".ttf";
+				if (FontRenderer::ReloadFont(pathfile, fontSize, 27)) {
+					isFontLoaded = true; // Mark font as loaded
+				}
+			}
+			/*for_each(std::begin(fontPathMap), std::end(fontPathMap), [&](const std::pair<std::string, fontType>& asset) {
+
+
+			});*/
+		}
+
 		glfwMakeContextCurrent(window);
 		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);*/
@@ -2149,23 +2166,7 @@ namespace png
 		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
 
 		// Ensure the initial font is loaded before displaying the UI
-		static bool isFontLoaded = false;
-		if (!isFontLoaded) {
-			std::unordered_map<std::string, fontType>fontPathMap = assetsManager.getAllAssets<fontType>();
-			for (std::unordered_map<std::string, fontType>::iterator asset = fontPathMap.begin(); asset != fontPathMap.end(); ++asset) {
-				fontPaths.emplace_back(asset->first);
-
-				std::string pathfile = "../Extern/Assets/Font/" + asset->first + ".ttf";
-				if (FontRenderer::ReloadFont(pathfile, fontSize, 27)) {
-					isFontLoaded = true; // Mark font as loaded
-				}
-			}
-			/*for_each(std::begin(fontPathMap), std::end(fontPathMap), [&](const std::pair<std::string, fontType>& asset) {
-				
-				
-			});*/
-		}
-
+	
 		if (ImGui::Combo("Font Type", &item_current, 
 			[](void* data, int idx, const char** out_text) {
 				auto& vec = *static_cast<std::vector<std::string>*>(data);
