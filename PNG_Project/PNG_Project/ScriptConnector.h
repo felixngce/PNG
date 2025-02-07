@@ -221,6 +221,9 @@ namespace png {
 			MonoString* getCurrentScene();
 			void loadScene(MonoString* scene);
 
+			//Game
+			void quitGame();
+
 			//Audio
 			void playBGM(MonoString* audioName);
 			void stopBGM();

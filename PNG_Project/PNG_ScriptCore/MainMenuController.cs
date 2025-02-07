@@ -83,7 +83,7 @@ namespace png
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("QuitGame");
-                    //exiting = true;
+                    internalCall.quitGame();
                     // Exit Game
                 }
             }

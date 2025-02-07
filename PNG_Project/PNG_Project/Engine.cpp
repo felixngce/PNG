@@ -180,7 +180,7 @@ namespace png {
 		eventManager.dispatchEvent();
 
 		//Check for whether engine continue
-		if (glfwWindowShouldClose(window->ptr_window)) {
+		if (glfwWindowShouldClose(window->ptr_window) || currentContext.getInstance().getWindowContext().isQuiting()) {
 			quit();
 		}
 

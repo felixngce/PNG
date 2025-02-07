@@ -307,6 +307,14 @@ namespace png {
 				scriptConnectorType::getInstance().transitionScene(sceneName);
 			}
 
+			void quitGame(){
+#ifdef ENABLE_EDITOR
+
+#else
+				currentContextType::getInstance().getWindowContext().quit();
+#endif
+			}
+
 			//Audio
 			void playBGM(MonoString* audioName) {
 				scriptConnectorType::getInstance().playBGM(std::string{ mono_string_to_utf8(audioName) });
