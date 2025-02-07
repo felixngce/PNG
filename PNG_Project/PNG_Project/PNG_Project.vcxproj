@@ -272,6 +272,8 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     <None Include="..\Extern\Assets\Shaders\BatchShader.vert" />
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.frag" />
     <None Include="..\Extern\Assets\Shaders\Instancing_Sprite.vert" />
+    <None Include="..\Extern\Assets\Shaders\Spritesheet.frag" />
+    <None Include="..\Extern\Assets\Shaders\Spritesheet.vert" />
     <None Include="..\Extern\Scripts\PNG_ScriptCore.dll" />
     <None Include="..\Extern\Scripts\PNG_ScriptCore.pdb" />
   </ItemGroup>
