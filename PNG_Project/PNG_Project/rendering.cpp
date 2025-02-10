@@ -214,7 +214,9 @@ namespace png {
 		}
 		//=================================================== INSTANCING LOGIC ===========================================================//
 		render();
+		
 		displayFrameBuffer(frameBufferTexture);
+		rescaleFrameBuffer(frameBufferTexture);
 
 		// Sends game frame to imgui to render as texture
 
@@ -722,6 +724,7 @@ namespace png {
 		// Set the viewport to match the screen dimensions
 		glViewport(0, 0, GLHelper::width, GLHelper::height);
 
+		//glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height), 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
 		// Bind the framebuffer texture to texture unit 1
 		glBindTextureUnit(1, framebufferTexture);
 
@@ -1011,7 +1014,23 @@ namespace png {
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
+	void renderingSystemType::rescaleFrameBuffer(GLuint frameBufferTexture) {
+		// Bind the framebuffer
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
+		// Resize the texture attachment
+		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+		glBindTexture(GL_TEXTURE_2D, 0);
+		
+		// Reattach the texture and renderbuffer to the framebuffer
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
+
+		
+		//glViewport(0, 0, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height));
+	}
+
+	
 	void editorRenderingSystemType::setupColorPickingFrameBuffer() {
 		glGenFramebuffers(1, &colorPickingFrameBuffer);
 

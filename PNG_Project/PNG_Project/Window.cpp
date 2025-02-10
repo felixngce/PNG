@@ -36,6 +36,9 @@ namespace png {
 	// static data members declared in GLHelper
 	GLint GLHelper::width;
 	GLint GLHelper::height;
+
+	GLint GLHelper::original_width;
+	GLint GLHelper::original_height;
 	int GLHelper::windowPosX{ 0 };
 	int	GLHelper::windowPosY{ 0 };
 	std::string GLHelper::title;
@@ -44,7 +47,11 @@ namespace png {
 	GLFWmonitor* GLHelper::ptr_monitor;
 	bool GLHelper::isFullScreen = false;
 	 GLFWwindow* GLHelper::windowStatus = nullptr;
-
+	 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
+		 glViewport(0, 0, width, height); // Update viewport size
+		 GLHelper::width = width;
+		 GLHelper::height= height;
+	 }
 	void errorCallback(int error, const char* description) {
 		std::cerr << "GLFW Error (" << error << "): " << description << std::endl;
 	}
@@ -97,7 +104,8 @@ namespace png {
 	}
 	
 	glViewport(0, 0, GLHelper::width, GLHelper::height);
-
+	
+	glfwSetFramebufferSizeCallback(ptr_window, framebuffer_size_callback);
 	return true;
 }
 
@@ -154,18 +162,20 @@ namespace png {
 		if (glfwGetWindowMonitor(window)) {
 	
 			// Switch to windowed mode
-			glfwSetWindowMonitor(window, nullptr, windowPosX, windowPosY, GLHelper::width, GLHelper::height, 0);
+			glfwSetWindowMonitor(window, nullptr, windowPosX, windowPosY, GLHelper::original_width, GLHelper::original_height, 0);
 			std::cout << "Switched to windowed mode.\n";
 
 		}
 		else if (!glfwGetWindowMonitor(window)) {
 			// Save current window position and size
 			glfwGetWindowPos(window, &windowPosX, &windowPosY);
-			glfwGetWindowSize(window, &GLHelper::width, &GLHelper::height);
+			glfwGetWindowSize(window, &GLHelper::original_width, &GLHelper::original_height);
 
 			GLHelper::getMonitorDimension(window);
-
+			
 			glfwSetWindowMonitor(window, ptr_monitor, 0, 0, monitorDimension->width, monitorDimension->height, monitorDimension->refreshRate);
+			//GLHelper::width = monitorDimension->width; 
+			//GLHelper::height = monitorDimension->height;
 			std::cout << "Switched to fullscreen mode.\n";
 
 	
