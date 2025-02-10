@@ -158,8 +158,10 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
   <ItemGroup>
     <ClCompile Include="..\Extern\glad\src\glad.c" />
     <ClCompile Include="Animation.cpp" />
+    <ClCompile Include="AnimationClip.cpp" />
     <ClCompile Include="Assets.cpp" />
     <ClCompile Include="Audio.cpp" />
+    <ClCompile Include="Controller.cpp" />
     <ClCompile Include="CurrentContext.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Debug.cpp" />
@@ -204,9 +206,11 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Animation.h" />
+    <ClInclude Include="AnimationClip.h" />
     <ClInclude Include="Assets.h" />
     <ClInclude Include="Audio.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="Controller.h" />
     <ClInclude Include="CurrentContext.h" />
     <ClInclude Include="Debug.h" />
     <ClInclude Include="Component.h" />

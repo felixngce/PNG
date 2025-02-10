@@ -45,10 +45,16 @@ namespace png {
 				xformMatrixComponentType xformMatrixData{};
 
 				Matrix4x4::Mtx44Identity(xformMatrixData.xformMatrix);
+				setSignature(componentIDType::kXForm);
 
 				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(i);
+				setSignature(componentIDType::kPosition);
+
 				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
+				setSignature(componentIDType::kColor);
+
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(i);
+				setSignature(componentIDType::kTexture);
 				textureComponentType texData = componentFactory.getComponentData<textureComponentType>(i);
 				//if (componentFactory.getSignature(i) & static_cast<std::bitset<32>>(componentFactory.getComponentID<textureComponentType>())) {
 
@@ -63,6 +69,9 @@ namespace png {
 
 				//float scaleX = xformData.scale.x * (width / GLHelper::width);  // Scale relative to the width
 				//float scaleY = xformData.scale.y * (height / GLHelper::height); // Scale relative to the height
+				if (texData.textureName == "") {
+					continue;
+				}
 				textureType texAssetData = assetsManager.getAsset<textureType>(texData.textureName);
 
 				float scaleX = texAssetData.width  * xformData.scale.x;

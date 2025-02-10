@@ -56,8 +56,14 @@ namespace png {
 		
 	};
 	
-	struct windowContextType {
+	class windowContextType {
+	public:
+		void quit() { toExit = true; }
+		bool isQuiting() { return toExit; }
+	public:
 		ImVec2 windowSize;
+	private:
+		bool toExit = false;
 	};
 
 	class fpsControlType {

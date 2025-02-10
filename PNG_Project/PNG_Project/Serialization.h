@@ -15,7 +15,7 @@
 
 #include <rapidjson/writer.h>
 #include <rapidjson/document.h>
-
+#include <string>
 namespace png {
 	//Forward Declaration
 	struct positionComponentType;
@@ -29,9 +29,22 @@ namespace png {
 	struct scriptComponentType;
 	struct audioComponentType;
 	struct nameComponentType;
+	struct animatorComponentType;
+	struct textComponentType;
 
+	// Assets Forward Declaration
+	struct parameterControllerType;
+	struct conditionsControllerType;
+	struct transitionControllerType;
+	struct stateControllerType;
+	struct controllerAssetType;
 
 	namespace serialization {
+
+		//Return a string representation of the value
+		template<typename T>
+		std::string deserializeValue(rapidjson::Value& value);
+
 		void serializeComponentData(const positionComponentType&, rapidjson::Value&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&);
 		void deserializeComponentData(positionComponentType&, rapidjson::Value&);
 
@@ -64,5 +77,18 @@ namespace png {
 
 		void serializeComponentData(const nameComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeComponentData(nameComponentType& dataRef, rapidjson::Value& entityObject);
+
+		void serializeComponentData(const textComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(textComponentType& dataRef, rapidjson::Value& entityObject);
+
+		void serializeComponentData(const animatorComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeComponentData(animatorComponentType& dataRef, rapidjson::Value& entityObject);
+
+		void deserializeAssetData(controllerAssetType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(parameterControllerType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(conditionsControllerType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(transitionControllerType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(stateControllerType& data, rapidjson::Value& entityObject);
+
 	}
 }

@@ -27,6 +27,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "stb_image.h"
 #include "Audio.h"
 #include "File.h"
+#include "Serialization.h"
+#include "Controller.h"
 
 namespace png {
 
@@ -62,6 +64,19 @@ namespace png {
 		int width;
 		int height;
 	};
+
+	struct fontType {
+		std::string fontFile;
+	};
+
+	struct controllerAssetType {
+		std::string controllerName;
+		std::string entryState;
+		std::vector<parameterControllerType> parameters;
+		std::vector<stateControllerType> states;
+
+	};
+
 
 	class assetsBaseType {
 	public:
@@ -278,6 +293,7 @@ namespace png {
 
 		
 		void deleteAllTextureAssets();
+		void deleteAllFontAssets();
 
 		void deleteAllAudioAssets();
 
@@ -340,6 +356,8 @@ namespace png {
 	void unloadAsset(audioType&);
 	template<>
 	void unloadAsset(textureType&);
+	template<>
+	void unloadAsset(fontType&);
 	template<>
 	void unloadAsset(meshType& mesh);
 	template<>

@@ -31,12 +31,17 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 namespace png
 {
+	extern char globalText[256];
 	extern float globalTextSizeX;
 	extern float globalTextSizeY;
 	extern float globalRed;
 	extern float globalGreen;
 	extern float globalBlue;
 	extern float globalAlpha;
+	extern float globalX;
+	extern float globalY;
+	extern bool globalEnable;
+	extern char globalFps[16];
 
 	class fileManagerType;
 	class HUDSystem {
@@ -83,7 +88,97 @@ namespace png
 		//static Camera camera;
 		static entityType selectedEntity;
 
+		//Drawing ImGui Functions
+		void rotationFn();
+		void positionFn();
+		void scaleFn();
+		void cameraFn(Camera& camera);
+		void textureFn();
+		void gridFn();
+		void scriptFn();
+		void animationFn();
+		void animationControllerFn();
+		void spritesheetFn();
+		void colorFn();
+		void textFn();
+
+		void delComponentFn(componentIDType id);
+		void addComponentFn(componentIDType id);
+		void openAnimationClipEditor();
 	private:
+		
+		//Map of Functions
+
+		static std::unordered_map < std::string, png::textureType, std::hash<std::string>, std::equal_to < std::string>, std::allocator<std::pair<std::string const, textureType>>> texMap;
+		//ALL STATIC DATA
+		static float timelineStart ;
+		static float timelineEnd;
+		static size_t initialAudioCount;
+		static size_t initialTextureCount;
+		static size_t initialFontCount;
+		static std::string curRefEntity;
+		static entityType curRefEntityID;
+		static std::string curNewRefEntity;
+		static entityType curNewRefEntityID;
+
+		static float cachedCamInputWidth; // Cache for input width
+		static bool recalculate;       // Trigger recalculation
+		static float sfxVol;
+		static float masterSFXVol;
+		static float masterBGMVol;
+		//const std::vector<prefabInfoType> prefabArrayRf = componentFactory.factoryType::getPrefabArray();
+		//static std::vector<std::size_t> prefabArr;
+		static int selectedPrefab;
+		static int prefabCount;
+
+		static int entityCount;
+		static entityType currItemIndex;
+		static int texItemIndex;
+		static std::string curScript;
+		static int audioBGMItemIndex;
+		static int audioSFXItemIndex;
+		/*End Assets Explorer Here*/
+		
+		static std::map<componentIDType, std::string> components;
+		static std::string curAnimationController;
+		static std::vector<std::string> selectedComponents;
+		
+		static std::vector<std::string> texKeys;
+		static std::vector<std::string> fontPaths;
+		static std::vector<std::string> audioKeys;
+		static std::vector<std::string> audioBGMKeys;
+		static int texCount;
+		static int audioSFXCount;
+		static int audioBGMCount;
+		static int selectedTex;
+		static int selectedSFXAudio;
+		static int selectedBGMAudio;
+		//static int selectedPrefab = NO_ENTITY;
+		static bool checkBox;
+		static std::vector<float> extremeSizes;
+		//ImGuiSliderFlags s = 3;
+		static float scale[2];
+		static float rot[1];
+		static float pos[2];
+		static float zComp;
+		static float color[4];
+
+		static size_t ssRowsVar;
+		static size_t ssColumnsVar;
+		static float animationSpeedVar;
+		static std::unordered_map<std::string, audioType> audioBGMMap;
+
+
+		// Temporary buffer for renaming object
+		static char renameBuffer[128]; // buffer for renaming
+		static int draggingIndex;		// variable for drag and drop reordering
+		static int renamingIndex;		// to track the object being renamed
+		static int newEntityID;         // ID counter for new objects
+
+		//static std::unordered_map<std::string, audioType> audioBGMMap{};
+		static std::unordered_map<std::string, textureType> textureMap;
+		//static std::vector<std::string> objectNames;
+		static std::unordered_map<entityType, std::string> objectNames;
 		//GLuint loadTexture(fileManagerType);
 		//static ImVec2 windowPos, windowSize;
 		sceneManagerType& sceneManager;
@@ -91,6 +186,7 @@ namespace png
 		eventManagerType& eventManager;
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
+	
 
 		currentContextType& currentContext = currentContextType::getInstance();
 

@@ -44,7 +44,9 @@ namespace png {
 		kSpriteSheet,
 		kBoxCollider2D,
 		kScript,
-		kName
+		kName,
+		kAnimator,
+		kText
 	};
 
 	struct nameComponentType {
@@ -57,6 +59,7 @@ namespace png {
 		float b; 
 		float a = 1;
 	};
+
 
 	
 	struct positionComponentType {
@@ -95,7 +98,7 @@ namespace png {
 		bool isPlaying;
 	};
 	
-	struct boxCollider2DComponentType {
+	struct boxCollider2DComponentType {		
 		float width, height;
 		bool isGrid;
 	};
@@ -104,7 +107,15 @@ namespace png {
 		std::string scriptName;
 		std::vector<entityType> referencedEntity;
 	};
+
+	struct animatorComponentType {
+		std::string controller;
+	};
 	////////////
+	struct textComponentType {
+		std::string text;
+		std::string ttf;
+	};
 	
 	/*
 		Base Class for different type of component array

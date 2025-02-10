@@ -89,7 +89,9 @@ namespace png {
 		this->createAssetsType<assetsType<meshType>>();
 		this->createAssetsType<assetsType<shaderType>>();
 		this->createAssetsType<assetsType<textureType>>();
+		this->createAssetsType<assetsType<fontType>>();
 		this->createAssetsType<assetsType<audioType>>();
+		this->createAssetsType<assetsType<controllerAssetType>>();
 
 		audioCheck(FMOD::System_Create(&fmodSystem));
 		//Initialise sound system with 32 channels
@@ -109,6 +111,12 @@ namespace png {
 			this->addAsset<textureType>(file.stem().string(), file.string());
 		}
 
+		// Load text from file
+		std::vector<fs::path> fontFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Font", ".ttf");
+		for (const fs::path& file : fontFiles) {
+			this->addAsset<fontType>(file.stem().string(), file.string());
+		}
+
 		// Load audio from file
 		std::vector<fs::path> musicFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/BGM", ".wav");
 		for (const fs::path& file : musicFiles) {
@@ -119,6 +127,12 @@ namespace png {
 		std::vector<fs::path> sfxFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Audio/SFX", ".wav");
 		for (const fs::path& file : sfxFiles) {
 			this->addAsset<audioType>(file.stem().string(), file.string(), audioType::SFX);
+		}
+
+		// Load Animation Controllers from file
+		std::vector<fs::path> controllerFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Animation/Controllers", ".json");
+		for (const fs::path& file : controllerFiles) {
+			this->addAsset<controllerAssetType>(file.stem().string(), file.string());
 		}
 
 
@@ -221,6 +235,89 @@ namespace png {
 		return;
 	}
 
+	//Load audio
+	template<>
+	void assetsManagerType::loadAsset<fontType>(fontType& font, std::string fileName) {
+
+		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
+
+		//std::cout << fileName << std::endl;
+		//if (audioSystemType::errorCheck(result) != 0 || !audio.sound) {
+		//	std::cerr << "Failed to load sound: " << fileName << std::endl;
+		//}
+		////Load volume 
+		//audio.volume = 0.5f;
+		//audio.type = type;
+		return;
+	}
+
+	// Load Animation Controller
+	template<>
+	void assetsManagerType::loadAsset<controllerAssetType>(controllerAssetType& controller, std::string fileName) {
+		// Load the animation controller from file
+		std::ifstream fileStream(fileName);
+		if (!fileStream) {
+			throw std::runtime_error("Failed to open file: " + fileName);
+		}
+		
+		rapidjson::Document document{};
+		fileManagerType::getInstance().readJSON(fileName, document);
+		
+		
+		//Deserializing the first tier
+		serialization::deserializeAssetData(controller,document);
+		if (!document["parameters"].IsArray()) {
+			throw std::runtime_error("Failed to load parameters from file: " + fileName);
+		}
+		if (document.HasMember("parameters")) {
+			rapidjson::Value& parameters = document["parameters"];
+			for (rapidjson::SizeType i = 0; i < parameters.Size(); i++) {
+				parameterControllerType newParam;
+				serialization::deserializeAssetData(newParam, parameters[i]);
+				controller.parameters.push_back(newParam);
+			}
+		}
+		if (!document["states"].IsArray()) {
+			throw std::runtime_error("Failed to load states from file: " + fileName);
+		}
+		if (document.HasMember("states")) {
+			rapidjson::Value& states = document["states"];
+			for (rapidjson::SizeType i = 0; i < states.Size(); i++) {
+				stateControllerType newState;
+				serialization::deserializeAssetData(newState, states[i]);
+				controller.states.push_back(newState);
+
+				//Deserializing transitions within state
+				if (!states[i]["transitions"].IsArray()) {
+					throw std::runtime_error("Failed to load transitions from file: " + fileName);
+				}
+				if (states[i].HasMember("transitions")) {
+					rapidjson::Value& transitions = states[i]["transitions"];
+					for (rapidjson::SizeType j = 0; j < transitions.Size(); j++) {
+						transitionControllerType newTransition;
+						serialization::deserializeAssetData(newTransition, transitions[j]);
+						controller.states[i].transitions.push_back(newTransition);
+
+						//Deserializing conditions within transition
+						if (!transitions[j]["conditions"].IsArray()) {
+							throw std::runtime_error("Failed to load conditions from file: " + fileName);
+						}
+						if (transitions[j].HasMember("conditions")) {
+							rapidjson::Value& conditions = transitions[j]["conditions"];
+							for (rapidjson::SizeType k = 0; k < conditions.Size(); k++) {
+								conditionsControllerType newCondition;
+								serialization::deserializeAssetData(newCondition, conditions[k]);
+								controller.states[i].transitions[j].conditions.push_back(newCondition);
+							}
+						}
+					}
+				}
+			}
+		}	
+		//controller.animationController = std::make_shared<AnimationController>(jsonFile);
+		return;
+	}
+
 	void assetsManagerType::deleteAllTextureAssets() {
 		try {
 		
@@ -236,7 +333,28 @@ namespace png {
 			auto& editableAssets = getAllEditableAssets<textureType>();
 			editableAssets.clear();
 
-			std::cout << "All assets successfully deleted." << std::endl;
+			//std::cout << "All assets successfully deleted." << std::endl;
+		}
+		catch (const std::exception& e) {
+			std::cerr << "Error deleting all assets: " << e.what() << std::endl;
+		}
+	}
+	void assetsManagerType::deleteAllFontAssets() {
+		try {
+
+			const assetsIDType& assetsID = getID<fontType>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<fontType>* typedAsset = dynamic_cast<assetsType<fontType>*>(asset.get());
+
+			if (typedAsset == nullptr) {
+				throw std::runtime_error("Failed dynamic_cast for assets type");
+			}
+
+
+			auto& editableAssets = getAllEditableAssets<fontType>();
+			editableAssets.clear();
+
+			//std::cout << "All assets successfully deleted." << std::endl;
 		}
 		catch (const std::exception& e) {
 			std::cerr << "Error deleting all assets: " << e.what() << std::endl;
@@ -323,6 +441,25 @@ namespace png {
 
 	}
 
+	template<>
+	void assetsManagerType::loadAllAssets<fontType>() {
+		// Load audio from file
+		//assetsIDType assetsID = getID<audioType>();
+		//std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+		//assetsType<audioType>* typedAsset = dynamic_cast<assetsType<audioType>*>(asset.get());
+
+		//typedAsset
+
+		std::vector<fs::path> fontFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Font", ".ttf");
+		for (const fs::path& file : fontFiles) {
+			this->addAsset<fontType>(file.stem().string(), file.string());
+
+		}
+
+
+
+	}
+
 	template<typename T>
 	void unloadAsset(T&){
 		throw("dont have the unload function for this asset type");
@@ -343,6 +480,12 @@ namespace png {
 	}
 
 	template <>
+	void unloadAsset(fontType&) {
+
+		return;
+	}
+
+	template <>
 	void unloadAsset(meshType& ){
 		//(void)mesh;
 		//TODO: fill in the unload function
@@ -356,4 +499,8 @@ namespace png {
 		glDeleteShader(shader.fragId);
 		//TODO: fill in the unload function
 	} 
+	template<>
+	void unloadAsset(controllerAssetType& controller) {
+		return;
+	}
 }

@@ -56,7 +56,7 @@ namespace png {
 		static void Exit();
 		static bool LoadFont(const std::string& fontPath, int fontSize, int texture_slot);
 		static void SetupRenderData();
-		static GLuint DrawText(const std::string& word, int fontSize, const glm::vec4 color);
+		static GLuint DrawText(const std::string& word, float x, float y, int fontSize, const glm::vec4 color);
 		static void RenderTextAsQuad(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color);
 		static void ClearCache();
 		static bool ReloadFont(const std::string& fontPath, int fontSize, int textureSize);

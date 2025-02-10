@@ -151,7 +151,6 @@ namespace png {
 	}
 
 	void engineType::run() {
-
 		levelEditor.Update(window->ptr_window, camera);
 		currentContext.update();
 
@@ -161,9 +160,15 @@ namespace png {
 		systemManager.update();
 		sceneManager.update();
 
+#ifdef ENABLE_EDITOR
+		//levelEditor.Update(window->ptr_window, camera);
 		gui::end();
 
 		gui::render();
+#else
+
+#endif
+		
 		//ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
 	
@@ -175,7 +180,7 @@ namespace png {
 		eventManager.dispatchEvent();
 
 		//Check for whether engine continue
-		if (glfwWindowShouldClose(window->ptr_window)) {
+		if (glfwWindowShouldClose(window->ptr_window) || currentContext.getInstance().getWindowContext().isQuiting()) {
 			quit();
 		}
 
@@ -184,7 +189,14 @@ namespace png {
 
 	void engineType::unload() {
 		RenderBatch::Shutdown();
+
+#ifdef ENABLE_EDITOR
+		//levelEditor.Update(window->ptr_window, camera);
 		gui::unload();
+
+#else
+
+#endif
 		systemManager.terminate();
 		scriptEngineType::getInstance().terminate();
 		assetsManager.terminate();

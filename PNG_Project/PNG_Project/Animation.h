@@ -11,6 +11,7 @@ This file defines the functions needed for animation.
 #include "System.h"
 #include "Factory.h"
 #include "NewInputHandler.h"
+#include "Assets.h"
 namespace png {
 
 	class animationSystemType : public baseSystemType {
@@ -26,14 +27,16 @@ namespace png {
 	protected:
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
+		std::unordered_map<entityType, std::unique_ptr<controllerType>> controllerMap;
+
 	};
 
-	//class editorInputLogicSystemType : public inputLogicSystemType {
-	//public:
-	//	editorInputLogicSystemType(factoryType& factoryRf) : inputLogicSystemType{ factoryRf } {}
-	//	void init() override;
-	//	void update() override;
-	//	void terminate() override;
-	//};
+	class editorAnimationSystemType : public animationSystemType {
+	public:
+		editorAnimationSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : animationSystemType{ factoryRf, assetsManagerRf }{}
+		void init() override;
+		void update() override;
+		void terminate() override;
+	};
 
 }

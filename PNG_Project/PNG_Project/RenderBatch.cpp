@@ -230,6 +230,7 @@ namespace png {
 		s_Data.TextureSlotIndex = 1;
 	}
 
+	
 	void RenderBatch::DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index) {
 		if (s_Data.IndexCount >= MaxIndexCount) {
 			EndBatch();
@@ -273,7 +274,7 @@ namespace png {
 	}
 
 	void RenderBatch::DrawQuad(const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index,
-								float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) {
+		float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) {
 		if (s_Data.IndexCount >= MaxIndexCount) {
 			EndBatch();
 			Flush();
@@ -313,34 +314,43 @@ namespace png {
 		s_Data.IndexCount += 6;
 	}
 
-	void RenderBatch::DrawString(const std::string& text, const glm::vec2& startPosition, const glm::vec2& size, const glm::vec4& color, int tex_index) {
+	void RenderBatch::DrawString(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index) {
 
-		float startX = startPosition.x;
-		float startY = startPosition.y;
-		float colorG = color.g;
+		float startX = position.x;
+		float startY = position.y;
 		
-		//float scalingFactor = size.y/10;
-		for (char c : text) {
-			// Retrieve the character data for the current character
+		for (char c : text)
+		{
 			if (s_Data.IndexCount >= MaxIndexCount) {
 				EndBatch();
 				Flush();
 				BeginBatch();
 			}
 
-			if (FontRenderer::CharMapList[0].find(c) != FontRenderer::CharMapList[0].end()) {
-				Character ch = FontRenderer::CharMapList[0][c];
+			Character ch = FontRenderer::CharMapList[0][c];
 
-				DrawQuad(glm::vec2(startX, startY), glm::vec2(size.x, size.y),
-					color,  // Ensure this is the correct color
-					tex_index,
-					ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
-					ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
+			bool isWideChar = (c == 'w' || c == 'm');
+			float xpos = startX + (ch.Bearing.x * size.x) / (isWideChar ? 60.f : 100.f);
 
-				startX += size.x;
-			}
+
+			// cringe fixed
+			bool isDescender = (c == 'p' || c == 'q' || c == 'g' || c == 'j' || c == 'y');
+			float ypos = startY + ((ch.Size.y * size.y) / 8.f) - ((ch.Bearing.y * size.y) / (isDescender ? 2.8f : 3.5f));
+
+
+			float w = ch.Size.x * size.x / 10.f;
+			float h = ch.Size.y * size.y / 10.f;
+
+			DrawQuad(glm::vec2(xpos, ypos + h), glm::vec2(w,h),
+				color,  // Ensure this is the correct color
+				tex_index,
+				ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
+				ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
+			
+			// this line set the x-bearing(advance for the next ch)
+			startX += ((isWideChar ? ch.Advance * 0.9f : ch.Advance) / 640.f) * size.x;
+
 		}
 	}
-
 }
 
