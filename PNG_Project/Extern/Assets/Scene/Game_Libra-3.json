@@ -81,11 +81,11 @@
                 "Script Name": "png.LeftBoard",
                 "Referenced Entities": [
                     3,
-                    9,
+                    4,
                     5,
                     6,
-                    8,
-                    20
+                    7,
+                    8
                 ]
             }
         },
@@ -128,12 +128,12 @@
             "Script Component": {
                 "Script Name": "png.RightBoard",
                 "Referenced Entities": [
-                    19,
+                    9,
                     10,
                     11,
                     12,
-                    21,
-                    13
+                    13,
+                    19
                 ]
             }
         },
@@ -334,7 +334,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -344.0,
+                "x": -232.0,
                 "y": -64.0,
                 "z": 3
             },
@@ -371,7 +371,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -232.0,
+                "x": 344.0,
                 "y": 152.0,
                 "z": 3
             },
@@ -519,7 +519,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 232.0,
+                "x": 344.0,
                 "y": -64.0,
                 "z": 3
             },
@@ -593,7 +593,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -316.0,
+                "x": -300.0,
                 "y": 370.0,
                 "z": 5
             },
@@ -618,7 +618,7 @@
                 "Height": 76.80000305175781
             },
             "Script Component": {
-                "Script Name": "png.tileUp",
+                "Script Name": "png.TileStar",
                 "Referenced Entities": []
             }
         },
@@ -634,7 +634,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -204.0,
+                "x": -180.0,
                 "y": 370.0,
                 "z": 5
             },
@@ -659,7 +659,7 @@
                 "Height": 76.80000305175781
             },
             "Script Component": {
-                "Script Name": "png.tileDown",
+                "Script Name": "png.TileStar",
                 "Referenced Entities": []
             }
         },
@@ -706,9 +706,9 @@
                 "id": 18
             },
             "Color Component": {
-                "r": 0.26966148614883423,
-                "g": 0.07602953910827637,
-                "b": 0.5150051116943359,
+                "r": 0.7023245692253113,
+                "g": 0.46739131212234497,
+                "b": 1.0,
                 "a": 1.0
             },
             "Position Component": {
@@ -749,8 +749,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 344.0,
-                "y": 152.0,
+                "x": 232.0,
+                "y": -64.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -786,8 +786,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 344.0,
-                "y": 44.0,
+                "x": 232.0,
+                "y": 152.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -815,43 +815,6 @@
             "entity": {
                 "signature": "00000000000000000000000111101110",
                 "id": 21
-            },
-            "Color Component": {
-                "r": 0.26966148614883423,
-                "g": 0.07602953910827637,
-                "b": 0.5150051116943359,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 344.0,
-                "y": -64.0,
-                "z": 4
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Grid_Empty"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 96.0,
-                "Height": 96.0
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000111101110",
-                "id": 22
             },
             "Color Component": {
                 "r": 0.36915820837020874,
@@ -888,7 +851,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000001111101110",
-                "id": 23
+                "id": 22
             },
             "Color Component": {
                 "r": 0.11031395196914673,
@@ -929,7 +892,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000001111101110",
-                "id": 24
+                "id": 23
             },
             "Color Component": {
                 "r": 0.8287004828453064,
@@ -965,14 +928,14 @@
             "Script Component": {
                 "Script Name": "png.Libra01",
                 "Referenced Entities": [
-                    38
+                    26
                 ]
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000000111101110",
-                "id": 25
+                "id": 24
             },
             "Color Component": {
                 "r": 0.8080750107765198,
@@ -1009,7 +972,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000000111101110",
-                "id": 26
+                "id": 25
             },
             "Color Component": {
                 "r": 0.6788294315338135,
@@ -1046,7 +1009,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000000111101110",
-                "id": 27
+                "id": 26
             },
             "Color Component": {
                 "r": 0.04705847427248955,
@@ -1055,8 +1018,8 @@
                 "a": 0.5080000162124634
             },
             "Position Component": {
-                "x": -219.7685546875,
-                "y": 2.3009033203125,
+                "x": 150.0,
+                "y": -54.0,
                 "z": 10
             },
             "Transform Matrix": {
@@ -1083,7 +1046,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000000111101110",
-                "id": 28
+                "id": 27
             },
             "Color Component": {
                 "r": 0.30458998680114746,
@@ -1120,7 +1083,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000000111101110",
-                "id": 29
+                "id": 28
             },
             "Color Component": {
                 "r": 0.8936982154846191,
@@ -1157,44 +1120,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000000111101110",
-                "id": 30
-            },
-            "Color Component": {
-                "r": 0.3737214207649231,
-                "g": 0.7925461530685425,
-                "b": 0.33547505736351013,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -232.0,
-                "y": -64.0,
-                "z": 3
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Grid_Empty"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 96.0,
-                "Height": 96.0
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000111101110",
-                "id": 31
+                "id": 29
             },
             "Color Component": {
                 "r": 0.6081230640411377,
@@ -1203,8 +1129,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 232.0,
-                "y": 152.0,
+                "x": 344.0,
+                "y": 44.0,
                 "z": 4
             },
             "Transform Matrix": {

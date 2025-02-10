@@ -153,7 +153,6 @@ namespace png
 
             string sceneString = sceneType.getCurrentScene();
 
-            #region Level 1
             if (sceneString == "Game_Libra-1")
             {
                 if (side == boardSide.left)
@@ -185,9 +184,7 @@ namespace png
                     #endregion
                 }
             }
-            #endregion
-            #region Level 2
-            if (sceneString == "Game_Libra-2")
+            else if (sceneString == "Game_Libra-2")
             {
                 if (side == boardSide.left)
                 {
@@ -218,9 +215,7 @@ namespace png
                     #endregion
                 }
             }
-            #endregion
-            #region Level 3
-            if (sceneString == "Game_Libra-3")
+            else if (sceneString == "Game_Libra-3")
             {
                 if (side == boardSide.left)
                 {
@@ -253,8 +248,6 @@ namespace png
                     #endregion
                 }
             }
-            #endregion
-            #region Level 4
             else if (sceneString == "Game_Libra-4")
             {
                 if (side == boardSide.left)
@@ -287,8 +280,106 @@ namespace png
                     #endregion
                 }
             }
-            #endregion
-            #region Level 8
+            else if (sceneString == "Game_Libra-5")
+            {
+                if (side == boardSide.left)
+                {
+                    #region Left Grid Types
+                    switch (entityIndex)
+                    {
+                        case 1:
+                            gridType = 1;
+                            break;
+                        default:
+                            gridType = 0;
+                            break;
+                    }
+                    #endregion
+                }
+                else
+                {
+                    #region Right Grid Types
+                    switch (entityIndex)
+                    {
+                        case 0:
+                            gridType = 1;
+                            break;
+                        default:
+                            gridType = 0;
+                            break;
+                    }
+                    #endregion
+                }
+            }
+            else if (sceneString == "Game_Libra-6")
+            {
+                if (side == boardSide.left)
+                {
+                    #region Left Grid Types
+                    switch (entityIndex)
+                    {
+                        case 1:
+                        case 3:
+                            gridType = 1;
+                            break;
+                        default:
+                            gridType = 0;
+                            break;
+                    }
+                    #endregion
+                }
+                else
+                {
+                    #region Right Grid Types
+                    switch (entityIndex)
+                    {
+                        case 3:
+                        case 4:
+                        case 5:
+                            gridType = 1;
+                            break;
+                        default:
+                            gridType = 0;
+                            break;
+                    }
+                    #endregion
+                }
+            }
+            else if (sceneString == "Game_Libra-7")
+            {
+                if (side == boardSide.left)
+                {
+                    #region Left Grid Types
+                    switch (entityIndex)
+                    {
+                        case 2:
+                        case 3:
+                        case 4:
+                            gridType = 1;
+                            break;
+                        default:
+                            gridType = 0;
+                            break;
+                    }
+                    #endregion
+                }
+                else
+                {
+                    #region Right Grid Types
+                    switch (entityIndex)
+                    {
+                        case 0:
+                        case 2:
+                        case 5:
+                            gridType = 1;
+                            break;
+                        default:
+                            gridType = 0;
+                            break;
+                    }
+                    #endregion
+                }
+            }
             else if (sceneString == "Game_Libra-8")
             {
                 if (side == boardSide.left)
@@ -326,7 +417,6 @@ namespace png
                     #endregion
                 }
             }
-            #endregion
 
             return gridType;
         }
@@ -413,10 +503,10 @@ namespace png
                     switch (entityIndex)
                     {
                         case 1:
-                            entID = new entityType(31);
+                            entID = new entityType(20);
                             break;
                         case 2:
-                            entID = new entityType(20);
+                            entID = new entityType(31);
                             break;
                         default:
                             entID = null;
@@ -451,6 +541,120 @@ namespace png
                     {
                         case 4:
                             entID = new entityType(27);
+                            break;
+                        default:
+                            entID = null;
+                            break;
+                    }
+                    #endregion
+                }
+            }
+            else if (sceneString == "Game_Libra-5")
+            {
+                if (side == boardSide.left)
+                {
+                    #region Left Grid Types
+                    switch (entityIndex)
+                    {
+                        case 1:
+                            entID = new entityType(6);
+                            break;
+                        default:
+                            entID = null;
+                            break;
+                    }
+                    #endregion
+                }
+                else
+                {
+                    #region Right Grid Types
+                    switch (entityIndex)
+                    {
+                        case 0:
+                            entID = new entityType(18);
+                            break;
+                        default:
+                            entID = null;
+                            break;
+                    }
+                    #endregion
+                }
+            }
+            else if (sceneString == "Game_Libra-6")
+            {
+                if (side == boardSide.left)
+                {
+                    #region Left Grid Types
+                    switch (entityIndex)
+                    {
+                        case 1:
+                            entID = new entityType(18);
+                            break;
+                        case 3:
+                            entID = new entityType(19);
+                            break;
+                        default:
+                            entID = null;
+                            break;
+                    }
+                    #endregion
+                }
+                else
+                {
+                    #region Right Grid Types
+                    switch (entityIndex)
+                    {
+                        case 3:
+                            entID = new entityType(20);
+                            break;
+                        case 4:
+                            entID = new entityType(21);
+                            break;
+                        case 5:
+                            entID = new entityType(22);
+                            break;
+                        default:
+                            entID = null;
+                            break;
+                    }
+                    #endregion
+                }
+            }
+            else if (sceneString == "Game_Libra-7")
+            {
+                if (side == boardSide.left)
+                {
+                    #region Left Grid Types
+                    switch (entityIndex)
+                    {
+                        case 2:
+                            entID = new entityType(17);
+                            break;
+                        case 3:
+                            entID = new entityType(18);
+                            break;
+                        case 4:
+                            entID = new entityType(20);
+                            break;
+                        default:
+                            entID = null;
+                            break;
+                    }
+                    #endregion
+                }
+                else
+                {
+                    #region Right Grid Types
+                    switch (entityIndex)
+                    {
+                        case 0:
+                            entID = new entityType(29);
+                            break;
+                        case 2:
+                            entID = new entityType(30);
+                            break;
+                        case 5:
+                            entID = new entityType(31);
                             break;
                         default:
                             entID = null;

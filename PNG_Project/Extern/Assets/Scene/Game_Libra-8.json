@@ -1335,8 +1335,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1920.0,
-                "Height": 520.0
+                "Width": 1661.0,
+                "Height": 177.0
             },
             "Script Component": {
                 "Script Name": "png.gameController",
@@ -1472,8 +1472,8 @@
                 "a": 0.5080000162124634
             },
             "Position Component": {
-                "x": -228.0,
-                "y": 94.6280517578125,
+                "x": -840.0,
+                "y": -67.3719482421875,
                 "z": 10
             },
             "Transform Matrix": {
