@@ -57,7 +57,7 @@ namespace png {
 
 		ctorWithParam = scriptEngineType::getInstance().getParentClass().getMethod(".ctor", 1);
 		onCreateMethod = scriptClass->getMethod("onCreate", 0);
-		onUpdateMethod = scriptClass->getMethod("onUpdate", 1);3,9,5,6,8,20
+		onUpdateMethod = scriptClass->getMethod("onUpdate", 1); 3, 9, 5, 6, 8, 20;
 
 		invokeCtorWithParam(entityID);
 	}
