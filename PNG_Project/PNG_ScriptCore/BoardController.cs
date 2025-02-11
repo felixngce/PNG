@@ -26,18 +26,18 @@ namespace png
         //    this.rightTileMap = rightTileMap;
         //}
 
-        public void SetLEntities(ref entityType[] leftEntities)
+        public void SetLEntities(ref entityType[] leftEntities, int row, int col)
         {
-            int rowColSize = (int)Math.Sqrt((double)(leftEntities.Count()));
+            //int rowColSize = (int)Math.Sqrt((double)(leftEntities.Count()));
             Array.Resize(ref leftGrids, leftEntities.Count());
 
-            for (int y = 0; y < rowColSize; y++)
+            for (int y = 0; y < row; y++)
             {
-                for (int x = 0; x < rowColSize; x++)
+                for (int x = 0; x < col; x++)
                 {
                     boardSide side = boardSide.left;
                     coordinate coord = new coordinate(x, y, side);
-                    int entityIndex = (y * rowColSize) + x;
+                    int entityIndex = (y * col) + x;
                     int gridType = getGridType(entityIndex, side);
                     entityType tileEntity = getActiveTile(entityIndex, side);
 
@@ -48,18 +48,18 @@ namespace png
             }
         }
 
-        public void SetREntities(ref entityType[] rightEntities)
+        public void SetREntities(ref entityType[] rightEntities, int row, int col)
         {
-            int rowColSize = (int)Math.Sqrt((double)(rightEntities.Count()));
+            //int rowColSize = (int)Math.Sqrt((double)(rightEntities.Count()));
             Array.Resize(ref rightGrids, rightEntities.Count());
 
-            for (int y = 0; y < rowColSize; y++)
+            for (int y = 0; y < row; y++)
             {
-                for (int x = 0; x < rowColSize; x++)
+                for (int x = 0; x < col; x++)
                 {
                     boardSide side = boardSide.right;
                     coordinate coord = new coordinate(x, y, side);
-                    int entityIndex = (y * rowColSize) + x;
+                    int entityIndex = (y * col) + x;
                     int gridType = getGridType(entityIndex, side);
                     entityType tileEntity = getActiveTile(entityIndex, side);
 
@@ -223,6 +223,8 @@ namespace png
                     switch (entityIndex)
                     {
                         case 1:
+                            gridType = 1;
+                            break;
                         case 5:
                             gridType = 1;
                             break;
@@ -238,6 +240,8 @@ namespace png
                     switch (entityIndex)
                     {
                         case 1:
+                            gridType = 1;
+                            break;
                         case 2:
                             gridType = 1;
                             break;

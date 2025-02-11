@@ -17,6 +17,7 @@ namespace png
         private float delayTime = 1f;
         private double elapsedTime = 0f;
         private bool isDelayTransition = false;
+        private bool initTransition = false;
 
         entityType[] transEntity = null;
         public bool restarting = false; // to change
@@ -135,7 +136,15 @@ namespace png
         {
             #region Visual Transition
             colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+
             colorType color = colorClass.color;
+            
+            if (!initTransition)
+            {
+                color.a = 1.0f;
+                initTransition = true;
+            }
+
             color.a = 1.0f - (float)(accumulatedTime / transitionTime);
             colorClass.color = color;
             #endregion
