@@ -104,8 +104,9 @@ namespace png {
 	}
 	
 	glViewport(0, 0, GLHelper::width, GLHelper::height);
-	
+#ifdef RUNTIME
 	glfwSetFramebufferSizeCallback(ptr_window, framebuffer_size_callback);
+#endif
 	return true;
 }
 

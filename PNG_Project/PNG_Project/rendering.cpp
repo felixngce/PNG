@@ -216,8 +216,10 @@ namespace png {
 		render();
 		
 		displayFrameBuffer(frameBufferTexture);
+#ifdef RUNTIME
 		rescaleFrameBuffer(frameBufferTexture);
 
+#endif
 		// Sends game frame to imgui to render as texture
 
 		//engineType::setTextureID(colorPickingFrameBufferTexture);
