@@ -10,25 +10,17 @@ namespace png
 {
     public class BoardController
     {
-        //private LeftBoard lBoard;
-        //private RightBoard rBoard;
-
         private boardGrid[] leftGrids = Array.Empty<boardGrid>();
         private boardGrid[] rightGrids = Array.Empty<boardGrid>();
         private boardGrid[] combinedGrid = Array.Empty<boardGrid>();
 
-        //int[] leftTileMap = { };
-        //int[] rightTileMap = { };
-
-        //public void SetTileMaps(int[] leftTileMap, int[] rightTileMap)
-        //{
-        //    this.leftTileMap = leftTileMap;
-        //    this.rightTileMap = rightTileMap;
-        //}
+        private int row, col;
 
         public void SetLEntities(ref entityType[] leftEntities, int row, int col)
         {
-            //int rowColSize = (int)Math.Sqrt((double)(leftEntities.Count()));
+            this.row = row;
+            this.col = col;
+
             Array.Resize(ref leftGrids, leftEntities.Count());
 
             for (int y = 0; y < row; y++)
@@ -723,6 +715,16 @@ namespace png
         public boardGrid[] getAllGrids() 
         {
             return leftGrids.Concat(rightGrids).ToArray();
+        }
+
+        public int getGridRow()
+        {
+            return row;
+        }
+
+        public int getGridCol()
+        {
+            return col;
         }
     }
 }

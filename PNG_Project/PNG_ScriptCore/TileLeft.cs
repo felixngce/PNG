@@ -35,7 +35,7 @@ namespace png
                 {
                     return false;
                 }
-                else if (activeGrid.getGridCoordinate().side == boardSide.right && activeGridCoord.x + 1 >= 3)
+                else if (activeGrid.getGridCoordinate().side == boardSide.right && activeGridCoord.x + 1 >= BoardController.Instance.getGridCol())
                 {
                     return false;
                 }

@@ -30,7 +30,7 @@ namespace png
                 coordinate targetGridCoord = new coordinate(activeGridCoord.x + (1 * flipSign), activeGridCoord.y, activeGridCoord.side);
 
                 // If target coord is out of bounds, it is not placeable
-                if (activeGrid.getGridCoordinate().side == boardSide.left && activeGridCoord.x + 1 >= 3)
+                if (activeGrid.getGridCoordinate().side == boardSide.left && activeGridCoord.x + 1 >= BoardController.Instance.getGridCol())
                 {
                     return false;
                 }
