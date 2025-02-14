@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.TimeZoneInfo;
 
 namespace png
 {
@@ -36,6 +37,12 @@ namespace png
             restartBtnPos = getComponent<positionComponentType>();
             //Get the transition entity (black texture)
             getReferencedEntities(ref transEntity);
+            colorComponentType colorClass = transEntity[0].getComponent<colorComponentType>();
+
+            colorType color = colorClass.color;
+
+            color.a = 1;
+            colorClass.color = color;
 
             //Play BGM
             audioType.playBGM("AirStageBGM");
