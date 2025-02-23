@@ -43,7 +43,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000000111101110",
                 "id": 1
             },
             "Color Component": {
@@ -76,18 +76,11 @@
                 "isGrid": false,
                 "Width": 352.0,
                 "Height": 483.0
-            },
-            "Script Component": {
-                "Script Name": "png.LeftBoard",
-                "Referenced Entities": [
-                    3,
-                    4
-                ]
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000000111101110",
                 "id": 2
             },
             "Color Component": {
@@ -120,13 +113,6 @@
                 "isGrid": false,
                 "Width": 352.0,
                 "Height": 483.0
-            },
-            "Script Component": {
-                "Script Name": "png.RightBoard",
-                "Referenced Entities": [
-                    5,
-                    6
-                ]
             }
         },
         {
@@ -394,7 +380,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 10
             },
             "Color Component": {
@@ -427,6 +413,10 @@
                 "isGrid": false,
                 "Width": 980.7999877929688,
                 "Height": 244.8000030517578
+            },
+            "Script Component": {
+                "Script Name": "png.Libra5",
+                "Referenced Entities": []
             }
         },
         {
@@ -507,7 +497,7 @@
                 "Height": 115.20000457763672
             },
             "Script Component": {
-                "Script Name": "png.Libra01",
+                "Script Name": "png.UIController",
                 "Referenced Entities": [
                     15
                 ]
@@ -599,8 +589,8 @@
                 "a": 0.6449999809265137
             },
             "Position Component": {
-                "x": -279.4670715332031,
-                "y": 2.0,
+                "x": -319.4670715332031,
+                "y": -38.0,
                 "z": 10
             },
             "Transform Matrix": {

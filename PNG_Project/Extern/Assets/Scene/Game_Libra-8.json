@@ -43,7 +43,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000000111101110",
                 "id": 1
             },
             "Color Component": {
@@ -76,25 +76,11 @@
                 "isGrid": false,
                 "Width": 352.0,
                 "Height": 483.0
-            },
-            "Script Component": {
-                "Script Name": "png.LeftBoard",
-                "Referenced Entities": [
-                    3,
-                    4,
-                    5,
-                    6,
-                    7,
-                    8,
-                    9,
-                    10,
-                    11
-                ]
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000000111101110",
                 "id": 2
             },
             "Color Component": {
@@ -127,20 +113,6 @@
                 "isGrid": false,
                 "Width": 352.0,
                 "Height": 483.0
-            },
-            "Script Component": {
-                "Script Name": "png.RightBoard",
-                "Referenced Entities": [
-                    12,
-                    13,
-                    14,
-                    15,
-                    16,
-                    17,
-                    18,
-                    19,
-                    20
-                ]
             }
         },
         {
@@ -1267,7 +1239,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 33
             },
             "Color Component": {
@@ -1300,6 +1272,10 @@
                 "isGrid": false,
                 "Width": 980.7999877929688,
                 "Height": 244.8000030517578
+            },
+            "Script Component": {
+                "Script Name": "png.Libra8",
+                "Referenced Entities": []
             }
         },
         {
@@ -1380,7 +1356,7 @@
                 "Height": 115.20000457763672
             },
             "Script Component": {
-                "Script Name": "png.Libra01",
+                "Script Name": "png.UIController",
                 "Referenced Entities": [
                     38
                 ]
@@ -1472,8 +1448,8 @@
                 "a": 0.5080000162124634
             },
             "Position Component": {
-                "x": -388.55731201171875,
-                "y": 0.40816640853881836,
+                "x": -486.55731201171875,
+                "y": 34.408203125,
                 "z": 10
             },
             "Transform Matrix": {

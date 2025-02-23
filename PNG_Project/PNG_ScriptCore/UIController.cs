@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -11,7 +12,7 @@ namespace png
     /// <summary>
     ///     Attached to restart button obj, to change
     /// </summary>
-    public class Libra01 : entityType
+    public class UIController : entityType
     {
         protected positionComponentType restartBtnPos;
 
@@ -25,10 +26,7 @@ namespace png
         bool entering = true;
         bool onUI = false;
 
-        int[] leftTileMap = { };
-        int[] rightTileMap = { };
-
-        public static Libra01 Instance;
+        public static UIController Instance;
 
         void onCreate()
         {
@@ -46,9 +44,6 @@ namespace png
 
             //Play BGM
             audioType.playBGM("AirStageBGM");
-
-            //Initialize the level data
-
         }
 
         void onUpdate(double dt)
