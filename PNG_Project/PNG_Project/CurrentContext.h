@@ -56,8 +56,14 @@ namespace png {
 		
 	};
 	
-	struct windowContextType {
+	class windowContextType {
+	public:
+		void quit() { toExit = true; }
+		bool isQuiting() { return toExit; }
+	public:
 		ImVec2 windowSize;
+	private:
+		bool toExit = false;
 	};
 
 	class fpsControlType {
@@ -94,6 +100,7 @@ namespace png {
 		bool hasDebug;
 		bool reloadScript;
 		bool reloadIndex;
+		bool cursorInGameDockspace;
 	};
 	
 	class currentContextType {

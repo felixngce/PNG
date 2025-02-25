@@ -83,7 +83,7 @@ namespace png {
 	void scriptConnectorType::setBGMVol(std::string audioName, double volume){
 		audioType& currBGMAudio = assetsManager->getAsset<audioType>(audioName);
 		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
-		audioSystemType::adjustBGM(volume);
+		audioSystemType::adjustBGM(static_cast<float>(volume));
 		audioSystemType::setChannelVolume(bgmChannelId, static_cast<float>(volume), currBGMAudio.volume);
 	}
 
@@ -129,6 +129,7 @@ namespace png {
 
 		ADD_INTERNAL_CALL(getCurrentScene);
 		ADD_INTERNAL_CALL(loadScene);
+		ADD_INTERNAL_CALL(quitGame);
 
 		ADD_INTERNAL_CALL(playBGM);
 		ADD_INTERNAL_CALL(stopBGM);
@@ -305,6 +306,14 @@ namespace png {
 			void loadScene(MonoString* scene) {
 				std::string sceneName{ mono_string_to_utf8(scene) };
 				scriptConnectorType::getInstance().transitionScene(sceneName);
+			}
+
+			void quitGame(){
+#ifdef ENABLE_EDITOR
+
+#else
+				currentContextType::getInstance().getWindowContext().quit();
+#endif
 			}
 
 			//Audio

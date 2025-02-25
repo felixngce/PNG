@@ -20,24 +20,23 @@ namespace png
 
         public override bool getIsPlaceable(boardGrid activeGrid)
         {
-            if (grids == null || activeGrid.getActiveTile() == null) return false;
-
-            for (int i = 0; i < grids.Count(); i++)
-            {
-                coordinate activeGridCoord = activeGrid.getGridCoordinate();
-                coordinate itrGridCoord = grids[i].getGridCoordinate();
-                coordinate targetGridCoord = new coordinate(activeGridCoord.x, activeGridCoord.y - 1, activeGridCoord.side);
-
-                // If target coord is out of bounds, it is not placeable
-                if (activeGridCoord.y - 1 < 0) { return false; }
-            }
+            if (grids == null || activeGrid.getActiveTile() != null) { return false; }
             return true;
         }
 
         protected override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
-           
-            base.triggerEffect(activeGrid, true);
+            isDraggable = false;
+
+            // Scale
+            xformComponentType transform = getComponent<xformComponentType>();
+            xFormType tileTransform = transform.transform;
+            tileTransform.scale = new vector2DType(1, 1);
+            transform.transform = tileTransform;
+
+            BoardController.Instance.placeTile(activeGrid, this);
+            activeGrid.setGridType(1);
+            base.triggerEffect(activeGrid, false);
         }
     }
 }

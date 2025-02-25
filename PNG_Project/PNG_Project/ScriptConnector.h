@@ -132,13 +132,55 @@ namespace png {
 		*/
 		void transitionScene(std::string scene);
 
+		/*
+		\brief
+			Play the BGM
+		\param audioName
+			std::string, BGM name (without extension)
+		*/
 		void playBGM(std::string audioName);
+		/*
+		\brief
+			Stop all BGM
+		*/
 		void stopBGM();
+		/*
+		\brief
+			Play the SFX
+		\param audioName
+			std::string, SFX name (without extension)
+		*/
 		void playSFX(std::string audioName);
 		void stopSFX(std::string audioName);
+		/*
+		\brief
+			set the BGM volume
+		\param audioName
+			std::string, BGM name (without extension)
+		\param volume
+			double, volume (range from 0 smallest to 1 largest)
+		*/
 		void setBGMVol(std::string, double volume);
+		/*
+		\brief
+			get the BGM volume
+		\return 
+			double, volume (range from 0 smallest to 1 largest)
+		*/
 		double getBGMVol();
+		/*
+		\brief
+			set the SFX volume
+		\param volume
+			double, volume (range from 0 smallest to 1 largest)
+		*/
 		void setSFXVol(double volume);
+		/*
+		\brief
+			get the SFX volume
+		\return
+			double, volume (range from 0 smallest to 1 largest)
+		*/
 		double getSFXVol();
 	protected:
 		/*
@@ -220,6 +262,9 @@ namespace png {
 			//Scene
 			MonoString* getCurrentScene();
 			void loadScene(MonoString* scene);
+
+			//Game
+			void quitGame();
 
 			//Audio
 			void playBGM(MonoString* audioName);

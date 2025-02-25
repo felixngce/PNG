@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -8,32 +9,65 @@ using static System.TimeZoneInfo;
 
 namespace png
 {
-    public class Libra01 : entityType
+    /// <summary>
+    ///     Attached to restart button obj, to change
+    /// </summary>
+    public class UIController : entityType
     {
         protected positionComponentType restartBtnPos;
 
-        entityType[] transEntity = null;
-        bool restarting = false;
-        bool entering = true;
+        private float delayTime = 1f;
+        private double elapsedTime = 0f;
+        private bool isDelayTransition = false;
+        private bool initTransition = false;
 
-        int[] leftTileMap = {};
-        int[] rightTileMap = {};
+        entityType[] transEntity = null;
+        public bool restarting = false; // to change
+        bool entering = true;
+        bool onUI = false;
+
+        public static UIController Instance;
 
         void onCreate()
         {
+            Instance = this; // To remove
+
             restartBtnPos = getComponent<positionComponentType>();
             //Get the transition entity (black texture)
             getReferencedEntities(ref transEntity);
+            colorComponentType colorClass = transEntity[0].getComponent<colorComponentType>();
+
+            colorType color = colorClass.color;
+
+            color.a = 1;
+            colorClass.color = color;
 
             //Play BGM
-            audioType.playBGM("StageABGM");
-
-            //Initialize the level data
-
+            audioType.playBGM("AirStageBGM");
         }
 
         void onUpdate(double dt)
         {
+            if (isDelayTransition)
+            {
+                elapsedTime += dt;
+                if (elapsedTime >= delayTime)
+                {
+                    isDelayTransition = false;
+                    sceneType.endSceneTransition(getSceneToLoad(), endTransitionFunction, transEntity, dt, 1.5);
+                }
+            }
+
+            //Activate transition if restarting
+            #region restart Transition
+            if (restarting)
+            {
+                sceneType.endSceneTransition(sceneType.getCurrentScene(), endTransitionFunction, transEntity, dt, 1.0);
+            }
+            #endregion
+
+            if (restarting) return;
+
             //Activate onEnter Transition
             #region onEnter Transition
             if (entering)
@@ -47,6 +81,12 @@ namespace png
                 getTextureSize(out vector2DType textureSize);
                 if (!gameController.Instance.getIsWin() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
                 {
+                    if (!onUI)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUI = true;
+                    }
+
                     toggleHighlight(true);
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
@@ -58,21 +98,14 @@ namespace png
                 else
                 {
                     toggleHighlight(false);
+                    onUI = false;
                 }
-
-                //Activate transition if restarting
-                #region restart Transition
-                if (restarting)
-                {
-                    sceneType.endSceneTransition(sceneType.getCurrentScene(), endTransitionFunction, transEntity, dt, 1.0);
-                }
-                #endregion
 
                 //Activate transition if exiting
                 #region onExit transition
                 if (gameController.Instance.endAnimation())
                 {
-                    sceneType.endSceneTransition("Game_Libra_1-1", endTransitionFunction, transEntity, dt, 1.0);
+                    isDelayTransition = true;
                 }
                 #endregion
             }
@@ -89,7 +122,7 @@ namespace png
 
         void endTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
-            #region visual Transition
+            #region Visual Transition
             colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
             colorType color = colorClass.color;
             color.a = (float)(accumulatedTime / transitionTime);
@@ -103,9 +136,17 @@ namespace png
 
         void enterTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
-            #region visual Transition
+            #region Visual Transition
             colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+
             colorType color = colorClass.color;
+            
+            if (!initTransition)
+            {
+                color.a = 1.0f;
+                initTransition = true;
+            }
+
             color.a = 1.0f - (float)(accumulatedTime / transitionTime);
             colorClass.color = color;
             #endregion
@@ -113,6 +154,44 @@ namespace png
             #region Audio Transition
             audioType.setBGMVol(accumulatedTime / transitionTime);
             #endregion
+        }
+
+        // TO CHANGE
+        private string getSceneToLoad()
+        {
+            if (sceneType.getCurrentScene() == "Game_Libra-1")
+            {
+                return "Game_Libra-2";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-2")
+            {
+                return "Game_Libra-3";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-3")
+            {
+                return "Game_Libra-4";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-4")
+            {
+                return "Game_Libra-5";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-5")
+            {
+                return "Game_Libra-6";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-6")
+            {
+                return "Game_Libra-7";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-7")
+            {
+                return "Game_Libra-8";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-8")
+            {
+                return "Main_Menu";
+            }
+            return "Main_Menu"; // default
         }
     }
 }

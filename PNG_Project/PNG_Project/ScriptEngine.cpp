@@ -85,7 +85,6 @@ namespace png {
 		scriptEngineData.rootDomain = mono_jit_init("PNG_Project_Runtime");
 		if (scriptEngineData.rootDomain == nullptr) {
 			throw("Failed to initialize Mono");
-			return;
 		}
 
 		// Create a new app domain

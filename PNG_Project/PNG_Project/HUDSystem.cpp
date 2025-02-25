@@ -36,8 +36,9 @@ namespace png
 	//ALL STATIC DATA
 	#define IM_MIN(A, B)            (((A) < (B)) ? (A) : (B))
 
-	size_t HUDSystem::initialAudioCount;
-	size_t HUDSystem::initialTextureCount;
+	size_t HUDSystem::initialAudioCount = 0;
+	size_t HUDSystem::initialTextureCount = 0;
+	size_t HUDSystem::initialFontCount = 0;
 
 	float HUDSystem::sfxVol;
 	float HUDSystem::masterSFXVol;
@@ -48,7 +49,7 @@ namespace png
 	int HUDSystem::prefabCount;
 
 	int HUDSystem::entityCount;
-	int HUDSystem::currItemIndex;
+	entityType HUDSystem::currItemIndex;
 	int HUDSystem::texItemIndex;
 	std::string HUDSystem::curScript;
 	int HUDSystem::audioBGMItemIndex;
@@ -57,6 +58,7 @@ namespace png
 	std::map<componentIDType, std::string> HUDSystem::components;
 	std::vector<std::string> HUDSystem::selectedComponents;
 	std::vector<std::string> HUDSystem::texKeys;
+	std::vector<std::string> HUDSystem::fontPaths;
 	std::vector<std::string> HUDSystem::audioKeys;
 	std::vector<std::string> HUDSystem::audioBGMKeys;
 	int HUDSystem::texCount;
@@ -74,6 +76,17 @@ namespace png
 	float HUDSystem::pos[2];
 	float HUDSystem::zComp;
 	float HUDSystem::color[4];
+
+	// Temporary buffer for renaming object
+	char HUDSystem::renameBuffer[128] = ""; // buffer for renaming
+	int HUDSystem::draggingIndex = -1;		// variable for drag and drop reordering
+	int HUDSystem::renamingIndex = -1;		// to track the object being renamed
+	int HUDSystem::newEntityID = 0;         // ID counter for new objects
+
+	//static std::unordered_map<std::string, audioType> audioBGMMap{};
+	std::unordered_map<std::string, textureType> HUDSystem::textureMap{};
+	//static std::vector<std::string> objectNames;
+	std::unordered_map<entityType, std::string> HUDSystem::objectNames;
 
 	float HUDSystem::timelineStart = 0.0f;
 	float HUDSystem::timelineEnd = 10.0f;
@@ -106,7 +119,7 @@ namespace png
 	float globalAlpha = 1.f;
 	float globalX = -0.98f;
 	float globalY = -0.85f;
-	bool globalEnable = true;
+	bool globalEnable = false;
 	char globalFps[16];
 
 
@@ -120,8 +133,11 @@ namespace png
 	entityType HUDSystem::curNewRefEntityID{ NO_ENTITY };
 
 	static bool deletionTrigger = false;
+	static bool deletionTriggerTextureInUse = false;
 	static std::string itemToDelete;
 	static bool popupOpened = false; // Track whether the popup was already opened
+	static bool popupOpenedTextureInUse = false; // Track whether the popup was already opened
+	static std::vector<entityType> entitiesToUpdate;
 	// Global variable to track popup state
 	bool showUnhandledAssetPopup = false;
 	std::string unhandledAssetName;
@@ -132,13 +148,14 @@ namespace png
 
 	static int item_current = 0;  // Set to default font index (0 for the first font)
 	int fontSize = 48;
-	const char* fontPaths[] = {
-		"../Extern/Assets/Font/BrawlerRegular.ttf",
-		"../Extern/Assets/Font/Brawler-Bold.ttf",
-		 "../Extern/Assets/Font/OpenSans-Regular.ttf",
-		  "../Extern/Assets/Font/OpenSans-Bold.ttf",
-		 "../Extern/Assets/Font/Libra.ttf"
-	};
+	//const char* fontPaths[] = {
+	//	"../Extern/Assets/Font/BrawlerRegular.ttf",
+	//	"../Extern/Assets/Font/Brawler-Bold.ttf",
+	//	 "../Extern/Assets/Font/OpenSans-Regular.ttf",
+	//	  "../Extern/Assets/Font/OpenSans-Bold.ttf",
+	//	 "../Extern/Assets/Font/Libra.ttf"
+	//};
+	// 
 	////const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
 	//const size_t NO_ENTITY = 5001; // or any other value that represents "none"
 	////float bg[3];
@@ -433,7 +450,7 @@ namespace png
 
 		// Temporary buffer for renaming object
 		static char renameBuffer[128] = ""; // buffer for renaming
-		static int draggingIndex = -1;		// variable for drag and drop reordering
+		static entityType draggingIndex = SIZE_MAX;		// variable for drag and drop reordering
 		static int renamingIndex = -1;		// to track the object being renamed
 		static int newEntityID = 0;         // ID counter for new objects
 
@@ -445,8 +462,11 @@ namespace png
 		
 		auto audioMap = assetsManager.getAllAssets<audioType>();
 		auto textMap = assetsManager.getAllAssets<textureType>();
+		auto fontfileMap = assetsManager.getAllAssets<fontType>();
+
 		initialAudioCount = countFilesInPath("../Extern/Assets/Audio/BGM") + countFilesInPath("../Extern/Assets/Audio/SFX");
 		initialTextureCount = countFilesInPath("../Extern/Assets/Sprites");
+		initialFontCount = countFilesInPath("../Extern/Assets/Font");
 
 		if (initialAudioCount != assetsManager.getAssetCount<audioType>()) {
 			assetsManager.deleteAllAudioAssets();
@@ -494,7 +514,47 @@ namespace png
 			}
 			selectedTex = NO_ENTITY;
 		}
+		if (initialFontCount != assetsManager.getAssetCount<fontType>()) {
+			assetsManager.deleteAllFontAssets();
+			assetsManager.loadAllAssets<fontType>();
+			// Recalculate the texture count after reloading
+			initialFontCount = assetsManager.getAssetCount<fontType>();
+
+			// UPDATE
+			/*fontCount = 0;*/
+			/*fontPaths.clear();*/
+			//fontfileMap.clear();
+			fontfileMap = assetsManager.getAllAssets<fontType>();
+
+			//std::cout << "font map: " << fontfileMap.size() << '\n';
+			for (std::unordered_map<std::string, fontType>::iterator i = fontfileMap.begin(); i != fontfileMap.end() && (texCount) < assetsManager.getAssetCount<fontType>(); ++i) {
+				//fontMap.insert({ i->first, i->second });
+				//fontKeys.emplace_back(i->first);
+				//fontCount++;
+				//std::cout << "text count: " << fontCount << '\n';
+				////add texture map
+
+			}
+			selectedTex = NO_ENTITY;
+		}
 		
+		static bool isFontLoaded = false;
+		if (!isFontLoaded) {
+			std::unordered_map<std::string, fontType>fontPathMap = assetsManager.getAllAssets<fontType>();
+			for (std::unordered_map<std::string, fontType>::iterator asset = fontPathMap.begin(); asset != fontPathMap.end(); ++asset) {
+				fontPaths.emplace_back(asset->first);
+
+				std::string pathfile = "../Extern/Assets/Font/" + asset->first + ".ttf";
+				if (FontRenderer::ReloadFont(pathfile, fontSize, 27)) {
+					isFontLoaded = true; // Mark font as loaded
+				}
+			}
+			/*for_each(std::begin(fontPathMap), std::end(fontPathMap), [&](const std::pair<std::string, fontType>& asset) {
+
+
+			});*/
+		}
+
 		glfwMakeContextCurrent(window);
 		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);*/
@@ -630,7 +690,7 @@ namespace png
 					fileNameScene = fileNameScene.substr(0, fileNameScene.find_last_of("."));
 					std::cout << "fileNameScene: " << fileNameScene << std::endl;
 					std::cout << "Instantiating Prefab: " << fileNameScene << std::endl;
-					int newEntityID = static_cast<int>(entitiesArr.size());
+					newEntityID = static_cast<int>(entitiesArr.size());
 					entitiesArr.push_back(newEntityID);
 
 					std::string newObjectName = "GameObject" + std::to_string(newEntityID);
@@ -827,7 +887,7 @@ namespace png
 		//	}
 		//}
 
-		for (int entityID : entitiesArr) {
+		for (entityType entityID : entitiesArr) {
 			if (objectNames.find(entityID) == objectNames.end()) {
 				objectNames[entityID] = "Object" + std::to_string(entityID);
 
@@ -839,8 +899,8 @@ namespace png
 		}
 		
 		for (int i = 0; i < entitiesArr.size(); i++) {
-			int entityID = entitiesArr[i];
-			ImGui::PushID(entityID);
+			entityType entityID = entitiesArr[i];
+			ImGui::PushID(static_cast<int>(entityID));
 			bool isSelected = (currItemIndex == entityID);
 
 			std::string entityName = objectNames[entityID]; // fetch name using Entity ID
@@ -880,7 +940,7 @@ namespace png
 						selectedEntity = entitiesArr[sourceIndex];
 					}*/
 
-					draggingIndex = -1; // Reset dragging state
+					draggingIndex = SIZE_MAX; // Reset dragging state
 				}
 				ImGui::EndDragDropTarget();
 			}
@@ -941,6 +1001,7 @@ namespace png
 		ImGui::InputFloat("Alpha", &globalAlpha, 0.0f, 255.0f, "% 0.3f");
 
 		gui::end();
+		*/
 
 		gui::begin("Audio");
 		//const std::vector<float> vol{};
@@ -1072,11 +1133,37 @@ namespace png
 				}
 				// Add a right-click context menu for files
 				if (ImGui::BeginPopupContextItem(relativePathString.c_str())) {
-
+					std::string currentfile = relativePathString.substr(relativePathString.find_last_of("\\") + 1);
+					itemToDelete = currentfile.substr(0, currentfile.find_last_of("."));
 
 					// Set up the delete action
 					if (ImGui::MenuItem("Delete File")) {
-						deletionTrigger = true;              // Trigger the confirmation
+						
+						
+
+						// Loop through all active entities
+						for (std::size_t i = 0; i < componentFactory.getMaxEntity(); ++i) {
+							if (!componentFactory.entityIsActive(i)) {
+								continue;  // Ignore inactive entities
+							}
+
+							// Check if the entity has a texture component
+							if (componentFactory.hasComponent<textureComponentType>(i)) {
+								const textureComponentType& texComp = componentFactory.getComponentData<textureComponentType>(i);
+								std::cout << "name: " << texComp.textureName << '\n';
+								std::cout << "name item to delete: " << itemToDelete << '\n';
+								// If this entity is using the texture we are deleting
+								if (texComp.textureName == itemToDelete) {
+									entitiesToUpdate.push_back(i);
+									deletionTriggerTextureInUse = true;
+
+								}	
+							}
+
+						}
+						if (entitiesToUpdate.empty()) {
+							deletionTrigger = true;              // Trigger the confirmation
+						}
 						itemToDelete = path.string();         // Save the file path
 						ImGui::CloseCurrentPopup();           // Close the context menu
 					}
@@ -1088,43 +1175,104 @@ namespace png
 					ImGui::OpenPopup("Confirm Deletion");
 					popupOpened = true;
 				}
+				// Open the confirmation popup if triggered
+				if (deletionTriggerTextureInUse && !popupOpenedTextureInUse) {
+					ImGui::OpenPopup("Confirm In Usage Texture Deletion");
+					popupOpenedTextureInUse = true;
+				}
+
+
+
 			}
-			// Confirm Deletion Popup
-			if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-				// Render the message only once per popup session
-				std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
-				ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
+			if (deletionTrigger) {
+				// Confirm Deletion Popup
+				if (ImGui::BeginPopupModal("Confirm Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+					// Render the message only once per popup session
+					std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
+					ImGui::Text("Are you sure you want to delete: %s?", fileName.c_str());
 
-				// "Yes" button deletes the file
-				if (ImGui::Button("Yes")) {
-					try {
-						std::filesystem::remove(itemToDelete);
-						std::cout << "Deleted file: " << fileName << std::endl;
+					// "Yes" button deletes the file
+					if (ImGui::Button("Yes")) {
+						try {
+							std::filesystem::remove(itemToDelete);
+							std::cout << "Deleted file: " << fileName << std::endl;
+						}
+						catch (const std::filesystem::filesystem_error& e) {
+							std::cerr << "Error deleting file: " << e.what() << std::endl;
+						}
+						// Reset state after deletion
+						deletionTrigger = false;
+						popupOpened = false;
+
+						ImGui::CloseCurrentPopup();
 					}
-					catch (const std::filesystem::filesystem_error& e) {
-						std::cerr << "Error deleting file: " << e.what() << std::endl;
+
+					ImGui::SameLine();
+
+					// "No" button cancels the operation
+					if (ImGui::Button("No")) {
+						// Reset state after cancellation
+						deletionTrigger = false;
+						popupOpened = false;
+
+						ImGui::CloseCurrentPopup();
 					}
-					// Reset state after deletion
-					deletionTrigger = false;
-					popupOpened = false;
-
-					ImGui::CloseCurrentPopup();
+				 ImGui::EndPopup();
 				}
+				/*End Assets Explorer Here*/
+			}
+			else if (deletionTriggerTextureInUse) {
+				// Confirm Deletion Popup
+				if (ImGui::BeginPopupModal("Confirm In Usage Texture Deletion", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+					// Render the message only once per popup session
+					std::string fileName = itemToDelete.substr(itemToDelete.find_last_of("\\") + 1);
+					ImGui::Text("This texture is currently in use. Are you sure you want to delete: %s?", fileName.c_str());
+					std::cout << "entities to update: " << entitiesToUpdate.size() << '\n';
+					// "Yes" button deletes the file
+					if (ImGui::Button("Yes")) {
+						try {
+							// Loop through entities that are using the texture and delete/remove them
+							for (entityType entityId : entitiesToUpdate) {
+								// Check if the entity has the texture component
+								if (componentFactory.hasComponent<textureComponentType>(entityId)) {
+									//change texture
+									textureComponentType texture{};
+									texture.textureName = "Tile_Cracked_Star_Fill";
+									componentFactory.setComponent<textureComponentType>(entityId, texture);
 
-				ImGui::SameLine();
+								}
+								
+							}
+							objectNames.clear();
+							std::filesystem::remove(itemToDelete);
+							std::cout << "Deleted file: " << fileName << std::endl;
+							entitiesToUpdate.clear();
+						}
+						catch (const std::filesystem::filesystem_error& e) {
+							std::cerr << "Error deleting file: " << e.what() << std::endl;
+						}
+						// Reset state after deletion
+						deletionTriggerTextureInUse = false;
+						popupOpenedTextureInUse = false;
 
-				// "No" button cancels the operation
-				if (ImGui::Button("No")) {
-					// Reset state after cancellation
-					deletionTrigger = false;
-					popupOpened = false;
+						ImGui::CloseCurrentPopup();
+					}
 
-					ImGui::CloseCurrentPopup();
+					ImGui::SameLine();
+
+					// "No" button cancels the operation
+					if (ImGui::Button("No")) {
+						// Reset state after cancellation
+						deletionTriggerTextureInUse = false;
+						popupOpenedTextureInUse = false;
+
+						ImGui::CloseCurrentPopup();
+					}
+				  ImGui::EndPopup();
 				}
-				ImGui::EndPopup();
+				
 			}
 			ImGui::End();
-			/*End Assets Explorer Here*/
 		}
 		
 
@@ -1518,18 +1666,18 @@ namespace png
 			if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
 				scriptComponentType nameData = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity);
 				
-				std::string nameBox = nameData.scriptName;
+				curRefEntity= nameData.scriptName;
 				std::vector<entityType> s = nameData.referencedEntity;
 				scriptFn();
 			}
 			//@gabriel incomplete & wrong variable names, throws an error ? idk why
-			//if (componentFactory.hasComponent<textComponentType>(HUDSystem::selectedEntity)) {
-			//	textComponentType textData = componentFactory.getComponentData<textComponentType>(HUDSystem::selectedEntity);
-			//	//This part change to ur own variable, not a declaration of a string
-			//	std::string textBox = textData.text;
-			//	std::string textFile = textData.fontFilePath;
-			//	//textFn();
-			//}
+			if (componentFactory.hasComponent<textComponentType>(HUDSystem::selectedEntity)) {
+				textComponentType textData = componentFactory.getComponentData<textComponentType>(HUDSystem::selectedEntity);
+				//This part change to ur own variable, not a declaration of a string
+				std::string textBox = textData.text;
+				std::string textFile = textData.ttf;
+				textFn();
+			}
 			
 		}
 		//ideally add or delete component
@@ -1921,49 +2069,13 @@ namespace png
 		}
 		*/
 
-		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
 
-		// Ensure the initial font is loaded before displaying the UI
-		static bool isFontLoaded = false;
-		if (!isFontLoaded) {
-			if (FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
-				isFontLoaded = true; // Mark font as loaded
-			}
-		}
-
-		if (ImGui::Combo("Font Type", &item_current, fontPaths, IM_ARRAYSIZE(fontPaths))) {
-			if (item_current >= 0 && item_current < IM_ARRAYSIZE(fontPaths)) {
-				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
-				if (!FontRenderer::ReloadFont(fontPaths[item_current], fontSize, 27)) {
-					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
-				}
-			}
-		}
-
-
-		// CHANGING INTO SCRIPT
-		static bool textColumnsChange = false;
-		if (ImGui::Button("Create Text")) {
-			//componentFactory.addEntity @SERENE HERE
-
-			if (globalText != NULL || globalText != "") {
-				textComponentType textComponentExample;
-				textComponentExample.text = globalText;
-				textComponentExample.ttf = fontPaths[item_current];
-				//positionComponentType texpos
-				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
-
-				textColumnsChange = true;
-				componentFactory.addTextEntity(textComponentExample);
-				objectNames.clear();
-			}
-		}
-
-		
+#endif
 		// FPS Enable/Disable
+#ifdef ENABLE_EDITOR
+		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		glfwSetKeyCallback(window, key_callback);
 
-		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		gui::end();
 		gui::begin("Debugging Window");
 		ImGui::BeginChild("scrolling");
@@ -1983,7 +2095,7 @@ namespace png
 		pngDebug::output(ssdf, r, g, blue);
 		*/
 		/////////////////////////// FPS //////////////////////////////
-		int currentFPS = currentContext.getFPSControl().getCurrentFPS();
+		int currentFPS = static_cast<int>(currentContext.getFPSControl().getCurrentFPS());
 
 
 		std::snprintf(globalFps, sizeof(globalFps), "%d", currentFPS);  // Format to 2 decimal places
@@ -2048,6 +2160,49 @@ namespace png
 		glClear(GL_COLOR_BUFFER_BIT);
 
 		return true;
+	}
+
+	void HUDSystem::textFn() {
+
+		ImGui::InputTextWithHint("Text", "Add text here", globalText, 256);
+
+		// Ensure the initial font is loaded before displaying the UI
+	
+		if (ImGui::Combo("Font Type", &item_current, 
+			[](void* data, int idx, const char** out_text) {
+				auto& vec = *static_cast<std::vector<std::string>*>(data);
+				if (idx < 0 || idx >= vec.size()) return false;
+				*out_text = vec[idx].c_str();
+				return true;
+			},
+			static_cast<void*>(&fontPaths), fontPaths.size())) {
+			if (item_current >= 0 && item_current < fontPaths.size()) {
+				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
+				std::string pathfile = "../Extern/Assets/Font/" + fontPaths[item_current] + ".ttf";
+				if (!FontRenderer::ReloadFont(pathfile, fontSize, 27)) {
+					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
+				}
+			}
+		}
+
+
+		// CHANGING INTO SCRIPT
+		static bool textColumnsChange = false;
+		if (ImGui::Button("Create Text")) {
+			//componentFactory.addEntity @SERENE HERE
+
+			if (globalText != NULL && globalText != "") {
+				textComponentType textComponentExample;
+				textComponentExample.text = globalText;
+				textComponentExample.ttf = fontPaths[item_current];
+				//positionComponentType texpos
+				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
+
+				textColumnsChange = true;
+				componentFactory.addTextEntity(textComponentExample);
+				objectNames.clear();
+			}
+		}
 	}
 
 	void HUDSystem::rotationFn() {

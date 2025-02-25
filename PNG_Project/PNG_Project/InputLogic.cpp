@@ -80,10 +80,12 @@ namespace png {
 
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), [this](const InputEvents::Event& event) {
 			if (const auto* mouseEvent = dynamic_cast<const InputEvents::MouseScrollEvent*>(&event)) {
-				float camOrthoSize = engineType::getOrthographicSize();
-				float newOrthoSize = camOrthoSize + (float)mouseEvent->yoffset * -10.f;
-				newOrthoSize = std::clamp(newOrthoSize, 10.f, 3000.f);
-				engineType::setOrthographicSize(newOrthoSize);
+				if (InputHandler::isMouseInScene) {
+					float camOrthoSize = engineType::getOrthographicSize();
+					float newOrthoSize = camOrthoSize + (float)mouseEvent->yoffset * -10.f;
+					newOrthoSize = std::clamp(newOrthoSize, 10.f, 3000.f);
+					engineType::setOrthographicSize(newOrthoSize);
+				}
 			}
 		});
 	}

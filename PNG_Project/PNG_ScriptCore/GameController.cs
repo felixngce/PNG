@@ -68,7 +68,7 @@ namespace png
 
         public void handleWin()
         {
-            Console.WriteLine("WIN");
+            //Console.WriteLine("WIN");
             audioType.playSFX("LevelSolved");
             isWin = true;
             isSliding = true; // Trigger sliding on win
