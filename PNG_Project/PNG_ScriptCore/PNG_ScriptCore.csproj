@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="Audio.cs" />
     <Compile Include="File.cs" />
+    <Compile Include="Libra9.cs" />
     <Compile Include="Libra8.cs" />
     <Compile Include="Libra7.cs" />
     <Compile Include="Libra6.cs" />

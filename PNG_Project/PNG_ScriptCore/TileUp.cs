@@ -32,7 +32,7 @@ namespace png
                 if (activeGridCoord.y + 1 >= BoardController.Instance.getGridRow()) { return false; }
 
                 // If grid above it has an active tile, it is not placeable
-                if (itrGridCoord == targetGridCoord && grids[i].getActiveTile() != null) { return false; }
+                if (itrGridCoord == targetGridCoord && (grids[i].getGridType() == -1 || grids[i].getActiveTile() != null)) { return false; }
             }
             return true;
         }

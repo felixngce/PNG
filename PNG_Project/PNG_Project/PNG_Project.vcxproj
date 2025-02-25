@@ -101,7 +101,7 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     <ClCompile>
       <WarningLevel>Level4</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)Extern\mono\include;$(SolutionDir)Extern\rapidjson\include;$(SolutionDir)Extern\GLFW\include;$(SolutionDir)Extern\glad\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\freetype\include;$(SolutionDir)Extern\FMOD_API\core\inc;$(SolutionDir)Extern\FMOD_API\studio\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
