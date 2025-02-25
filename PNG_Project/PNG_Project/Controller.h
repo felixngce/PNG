@@ -1,11 +1,6 @@
 #pragma once
 
-#include <vector>
-#include <memory>
-#include <typeindex>
-#include <utility>
-#include <string>
-#include "Assets.h"
+
 /*!************************************************************************
 \file   Controller.h
 \author Felix Ng Chin Ee, 2301432, f.ng
@@ -15,6 +10,14 @@
 \brief
 This file declares the animation controller class
 **************************************************************************/
+
+#include <vector>
+#include <memory>
+#include <typeindex>
+#include <utility>
+#include <string>
+#include "Assets.h"
+
 namespace png {
 	struct parameterControllerType {
 		std::string name;
