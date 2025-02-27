@@ -313,8 +313,18 @@ namespace png {
 
 		s_Data.IndexCount += 6;
 	}
+	void printGLMMatrix2(const glm::mat4& matrix) {
+		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
+		for (int i = 0; i < 4; ++i) {
+			std::cout << "| ";
+			for (int j = 0; j < 4; ++j) {
+				std::cout << matrix[i][j] << " ";
+			}
+			std::cout << "|" << std::endl;
+		}
+	}
+	void RenderBatch::DrawString(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index, const glm::mat4& vp, const glm::mat4 model) {
 
-	void RenderBatch::DrawString(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index) {
 
 		float startX = position.x;
 		float startY = position.y;
@@ -341,7 +351,18 @@ namespace png {
 			float w = ch.Size.x * size.x / 10.f;
 			float h = ch.Size.y * size.y / 10.f;
 
-			DrawQuad(glm::vec2(xpos, ypos + h), glm::vec2(w,h),
+			glm::vec4 pos3D = glm::vec4(xpos, ypos+h, 0.0f, 1.0f);
+			//std::cout << "pos3D: " << pos3D.x << " " << pos3D.y << " " << std::endl;
+			// m * v * p * pos
+			//glm::vec2 modelPos = glm::vec2(model * pos3D);
+			//std::cout << "modelPos: " << modelPos.x << " " << modelPos.y << " " << std::endl;
+
+			//glm::vec2 aftProjPos = glm::vec2(vp * glm::vec4(modelPos, 0.0f, 1.0f));
+			//std::cout << "aftProjPos: " << aftProjPos.x << " " << aftProjPos.y << " " << std::endl;
+
+			glm::vec4 finalPos = vp * model * pos3D;
+			//std::cout << "finalPosV4: " << finalPos.x << " " << finalPos.y << " " << finalPos.z << " " << finalPos.w << std::endl;
+			DrawQuad(glm::vec2(finalPos.x, finalPos.y), glm::vec2(w,h),
 				color,  // Ensure this is the correct color
 				tex_index,
 				ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
@@ -349,6 +370,7 @@ namespace png {
 			
 			// this line set the x-bearing(advance for the next ch)
 			startX += ((isWideChar ? ch.Advance * 0.9f : ch.Advance) / 640.f) * size.x;
+
 
 		}
 	}

@@ -372,6 +372,8 @@ namespace png {
 	
 	void factoryType::addTextEntity(textComponentType& textComponentExample) {
 		entityType sqrEntityId{};
+		std::cout << "Adding text entity" << std::endl;
+		std::cout << sqrEntityId << std::endl;
 		sqrEntityId = addEntity();
 
 		//Randomly generate pos for square	

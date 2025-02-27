@@ -43,7 +43,7 @@ namespace png {
 
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				if (i == 7) {
-					std::cout << "hit" << std::endl;
+					std::cout << "here" << std::endl;
 				}
 				xformMatrixComponentType xformMatrixData{};
 

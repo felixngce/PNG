@@ -2199,7 +2199,48 @@ namespace png
 				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
 
 				textColumnsChange = true;
-				componentFactory.addTextEntity(textComponentExample);
+				//componentFactory.addTextEntity(textComponentExample);
+				//componentFactory.setComponent<textComponentType>(HUDSystem::selectedEntity, textComponentExample);
+				//textureComponentType textureData{};
+				//textureData.textureName = "";
+				//componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity, textureData);
+
+
+				//componentFactory.removeComponent<nameComponentType>(HUDSystem::selectedEntity);
+
+				//Randomly generate pos for square	
+				// 
+
+				//float posX = getRandomFloat(-0.95f,0.95f);
+				//float posY = getRandomFloat(-0.95f, 0.95f);
+
+
+
+
+
+				//velocityComponentType velocity{ Vector2DType{0.0f, 0.0f} };
+				//setComponent<velocityComponentType>(sqrEntityId, velocity);
+
+				//float scalex = getRandomFloat(0.1f, 0.5f);
+				//float scaley = getRandomFloat(0.1f, 0.5f);
+
+
+				//xformMatrixComponentType xformMatrix{};
+				//componentFactory.setComponent<xformMatrixComponentType>(HUDSystem::selectedEntity, xformMatrix);
+
+				//xformMatrixComponentType xformMatrix{};
+				//componentFactory.setComponent<xformMatrixComponentType>(HUDSystem::selectedEntity
+				//	, xformMatrix);
+
+				textureComponentType texture{};
+				texture.textureName = "";
+				componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity
+					, texture);
+
+				componentFactory.setComponent<textComponentType>(HUDSystem::selectedEntity, textComponentExample);
+
+
+
 				objectNames.clear();
 			}
 		}
