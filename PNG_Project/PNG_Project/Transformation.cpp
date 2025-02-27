@@ -40,8 +40,11 @@ namespace png {
 		
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 
+			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+				if (i == 7) {
+					std::cout << "hit" << std::endl;
+				}
 				xformMatrixComponentType xformMatrixData{};
 
 				Matrix4x4::Mtx44Identity(xformMatrixData.xformMatrix);
