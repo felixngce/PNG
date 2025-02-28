@@ -57,6 +57,7 @@ namespace png {
 		void createDebuggingLinesMesh();
 		void setupQuadGeometry();
 		void setupFrameBuffer();
+		void rescaleFrameBuffer(GLuint);
 		void clearFrameBufferColor();
 		void populateMatchingEntities();
 		

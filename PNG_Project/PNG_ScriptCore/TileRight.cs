@@ -30,7 +30,7 @@ namespace png
                 coordinate targetGridCoord = new coordinate(activeGridCoord.x + (1 * flipSign), activeGridCoord.y, activeGridCoord.side);
 
                 // If target coord is out of bounds, it is not placeable
-                if (activeGrid.getGridCoordinate().side == boardSide.left && activeGridCoord.x + 1 >= 3)
+                if (activeGrid.getGridCoordinate().side == boardSide.left && activeGridCoord.x + 1 >= BoardController.Instance.getGridCol())
                 {
                     return false;
                 }
@@ -40,7 +40,7 @@ namespace png
                 }
 
                 // If grid above it has an active tile, it is not placeable
-                if (itrGridCoord == targetGridCoord && grids[i].getActiveTile() != null) { return false; }
+                if (itrGridCoord == targetGridCoord && (grids[i].getGridType() == -1 || grids[i].getActiveTile() != null)) { return false; }
             }
             return true;
         }
