@@ -99,7 +99,9 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onCurrEntityDel);
 		//gui::init(window->ptr_window);
+#ifdef ENABLE_EDITOR
 		levelEditor.initialize(window->ptr_window);
+#endif
 		GLHelper::windowStatus = window->ptr_window;
 		//GLHelper::toggleFullscreen(window->ptr_window);
 		

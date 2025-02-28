@@ -129,6 +129,7 @@ namespace png {
 
 		ADD_INTERNAL_CALL(getCurrentScene);
 		ADD_INTERNAL_CALL(loadScene);
+		ADD_INTERNAL_CALL(quitGame);
 
 		ADD_INTERNAL_CALL(playBGM);
 		ADD_INTERNAL_CALL(stopBGM);
