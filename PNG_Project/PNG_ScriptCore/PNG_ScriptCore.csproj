@@ -35,7 +35,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Runtime|AnyCPU'">
     <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\Runtime\</OutputPath>
+    <OutputPath>..\bin\Runtime\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <DebugType>full</DebugType>
     <PlatformTarget>AnyCPU</PlatformTarget>
