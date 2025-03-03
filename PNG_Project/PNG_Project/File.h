@@ -65,6 +65,8 @@ namespace png {
         void forEachFileInDirectory(const std::string& directory, const std::function<void(const std::filesystem::directory_entry&)>func);
         std::vector<std::filesystem::path> getFilesByExtension(const std::string& dirPath, const std::string& extension);
         std::filesystem::path findFileInDirectory(const std::string& dirPath, const std::string& targetFileName);
+        bool doesDirectoryExist(const std::string& path);
+
 
         /*
         \brief

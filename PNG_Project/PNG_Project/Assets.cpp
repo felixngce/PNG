@@ -89,6 +89,7 @@ namespace png {
 		this->createAssetsType<assetsType<meshType>>();
 		this->createAssetsType<assetsType<shaderType>>();
 		this->createAssetsType<assetsType<textureType>>();
+		this->createAssetsType<assetsType<spriteSheetType>>();
 		this->createAssetsType<assetsType<fontType>>();
 		this->createAssetsType<assetsType<audioType>>();
 		this->createAssetsType<assetsType<controllerAssetType>>();
@@ -109,6 +110,27 @@ namespace png {
 		std::vector<fs::path> spriteFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Sprites", ".png");
 		for (const fs::path& file : spriteFiles) {
 			this->addAsset<textureType>(file.stem().string(), file.string());
+		}
+
+		// Load spriteSheets from file
+		std::string baseSSPath = "../Extern/Assets";
+		std::vector<fs::path> spriteSheetFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/SpriteSheets", ".png");
+		for (const fs::path& file : spriteSheetFiles) {
+			this->addAsset<spriteSheetType>(file.stem().string(), file.string());
+			spriteSheetType tempSheet{};
+			fs::path metaDatapath = fileManagerType::getInstance().findFileInDirectory("../Extern/Assets/SpriteSheetMetaData", file.stem().string() + ".json");
+			if (metaDatapath.empty()) {
+				tempSheet.spriteSheetName = file.stem().string();
+				tempSheet.columns = 1;
+				tempSheet.rows = 1;
+				addMetaData<spriteSheetType>(tempSheet, file.stem().string());	
+			}
+			else {
+				//if (
+				//	//Compare the last modified time of the sprite sheet and the metadata
+				//	)
+			}
+
 		}
 
 		// Load text from file
@@ -184,6 +206,17 @@ namespace png {
 		texture.width = width;
 		texture.height = height;
 		return;
+	}
+
+	// Load spriteSheets
+	template<>
+	void assetsManagerType::loadAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName) {
+		// Load the whole sprite sheet form file
+		//loadAsset<textureType>(spriteSheet.spriteSheetTexture, fileName);
+
+		// Pull metadata data and check for splice
+
+		
 	}
 
 	// Load shaders
@@ -316,6 +349,35 @@ namespace png {
 		}	
 		//controller.animationController = std::make_shared<AnimationController>(jsonFile);
 		return;
+	}
+
+	template<>
+	void assetsManagerType::addMetaData<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName) {
+		std::string filePath = "../Extern/Assets/SpriteSheetMetadata/" + fileName + ".json";
+		rapidjson::Document document;
+		document.SetObject();
+		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+
+		rapidjson::Value spriteSheetName;
+		spriteSheetName.SetString(spriteSheet.spriteSheetName.c_str(), spriteSheet.spriteSheetName.size(), allocator);
+		document.AddMember("spriteSheetName", spriteSheetName, allocator);
+
+		rapidjson::Value rows;
+		rows.SetUint64(spriteSheet.rows);
+		document.AddMember("rows", rows, allocator);
+
+		rapidjson::Value columns;
+		columns.SetUint64(spriteSheet.columns);
+		document.AddMember("columns", columns, allocator);
+
+		auto now = std::chrono::system_clock::now();
+		std::time_t time = std::chrono::system_clock::to_time_t(now);
+		rapidjson::Value lastSliced(time);
+		document.AddMember("lastSliced", lastSliced, allocator);
+
+		fileManagerType::getInstance().writeJSON(filePath, document);
+		//Call splice function
+		
 	}
 
 	void assetsManagerType::deleteAllTextureAssets() {
@@ -476,6 +538,11 @@ namespace png {
 	template <>
 	void unloadAsset(textureType&) {
 
+		return;
+	}
+
+	template<>
+	void unloadAsset(spriteSheetType&) {
 		return;
 	}
 

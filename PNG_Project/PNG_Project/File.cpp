@@ -90,6 +90,10 @@ namespace png {
         return targetPath; // Returns an empty path if not found
     }
 
+    bool fileManagerType::doesDirectoryExist(const std::string& path) {
+		return std::filesystem::exists(path) && std::filesystem::is_directory(path);
+    }
+
     bool fileManagerType::writeJSON(const std::string& filePath, const rapidjson::Document& document) {
         rapidjson::StringBuffer buffer;
         rapidjson::PrettyWriter<rapidjson::StringBuffer> writer{ buffer };

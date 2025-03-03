@@ -371,3 +371,11 @@ Tue Feb 11 06:51:31 2025
 Attempt to getData to asset
 Tue Feb 11 14:48:51 2025
 accessing invalid component
+Tue Mar  4 04:01:18 2025
+No Assets Type found
+Tue Mar  4 04:04:18 2025
+No Assets Type found
+Tue Mar  4 04:05:12 2025
+No Assets Type found
+Tue Mar  4 04:05:47 2025
+No Assets Type found

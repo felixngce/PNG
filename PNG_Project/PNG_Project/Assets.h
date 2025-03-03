@@ -65,6 +65,14 @@ namespace png {
 		int height;
 	};
 
+	struct spriteSheetType {
+		std::string spriteSheetName;
+		std::map<std::string, textureType> spriteMap;
+		textureType spriteSheetTexture;
+		int rows;
+		int columns;
+	};
+
 	struct fontType {
 		std::string fontFile;
 	};
@@ -74,7 +82,6 @@ namespace png {
 		std::string entryState;
 		std::vector<parameterControllerType> parameters;
 		std::vector<stateControllerType> states;
-
 	};
 
 
@@ -207,6 +214,14 @@ namespace png {
 				}
 			}
 		}
+
+
+		template<typename T>
+		void addMetaData(T&, std::string) = delete;
+
+
+		template<>
+		void addMetaData<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
 
 		//template <typename T>
 		//void addAsset(std::string key, std::string fileName1, std::string fileName2) {
@@ -356,6 +371,8 @@ namespace png {
 	void unloadAsset(audioType&);
 	template<>
 	void unloadAsset(textureType&);
+	template<>
+	void unloadAsset(spriteSheetType&);
 	template<>
 	void unloadAsset(fontType&);
 	template<>
