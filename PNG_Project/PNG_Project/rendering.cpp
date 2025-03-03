@@ -476,7 +476,7 @@ namespace png {
 
 	void renderingSystemType::clearFrameBufferColor() {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
-		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
+		//glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
 		//glClearColor(1.f, 1.f, 1.f, 1.f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -722,7 +722,7 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // Add GL_DEPTH_BUFFER_BIT if depth is used
 
 		// Set the viewport to match the screen dimensions
-		glViewport(0, 0, GLHelper::width, GLHelper::height);
+		//glViewport(0, 0, GLHelper::width, GLHelper::height);
 
 		//glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height), 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
 		// Bind the framebuffer texture to texture unit 1
@@ -1014,10 +1014,10 @@ namespace png {
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
-	void renderingSystemType::rescaleFrameBuffer(GLuint frameBufferTexture) {
+	void renderingSystemType::rescaleFrameBuffer(GLuint h) {
 		// Bind the framebuffer
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
-
+		
 		// Resize the texture attachment
 		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
@@ -1025,8 +1025,13 @@ namespace png {
 		
 		// Reattach the texture and renderbuffer to the framebuffer
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
-
-		
+	/*	static bool once = false;
+		if (!once) {
+			once = true;
+			float camX{}, camY{};
+			engineType::getCameraPosition(camX, camY);
+			engineType::setCameraPosition(camX+200, camY);
+		}*/
 		//glViewport(0, 0, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height));
 	}
 

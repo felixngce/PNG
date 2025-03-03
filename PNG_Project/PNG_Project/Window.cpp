@@ -38,6 +38,8 @@ namespace png {
 	GLint GLHelper::height;
 
 	GLint GLHelper::original_width;
+	GLint GLHelper::spacingH;
+	GLint GLHelper::spacingW;
 	GLint GLHelper::original_height;
 	int GLHelper::windowPosX{ 0 };
 	int	GLHelper::windowPosY{ 0 };
@@ -48,9 +50,13 @@ namespace png {
 	bool GLHelper::isFullScreen = false;
 	 GLFWwindow* GLHelper::windowStatus = nullptr;
 	 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
-		 glViewport(0, 0, width, height); // Update viewport size
-		 GLHelper::width = width;
+		 GLHelper::width = height / 980*1640;
+		 //GLHelper::width = width;
 		 GLHelper::height= height;
+		 GLHelper::spacingW = (width - GLHelper::width) / 4;
+		 glViewport(GLHelper::spacingW, 0, GLHelper::width, GLHelper::height); // Update viewport size
+		 //glViewport(0, 0, GLHelper::width, GLHelper::height); // Update viewport size
+
 	 }
 	void errorCallback(int error, const char* description) {
 		std::cerr << "GLFW Error (" << error << "): " << description << std::endl;
