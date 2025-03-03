@@ -8,6 +8,7 @@
 \brief
 This file defines the functions needed for animation.
 **************************************************************************/
+
 #include "System.h"
 #include "Factory.h"
 #include "NewInputHandler.h"

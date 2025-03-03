@@ -229,6 +229,9 @@ namespace png
 		}
 	};
 	void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
+		(void)window;
+		(void)mods;
+		(void)scancode;
 		if (key == GLFW_KEY_Q && action == GLFW_PRESS) {
 			globalEnable = !globalEnable; // Toggles between true and false
 		}
@@ -448,16 +451,10 @@ namespace png
 		
 
 
-		// Temporary buffer for renaming object
-		static char renameBuffer[128] = ""; // buffer for renaming
-		static entityType draggingIndex = SIZE_MAX;		// variable for drag and drop reordering
-		static int renamingIndex = -1;		// to track the object being renamed
-		static int newEntityID = 0;         // ID counter for new objects
+
 
 		//static std::unordered_map<std::string, audioType> audioBGMMap{};
-		static std::unordered_map<std::string, textureType> textureMap{};
 		//static std::vector<std::string> objectNames;
-		static std::unordered_map<entityType, std::string> objectNames;
 		//static std::unordered_map<entityType, std::string> objectNameMap{};
 		
 		auto audioMap = assetsManager.getAllAssets<audioType>();
@@ -913,7 +910,7 @@ namespace png
 
 			// Handle drag-and-drop reordering
 			if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None)) {
-				draggingIndex = entityID; // Start dragging this item
+				draggingIndex = static_cast<int>(entityID); // Start dragging this item
 
 				// Provide drag payload (index of the dragged object)
 				ImGui::SetDragDropPayload("ENTITY_REORDER", &entityID, sizeof(int));
@@ -940,7 +937,7 @@ namespace png
 						selectedEntity = entitiesArr[sourceIndex];
 					}*/
 
-					draggingIndex = SIZE_MAX; // Reset dragging state
+					draggingIndex = static_cast<int>(SIZE_MAX); // Reset dragging state
 				}
 				ImGui::EndDragDropTarget();
 			}
@@ -2175,9 +2172,9 @@ namespace png
 				*out_text = vec[idx].c_str();
 				return true;
 			},
-			static_cast<void*>(&fontPaths), fontPaths.size())) {
+			static_cast<void*>(&fontPaths), static_cast<int>(fontPaths.size()))) {
 			if (item_current >= 0 && item_current < fontPaths.size()) {
-				FontRenderer::ClearCache;  // Custom function to clear the previous font texture
+				FontRenderer::ClearCache();  // Custom function to clear the previaous font texture
 				std::string pathfile = "../Extern/Assets/Font/" + fontPaths[item_current] + ".ttf";
 				if (!FontRenderer::ReloadFont(pathfile, fontSize, 27)) {
 					std::cerr << "Failed to load font: " << fontPaths[item_current] << std::endl;
@@ -2191,7 +2188,7 @@ namespace png
 		if (ImGui::Button("Create Text")) {
 			//componentFactory.addEntity @SERENE HERE
 
-			if (globalText != NULL && globalText != "") {
+			if (globalText != NULL && strcmp(globalText, "") != 0) {
 				textComponentType textComponentExample;
 				textComponentExample.text = globalText;
 				textComponentExample.ttf = fontPaths[item_current];

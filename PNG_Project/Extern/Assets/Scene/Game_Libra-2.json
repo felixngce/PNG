@@ -43,7 +43,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000000111101110",
                 "id": 1
             },
             "Color Component": {
@@ -76,20 +76,11 @@
                 "isGrid": false,
                 "Width": 352.0,
                 "Height": 483.0
-            },
-            "Script Component": {
-                "Script Name": "png.LeftBoard",
-                "Referenced Entities": [
-                    3,
-                    4,
-                    16,
-                    17
-                ]
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000000111101110",
                 "id": 2
             },
             "Color Component": {
@@ -122,15 +113,6 @@
                 "isGrid": false,
                 "Width": 352.0,
                 "Height": 483.0
-            },
-            "Script Component": {
-                "Script Name": "png.RightBoard",
-                "Referenced Entities": [
-                    18,
-                    19,
-                    20,
-                    21
-                ]
             }
         },
         {
@@ -324,7 +306,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 8
             },
             "Color Component": {
@@ -357,6 +339,10 @@
                 "isGrid": false,
                 "Width": 980.7999877929688,
                 "Height": 244.8000030517578
+            },
+            "Script Component": {
+                "Script Name": "png.Libra2",
+                "Referenced Entities": []
             }
         },
         {
@@ -392,8 +378,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1920.0,
-                "Height": 520.0
+                "Width": 1661.0,
+                "Height": 177.0
             },
             "Script Component": {
                 "Script Name": "png.gameController",
@@ -437,7 +423,7 @@
                 "Height": 115.20000457763672
             },
             "Script Component": {
-                "Script Name": "png.Libra01",
+                "Script Name": "png.UIController",
                 "Referenced Entities": [
                     13
                 ]
@@ -456,7 +442,7 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 80.0,
+                "y": 56.0,
                 "z": 1
             },
             "Transform Matrix": {
@@ -529,8 +515,8 @@
                 "a": 0.6449999809265137
             },
             "Position Component": {
-                "x": 502.77337646484375,
-                "y": -6.653059959411621,
+                "x": -753.2266235351563,
+                "y": 31.346923828125,
                 "z": 10
             },
             "Transform Matrix": {

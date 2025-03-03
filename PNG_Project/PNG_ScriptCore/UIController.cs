@@ -1,32 +1,32 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.TimeZoneInfo;
 
 namespace png
 {
     /// <summary>
     ///     Attached to restart button obj, to change
     /// </summary>
-    public class Libra01 : entityType
+    public class UIController : entityType
     {
         protected positionComponentType restartBtnPos;
 
         private float delayTime = 1f;
         private double elapsedTime = 0f;
         private bool isDelayTransition = false;
+        private bool initTransition = false;
 
         entityType[] transEntity = null;
         public bool restarting = false; // to change
         bool entering = true;
         bool onUI = false;
 
-        int[] leftTileMap = { };
-        int[] rightTileMap = { };
-
-        public static Libra01 Instance;
+        public static UIController Instance;
 
         void onCreate()
         {
@@ -35,12 +35,15 @@ namespace png
             restartBtnPos = getComponent<positionComponentType>();
             //Get the transition entity (black texture)
             getReferencedEntities(ref transEntity);
+            colorComponentType colorClass = transEntity[0].getComponent<colorComponentType>();
+
+            colorType color = colorClass.color;
+
+            color.a = 1;
+            colorClass.color = color;
 
             //Play BGM
             audioType.playBGM("AirStageBGM");
-
-            //Initialize the level data
-
         }
 
         void onUpdate(double dt)
@@ -135,7 +138,15 @@ namespace png
         {
             #region Visual Transition
             colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+
             colorType color = colorClass.color;
+            
+            if (!initTransition)
+            {
+                color.a = 1.0f;
+                initTransition = true;
+            }
+
             color.a = 1.0f - (float)(accumulatedTime / transitionTime);
             colorClass.color = color;
             #endregion
@@ -154,20 +165,28 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-2")
             {
+                return "Game_Libra-3";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-3")
+            {
+                return "Game_Libra-4";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-4")
+            {
+                return "Game_Libra-5";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-5")
+            {
+                return "Game_Libra-6";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-6")
+            {
+                return "Game_Libra-7";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-7")
+            {
                 return "Game_Libra-8";
             }
-            //else if (sceneType.getCurrentScene() == "Game_Libra-2")
-            //{
-            //    return "Game_Libra-3";
-            //}
-            //else if (sceneType.getCurrentScene() == "Game_Libra-3")
-            //{
-            //    return "Game_Libra-4";
-            //}
-            //else if (sceneType.getCurrentScene() == "Game_Libra-4")
-            //{
-            //    return "Game_Libra-8";
-            //}
             else if (sceneType.getCurrentScene() == "Game_Libra-8")
             {
                 return "Main_Menu";

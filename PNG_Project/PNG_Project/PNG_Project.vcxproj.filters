@@ -381,6 +381,12 @@
     </None>
     <None Include="..\Extern\Scripts\PNG_ScriptCore.dll" />
     <None Include="..\Extern\Scripts\PNG_ScriptCore.pdb" />
+    <None Include="..\Extern\Assets\Shaders\Spritesheet.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="..\Extern\Assets\Shaders\Spritesheet.vert">
+      <Filter>Shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PNG_Project.rc" />

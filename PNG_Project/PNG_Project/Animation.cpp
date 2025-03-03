@@ -1,6 +1,3 @@
-#include "Animation.h"
-
-#include <vector>
 /*!************************************************************************
 \file   Animation.cpp
 \author Felix Ng Chin Ee, 2301432, f.ng
@@ -10,6 +7,9 @@
 \brief
 This file defines the functions needed for animation.
 **************************************************************************/
+
+#include "Animation.h"
+#include <vector>
 
 namespace png {
 

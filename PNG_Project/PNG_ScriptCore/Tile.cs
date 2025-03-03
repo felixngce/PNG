@@ -24,7 +24,7 @@ namespace png
         protected virtual void onUpdate(double dt)
         {
             if (!isDraggable) return;
-            if (Libra01.Instance.restarting) return; // To change
+            if (UIController.Instance.restarting) return; // To change
 
             internalCall.getSceneMousePosition(out vector2DType mousePos);
             internalCall.getTextureSize(entityID, out vector2DType texSize);
@@ -44,7 +44,7 @@ namespace png
                     isPressing = true;
 
                     // Show placeable grid hints
-                    BoardController.instance.highlightPlaceableGrids(this);
+                    BoardController.Instance.highlightPlaceableGrids(this);
 
                     //Console.WriteLine("Pressed");
                     tilePos.pos = mousePos;
@@ -56,7 +56,7 @@ namespace png
                     isPressing = false;
 
                     // Hide placeable grid hints
-                    BoardController.instance.unhighlightAllGrids();
+                    BoardController.Instance.unhighlightAllGrids();
 
                     // Handle placing tile to grid logic
                     handleTilePlacement(texSize);
@@ -74,7 +74,7 @@ namespace png
 
         protected virtual void triggerEffect(boardGrid targetGrid, bool isRemovedAfterEffect) 
         {
-            BoardController.instance.checkBoardSymmetry();
+            BoardController.Instance.checkBoardSymmetry();
             if (isRemovedAfterEffect) factoryType.removeEntity(entityID);
         }
 
