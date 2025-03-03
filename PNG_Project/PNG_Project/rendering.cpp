@@ -636,10 +636,8 @@ namespace png {
 
 				
 				// Scaling the value to fit 
-				//pos.pos.x = pos.pos.x / 1000;
-				//pos.pos.y = pos.pos.y / 1000;
-				scale.scale.x = scale.scale.x / 20;
-				scale.scale.y = scale.scale.y / 10;
+
+				
 
 				glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
 				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
@@ -650,11 +648,11 @@ namespace png {
 				glm::mat4 glmXformData{};
 				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
 				glmXformData = glm::transpose(glmXformData);
-				std::cout << "Text xformdata" << std::endl;
-				printGLMMatrix(glmXformData);
-				std::cout << std::endl;
+				//std::cout << "Text xformdata" << std::endl;
+				//printGLMMatrix(glmXformData);
+				//std::cout << std::endl;
 				RenderBatch::DrawString(text.text, glm::vec2(0,0),
-					glm::vec2(scale.scale.x, scale.scale.y),
+					glm::vec2(glmScale.x, glmScale.y),
 					glm::vec4(color.r, color.g, color.b, color.a), 27, vp, glmXformData);
 			}
 		}

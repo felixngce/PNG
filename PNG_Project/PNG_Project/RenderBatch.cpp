@@ -329,6 +329,12 @@ namespace png {
 		float startX = position.x;
 		float startY = position.y;
 		
+		float entityWidth{};
+		glm::vec2 objSize{};
+		for (char c : text) {
+			Character ch = FontRenderer::CharMapList[0][c];
+			entityWidth += ch.Size.x;
+		}
 		for (char c : text)
 		{
 			if (s_Data.IndexCount >= MaxIndexCount) {
@@ -340,39 +346,40 @@ namespace png {
 			Character ch = FontRenderer::CharMapList[0][c];
 
 			bool isWideChar = (c == 'w' || c == 'm');
-			float xpos = startX + (ch.Bearing.x * size.x) / (isWideChar ? 60.f : 100.f);
-
+			//float xpos = startX + (ch.Bearing.x * size.x);
+			float xpos = startX;
 
 			// cringe fixed
 			bool isDescender = (c == 'p' || c == 'q' || c == 'g' || c == 'j' || c == 'y');
-			float ypos = startY + ((ch.Size.y * size.y) / 8.f) - ((ch.Bearing.y * size.y) / (isDescender ? 2.8f : 3.5f));
+			//float ypos = startY + ((ch.Size.y * size.y) / 8.f) - ((ch.Bearing.y * size.y) / (isDescender ? 2.8f : 3.5f));
+			float ypos = startY;
 
+			float w = ch.Size.x * size.x / 100;
+			float h = ch.Size.y * size.y / 100;
+			//std::cout << "Alphabet size is: " << ch.Size.x << std::endl;
+			//std::cout << std::endl;
+			glm::vec4 pos3D = glm::vec4(xpos, ypos, 0.0f, 1.0f);
+			glm::vec4 scale3D = glm::vec4(ch.Size.x / entityWidth, 1, 0.0f, 0.0f);
 
-			float w = ch.Size.x * size.x / 10.f;
-			float h = ch.Size.y * size.y / 10.f;
-
-			glm::vec4 pos3D = glm::vec4(xpos, ypos+h, 0.0f, 1.0f);
-			//std::cout << "pos3D: " << pos3D.x << " " << pos3D.y << " " << std::endl;
-			// m * v * p * pos
-			//glm::vec2 modelPos = glm::vec2(model * pos3D);
-			//std::cout << "modelPos: " << modelPos.x << " " << modelPos.y << " " << std::endl;
-
-			//glm::vec2 aftProjPos = glm::vec2(vp * glm::vec4(modelPos, 0.0f, 1.0f));
-			//std::cout << "aftProjPos: " << aftProjPos.x << " " << aftProjPos.y << " " << std::endl;
 
 			glm::vec4 finalPos = vp * model * pos3D;
+			glm::vec4 finalScale = vp * model * scale3D;
+
+			std::cout << "Bearing for: " << c << " " << ch.Bearing.x  << " " << ch.Bearing.y << " " << std::endl;
+			
 			//std::cout << "finalPosV4: " << finalPos.x << " " << finalPos.y << " " << finalPos.z << " " << finalPos.w << std::endl;
-			DrawQuad(glm::vec2(finalPos.x, finalPos.y), glm::vec2(w,h),
+			DrawQuad(glm::vec2(finalPos.x, finalPos.y), glm::vec2(finalScale.x, finalScale.y),
 				color,  // Ensure this is the correct color
 				tex_index,
 				ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
 				ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
 			
 			// this line set the x-bearing(advance for the next ch)
-			startX += ((isWideChar ? ch.Advance * 0.9f : ch.Advance) / 640.f) * size.x;
-
+			//startX += ((isWideChar ? ch.Advance * 0.9f : ch.Advance) / 640.f) * size.x;
+			startX += ch.Size.x / entityWidth;
 
 		}
+		std::cout << "render width" << startX << std::endl;
 	}
 }
 
