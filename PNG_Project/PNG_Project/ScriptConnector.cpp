@@ -65,7 +65,8 @@ namespace png {
 	}
 
 	void scriptConnectorType::playBGM(std::string audioName){
-		audioSystem->changeBGM(audioName);
+		audioSystem
+			->changeBGM(audioName);
 	}
 
 	void scriptConnectorType::stopBGM(){

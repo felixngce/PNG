@@ -140,6 +140,8 @@ namespace png {
                 &channel
             );
 
+            channel->setVolumeRamp(true);
+
             if (result != FMOD_OK) {
                 std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << " while playing: " << audioName << std::endl;
                 return;
