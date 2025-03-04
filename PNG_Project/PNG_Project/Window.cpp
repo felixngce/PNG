@@ -50,10 +50,20 @@ namespace png {
 	bool GLHelper::isFullScreen = false;
 	 GLFWwindow* GLHelper::windowStatus = nullptr;
 	 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
-		 GLHelper::width = height / 980*1640;
+		 float w = height / 980 * 1640;
+		 float h = width * 980 / 1640;
+		 if (w / height < width / h) {
+			 GLHelper::height = height;
+			 GLHelper::width = w;
+
+		 }
+		 else {
+			 GLHelper::width = width;
+			 GLHelper::height = h;
+		 }
 		 //GLHelper::width = width;
-		 GLHelper::height= height;
-		 GLHelper::spacingW = (width - GLHelper::width) / 4;
+		 GLHelper::spacingW = (width - GLHelper::width)/4;
+		 
 		 glViewport(GLHelper::spacingW, 0, GLHelper::width, GLHelper::height); // Update viewport size
 		 //glViewport(0, 0, GLHelper::width, GLHelper::height); // Update viewport size
 
@@ -110,7 +120,8 @@ namespace png {
 	}
 	
 	glViewport(0, 0, GLHelper::width, GLHelper::height);
-#ifdef RUNTIME
+#ifdef ENABLE_EDITOR
+#else
 	glfwSetFramebufferSizeCallback(ptr_window, framebuffer_size_callback);
 #endif
 	return true;

@@ -156,7 +156,6 @@ namespace png {
 
 	
 	void renderingSystemType::update() {
-		clearFrameBufferColor();
 		// Necessary to switch context from main window to frame buffer
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
@@ -213,11 +212,23 @@ namespace png {
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
 		//=================================================== INSTANCING LOGIC ===========================================================//
+		//clearFrameBufferColor();
+		clearFrameBufferColor();
+
 		render();
-		
+		//clearFrameBufferColor();
+
 		displayFrameBuffer(frameBufferTexture);
-#ifdef RUNTIME
-		rescaleFrameBuffer(frameBufferTexture);
+#ifdef ENABLE_EDITOR
+
+#else 
+		if (oldWidth != GLHelper::width || oldHeight != GLHelper::height) {
+			oldWidth = GLHelper::width;
+			oldHeight = GLHelper::height;
+			rescaleFrameBuffer(frameBufferTexture);
+		}
+			
+		
 
 #endif
 		// Sends game frame to imgui to render as texture
@@ -474,7 +485,7 @@ namespace png {
 				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-				while (((err = glGetError())) != GL_NO_ERROR) {
+				while ((err = glGetError()) != GL_NO_ERROR) {
 					pngDebug::output("OpenGL error when rendering TRIANGLES");
 				}
 		//=================================================== NON-INSTANCING RENDERING ===========================================================//
@@ -512,7 +523,7 @@ namespace png {
 
 	void renderingSystemType::clearFrameBufferColor() {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
-		//glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
+		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
 		//glClearColor(1.f, 1.f, 1.f, 1.f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -1052,6 +1063,7 @@ namespace png {
 	}
 	void renderingSystemType::rescaleFrameBuffer(GLuint h) {
 		// Bind the framebuffer
+		//glViewport(0, 0, GLHelper::width, GLHelper::height);
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 		
 		// Resize the texture attachment
@@ -1061,6 +1073,8 @@ namespace png {
 		
 		// Reattach the texture and renderbuffer to the framebuffer
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
+
+		//glViewport(GLHelper::spacingW, 0, GLHelper::width, GLHelper::height);
 	/*	static bool once = false;
 		if (!once) {
 			once = true;
@@ -1071,7 +1085,38 @@ namespace png {
 		//glViewport(0, 0, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height));
 	}
 
-	
+	void renderingSystemType::invalidate() {
+		glDeleteFramebuffers(1, &frameBuffer);
+		glDeleteTextures(1, &frameBufferTexture);
+
+		glGenFramebuffers(1, &frameBuffer);
+
+		// Makes any opengl calls automatically redirect to the frame buffer
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
+
+		// Create a texture to attach to the framebuffer
+		glGenTextures(1, &frameBufferTexture);
+		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
+
+		GLint w = GLHelper::width, h = GLHelper::height;
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+		/*glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);*/
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+		// Attach the texture to the framebuffer
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
+
+		// Passes the texture ID to the engine for imgui display
+
+		// Check for completeness
+		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+			pngDebug::output("OpenGL frame buffer resize failed");
+		}
+		//glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
+
+		//glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
+	}
 	void editorRenderingSystemType::setupColorPickingFrameBuffer() {
 		glGenFramebuffers(1, &colorPickingFrameBuffer);
 

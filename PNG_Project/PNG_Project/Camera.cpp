@@ -102,6 +102,7 @@ namespace png {
 
 	// Get the projection matrix
 	glm::mat4 Camera::getProjectionMatrix() const {
+
 		float aspectRatio = width / height;
 
 		float orthoHalfWidth = orthographicSize * aspectRatio;
@@ -112,6 +113,7 @@ namespace png {
 		float top = orthographicSize;
 
 		return glm::ortho(left, right, bottom, top, nearPlane, farPlane);
+
 	}
 
 	std::pair<float, float> Camera::getPosition() const {

@@ -58,6 +58,7 @@ namespace png {
 		void setupQuadGeometry();
 		void setupFrameBuffer();
 		void rescaleFrameBuffer(GLuint);
+		void invalidate();
 		void clearFrameBufferColor();
 		void populateMatchingEntities();
 		
@@ -86,6 +87,8 @@ namespace png {
 		GLuint baseQuadVBO{};
 
 		GLuint textureArray{};
+		GLint oldWidth = 0;
+		GLint oldHeight = 0;
 
 		bool renderBackground = false;
 	protected:
