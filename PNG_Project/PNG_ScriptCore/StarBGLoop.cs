@@ -12,7 +12,7 @@ namespace png
         protected vector2DType startPos;
 
         private float endX = -2330f;
-        private float slideSpeed = 240f; // Speed of sliding to the left
+        private float slideSpeed = 120f; // Speed of sliding to the left
 
         protected virtual void onCreate()
         {

@@ -55,7 +55,7 @@ namespace png
                 if (elapsedTime >= delayTime)
                 {
                     isDelayTransition = false;
-                    sceneType.endSceneTransition(getSceneToLoad(), endTransitionFunction, transEntity, dt, 1.5);
+                    sceneType.endSceneTransition(getSceneToLoad(), endTransitionFunction, transEntity, dt, 1f);
                 }
             }
 
@@ -203,7 +203,11 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-8")
             {
-                return "Main_Menu";
+                return "Game_Gemini-1";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-1")
+            {
+                return "Stage_Select";
             }
             return "Main_Menu"; // default
         }
