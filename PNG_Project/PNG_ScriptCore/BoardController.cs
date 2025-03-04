@@ -95,15 +95,23 @@ namespace png
             {
                 for (int x = 0; x < leftLevelData[0].Count(); x++)
                 {
+                    int entityIndex = ((leftLevelData.Count() - 1 - y) * col) + x;
+                    boardGrid grid;
                     boardSide side = boardSide.left;
                     coordinate coord = new coordinate(x, leftLevelData.Count() - 1 - y, side);
-                    int entityIndex = ((leftLevelData.Count() - 1 - y) * col) + x;
-
-                    //Set the gridtype to either non-exist(-1), exist but empty (0), exist with tile(1)
-                    int gridType = leftLevelData[y][x] == 0 || leftLevelData[y][x] == 1 ? leftLevelData[y][x] : 1; 
-                    entityType gridEntity = new entityType((ulong)leftRefData[y][x]);
-                    entityType tileEntity = gridType == 1 ? new entityType((ulong)leftLevelData[y][x]) : null;
-                    boardGrid grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
+                    if (leftLevelData[y][x] == -1)
+                    {
+                        //Create a placeholder grid with the gridtype of -1(non-exist)
+                        grid = new boardGrid(null, coord, new vector2DType(), -1, 0);
+                    }
+                    else
+                    {
+                        //Set the gridtype to exist but empty (0), or exist with tile(1)
+                        int gridType = leftLevelData[y][x] == 0 || leftLevelData[y][x] == 1 ? leftLevelData[y][x] : 1;
+                        entityType gridEntity = new entityType((ulong)leftRefData[y][x]);
+                        entityType tileEntity = gridType == 1 ? new entityType((ulong)leftLevelData[y][x]) : null;
+                        grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
+                    }
 
                     leftGrids[entityIndex] = grid;
                 }
@@ -113,15 +121,23 @@ namespace png
             {
                 for (int x = 0; x < rightLevelData[0].Count(); x++)
                 {
+                    int entityIndex = ((rightLevelData.Count() - 1 - y) * col) + x;
+                    boardGrid grid;
                     boardSide side = boardSide.right;
                     coordinate coord = new coordinate(x, rightLevelData.Count() - 1 - y, side);
-                    int entityIndex = ((rightLevelData.Count() - 1 - y) * col) + x;
-
-                    //Set the gridtype to either non-exist(-1), exist but empty (0), exist with tile(1)
-                    int gridType = rightLevelData[y][x] == 0 || rightLevelData[y][x] == 1 ? rightLevelData[y][x] : 1;
-                    entityType gridEntity = new entityType((ulong)rightRefData[y][x]);
-                    entityType tileEntity = gridType == 1 ? new entityType((ulong)rightLevelData[y][x]) : null;
-                    boardGrid grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
+                    if (rightLevelData[y][x] == -1)
+                    {
+                        //Create a placeholder grid with the gridtype of -1(non-exist)
+                        grid = new boardGrid(null, coord, new vector2DType(), -1, 0);
+                    }
+                    else
+                    {
+                        //Set the gridtype to exist but empty (0), or exist with tile(1)
+                        int gridType = rightLevelData[y][x] == 0 || rightLevelData[y][x] == 1 ? rightLevelData[y][x] : 1;
+                        entityType gridEntity = new entityType((ulong)rightRefData[y][x]);
+                        entityType tileEntity = gridType == 1 ? new entityType((ulong)rightLevelData[y][x]) : null;
+                        grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
+                    }
 
                     rightGrids[entityIndex] = grid;
                 }
@@ -260,11 +276,19 @@ namespace png
         {
             for (int i = 0; i < leftGrids.Length; i++)
             {
+                if (leftGrids[i].getGridType() == -1)
+                {
+                    continue;
+                }
                 leftGrids[i].toggleHighlight(tile.getIsPlaceable(leftGrids[i]));
             }
 
             for (int j = 0; j < rightGrids.Length; j++)
             {
+                if (rightGrids[j].getGridType() == -1)
+                {
+                    continue;
+                }
                 rightGrids[j].toggleHighlight(tile.getIsPlaceable(rightGrids[j]));
             }
         }
@@ -273,11 +297,19 @@ namespace png
         {
             for (int i = 0; i < leftGrids.Length; i++)
             {
+                if (leftGrids[i].getGridType() == -1)
+                {
+                    continue;
+                }
                 leftGrids[i].toggleHighlight(false);
             }
 
             for (int j = 0; j < rightGrids.Length; j++)
             {
+                if (rightGrids[j].getGridType() == -1)
+                {
+                    continue;
+                }
                 rightGrids[j].toggleHighlight(false);
             }
         }

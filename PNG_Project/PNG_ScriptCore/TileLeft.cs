@@ -40,8 +40,8 @@ namespace png
                     return false;
                 }
 
-                // If grid above it has an active tile, it is not placeable
-                if (itrGridCoord == targetGridCoord && grids[i].getActiveTile() != null) { return false; }
+                // If grid above it non-exist or has an active tile, it is not placeable
+                if (itrGridCoord == targetGridCoord && (grids[i].getGridType() == -1 || grids[i].getActiveTile() != null)) { return false; }
             }
             return true;
         }

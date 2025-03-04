@@ -31,8 +31,8 @@ namespace png
                 // If target coord is out of bounds, it is not placeable
                 if (activeGridCoord.y - 1 < 0) { return false; }
 
-                // If grid above it has an active tile, it is not placeable
-                if (itrGridCoord == targetGridCoord && grids[i].getActiveTile() != null) { return false; }
+                // If grid below it is non-exist or has an active tile, it is not placeable
+                if (itrGridCoord == targetGridCoord && (grids[i].getGridType() == -1 || grids[i].getActiveTile() != null)) { return false; }
             }
             return true;
         }

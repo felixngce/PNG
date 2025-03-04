@@ -304,7 +304,31 @@ namespace png {
 	}
 	//=================================================== COLOR PICKING LOGIC ===========================================================//
 
+	glm::vec4 getSpriteSheetCoords(int totalCols, int totalRows, float frameDuration) {
+		// Total frames in the spritesheet
+		int totalFrames = totalCols * totalRows;
+		static float dt{};
+		dt += frameDuration;
+		// Calculate current frame based on time and frame duration
 
+		int currentFrame = static_cast<int>(dt / frameDuration) % totalFrames;
+
+		// Determine the row and column from the frame number
+		int currentCol = currentFrame % totalCols;
+		int currentRow = currentFrame / totalCols;
+
+		// Compute UV coordinates
+		float spriteWidth = 1.0f / totalCols;   // Width of a single sprite
+		float spriteHeight = 1.0f / totalRows;  // Height of a single sprite
+
+		float u1 = currentCol * spriteWidth;        // Left
+		float v1 = currentRow * spriteHeight;       // Top
+		float u2 = u1 + spriteWidth;                // Right
+		float v2 = v1 + spriteHeight;               // Bottom
+
+		// OpenGL flips textures vertically, so invert Y
+		return glm::vec4(u1, 1.0f - v2, u2, 1.0f - v1);
+	}
 
 	//=================================================== OBJECT PICKING BUFFER SETTINGS ===========================================================//
 
@@ -389,9 +413,10 @@ namespace png {
 			GLint soloProjLocation = glGetUniformLocation(alphaShader.id, "projection");
 			GLint modelLocation = glGetUniformLocation(alphaShader.id, "model");
 			GLint textureLocation = glGetUniformLocation(alphaShader.id, "instTex");
+			GLint textureSamplerLocation = glGetUniformLocation(alphaShader.id, "instTexSampler");
 			GLint alphaLocation = glGetUniformLocation(alphaShader.id, "alpha");
 
-			glUniform1i(textureLocation, 0); // Texture unit 0
+			glUniform1i(textureSamplerLocation, 0); // Texture unit 0
 
 
 			glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
@@ -406,6 +431,7 @@ namespace png {
 			GLint modelColoredLocation = glGetUniformLocation(basicColored.id, "model");
 
 
+			std::vector<glm::vec4> instanceTexCoords; // Only used for instancing, for non-instanced rendering we use standard tex coords
 
 			for (size_t i = 0; i < matchingEntities.size(); i++) {
 
@@ -430,13 +456,21 @@ namespace png {
 				//positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
 				//positionData += " Rotation: " + std::to_string(xformData.rotation);
 				//pngDebug::output(positionData, true);
-
+				bool hasSpriteSheet = componentFactory.hasComponent<spriteSheetComponentType>(index);
+				glm::vec4 texCoords = glm::vec4(0.0f, 0.0f, 1.0f, 1.0f);  // Default texture coordinates
+				if (hasSpriteSheet) {
+					// Update the texture coordinates for sprite sheet rendering (e.g., select specific part of the texture)
+					spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(index);
+					// Example: assume spriteSheetData contains the portion of the texture to use
+					texCoords = glm::vec4(0.0f, 0.0f, 0.5f, 0.5f);; // Example texCoords coming from spriteSheetComponentType
+					
+					texCoords = getSpriteSheetCoords(spriteSheetData.columns, spriteSheetData.rows, spriteSheetData.animationSpeed);
+				}
 				//Add alpha to tex
-				glUniform1i(textureLocation, 0);
 				glUniform1f(alphaLocation, colorData.a);
 
 				glUniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(glmXformData));
-
+				glUniform4fv(textureLocation, 1, glm::value_ptr(texCoords)); // Send texture coordinates
 				glActiveTexture(GL_TEXTURE0);
 				
 				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
