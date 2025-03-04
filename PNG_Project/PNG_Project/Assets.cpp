@@ -116,20 +116,8 @@ namespace png {
 		std::string baseSSPath = "../Extern/Assets";
 		std::vector<fs::path> spriteSheetFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/SpriteSheets", ".png");
 		for (const fs::path& file : spriteSheetFiles) {
+			//this->addAsset<spriteSheetType>(file.stem().string(), file.string());
 			this->addAsset<spriteSheetType>(file.stem().string(), file.string());
-			spriteSheetType tempSheet{};
-			fs::path metaDatapath = fileManagerType::getInstance().findFileInDirectory("../Extern/Assets/SpriteSheetMetaData", file.stem().string() + ".json");
-			if (metaDatapath.empty()) {
-				tempSheet.spriteSheetName = file.stem().string();
-				tempSheet.columns = 1;
-				tempSheet.rows = 1;
-				addMetaData<spriteSheetType>(tempSheet, file.stem().string());	
-			}
-			else {
-				//if (
-				//	//Compare the last modified time of the sprite sheet and the metadata
-				//	)
-			}
 
 		}
 
@@ -215,7 +203,18 @@ namespace png {
 		//loadAsset<textureType>(spriteSheet.spriteSheetTexture, fileName);
 
 		// Pull metadata data and check for splice
-
+		spriteSheetType tempSheet{};
+		std::cout << fileName << std::endl;
+		fs::path metaDatapath = fileManagerType::getInstance().findFileInDirectory("../Extern/Assets/SpriteSheetMetaData", fileName + ".json");
+		if (metaDatapath.empty()) {
+			tempSheet.spriteSheetName = fileName;
+			tempSheet.columns = 1;
+			tempSheet.rows = 1;
+			addMetaData<spriteSheetType>(tempSheet, fileName);
+		}
+		//else {
+		//	if ()
+		//}
 		
 	}
 
