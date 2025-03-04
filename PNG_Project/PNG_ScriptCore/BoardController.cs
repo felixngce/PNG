@@ -142,28 +142,6 @@ namespace png
                     rightGrids[entityIndex] = grid;
                 }
             }
-            Console.WriteLine("New Left Function");
-            for (int i = 0; i < leftGrids.Count(); ++i)
-            {
-                ulong tileEntityID = leftGrids[i].getActiveTile() == null ? 0 : leftGrids[i].getActiveTile().entityID;
-
-                Console.WriteLine($"Active Tile ID: {tileEntityID} " +
-                                  $"Coord: {leftGrids[i].getGridCoordinate().side}, {leftGrids[i].getGridCoordinate().x}, {leftGrids[i].getGridCoordinate().y} " +
-                                  $"GridPos: {leftGrids[i].getGridPos().x}, {leftGrids[i].getGridPos().y} " +
-                                  $"gridType{leftGrids[i].getGridType()} " +
-                                  $"EntityID {leftGrids[i].entityID} ");
-            }
-            Console.WriteLine("New Right Function");
-            for (int i = 0; i < rightGrids.Count(); ++i)
-            {
-                ulong tileEntityID = rightGrids[i].getActiveTile() == null ? 0 : rightGrids[i].getActiveTile().entityID;
-
-                Console.WriteLine($"Active Tile ID: {tileEntityID} " +
-                                  $"Coord: {rightGrids[i].getGridCoordinate().side}, {rightGrids[i].getGridCoordinate().x}, {rightGrids[i].getGridCoordinate().y} " +
-                                  $"GridPos: {rightGrids[i].getGridPos().x}, {rightGrids[i].getGridPos().y} " +
-                                  $"gridType{rightGrids[i].getGridType()} " +
-                                  $"EntityID {rightGrids[i].entityID} ");
-            }
 
         }
 
@@ -188,18 +166,6 @@ namespace png
                     leftGrids[entityIndex] = grid;
                 }
             }
-
-            Console.WriteLine("Old Left Function");
-            for (int i = 0; i < leftGrids.Count(); ++i)
-            {
-                ulong tileEntityID = leftGrids[i].getActiveTile() == null ? 0 : leftGrids[i].getActiveTile().entityID;
-
-                Console.WriteLine($"Active Tile ID: {tileEntityID} " +
-                                  $"Coord: {leftGrids[i].getGridCoordinate().side}, {leftGrids[i].getGridCoordinate().x}, {leftGrids[i].getGridCoordinate().y} " +
-                                  $"GridPos: {leftGrids[i].getGridPos().x}, {leftGrids[i].getGridPos().y} " +
-                                  $"gridType: {leftGrids[i].getGridType()} " +
-                                  $"EntityID: {leftGrids[i].entityID} ");
-            }
         }
 
         public void SetREntities(ref entityType[] rightEntities, int row, int col)
@@ -220,18 +186,6 @@ namespace png
                     boardGrid grid = new boardGrid(tileEntity, coord, rightEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, rightEntities[entityIndex].entityID);
                     rightGrids[entityIndex] = grid;
                 }
-            }
-
-            Console.WriteLine("Old Right Function");
-            for (int i = 0; i < rightGrids.Count(); ++i)
-            {
-                ulong tileEntityID = rightGrids[i].getActiveTile() == null ? 0 : rightGrids[i].getActiveTile().entityID;
-
-                Console.WriteLine($"Active Tile ID: {tileEntityID} " +
-                                  $"Coord: {rightGrids[i].getGridCoordinate().side}, {rightGrids[i].getGridCoordinate().x}, {rightGrids[i].getGridCoordinate().y} " +
-                                  $"GridPos: {rightGrids[i].getGridPos().x}, {rightGrids[i].getGridPos().y} " +
-                                  $"gridType{rightGrids[i].getGridType()} " +
-                                  $"EntityID {rightGrids[i].entityID} ");
             }
         }
 

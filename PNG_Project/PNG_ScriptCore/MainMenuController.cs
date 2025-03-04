@@ -121,7 +121,12 @@ namespace png
             #endregion
 
             #region Audio Transition
-            audioType.setBGMVol(1.0 - accumulatedTime / transitionTime);
+            if (accumulatedTime > transitionTime - 0.5)
+            {
+                audioType.stopBGM();
+                accumulatedTime = transitionTime - 0.5;
+            }
+            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
             #endregion
         }
     }
