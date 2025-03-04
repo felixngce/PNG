@@ -41,7 +41,8 @@ namespace png
             #region Start Game
             if (exiting)
             {
-                sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                sceneType.endSceneTransition("Game_Gemini-1", transitionFunction, transEntity, dt, 2.5);
             }
             #endregion
 
@@ -121,7 +122,12 @@ namespace png
             #endregion
 
             #region Audio Transition
-            audioType.setBGMVol(1.0 - accumulatedTime / transitionTime);
+            if (accumulatedTime > transitionTime - 0.5)
+            {
+                audioType.stopBGM();
+                accumulatedTime = transitionTime - 0.5;
+            }
+            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
             #endregion
         }
     }

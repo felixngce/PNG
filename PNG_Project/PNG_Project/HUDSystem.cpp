@@ -1662,7 +1662,10 @@ namespace png
 			//@harriman, added this to show script only when script exists, else add component before script exists
 			if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
 				scriptComponentType nameData = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity);
-				
+				if (nameData.scriptName == "\x1") {
+					nameData.scriptName = "png.none";
+					componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, nameData);
+				}
 				curRefEntity= nameData.scriptName;
 				std::vector<entityType> s = nameData.referencedEntity;
 				scriptFn();
@@ -2069,9 +2072,10 @@ namespace png
 
 #endif
 		// FPS Enable/Disable
-		glfwSetKeyCallback(window, key_callback);
 #ifdef ENABLE_EDITOR
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
+		glfwSetKeyCallback(window, key_callback);
+
 		gui::end();
 		gui::begin("Debugging Window");
 		ImGui::BeginChild("scrolling");
@@ -2195,7 +2199,17 @@ namespace png
 				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
 
 				textColumnsChange = true;
-				componentFactory.addTextEntity(textComponentExample);
+
+
+				textureComponentType texture{};
+				texture.textureName = "";
+				componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity
+					, texture);
+
+				componentFactory.setComponent<textComponentType>(HUDSystem::selectedEntity, textComponentExample);
+
+
+
 				objectNames.clear();
 			}
 		}

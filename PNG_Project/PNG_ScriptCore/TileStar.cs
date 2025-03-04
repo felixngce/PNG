@@ -20,7 +20,8 @@ namespace png
 
         public override bool getIsPlaceable(boardGrid activeGrid)
         {
-            if (grids == null || activeGrid.getActiveTile() != null) return false;
+            // On Empty
+            if (grids == null || activeGrid.getActiveTile() != null) { return false; }
             return true;
         }
 

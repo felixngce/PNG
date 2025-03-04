@@ -77,6 +77,7 @@ namespace png {
 	void currentContextType::init() {
 		//Init for level editor data
 		getEditorContext().hasBackground = false;
+		getEditorContext().cursorInGameDockspace = false;
 	}
 	
 	void currentContextType::update() {

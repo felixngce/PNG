@@ -100,6 +100,7 @@ namespace png {
 		bool hasDebug;
 		bool reloadScript;
 		bool reloadIndex;
+		bool cursorInGameDockspace;
 	};
 	
 	class currentContextType {

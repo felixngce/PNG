@@ -20,6 +20,7 @@ namespace png
 
         public override bool getIsPlaceable(boardGrid activeGrid)
         {
+            // On Existing
             if (grids == null || activeGrid.getActiveTile() == null) return false;
 
             for (int i = 0; i < grids.Count(); i++)
@@ -29,10 +30,10 @@ namespace png
                 coordinate targetGridCoord = new coordinate(activeGridCoord.x, activeGridCoord.y + 1, activeGridCoord.side);
 
                 // If target coord is out of bounds, it is not placeable
-                if (activeGridCoord.y + 1 >= 3) { return false; }
+                if (activeGridCoord.y + 1 >= BoardController.Instance.getGridRow()) { return false; }
 
                 // If grid above it has an active tile, it is not placeable
-                if (itrGridCoord == targetGridCoord && grids[i].getActiveTile() != null) { return false; }
+                if (itrGridCoord == targetGridCoord && (grids[i].getGridType() == -1 || grids[i].getActiveTile() != null)) { return false; }
             }
             return true;
         }

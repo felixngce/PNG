@@ -32,7 +32,16 @@ namespace png {
         setSignature(componentIDType::kXForm);
 		setSignature(componentIDType::kBoxCollider2D);
     }
-
+	void printGLMMatrix3(const glm::mat4& matrix) {
+		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
+		for (int i = 0; i < 4; ++i) {
+			std::cout << "| ";
+			for (int j = 0; j < 4; ++j) {
+				std::cout << matrix[i][j] << " ";
+			}
+			std::cout << "|" << std::endl;
+		}
+	}
     void transformationSystemType::update(){
 
 		//const static float width = 100.f;
@@ -40,8 +49,11 @@ namespace png {
 		
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 
+			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+				if (i == 7) {
+					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
+				}
 				xformMatrixComponentType xformMatrixData{};
 
 				Matrix4x4::Mtx44Identity(xformMatrixData.xformMatrix);
@@ -69,14 +81,42 @@ namespace png {
 
 				//float scaleX = xformData.scale.x * (width / GLHelper::width);  // Scale relative to the width
 				//float scaleY = xformData.scale.y * (height / GLHelper::height); // Scale relative to the height
-				if (texData.textureName == "") {
-					continue;
+
+				float scaleX{}, scaleY{};
+				if (texData.textureName == "" && componentFactory.hasComponent<textComponentType>(i)) {
+					textComponentType textData = componentFactory.getComponentData<textComponentType>(i);
+					std::string textStr = textData.text;
+					const auto& characters = FontRenderer::CharMapList[0];
+					float totalWidth = 0.f;
+
+					for (char c : textStr) {
+						if (characters.find(c) != characters.end()) {
+							const Character& ch = characters.at(c);
+
+							float advanceInPixels = static_cast<float>(ch.Size.x);
+
+							totalWidth += advanceInPixels;
+						}
+						else {
+							// If missing character, you might skip or add a placeholder width
+							// totalWidth += [some fallback, maybe space width]
+
+							totalWidth += 0.5f;
+						}
+					}
+					scaleX = totalWidth * xformData.scale.x;
+					scaleY = static_cast<float>(FontRenderer::GetLineHeight()) * xformData.scale.y;
+
+					//continue;
+					/*scaleX = 10000.f;
+					scaleY = 1.f;*/
 				}
-				textureType texAssetData = assetsManager.getAsset<textureType>(texData.textureName);
+				else {
+					textureType texAssetData = assetsManager.getAsset<textureType>(texData.textureName);
 
-				float scaleX = texAssetData.width  * xformData.scale.x;
-				float scaleY = texAssetData.height * xformData.scale.y;
-
+					scaleX = texAssetData.width * xformData.scale.x;
+					scaleY = texAssetData.height * xformData.scale.y;
+				}
 
 				//float scaleX = xformData.scale.x, scaleY = xformData.scale.y;
 
@@ -94,6 +134,9 @@ namespace png {
 				boxColliderData.width = scaleX;
 				componentFactory.setComponent<boxCollider2DComponentType>(i, boxColliderData);
 				componentFactory.setComponent<xformMatrixComponentType>(i, xformMatrixData);
+
+
+				
 
 			}
 		}
