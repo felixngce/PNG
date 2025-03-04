@@ -57,16 +57,18 @@
   <ItemGroup>
     <Compile Include="Audio.cs" />
     <Compile Include="File.cs" />
+    <Compile Include="Gemini1.cs" />
     <Compile Include="Libra9.cs" />
     <Compile Include="Libra8.cs" />
     <Compile Include="Libra7.cs" />
     <Compile Include="Libra6.cs" />
     <Compile Include="Libra5.cs" />
     <Compile Include="Libra4.cs" />
+    <Compile Include="Libra3.cs" />
     <Compile Include="Libra2.cs" />
     <Compile Include="Libra1.cs" />
-    <Compile Include="Libra3.cs" />
     <Compile Include="MainMenuController.cs" />
+    <Compile Include="Rotator.cs" />
     <Compile Include="UIController.cs" />
     <Compile Include="RightBoard.cs" />
     <Compile Include="LeftBoard.cs" />
@@ -83,12 +85,13 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Scene.cs" />
     <Compile Include="StarBGLoop.cs" />
-    <Compile Include="Tile.cs" />
-    <Compile Include="TileDown.cs" />
-    <Compile Include="TileLeft.cs" />
+    <Compile Include="TileGemini.cs" />
     <Compile Include="TileRight.cs" />
-    <Compile Include="TileStar.cs" />
+    <Compile Include="TileLeft.cs" />
+    <Compile Include="TileDown.cs" />
     <Compile Include="TileUp.cs" />
+    <Compile Include="TileStar.cs" />
+    <Compile Include="Tile.cs" />
     <Compile Include="Utility.cs" />
     <Compile Include="Vector2D.cs" />
   </ItemGroup>

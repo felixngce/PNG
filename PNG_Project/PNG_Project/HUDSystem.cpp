@@ -1662,7 +1662,10 @@ namespace png
 			//@harriman, added this to show script only when script exists, else add component before script exists
 			if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
 				scriptComponentType nameData = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity);
-				
+				if (nameData.scriptName == "\x1") {
+					nameData.scriptName = "png.none";
+					componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, nameData);
+				}
 				curRefEntity= nameData.scriptName;
 				std::vector<entityType> s = nameData.referencedEntity;
 				scriptFn();

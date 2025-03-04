@@ -15,8 +15,7 @@ namespace png
 
         void onUpdate(double dt)
         {
-            //To put scene Specific code Here. Like next Scene, cusomed transition etc..
-
+            //To put scene Specific code Here. Like next Scene, custom transition etc..
         }
     }
 }

@@ -41,7 +41,8 @@ namespace png
             #region Start Game
             if (exiting)
             {
-                sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                sceneType.endSceneTransition("Game_Gemini-1", transitionFunction, transEntity, dt, 2.5);
             }
             #endregion
 
