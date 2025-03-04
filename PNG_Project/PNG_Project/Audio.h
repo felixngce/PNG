@@ -106,6 +106,10 @@ namespace png {
 		static void adjustBGM(float vol);
 		static void adjustSFX(float vol);
 
+		//Fade
+		void endTransitionBGM(std::string BGM, float transitionTime);
+		void enterTransitionBGM(std::string BGM, float transitionTime);
+
 		static float getBGM();
 		static float getSFXMaster();
 		static float getSFX();

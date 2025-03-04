@@ -40,14 +40,13 @@ namespace png
         {
             if (exiting)
             {
-                accumulatedTransTime += dt;
                 if (accumulatedTransTime >= transTime)
                 {
                     internalCall.loadScene(scene);
                     exiting = false;
                 }
-
                 transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);
+                accumulatedTransTime += dt;
             }
             else
             {
@@ -74,14 +73,13 @@ namespace png
         {
             if (entering)
             {
-                accumulatedTransTime += dt;
                 if (accumulatedTransTime >= transTime)
                 {
                     entering = false;
                     return true;
                 }
-
                 transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);
+                accumulatedTransTime += dt;
             }
             else
             {

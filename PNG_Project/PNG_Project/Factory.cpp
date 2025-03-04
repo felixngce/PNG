@@ -296,6 +296,7 @@ namespace png {
 	void factoryType::addSquareEntity() {
 		entityType sqrEntityId{};
 		sqrEntityId = addEntity();
+		std::cout << sqrEntityId << std::endl;
 
 		//Randomly generate pos for square	
 		// 
@@ -371,6 +372,8 @@ namespace png {
 	
 	void factoryType::addTextEntity(textComponentType& textComponentExample) {
 		entityType sqrEntityId{};
+		std::cout << "Adding text entity" << std::endl;
+		std::cout << sqrEntityId << std::endl;
 		sqrEntityId = addEntity();
 
 		//Randomly generate pos for square	
@@ -438,7 +441,6 @@ namespace png {
 	void factoryType::addTextureEntity(std::string textureToUse) {
 		entityType sqrEntityId{};
 		sqrEntityId = addEntity();
-
 		//Randomly generate pos for square	
 		// 
 

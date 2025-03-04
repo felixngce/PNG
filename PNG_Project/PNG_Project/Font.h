@@ -60,7 +60,7 @@ namespace png {
 		static void RenderTextAsQuad(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color);
 		static void ClearCache();
 		static bool ReloadFont(const std::string& fontPath, int fontSize, int textureSize);
-
+		static int GetLineHeight() { return lineHeight; }
 		static std::vector<FT_Face> faceList;
 		static FT_Library ft;
 		static std::vector<std::map<char, Character>> CharMapList;
