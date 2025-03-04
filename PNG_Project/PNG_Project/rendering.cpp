@@ -436,8 +436,9 @@ namespace png {
 			for (size_t i = 0; i < matchingEntities.size(); i++) {
 
 				size_t index = matchingEntities[i];
-				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
-				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
+
+				//xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
+				//positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
 				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
 				textureComponentType textureData = componentFactory.getComponentData<textureComponentType>(index);
@@ -449,6 +450,7 @@ namespace png {
 				glm::mat4 glmXformData{};
 				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
 				glmXformData = glm::transpose(glmXformData);
+
 				//std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
 				//positionData += ", " + std::to_string(posData.pos.y);
 				//positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
@@ -664,34 +666,41 @@ namespace png {
 				positionComponentType pos = componentFactory.getComponentData<positionComponentType>(i);
 				xformComponentType scale = componentFactory.getComponentData<xformComponentType>(i);
 				colorComponentType color = componentFactory.getComponentData<colorComponentType>(i);
+				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(i);
+
 				
 				// Scaling the value to fit 
-				pos.pos.x = pos.pos.x / 1000;
-				pos.pos.y = pos.pos.y / 1000;
-				scale.scale.x = scale.scale.x / 20;
-				scale.scale.y = scale.scale.y / 10;
+
 				
+
 				glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
 				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
 				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
 
-				
-				RenderBatch::DrawString(text.text, glm::vec2(pos.pos.x, pos.pos.y),
-					glm::vec2(scale.scale.x, scale.scale.y),
-					glm::vec4(color.r, color.g, color.b, color.a), 27);
+				glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+
+				glm::mat4 glmXformData{};
+				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+				glmXformData = glm::transpose(glmXformData);
+				//std::cout << "Text xformdata" << std::endl;
+				//printGLMMatrix(glmXformData);
+				//std::cout << std::endl;
+				RenderBatch::DrawString(text.text, glm::vec2(0,0),
+					glm::vec2(glmScale.x, glmScale.y),
+					glm::vec4(color.r, color.g, color.b, color.a), 27, vp, glmXformData);
 			}
 		}
-
+		glm::mat4 baseMatrix = glm::mat4(1.0f);
 		////////////////////Rendering FPS in Game/////////////////////////////
 		if (globalEnable) {
 			RenderBatch::DrawString("FPS: ", glm::vec2(globalX, globalY),
 				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
-				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
+				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27, baseMatrix, baseMatrix);
 			
 
 			RenderBatch::DrawString(globalFps, glm::vec2(globalX + 0.08f, globalY),
 				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
-				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
+				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27, baseMatrix, baseMatrix);
 		}
 		////////////////////////////////////////////////////////////////////////
 
@@ -1304,3 +1313,7 @@ namespace png {
 	}
 
 } 
+
+
+
+

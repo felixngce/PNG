@@ -2196,7 +2196,17 @@ namespace png
 				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
 
 				textColumnsChange = true;
-				componentFactory.addTextEntity(textComponentExample);
+
+
+				textureComponentType texture{};
+				texture.textureName = "";
+				componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity
+					, texture);
+
+				componentFactory.setComponent<textComponentType>(HUDSystem::selectedEntity, textComponentExample);
+
+
+
 				objectNames.clear();
 			}
 		}
