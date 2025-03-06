@@ -36,10 +36,6 @@ namespace png
         {
             internalCall.playSFX(audioName);
         }
-        public static void stopSFX(string audioName)
-        {
-            internalCall.stopSFX(audioName);
-        }
         /*
 		\brief
 			set the BGM volume
@@ -81,6 +77,26 @@ namespace png
         public static double getSFXVol()
         {
             return internalCall.getSFXVol();
+        }
+        /*
+		\brief
+			set the Master volume
+		\param volume
+			double, volume (range from 0 smallest to 1 largest)
+		*/
+        public static void setMasterVol(double volume)
+        {
+            internalCall.setMasterVol(volume);
+        }
+        /*
+		\brief
+			get the Master volume
+		\return
+			double, volume (range from 0 smallest to 1 largest)
+		*/
+        public static double getMasterVol()
+        {
+            return internalCall.getMasterVol();
         }
 
         private static string currentBGM;

@@ -65,8 +65,7 @@ namespace png {
 	}
 
 	void scriptConnectorType::playBGM(std::string audioName){
-		audioSystem
-			->playAudio(audioName);
+		audioSystem->playAudio(audioName);
 	}
 
 	void scriptConnectorType::stopBGM(std::string audioName){
@@ -77,15 +76,8 @@ namespace png {
 		audioSystem->playAudio(audioName);
 	}
 
-	void scriptConnectorType::stopSFX(std::string audioName){
-
-	}
-
 	void scriptConnectorType::setBGMVol(std::string audioName, double volume){
-		audioType& currBGMAudio = assetsManager->getAsset<audioType>(audioName);
-		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 		audioSystemType::adjustBGM(static_cast<float>(volume));
-		audioSystemType::setChannelVolume(bgmChannelId, static_cast<float>(volume), currBGMAudio.volume);
 	}
 
 	double scriptConnectorType::getBGMVol(){
@@ -98,6 +90,14 @@ namespace png {
 
 	double scriptConnectorType::getSFXVol(){
 		return static_cast<double>(audioSystem->getSFX());
+	}
+
+	void scriptConnectorType::setMasterVol(double volume) {
+		audioSystem->adjustMaster(static_cast<float>(volume));
+	}
+
+	double scriptConnectorType::getMasterVol() {
+		return static_cast<double>(audioSystem->getMaster());
 	}
 
 	void scriptConnectorType::addFunction() {
@@ -135,11 +135,12 @@ namespace png {
 		ADD_INTERNAL_CALL(playBGM);
 		ADD_INTERNAL_CALL(stopBGM);
 		ADD_INTERNAL_CALL(playSFX);
-		ADD_INTERNAL_CALL(stopSFX);
 		ADD_INTERNAL_CALL(setBGMVol);
 		ADD_INTERNAL_CALL(getBGMVol);
 		ADD_INTERNAL_CALL(setSFXVol);
 		ADD_INTERNAL_CALL(getSFXVol);
+		ADD_INTERNAL_CALL(setMasterVol);
+		ADD_INTERNAL_CALL(getMasterVol);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -327,9 +328,6 @@ namespace png {
 			void playSFX(MonoString* audioName){
 				scriptConnectorType::getInstance().playSFX(std::string{ mono_string_to_utf8(audioName) });
 			}
-			void stopSFX(MonoString* audioName){
-				scriptConnectorType::getInstance().playSFX(std::string{ mono_string_to_utf8(audioName) });
-			}
 			void setBGMVol(MonoString* audioName, double volume){
 				scriptConnectorType::getInstance().setBGMVol(std::string{ mono_string_to_utf8(audioName) }, volume);
 			}
@@ -341,6 +339,12 @@ namespace png {
 			}
 			double getSFXVol(){
 				return scriptConnectorType::getInstance().getSFXVol();
+			}
+			void setMasterVol(double volume) {
+				scriptConnectorType::getInstance().setMasterVol(volume);
+			}
+			double getMasterVol() {
+				return scriptConnectorType::getInstance().getMasterVol();
 			}
 		}
 	}

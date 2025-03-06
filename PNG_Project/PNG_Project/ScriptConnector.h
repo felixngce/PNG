@@ -182,6 +182,20 @@ namespace png {
 			double, volume (range from 0 smallest to 1 largest)
 		*/
 		double getSFXVol();
+		/*
+		\brief
+			set the Master volume
+		\param volume
+			double, volume (range from 0 smallest to 1 largest)
+		*/
+		void setMasterVol(double volume);
+		/*
+		\brief
+			get the Master volume
+		\return
+			double, volume (range from 0 smallest to 1 largest)
+		*/
+		double getMasterVol();
 	protected:
 		/*
 		\brief
@@ -270,11 +284,12 @@ namespace png {
 			void playBGM(MonoString* audioName);
 			void stopBGM(MonoString* audioName);
 			void playSFX(MonoString* audioName);
-			void stopSFX(MonoString* audioName);
 			void setBGMVol(MonoString* audioName, double volume);
 			double getBGMVol();
 			void setSFXVol(double volume);
 			double getSFXVol();
+			void setMasterVol(double volume);
+			double getMasterVol();
 		}
 	}
 
