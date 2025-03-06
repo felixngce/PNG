@@ -2074,7 +2074,7 @@ namespace png
 		// FPS Enable/Disable
 #ifdef ENABLE_EDITOR
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
-		glfwSetKeyCallback(window, key_callback);
+		//glfwSetKeyCallback(window, key_callback);
 
 		gui::end();
 		gui::begin("Debugging Window");
