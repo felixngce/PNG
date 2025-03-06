@@ -34,8 +34,7 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), [this](const InputEvents::Event& event) {
 			if (const auto* mouseEvent = dynamic_cast<const InputEvents::KeyEvent*>(&event)) {
 				if (mouseEvent->isKeyPressed(GLFW_KEY_0)) {
-					InputHandler::fade = true;
-					
+					InputHandler::fade = true;					
 				}
 			}
 			});

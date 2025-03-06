@@ -78,7 +78,7 @@ namespace png {
 	}
 
 	// Function to cut sprite sheet into individual sprites based on rows and columns
-	void cutEqualSpriteSheet(const std::string& spriteSheetPath,const std::string& destPath, int rows, int columns) {
+	void cutEqualSpriteSheet(const std::string& spriteSheetPath,const std::string& destPath, const std::string& fileName, int rows, int columns) {
 		// Load the sprite sheet image
 		int width, height, channels;
 		unsigned char* spriteSheet = stbi_load(spriteSheetPath.c_str(), &width, &height, &channels, 0);
@@ -122,7 +122,7 @@ namespace png {
 				}
 
 				// Save the sprite to a PNG file
-				std::string spriteFilename = destPath + "/sprite_" + std::to_string(spriteIndex++) + ".png";
+				std::string spriteFilename = destPath + "/" + fileName + "_" + std::to_string(spriteIndex++) + ".png";
 				stbi_write_png(spriteFilename.c_str(), spriteWidth, spriteHeight, channels, sprite.data(), spriteWidth * channels);
 
 				std::cout << "Saved: " << spriteFilename << std::endl;
@@ -168,6 +168,7 @@ namespace png {
 		this->createAssetsType<assetsType<fontType>>();
 		this->createAssetsType<assetsType<audioType>>();
 		this->createAssetsType<assetsType<controllerAssetType>>();
+		this->createAssetsType<assetsType<animationClipAssetType>>();	
 
 		audioCheck(FMOD::System_Create(&fmodSystem));
 		//Initialise sound system with 32 channels
@@ -230,7 +231,11 @@ namespace png {
 			this->addAsset<controllerAssetType>(file.stem().string(), file.string());
 		}
 
-
+		// Load Animation Clips from file
+		std::vector<fs::path> clipFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Animation/Clips", ".json");
+		for (const fs::path& file : clipFiles) {
+			this->addAsset<animationClipAssetType>(file.stem().string(), file.string());
+		}
 
 		//this->setAsset<meshType>("squareMesh", renderingSystemType::createSquareMesh());
 		return;
@@ -311,7 +316,7 @@ namespace png {
 			}
 			else {
 				fs::create_directory("../Extern/Assets/SlicedSprites/" + fileName);
-				cutEqualSpriteSheet(spriteSheetPath, "../Extern/Assets/SlicedSprites/" + fileName, tempSheet.rows, tempSheet.columns);
+				cutEqualSpriteSheet(spriteSheetPath, "../Extern/Assets/SlicedSprites/" + fileName, fileName, tempSheet.rows, tempSheet.columns);
 			}
 		}
 		
@@ -446,6 +451,36 @@ namespace png {
 			}
 		}	
 		//controller.animationController = std::make_shared<AnimationController>(jsonFile);
+		return;
+	}
+
+
+	template<>
+	void assetsManagerType::loadAsset<animationClipAssetType>(animationClipAssetType& animationClip, std::string fileName) {
+		// Load the animation clip from file
+		std::ifstream fileStream(fileName);
+		if (!fileStream) {
+			throw std::runtime_error("Failed to open file: " + fileName);
+		}
+
+		rapidjson::Document document{};
+		fileManagerType::getInstance().readJSON(fileName, document);
+
+		//Deserializing the first tier
+		serialization::deserializeAssetData(animationClip, document);
+		
+		std::cout << "ANimation state Name" << animationClip.stateName << std::endl;
+		std::cout << "Animation Clip Name: " << animationClip.spriteSheetName << std::endl;
+		for (int i = 0; i < animationClip.events.size(); i++) {
+			std::cout << "Time: " << animationClip.events[i].time << std::endl;
+			std::cout << "Type: " << animationClip.events[i].type << std::endl;
+			std::cout << "Function Name: " << animationClip.events[i].functionName << std::endl;
+		}
+		for (int i = 0; i < animationClip.spriteMap.size(); i++) {
+			std::cout << "Sprite Name: " << animationClip.spriteMap[i].first << std::endl;
+			std::cout << "Time: " << animationClip.spriteMap[i].first << std::endl;
+		}
+		
 		return;
 	}
 

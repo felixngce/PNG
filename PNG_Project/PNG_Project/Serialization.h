@@ -39,6 +39,8 @@ namespace png {
 	struct stateControllerType;
 	struct controllerAssetType;
 	struct spriteSheetType;
+	struct animationClipAssetType;
+	struct clipEventsType;
 
 	namespace serialization {
 
@@ -91,6 +93,8 @@ namespace png {
 		void deserializeAssetData(conditionsControllerType& data, rapidjson::Value& entityObject);
 		void deserializeAssetData(transitionControllerType& data, rapidjson::Value& entityObject);
 		void deserializeAssetData(stateControllerType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(animationClipAssetType& data, rapidjson::Value& entityObject);
+		void deserializeAssetData(clipEventsType& data, rapidjson::Value& entityObject);
 
 	}
 }

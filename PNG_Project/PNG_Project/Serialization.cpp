@@ -15,6 +15,7 @@
 
 #include "Component.h"
 #include "Controller.h"
+#include "AnimationClip.h"
 #include "Assets.h"
 namespace png {
 	namespace serialization {
@@ -666,6 +667,94 @@ namespace png {
 			dataRef.lastModifiedTime = entityObject["lastSliced"].GetInt64();
 
 		}
+
+		void deserializeAssetData(clipEventsType& dataRef, const rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("time") || !entityObject["time"].IsFloat()) {
+				std::cerr << "No Event Time" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.time = entityObject["time"].GetFloat();
+
+			if (!entityObject.HasMember("type") || !entityObject["type"].IsString()) {
+				std::cerr << "No Rows" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.type = entityObject["type"].GetString();
+
+			if (!entityObject.HasMember("functionName") || !entityObject["functionName"].IsString()) {
+				std::cerr << "No Function Name" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.functionName = entityObject["functionName"].GetString();
+
+		}
+
+		void deserializeAssetData(animationClipAssetType& dataRef, rapidjson::Value& entityObject) {
+
+			if (!entityObject.HasMember("stateName") || !entityObject["stateName"].IsString()) {
+				std::cerr << "No State Name" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.stateName = entityObject["stateName"].GetString();
+
+			if (!entityObject.HasMember("spriteSheetName") || !entityObject["spriteSheetName"].IsString()) {
+				std::cerr << "No Sprite Sheet Name" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.spriteSheetName = entityObject["spriteSheetName"].GetString();
+
+			if (!entityObject.HasMember("loop") || !entityObject["loop"].IsBool()) {
+				std::cerr << "No Loop" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.loop = entityObject["loop"].GetBool();
+
+			if (!entityObject.HasMember("duration") || !entityObject["duration"].IsFloat()) {
+				std::cerr << "No Event Duration" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.duration = entityObject["duration"].GetFloat();
+
+			if (!entityObject["events"].IsArray()) {
+				std::cerr << "No Events" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			if (entityObject.HasMember("events")) {
+				const rapidjson::Value& events = entityObject["events"];
+				for (rapidjson::SizeType i = 0; i < events.Size(); i++) {
+					clipEventsType newEvent;
+					deserializeAssetData(newEvent, events[i]);
+					dataRef.events.push_back(newEvent);
+				}
+			}
+
+			if (entityObject.HasMember("sprites")) {
+				rapidjson::Value& sprites = entityObject["sprites"];
+				for (rapidjson::SizeType i = 0; i < sprites.Size(); i++) {
+					if (!sprites[i].HasMember("spriteID") || !sprites[i]["spriteID"].IsInt()) {
+						std::cerr << "No sprite ID" << "Function: " << __FUNCSIG__ << std::endl;
+						return;
+					}
+					if (!sprites[i].HasMember("startTime") || !sprites[i]["startTime"].IsFloat()) {
+						std::cerr << "No sprite Start Time" << "Function: " << __FUNCSIG__ << std::endl;
+						return;
+					}
+					if (!sprites[i].HasMember("endTime") || !sprites[i]["endTime"].IsFloat()) {
+						std::cerr << "No sprite End Time" << "Function: " << __FUNCSIG__ << std::endl;
+						return;
+					}
+
+					dataRef.spriteMap[sprites[i]["spriteID"].GetInt()] = { sprites[i]["startTime"].GetFloat(), sprites[i]["endTime"].GetFloat() };
+
+				}
+			}
+		}
+
+
+
 
 	}
 }

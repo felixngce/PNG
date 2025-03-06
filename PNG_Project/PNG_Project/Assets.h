@@ -31,6 +31,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "File.h"
 #include "Serialization.h"
 #include "Controller.h"
+#include "AnimationClip.h"
 
 namespace png {
 
@@ -85,6 +86,16 @@ namespace png {
 		std::string entryState;
 		std::vector<parameterControllerType> parameters;
 		std::vector<stateControllerType> states;
+	};
+
+	struct animationClipAssetType {
+		std::string stateName;
+		std::string spriteSheetName;
+		float duration;
+		bool loop;
+		std::vector<clipEventsType> events;
+		// Map: spriteIndex : <startTime, endTime>
+		std::map<int, std::pair<float, float>> spriteMap;
 	};
 
 
@@ -198,7 +209,7 @@ namespace png {
 
 		/*
 			call the function of individual asset type to add assets to the map
-			Prevent the asset with the same type and same name to replace to old asset (To avoid potential memory leak)
+			Prevent the asset with the same type and same name to replace the old asset (To avoid potential memory leak)
 			Template Type is assetsType
 		*/
 		template <typename T, typename... Args>
@@ -352,6 +363,11 @@ namespace png {
 
 	template<>
 	void assetsManagerType::loadAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName, std::time_t lastModifiedTime);
+
+
+	template<>
+	void assetsManagerType::loadAsset<animationClipAssetType>(animationClipAssetType& animationClip, std::string fileName);
+
 
 	//template specialization function to unload each type of asset
 	template <typename T>

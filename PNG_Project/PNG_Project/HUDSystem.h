@@ -101,7 +101,7 @@ namespace png
 		void spritesheetFn();
 		void colorFn();
 		void textFn();
-
+		void spriteSheetAssetFn();
 		void delComponentFn(componentIDType id);
 		void addComponentFn(componentIDType id);
 		void openAnimationClipEditor();
