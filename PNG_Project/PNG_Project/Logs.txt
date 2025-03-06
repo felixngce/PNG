@@ -379,3 +379,5 @@ Tue Mar  4 04:05:12 2025
 No Assets Type found
 Tue Mar  4 04:05:47 2025
 No Assets Type found
+Fri Mar  7 01:45:59 2025
+No loadAsset Function for assets type

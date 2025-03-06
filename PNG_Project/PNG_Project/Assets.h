@@ -290,7 +290,7 @@ namespace png {
 		
 		void deleteAllTextureAssets();
 		void deleteAllFontAssets();
-
+		void deleteAllSpriteAssets();
 		void deleteAllAudioAssets();
 
 		FMOD::System* getFMODSystem() const {

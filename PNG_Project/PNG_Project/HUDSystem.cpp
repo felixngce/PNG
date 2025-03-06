@@ -39,6 +39,7 @@ namespace png
 	size_t HUDSystem::initialAudioCount = 0;
 	size_t HUDSystem::initialTextureCount = 0;
 	size_t HUDSystem::initialFontCount = 0;
+	size_t HUDSystem::initialSpriteCount = 0;
 
 	float HUDSystem::sfxVol;
 	float HUDSystem::masterSFXVol;
@@ -51,6 +52,7 @@ namespace png
 	int HUDSystem::entityCount;
 	entityType HUDSystem::currItemIndex;
 	int HUDSystem::texItemIndex;
+	int HUDSystem::spriteIndex;
 	std::string HUDSystem::curScript;
 	int HUDSystem::audioBGMItemIndex;
 	int HUDSystem::audioSFXItemIndex;
@@ -58,13 +60,16 @@ namespace png
 	std::map<componentIDType, std::string> HUDSystem::components;
 	std::vector<std::string> HUDSystem::selectedComponents;
 	std::vector<std::string> HUDSystem::texKeys;
+	std::vector<std::string> HUDSystem::spriteKeys;
 	std::vector<std::string> HUDSystem::fontPaths;
 	std::vector<std::string> HUDSystem::audioKeys;
 	std::vector<std::string> HUDSystem::audioBGMKeys;
 	int HUDSystem::texCount;
+	int HUDSystem::spriteCount;
 	int HUDSystem::audioSFXCount;
 	int HUDSystem::audioBGMCount;
 	int HUDSystem::selectedTex;
+	int HUDSystem::selectedSprite;
 	int HUDSystem::selectedSFXAudio;
 	int HUDSystem::selectedBGMAudio;
 	//static int selectedPrefab = NO_ENTITY;
@@ -95,6 +100,7 @@ namespace png
 	size_t HUDSystem::ssColumnsVar;
 	float HUDSystem::animationSpeedVar;
 	std::unordered_map<std::string, audioType> HUDSystem::audioBGMMap;
+	std::unordered_map<std::string, spriteSheetType> HUDSystem::spriteMap;
 
 	std::unordered_map < std::string, png::textureType, std::hash<std::string>, std::equal_to < std::string>, std::allocator<std::pair<std::string const, textureType>>> HUDSystem::texMap;
 
@@ -382,9 +388,12 @@ namespace png
 		/*End Assets Explorer Here*/
 
 		texCount = 0;
+		spriteCount = 0;
+		spriteIndex = 0;
 		audioSFXCount = 0;
 		audioBGMCount = 0;
 		selectedTex = 0;
+		selectedSprite = 0;
 		selectedSFXAudio = 0;
 		selectedBGMAudio = 0;
 		//static int selectedPrefab = NO_ENTITY;
@@ -533,6 +542,26 @@ namespace png
 
 			}
 			selectedTex = NO_ENTITY;
+		}
+		
+		if (initialSpriteCount != assetsManager.getAssetCount<spriteSheetType>()) {
+			//assetsManager.deleteAllSpriteAssets();
+			//assetsManager.loadAllAssets<spriteSheetType>();
+			// Recalculate the texture count after reloading
+			initialSpriteCount = assetsManager.getAssetCount<spriteSheetType>();
+
+			//std::cout << "font map: " << fontfileMap.size() << '\n';
+			// Load all texture assets for material
+			spriteMap = assetsManager.getAllAssets<spriteSheetType>();
+			if (spriteKeys.size() == 0) {
+				for (std::unordered_map<std::string, spriteSheetType>::iterator i = spriteMap.begin(); i != spriteMap.end(); ++i) {
+					spriteKeys.emplace_back(i->first);
+					//spriteCount++;
+				}
+			}
+
+
+			selectedSprite = NO_ENTITY;
 		}
 		
 		static bool isFontLoaded = false;
@@ -1374,6 +1403,7 @@ namespace png
 			}
 
 			ImGui::EndCombo();
+			
 
 		}/////////////////////////////
 #endif
@@ -1447,13 +1477,73 @@ namespace png
 			auto audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
 			sfxVol = audioAsset.volume;
 		}
+		
 		/*if (selectedBGMAudio != NO_ENTITY) {
 			auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedBGMAudio]);
 			bgmVol = audioAsset.volume;
 		}*/
 #ifdef ENABLE_EDITOR
 		gui::end();
+		gui::begin("Animation");
+		ImGui::SeparatorText("Spritesheet");
+		
+		//Select fixed
+		if (ImGui::BeginCombo("Spritesheet", ( (spriteIndex>=0 && assetsManager.getAssetCount<spriteSheetType>() > 0) && selectedSprite < (spriteKeys.size()) )? (spriteKeys[selectedSprite]).c_str() : "Select Sprite")) {
+			int ite = 0;
+			for (std::unordered_map<std::string, spriteSheetType>::iterator i = spriteMap.begin(); i != spriteMap.end(); ++i, ite++) {
+				//if ((i->second.type == ) {
+				bool isSelected = (ite == spriteIndex);
+				if (ImGui::Selectable((i->first).c_str(), isSelected)) {
+					// Save the selected item
+					selectedSprite = ite;
+				}
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				}
+			}
+			ImGui::EndCombo();
+		}
+		if (spriteKeys.size() == 0) {
+			for (std::unordered_map<std::string, spriteSheetType>::iterator i = spriteMap.begin(); i != spriteMap.end(); ++i) {
+				spriteKeys.emplace_back(i->first);
+			}
+		}
+
+		/*
+		List of possible max numbers
+		static char   s8_v = 127;
+		static ImU8   u8_v = 255;
+		static short  s16_v = 32767;
+		static ImU16  u16_v = 65535;
+		static ImS32  s32_v = -1;
+		static ImU32  u32_v = (ImU32)-1;
+		static ImS64  s64_v = -1;
+		static ImU64  u64_v = (ImU64)-1;
+		static float  f32_v = 0.123f;
+		static double f64_v = 90000.01234567890123456789;
+		How to change? Change this part
+		ImGuiDataType_S8
+		ImGuiDataType_U16
+		*/
+
+		static char stateRow = 127;
+		static char stateCol = 12;
+		static char stepBy = 3;
+
+		ImGui::InputScalar("Rows", ImGuiDataType_S8, &stateRow, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
+		ImGui::InputScalar("Columns", ImGuiDataType_S8, &stateCol, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
+
+		if (selectedSprite != NO_ENTITY) {
+			if (selectedSprite != spriteIndex) {	
+				spriteIndex = selectedSprite;  // Update the selected item	
+
+			}
+		}
+		gui::end();
+
+		
 #endif
+		
 		//gui::begin("Prefabs");
 
 		//static char prefabName[256] = "Prefab";
@@ -1629,6 +1719,7 @@ namespace png
 			}
 			if (componentFactory.hasComponent<spriteSheetComponentType>(HUDSystem::selectedEntity)) {
 				spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
+				//spriteIndex++;
 
 				ssRowsVar = spriteSheetData.rows;
 				ssColumnsVar = spriteSheetData.columns;
@@ -1998,6 +2089,8 @@ namespace png
 		ImGui::Checkbox("Render Debug Drawing", &currentContext.getEditorContext().hasDebug);
 		
 		if (texCount >= assetsManager.getAssetCount<textureType>() - 1) texCount = 0;
+		
+		//if (spriteCount >= assetsManager.getAssetCount<spriteSheetType>() - 1) spriteCount = 0;
 
 		//// Create the ImGui Combo dropdown list
 		//if (HUDSystem::selectedEntity) {
@@ -2071,7 +2164,7 @@ namespace png
 		// FPS Enable/Disable
 #ifdef ENABLE_EDITOR
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
-		glfwSetKeyCallback(window, key_callback);
+		//glfwSetKeyCallback(window, key_callback);
 
 		gui::end();
 		gui::begin("Debugging Window");
@@ -2307,6 +2400,7 @@ namespace png
 				//texCount = 0;
 			}
 		}
+		
 
 		// Recalculate texItemIndex and selectedTex based on the current HUDSystem::selectedEntity
 		if (HUDSystem::selectedEntity != NO_ENTITY) {
