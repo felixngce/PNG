@@ -31,6 +31,12 @@ namespace png {
 			typeid(InputEvents::KeyEvent),
 			std::bind(&png::inputLogicSystemType::altTabKeyCheck, this, std::placeholders::_1)
 		);
+
+		InputHandler::dispatcher.registerListener(
+			typeid(InputEvents::KeyEvent),
+			std::bind(&png::inputLogicSystemType::spaceKeyCheck, this, std::placeholders::_1)
+		);
+
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), [this](const InputEvents::Event& event) {
 			if (const auto* mouseEvent = dynamic_cast<const InputEvents::KeyEvent*>(&event)) {
 				if (mouseEvent->isKeyPressed(GLFW_KEY_0)) {
@@ -146,7 +152,7 @@ namespace png {
 			if (keyEvent.key == GLFW_KEY_LEFT_ALT) {
 				altPressed = (keyEvent.action == InputEvents::Action::PRESS);
 				if (altPressed) {
-					//std::cout << "Alt key is pressed.\n";
+					std::cout << "Alt key is pressed.\n";
 				}
 			}
 			
@@ -163,6 +169,29 @@ namespace png {
 			//inputLogicSystemType::isMinimiseScreen(GLFWwindow * window);
 
 		}
+	}
+
+	void inputLogicSystemType::spaceKeyCheck(const InputEvents::Event& event) {
+		
+		static bool spacePressed = false;
+
+		const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
+		
+		//if (true) {
+
+		// Check if the space key is pressed and hold or released
+		if (keyEvent.key == GLFW_KEY_SPACE) {
+				
+			if (keyEvent.action == InputEvents::Action::PRESS || keyEvent.action == InputEvents::Action::REPEAT) {
+				std::cout << "Holding space...\n";
+				spacePressed = true;
+			}
+			else if (keyEvent.action == InputEvents::Action::RELEASE) {
+				std::cout << "Space key released.\n";
+				spacePressed = false;
+			}
+		}
+		//}
 	}
 
 	bool inputLogicSystemType::isFocused(GLFWwindow* window) {

@@ -60,6 +60,7 @@ namespace png {
 		virtual void terminate() override;
 		//void windowFocusCallback(GLFWwindow* window, int focused);
 		void altTabKeyCheck(const InputEvents::Event& event);
+		void spaceKeyCheck(const InputEvents::Event& event);
 		static bool isFocused(GLFWwindow* window);
 		void isMinimiseScreen(GLFWwindow* window);
 
