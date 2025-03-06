@@ -230,6 +230,9 @@
     <ClInclude Include="AnimationClip.h">
       <Filter>Animation</Filter>
     </ClInclude>
+    <ClInclude Include="stb_image_write.h">
+      <Filter>File</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
