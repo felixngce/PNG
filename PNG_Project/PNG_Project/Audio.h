@@ -79,6 +79,7 @@ namespace png {
 
 		void playAudio(const std::string& audioName);
 		void pauseBGM(std::string audioName);
+		void unpauseBGM(std::string audioName);
 		void pauseBGM();
 		void stopBGM();
 		static int errorCheck(FMOD_RESULT result); // function for checking the error

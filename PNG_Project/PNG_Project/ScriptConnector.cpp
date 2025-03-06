@@ -72,6 +72,10 @@ namespace png {
 		audioSystem->pauseBGM(audioName);
 	}
 
+	void scriptConnectorType::unpauseBGM(std::string audioName) {
+		audioSystem->unpauseBGM(audioName);
+	}
+
 	void scriptConnectorType::playSFX(std::string audioName){
 		audioSystem->playAudio(audioName);
 	}
@@ -134,6 +138,7 @@ namespace png {
 
 		ADD_INTERNAL_CALL(playBGM);
 		ADD_INTERNAL_CALL(stopBGM);
+		ADD_INTERNAL_CALL(unpauseBGM);
 		ADD_INTERNAL_CALL(playSFX);
 		ADD_INTERNAL_CALL(setBGMVol);
 		ADD_INTERNAL_CALL(getBGMVol);
@@ -324,6 +329,9 @@ namespace png {
 			}
 			void stopBGM(MonoString* audioName){
 				scriptConnectorType::getInstance().stopBGM(std::string{ mono_string_to_utf8(audioName) });
+			}
+			void unpauseBGM(MonoString* audioName) {
+				scriptConnectorType::getInstance().unpauseBGM(std::string{ mono_string_to_utf8(audioName) });
 			}
 			void playSFX(MonoString* audioName){
 				scriptConnectorType::getInstance().playSFX(std::string{ mono_string_to_utf8(audioName) });

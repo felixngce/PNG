@@ -15,8 +15,16 @@ namespace png
 		*/
         public static void playBGM(string audioName)
         {
-            currentBGM = audioName;
-            internalCall.playBGM(audioName);
+            if (currentBGM != audioName)
+            {
+                currentBGM = audioName;
+                internalCall.playBGM(audioName);
+            }
+            else
+            {
+                internalCall.unpauseBGM(audioName);
+            }
+            
         }
         /*
 		\brief

@@ -146,6 +146,17 @@ namespace png {
         }
     }
 
+    void audioSystemType::unpauseBGM(std::string audioName) {
+        audioType& audioAsset = assetsManager.getAsset<audioType>(audioName);
+        for (const std::pair<int, FMOD::Channel*>& curChannel : sgpImplementation->mChannels) {
+            FMOD::Sound* currentSound = nullptr;
+            curChannel.second->getCurrentSound(&currentSound);
+            if (currentSound == audioAsset.sound) {
+                curChannel.second->setPaused(false);
+            }
+        }
+    }
+
     void audioSystemType::pauseBGM() {
         sgpImplementation->mChannelGrp["BGM"]->setPaused(true);
     }
@@ -369,6 +380,7 @@ namespace png {
     void audioSystemType::adjustBGM(float volume)
     {
         sgpImplementation->mChannelGrp["BGM"]->setVolume(volume);
+        std::cout << "Volume: " << volume << std::endl;
     }
 
     void audioSystemType::adjustMaster(float volume) {
@@ -384,24 +396,24 @@ namespace png {
     // 
     float audioSystemType::getBGM()
     {
-        float bgmVolume;
-        sgpImplementation->mChannelGrp["BGM"]->getVolume(&bgmVolume);
-        return bgmVolume;
+        float volume;
+        sgpImplementation->mChannelGrp["BGM"]->getVolume(&volume);
+        return volume;
     }
 
     // change master SFX volume
     float audioSystemType::getMaster()
     {
-        float masterVol;
-        sgpImplementation->mMasterGrp->getVolume(&masterVol);
-        return masterVol;
+        float volume;
+        sgpImplementation->mMasterGrp->getVolume(&volume);
+        return volume;
     }
 
     float audioSystemType::getSFX()
     {
-        float sfxVolume;
-        sgpImplementation->mChannelGrp["SFX"]->getVolume(&sfxVolume);
-        return sfxVolume;
+        float volume;
+        sgpImplementation->mChannelGrp["SFX"]->getVolume(&volume);
+        return volume;
     }
 
 
@@ -426,11 +438,6 @@ namespace png {
 
     // terminate
     void audioSystemType::terminate() {
-
-		//unloadSound("../Extern/Assets/Audio/Meaning_BGM-1_Loop_A_120bpm.wav");
-		//unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_1.wav");
-		//unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_2.wav");
-		//unloadSound("../Extern/Assets/Audio/Mini-Level-Starting-Breath_3.wav");
         if (pSystem) {
             pSystem->release();
             pSystem = nullptr;
@@ -441,23 +448,6 @@ namespace png {
         std::cout << "audio is terminated";
 
     }
-    
-
-    //void audioSystemType::soundKeyPress(const InputEvents::Event& event) {
-
-    //    const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
-
-    //    if (keyEvent.key == GLFW_KEY_5) {  // GLFW_KEY_5 should be the key code for the "5" key
-    //        if (keyEvent.action == InputEvents::Action::PRESS) {  // Detect the "Press" action
-    //            std::cout << "Key 5 was pressed!" << std::endl;
-    //        }
-    //    }
-
-    //}
-
-    /*void audioSystemType::processKeyEvents(const InputEvents::Event& event) {
-        audioSystemType::soundKeyPress(event);
-    }*/
 
 }
 
