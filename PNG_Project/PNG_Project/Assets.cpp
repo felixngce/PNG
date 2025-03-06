@@ -23,7 +23,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "fmod_errors.h"
 #include "Audio.h"
 #include "NewInputHandler.h"
-
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
 namespace png {
 	namespace fs = std::filesystem;
 	std::string readShaderFile(const std::string& filePath) {
@@ -75,6 +76,63 @@ namespace png {
 			sys_time.time_since_epoch()
 		).count();
 	}
+
+	// Function to cut sprite sheet into individual sprites based on rows and columns
+	void cutEqualSpriteSheet(const std::string& spriteSheetPath,const std::string& destPath, int rows, int columns) {
+		// Load the sprite sheet image
+		int width, height, channels;
+		unsigned char* spriteSheet = stbi_load(spriteSheetPath.c_str(), &width, &height, &channels, 0);
+		if (!spriteSheet) {
+			std::cerr << "Error loading sprite sheet: " << spriteSheetPath << std::endl;
+			return;
+		}
+
+		// Calculate the dimensions of each sprite (assuming sprites are evenly sized)
+		int spriteWidth = width / columns;
+		int spriteHeight = height / rows;
+
+		// Ensure the sprite sheet can be evenly divided by the rows and columns
+		if (width % columns != 0 || height % rows != 0) {
+			std::cerr << "Error: Sprite sheet dimensions are not evenly divisible by rows and columns!" << std::endl;
+			stbi_image_free(spriteSheet);
+			return;
+		}
+
+		// Start cutting the sprite sheet into individual sprites
+		int spriteIndex = 0;
+		for (int row = 0; row < rows; ++row) {
+			for (int col = 0; col < columns; ++col) {
+				// Calculate the starting position for the current sprite
+				int xOffset = col * spriteWidth;
+				int yOffset = row * spriteHeight;
+
+				// Create a new image for this sprite
+				std::vector<unsigned char> sprite(spriteWidth * spriteHeight * channels);
+
+				// Copy the sprite's data from the sprite sheet
+				for (int y = 0; y < spriteHeight; ++y) {
+					for (int x = 0; x < spriteWidth; ++x) {
+						int sheetIndex = ((yOffset + y) * width + (xOffset + x)) * channels;
+						int spriteIndex = (y * spriteWidth + x) * channels;
+
+						for (int c = 0; c < channels; ++c) {
+							sprite[spriteIndex + c] = spriteSheet[sheetIndex + c];
+						}
+					}
+				}
+
+				// Save the sprite to a PNG file
+				std::string spriteFilename = destPath + "/sprite_" + std::to_string(spriteIndex++) + ".png";
+				stbi_write_png(spriteFilename.c_str(), spriteWidth, spriteHeight, channels, sprite.data(), spriteWidth * channels);
+
+				std::cout << "Saved: " << spriteFilename << std::endl;
+			}
+		}
+
+		// Free the original sprite sheet data
+		stbi_image_free(spriteSheet);
+	}
+
 
 	// FMOD error checking and logs them
 	int audioCheck(FMOD_RESULT result) {
@@ -230,6 +288,7 @@ namespace png {
 		//loadAsset<textureType>(spriteSheet.spriteSheetTexture, fileName);
 
 		// Pull metadata data and check for splice
+		std::string spriteSheetPath = "../Extern/Assets/SpriteSheets/" + fileName + ".png";
 		std::cout << "Last modified file time: " << lastModifiedFileTime << std::endl;
 		spriteSheetType tempSheet{};
  		std::cout << fileName << std::endl;
@@ -246,9 +305,13 @@ namespace png {
 		}
 		else {
 			getMetaData<spriteSheetType>(tempSheet, fileName);
-			if (tempSheet.lastModifiedTime != lastModifiedFileTime) {
+			if (tempSheet.lastModifiedTime == lastModifiedFileTime && fileManagerType::getInstance().doesDirectoryExist("../Extern/Assets/SlicedSprites/" + fileName)) {
 				//Recut the sprite sheet
-
+				return;
+			}
+			else {
+				fs::create_directory("../Extern/Assets/SlicedSprites/" + fileName);
+				cutEqualSpriteSheet(spriteSheetPath, "../Extern/Assets/SlicedSprites/" + fileName, tempSheet.rows, tempSheet.columns);
 			}
 		}
 		
@@ -427,6 +490,15 @@ namespace png {
 		serialization::deserializeAssetData(spriteSheet, document);
 	}
 
+	template<>
+	void assetsManagerType::editAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName) {
+		spriteSheetType tempSheet{};
+		tempSheet = assetsManagerType::getAsset<spriteSheetType>(fileName);
+		if (tempSheet.rows == spriteSheet.rows && tempSheet.columns == spriteSheet.columns) {
+			return;
+		}
+
+	}
 
 
 	void assetsManagerType::deleteAllTextureAssets() {

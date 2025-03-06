@@ -26,6 +26,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Debug.h"
 #include "stb_image.h"
 #include "stb_image_write.h"
+
 #include "Audio.h"
 #include "File.h"
 #include "Serialization.h"
@@ -232,40 +233,11 @@ namespace png {
 		void getMetaData<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
 
 
-		//template <typename T>
-		//void addAsset(std::string key, std::string fileName1, std::string fileName2) {
-		//	assetsIDType assetsID = getID<T>();
-		//	std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-		//	assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
-		//	if (typedAsset == nullptr) {
-		//		throw("Fail d_casting for asset");
-		//	}
-		//	else {
-		//		if (!typedAsset->haveAsset(key)) {
-		//			T assetItem{};
-		//			loadAsset<T>(assetItem, fileName1, fileName2);
-		//			typedAsset->pushAsset(key, std::move(assetItem));
-		//		}
-		//	}
-		//}
+		template<typename T>
+			void editAsset(T&, std::string) = delete;
 
-		/*
-			for assets that create internally in the engine like mesh and shader
-			call the function of individual asset type to add assets to the map
-			Template Type is assetsType
-		*/
-		//template <typename T>
-		//void addAsset(std::string key, T&& assets) {
-		//	assetsIDType assetsID = getID<T>();
-		//	std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-		//	assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
-		//	if (typedAsset == nullptr) {
-		//		throw("Fail d_casting for asset");
-		//	}
-		//	else {
-		//		typedAsset->pushAsset(key, std::move(assets));
-		//	}
-		//}
+		template<>
+		void editAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
 
 
 		template <typename T>
