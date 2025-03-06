@@ -239,7 +239,7 @@ namespace png {
 
 		glBindFramebuffer(GL_FRAMEBUFFER, colorPickingFrameBuffer);
 
-
+ 
 		glClearColor(1.f, 1.f, 1.f, 0.5f);  // Set background color (RGBA)
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 		glBindVertexArray(squareMesh.vao);

@@ -636,5 +636,36 @@ namespace png {
 			//}
 		}
 
+		void deserializeAssetData(spriteSheetType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("spriteSheetName") || !entityObject["spriteSheetName"].IsString()) {
+				std::cerr << "No SpriteSheet Name" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			//dataRef.name = entityObject["name"].GetString();
+
+			if (!entityObject.HasMember("rows") || !entityObject["rows"].IsInt()) {
+				std::cerr << "No Rows" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.rows = entityObject["rows"].GetInt();
+
+			if (!entityObject.HasMember("columns") || !entityObject["columns"].IsInt()) {
+				std::cerr << "No Columns" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.columns = entityObject["columns"].GetInt();
+
+			if (!entityObject.HasMember("lastSliced") || !entityObject["lastSliced"].IsInt64()) {
+				std::cerr << "No Last Sliced" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.lastModifiedTime = entityObject["lastSliced"].GetInt64();
+
+		}
+
 	}
 }

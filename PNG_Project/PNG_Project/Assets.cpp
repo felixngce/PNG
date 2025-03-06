@@ -59,6 +59,23 @@ namespace png {
 
 		}
 	}
+
+	long long lastWriteTimeToUnix(const fs::path& file)
+	{
+		// Get last write time as file_time_type
+		auto ftime = fs::last_write_time(file);
+
+		// Convert to system_clock::time_point correctly
+		auto sys_time = std::chrono::time_point_cast<std::chrono::system_clock::duration>(
+			ftime - decltype(ftime)::clock::now() + std::chrono::system_clock::now()
+		);
+
+		// Extract Unix timestamp (seconds since 1970-01-01)
+		return std::chrono::duration_cast<std::chrono::seconds>(
+			sys_time.time_since_epoch()
+		).count();
+	}
+
 	// FMOD error checking and logs them
 	int audioCheck(FMOD_RESULT result) {
 
@@ -117,7 +134,17 @@ namespace png {
 		std::vector<fs::path> spriteSheetFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/SpriteSheets", ".png");
 		for (const fs::path& file : spriteSheetFiles) {
 			//this->addAsset<spriteSheetType>(file.stem().string(), file.string());
-			this->addAsset<spriteSheetType>(file.stem().string(), file.string());
+			auto ftime = fs::last_write_time(file);
+
+			// Convert the time to system_clock
+			auto sys_time = std::chrono::system_clock::from_time_t(
+				std::chrono::duration_cast<std::chrono::seconds>(ftime.time_since_epoch()).count()
+			);
+
+			// Convert to Unix timestamp (seconds since epoch)
+			auto timestamp = lastWriteTimeToUnix(file);
+
+			this->addAsset<spriteSheetType>(file.stem().string(), file.stem().string(), timestamp);
 
 		}
 
@@ -198,23 +225,32 @@ namespace png {
 
 	// Load spriteSheets
 	template<>
-	void assetsManagerType::loadAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName) {
+	void assetsManagerType::loadAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName, std::time_t lastModifiedFileTime) {
 		// Load the whole sprite sheet form file
 		//loadAsset<textureType>(spriteSheet.spriteSheetTexture, fileName);
 
 		// Pull metadata data and check for splice
+		std::cout << "Last modified file time: " << lastModifiedFileTime << std::endl;
 		spriteSheetType tempSheet{};
-		std::cout << fileName << std::endl;
+ 		std::cout << fileName << std::endl;
+		if(!fileManagerType::getInstance().doesDirectoryExist("../Extern/Assets/SpriteSheetMetaData")){
+			fs::create_directory("../Extern/Assets/SpriteSheetMetaData");
+		}
 		fs::path metaDatapath = fileManagerType::getInstance().findFileInDirectory("../Extern/Assets/SpriteSheetMetaData", fileName + ".json");
 		if (metaDatapath.empty()) {
 			tempSheet.spriteSheetName = fileName;
 			tempSheet.columns = 1;
 			tempSheet.rows = 1;
+			tempSheet.lastModifiedTime = lastModifiedFileTime;
 			addMetaData<spriteSheetType>(tempSheet, fileName);
 		}
-		//else {
-		//	if ()
-		//}
+		else {
+			getMetaData<spriteSheetType>(tempSheet, fileName);
+			if (tempSheet.lastModifiedTime != lastModifiedFileTime) {
+				//Recut the sprite sheet
+
+			}
+		}
 		
 	}
 
@@ -369,15 +405,29 @@ namespace png {
 		columns.SetUint64(spriteSheet.columns);
 		document.AddMember("columns", columns, allocator);
 
-		auto now = std::chrono::system_clock::now();
-		std::time_t time = std::chrono::system_clock::to_time_t(now);
-		rapidjson::Value lastSliced(time);
+		//auto now = std::chrono::system_clock::now();
+		//std::time_t time = std::chrono::system_clock::to_time_t(now);
+		rapidjson::Value lastSliced(spriteSheet.lastModifiedTime);
 		document.AddMember("lastSliced", lastSliced, allocator);
 
 		fileManagerType::getInstance().writeJSON(filePath, document);
 		//Call splice function
 		
 	}
+
+	template<>
+	void assetsManagerType::getMetaData<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName) {
+		std::string filePath = "../Extern/Assets/SpriteSheetMetadata/" + fileName + ".json";
+		rapidjson::Document document;
+		document.SetObject();
+		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+
+		fileManagerType::getInstance().readJSON(filePath, document);
+
+		serialization::deserializeAssetData(spriteSheet, document);
+	}
+
+
 
 	void assetsManagerType::deleteAllTextureAssets() {
 		try {

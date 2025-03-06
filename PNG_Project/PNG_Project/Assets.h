@@ -71,6 +71,7 @@ namespace png {
 		textureType spriteSheetTexture;
 		int rows;
 		int columns;
+		std::time_t lastModifiedTime;
 	};
 
 	struct fontType {
@@ -219,9 +220,16 @@ namespace png {
 		template<typename T>
 		void addMetaData(T&, std::string) = delete;
 
+		template<typename T>
+		void getMetaData(T&, std::string) = delete;
+
 
 		template<>
 		void addMetaData<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
+
+		template<>
+		void getMetaData<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
+
 
 		//template <typename T>
 		//void addAsset(std::string key, std::string fileName1, std::string fileName2) {
@@ -351,6 +359,10 @@ namespace png {
 			throw("No loadAsset Function for assets type");
 		}
 
+		template<typename T>
+		void loadAsset(T& asset, std::string fileName, std::time_t lastModifiedTime) {
+			throw("No loadAsset Function for assets type");
+		}
 
 
 
@@ -363,6 +375,10 @@ namespace png {
 	//Template type specialization for loadAsset
 	template<>
 	void assetsManagerType::loadAsset<textureType>(textureType& texture, std::string fileName);
+
+
+	template<>
+	void assetsManagerType::loadAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName, std::time_t lastModifiedTime);
 
 	//template specialization function to unload each type of asset
 	template <typename T>
