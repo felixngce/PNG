@@ -449,7 +449,7 @@ namespace png {
 					}
 				}
 			}
-		}	
+		}
 		//controller.animationController = std::make_shared<AnimationController>(jsonFile);
 		return;
 	}
@@ -468,7 +468,7 @@ namespace png {
 
 		//Deserializing the first tier
 		serialization::deserializeAssetData(animationClip, document);
-		
+
 		std::cout << "ANimation state Name" << animationClip.stateName << std::endl;
 		std::cout << "Animation Clip Name: " << animationClip.spriteSheetName << std::endl;
 		for (int i = 0; i < animationClip.events.size(); i++) {
@@ -480,7 +480,7 @@ namespace png {
 			std::cout << "Sprite Name: " << animationClip.spriteMap[i].first << std::endl;
 			std::cout << "Time: " << animationClip.spriteMap[i].first << std::endl;
 		}
-		
+
 		return;
 	}
 
@@ -510,7 +510,7 @@ namespace png {
 
 		fileManagerType::getInstance().writeJSON(filePath, document);
 		//Call splice function
-		
+
 	}
 
 	template<>
@@ -532,6 +532,12 @@ namespace png {
 		if (tempSheet.rows == spriteSheet.rows && tempSheet.columns == spriteSheet.columns) {
 			return;
 		}
+
+		//Serialize the data
+	}
+
+	template<>
+	void assetsManagerType::editAsset <animationClipAssetType>(animationClipAssetType& animationClip , std::string fileName){
 
 	}
 

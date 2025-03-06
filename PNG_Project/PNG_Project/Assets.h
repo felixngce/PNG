@@ -250,6 +250,9 @@ namespace png {
 		template<>
 		void editAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
 
+		template<>
+		void editAsset<animationClipAssetType>(animationClipAssetType& animationClip, std::string fileName);
+
 
 		template <typename T>
 		const std::unordered_map<std::string, T>& getAllAssets() {

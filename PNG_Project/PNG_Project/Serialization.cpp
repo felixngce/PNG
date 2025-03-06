@@ -429,7 +429,7 @@ namespace png {
 			const rapidjson::Value& component = entityObject["Controller Component"];
 
 			if (!component.HasMember("Controller Name") || !component["Controller Name"].IsString()) {
-				std::cerr << "No member audio Name " << "Function: " << __FUNCSIG__ << std::endl;
+				std::cerr << "No Contoller Name " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.controller = component["Controller Name"].GetString();
@@ -501,6 +501,9 @@ namespace png {
 			(void*)(&entityObject);
 			(void*)(&allocator);
 		}
+
+
+
 
 		void deserializeAssetData(controllerAssetType& dataRef, rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("controller name") || !entityObject["controller name"].IsString()) {
@@ -635,6 +638,29 @@ namespace png {
 			//	deserializeAssetData(newTransition, transition);
 			//	dataRef.transitions.push_back(newTransition);
 			//}
+		}
+
+
+		void serializeAssetData(spriteSheetType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
+
+			rapidjson::Value value;
+			value.SetString(rapidjson::StringRef(data.spriteSheetName.c_str(), data.spriteSheetName.size()));
+			component.AddMember("spriteSheetName", value, allocator);
+
+			rapidjson::Value rowsValue;
+			rowsValue.SetUint64(data.rows);
+			component.AddMember("rows", rowsValue, allocator);
+
+			rapidjson::Value columnsValue;
+			columnsValue.SetUint64(data.columns);
+			component.AddMember("columns", columnsValue, allocator);
+
+			rapidjson::Value lastSlicedValue;
+			lastSlicedValue.SetInt64(data.lastModifiedTime);
+			component.AddMember("lastSliced", lastSlicedValue, allocator);
+
+			//entityObject.AddMember("SpriteSheet Component", component, allocator);
 		}
 
 		void deserializeAssetData(spriteSheetType& dataRef, rapidjson::Value& entityObject) {
