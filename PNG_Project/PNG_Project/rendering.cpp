@@ -711,7 +711,7 @@ namespace png {
 		//drawSelectedEntityOutline(HUDSystem::getSelectedEntity());
 		//static bool prevValue = true;
 		if (currentContextType::getInstance().getSceneContext().getTransitionState() != transitionStateType::kNone) {
-			renderingSystemType::drawFadeInOut();
+			//renderingSystemType::drawFadeInOut();
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 

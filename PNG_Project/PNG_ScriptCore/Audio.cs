@@ -24,7 +24,7 @@ namespace png
 		*/
         public static void stopBGM()
         {
-            internalCall.stopBGM();
+            internalCall.stopBGM(currentBGM);
         }
         /*
 		\brief

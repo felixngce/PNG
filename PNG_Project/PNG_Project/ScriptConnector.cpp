@@ -66,11 +66,11 @@ namespace png {
 
 	void scriptConnectorType::playBGM(std::string audioName){
 		audioSystem
-			->changeBGM(audioName);
+			->playAudio(audioName);
 	}
 
-	void scriptConnectorType::stopBGM(){
-		audioSystem->pauseAllChannels();
+	void scriptConnectorType::stopBGM(std::string audioName){
+		audioSystem->pauseBGM(audioName);
 	}
 
 	void scriptConnectorType::playSFX(std::string audioName){
@@ -321,8 +321,8 @@ namespace png {
 			void playBGM(MonoString* audioName) {
 				scriptConnectorType::getInstance().playBGM(std::string{ mono_string_to_utf8(audioName) });
 			}
-			void stopBGM(){
-				scriptConnectorType::getInstance().stopBGM();
+			void stopBGM(MonoString* audioName){
+				scriptConnectorType::getInstance().stopBGM(std::string{ mono_string_to_utf8(audioName) });
 			}
 			void playSFX(MonoString* audioName){
 				scriptConnectorType::getInstance().playSFX(std::string{ mono_string_to_utf8(audioName) });

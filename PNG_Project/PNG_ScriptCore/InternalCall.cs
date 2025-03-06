@@ -84,7 +84,7 @@ namespace png
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void playBGM(string audioName); 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void stopBGM();
+        internal extern static void stopBGM(string audioName);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void playSFX(string audioName);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]

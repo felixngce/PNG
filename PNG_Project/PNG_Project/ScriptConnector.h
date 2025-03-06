@@ -143,7 +143,7 @@ namespace png {
 		\brief
 			Stop all BGM
 		*/
-		void stopBGM();
+		void stopBGM(std::string audioName);
 		/*
 		\brief
 			Play the SFX
@@ -268,7 +268,7 @@ namespace png {
 
 			//Audio
 			void playBGM(MonoString* audioName);
-			void stopBGM();
+			void stopBGM(MonoString* audioName);
 			void playSFX(MonoString* audioName);
 			void stopSFX(MonoString* audioName);
 			void setBGMVol(MonoString* audioName, double volume);
