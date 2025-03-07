@@ -225,6 +225,7 @@ namespace png {
 		if (oldWidth != GLHelper::width || oldHeight != GLHelper::height) {
 			oldWidth = GLHelper::width;
 			oldHeight = GLHelper::height;
+			createSquareMesh();
 			rescaleFrameBuffer(frameBufferTexture);
 		}
 			
@@ -524,7 +525,7 @@ namespace png {
 	void renderingSystemType::clearFrameBufferColor() {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
-		//glClearColor(1.f, 1.f, 1.f, 1.f);
+		//glClearColor(1.f, 0.f, 0.f, 1.f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	}
@@ -980,11 +981,16 @@ namespace png {
 	}
 
 	void renderingSystemType::createSquareMesh() {
-
 		// Define vertex position and color attributes
 		std::array<glm::vec2, 4>pos{
-			glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
-			glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
+
+			glm::vec2(-GLHelper::NDCWidth / 2.0f, GLHelper::NDCHeight / 2.0f),  // Top-left
+			glm::vec2(-GLHelper::NDCWidth / 2.0f, -GLHelper::NDCHeight / 2.0f),  // Bottom-left
+			glm::vec2(GLHelper::NDCWidth / 2.0f, -GLHelper::NDCHeight / 2.0f),  // Bottom-right
+			glm::vec2(GLHelper::NDCWidth / 2.0f, GLHelper::NDCHeight / 2.0f)   // Top-right
+
+			//glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
+			//glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
 		};
 
 		std::array<glm::vec2, 4> clr = {
