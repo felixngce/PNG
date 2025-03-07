@@ -81,7 +81,7 @@ namespace png
                 //Check for clicking of restart button
                 inputType.getCurMousePos(out vector2DType mousePos);
                 getTextureSize(out vector2DType textureSize);
-                if (!gameController.Instance.getIsWin() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
+                if (!gameController.Instance.getIsChecking() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
                 {
                     if (!onUI)
                     {
@@ -215,6 +215,10 @@ namespace png
                 return "Game_Gemini-3";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-3")
+            {
+                return "Game_Gemini-4";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-4")
             {
                 return "Stage_Select";
             }

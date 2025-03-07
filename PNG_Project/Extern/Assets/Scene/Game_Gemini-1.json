@@ -475,7 +475,7 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 56.0,
+                "y": 0.0,
                 "z": 1
             },
             "Transform Matrix": {
@@ -496,7 +496,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1920.0,
-                "Height": 869.0
+                "Height": 1080.0
             },
             "Name Component": {
                 "Entity Name": "Gradient_Lighting"
@@ -548,10 +548,10 @@
                 "id": 13
             },
             "Color Component": {
-                "r": 0.04705847427248955,
-                "g": 0.9504079222679138,
-                "b": 0.671869158744812,
-                "a": 0.6449999809265137
+                "r": 0.04838138818740845,
+                "g": 0.9490196108818054,
+                "b": 0.6629343628883362,
+                "a": 0.6431372761726379
             },
             "Position Component": {
                 "x": -608.206298828125,
@@ -640,8 +640,8 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.5400000214576721,
-                    "y": 0.5400000214576721
+                    "x": 0.36000001430511475,
+                    "y": 0.36000001430511475
                 },
                 "Rotation": 0.0
             },
@@ -655,8 +655,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 367.7400207519531,
-                "Height": 57.78000259399414
+                "Width": 367.5600280761719,
+                "Height": 51.840003967285156
             },
             "Name Component": {
                 "Entity Name": "Text"

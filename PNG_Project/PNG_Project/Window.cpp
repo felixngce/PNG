@@ -49,7 +49,7 @@ namespace png {
 	GLFWwindow* GLHelper::ptr_window;
 	const GLFWvidmode* GLHelper::monitorDimension = nullptr;
 	GLFWmonitor* GLHelper::ptr_monitor;
-	bool GLHelper::isFullScreen = false;
+	bool GLHelper::isFullScreen = true;
 	 GLFWwindow* GLHelper::windowStatus = nullptr;
 	 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
 		 float w = (float)height * 1600.0f / 900.0f;

@@ -303,7 +303,7 @@ namespace png
                     return;
                 }
             }
-
+            gameController.Instance.setIsChecking();
             TriggerCheckSequenceHighlight();
         }
 
@@ -316,8 +316,15 @@ namespace png
                 await Task.Delay(100); // Wait 0.1 seconds
 
                 /// PLAY CHECK AUDIO HERE
-                leftGrids[i].toggleHighlight(true);
-                rightGrids[i].toggleHighlight(true);
+                /// 
+                if (leftGrids[i].getGridType() != -1)
+                {
+                    leftGrids[i].toggleHighlight(true);
+                }
+                if (rightGrids[i].getGridType() != -1)
+                {
+                    rightGrids[i].toggleHighlight(true);
+                }
             }
 
             await Task.Delay(500); // Wait 0.5 seconds before handling win
