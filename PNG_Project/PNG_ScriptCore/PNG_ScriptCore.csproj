@@ -55,6 +55,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Camera.cs" />
     <Compile Include="Audio.cs" />
     <Compile Include="File.cs" />
     <Compile Include="Gemini1.cs" />
