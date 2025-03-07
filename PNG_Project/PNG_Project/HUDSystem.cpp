@@ -772,16 +772,15 @@ namespace png
 				componentFactory.serializeAllEntity("buffer");
 				objectNames.clear();
 				entitiesArr.clear();
+				currentContextType::getInstance().getEditorContext().reloadScript = true;
 			}
 
 			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
 			HUDSystem::selectedEntity = NO_ENTITY;
-			systemManager.unpauseAllChannels();
 		}
 		ImGui::SameLine();
 		if (ImGui::Button("Pause")) {
 			currentContext.getSceneContext().setState(testSceneStateType::kPause);
-			systemManager.pauseAllChannels();
 		}
 		ImGui::SameLine();
 		if (ImGui::Button("Stop")) {
@@ -1662,7 +1661,10 @@ namespace png
 			//@harriman, added this to show script only when script exists, else add component before script exists
 			if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
 				scriptComponentType nameData = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity);
-				
+				if (nameData.scriptName == "\x1") {
+					nameData.scriptName = "png.none";
+					componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, nameData);
+				}
 				curRefEntity= nameData.scriptName;
 				std::vector<entityType> s = nameData.referencedEntity;
 				scriptFn();
@@ -2196,7 +2198,17 @@ namespace png
 				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
 
 				textColumnsChange = true;
-				componentFactory.addTextEntity(textComponentExample);
+
+
+				textureComponentType texture{};
+				texture.textureName = "";
+				componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity
+					, texture);
+
+				componentFactory.setComponent<textComponentType>(HUDSystem::selectedEntity, textComponentExample);
+
+
+
 				objectNames.clear();
 			}
 		}

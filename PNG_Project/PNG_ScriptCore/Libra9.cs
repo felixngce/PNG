@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace png
 {
+    /// <summary>
+    ///  Level 9 to be removed from actual levels
+    /// </summary>
     public class Libra9 : entityType
     {
         void onCreate()
@@ -15,8 +18,7 @@ namespace png
 
         void onUpdate(double dt)
         {
-            //To put scene Specific code Here. Like next Scene, cusomed transition etc..
-
+            //To put scene Specific code Here. Like next Scene, custom transition etc..
         }
     }
 }

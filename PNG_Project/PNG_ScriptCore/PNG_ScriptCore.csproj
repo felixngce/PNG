@@ -56,7 +56,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Audio.cs" />
+    <Compile Include="Camera.cs" />
     <Compile Include="File.cs" />
+    <Compile Include="LevelSelect.cs" />
     <Compile Include="Libra9.cs" />
     <Compile Include="Libra8.cs" />
     <Compile Include="Libra7.cs" />
@@ -68,8 +70,6 @@
     <Compile Include="Libra3.cs" />
     <Compile Include="MainMenuController.cs" />
     <Compile Include="UIController.cs" />
-    <Compile Include="RightBoard.cs" />
-    <Compile Include="LeftBoard.cs" />
     <Compile Include="BoardController.cs" />
     <Compile Include="BoardGrid.cs" />
     <Compile Include="Component.cs" />

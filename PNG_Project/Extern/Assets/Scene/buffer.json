@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000000101101110",
+                "signature": "00000000000000000000010101101110",
                 "id": 0
             },
             "Color Component": {
@@ -30,11 +30,14 @@
                 "isGrid": false,
                 "Width": 1920.0,
                 "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "Background"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000101101110",
+                "signature": "00000000000000000000010101101110",
                 "id": 1
             },
             "Color Component": {
@@ -62,11 +65,14 @@
                 "isGrid": false,
                 "Width": 1623.6800537109375,
                 "Height": 902.1400146484375
+            },
+            "Name Component": {
+                "Entity Name": "Menu_Frame"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000001101101110",
+                "signature": "00000000000000000000011101101110",
                 "id": 2
             },
             "Color Component": {
@@ -102,11 +108,14 @@
                     4,
                     5
                 ]
+            },
+            "Name Component": {
+                "Entity Name": "Libra_Logo"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000001101101110",
+                "signature": "00000000000000000000011101101110",
                 "id": 3
             },
             "Color Component": {
@@ -138,11 +147,14 @@
             "Script Component": {
                 "Script Name": "png.none",
                 "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Start_Button"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000001101101110",
+                "signature": "00000000000000000000011101101110",
                 "id": 4
             },
             "Color Component": {
@@ -174,11 +186,14 @@
             "Script Component": {
                 "Script Name": "png.none",
                 "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Quit_Button"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000101101110",
+                "signature": "00000000000000000000010101101110",
                 "id": 5
             },
             "Color Component": {
@@ -188,7 +203,7 @@
                 "a": 0.0
             },
             "Position Component": {
-                "x": 20.292783737182617,
+                "x": 20.29278564453125,
                 "y": 33.755340576171875,
                 "z": 10
             },
@@ -206,11 +221,14 @@
                 "isGrid": false,
                 "Width": 2004.0,
                 "Height": 1260.0
+            },
+            "Name Component": {
+                "Entity Name": "Black_Tint"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000001101101110",
+                "signature": "00000000000000000000011101101110",
                 "id": 6
             },
             "Color Component": {
@@ -242,6 +260,9 @@
             "Script Component": {
                 "Script Name": "png.StartBGLoop",
                 "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Stars_BG"
             }
         }
     ]

@@ -65,26 +65,23 @@ namespace png {
 	}
 
 	void scriptConnectorType::playBGM(std::string audioName){
-		audioSystem->changeBGM(audioName);
+		audioSystem->playAudio(audioName);
 	}
 
-	void scriptConnectorType::stopBGM(){
-		audioSystem->pauseAllChannels();
+	void scriptConnectorType::stopBGM(std::string audioName){
+		audioSystem->pauseBGM(audioName);
+	}
+
+	void scriptConnectorType::unpauseBGM(std::string audioName) {
+		audioSystem->unpauseBGM(audioName);
 	}
 
 	void scriptConnectorType::playSFX(std::string audioName){
 		audioSystem->playAudio(audioName);
 	}
 
-	void scriptConnectorType::stopSFX(std::string audioName){
-
-	}
-
 	void scriptConnectorType::setBGMVol(std::string audioName, double volume){
-		audioType& currBGMAudio = assetsManager->getAsset<audioType>(audioName);
-		int bgmChannelId = audioSystemType::getChannelIdBySoundAsset(currBGMAudio.sound);
 		audioSystemType::adjustBGM(static_cast<float>(volume));
-		audioSystemType::setChannelVolume(bgmChannelId, static_cast<float>(volume), currBGMAudio.volume);
 	}
 
 	double scriptConnectorType::getBGMVol(){
@@ -97,6 +94,14 @@ namespace png {
 
 	double scriptConnectorType::getSFXVol(){
 		return static_cast<double>(audioSystem->getSFX());
+	}
+
+	void scriptConnectorType::setMasterVol(double volume) {
+		audioSystem->adjustMaster(static_cast<float>(volume));
+	}
+
+	double scriptConnectorType::getMasterVol() {
+		return static_cast<double>(audioSystem->getMaster());
 	}
 
 	void scriptConnectorType::addFunction() {
@@ -133,12 +138,17 @@ namespace png {
 
 		ADD_INTERNAL_CALL(playBGM);
 		ADD_INTERNAL_CALL(stopBGM);
+		ADD_INTERNAL_CALL(unpauseBGM);
 		ADD_INTERNAL_CALL(playSFX);
-		ADD_INTERNAL_CALL(stopSFX);
 		ADD_INTERNAL_CALL(setBGMVol);
 		ADD_INTERNAL_CALL(getBGMVol);
 		ADD_INTERNAL_CALL(setSFXVol);
 		ADD_INTERNAL_CALL(getSFXVol);
+		ADD_INTERNAL_CALL(setMasterVol);
+		ADD_INTERNAL_CALL(getMasterVol);
+
+		ADD_INTERNAL_CALL(getCamPosition);
+		ADD_INTERNAL_CALL(setCamPosition);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -320,13 +330,13 @@ namespace png {
 			void playBGM(MonoString* audioName) {
 				scriptConnectorType::getInstance().playBGM(std::string{ mono_string_to_utf8(audioName) });
 			}
-			void stopBGM(){
-				scriptConnectorType::getInstance().stopBGM();
+			void stopBGM(MonoString* audioName){
+				scriptConnectorType::getInstance().stopBGM(std::string{ mono_string_to_utf8(audioName) });
+			}
+			void unpauseBGM(MonoString* audioName) {
+				scriptConnectorType::getInstance().unpauseBGM(std::string{ mono_string_to_utf8(audioName) });
 			}
 			void playSFX(MonoString* audioName){
-				scriptConnectorType::getInstance().playSFX(std::string{ mono_string_to_utf8(audioName) });
-			}
-			void stopSFX(MonoString* audioName){
 				scriptConnectorType::getInstance().playSFX(std::string{ mono_string_to_utf8(audioName) });
 			}
 			void setBGMVol(MonoString* audioName, double volume){
@@ -340,6 +350,22 @@ namespace png {
 			}
 			double getSFXVol(){
 				return scriptConnectorType::getInstance().getSFXVol();
+			}
+			void setMasterVol(double volume) {
+				scriptConnectorType::getInstance().setMasterVol(volume);
+			}
+			double getMasterVol() {
+				return scriptConnectorType::getInstance().getMasterVol();
+			}
+
+			//Camera
+			void getCamPosition(float* x, float* y) {
+				glm::vec3 pos = engineType::camera.getPosition();
+				*x = pos.x;
+				*y = pos.y;
+			}
+			void setCamPosition(float x, float y) {
+				engineType::camera.setPosition(x, y);
 			}
 		}
 	}

@@ -15,8 +15,16 @@ namespace png
 		*/
         public static void playBGM(string audioName)
         {
-            currentBGM = audioName;
-            internalCall.playBGM(audioName);
+            if (currentBGM != audioName)
+            {
+                currentBGM = audioName;
+                internalCall.playBGM(audioName);
+            }
+            else
+            {
+                internalCall.unpauseBGM(audioName);
+            }
+            
         }
         /*
 		\brief
@@ -24,7 +32,7 @@ namespace png
 		*/
         public static void stopBGM()
         {
-            internalCall.stopBGM();
+            internalCall.stopBGM(currentBGM);
         }
         /*
 		\brief
@@ -35,10 +43,6 @@ namespace png
         public static void playSFX(string audioName)
         {
             internalCall.playSFX(audioName);
-        }
-        public static void stopSFX(string audioName)
-        {
-            internalCall.stopSFX(audioName);
         }
         /*
 		\brief
@@ -81,6 +85,26 @@ namespace png
         public static double getSFXVol()
         {
             return internalCall.getSFXVol();
+        }
+        /*
+		\brief
+			set the Master volume
+		\param volume
+			double, volume (range from 0 smallest to 1 largest)
+		*/
+        public static void setMasterVol(double volume)
+        {
+            internalCall.setMasterVol(volume);
+        }
+        /*
+		\brief
+			get the Master volume
+		\return
+			double, volume (range from 0 smallest to 1 largest)
+		*/
+        public static double getMasterVol()
+        {
+            return internalCall.getMasterVol();
         }
 
         private static string currentBGM;
