@@ -24,7 +24,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "WorldMap"
+                "texture Name": "Cloud_Background"
             },
             "Box Collider Component": {
                 "isGrid": false,

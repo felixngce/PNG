@@ -44,6 +44,8 @@ namespace png
 
             //Play BGM
             audioType.playBGM("AirStageBGM");
+            audioType.setBGMVol(0);
+            
         }
 
         void onUpdate(double dt)
@@ -211,8 +213,12 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-1")
             {
-                return "Stage_Select";
+                return "Pause_Menu";
             }
+            /*else if (sceneType.getCurrentScene() == "Game_Gemini-1")
+            {
+                return "Pause_Menu";
+            }*/
             return "Main_Menu"; // default
         }
     }

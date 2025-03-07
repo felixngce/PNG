@@ -38,6 +38,8 @@ namespace png {
 	GLint GLHelper::height;
 
 	GLint GLHelper::original_width;
+	GLfloat GLHelper::NDCHeight;
+	GLfloat GLHelper::NDCWidth;
 	GLint GLHelper::original_height;
 	int GLHelper::windowPosX{ 0 };
 	int	GLHelper::windowPosY{ 0 };
@@ -48,9 +50,20 @@ namespace png {
 	bool GLHelper::isFullScreen = false;
 	 GLFWwindow* GLHelper::windowStatus = nullptr;
 	 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
-		 glViewport(0, 0, width, height); // Update viewport size
+		 float w = (float)height / 980.0f * 1640.0f;
+		 float h = (float)width * 980.0f / 1640.0f;
+		 if (w / (float)height < width / h) {
+			GLHelper::NDCHeight = height/height;
+			GLHelper::NDCWidth = w/width;
+		 }
+		 else {
+			GLHelper::NDCWidth = width/width;
+			GLHelper::NDCHeight = h/height;
+		 }
 		 GLHelper::width = width;
-		 GLHelper::height= height;
+		 GLHelper::height = height;
+		 glViewport(0, 0,GLHelper::width, GLHelper::height); // Update viewport size
+
 	 }
 	void errorCallback(int error, const char* description) {
 		std::cerr << "GLFW Error (" << error << "): " << description << std::endl;
@@ -104,7 +117,8 @@ namespace png {
 	}
 	
 	glViewport(0, 0, GLHelper::width, GLHelper::height);
-#ifdef RUNTIME
+#ifdef ENABLE_EDITOR
+#else
 	glfwSetFramebufferSizeCallback(ptr_window, framebuffer_size_callback);
 #endif
 	return true;
@@ -125,7 +139,8 @@ namespace png {
 		if (std::getline(ss, line)) {
 			GLHelper::title = line;
 		}
-
+		GLHelper::NDCWidth = 1.0f;
+		GLHelper::NDCHeight = 1.0f;
 	}
 
 	void GLHelper::cleanup() {

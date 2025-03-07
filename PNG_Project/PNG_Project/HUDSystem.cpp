@@ -842,10 +842,10 @@ namespace png
 					if (h.empty()) {
 						h = "Object" + std::to_string(l);
 					}
-					objectNames[l] = h;
+					objectNames[l] = std::to_string(l) + ". " + h;
 				}
 				else {
-					objectNames[l] = "Object" + std::to_string(l);
+					objectNames[l] ="Object" + std::to_string(l);
 				}
 			}
 		}
@@ -2073,7 +2073,7 @@ namespace png
 		// FPS Enable/Disable
 #ifdef ENABLE_EDITOR
 		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
-		glfwSetKeyCallback(window, key_callback);
+		//glfwSetKeyCallback(window, key_callback);
 
 		gui::end();
 		gui::begin("Debugging Window");
