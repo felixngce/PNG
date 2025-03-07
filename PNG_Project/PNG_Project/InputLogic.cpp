@@ -32,9 +32,16 @@ namespace png {
 			std::bind(&png::inputLogicSystemType::altTabKeyCheck, this, std::placeholders::_1)
 		);
 
+		// space key press
 		InputHandler::dispatcher.registerListener(
 			typeid(InputEvents::KeyEvent),
 			std::bind(&png::inputLogicSystemType::spaceKeyCheck, this, std::placeholders::_1)
+		);
+
+		// escape key press
+		InputHandler::dispatcher.registerListener(
+			typeid(InputEvents::KeyEvent),
+			std::bind(&png::inputLogicSystemType::escKeyCheck, this, std::placeholders::_1)
 		);
 
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), [this](const InputEvents::Event& event) {
@@ -193,6 +200,34 @@ namespace png {
 		}
 		//}
 	}
+
+	bool isPaused;
+
+	void inputLogicSystemType::escKeyCheck(const InputEvents::Event& event) {
+
+		static bool escPressed = false;
+
+		const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
+
+		// Check if the esc key is pressed and hold or released
+
+		if (keyEvent.key == GLFW_KEY_ESCAPE) {
+			escPressed = (keyEvent.action == InputEvents::Action::PRESS);
+			if (escPressed) {
+				std::cout << "esp key is pressed.\n";
+				isPaused = !isPaused;
+				// TODO uncomment this aft pausescreen can show
+				//togglePauseState(isPaused);
+			}
+			//std::cout << "esp key is pressed.\n";
+			
+		}
+		escPressed = false;
+		if (!isPaused) return;
+		
+	}
+
+	
 
 	bool inputLogicSystemType::isFocused(GLFWwindow* window) {
 		return glfwGetWindowAttrib(window, GLFW_FOCUSED);
