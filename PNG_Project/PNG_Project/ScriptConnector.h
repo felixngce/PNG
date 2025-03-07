@@ -295,6 +295,10 @@ namespace png {
 			double getSFXVol();
 			void setMasterVol(double volume);
 			double getMasterVol();
+
+			//Camera
+			void getCamPosition(float* x, float* y);
+			void setCamPosition(float x, float y);
 		}
 	}
 

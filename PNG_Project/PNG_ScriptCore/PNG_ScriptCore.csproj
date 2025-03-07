@@ -56,6 +56,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Audio.cs" />
+    <Compile Include="Camera.cs" />
     <Compile Include="File.cs" />
     <Compile Include="LevelSelect.cs" />
     <Compile Include="Libra9.cs" />
