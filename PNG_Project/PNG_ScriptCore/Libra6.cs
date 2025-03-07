@@ -10,7 +10,10 @@ namespace png
     {
         void onCreate()
         {
-            BoardController.Instance.initializeGrids("Libra6");
+            string stage = "Libra";
+            int level = 6;
+            BoardController.Instance.initializeGrids(stage + level.ToString());
+            ProgressionController.Instance.setCurrentLevel(stage, level);
         }
 
         void onUpdate(double dt)

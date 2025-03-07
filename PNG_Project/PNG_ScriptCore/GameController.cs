@@ -72,6 +72,7 @@ namespace png
             audioType.playSFX("LevelSolved");
             isWin = true;
             isSliding = true; // Trigger sliding on win
+            ProgressionController.Instance.updateProgression();
         }
 
         public bool getIsWin()
