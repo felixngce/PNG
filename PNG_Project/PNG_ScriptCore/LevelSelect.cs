@@ -6,7 +6,16 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    internal class LevelSelect
+    public class LevelSelect : entityType
     {
+        void onCreate()
+        {
+
+        }
+
+        void onUpdate(double dt)
+        {
+
+        }
     }
 }

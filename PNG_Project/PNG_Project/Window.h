@@ -70,6 +70,8 @@ namespace png {
 
 
 		static GLint width, height;
+		static GLint texwidth, texheight;
+		static GLfloat NDCWidth, NDCHeight;
 		static GLint original_width, original_height;
 		static int windowPosX, windowPosY;
 		static std::string title;

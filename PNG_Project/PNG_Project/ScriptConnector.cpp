@@ -146,6 +146,9 @@ namespace png {
 		ADD_INTERNAL_CALL(getSFXVol);
 		ADD_INTERNAL_CALL(setMasterVol);
 		ADD_INTERNAL_CALL(getMasterVol);
+
+		ADD_INTERNAL_CALL(getCamPosition);
+		ADD_INTERNAL_CALL(setCamPosition);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -353,6 +356,16 @@ namespace png {
 			}
 			double getMasterVol() {
 				return scriptConnectorType::getInstance().getMasterVol();
+			}
+
+			//Camera
+			void getCamPosition(float* x, float* y) {
+				glm::vec3 pos = engineType::camera.getPosition();
+				*x = pos.x;
+				*y = pos.y;
+			}
+			void setCamPosition(float x, float y) {
+				engineType::camera.setPosition(x, y);
 			}
 		}
 	}
