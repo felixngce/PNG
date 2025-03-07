@@ -134,7 +134,7 @@ namespace png {
 
 		/*
 		\brief
-			Play the BGM
+			Play the BGM from the start
 		\param audioName
 			std::string, BGM name (without extension)
 		*/
@@ -143,7 +143,12 @@ namespace png {
 		\brief
 			Stop all BGM
 		*/
-		void stopBGM();
+		void stopBGM(std::string audioName);
+		/*
+		\brief
+			Play the BGM from where it left off
+		*/
+		void unpauseBGM(std::string audioName);
 		/*
 		\brief
 			Play the SFX
@@ -151,7 +156,6 @@ namespace png {
 			std::string, SFX name (without extension)
 		*/
 		void playSFX(std::string audioName);
-		void stopSFX(std::string audioName);
 		/*
 		\brief
 			set the BGM volume
@@ -182,6 +186,20 @@ namespace png {
 			double, volume (range from 0 smallest to 1 largest)
 		*/
 		double getSFXVol();
+		/*
+		\brief
+			set the Master volume
+		\param volume
+			double, volume (range from 0 smallest to 1 largest)
+		*/
+		void setMasterVol(double volume);
+		/*
+		\brief
+			get the Master volume
+		\return
+			double, volume (range from 0 smallest to 1 largest)
+		*/
+		double getMasterVol();
 	protected:
 		/*
 		\brief
@@ -268,13 +286,19 @@ namespace png {
 
 			//Audio
 			void playBGM(MonoString* audioName);
-			void stopBGM();
+			void stopBGM(MonoString* audioName);
+			void unpauseBGM(MonoString* audioName);
 			void playSFX(MonoString* audioName);
-			void stopSFX(MonoString* audioName);
 			void setBGMVol(MonoString* audioName, double volume);
 			double getBGMVol();
 			void setSFXVol(double volume);
 			double getSFXVol();
+			void setMasterVol(double volume);
+			double getMasterVol();
+
+			//Camera
+			void getCamPosition(float* x, float* y);
+			void setCamPosition(float x, float y);
 		}
 	}
 

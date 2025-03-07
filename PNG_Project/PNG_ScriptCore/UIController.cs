@@ -43,7 +43,6 @@ namespace png
             colorClass.color = color;
 
             //Play BGM
-            audioType.setBGMVol(0);
             audioType.playBGM("AirStageBGM");
         }
 
@@ -131,12 +130,15 @@ namespace png
             #endregion
 
             #region Audio Transition
-            if (accumulatedTime > transitionTime - 0.5)
+            if (!restarting)
             {
-                audioType.stopBGM();
-                accumulatedTime = transitionTime - 0.5;
+                if (accumulatedTime > transitionTime - 0.5)
+                {
+                    audioType.stopBGM();
+                    accumulatedTime = transitionTime - 0.5;
+                }
+                audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
             }
-            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
             #endregion
         }
 
@@ -158,15 +160,17 @@ namespace png
             #endregion
 
             #region Audio Transition
-            if (accumulatedTime > 0.3)
+            if (!sceneType.isSceneRestarted())
             {
-                audioType.setBGMVol(accumulatedTime / transitionTime);
+                if (accumulatedTime > 0.3)
+                {
+                    audioType.setBGMVol(accumulatedTime / transitionTime);
+                }
+                else
+                {
+                    audioType.setBGMVol(0);
+                }
             }
-            else
-            {
-                audioType.setBGMVol(0);
-            }
-
             #endregion
         }
 

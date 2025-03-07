@@ -95,7 +95,7 @@ namespace png {
 
 		audioCheck(FMOD::System_Create(&fmodSystem));
 		//Initialise sound system with 32 channels
-		audioCheck(fmodSystem->init(32, FMOD_INIT_NORMAL, nullptr));
+		audioCheck(fmodSystem->init(32, FMOD_INIT_NORMAL | FMOD_INIT_VOL0_BECOMES_VIRTUAL, nullptr));
 
 		// Load Shaders from file
 		std::vector<fs::path> shaderFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Shaders", ".vert");

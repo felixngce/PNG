@@ -255,7 +255,7 @@ namespace png {
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, wordTexture, 0);
 
         // Set viewport to the texture size
-        glViewport(0, 0, width, height);
+        //glViewport(0, 0, width, height);
         glClearColor(0.0f, 0.0f, 0.0f, 0.0f); // Transparent background
         glClear(GL_COLOR_BUFFER_BIT);
 

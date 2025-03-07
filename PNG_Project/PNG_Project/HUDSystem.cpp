@@ -772,16 +772,15 @@ namespace png
 				componentFactory.serializeAllEntity("buffer");
 				objectNames.clear();
 				entitiesArr.clear();
+				currentContextType::getInstance().getEditorContext().reloadScript = true;
 			}
 
 			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
 			HUDSystem::selectedEntity = NO_ENTITY;
-			systemManager.unpauseAllChannels();
 		}
 		ImGui::SameLine();
 		if (ImGui::Button("Pause")) {
 			currentContext.getSceneContext().setState(testSceneStateType::kPause);
-			systemManager.pauseAllChannels();
 		}
 		ImGui::SameLine();
 		if (ImGui::Button("Stop")) {
