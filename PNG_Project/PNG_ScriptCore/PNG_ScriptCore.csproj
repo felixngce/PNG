@@ -57,6 +57,7 @@
   <ItemGroup>
     <Compile Include="Audio.cs" />
     <Compile Include="File.cs" />
+    <Compile Include="Gemini3.cs" />
     <Compile Include="Gemini2.cs" />
     <Compile Include="Gemini1.cs" />
     <Compile Include="LevelSelect.cs" />
