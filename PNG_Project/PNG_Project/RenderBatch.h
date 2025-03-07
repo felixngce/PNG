@@ -37,6 +37,7 @@ This file declares the batch rendering
 #include "GraphicsInclude.h"
 #include <array>
 #include "rendering.h"
+#include "Window.h"
 
 namespace png {
 

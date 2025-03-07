@@ -692,16 +692,16 @@ namespace png {
 		}
 		glm::mat4 baseMatrix = glm::mat4(1.0f);
 		////////////////////Rendering FPS in Game/////////////////////////////
-		if (globalEnable) {
-			RenderBatch::DrawString("FPS: ", glm::vec2(globalX, globalY),
-				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
-				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27, baseMatrix, baseMatrix);
-			
+		//if (globalEnable) {
+		//	RenderBatch::DrawString("FPS: ", glm::vec2(globalX, globalY),
+		//		glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
+		//		glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27, baseMatrix, baseMatrix);
+		//	
 
-			RenderBatch::DrawString(globalFps, glm::vec2(globalX + 0.08f, globalY),
-				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
-				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27, baseMatrix, baseMatrix);
-		}
+		//	RenderBatch::DrawString(globalFps, glm::vec2(globalX + 0.08f, globalY),
+		//		glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
+		//		glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27, baseMatrix, baseMatrix);
+		//}
 		////////////////////////////////////////////////////////////////////////
 
 		RenderBatch::EndBatch();
