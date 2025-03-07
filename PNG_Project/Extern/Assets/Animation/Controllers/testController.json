@@ -17,6 +17,10 @@
         "name": "Idle",
         "animationClip": "Idle",
         "loop": true,
+        "Position": {
+          "x": 30.0,
+          "y": 30.0
+        },
         "transitions": [
           {
             "toState": "Move",
@@ -36,6 +40,10 @@
         "name": "Move",
         "animationClip": "tileMoving",
         "loop": true,
+        "Position": {
+          "x": -30.0,
+          "y": -30.0
+        },
         "transitions": [
           {
             "toState": "Idle",

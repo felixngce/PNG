@@ -627,6 +627,8 @@ namespace png {
 
 			dataRef.loop = stateObj["loop"].GetBool();
 
+			
+
 			//if (!stateObj.HasMember("transitions") || !stateObj["transitions"].IsArray()) {
 			//	std::cerr << "No Transitions" << "Function: " << __FUNCSIG__ << std::endl;
 			//	return;
