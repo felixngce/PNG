@@ -211,7 +211,7 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-1")
             {
-                return "Stage_Select";
+                return "Pause_Menu";
             }
             /*else if (sceneType.getCurrentScene() == "Game_Gemini-1")
             {
