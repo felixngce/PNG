@@ -225,6 +225,22 @@ namespace png
             }
         }
 
+        public void handleTileSwap(boardGrid activeGrid, boardGrid oppositeGrid)
+        {
+            if (activeGrid == null || oppositeGrid == null) return;
+            entityType activeTile = activeGrid.getActiveTile();
+            entityType oppositeTile = oppositeGrid.getActiveTile();
+            int activeGridType = activeGrid.getGridType();
+            int oppositeGridType = oppositeGrid.getGridType();
+
+            audioType.playSFX("TileShortPush"); // Change to swap SFX?
+
+            activeGrid.setActiveTile(oppositeTile);
+            activeGrid.setGridType(oppositeGridType);
+            oppositeGrid.handleTileMove(activeTile);
+            oppositeGrid.setGridType(activeGridType);
+        }
+
         #region Visual Aids
         public void highlightPlaceableGrids(tile tile)
         {
@@ -868,6 +884,38 @@ namespace png
         public int getGridCol()
         {
             return col;
+        }
+
+        public boardGrid getOppositeGrid(boardGrid boardGrid)
+        {
+            coordinate originalCoord = boardGrid.getGridCoordinate();
+            originalCoord.side = originalCoord.side == boardSide.left ? boardSide.right : boardSide.left;
+
+            if (originalCoord.side == boardSide.left) // left board
+            {
+                for (int i = 0; i < leftGrids.Length; i++)
+                {
+                    if (leftGrids[i].getGridCoordinate() == originalCoord)
+                    {
+                        Console.WriteLine(leftGrids[i].getGridCoordinate().x);
+                        Console.WriteLine(leftGrids[i].getGridCoordinate().y);
+                        return leftGrids[i];
+                    }
+                }
+            }
+            else // right board
+            {
+                for (int i = 0; i < rightGrids.Length; i++)
+                {
+                    if (rightGrids[i].getGridCoordinate() == originalCoord)
+                    {
+                        Console.WriteLine(rightGrids[i].getGridCoordinate().x);
+                        Console.WriteLine(rightGrids[i].getGridCoordinate().y);
+                        return rightGrids[i];
+                    }
+                }
+            }
+            return null;
         }
     }
 }

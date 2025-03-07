@@ -43,8 +43,9 @@ namespace png
             colorClass.color = color;
 
             //Play BGM
-            audioType.setBGMVol(0);
             audioType.playBGM("AirStageBGM");
+            audioType.setBGMVol(0);
+            
         }
 
         void onUpdate(double dt)
