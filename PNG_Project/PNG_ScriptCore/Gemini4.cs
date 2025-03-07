@@ -6,14 +6,11 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    /// <summary>
-    ///  Level 9 to be removed from actual levels
-    /// </summary>
-    public class Libra9 : entityType
+    public class Gemini4 : entityType
     {
         void onCreate()
         {
-            BoardController.Instance.initializeGrids("Libra9");
+            BoardController.Instance.initializeGrids("Gemini4");
         }
 
         void onUpdate(double dt)

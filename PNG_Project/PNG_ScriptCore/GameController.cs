@@ -66,12 +66,13 @@ namespace png
            
         }
 
-        public void handleWin()
+        public async void handleWin()
         {
             //Console.WriteLine("WIN");
             audioType.playSFX("LevelSolved");
+            await Task.Delay(500);
             isWin = true;
-            isSliding = true; // Trigger sliding on win
+            //isSliding = true; // Trigger sliding on win /// HIDE SOLVED OVERLAY FOR NOW
         }
 
         public bool getIsWin()

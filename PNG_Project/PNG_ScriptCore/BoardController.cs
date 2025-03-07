@@ -18,6 +18,7 @@ namespace png
         private boardGrid[] combinedGrid = Array.Empty<boardGrid>();
 
         private int row, col;
+        private bool isTileMoving = false; // Checks if a tile is being moved
         
         //Assume is rectangle grid 
         //Assumption of function:
@@ -206,6 +207,7 @@ namespace png
         public void placeTile(boardGrid targetGrid, tile tile)
         {
             targetGrid.setActiveTile(tile);
+            checkBoardSymmetry();
         }
         
         public void handleTileShift(boardGrid fromGrid, boardGrid toGrid)
@@ -230,13 +232,18 @@ namespace png
             if (activeGrid == null || oppositeGrid == null) return;
             entityType activeTile = activeGrid.getActiveTile();
             entityType oppositeTile = oppositeGrid.getActiveTile();
+
             int activeGridType = activeGrid.getGridType();
             int oppositeGridType = oppositeGrid.getGridType();
 
             audioType.playSFX("TileShortPush"); // Change to swap SFX?
 
-            activeGrid.setActiveTile(oppositeTile);
+            if (oppositeTile != null)
+            {
+                activeGrid.handleTileMove(oppositeTile);
+            }
             activeGrid.setGridType(oppositeGridType);
+
             oppositeGrid.handleTileMove(activeTile);
             oppositeGrid.setGridType(activeGridType);
         }
@@ -287,6 +294,7 @@ namespace png
 
         public void checkBoardSymmetry()
         {
+            // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
             for (int i = 0; i < leftGrids.Count(); i++)
             {
                 if (leftGrids[i].getGridType() != rightGrids[i].getGridType())
@@ -295,6 +303,25 @@ namespace png
                     return;
                 }
             }
+
+            TriggerCheckSequenceHighlight();
+        }
+
+        private async void TriggerCheckSequenceHighlight()
+        {
+            await Task.Delay(500); // Wait 0.5 seconds before checking highlight
+
+            for (int i = 0; i < leftGrids.Count(); i++)
+            {
+                await Task.Delay(100); // Wait 0.1 seconds
+
+                /// PLAY CHECK AUDIO HERE
+                leftGrids[i].toggleHighlight(true);
+                rightGrids[i].toggleHighlight(true);
+            }
+
+            await Task.Delay(500); // Wait 0.5 seconds before handling win
+
             gameController.Instance.handleWin();
         }
 
@@ -867,7 +894,7 @@ namespace png
         //            #endregion
         //        }
         //    }
-            
+
         //    return entID;
         //}
 
@@ -884,6 +911,16 @@ namespace png
         public int getGridCol()
         {
             return col;
+        }
+
+        public bool getIsTileMoving()
+        {
+            return isTileMoving;
+        }
+
+        public void setIsTileMoving(bool isMoving)
+        {
+            isTileMoving = isMoving;
         }
 
         public boardGrid getOppositeGrid(boardGrid boardGrid)
