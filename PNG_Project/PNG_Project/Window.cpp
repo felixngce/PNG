@@ -37,6 +37,8 @@ namespace png {
 	GLint GLHelper::width;
 	GLint GLHelper::height;
 
+	GLint GLHelper::texwidth;
+	GLint GLHelper::texheight;
 	GLint GLHelper::original_width;
 	GLfloat GLHelper::NDCHeight;
 	GLfloat GLHelper::NDCWidth;
@@ -50,18 +52,22 @@ namespace png {
 	bool GLHelper::isFullScreen = false;
 	 GLFWwindow* GLHelper::windowStatus = nullptr;
 	 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
-		 float w = (float)height / 980.0f * 1640.0f;
-		 float h = (float)width * 980.0f / 1640.0f;
-		 if (w / (float)height < width / h) {
+		 float w = (float)height * 1600.0f / 900.0f;
+		 float h = (float)width * 900.0f / 1600.0f;
+
+		 if (w / (float)height > width / h) {
 			GLHelper::NDCHeight = height/height;
-			GLHelper::NDCWidth = w/width;
+			GLHelper::NDCWidth = width/width;
 		 }
 		 else {
 			GLHelper::NDCWidth = width/width;
-			GLHelper::NDCHeight = h/height;
+			GLHelper::NDCHeight = height/height;
 		 }
 		 GLHelper::width = width;
 		 GLHelper::height = height;
+
+		 GLHelper::texwidth = w;
+		 GLHelper::texheight = h;
 		 glViewport(0, 0,GLHelper::width, GLHelper::height); // Update viewport size
 
 	 }
