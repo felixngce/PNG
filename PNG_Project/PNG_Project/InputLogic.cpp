@@ -107,7 +107,7 @@ namespace png {
 	void editorInputLogicSystemType::update() {		
 		inputLogicSystemType::update();
 		// If entity is selected AND left mouse is hold
-		if (InputHandler::isEntityDragging) {
+		if (InputHandler::isEntityDragging && HUDSystem::getSelectedEntity() < componentFactory.getMaxEntity()) {
 			double mouseX{}, mouseY{};
 			InputHandler::getScenePosition(mouseX, mouseY);
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;

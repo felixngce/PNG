@@ -842,10 +842,10 @@ namespace png
 					if (h.empty()) {
 						h = "Object" + std::to_string(l);
 					}
-					objectNames[l] = h;
+					objectNames[l] = std::to_string(l) + ". " + h;
 				}
 				else {
-					objectNames[l] = "Object" + std::to_string(l);
+					objectNames[l] ="Object" + std::to_string(l);
 				}
 			}
 		}
