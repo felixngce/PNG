@@ -204,7 +204,7 @@ namespace png
             }
         }
 
-        public void placeTile(boardGrid targetGrid, tile tile)
+        public void placeTile(boardGrid targetGrid, Tile tile)
         {
             targetGrid.setActiveTile(tile);
             checkBoardSymmetry();
@@ -254,7 +254,7 @@ namespace png
         }
 
         #region Visual Aids
-        public void highlightPlaceableGrids(tile tile)
+        public void highlightPlaceableGrids(Tile tile)
         {
             for (int i = 0; i < leftGrids.Length; i++)
             {
@@ -324,6 +324,9 @@ namespace png
 
         public void checkBoardSymmetry()
         {
+            // Every time a tile is used, it checks
+            Inventory.Instance.TileUsed();
+
             // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
             for (int i = 0; i < leftGrids.Count(); i++)
             {
@@ -341,6 +344,13 @@ namespace png
                     {
                         continue;
                     }
+
+                    // Blink reset button if unsolved with empty inventory slot
+                    if (Inventory.Instance.IsInventoryEmpty())
+                    {
+                        RestartButton.Instance.GlowAlert();
+                    }
+
                     // No win
                     return;
                 }

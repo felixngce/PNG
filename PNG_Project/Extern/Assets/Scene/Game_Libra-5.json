@@ -265,7 +265,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 7
             },
             "Color Component": {
@@ -298,6 +298,15 @@
                 "isGrid": false,
                 "Width": 564.4800415039063,
                 "Height": 141.12001037597656
+            },
+            "Script Component": {
+                "Script Name": "png.Inventory",
+                "Referenced Entities": [
+                    9
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Inventory"
             }
         },
         {
@@ -339,7 +348,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 9
             },
             "Color Component": {
@@ -376,6 +385,9 @@
             "Script Component": {
                 "Script Name": "png.tileUp",
                 "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Tile_Up_1"
             }
         },
         {
@@ -462,7 +474,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 12
             },
             "Color Component": {
@@ -497,10 +509,13 @@
                 "Height": 115.20000457763672
             },
             "Script Component": {
-                "Script Name": "png.UIController",
+                "Script Name": "png.RestartButton",
                 "Referenced Entities": [
-                    15
+                    19
                 ]
+            },
+            "Name Component": {
+                "Entity Name": "Reset_Button"
             }
         },
         {
@@ -542,7 +557,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 14
             },
             "Color Component": {
@@ -575,11 +590,20 @@
                 "isGrid": false,
                 "Width": 6.0,
                 "Height": 515.0
+            },
+            "Script Component": {
+                "Script Name": "png.UIController",
+                "Referenced Entities": [
+                    15
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Line_of_Symmetry"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 15
             },
             "Color Component": {
@@ -612,6 +636,9 @@
                 "isGrid": false,
                 "Width": 3507.0,
                 "Height": 1134.0
+            },
+            "Name Component": {
+                "Entity Name": "Black_Tint"
             }
         },
         {
@@ -723,6 +750,46 @@
                 "isGrid": false,
                 "Width": 96.0,
                 "Height": 96.0
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 19
+            },
+            "Color Component": {
+                "r": 0.379971444606781,
+                "g": 0.029988465830683708,
+                "b": 0.5098039507865906,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 720.0,
+                "y": 400.0,
+                "z": 1
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Button_Glow"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 199.0,
+                "Height": 196.0
+            },
+            "Name Component": {
+                "Entity Name": "Button_Glow"
             }
         }
     ]
