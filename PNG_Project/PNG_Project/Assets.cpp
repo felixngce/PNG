@@ -469,7 +469,7 @@ namespace png {
 		//Deserializing the first tier
 		serialization::deserializeAssetData(animationClip, document);
 
-		std::cout << "ANimation state Name" << animationClip.stateName << std::endl;
+		std::cout << "Animation state Name" << animationClip.stateName << std::endl;
 		std::cout << "Animation Clip Name: " << animationClip.spriteSheetName << std::endl;
 		for (int i = 0; i < animationClip.events.size(); i++) {
 			std::cout << "Time: " << animationClip.events[i].time << std::endl;
@@ -527,18 +527,30 @@ namespace png {
 
 	template<>
 	void assetsManagerType::editAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName) {
+		std::string metaFilePath = "../Extern/Assets/SpriteSheetMetaData/" + fileName + ".json";
 		spriteSheetType tempSheet{};
 		tempSheet = assetsManagerType::getAsset<spriteSheetType>(fileName);
 		if (tempSheet.rows == spriteSheet.rows && tempSheet.columns == spriteSheet.columns) {
 			return;
 		}
+
 		//Step 1: Update the metadata
-		
+		rapidjson::Document document;
+		document.SetObject();
+		rapidjson::Value assetJSONObj(rapidjson::kObjectType);
+		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+		serialization::serializeAssetData(spriteSheet, assetJSONObj, allocator);
+		document.CopyFrom(assetJSONObj, allocator);
+		fileManagerType::getInstance().writeJSON(metaFilePath, document);
+		getAllEditableAssets<spriteSheetType>()[fileName] = spriteSheet;
+
 		//Step 2: Delete the sliced sprites
-		
+		fileManagerType::getInstance().deleteDirectoryRecursively("../Extern/Assets/SlicedSprites/" + fileName);
+
 		//Step 3: Reslice the sprites
-		
-		//Step 4: Update the asset
+		std::string spriteSheetPath = "../Extern/Assets/SpriteSheets/" + fileName + ".png";
+		fs::create_directory("../Extern/Assets/SlicedSprites/" + fileName);
+		cutEqualSpriteSheet(spriteSheetPath, "../Extern/Assets/SlicedSprites/" + fileName, fileName, spriteSheet.rows, spriteSheet.columns);
 		
 	}
 

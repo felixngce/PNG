@@ -643,24 +643,24 @@ namespace png {
 		}
 
 
-		void serializeAssetData(spriteSheetType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+		void serializeAssetData(const spriteSheetType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
 			rapidjson::Value value;
 			value.SetString(rapidjson::StringRef(data.spriteSheetName.c_str(), data.spriteSheetName.size()));
-			component.AddMember("spriteSheetName", value, allocator);
+			assetObject.AddMember("spriteSheetName", value, allocator);
 
 			rapidjson::Value rowsValue;
 			rowsValue.SetUint64(data.rows);
-			component.AddMember("rows", rowsValue, allocator);
+			assetObject.AddMember("rows", rowsValue, allocator);
 
 			rapidjson::Value columnsValue;
 			columnsValue.SetUint64(data.columns);
-			component.AddMember("columns", columnsValue, allocator);
+			assetObject.AddMember("columns", columnsValue, allocator);
 
 			rapidjson::Value lastSlicedValue;
 			lastSlicedValue.SetInt64(data.lastModifiedTime);
-			component.AddMember("lastSliced", lastSlicedValue, allocator);
+			assetObject.AddMember("lastSliced", lastSlicedValue, allocator);
 
 			//entityObject.AddMember("SpriteSheet Component", component, allocator);
 		}

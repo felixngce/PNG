@@ -367,7 +367,7 @@ namespace png {
 			
 			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
 
-			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
+			glUniform1i(glGetUniformLocation(bgShader.id, "Black_Texture"), 0);
 			glUniform1i(glGetUniformLocation(bgShader.id, "flipVertical"), false);
 			CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
 		}

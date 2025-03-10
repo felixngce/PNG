@@ -1493,7 +1493,8 @@ namespace png
 		gui::end();
 		gui::begin("Assets");
 		ImGui::SeparatorText("Spritesheet");
-		
+		static spriteSheetType selectedSpriteSheet{};
+
 		//Select fixed
 		if (ImGui::BeginCombo("Spritesheet", ( (spriteIndex>=0 && assetsManager.getAssetCount<spriteSheetType>() > 0) && selectedSprite < (spriteKeys.size()) )? (spriteKeys[selectedSprite]).c_str() : "Select Sprite")) {
 			int ite = 0;
@@ -1503,6 +1504,8 @@ namespace png
 				if (ImGui::Selectable((i->first).c_str(), isSelected)) {
 					// Save the selected item
 					selectedSprite = ite;
+					selectedSpriteSheet = assetsManager.getAsset<spriteSheetType>(spriteKeys[selectedSprite]);
+
 				}
 				if (isSelected) {
 					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
@@ -1532,17 +1535,14 @@ namespace png
 		ImGuiDataType_S8
 		ImGuiDataType_U16
 		*/
-		spriteSheetType selectedSpriteSheet{};
-		if (selectedSprite < (spriteKeys.size())) {
-			selectedSpriteSheet = assetsManager.getAsset<spriteSheetType>(spriteKeys[selectedSprite]);
-		}
+
 		static char stateRow{};
 		stateRow = selectedSpriteSheet.rows;
 		static char stateCol{}; 
 		stateCol = selectedSpriteSheet.columns;
 		static char stepBy = 1;
-		ImGui::InputScalar("Rows", ImGuiDataType_S8, &stateRow, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
-		ImGui::InputScalar("Columns", ImGuiDataType_S8, &stateCol, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
+		ImGui::InputScalar("Rows", ImGuiDataType_S8, &selectedSpriteSheet.rows, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
+		ImGui::InputScalar("Columns", ImGuiDataType_S8, &selectedSpriteSheet.columns, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
 		if (ImGui::Button("Save")) {
 			if ((selectedSprite < (spriteKeys.size()))){
 				std::cout << "spritesheet name: " << spriteKeys[selectedSprite] << std::endl;
@@ -1550,6 +1550,7 @@ namespace png
 				std::cout << "Columns: " << selectedSpriteSheet.columns << std::endl;
 				std::cout << "Last modified time: " << selectedSpriteSheet.lastModifiedTime << std::endl;
 				assetsManager.editAsset<spriteSheetType>(selectedSpriteSheet, spriteKeys[selectedSprite]);
+				selectedSpriteSheet = assetsManager.getAsset<spriteSheetType>(spriteKeys[selectedSprite]);
 			}
 			
 
