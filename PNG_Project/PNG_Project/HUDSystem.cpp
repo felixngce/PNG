@@ -1491,7 +1491,7 @@ namespace png
 		}*/
 #ifdef ENABLE_EDITOR
 		gui::end();
-		gui::begin("Animation");
+		gui::begin("Assets");
 		ImGui::SeparatorText("Spritesheet");
 		
 		//Select fixed
@@ -1532,14 +1532,29 @@ namespace png
 		ImGuiDataType_S8
 		ImGuiDataType_U16
 		*/
-
-		static char stateRow = 127;
-		static char stateCol = 12;
-		static char stepBy = 3;
-
+		spriteSheetType selectedSpriteSheet{};
+		if (selectedSprite < (spriteKeys.size())) {
+			selectedSpriteSheet = assetsManager.getAsset<spriteSheetType>(spriteKeys[selectedSprite]);
+		}
+		static char stateRow{};
+		stateRow = selectedSpriteSheet.rows;
+		static char stateCol{}; 
+		stateCol = selectedSpriteSheet.columns;
+		static char stepBy = 1;
 		ImGui::InputScalar("Rows", ImGuiDataType_S8, &stateRow, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
 		ImGui::InputScalar("Columns", ImGuiDataType_S8, &stateCol, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
+		if (ImGui::Button("Save")) {
+			if ((selectedSprite < (spriteKeys.size()))){
+				std::cout << "spritesheet name: " << spriteKeys[selectedSprite] << std::endl;
+				std::cout << "Rows: " << selectedSpriteSheet.rows << std::endl;
+				std::cout << "Columns: " << selectedSpriteSheet.columns << std::endl;
+				std::cout << "Last modified time: " << selectedSpriteSheet.lastModifiedTime << std::endl;
+				assetsManager.editAsset<spriteSheetType>(selectedSpriteSheet, spriteKeys[selectedSprite]);
+			}
+			
 
+
+		}
 		if (selectedSprite != NO_ENTITY) {
 			if (selectedSprite != spriteIndex) {	
 				spriteIndex = selectedSprite;  // Update the selected item	

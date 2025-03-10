@@ -310,8 +310,8 @@ namespace png {
 		}
 		else {
 			getMetaData<spriteSheetType>(tempSheet, fileName);
+
 			if (tempSheet.lastModifiedTime == lastModifiedFileTime && fileManagerType::getInstance().doesDirectoryExist("../Extern/Assets/SlicedSprites/" + fileName)) {
-				//Recut the sprite sheet
 				return;
 			}
 			else {
@@ -319,7 +319,7 @@ namespace png {
 				cutEqualSpriteSheet(spriteSheetPath, "../Extern/Assets/SlicedSprites/" + fileName, fileName, tempSheet.rows, tempSheet.columns);
 			}
 		}
-		
+		spriteSheet = tempSheet;
 	}
 
 	// Load shaders
@@ -454,7 +454,7 @@ namespace png {
 		return;
 	}
 
-
+	//Animation clip load function
 	template<>
 	void assetsManagerType::loadAsset<animationClipAssetType>(animationClipAssetType& animationClip, std::string fileName) {
 		// Load the animation clip from file
@@ -532,9 +532,16 @@ namespace png {
 		if (tempSheet.rows == spriteSheet.rows && tempSheet.columns == spriteSheet.columns) {
 			return;
 		}
-
-		//Serialize the data
+		//Step 1: Update the metadata
+		
+		//Step 2: Delete the sliced sprites
+		
+		//Step 3: Reslice the sprites
+		
+		//Step 4: Update the asset
+		
 	}
+
 
 	template<>
 	void assetsManagerType::editAsset <animationClipAssetType>(animationClipAssetType& animationClip , std::string fileName){
@@ -735,8 +742,6 @@ namespace png {
 
 		}
 
-
-
 	}
 
 	template<typename T>
@@ -785,6 +790,12 @@ namespace png {
 	} 
 	template<>
 	void unloadAsset(controllerAssetType& controller) {
+		return;
+	}
+
+	template<>
+	void unloadAsset(animationClipAssetType& animationClip) {
+		(void)animationClip;
 		return;
 	}
 }

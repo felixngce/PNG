@@ -245,7 +245,7 @@ namespace png {
 
 
 		template<typename T>
-			void editAsset(T&, std::string) = delete;
+		void editAsset(T&, std::string) = delete;
 
 		template<>
 		void editAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
