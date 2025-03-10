@@ -174,6 +174,7 @@ namespace png
         // TO CHANGE
         private string getSceneToLoad()
         {
+            #region Libra Level Scene Loads
             if (sceneType.getCurrentScene() == "Game_Libra-1")
             {
                 return "Game_Libra-2";
@@ -206,6 +207,9 @@ namespace png
             {
                 return "Game_Gemini-1";
             }
+            #endregion
+
+            #region Gemini Level Scene Loads
             else if (sceneType.getCurrentScene() == "Game_Gemini-1")
             {
                 return "Game_Gemini-2";
@@ -220,8 +224,42 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-4")
             {
+                return "Game_Gemini-5";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-5")
+            {
+                return "Game_Gemini-6";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-6")
+            {
+                return "Game_Gemini-7";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-7")
+            {
+                return "Game_Gemini-8";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-8")
+            {
+                return "Game_Gemini-9";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-9")
+            {
+                return "Game_Gemini-10";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-10")
+            {
+                return "Game_Gemini-11";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-11")
+            {
+                return "Game_Gemini-12";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-12")
+            {
                 return "Stage_Select";
             }
+            #endregion
+
             return "Main_Menu"; // default
         }
     }

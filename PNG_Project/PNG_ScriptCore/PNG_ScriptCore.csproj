@@ -56,11 +56,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Audio.cs" />
+    <Compile Include="Camera.cs" />
     <Compile Include="File.cs" />
-    <Compile Include="Gemini4.cs" />
-    <Compile Include="Gemini3.cs" />
-    <Compile Include="Gemini2.cs" />
     <Compile Include="Gemini1.cs" />
+    <Compile Include="Gemini2.cs" />
+    <Compile Include="Gemini3.cs" />
+    <Compile Include="Gemini4.cs" />
+    <Compile Include="Gemini5.cs" />
+    <Compile Include="Gemini9.cs" />
+    <Compile Include="Gemini8.cs" />
+    <Compile Include="Gemini7.cs" />
+    <Compile Include="Gemini6.cs" />
     <Compile Include="LevelSelect.cs" />
     <Compile Include="Libra8.cs" />
     <Compile Include="Libra7.cs" />
