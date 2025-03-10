@@ -584,6 +584,27 @@ namespace png {
 			std::cerr << "Error deleting all assets: " << e.what() << std::endl;
 		}
 	}
+	void assetsManagerType::deleteAllSpriteAssets() {
+		try {
+
+			const assetsIDType& assetsID = getID<spriteSheetType>();
+			std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+			assetsType<spriteSheetType>* typedAsset = dynamic_cast<assetsType<spriteSheetType>*>(asset.get());
+
+			if (typedAsset == nullptr) {
+				throw std::runtime_error("Failed dynamic_cast for assets type");
+			}
+
+
+			auto& editableAssets = getAllEditableAssets<spriteSheetType>();
+			editableAssets.clear();
+
+			//std::cout << "All assets successfully deleted." << std::endl;
+		}
+		catch (const std::exception& e) {
+			std::cerr << "Error deleting all assets: " << e.what() << std::endl;
+		}
+	}
 	void assetsManagerType::deleteAllAudioAssets() {
 		try {
 			// Find the asset type for audio
@@ -630,6 +651,40 @@ namespace png {
 		}
 	}
 
+
+	template<>
+	void assetsManagerType::loadAllAssets<spriteSheetType>() {
+		// Load audio from file
+		//assetsIDType assetsID = getID<audioType>();
+		//std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
+		//assetsType<audioType>* typedAsset = dynamic_cast<assetsType<audioType>*>(asset.get());
+
+		//typedAsset
+
+		std::vector<fs::path> spriteFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/SpriteSheets", ".png");
+		for (const fs::path& file : spriteFiles) {
+			this->addAsset<spriteSheetType>(file.stem().string(), file.string());
+		}
+
+
+		std::vector<fs::path> textureFiles2 = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/SpriteSheets", ".jpg");
+		for (const fs::path& file : textureFiles2) {
+			this->addAsset<spriteSheetType>(file.stem().string(), file.string());
+
+		}
+
+		std::vector<fs::path> textureFiles3 = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/SpriteSheets", ".jpeg");
+		for (const fs::path& file : textureFiles3) {
+			this->addAsset<spriteSheetType>(file.stem().string(), file.string());
+
+		}
+		std::vector<fs::path> textureFiles4 = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/SpriteSheets", ".ico");
+		for (const fs::path& file : textureFiles4) {
+			this->addAsset<spriteSheetType>(file.stem().string(), file.string());
+
+		}
+
+	}
 	template<>
 	void assetsManagerType::loadAllAssets<textureType>() {
 		// Load audio from file
