@@ -316,26 +316,51 @@ namespace png {
 
 	void RenderBatch::DrawString(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index, const glm::mat4& vp, const glm::mat4 model) {
 		float textLength{};
-		for (char c : text) {
-			Character ch = FontRenderer::CharMapList[0][c];
-			textLength += ch.Advance >> 6;
-		}
-		float startX = position.x;
-		float startY = position.y;
-		
-		float entityWidth{};
-		glm::vec2 objSize{};
 		char prevChar = ' ';
 		for (char c : text) {
 			Character ch = FontRenderer::CharMapList[0][c];
-			entityWidth += ch.Size.x;
+			FT_Vector kerning = { 0, 0 };
+			if (prevChar != ' ' && (FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
+				FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], prevChar);
+				FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
+				FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
+			}
+			textLength += (ch.Advance >> 6) + static_cast<float>(kerning.x >> 6);
+			//if (!(FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
+			//	std::cout << "Kerning not supported in this font!" << std::endl;
+			//}
+
+			//if (prevChar == 'f' || prevChar == 'd') {
+			//	std::cout << "Letter: " << prevChar << std::endl;
+			//	std::cout << "Kerning x: " << static_cast<float>(kerning.x >> 6) << std::endl;
+			//}
+			if (c == 'f' || c == 'd') {		
+				std::cout << "Letter: " << c << std::endl;
+				std::cout << (ch.Bearing.x) <<  " :Bearing" << std::endl;
+				std::cout << (ch.Size.x) << " :Width" << std::endl;
+				std::cout << (ch.Advance >> 6) << " :Advance" << std::endl;
+			}
+			prevChar = c;
 		}
+
+		prevChar = ' ';
+		float startX = position.x;
+		float startY = position.y;
+		
+		glm::vec2 objSize{};
+
 		for (char c : text)
 		{
 			if (s_Data.IndexCount >= MaxIndexCount) {
 				EndBatch();
 				Flush();
 				BeginBatch();
+			}
+			FT_Vector kerning = { 0, 0 };
+			if (prevChar != ' ' && (FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
+				FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], prevChar);
+				FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
+				FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
 			}
 
 			Character ch = FontRenderer::CharMapList[0][c];
@@ -352,10 +377,10 @@ namespace png {
 			//	FT_Vector kerning;
 			//	FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
 			//}
-			advanceInPixels = (ch.Advance >> 6);
+			advanceInPixels = (ch.Advance >> 6) + static_cast<float>(kerning.x >> 6);
 
 			glm::vec4 pos3D = glm::vec4(xpos + (ch.Bearing.x / textLength), static_cast<float>((-ch.Bearing.y) + baselineOffset) / static_cast<float>(FontRenderer::GetLineHeight()), 0.0f, 1.0f);
-			glm::vec4 scale3D = glm::vec4(ch.Size.x / entityWidth, static_cast<float>(ch.Size.y)/ static_cast<float>(FontRenderer::GetLineHeight()), 0.0f, 0.0f);
+			glm::vec4 scale3D = glm::vec4(ch.Size.x / textLength, static_cast<float>(ch.Size.y)/ static_cast<float>(FontRenderer::GetLineHeight()), 0.0f, 0.0f);
 			glm::vec4 advance3D = glm::vec4(advanceInPixels / textLength, 0.0f, 0.0f, 0.0f);
 
 			glm::vec4 finalPos = vp * model * pos3D;
@@ -370,8 +395,10 @@ namespace png {
 				ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
 				ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
 			
-			startX += finalAdvance.x;
+			startX += advanceInPixels / textLength;
+			prevChar = c;
 		}
+		std::cout << "startX should be 1" << startX << std::endl;
 	}
 }
 

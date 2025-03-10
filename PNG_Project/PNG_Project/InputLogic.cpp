@@ -38,7 +38,7 @@ namespace png {
 					
 				}
 			}
-			});
+		});
 	}
 
 	void inputLogicSystemType::update() {
