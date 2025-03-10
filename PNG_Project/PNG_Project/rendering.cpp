@@ -156,7 +156,6 @@ namespace png {
 
 	
 	void renderingSystemType::update() {
-		clearFrameBufferColor();
 		// Necessary to switch context from main window to frame buffer
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 
@@ -213,11 +212,24 @@ namespace png {
 			glNamedBufferSubData(shaderDataBuffer, 0, shaderDataArr.size() * sizeof(xformObj), shaderDataArr.data());
 		}
 		//=================================================== INSTANCING LOGIC ===========================================================//
+		//clearFrameBufferColor();
+		clearFrameBufferColor();
+
 		render();
-		
+		//clearFrameBufferColor();
+
 		displayFrameBuffer(frameBufferTexture);
-#ifdef RUNTIME
-		rescaleFrameBuffer(frameBufferTexture);
+#ifdef ENABLE_EDITOR
+
+#else 
+		if (oldWidth != GLHelper::width || oldHeight != GLHelper::height) {
+			oldWidth = GLHelper::width;
+			oldHeight = GLHelper::height;
+			createSquareMesh();
+			rescaleFrameBuffer(frameBufferTexture);
+		}
+			
+		
 
 #endif
 		// Sends game frame to imgui to render as texture
@@ -436,8 +448,9 @@ namespace png {
 			for (size_t i = 0; i < matchingEntities.size(); i++) {
 
 				size_t index = matchingEntities[i];
-				xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
-				positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
+
+				//xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
+				//positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
 				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
 				textureComponentType textureData = componentFactory.getComponentData<textureComponentType>(index);
@@ -449,6 +462,7 @@ namespace png {
 				glm::mat4 glmXformData{};
 				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
 				glmXformData = glm::transpose(glmXformData);
+
 				//std::string positionData = "For " + std::to_string(index) + " Position: " + std::to_string(posData.pos.x);
 				//positionData += ", " + std::to_string(posData.pos.y);
 				//positionData += " Scale: " + std::to_string(xformData.scale.x) + ", " + std::to_string(xformData.scale.y);
@@ -474,7 +488,7 @@ namespace png {
 				glBindTexture(GL_TEXTURE_2D, spriteTex.id);
 
 				glDrawElements(GL_TRIANGLES, squareMesh.idxCount, GL_UNSIGNED_SHORT, NULL);
-				while (((err = glGetError())) != GL_NO_ERROR) {
+				while ((err = glGetError()) != GL_NO_ERROR) {
 					pngDebug::output("OpenGL error when rendering TRIANGLES");
 				}
 		//=================================================== NON-INSTANCING RENDERING ===========================================================//
@@ -513,7 +527,7 @@ namespace png {
 	void renderingSystemType::clearFrameBufferColor() {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
 		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
-		//glClearColor(1.f, 1.f, 1.f, 1.f);
+		//glClearColor(1.f, 0.f, 0.f, 1.f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	}
@@ -664,34 +678,41 @@ namespace png {
 				positionComponentType pos = componentFactory.getComponentData<positionComponentType>(i);
 				xformComponentType scale = componentFactory.getComponentData<xformComponentType>(i);
 				colorComponentType color = componentFactory.getComponentData<colorComponentType>(i);
+				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(i);
+
 				
 				// Scaling the value to fit 
-				pos.pos.x = pos.pos.x / 1000;
-				pos.pos.y = pos.pos.y / 1000;
-				scale.scale.x = scale.scale.x / 20;
-				scale.scale.y = scale.scale.y / 10;
+
 				
+
 				glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
 				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
 				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
 
-				
-				RenderBatch::DrawString(text.text, glm::vec2(pos.pos.x, pos.pos.y),
-					glm::vec2(scale.scale.x, scale.scale.y),
-					glm::vec4(color.r, color.g, color.b, color.a), 27);
+				glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+
+				glm::mat4 glmXformData{};
+				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+				glmXformData = glm::transpose(glmXformData);
+				//std::cout << "Text xformdata" << std::endl;
+				//printGLMMatrix(glmXformData);
+				//std::cout << std::endl;
+				RenderBatch::DrawString(text.text, glm::vec2(0,0),
+					glm::vec2(glmScale.x, glmScale.y),
+					glm::vec4(color.r, color.g, color.b, color.a), 27, vp, glmXformData);
 			}
 		}
-
+		glm::mat4 baseMatrix = glm::mat4(1.0f);
 		////////////////////Rendering FPS in Game/////////////////////////////
 		if (globalEnable) {
 			RenderBatch::DrawString("FPS: ", glm::vec2(globalX, globalY),
 				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
-				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
+				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27, baseMatrix, baseMatrix);
 			
 
 			RenderBatch::DrawString(globalFps, glm::vec2(globalX + 0.08f, globalY),
 				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
-				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27);
+				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27, baseMatrix, baseMatrix);
 		}
 		////////////////////////////////////////////////////////////////////////
 
@@ -702,7 +723,7 @@ namespace png {
 		//drawSelectedEntityOutline(HUDSystem::getSelectedEntity());
 		//static bool prevValue = true;
 		if (currentContextType::getInstance().getSceneContext().getTransitionState() != transitionStateType::kNone) {
-			renderingSystemType::drawFadeInOut();
+			//renderingSystemType::drawFadeInOut();
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -758,7 +779,7 @@ namespace png {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // Add GL_DEPTH_BUFFER_BIT if depth is used
 
 		// Set the viewport to match the screen dimensions
-		glViewport(0, 0, GLHelper::width, GLHelper::height);
+		//glViewport(0, 0, GLHelper::width, GLHelper::height);
 
 		//glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height), 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
 		// Bind the framebuffer texture to texture unit 1
@@ -969,11 +990,16 @@ namespace png {
 	}
 
 	void renderingSystemType::createSquareMesh() {
-
 		// Define vertex position and color attributes
 		std::array<glm::vec2, 4>pos{
-			glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
-			glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
+
+			glm::vec2(-GLHelper::NDCWidth / 2.0f, GLHelper::NDCHeight / 2.0f),  // Top-left
+			glm::vec2(-GLHelper::NDCWidth / 2.0f, -GLHelper::NDCHeight / 2.0f),  // Bottom-left
+			glm::vec2(GLHelper::NDCWidth / 2.0f, -GLHelper::NDCHeight / 2.0f),  // Bottom-right
+			glm::vec2(GLHelper::NDCWidth / 2.0f, GLHelper::NDCHeight / 2.0f)   // Top-right
+
+			//glm::vec2(-0.5f, 0.5f), glm::vec2(-0.5f, -0.5f),
+			//glm::vec2(0.5f, -0.5f), glm::vec2(0.5f, 0.5f)
 		};
 
 		std::array<glm::vec2, 4> clr = {
@@ -1050,10 +1076,11 @@ namespace png {
 		}
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
-	void renderingSystemType::rescaleFrameBuffer(GLuint frameBufferTexture) {
+	void renderingSystemType::rescaleFrameBuffer(GLuint h) {
 		// Bind the framebuffer
+		//glViewport(0, 0, GLHelper::width, GLHelper::height);
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
-
+		
 		// Resize the texture attachment
 		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
@@ -1062,11 +1089,49 @@ namespace png {
 		// Reattach the texture and renderbuffer to the framebuffer
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
 
-		
+		//glViewport(GLHelper::spacingW, 0, GLHelper::width, GLHelper::height);
+	/*	static bool once = false;
+		if (!once) {
+			once = true;
+			float camX{}, camY{};
+			engineType::getCameraPosition(camX, camY);
+			engineType::setCameraPosition(camX+200, camY);
+		}*/
 		//glViewport(0, 0, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height));
 	}
 
-	
+	void renderingSystemType::invalidate() {
+		glDeleteFramebuffers(1, &frameBuffer);
+		glDeleteTextures(1, &frameBufferTexture);
+
+		glGenFramebuffers(1, &frameBuffer);
+
+		// Makes any opengl calls automatically redirect to the frame buffer
+		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
+
+		// Create a texture to attach to the framebuffer
+		glGenTextures(1, &frameBufferTexture);
+		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
+
+		GLint w = GLHelper::width, h = GLHelper::height;
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+		/*glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);*/
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+		// Attach the texture to the framebuffer
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
+
+		// Passes the texture ID to the engine for imgui display
+
+		// Check for completeness
+		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+			pngDebug::output("OpenGL frame buffer resize failed");
+		}
+		//glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
+
+		//glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
+	}
 	void editorRenderingSystemType::setupColorPickingFrameBuffer() {
 		glGenFramebuffers(1, &colorPickingFrameBuffer);
 
@@ -1304,3 +1369,7 @@ namespace png {
 	}
 
 } 
+
+
+
+

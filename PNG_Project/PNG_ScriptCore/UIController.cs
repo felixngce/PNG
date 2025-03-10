@@ -44,6 +44,8 @@ namespace png
 
             //Play BGM
             audioType.playBGM("AirStageBGM");
+            audioType.setBGMVol(0);
+            
         }
 
         void onUpdate(double dt)
@@ -54,7 +56,7 @@ namespace png
                 if (elapsedTime >= delayTime)
                 {
                     isDelayTransition = false;
-                    sceneType.endSceneTransition(getSceneToLoad(), endTransitionFunction, transEntity, dt, 1.5);
+                    sceneType.endSceneTransition(getSceneToLoad(), endTransitionFunction, transEntity, dt, 1f);
                 }
             }
 
@@ -79,7 +81,7 @@ namespace png
                 //Check for clicking of restart button
                 inputType.getCurMousePos(out vector2DType mousePos);
                 getTextureSize(out vector2DType textureSize);
-                if (!gameController.Instance.getIsWin() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
+                if (!gameController.Instance.getIsChecking() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
                 {
                     if (!onUI)
                     {
@@ -130,7 +132,12 @@ namespace png
             #endregion
 
             #region Audio Transition
-            audioType.setBGMVol(1.0 - accumulatedTime / transitionTime);
+            if (accumulatedTime > transitionTime - 0.5)
+            {
+                audioType.stopBGM();
+                accumulatedTime = transitionTime - 0.5;
+            }
+            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
             #endregion
         }
 
@@ -140,7 +147,7 @@ namespace png
             colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
 
             colorType color = colorClass.color;
-            
+
             if (!initTransition)
             {
                 color.a = 1.0f;
@@ -152,7 +159,15 @@ namespace png
             #endregion
 
             #region Audio Transition
-            audioType.setBGMVol(accumulatedTime / transitionTime);
+            if (accumulatedTime > 0.3)
+            {
+                audioType.setBGMVol(accumulatedTime / transitionTime);
+            }
+            else
+            {
+                audioType.setBGMVol(0);
+            }
+
             #endregion
         }
 
@@ -189,7 +204,23 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-8")
             {
-                return "Main_Menu";
+                return "Game_Gemini-1";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-1")
+            {
+                return "Game_Gemini-2";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-2")
+            {
+                return "Game_Gemini-3";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-3")
+            {
+                return "Game_Gemini-4";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-4")
+            {
+                return "Stage_Select";
             }
             return "Main_Menu"; // default
         }

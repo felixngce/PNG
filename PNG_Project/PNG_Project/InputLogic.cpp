@@ -31,6 +31,19 @@ namespace png {
 			typeid(InputEvents::KeyEvent),
 			std::bind(&png::inputLogicSystemType::altTabKeyCheck, this, std::placeholders::_1)
 		);
+
+		// space key press
+		InputHandler::dispatcher.registerListener(
+			typeid(InputEvents::KeyEvent),
+			std::bind(&png::inputLogicSystemType::spaceKeyCheck, this, std::placeholders::_1)
+		);
+
+		// escape key press
+		InputHandler::dispatcher.registerListener(
+			typeid(InputEvents::KeyEvent),
+			std::bind(&png::inputLogicSystemType::escKeyCheck, this, std::placeholders::_1)
+		);
+
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), [this](const InputEvents::Event& event) {
 			if (const auto* mouseEvent = dynamic_cast<const InputEvents::KeyEvent*>(&event)) {
 				if (mouseEvent->isKeyPressed(GLFW_KEY_0)) {
@@ -93,7 +106,7 @@ namespace png {
 	void editorInputLogicSystemType::update() {		
 		inputLogicSystemType::update();
 		// If entity is selected AND left mouse is hold
-		if (InputHandler::isEntityDragging) {
+		if (InputHandler::isEntityDragging && HUDSystem::getSelectedEntity() < componentFactory.getMaxEntity()) {
 			double mouseX{}, mouseY{};
 			InputHandler::getScenePosition(mouseX, mouseY);
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
@@ -145,7 +158,7 @@ namespace png {
 			if (keyEvent.key == GLFW_KEY_LEFT_ALT) {
 				altPressed = (keyEvent.action == InputEvents::Action::PRESS);
 				if (altPressed) {
-					//std::cout << "Alt key is pressed.\n";
+					std::cout << "Alt key is pressed.\n";
 				}
 			}
 			
@@ -163,6 +176,57 @@ namespace png {
 
 		}
 	}
+
+	void inputLogicSystemType::spaceKeyCheck(const InputEvents::Event& event) {
+		
+		static bool spacePressed = false;
+
+		const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
+		
+		//if (true) {
+
+		// Check if the space key is pressed and hold or released
+		if (keyEvent.key == GLFW_KEY_SPACE) {
+				
+			if (keyEvent.action == InputEvents::Action::PRESS || keyEvent.action == InputEvents::Action::REPEAT) {
+				std::cout << "Holding space...\n";
+				spacePressed = true;
+			}
+			else if (keyEvent.action == InputEvents::Action::RELEASE) {
+				std::cout << "Space key released.\n";
+				spacePressed = false;
+			}
+		}
+		//}
+	}
+
+	bool isPaused;
+
+	void inputLogicSystemType::escKeyCheck(const InputEvents::Event& event) {
+
+		static bool escPressed = false;
+
+		const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
+
+		// Check if the esc key is pressed and hold or released
+
+		if (keyEvent.key == GLFW_KEY_ESCAPE) {
+			escPressed = (keyEvent.action == InputEvents::Action::PRESS);
+			if (escPressed) {
+				std::cout << "esp key is pressed.\n";
+				isPaused = !isPaused;
+				// TODO uncomment this aft pausescreen can show
+				//togglePauseState(isPaused);
+			}
+			//std::cout << "esp key is pressed.\n";
+			
+		}
+		escPressed = false;
+		if (!isPaused) return;
+		
+	}
+
+	
 
 	bool inputLogicSystemType::isFocused(GLFWwindow* window) {
 		return glfwGetWindowAttrib(window, GLFW_FOCUSED);

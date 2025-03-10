@@ -40,20 +40,21 @@ namespace png
         {
             if (exiting)
             {
-                accumulatedTransTime += dt;
                 if (accumulatedTransTime >= transTime)
                 {
+                    lastScene = getCurrentScene();
                     internalCall.loadScene(scene);
                     exiting = false;
                 }
-
                 transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);
+                accumulatedTransTime += dt;
             }
             else
             {
                 accumulatedTransTime = 0;
                 transTime = transitionTime;
                 exiting = true;
+
             }
         }
         /*
@@ -74,14 +75,13 @@ namespace png
         {
             if (entering)
             {
-                accumulatedTransTime += dt;
                 if (accumulatedTransTime >= transTime)
                 {
                     entering = false;
                     return true;
                 }
-
                 transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);
+                accumulatedTransTime += dt;
             }
             else
             {
@@ -101,10 +101,20 @@ namespace png
         {
             return internalCall.getCurrentScene();
         }
+        /*
+        \brief
+            Compare the last scene with the currentScene to see whether the scene restarted. Everytime restart and transition, last scene 
+            will be updated(right at the end of endTransFunc()
+        */
+        public static bool isSceneRestarted()
+        {
+            return lastScene == getCurrentScene();
+        }
 
         private static double accumulatedTransTime;
         private static double transTime;
         private static bool exiting;
         private static bool entering;
+        private static string lastScene;
     }
 }

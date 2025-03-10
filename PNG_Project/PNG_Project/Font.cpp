@@ -161,7 +161,10 @@ namespace png {
 
             // Move to the next position in the atlas
             xOffset += face->glyph->bitmap.width;
+
+            
         }
+        faceList.push_back(face);
 
         // Upload the texture atlas data to OpenGL
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RED, atlasWidth, atlasHeight, 0, GL_RED, GL_UNSIGNED_BYTE, atlasData.data());
@@ -169,8 +172,8 @@ namespace png {
         CharMapList.push_back(characters);
         glBindTextureUnit(texture_slot, textureAtlas);
         // Clean up
-        FT_Done_Face(face);
-        FT_Done_FreeType(ftLibrary);
+        //FT_Done_Face(face);
+        //FT_Done_FreeType(ftLibrary);
 
         return true;
     }
@@ -252,7 +255,7 @@ namespace png {
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, wordTexture, 0);
 
         // Set viewport to the texture size
-        glViewport(0, 0, width, height);
+        //glViewport(0, 0, width, height);
         glClearColor(0.0f, 0.0f, 0.0f, 0.0f); // Transparent background
         glClear(GL_COLOR_BUFFER_BIT);
 

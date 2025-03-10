@@ -442,7 +442,18 @@ namespace png
 		return fileCount;
 	}
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
-		
+		////Update the entitiesArr every loop here
+		entitiesArr.clear();
+		for (entityType i{}; i < componentFactory.getMaxEntity(); ++i) {
+			if (componentFactory.entityIsActive(i)) {
+				entitiesArr.emplace_back(i);
+			}
+			if (entityCount == componentFactory.getEntityCount()) {
+				break;
+			}
+		}
+
+
 		/*End Assets Explorer Here*/
 
 
@@ -772,16 +783,15 @@ namespace png
 				componentFactory.serializeAllEntity("buffer");
 				objectNames.clear();
 				entitiesArr.clear();
+				currentContextType::getInstance().getEditorContext().reloadScript = true;
 			}
 
 			currentContext.getSceneContext().setState(testSceneStateType::kPlay);
 			HUDSystem::selectedEntity = NO_ENTITY;
-			systemManager.unpauseAllChannels();
 		}
 		ImGui::SameLine();
 		if (ImGui::Button("Pause")) {
 			currentContext.getSceneContext().setState(testSceneStateType::kPause);
-			systemManager.pauseAllChannels();
 		}
 		ImGui::SameLine();
 		if (ImGui::Button("Stop")) {
@@ -804,22 +814,19 @@ namespace png
 		}
 
 
-		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < componentFactory.getMaxEntity(); ++i) {
-			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
-			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.entityIsActive(i)) {
-				//(componentFactory.isEntity(i))
-				entityCount++;
-				entitiesArr.emplace_back(i);
+		//for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < componentFactory.getMaxEntity(); ++i) {
+		//	//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
+		//	if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.entityIsActive(i)) {
+		//		//(componentFactory.isEntity(i))
+		//		entityCount++;
+		//		entitiesArr.emplace_back(i);
+		//	}
 
 
-
-			}
-
-
-			if (entityCount == componentFactory.getEntityCount()) {
-				break;
-			}
-		}
+		//	if (entityCount == componentFactory.getEntityCount()) {
+		//		break;
+		//	}
+		//}
 		for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i) {
 			prefabArr.emplace_back(i);
 		}
@@ -843,10 +850,10 @@ namespace png
 					if (h.empty()) {
 						h = "Object" + std::to_string(l);
 					}
-					objectNames[l] = h;
+					objectNames[l] = std::to_string(l) + ". " + h;
 				}
 				else {
-					objectNames[l] = "Object" + std::to_string(l);
+					objectNames[l] ="Object" + std::to_string(l);
 				}
 			}
 		}
@@ -1662,7 +1669,10 @@ namespace png
 			//@harriman, added this to show script only when script exists, else add component before script exists
 			if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
 				scriptComponentType nameData = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity);
-				
+				if (nameData.scriptName == "\x1") {
+					nameData.scriptName = "png.none";
+					componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, nameData);
+				}
 				curRefEntity= nameData.scriptName;
 				std::vector<entityType> s = nameData.referencedEntity;
 				scriptFn();
@@ -2196,7 +2206,17 @@ namespace png
 				//componentFactory.setComponent<textComponentType>(componentIDType::kText);
 
 				textColumnsChange = true;
-				componentFactory.addTextEntity(textComponentExample);
+
+
+				textureComponentType texture{};
+				texture.textureName = "";
+				componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity
+					, texture);
+
+				componentFactory.setComponent<textComponentType>(HUDSystem::selectedEntity, textComponentExample);
+
+
+
 				objectNames.clear();
 			}
 		}

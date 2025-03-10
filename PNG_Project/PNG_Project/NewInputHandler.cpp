@@ -350,6 +350,8 @@ void InputHandler::getMousePosition(double& x, double& y, GLFWwindow* window) {
 
 
 void InputHandler::getScenePosition(double& x, double& y) {
+
+
     x = m_sceneX;
     y = m_sceneY;
 }

@@ -23,7 +23,8 @@ namespace png
 
         protected virtual void onUpdate(double dt)
         {
-            if (!isDraggable) return;
+            // When a tile is being moved, don't allow players to place another tile until it has reached its position
+            if (!isDraggable || BoardController.Instance.getIsTileMoving()) return;
             if (UIController.Instance.restarting) return; // To change
 
             internalCall.getSceneMousePosition(out vector2DType mousePos);
@@ -74,7 +75,7 @@ namespace png
 
         protected virtual void triggerEffect(boardGrid targetGrid, bool isRemovedAfterEffect) 
         {
-            BoardController.Instance.checkBoardSymmetry();
+            //BoardController.Instance.checkBoardSymmetry();
             if (isRemovedAfterEffect) factoryType.removeEntity(entityID);
         }
 

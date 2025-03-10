@@ -516,7 +516,7 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 80.0,
+                "y": 0.0,
                 "z": 1
             },
             "Transform Matrix": {
@@ -537,7 +537,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1920.0,
-                "Height": 869.0
+                "Height": 1080.0
             }
         },
         {
@@ -669,8 +669,8 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.5400000214576721,
-                    "y": 0.5400000214576721
+                    "x": 0.36000001430511475,
+                    "y": 0.36000001430511475
                 },
                 "Rotation": 0.0
             },
@@ -684,8 +684,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 367.7400207519531,
-                "Height": 57.78000259399414
+                "Width": 367.5600280761719,
+                "Height": 51.840003967285156
             }
         },
         {
