@@ -176,7 +176,7 @@ namespace png
         {
             if (sceneType.getCurrentScene() == "Game_Libra-1")
             {
-                return "Game_Libra-2";
+                return "Game_Libra-1-TEXT";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-2")
             {

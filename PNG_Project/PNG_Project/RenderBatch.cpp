@@ -218,12 +218,20 @@ namespace png {
 
 	void RenderBatch::Flush() {
 		glUseProgram(ShaderProgam);
-
+		GLenum err = glGetError();
+		while (((err = glGetError())) != GL_NO_ERROR) {
+			pngDebug::output("OpenGL error reading color");
+		}
 		GLint texture = glGetUniformLocation(ShaderProgam, "u_Textures");
 		glUniform1iv(texture, 32, sampler2d);
-
+		while (((err = glGetError())) != GL_NO_ERROR) {
+			pngDebug::output("OpenGL error reading color");
+		}
 		glBindVertexArray(s_Data.QuadVA);
 		glDrawElements(GL_TRIANGLES, s_Data.IndexCount, GL_UNSIGNED_INT, nullptr);
+		while (((err = glGetError())) != GL_NO_ERROR) {
+			pngDebug::output("OpenGL error reading color");
+		}
 		RenderStats.DrawCount++;
 
 		s_Data.IndexCount = 0;

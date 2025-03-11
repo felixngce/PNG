@@ -117,6 +117,11 @@ namespace png {
 		ADD_INTERNAL_CALL(textureComponentGetData);
 		ADD_INTERNAL_CALL(textureComponentSetData);
 
+		ADD_INTERNAL_CALL(textComponentGetData);
+		ADD_INTERNAL_CALL(textComponentSetData);
+
+
+
 		ADD_INTERNAL_CALL(entityHasComponent);
 		ADD_INTERNAL_CALL(getReferencedEntity);
 		ADD_INTERNAL_CALL(getReferencedEntitySize);
@@ -159,6 +164,7 @@ namespace png {
 		ADD_COMPONENT(xformComponentType);
 		ADD_COMPONENT(colorComponentType);
 		ADD_COMPONENT(textureComponentType);
+		ADD_COMPONENT(textComponentType);
 		managedType;
 	}
 
@@ -309,6 +315,15 @@ namespace png {
 				scriptConnectorType::getInstance().setData<textureComponentType>(entityID, std::move(newTexture));
 			}
 
+			void textComponentGetData(entityType entityID, monoTextComponentType* text) {
+				const textComponentType& data = scriptConnectorType::getInstance().getData<textComponentType>(entityID);
+				text->text = mono_string_new(scriptEngineType::getInstance().getAppDomain(), (data.text).c_str());
+			}
+			void textComponentSetData(entityType entityID, monoTextComponentType* text) {
+				textComponentType newText{};
+				newText.text = mono_string_to_utf8(text->text);
+				scriptConnectorType::getInstance().setData<textComponentType>(entityID, std::move(newText));
+			}
 			//Scene
 			MonoString* getCurrentScene() {
 				return mono_string_new(scriptEngineType::getInstance().getAppDomain(), scriptConnectorType::getInstance().getCurrentScene().c_str());
