@@ -88,6 +88,27 @@ namespace png
 		//static Camera camera;
 		static entityType selectedEntity;
 
+		static float getRotation() {
+			return rot[0];
+		}
+
+		static void setRotation(float value) {
+			rot[0] = value;
+		}
+
+		static float getScaleX() {
+			return scale[0];
+		}
+
+		static float getScaleY() {
+			return scale[1];
+		}
+
+		static void setScale(float x, float y) {
+			scale[0] = x;
+			scale[1] = y;
+		}
+
 		//Drawing ImGui Functions
 		void rotationFn();
 		void positionFn();

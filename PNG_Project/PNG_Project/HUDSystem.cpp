@@ -2275,6 +2275,7 @@ namespace png
 		ImGui::PopItemWidth();
 	}
 	void HUDSystem::scaleFn() {
+		
 		ImGui::SeparatorText("Scale");
 		ImGui::PushItemWidth(150.f);
 		bool scaleChanged = false;

@@ -45,11 +45,21 @@ namespace png {
 		);
 
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), [this](const InputEvents::Event& event) {
-			if (const auto* mouseEvent = dynamic_cast<const InputEvents::KeyEvent*>(&event)) {
-				if (mouseEvent->isKeyPressed(GLFW_KEY_0)) {
+			if (const auto* keyEvent = dynamic_cast<const InputEvents::KeyEvent*>(&event)) {
+				if (keyEvent->isKeyPressed(GLFW_KEY_0)) {
 					InputHandler::fade = true;
-					
 				}
+
+				if (keyEvent->isKeyPressed(GLFW_KEY_SPACE)) {
+					InputHandler::spaceIsPressed = true;
+				}
+				else { InputHandler::spaceIsPressed = false; }
+
+				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_SHIFT)) {
+					InputHandler::shiftIsPressed = true;
+				}
+				else { InputHandler::shiftIsPressed = false; }
+
 			}
 			});
 	}
@@ -107,7 +117,9 @@ namespace png {
 	void editorInputLogicSystemType::update() {		
 		inputLogicSystemType::update();
 		// If entity is selected AND left mouse is hold
-		if (InputHandler::isEntityDragging && HUDSystem::getSelectedEntity() < componentFactory.getMaxEntity()) {
+		if ((!InputHandler::spaceIsPressed) && !InputHandler::shiftIsPressed && InputHandler::isEntityDragging 
+				&& HUDSystem::getSelectedEntity() < componentFactory.getMaxEntity()) {
+			//std::cout << "only moouse click" << std::endl;
 			double mouseX{}, mouseY{};
 			InputHandler::getScenePosition(mouseX, mouseY);
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
@@ -117,8 +129,9 @@ namespace png {
 
 		}
 
-		if (InputHandler::isCameraDragging) {
-			double mouseX{}, mouseY{};
+		if ((!InputHandler::spaceIsPressed) && !InputHandler::shiftIsPressed && InputHandler::isCameraDragging) {
+			//std::cout << "only moouse click" << std::endl;
+			double mouseX{}, mouseY{}; 
 			InputHandler::getScenePosition(mouseX, mouseY);
 			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
 			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
@@ -127,6 +140,98 @@ namespace png {
 			float camX{}, camY{};
 			engineType::getCameraPosition(camX, camY);
 			engineType::setCameraPosition(camX - mouseOffsetX, camY - mouseOffsetY);
+		}
+
+		// if space is pressed
+		//if (InputHandler::spaceIsPressed) {
+			//std::cout << "space pressed" << std::endl;
+			// if object is selected and mouse press and hold, drag to scale and rotate object
+
+		if (InputHandler::spaceIsPressed && HUDSystem::getSelectedEntity() < componentFactory.getMaxEntity() &&
+			ImGui::IsMouseDragging(ImGuiMouseButton_Left)) {
+
+			double mouseX{}, mouseY{};
+			InputHandler::getScenePosition(mouseX, mouseY);
+
+			// Mouse offset (change in position)
+			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
+			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
+
+			// Convert screen coordinates to world coordinates
+			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY,
+				static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
+
+			//std::cout << "mouse click obj" << std::endl;
+
+			// Adjust rotation based on horizontal mouse movement
+				
+			// if shift is press
+			//std::cout << "space and shift pressed and left pressed" << std::endl;
+			if (InputHandler::spaceIsPressed && InputHandler::shiftIsPressed) {
+				// Rotate the object if Shift is held
+				float rotationDeltaY = mouseOffsetY * 0.1f; // Sensitivity
+				float rotationDeltaX = mouseOffsetX * 0.1f;
+				float newRotationX = HUDSystem::getRotation() + rotationDeltaX;
+				float newRotationY = HUDSystem::getRotation() + rotationDeltaY;
+				//float newRotationY = HUDSystem::getRotation() + rotationDeltaY;
+
+				if (HUDSystem::getSelectedEntity() != static_cast<std::size_t>(-1)) {
+					xformComponentType xformData;
+					xformData.rotation = newRotationX;
+					xformData.rotation = newRotationY;
+					xformData.scale.x = HUDSystem::getScaleX();
+					xformData.scale.y = HUDSystem::getScaleY();
+
+					componentFactory.setComponent<xformComponentType>(HUDSystem::getSelectedEntity(), xformData);
+					HUDSystem::setRotation(newRotationY);
+					HUDSystem::setRotation(newRotationX);
+				}
+			}
+			// reset shift is pressed
+			//InputHandler::shiftIsPressed = false;
+
+			if (!InputHandler::shiftIsPressed) { 
+				InputHandler::shiftIsPressed = false; 
+			}
+
+			if (InputHandler::spaceIsPressed && !InputHandler::shiftIsPressed) {
+				//std::cout << "space pressed but shift not pressed but left key pressed" << std::endl;
+				// Scale the object if Shift is NOT held
+				/*float scaleDeltaX = mouseOffsetX * 0.01f;
+				float scaleDeltaY = mouseOffsetY * 0.01f;*/
+				float scaleDelta = mouseOffsetY * 0.01f;
+				/*float newScaleX = HUDSystem::getScaleX() + scaleDeltaX;
+				float newScaleY = HUDSystem::getScaleY() + scaleDeltaY;*/
+				float newScale = HUDSystem::getScaleX() + scaleDelta;
+
+				// Ensure scale values remain positive (to avoid flipping)
+				/*newScaleX = std::max(0.1f, newScaleX);
+				newScaleY = std::max(0.1f, newScaleY);*/
+				newScale = std::max(0.1f, newScale);
+
+				if (HUDSystem::getSelectedEntity() != static_cast<std::size_t>(-1)) {
+					xformComponentType xformData;
+					xformData.rotation = HUDSystem::getRotation();
+					/*xformData.scale.x = newScaleX;
+					xformData.scale.y = newScaleY;*/
+					xformData.scale.x = newScale;
+					xformData.scale.y = newScale;
+
+					componentFactory.setComponent<xformComponentType>(HUDSystem::getSelectedEntity(), xformData);
+					HUDSystem::setScale(newScale, newScale);
+				}
+
+			}
+
+			// reset mouse drag to avoid cumulative changes
+			ImGui::ResetMouseDragDelta();
+		}
+
+		//}
+		// need false so the space can unspace
+		//InputHandler::spaceIsPressed = false;
+		if (!InputHandler::spaceIsPressed) { 
+			InputHandler::spaceIsPressed = false; 
 		}
 	}
 
@@ -159,7 +264,7 @@ namespace png {
 			if (keyEvent.key == GLFW_KEY_LEFT_ALT) {
 				altPressed = (keyEvent.action == InputEvents::Action::PRESS);
 				if (altPressed) {
-					std::cout << "Alt key is pressed.\n";
+					//std::cout << "Alt key is pressed.\n";
 				}
 			}
 			
@@ -189,14 +294,14 @@ namespace png {
 		// Check if the space key is pressed and hold or released
 		if (keyEvent.key == GLFW_KEY_SPACE) {
 				
-			if (keyEvent.action == InputEvents::Action::PRESS || keyEvent.action == InputEvents::Action::REPEAT) {
+			/*if (keyEvent.action == InputEvents::Action::PRESS || keyEvent.action == InputEvents::Action::REPEAT) {
 				std::cout << "Holding space...\n";
 				spacePressed = true;
 			}
 			else if (keyEvent.action == InputEvents::Action::RELEASE) {
 				std::cout << "Space key released.\n";
 				spacePressed = false;
-			}
+			}*/
 		}
 		//}
 	}
@@ -212,13 +317,13 @@ namespace png {
 		// Check if the esc key is pressed and hold or released
 
 		if (keyEvent.key == GLFW_KEY_ESCAPE) {
-			escPressed = (keyEvent.action == InputEvents::Action::PRESS);
-			if (escPressed) {
-				std::cout << "esp key is pressed.\n";
-				isPaused = !isPaused;
-				// TODO uncomment this aft pausescreen can show
-				//togglePauseState(isPaused);
-			}
+			//escPressed = (keyEvent.action == InputEvents::Action::PRESS);
+			//if (escPressed) {
+			//	std::cout << "esp key is pressed.\n";
+			//	isPaused = !isPaused;
+			//	// TODO uncomment this aft pausescreen can show
+			//	//togglePauseState(isPaused);
+			//}
 			//std::cout << "esp key is pressed.\n";
 			
 		}
