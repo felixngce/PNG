@@ -8,40 +8,38 @@ namespace png
 {
     public class StageSelect : entityType
     {
+        entityType[] backBtn;
+        positionComponentType backBtnPos;
+
         void onCreate()
         {
-            PlayCustomBGAnimation();
+            getReferencedEntities(ref backBtn);
+            backBtnPos = backBtn[0].getComponent<positionComponentType>();
         }
 
         void onUpdate(double dt)
         {
+            //inputType.getCurMousePos(out vector2DType mousePos);
+            //getTextureSize(out vector2DType textureSize);
+            //if (Utility.isAonB(mousePos, backBtnPos.pos, textureSize.x, textureSize.y))
+            //{
+            //    ToggleBtnHighlight(true);
 
+            //    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+            //    {
+            //        audioType.playSFX("Restart");
+            //        UIController.Instance.Backto();
+            //    }
+            //}
+            //else
+            //{
+            //    ToggleBtnHighlight(false);
+            //}
         }
 
-        private async void PlayCustomBGAnimation()
+        private void ToggleBtnHighlight(bool highlight)
         {
-            for (int i = 1; i <= 6; i++)
-            {
-                SwitchBGTexture(i);
-                await Task.Delay(100); // 0.1 seconds
-            }
 
-            for (int i = 6; i >= 1; i--)
-            {
-                SwitchBGTexture(i);
-                await Task.Delay(100); // 0.1 seconds
-            }
-
-            // Recursive loop
-            PlayCustomBGAnimation();
-        }
-
-        private void SwitchBGTexture(int texIndex)
-        {
-            textureComponentType tileTex = getComponent<textureComponentType>();
-            textureType newTex = tileTex.texture;
-            newTex.textureName = $"Stage_Select_BG_{texIndex.ToString()}";
-            tileTex.texture = newTex;
         }
     }
 }

@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 0
             },
             "Color Component": {
@@ -24,7 +24,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Game_BG"
+                "texture Name": "Stage_Select_BG_1"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -37,8 +37,11 @@
                 "Height": 1080.0
             },
             "Script Component": {
-                "Script Name": "png.none",
+                "Script Name": "png.GlitterBG",
                 "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Background"
             }
         },
         {
@@ -1391,10 +1394,10 @@
                 "id": 36
             },
             "Color Component": {
-                "r": 0.8080750107765198,
-                "g": 0.6786431074142456,
-                "b": 0.6146389245986938,
-                "a": 1.0
+                "r": 0.8078431487083435,
+                "g": 0.6782528162002563,
+                "b": 0.6145943999290466,
+                "a": 0.0
             },
             "Position Component": {
                 "x": 0.0,
