@@ -276,7 +276,7 @@
             },
             "Position Component": {
                 "x": -240.0,
-                "y": 370.0,
+                "y": 400.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -297,7 +297,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 564.4800415039063,
-                "Height": 141.12001037597656
+                "Height": 99.36000061035156
             },
             "Script Component": {
                 "Script Name": "png.Inventory",
@@ -359,13 +359,13 @@
             },
             "Position Component": {
                 "x": -240.0,
-                "y": 370.0,
+                "y": 400.0,
                 "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -379,8 +379,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.tileUp",

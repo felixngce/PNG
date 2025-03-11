@@ -857,7 +857,7 @@
             },
             "Position Component": {
                 "x": -240.0,
-                "y": 370.0,
+                "y": 400.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -878,7 +878,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 564.4800415039063,
-                "Height": 141.12001037597656
+                "Height": 99.36000061035156
             },
             "Script Component": {
                 "Script Name": "png.Inventory",
@@ -907,13 +907,13 @@
             },
             "Position Component": {
                 "x": -340.0,
-                "y": 370.0,
+                "y": 400.0,
                 "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -927,8 +927,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.tileLeft",
@@ -951,13 +951,13 @@
             },
             "Position Component": {
                 "x": -240.0,
-                "y": 370.0,
+                "y": 400.0,
                 "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -971,8 +971,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.tileRight",
@@ -995,13 +995,13 @@
             },
             "Position Component": {
                 "x": -140.0,
-                "y": 370.0,
+                "y": 400.0,
                 "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -1015,8 +1015,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.TileGemini",
@@ -1143,7 +1143,7 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "White_Star_R(1,1)"
+                "Entity Name": "White_Star_L(1,2)"
             }
         },
         {
@@ -1378,8 +1378,8 @@
                 "a": 0.6431372761726379
             },
             "Position Component": {
-                "x": -255.2411346435547,
-                "y": -8.326539039611816,
+                "x": -255.0,
+                "y": -8.0,
                 "z": 10
             },
             "Transform Matrix": {
@@ -1699,13 +1699,13 @@
             },
             "Position Component": {
                 "x": -40.0,
-                "y": 370.0,
+                "y": 400.0,
                 "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -1719,8 +1719,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.TileGemini",
@@ -1743,13 +1743,13 @@
             },
             "Position Component": {
                 "x": -440.0,
-                "y": 370.0,
+                "y": 400.0,
                 "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -1763,8 +1763,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.tileDown",
