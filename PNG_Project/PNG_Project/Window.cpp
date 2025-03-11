@@ -100,6 +100,7 @@ namespace png {
 	glfwWindowHint(GLFW_DEPTH_BITS, 24);
 	glfwWindowHint(GLFW_RED_BITS, 8); glfwWindowHint(GLFW_GREEN_BITS, 8);
 	glfwWindowHint(GLFW_BLUE_BITS, 8); glfwWindowHint(GLFW_ALPHA_BITS, 8);
+	glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
 
 	GLHelper::ptr_window = glfwCreateWindow(GLHelper::width, GLHelper::height, GLHelper::title.c_str(), NULL, NULL);
 	if (!GLHelper::ptr_window) {
@@ -126,6 +127,7 @@ namespace png {
 #ifdef ENABLE_EDITOR
 #else
 	glfwSetFramebufferSizeCallback(ptr_window, framebuffer_size_callback);
+	toggleFullscreen(GLHelper::ptr_window);
 #endif
 	return true;
 }
