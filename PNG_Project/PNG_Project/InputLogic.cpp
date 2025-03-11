@@ -61,7 +61,7 @@ namespace png {
 				else { InputHandler::shiftIsPressed = false; }
 
 			}
-			});
+		});
 	}
 
 	void inputLogicSystemType::update() {
