@@ -34,8 +34,8 @@ The functions consist of:
 
 namespace png {
 	// static data members declared in GLHelper
-	GLint GLHelper::width;
-	GLint GLHelper::height;
+	GLint GLHelper::width = 1920;
+	GLint GLHelper::height = 1080;
 
 	GLint GLHelper::texwidth;
 	GLint GLHelper::texheight;
@@ -51,7 +51,19 @@ namespace png {
 	GLFWmonitor* GLHelper::ptr_monitor;
 	bool GLHelper::isFullScreen = true;
 	 GLFWwindow* GLHelper::windowStatus = nullptr;
+	 constexpr float aspectRatio = 16.f / 9.f;
 	 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
+		 int newWidth = 0; int newHeight = 0;
+		 if (width / (float)height > aspectRatio)
+		 {
+			 newWidth = (int)(height * aspectRatio);
+			 newHeight = height;
+		 }
+		 else
+		 {
+			 newWidth = width;
+			 newHeight = (int)(width / aspectRatio);
+		 }
 		 float w = (float)height * 1600.0f / 900.0f;
 		 float h = (float)width * 900.0f / 1600.0f;
 
@@ -63,12 +75,12 @@ namespace png {
 			GLHelper::NDCWidth = width/width;
 			GLHelper::NDCHeight = height/height;
 		 }
-		 GLHelper::width = width;
-		 GLHelper::height = height;
+		 GLHelper::width = newWidth;
+		 GLHelper::height = newHeight;
 
-		 GLHelper::texwidth = w;
-		 GLHelper::texheight = h;
-		 glViewport(0, 0,GLHelper::width, GLHelper::height); // Update viewport size
+		 GLHelper::texwidth = (width - newWidth) >> 1;
+		 GLHelper::texheight = (height - newHeight) >> 1;
+		 glViewport(0, 0, GLHelper::width, GLHelper::height); // Update viewport size
 
 	 }
 	void errorCallback(int error, const char* description) {

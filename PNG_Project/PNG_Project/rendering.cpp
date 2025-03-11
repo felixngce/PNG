@@ -773,8 +773,9 @@ namespace png {
 
 	void renderingSystemType::displayFrameBuffer(GLuint framebufferTexture) {
 		// Bind the default framebuffer
+		
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
-
+		glViewport(GLHelper::texwidth, (float)GLHelper::texheight, GLHelper::width, (float)GLHelper::height);
 		// Clear the framebuffer
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // Add GL_DEPTH_BUFFER_BIT if depth is used
 
@@ -798,7 +799,6 @@ namespace png {
 		else {
 			pngDebug::output("Uniform location for backgroundTexture not found");
 		}
-
 		// Render the fullscreen quad
 		glBindVertexArray(baseQuadVAO);
 		stbi_set_flip_vertically_on_load(true);
@@ -814,6 +814,8 @@ namespace png {
 		while ((err = glGetError()) != GL_NO_ERROR) {
 			pngDebug::output("OpenGL error when rendering framebuffer");
 		}
+		glViewport(0,0, GLHelper::width, (float)GLHelper::height);
+
 	}
 
 	void editorRenderingSystemType::encodeEntityIDToColor(entityType entityID, float& r, float& g, float& b) {
@@ -1080,12 +1082,12 @@ namespace png {
 		// Bind the framebuffer
 		//glViewport(0, 0, GLHelper::width, GLHelper::height);
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
-		
+
 		// Resize the texture attachment
 		glBindTexture(GL_TEXTURE_2D, frameBufferTexture);
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, static_cast<GLsizei>(GLHelper::width), static_cast<GLsizei>(GLHelper::height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+
 		glBindTexture(GL_TEXTURE_2D, 0);
-		
 		// Reattach the texture and renderbuffer to the framebuffer
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, frameBufferTexture, 0);
 
