@@ -54,21 +54,23 @@ namespace png {
 	 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
 		 float w = (float)height * 1600.0f / 900.0f;
 		 float h = (float)width * 900.0f / 1600.0f;
-
-		 if (w / (float)height > width / h) {
-			GLHelper::NDCHeight = height/height;
-			GLHelper::NDCWidth = width/width;
+		 if (height != 0 && width != 0) {
+			 if (w / (float)height > width / h) {
+				GLHelper::NDCHeight = height/height;
+				GLHelper::NDCWidth = width/width;
+			 }
+			 else {
+				GLHelper::NDCWidth = width/width;
+				GLHelper::NDCHeight = height/height;
+			 }
+			
+			 GLHelper::width = width;
+			 GLHelper::height = height;
+			 GLHelper::texwidth = w;
+			 GLHelper::texheight = h;
 		 }
-		 else {
-			GLHelper::NDCWidth = width/width;
-			GLHelper::NDCHeight = height/height;
-		 }
-		 GLHelper::width = width;
-		 GLHelper::height = height;
 
-		 GLHelper::texwidth = w;
-		 GLHelper::texheight = h;
-		 glViewport(0, 0,GLHelper::width, GLHelper::height); // Update viewport size
+		 glViewport(0, 0, GLHelper::width, GLHelper::height); // Update viewport size
 
 	 }
 	void errorCallback(int error, const char* description) {
