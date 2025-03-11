@@ -57,7 +57,7 @@
             },
             "Position Component": {
                 "x": -288.0,
-                "y": -24.0,
+                "y": -6.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -77,8 +77,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 352.0,
-                "Height": 483.0
+                "Width": 381.0,
+                "Height": 370.0
             },
             "Name Component": {
                 "Entity Name": "Left_Board"
@@ -97,7 +97,7 @@
             },
             "Position Component": {
                 "x": 288.0,
-                "y": -24.0,
+                "y": -6.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -117,8 +117,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 352.0,
-                "Height": 483.0
+                "Width": 381.0,
+                "Height": 370.0
             },
             "Name Component": {
                 "Entity Name": "Right_Board"
@@ -137,7 +137,7 @@
             },
             "Position Component": {
                 "x": -400.0,
-                "y": 152.0,
+                "y": 102.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -177,7 +177,7 @@
             },
             "Position Component": {
                 "x": -288.0,
-                "y": 152.0,
+                "y": 102.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -217,7 +217,7 @@
             },
             "Position Component": {
                 "x": -176.0,
-                "y": 152.0,
+                "y": 102.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -257,7 +257,7 @@
             },
             "Position Component": {
                 "x": -400.0,
-                "y": 44.0,
+                "y": -6.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -297,7 +297,7 @@
             },
             "Position Component": {
                 "x": -288.0,
-                "y": 44.0,
+                "y": -6.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -337,7 +337,7 @@
             },
             "Position Component": {
                 "x": -176.0,
-                "y": 44.0,
+                "y": -6.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -377,7 +377,7 @@
             },
             "Position Component": {
                 "x": -400.0,
-                "y": -64.0,
+                "y": -114.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -417,7 +417,7 @@
             },
             "Position Component": {
                 "x": -288.0,
-                "y": -64.0,
+                "y": -114.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -457,7 +457,7 @@
             },
             "Position Component": {
                 "x": -176.0,
-                "y": -64.0,
+                "y": -114.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -497,7 +497,7 @@
             },
             "Position Component": {
                 "x": 400.0,
-                "y": 152.0,
+                "y": 102.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -537,7 +537,7 @@
             },
             "Position Component": {
                 "x": 288.0,
-                "y": 152.0,
+                "y": 102.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -577,7 +577,7 @@
             },
             "Position Component": {
                 "x": 176.0,
-                "y": 152.0,
+                "y": 102.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -617,7 +617,7 @@
             },
             "Position Component": {
                 "x": 400.0,
-                "y": 44.0,
+                "y": -6.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -657,7 +657,7 @@
             },
             "Position Component": {
                 "x": 288.0,
-                "y": 44.0,
+                "y": -6.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -697,7 +697,7 @@
             },
             "Position Component": {
                 "x": 176.0,
-                "y": 44.0,
+                "y": -6.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -737,7 +737,7 @@
             },
             "Position Component": {
                 "x": 400.0,
-                "y": -64.0,
+                "y": -114.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -777,7 +777,7 @@
             },
             "Position Component": {
                 "x": 288.0,
-                "y": -64.0,
+                "y": -114.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -817,7 +817,7 @@
             },
             "Position Component": {
                 "x": 176.0,
-                "y": -64.0,
+                "y": -114.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1037,7 +1037,7 @@
             },
             "Position Component": {
                 "x": -288.0,
-                "y": -66.0,
+                "y": -116.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1077,7 +1077,7 @@
             },
             "Position Component": {
                 "x": -400.0,
-                "y": -64.0,
+                "y": -114.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1117,7 +1117,7 @@
             },
             "Position Component": {
                 "x": 288.0,
-                "y": 42.0,
+                "y": -8.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1331,7 +1331,7 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 0.0,
+                "y": 20.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -1376,8 +1376,8 @@
                 "a": 0.6431372761726379
             },
             "Position Component": {
-                "x": 107.98342895507813,
-                "y": 1.5101929903030396,
+                "x": -255.0,
+                "y": -8.0,
                 "z": 10
             },
             "Transform Matrix": {
@@ -1497,7 +1497,7 @@
             },
             "Position Component": {
                 "x": 288.0,
-                "y": 152.0,
+                "y": 102.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1537,7 +1537,7 @@
             },
             "Position Component": {
                 "x": 400.0,
-                "y": 44.0,
+                "y": -6.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1577,7 +1577,7 @@
             },
             "Position Component": {
                 "x": 288.0,
-                "y": -66.0,
+                "y": -116.0,
                 "z": 4
             },
             "Transform Matrix": {
