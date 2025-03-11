@@ -662,6 +662,7 @@ namespace png {
 
 			rapidjson::Value name;
 			name.SetString(rapidjson::StringRef(data.name.c_str(), data.name.size()));
+			std::cout << "State Name" << data.name << std::endl;
 			assetObject.AddMember("name", name, allocator);
 
 			rapidjson::Value animationClip;

@@ -2636,10 +2636,11 @@ namespace png
 		}
 	}
 	void HUDSystem::animationControllerFn(bool controllerSwitch){
+		static int selectedStateIndex = -1;
 		/*Animation Controller Editor starts here*/
 		if (componentFactory.hasComponent<animatorComponentType>(HUDSystem::selectedEntity)) {
 			std::string controllerName = componentFactory.getComponentData<animatorComponentType>(HUDSystem::selectedEntity).controller;
-			controllerAssetType selectedController = assetsManager.getAsset<controllerAssetType>(curAnimationController.empty() ? controllerName : curAnimationController);
+			controllerAssetType& selectedController = assetsManager.getAsset<controllerAssetType>(curAnimationController.empty() ? controllerName : curAnimationController);
 			
 			ImVec2 ctrllerWindowSize = { 1000.f, 1000.f };
 			ImGui::SetWindowSize(ctrllerWindowSize);
@@ -2653,7 +2654,7 @@ namespace png
 			// Sidebar
 			ImGui::BeginChild("Sidebar", ImVec2(sidebarWidth, 0), true); // Create a sidebar child window
 
-
+			ImGui::SeparatorText("Controller Settings");
 			// Example text fields in the sidebar
 			char controllerNameBuffer[256] = "";
 			strncpy_s(controllerNameBuffer, selectedController.controllerName.c_str(), sizeof(controllerNameBuffer));
@@ -2669,42 +2670,81 @@ namespace png
 
 			ImGui::Text("Settings");
 			ImGui::Separator();
-			//static std::string selectedState = selectedController.entryState;
 			static stateControllerType selectedState{};
+			static std::string editedStateName{};
 			if (controllerSwitch) {
 				selectedState.name = ' ';
-				//selectedState = ' ';
 			}
 			
 			// Example dropdowns in the sidebar
-			if (ImGui::BeginCombo("State Select", selectedState.name.c_str())) {
-				for (const auto& state : selectedController.states) {
-					bool isSelected = (state.name == selectedState.name);
-					if (ImGui::Selectable(state.name.c_str(), isSelected)) {
-						selectedState.name = state.name;
-						selectedState = state;
-						animationControllerFn(false);
+			if (ImGui::BeginCombo("State Select", selectedStateIndex >= 0 ? selectedController.states[selectedStateIndex].name.c_str() : "Select State")) {
+
+				for (size_t i = 0; i < selectedController.states.size(); i++) {
+					bool isSelected = (i == selectedStateIndex);
+					if (ImGui::Selectable(selectedController.states[i].name.c_str(), isSelected)) {
+						selectedStateIndex = static_cast<int>(i); // Store the index
 					}
 					if (isSelected) {
 						ImGui::SetItemDefaultFocus();
 					}
-				}
+				}		
+
 				ImGui::EndCombo();
 			}
-			ImGui::SeparatorText("State Settings");
-			char clipNameBuffer[256] = "";
-			strncpy_s(clipNameBuffer, selectedState.animationClip.c_str(), sizeof(clipNameBuffer));
-			if (ImGui::InputText("Clip Name", clipNameBuffer, IM_ARRAYSIZE(clipNameBuffer))) {
-				selectedState.animationClip = clipNameBuffer;
+
+			if (selectedStateIndex >= 0) {
+				stateControllerType& selectedState = selectedController.states[selectedStateIndex];
+				ImGui::SeparatorText("State Settings");
+				char stateNameBuffer[256] = "";
+				strncpy_s(stateNameBuffer, selectedState.name.c_str(), sizeof(stateNameBuffer));
+				if (ImGui::InputText("State Name", stateNameBuffer, IM_ARRAYSIZE(stateNameBuffer))) {
+					selectedState.name = stateNameBuffer;
+				}
+
+				char clipNameBuffer[256] = "";
+				strncpy_s(clipNameBuffer, selectedState.animationClip.c_str(), sizeof(clipNameBuffer));
+				if (ImGui::InputText("Clip Name", clipNameBuffer, IM_ARRAYSIZE(clipNameBuffer))) {
+					selectedState.animationClip = clipNameBuffer;
+				}
+
+				ImGui::Checkbox("Loop", &selectedState.loop);
+
+				ImGui::SeparatorText("Transitions");
+				for (auto& transition : selectedState.transitions) {
+					char toStateBuffer[256] = "";
+					strncpy_s(toStateBuffer, selectedState.name.c_str(), sizeof(toStateBuffer));
+					if (ImGui::InputText("To State", stateNameBuffer, IM_ARRAYSIZE(stateNameBuffer))) {
+						transition.toState = toStateBuffer;
+					}
+					ImGui::InputFloat("##Exit Time",&transition.exitTime, 0.1f, 0.1f, "%.1f");
+					ImGui::SameLine();
+					ImGui::Text("Exit Time");
+
+					ImGui::InputFloat("##Transition Time", &transition.transitionDuration, 0.1f, 0.1f, "%.1f");
+					ImGui::SameLine();
+					ImGui::Text("Transition Time");
+					ImGui::Spacing();
+
+					ImGui::Text("Conditions");
+					ImGui::Separator();
+					for (auto& condition : transition.conditions) {
+						char parameterConditionBuffer[256] = "";
+						strncpy_s(parameterConditionBuffer, condition.parameter.c_str(), sizeof(parameterConditionBuffer));
+						if (ImGui::InputText("Condition Name", parameterConditionBuffer, IM_ARRAYSIZE(parameterConditionBuffer))) {
+							condition.parameter = parameterConditionBuffer;
+						}
+						
+
+					}
+				}
+				ImGui::SeparatorText("Conditions");
+
+				if (ImGui::Button("Save")) {
+					if (selectedStateIndex >= 0 && !selectedState.name.empty()) {
+						assetsManager.editAsset<controllerAssetType>(selectedController, controllerName);
+					}
+				}
 			}
-
-			ImGui::Checkbox("Loop", &selectedState.loop);
-
-			ImGui::SeparatorText("Transition");
-
-			ImGui::SeparatorText("Conditions");
-
-			ImGui::Button("Save");
 
 			// You can add more dropdowns, checkboxes, or text fields as needed
 			ImGui::EndChild();  // End the sidebar
@@ -2713,18 +2753,18 @@ namespace png
 			ImGui::SameLine();  // Align the main content beside the sidebar
 			ImGui::BeginChild("Animation Controller Area", mainContentSize, true);
 
-			//ImVec2 ctrllerWindowSize = { 1000.f, 1000.f };
-			ImGui::SetWindowSize(ctrllerWindowSize);
-			ImGui::Begin("Animation Controller", nullptr);
+			ImVec2 ctrllerWindowTestSize = { 800.f, 500.f };
+			ImGui::SetWindowSize(ctrllerWindowTestSize);
+		mGui::Begin("Animation Controller", nullptr);
 			DrawGraphBackground();
 			ImVec2 windowPos = ImGui::GetWindowPos();
 			ImVec2 mousePos = ImGui::GetMousePos();
-
+			ImVec2 basePos = { ImGui::GetWindowSize()};
 			// Loop through the states to display them
 			for (size_t i = 0; i < selectedController.states.size(); i++) {
 				auto& state = selectedController.states[i];
-				ImVec2 statePos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };
-
+				//ImVec2 statePos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };
+				ImVec2 statePos = { basePos.x + state.position.x,basePos.y + state.position.y };
 				// Draw the rectangle for the state
 				ImVec2 statePos2{ statePos.x + 120, statePos.y + 40 };
 				if (selectedController.states[i].name == selectedController.entryState)
