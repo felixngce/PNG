@@ -68,7 +68,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board"
+                "texture Name": "Board_Small"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -108,7 +108,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board"
+                "texture Name": "Board_Small"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
