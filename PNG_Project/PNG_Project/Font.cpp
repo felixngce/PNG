@@ -83,6 +83,14 @@ namespace png {
 
         // Set the font size
         FT_Set_Pixel_Sizes(face, 0, fontSize);
+
+		if (FT_HAS_KERNING(face)) {
+			std::cout << "Font has kerning" << std::endl;
+		}
+		else {
+			std::cout << "Font does not have kerning" << std::endl;
+		}
+
         FontRenderer::ascent = face->ascender >> 6;
         FontRenderer::descent = abs(face->descender >> 6);
         FontRenderer::lineHeight = (face->height >> 6);

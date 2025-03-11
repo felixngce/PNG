@@ -88,12 +88,19 @@ namespace png {
 					std::string textStr = textData.text;
 					const auto& characters = FontRenderer::CharMapList[0];
 					float totalWidth = 0.f;
-
+					char prevChar = ' ';
 					for (char c : textStr) {
+						FT_Vector kerning = { 0, 0 };
 						if (characters.find(c) != characters.end()) {
+							if (prevChar != ' ' && (FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
+								FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0],prevChar);
+								FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
+								FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
+							}
+							float kerningOffset = static_cast<float>(kerning.x >> 6);
 							const Character& ch = characters.at(c);
 
-							float advanceInPixels = static_cast<float>(ch.Size.x);
+							float advanceInPixels = static_cast<float>(ch.Advance >> 6) + kerningOffset;
 
 							totalWidth += advanceInPixels;
 						}
@@ -103,6 +110,7 @@ namespace png {
 
 							totalWidth += 0.5f;
 						}
+						prevChar = c;
 					}
 					scaleX = totalWidth * xformData.scale.x;
 					scaleY = static_cast<float>(FontRenderer::GetLineHeight()) * xformData.scale.y;

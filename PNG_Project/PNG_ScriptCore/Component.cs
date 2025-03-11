@@ -151,4 +151,26 @@ namespace png
             }
         }
     }
+
+
+    public struct textType
+    {
+        public string textName;
+    }
+
+    public class textComponentType : baseComponentType
+    {
+        public textType text
+        {
+            get
+            {
+                internalCall.textComponentGetData(entity.entityID, out textType text);
+                return text;
+            }
+            set
+            {
+                internalCall.textComponentSetData(entity.entityID, ref value);
+            }
+        }
+    }
 }
