@@ -11,7 +11,7 @@ namespace png
     {
         private positionComponentType winOverlayPos;
         private ulong tileDragID = 0;
-        private bool isWin, isSliding = false;
+        private bool isChecking, isWin, isSliding = false; // isChecking disables the restart button if true
 
         public static gameController Instance;
 
@@ -66,12 +66,23 @@ namespace png
            
         }
 
-        public void handleWin()
+        public async void handleWin()
         {
             //Console.WriteLine("WIN");
             audioType.playSFX("LevelSolved");
+            await Task.Delay(500);
             isWin = true;
-            isSliding = true; // Trigger sliding on win
+            //isSliding = true; // Trigger sliding on win /// HIDE SOLVED OVERLAY FOR NOW
+        }
+
+        public void setIsChecking()
+        {
+            isChecking = true;
+        }
+
+        public bool getIsChecking()
+        {
+            return isChecking;
         }
 
         public bool getIsWin()

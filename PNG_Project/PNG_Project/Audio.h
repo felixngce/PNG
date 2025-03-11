@@ -48,7 +48,8 @@ namespace png {
 		~implementation();
 
 		void update();
-		void stopBGM();
+		void pauseBGM();
+		void unpauseBGM();
 
 		FMOD::Studio::System* mpStudioSystem;
 		//FMOD::System* mpSystem;
@@ -57,12 +58,15 @@ namespace png {
 
 		using SoundMap = std::map<std::string, FMOD::Sound*>;
 		using ChannelMap = std::map<int, FMOD::Channel*>;
+		using ChannelGrp = std::map<std::string, FMOD::ChannelGroup*>;
 		using EventMap = std::map<std::string, FMOD::Studio::EventInstance*>;
 		using BankMap = std::map<std::string, FMOD::Studio::Bank*>;
 
 		BankMap mBanks;
 		EventMap mEvents;
 		ChannelMap mChannels;
+		ChannelGrp mChannelGrp;
+		FMOD::ChannelGroup* mMasterGrp;
 	};
 
 	class audioSystemType : public baseSystemType{
@@ -74,6 +78,9 @@ namespace png {
 		void terminate()override;
 
 		void playAudio(const std::string& audioName);
+		void pauseBGM(std::string audioName);
+		void unpauseBGM(std::string audioName);
+		void pauseBGM();
 		void stopBGM();
 		static int errorCheck(FMOD_RESULT result); // function for checking the error
 
@@ -104,10 +111,11 @@ namespace png {
 		static float dBToVolume(float db, float indVol);
 		static float volumeTodB(float volume);
 		static void adjustBGM(float vol);
+		static void adjustMaster(float vol);
 		static void adjustSFX(float vol);
 
 		static float getBGM();
-		static float getSFXMaster();
+		static float getMaster();
 		static float getSFX();
 		static int getCurrBGMChannelId() { return currBGMChannelId; }
 
@@ -116,9 +124,11 @@ namespace png {
 		static bool audioSound;
 	private:
 		//FMOD::System* pSystem;
-
 		inline static float bgmVolume; //BGM Master Volume
 		inline static float sfxVolume; //SFX Master Volume
+		inline static float masterVolume; // Master Volume
+
+		inline static bool audioStopped;
 
 		inline static int currBGMChannelId;
 

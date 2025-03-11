@@ -1,0 +1,122 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.IO;
+using System.Security.Cryptography.X509Certificates;
+
+namespace png
+{
+    enum levelstatus
+    {
+        kIncomplete,
+        kCompleted,
+        kUnavailable,
+    }
+    class gameLevelType
+    {
+        public string stage;
+        public int level;
+    }
+    internal class ProgressionController
+    {
+        //set the current level into this progression controller
+        //stage is "Libra", "Gemini" etc..
+        //Level is starting from 1
+        public void setCurrentLevel(string stage, int level)
+        {
+            gameLevel.stage = stage;
+            gameLevel.level = level - 1;
+        }
+        //Call when completed level
+        //Update the internal array
+        //Update the txt file
+        public void updateProgression() {
+            string stage = gameLevel.stage;
+            int level = gameLevel.level;
+            //Update the array
+            if (!allStages.ContainsKey(stage) || level >= allStages[stage].Count()){
+                return;
+            }
+            else
+            {
+                allStages[stage][level] = levelstatus.kCompleted;
+            }
+            //write to the text
+            string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
+            File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));
+        }
+        
+        //Call in level Select
+        //get the levels completed at the array
+        //Level is starting from 1
+        public levelstatus getLevelStatus(string stage, int level)
+        {
+            level--;   
+            if (!allStages.ContainsKey(stage) || level >= allStages[stage].Count())
+            {
+                return levelstatus.kUnavailable;
+            }
+
+            return allStages[stage][level];
+        }
+
+        public static ProgressionController Instance
+        {
+            get
+            {
+                if (instance == null)
+                {
+                    instance = new ProgressionController();
+                }
+                return instance;
+            }
+        }
+
+        private ProgressionController()
+        {
+            addNewStage("Libra", 8);
+            addNewStage("Gemini", 3);
+            Console.WriteLine("Contructed");
+        }
+
+        private void addNewStage(string stageName, int numberOfLevel)
+        {
+            allStages[stageName] = new levelstatus[numberOfLevel];
+            //init the array by reading the text file
+            string stagesFilePath = "../Extern/Scripts/Progression/" + stageName + ".txt";
+            //If exist, read the file data into the array
+            if (File.Exists(stagesFilePath))
+            {
+                Console.WriteLine("${stageName} exists");
+                string[] lines = File.ReadAllLines(stagesFilePath);
+                for (int i = 0; i < numberOfLevel; ++i)
+                {
+                    if (Enum.TryParse(lines[i], out levelstatus status))
+                    {
+                        allStages[stageName][i] = status;
+                    }
+                    else
+                    {
+                        allStages[stageName][i] = levelstatus.kUnavailable;
+                    }
+                }
+            }
+            //If not create the file the initiize zero
+            else
+            {
+                Console.WriteLine("${stageName} created");
+                for (int i = 0; i < numberOfLevel; ++i)
+                {
+                    allStages[stageName][i] = levelstatus.kIncomplete;
+                }
+                File.WriteAllLines(stagesFilePath, allStages[stageName].Select(status => status.ToString()));
+            }
+        }
+
+        private static ProgressionController instance;
+        private Dictionary<string, levelstatus[]> allStages = new Dictionary<string, levelstatus[]>();
+        private gameLevelType gameLevel = new gameLevelType();
+    }
+}

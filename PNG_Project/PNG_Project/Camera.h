@@ -228,7 +228,8 @@ namespace png {
 		/**************************************************************************/
 		/*!
 			\brief
-			The height of the camera's viewport in world units.
+			The height of the 
+			's viewport in world units.
 		 */
 		 /**************************************************************************/
 		float height;

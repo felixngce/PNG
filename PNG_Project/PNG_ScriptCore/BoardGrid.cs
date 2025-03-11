@@ -35,9 +35,40 @@ namespace png
         public void handleTileMove(entityType tileEntity)
         {
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
-            tilePos.pos = gridPos;
+            StartSmoothMovement(tileEntity, tilePos.pos, gridPos, 0.1); // Adjust move speed if needed
+
             //Console.WriteLine(coord.x + "/" + coord.y);
+        }
+
+        private async void StartSmoothMovement(entityType tileEntity, vector2DType startPos, vector2DType targetPos, double duration)
+        {
+            positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
+            double elapsedTime = 0;
+            int frameRate = 60;  // Approximate number of updates per second
+            double frameTime = 1.0 / frameRate;  // Time per frame
+
+            BoardController.Instance.setIsTileMoving(true);
+            while (elapsedTime < duration)
+            {
+                double t = elapsedTime / duration;  // Normalized time (0 to 1)
+                tilePos.pos = Lerp(startPos, targetPos, t);
+
+                await Task.Delay((int)(frameTime * 1000));  // Wait for the next frame
+                elapsedTime += frameTime;
+            }
+
+            tilePos.pos = targetPos;  // Ensure the final position is exact
             activeTileEntity = tileEntity;
+            BoardController.Instance.setIsTileMoving(false);
+            BoardController.Instance.checkBoardSymmetry();
+        }
+
+        private vector2DType Lerp(vector2DType start, vector2DType end, double t)
+        {
+            return new vector2DType(
+                (float)(start.x + (end.x - start.x) * t),
+                (float)(start.y + (end.y - start.y) * t)
+            );
         }
 
         public void toggleHighlight(bool isHighlight)

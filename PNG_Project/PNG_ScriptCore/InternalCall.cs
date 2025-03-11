@@ -9,6 +9,7 @@ namespace png
 {
     internal static class internalCall
     {
+        #region Component
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void positionComponentGetData(ulong entityID, out vector2DType position);
 
@@ -38,11 +39,8 @@ namespace png
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void textureComponentSetData(ulong entityID, ref textureType texture);
-
-
-
-
-
+        #endregion
+        #region Entity
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool entityHasComponent(ulong entityID, Type componentType);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
@@ -53,12 +51,12 @@ namespace png
         internal extern static ulong loadPrefab(string prefabName);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static ulong removeEntity(ulong entityID);
-
+        #endregion
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void getTextureSize(ulong entityID, out vector2DType texSize);
-
-
+        
+        #region Input
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void getSceneMousePosition(out vector2DType position);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
@@ -71,24 +69,26 @@ namespace png
         internal extern static bool isKeyReleased(int button);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isKeyPressed(int button);
-
-
+        #endregion
+        #region Scene
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static string getCurrentScene();
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void loadScene(string scene);
-
+        #endregion
+        #region Game
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void quitGame();
-
+        #endregion
+        #region Audio
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void playBGM(string audioName); 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void stopBGM();
+        internal extern static void stopBGM(string audioName);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void unpauseBGM(string audioName);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void playSFX(string audioName);
-        [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void stopSFX(string audioName);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void setBGMVol(string audioName, double volume);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
@@ -97,6 +97,18 @@ namespace png
         internal extern static void setSFXVol(double volume);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static double getSFXVol();
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void setMasterVol(double volume);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static double getMasterVol();
+        #endregion
+        #region Camera
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void getCamPosition(out float x, out float y);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void setCamPosition(float x, float y);
+        #endregion 
+
 
     }
 }
