@@ -422,7 +422,7 @@ namespace png {
 				stateControllerType newState;
 				serialization::deserializeAssetData(newState, states[i]);
 				controller.states.push_back(newState);
-
+				std::cout << "State pos: " << newState.position.x << " " << newState.position.y << std::endl;
 				//Deserializing transitions within state
 				if (!states[i]["transitions"].IsArray()) {
 					throw std::runtime_error("Failed to load transitions from file: " + fileName);
@@ -554,6 +554,21 @@ namespace png {
 		
 	}
 
+	template<>
+	void assetsManagerType::editAsset<controllerAssetType>(controllerAssetType& controller, std::string fileName) {
+		std::string filePath = "../Extern/Assets/Animation/Controllers/" + fileName + ".json";
+		rapidjson::Document document;
+		document.SetObject();
+		rapidjson::Value assetJSONObj(rapidjson::kObjectType);
+		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+		serialization::serializeAssetData(controller, assetJSONObj, allocator);
+		document.CopyFrom(assetJSONObj, allocator);
+		fileManagerType::getInstance().writeJSON(filePath, document);
+
+
+
+		getAllEditableAssets<controllerAssetType>()[fileName] = controller;
+	}
 
 	template<>
 	void assetsManagerType::editAsset <animationClipAssetType>(animationClipAssetType& animationClip , std::string fileName){

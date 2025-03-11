@@ -1,0 +1,64 @@
+{
+    "controller name": "toMessUp",
+    "parameters": [
+      {
+        "name": "isMoving",
+        "type": "bool",
+        "defaultValue": false
+      },
+      {
+        "name": "speed",
+        "type": "float",
+        "defaultValue": 0.0
+      }
+    ],
+    "states": [
+      {
+        "name": "Run",
+        "animationClip": "Idle",
+        "loop": true,
+        "position": {
+          "x": 30.0,
+          "y": 30.0
+        },
+        "transitions": [
+          {
+            "toState": "Move",
+            "conditions": [
+              {
+                "parameter": "isMoving",
+                "comparison": "equals",
+                "value": true
+              }
+            ],
+            "exitTime": 0.0,
+            "transitionDuration": 0.2
+          }
+        ]
+      },
+      {
+        "name": "Hide",
+        "animationClip": "tileMoving",
+        "loop": true,
+        "position": {
+          "x": -10.0,
+          "y": -10.0
+        },
+        "transitions": [
+          {
+            "toState": "Idle",
+            "conditions": [
+              {
+                "parameter": "speed",
+                "comparison": "lessThan",
+                "value": 0.1
+              }
+            ],
+            "exitTime": 0.0,
+            "transitionDuration": 0.2
+          }
+        ]
+      }
+    ],
+    "entryState": "Run"
+  }

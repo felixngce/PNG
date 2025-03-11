@@ -97,7 +97,7 @@ namespace png
 		void gridFn();
 		void scriptFn();
 		void animationFn();
-		void animationControllerFn();
+		void animationControllerFn(bool);
 		void spritesheetFn();
 		void colorFn();
 		void textFn();

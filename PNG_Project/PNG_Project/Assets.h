@@ -251,6 +251,9 @@ namespace png {
 		void editAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
 
 		template<>
+		void editAsset<controllerAssetType>(controllerAssetType& controller, std::string fileName);
+
+		template<>
 		void editAsset<animationClipAssetType>(animationClipAssetType& animationClip, std::string fileName);
 
 

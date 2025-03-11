@@ -144,6 +144,8 @@ namespace png
 	static bool popupOpened = false; // Track whether the popup was already opened
 	static bool popupOpenedTextureInUse = false; // Track whether the popup was already opened
 	static std::vector<entityType> entitiesToUpdate;
+	static std::unordered_map<std::string, controllerAssetType> controllerClassMap;
+
 	// Global variable to track popup state
 	bool showUnhandledAssetPopup = false;
 	std::string unhandledAssetName;
@@ -416,6 +418,8 @@ namespace png
 		ssRowsVar = 0;
 		ssColumnsVar = 0;
 		animationSpeedVar = {};
+
+		controllerClassMap = assetsManager.getAllAssets<controllerAssetType>();
 		///To be replaced
 		components =  {			
 			{png::componentIDType::kColor, "Color"},
@@ -1311,7 +1315,7 @@ namespace png
 
 
 		//Animation Controller
-		animationControllerFn();
+		animationControllerFn(false);
 
 		//std::string objectName = "GameObject";
 		// Load all texture assets for material
@@ -2631,22 +2635,96 @@ namespace png
 			}
 		}
 	}
-	void HUDSystem::animationControllerFn(){
+	void HUDSystem::animationControllerFn(bool controllerSwitch){
 		/*Animation Controller Editor starts here*/
 		if (componentFactory.hasComponent<animatorComponentType>(HUDSystem::selectedEntity)) {
 			std::string controllerName = componentFactory.getComponentData<animatorComponentType>(HUDSystem::selectedEntity).controller;
-			controllerAssetType selectedController = assetsManager.getAsset<controllerAssetType>(controllerName);
+			controllerAssetType selectedController = assetsManager.getAsset<controllerAssetType>(curAnimationController.empty() ? controllerName : curAnimationController);
+			
 			ImVec2 ctrllerWindowSize = { 1000.f, 1000.f };
+			ImGui::SetWindowSize(ctrllerWindowSize);
+			// Create a window with two sections: a sidebar and the animation controller content
+			ImGui::Begin("State Editor", nullptr, ImGuiWindowFlags_NoCollapse);
+
+			// Split the window into two parts: sidebar and main content
+			float sidebarWidth = 250.0f; // Width of the sidebar
+			ImVec2 mainContentSize = ImVec2(ImGui::GetContentRegionAvail().x - sidebarWidth, ImGui::GetContentRegionAvail().y);
+
+			// Sidebar
+			ImGui::BeginChild("Sidebar", ImVec2(sidebarWidth, 0), true); // Create a sidebar child window
+
+
+			// Example text fields in the sidebar
+			char controllerNameBuffer[256] = "";
+			strncpy_s(controllerNameBuffer, selectedController.controllerName.c_str(), sizeof(controllerNameBuffer));
+			if (ImGui::InputText("Name", controllerNameBuffer, IM_ARRAYSIZE(controllerNameBuffer))) {
+				selectedController.controllerName = controllerNameBuffer;
+			}
+
+			char entryStateNameBuffer[256] = "";
+			strncpy_s(entryStateNameBuffer, selectedController.entryState.c_str(), sizeof(entryStateNameBuffer));
+			if (ImGui::InputText("Entry State", entryStateNameBuffer, IM_ARRAYSIZE(entryStateNameBuffer))) {
+				selectedController.entryState = entryStateNameBuffer;
+			}
+
+			ImGui::Text("Settings");
+			ImGui::Separator();
+			//static std::string selectedState = selectedController.entryState;
+			static stateControllerType selectedState{};
+			if (controllerSwitch) {
+				selectedState.name = ' ';
+				//selectedState = ' ';
+			}
+			
+			// Example dropdowns in the sidebar
+			if (ImGui::BeginCombo("State Select", selectedState.name.c_str())) {
+				for (const auto& state : selectedController.states) {
+					bool isSelected = (state.name == selectedState.name);
+					if (ImGui::Selectable(state.name.c_str(), isSelected)) {
+						selectedState.name = state.name;
+						selectedState = state;
+						animationControllerFn(false);
+					}
+					if (isSelected) {
+						ImGui::SetItemDefaultFocus();
+					}
+				}
+				ImGui::EndCombo();
+			}
+			ImGui::SeparatorText("State Settings");
+			char clipNameBuffer[256] = "";
+			strncpy_s(clipNameBuffer, selectedState.animationClip.c_str(), sizeof(clipNameBuffer));
+			if (ImGui::InputText("Clip Name", clipNameBuffer, IM_ARRAYSIZE(clipNameBuffer))) {
+				selectedState.animationClip = clipNameBuffer;
+			}
+
+			ImGui::Checkbox("Loop", &selectedState.loop);
+
+			ImGui::SeparatorText("Transition");
+
+			ImGui::SeparatorText("Conditions");
+
+			ImGui::Button("Save");
+
+			// You can add more dropdowns, checkboxes, or text fields as needed
+			ImGui::EndChild();  // End the sidebar
+
+			// Main content area (Animation Controller area)
+			ImGui::SameLine();  // Align the main content beside the sidebar
+			ImGui::BeginChild("Animation Controller Area", mainContentSize, true);
+
+			//ImVec2 ctrllerWindowSize = { 1000.f, 1000.f };
 			ImGui::SetWindowSize(ctrllerWindowSize);
 			ImGui::Begin("Animation Controller", nullptr);
 			DrawGraphBackground();
 			ImVec2 windowPos = ImGui::GetWindowPos();
 			ImVec2 mousePos = ImGui::GetMousePos();
-			std::cout << selectedController.states.size() << std::endl;
-			for (size_t i = 0; i < selectedController.states.size(); i++) {
 
+			// Loop through the states to display them
+			for (size_t i = 0; i < selectedController.states.size(); i++) {
 				auto& state = selectedController.states[i];
 				ImVec2 statePos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };
+
 				// Draw the rectangle for the state
 				ImVec2 statePos2{ statePos.x + 120, statePos.y + 40 };
 				if (selectedController.states[i].name == selectedController.entryState)
@@ -2657,18 +2735,16 @@ namespace png
 				// Draw the name of the state inside the rectangle
 				ImGui::GetWindowDrawList()->AddText({ statePos.x + 30, statePos.y + 10 }, IM_COL32(0, 0, 0, 255), state.name.c_str());
 
-				statePos = { 0,0 };
-
 				if (ImGui::IsMouseClicked(0) && ImGui::IsMouseHoveringRect(statePos, statePos2)) {
 					// This state was clicked, open the animation clip editor window for this state
 					clipEditorOpen = true;
-
 				}
 			}
+
 			// Draw arrows between the states
 			for (size_t i = 0; i < selectedController.states.size() - 1; i++) {
-				ImVec2 startPos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };               // Starting state position
-				ImVec2 endPos = { 50 + static_cast<float>(i + 1) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i + 1) * 100 + 50 };             // Ending state position
+				ImVec2 startPos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };
+				ImVec2 endPos = { 50 + static_cast<float>(i + 1) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i + 1) * 100 + 50 };
 
 				// Calculate the midpoint between the two states
 				ImVec2 midStart = ImVec2(startPos.x + 60, startPos.y + 20);  // Center of the starting state
@@ -2697,8 +2773,14 @@ namespace png
 				// Draw the arrowhead (filled triangle)
 				ImGui::GetWindowDrawList()->AddTriangleFilled(midEnd, arrowLeft, arrowRight, IM_COL32(255, 255, 255, 255));
 			}
-			ImGui::End();
 
+			ImGui::End(); // End the animation controller area
+
+			ImGui::EndChild(); // End the main content area
+
+			ImGui::End(); // End the main window
+
+			
 		}
 
 		if (clipEditorOpen) {
@@ -2709,7 +2791,6 @@ namespace png
 	void HUDSystem::animationFn() {
 		ImGui::SeparatorText("Animator");
 		//@felix i moved this line here from the top of the prev function, hope it dont break anything
-		const std::unordered_map<std::string, controllerAssetType> controllerClassMap = assetsManager.getAllAssets<controllerAssetType>();
 		//Selction for animation controller
 		if (ImGui::BeginCombo("Controller", curAnimationController.empty() ? "Select Controller" : curAnimationController.c_str())) {
 			std::for_each(std::begin(controllerClassMap), std::end(controllerClassMap), [this](const std::pair<const std::string, controllerAssetType>& controllerClass) {
@@ -2744,6 +2825,7 @@ namespace png
 						animatorComponent.controller = controllerClass.first;
 						componentFactory.setComponent<animatorComponentType>(HUDSystem::selectedEntity, animatorComponent);
 					}
+					animationControllerFn(true);
 				}
 				if (isSelected) {
 					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
