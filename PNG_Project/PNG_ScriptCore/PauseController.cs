@@ -4,11 +4,14 @@ using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
+using static System.TimeZoneInfo;
 
 namespace png
 {
     internal class PauseMenuController : entityType
     {
+        entityType[] refEntity = null;
+
         private bool isPaused = false;
         private bool onUIResume = false;
         private bool onUIOptions = false;
@@ -21,12 +24,20 @@ namespace png
         void onCreate()
         {
             // Get the UI button positions
-            entityType[] refEntity = null;
             getReferencedEntities(ref refEntity);
 
             resumeBtn = refEntity[0].getComponent<positionComponentType>();
             optionsBtn = refEntity[1].getComponent<positionComponentType>();
             quitBtn = refEntity[2].getComponent<positionComponentType>();
+
+            for (int i = 0; i < refEntity.Count(); i++)
+            {
+                colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+                color.a = 0;
+                colorClass.color = color;
+            }
+
         }
 
         /*public void addPauseMenuBackground(bool isPaused)
@@ -46,90 +57,102 @@ namespace png
             // Toggle Pause Menu when ESC is pressed
             //mouseEvent->isKeyPressed(GLFW_KEY_0)
 
-            /*
-             * 
-             // return this line of logic code
-            if (inputType.isKeyPressed(keyboard.kKEY_ESCAPE))
+
+
+            // return this line of logic code
+            //if (inputType.isKeyPressed(keycodeType.kESCAPE))
+            //{
+            //    isPaused = !isPaused;
+            //    togglePauseState(isPaused);
+            //}
+
+            //if (!isPaused) return;
+            if (inputType.isKeyPressed(keycodeType.kESCAPE))
             {
-                isPaused = !isPaused;
-                togglePauseState(isPaused);
-            }
+                Console.WriteLine("escape is pressed");
 
-            if (!isPaused) return;
-
-            */
-
-            
-
-            inputType.getCurMousePos(out vector2DType mousePos);
-            getTextureSize(out vector2DType textureSize);
-
-            // Resume Game Button
-            if (Utility.isAonB(mousePos, resumeBtn.pos, textureSize.x, textureSize.y))
-            {
-                if (!onUIResume)
+                for (int i = 0; i < refEntity.Count(); i++)
                 {
-                    audioType.playSFX("UIHover");
-                    onUIResume = true;
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
                 }
-                toggleHighlightButton(resumeBtn, true);
 
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    audioType.playSFX("ResumeGame");
-                    isPaused = false;
-                    togglePauseState(false);
-                }
-            }
-            else
-            {
-                toggleHighlightButton(resumeBtn, false);
-                onUIResume = false;
             }
 
-            // Options Button
-            if (Utility.isAonB(mousePos, optionsBtn.pos, textureSize.x, textureSize.y))
-            {
-                if (!onUIOptions)
-                {
-                    audioType.playSFX("UIHover");
-                    onUIOptions = true;
-                }
-                toggleHighlightButton(optionsBtn, true);
 
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    audioType.playSFX("OpenOptions");
-                    openOptionsMenu();
-                }
-            }
-            else
-            {
-                toggleHighlightButton(optionsBtn, false);
-                onUIOptions = false;
-            }
 
-            // Quit to Level Select Button
-            if (Utility.isAonB(mousePos, quitBtn.pos, textureSize.x, textureSize.y))
-            {
-                if (!onUIQuit)
-                {
-                    audioType.playSFX("UIHover");
-                    onUIQuit = true;
-                }
-                toggleHighlightButton(quitBtn, true);
 
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    audioType.playSFX("QuitToMenu");
-                    //sceneType.loadScene("LevelSelect");
-                }
-            }
-            else
-            {
-                toggleHighlightButton(quitBtn, false);
-                onUIQuit = false;
-            }
+            //inputType.getCurMousePos(out vector2DType mousePos);
+            //getTextureSize(out vector2DType textureSize);
+
+            //// Resume Game Button
+            //if (Utility.isAonB(mousePos, resumeBtn.pos, textureSize.x, textureSize.y))
+            //{
+            //    if (!onUIResume)
+            //    {
+            //        audioType.playSFX("UIHover");
+            //        onUIResume = true;
+            //    }
+            //    toggleHighlightButton(resumeBtn, true);
+
+            //    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+            //    {
+            //        audioType.playSFX("ResumeGame");
+            //        isPaused = false;
+            //        togglePauseState(false);
+            //    }
+            //}
+            //else
+            //{
+            //    toggleHighlightButton(resumeBtn, false);
+            //    onUIResume = false;
+            //}
+
+            //// Options Button
+            //if (Utility.isAonB(mousePos, optionsBtn.pos, textureSize.x, textureSize.y))
+            //{
+            //    if (!onUIOptions)
+            //    {
+            //        audioType.playSFX("UIHover");
+            //        onUIOptions = true;
+            //    }
+            //    toggleHighlightButton(optionsBtn, true);
+
+            //    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+            //    {
+            //        audioType.playSFX("OpenOptions");
+            //        openOptionsMenu();
+            //    }
+            //}
+            //else
+            //{
+            //    toggleHighlightButton(optionsBtn, false);
+            //    onUIOptions = false;
+            //}
+
+            //// Quit to Level Select Button
+            //if (Utility.isAonB(mousePos, quitBtn.pos, textureSize.x, textureSize.y))
+            //{
+            //    if (!onUIQuit)
+            //    {
+            //        audioType.playSFX("UIHover");
+            //        onUIQuit = true;
+            //    }
+            //    toggleHighlightButton(quitBtn, true);
+
+            //    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+            //    {
+            //        audioType.playSFX("QuitToMenu");
+            //        //sceneType.loadScene("LevelSelect");
+            //    }
+            //}
+            //else
+            //{
+            //    toggleHighlightButton(quitBtn, false);
+            //    onUIQuit = false;
+            //}
         }
 
         void togglePauseState(bool paused)

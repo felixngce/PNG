@@ -542,8 +542,8 @@
                 "a": 0.6449999809265137
             },
             "Position Component": {
-                "x": 535.4260864257813,
-                "y": 0.0407867431640625,
+                "x": -32.573974609375,
+                "y": 62.0408935546875,
                 "z": 10
             },
             "Transform Matrix": {
@@ -688,6 +688,257 @@
             },
             "Name Component": {
                 "Entity Name": "Button_Glow"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 17
+            },
+            "Color Component": {
+                "r": 0.7956513166427612,
+                "g": 0.13324105739593506,
+                "b": 0.8941176533699036,
+                "a": 0.843137264251709
+            },
+            "Position Component": {
+                "x": 12.0,
+                "y": -5.999999046325684,
+                "z": 11
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.8700000047683716,
+                    "y": 0.9200000166893005
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Pause_Bg"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1670.4000244140625,
+                "Height": 993.6000366210938
+            },
+            "Name Component": {
+                "Entity Name": "PauseMenu Background"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000011111101110",
+                "id": 18
+            },
+            "Color Component": {
+                "r": 0.27325719594955444,
+                "g": 0.7214901447296143,
+                "b": 0.4287978410720825,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 12
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.949999988079071,
+                    "y": 0.949999988079071
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "PauseMenu_Text"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1824.0,
+                "Height": 1026.0
+            },
+            "Script Component": {
+                "Script Name": "png.PauseMenuController",
+                "Referenced Entities": [
+                    17,
+                    19,
+                    20,
+                    21,
+                    22,
+                    18
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "PauseMenu_Text"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 19
+            },
+            "Color Component": {
+                "r": 0.06090235337615013,
+                "g": 0.22331586480140686,
+                "b": 0.6012414693832397,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 121.0,
+                "z": 13
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.949999988079071,
+                    "y": 0.949999988079071
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Text_Options"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 110.19999694824219,
+                "Height": 30.399999618530273
+            },
+            "Name Component": {
+                "Entity Name": "Option Text"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 20
+            },
+            "Color Component": {
+                "r": 0.22108887135982513,
+                "g": 0.3940279185771942,
+                "b": 0.7199004292488098,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 238.0,
+                "z": 14
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.949999988079071,
+                    "y": 0.949999988079071
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Text_Quit ToLevelSelect"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 287.8500061035156,
+                "Height": 36.099998474121094
+            },
+            "Name Component": {
+                "Entity Name": "Quit To Level Select Text"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 21
+            },
+            "Color Component": {
+                "r": 0.14947570860385895,
+                "g": 0.7818939685821533,
+                "b": 0.029363581910729408,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 1.9938774108886719,
+                "y": -5.981631278991699,
+                "z": 15
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.949999988079071,
+                    "y": 0.949999988079071
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Text_ResumeGame"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 224.1999969482422,
+                "Height": 41.79999923706055
+            },
+            "Name Component": {
+                "Entity Name": "Resume Game"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 22
+            },
+            "Color Component": {
+                "r": 0.17185376584529877,
+                "g": 0.5971164703369141,
+                "b": 0.03229846805334091,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -400.0,
+                "y": -150.0,
+                "z": 16
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.949999988079071,
+                    "y": 0.949999988079071
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "PauseMenu_Arrow"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 487.3500061035156,
+                "Height": 60.79999923706055
+            },
+            "Name Component": {
+                "Entity Name": "that arrow"
             }
         }
     ]
