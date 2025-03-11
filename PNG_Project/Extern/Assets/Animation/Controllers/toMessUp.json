@@ -14,12 +14,12 @@
     ],
     "states": [
       {
-        "name": "Run",
+        "name": "Idle",
         "animationClip": "Idle",
         "loop": true,
         "position": {
-          "x": 30.0,
-          "y": 30.0
+          "x": 70.0,
+          "y": 250.0
         },
         "transitions": [
           {
@@ -37,12 +37,12 @@
         ]
       },
       {
-        "name": "Hide",
+        "name": "Move",
         "animationClip": "tileMoving",
         "loop": true,
         "position": {
-          "x": -10.0,
-          "y": -10.0
+          "x": 280.0,
+          "y": 40.0
         },
         "transitions": [
           {
@@ -60,5 +60,5 @@
         ]
       }
     ],
-    "entryState": "Run"
+    "entryState": "Idle"
   }

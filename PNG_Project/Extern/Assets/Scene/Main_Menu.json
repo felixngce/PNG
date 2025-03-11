@@ -154,7 +154,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011101101110",
+                "signature": "00000000000000000000111101101110",
                 "id": 4
             },
             "Color Component": {
@@ -189,6 +189,9 @@
             },
             "Name Component": {
                 "Entity Name": "Quit_Button"
+            },
+            "Controller Component": {
+                "Controller Name": "toMessUp"
             }
         },
         {
