@@ -100,8 +100,11 @@ namespace png {
 	glfwWindowHint(GLFW_DEPTH_BITS, 24);
 	glfwWindowHint(GLFW_RED_BITS, 8); glfwWindowHint(GLFW_GREEN_BITS, 8);
 	glfwWindowHint(GLFW_BLUE_BITS, 8); glfwWindowHint(GLFW_ALPHA_BITS, 8);
+	
+#ifdef ENABLE_EDITOR
+#else
 	glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
-
+#endif
 	GLHelper::ptr_window = glfwCreateWindow(GLHelper::width, GLHelper::height, GLHelper::title.c_str(), NULL, NULL);
 	if (!GLHelper::ptr_window) {
 
