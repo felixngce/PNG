@@ -20,6 +20,7 @@ namespace png
 
         public override bool getIsPlaceable(boardGrid activeGrid)
         {
+            // On Existing
             if (grids == null || activeGrid.getActiveTile() == null) return false;
 
             for (int i = 0; i < grids.Count(); i++)

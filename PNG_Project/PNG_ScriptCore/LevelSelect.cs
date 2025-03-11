@@ -6,16 +6,15 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public class Libra9 : entityType
+    public class LevelSelect : entityType
     {
         void onCreate()
         {
-            BoardController.Instance.initializeGrids("Libra9");
+
         }
 
         void onUpdate(double dt)
         {
-            //To put scene Specific code Here. Like next Scene, cusomed transition etc..
 
         }
     }
