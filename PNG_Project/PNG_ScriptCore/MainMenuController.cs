@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    internal class MainMenuController : entityType
+    internal class LevelSelectMain : entityType
     {
         entityType[] refEntity = null;
 
@@ -32,8 +32,8 @@ namespace png
             transEntity[0] = refEntity[2];
 
             //Play BGM
-            audioType.playBGM("MainBGM");
-            audioType.setBGMVol(1.0);
+            //audioType.playBGM("MainBGM");
+            //audioType.setBGMVol(1.0);
         }
 
         void onUpdate(double dt)
