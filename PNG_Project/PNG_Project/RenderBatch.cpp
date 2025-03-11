@@ -366,6 +366,21 @@ namespace png {
 			Character ch = FontRenderer::CharMapList[0][c];
 
 			float xpos = startX;
+			if (prevChar == 'i' ) {
+				if (c == 'l') {
+					xpos; // Adjust this value as needed for more spacing
+				}
+			}
+			else if (c == 'l') {
+				xpos -= 0.01f;
+			}
+			if (prevChar == 'l') {
+				xpos += 0.005f; // Adjust this value as needed for more spacing
+			}
+			if (prevChar == 'm') {
+				xpos -= 0.005f; // Adjust this value as needed for more spacing
+			}
+
 			float ypos = startY;
 			float baselineOffset = (ch.Size.y / 2);
 			FontRenderer::faceList[0]->units_per_EM;
@@ -398,7 +413,7 @@ namespace png {
 			startX += advanceInPixels / textLength;
 			prevChar = c;
 		}
-		std::cout << "startX should be 1" << startX << std::endl;
+		std::cout << "startX should be 1 -" << startX << std::endl;
 	}
 }
 
