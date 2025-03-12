@@ -954,13 +954,13 @@
             },
             "Position Component": {
                 "x": -2.3392333984375,
-                "y": -5.3153076171875,
+                "y": 4.6846923828125,
                 "z": 17
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.8399999737739563,
-                    "y": 0.8399999737739563
+                    "x": 0.8999999761581421,
+                    "y": 0.8999999761581421
                 },
                 "Rotation": 0.0
             },
@@ -974,8 +974,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1612.7999267578125,
-                "Height": 907.199951171875
+                "Width": 1728.0,
+                "Height": 972.0
             },
             "Script Component": {
                 "Script Name": "png.OptionsCOntroller",
