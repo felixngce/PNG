@@ -115,11 +115,12 @@ namespace png
 
                 }
 
-                /*if (PauseMenuController.optionsPressed)
+                if (PauseMenuController.optionsPressed)
                 {
                     optionsState = optionsStateType.kOptions;
                     //backPressed = false;
-                }*/
+                    PauseMenuController.optionsPressed = false;
+                }
 
             }
 

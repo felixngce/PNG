@@ -220,6 +220,12 @@ namespace png
             {
                 pauseMenuState = pauseMenuStateType.kPaused;
 
+                onUIResume = false;
+                onUIOptions = false;
+                onUIQuit = false;
+
+                OptionsCOntroller.backPressed = false;
+
             }
 
         } // end update
