@@ -9,6 +9,8 @@ namespace png {
 	public:
 		commandManagerType(factoryType& cf) : componentFactory{ cf }, currentIndex{-1} {};
 		void addCommand(std::unique_ptr<baseCommandType> newCmd);
+		void update();
+		void resetCommandHistory();
 		void undo();
 		void redo();
 	private:

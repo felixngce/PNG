@@ -22,6 +22,9 @@ namespace png {
 	bool positionComponentType::operator==(const positionComponentType& other) const{
 		return pos == other.pos && layer == other.layer;
 	}
+	bool xformComponentType::operator==(const xformComponentType& other) const{
+		return scale == other.scale && rotation == other.rotation;
+	}
 
 	void componentDataBaseType::setID(componentIDType newComponentID) {
 		this->componentID = newComponentID;
@@ -52,6 +55,5 @@ namespace png {
 		component->deserializeComponent(entityObject, entityID);
 		return;
 	}
-
 
 }

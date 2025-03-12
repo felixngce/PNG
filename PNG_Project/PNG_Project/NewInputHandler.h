@@ -53,11 +53,13 @@ namespace InputEvents {
         static bool isKeyPressed(int key);
         static bool isKeyRepeated(int key);
         static bool isKeyReleased(int key);
+        static bool isKeyClicked(int key);
         //std::deque<KeyEvent> keyEvents;
         KeyEvent(int key, Action action) : key(key), action(action) {
 
         }
-        
+    private:
+        static std::unordered_map<int, bool> keyClicked;
     };
 
     class MouseButtonEvent : public Event {

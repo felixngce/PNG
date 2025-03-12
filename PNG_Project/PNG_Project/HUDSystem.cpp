@@ -442,16 +442,7 @@ namespace png
 		return fileCount;
 	}
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
-		
-		/*End Assets Explorer Here*/
-
-
-
-		assetsManager.getFMODSystem();
-		
-
-
-
+		commandManager.update();
 
 		//static std::unordered_map<std::string, audioType> audioBGMMap{};
 		//static std::vector<std::string> objectNames;
@@ -1099,6 +1090,7 @@ namespace png
 								fileName = fileName.substr(0, dotPosition);
 								std::string currSceneName = fileName;
 								sceneManager.activateChangeScene(currSceneName);
+								commandManager.resetCommandHistory();
 							}
 							HUDSystem::selectedEntity = NO_ENTITY;
 							entitiesArr.clear();
@@ -2215,6 +2207,11 @@ namespace png
 	}
 
 	void HUDSystem::rotationFn() {
+		//Store old value for Cmd Manager
+		xformComponentType oldData{};
+		oldData.scale = Vector2DType{ scale[0], scale[1] };
+		oldData.rotation = rot[0];
+
 
 		if (ImGui::SliderFloat("Rotation", rot, -18.0, 18.0, "%.2f")) {
 			if (HUDSystem::selectedEntity != NO_ENTITY) {
@@ -2222,7 +2219,8 @@ namespace png
 				xformData.rotation = rot[0];
 				xformData.scale.x = scale[0];
 				xformData.scale.y = scale[1];
-				componentFactory.setComponent<xformComponentType>(HUDSystem::selectedEntity, xformData);
+				//componentFactory.setComponent<xformComponentType>(HUDSystem::selectedEntity, xformData);
+				commandManager.addCommand(std::make_unique<changeComponentDataCommandType<xformComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, xformData));
 			}
 		}
 
@@ -2231,7 +2229,7 @@ namespace png
 		//Store old value for Cmd Manager
 		positionComponentType oldPos{};
 		oldPos.pos = Vector2DType{ pos[0], pos[1] };
-		oldPos.layer = zComp;
+		oldPos.layer = static_cast<std::size_t>(zComp);
 
 
 		ImGui::SeparatorText("Position");
@@ -2257,24 +2255,8 @@ namespace png
 		if ((posChanged || zChanged) && HUDSystem::selectedEntity != NO_ENTITY) {
 			positionComponentType newPos{};
 			newPos.pos = Vector2DType{ pos[0], pos[1] };
-			newPos.layer = zComp;
+			newPos.layer = static_cast<std::size_t>(zComp);
 			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<positionComponentType>>(componentFactory, HUDSystem::selectedEntity, oldPos, newPos));
-		}
-
-		if (posChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-			positionComponentType posData;
-			posData.pos.x = pos[0];
-			posData.pos.y = pos[1];
-			posData.layer = static_cast<std::size_t>(zComp);
-			componentFactory.setComponent<positionComponentType>(HUDSystem::selectedEntity, posData);
-		}
-
-		if (zChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-			positionComponentType posData;
-			posData.pos.x = pos[0];
-			posData.pos.y = pos[1];
-			posData.layer = static_cast<std::size_t>(zComp);
-			componentFactory.setComponent<positionComponentType>(HUDSystem::selectedEntity, posData);
 		}
 
 		ImGui::PopItemWidth();

@@ -72,7 +72,8 @@ namespace png {
 	struct xformComponentType {
 		Vector2DType scale;
 		float rotation{};
-		//pos represents translate
+		
+		bool operator==(const xformComponentType& other) const;
 	};
 
 	struct velocityComponentType {

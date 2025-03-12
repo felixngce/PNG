@@ -32,9 +32,11 @@ namespace png {
 			oldData{ oldData }, newData{ newData }, entityID{ entityID } {}
 		void execute() override {
 			std::cerr << "changeComponentData executed" << std::endl;
+			componentFactory.setComponent<T>(entityID, newData);
 		}
 		void undo() override {
 			std::cerr << "changeComponentData undoed" << std::endl;
+			componentFactory.setComponent<T>(entityID, oldData);
 		}
 		bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			//Check whether the same type as this cmd using dynamic cast
@@ -65,9 +67,11 @@ namespace png {
 		addComponentCommandType(factoryType& cf, entityType entityID) : baseCommandType(cf), entityID{ entityID } {}
 		void execute() override {
 			std::cerr << "addComponentCommandType executed" << std::endl;
+			componentFactory.setComponent<T>(entityID, T{});
 		}
 		void undo() override {
 			std::cerr << "addComponentCommandType undoed" << std::endl;
+			componentFactory.removeComponent<T>(entityID);
 		}
 		bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			//Check whether the same type as this cmd using dynamic cast
@@ -92,12 +96,14 @@ namespace png {
 	template <typename T>
 	class deleteComponentCommandType : baseCommandType {
 	public:
-		deleteComponentCommandType(factoryType& cf, entityType entityID) : baseCommandType(cf), entityID{ entityID } {}
+		deleteComponentCommandType(factoryType& cf, entityType entityID, T oldData) : baseCommandType(cf), entityID{ entityID }, oldData{oldData} {}
 		void execute() override {
 			std::cerr << "deleteComponentCommandType executed" << std::endl;
+			componentFactory.removeComponent<T>(entityID);
 		}
 		void undo() override {
 			std::cerr << "deleteComponentCommandType undoed" << std::endl;
+			componentFactory.setComponent<T>(entityID, oldData);
 		}
 		bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			//Check whether the same type as this cmd using dynamic cast
@@ -116,6 +122,7 @@ namespace png {
 
 		}
 	private:
+		T oldData;
 		entityType entityID;
 	};
 

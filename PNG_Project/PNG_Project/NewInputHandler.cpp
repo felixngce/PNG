@@ -27,6 +27,7 @@ prior written consent of [Your Organization or Institute] is prohibited.
 #include <typeindex>             // Include for type indexing
 #include <iostream>              // Include for console output
 #include "engine.h"              // Include main engine header for core functionalities
+#include <unordered_map>
 
 // Static member initialization for InputEvents dispatcher
 InputEvents::Dispatcher InputHandler::dispatcher;
@@ -61,6 +62,8 @@ ImVec2 InputHandler::mousePrevPos{ 0,0 };
 bool InputEvents::MouseButtonEvent::leftButtonClicked = false;
 bool InputEvents::MouseButtonEvent::rightButtonClicked = false;
 bool InputEvents::MouseButtonEvent::midButtonClicked = false;
+std::unordered_map<int, bool> InputEvents::KeyEvent::keyClicked;
+
 
 /**
  * @brief Initializes input callbacks for a GLFW window.
@@ -72,6 +75,8 @@ void InputHandler::init(GLFWwindow* window) {
     glfwSetMouseButtonCallback(window, mouseButtonCallback);  // Set mouse button callback
     glfwSetScrollCallback(window, scrollCallback);     // Set scroll callback
     glfwSetCursorPosCallback(window, cursorPositionCallback); // Set cursor position callback
+
+    
 }
 
 // Helper function to convert GLFW action codes to custom Action enum
@@ -158,6 +163,23 @@ bool InputEvents::KeyEvent::isKeyRepeated(int key) {
 bool InputEvents::KeyEvent::isKeyReleased(int key) {
     int state = glfwGetKey(glfwGetCurrentContext(), key);
     return state == GLFW_RELEASE;
+}
+
+bool InputEvents::KeyEvent::isKeyClicked(int key) {
+    if (keyClicked.find(key) == keyClicked.end()) {
+        keyClicked[key] = false;
+        return false;
+    }
+    else {
+        if (isKeyPressed(key) && !keyClicked[key]) {
+            keyClicked[key] = true;
+            return true;
+        }
+        if (isKeyReleased(key) && keyClicked[key]) {
+            keyClicked[key] = false;
+        }
+        return false;
+    }
 }
 
 // Mouse button callback function
