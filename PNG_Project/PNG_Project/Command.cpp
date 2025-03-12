@@ -18,16 +18,17 @@ namespace png {
 		(void)(otherCmd);
 	}
 	void deleteObjectType::execute(){
-
+		std::cerr << "delete object executed" << std::endl;
 	}
-	void deleteObjectType::undo()
-	{
+	void deleteObjectType::undo(){
+		std::cerr << "delete object undoed" << std::endl;
 	}
 	bool deleteObjectType::canMerge(std::unique_ptr<baseCommandType>& otherCmd)
 	{
+		(void)(otherCmd);
 		return false;
 	}
-	void deleteObjectType::merge(std::unique_ptr<baseCommandType>& otherCmd)
-	{
+	void deleteObjectType::merge(std::unique_ptr<baseCommandType>& otherCmd){
+		(void)(otherCmd);
 	}
 }

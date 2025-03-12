@@ -14,6 +14,10 @@ This file defines different type of command for the command manager
 
 
 namespace png {
+	/*
+	\brief
+		The base command class and the abstract function for each command
+	*/
 	class baseCommandType {
 	public:
 		baseCommandType(factoryType& cf) : componentFactory{ cf } {}
@@ -26,26 +30,51 @@ namespace png {
 		factoryType& componentFactory;
 	};
 
+	/*
+	\brief
+		Whenever component data is modified, this command should be used
+	*/
 	template<typename T>
 	class changeComponentDataCommandType : public baseCommandType {
 	public:
+		/*
+		\brief
+			Constructor that initialize the data before and after the command, entityID
+		*/
 		changeComponentDataCommandType(factoryType& cf, entityType entityID, T oldData, T newData) : baseCommandType(cf),
 			oldData{ oldData }, newData{ newData }, entityID{ entityID } {}
+		/*
+		\brief
+			Execute the change of component
+		*/
 		void execute() override {
 			std::cerr << "changeComponentData executed" << std::endl;
 			componentFactory.setComponent<T>(entityID, newData);
 		}
+		/*
+		\brief
+			Reverse of the execution
+		*/
 		void undo() override {
 			std::cerr << "changeComponentData undoed" << std::endl;
 			componentFactory.setComponent<T>(entityID, oldData);
 		}
-		virtual bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override {
+		/*
+		\brief
+			if the new command have the same type and from the same entity, two command will be merged. With the execption of 
+			Script Component, Sprite Sheet Component
+		\param otherCmd
+			unique pointer of baseCommandType, the other command
+		\return
+			bool, true if satisfy the criteria and mergable
+		*/
+		bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			//Check whether the same type as this cmd using dynamic cast
 			changeComponentDataCommandType<T>* derivedCmd = dynamic_cast<changeComponentDataCommandType<T>*>(otherCmd.get());
 			if (derivedCmd == nullptr) {
 				return false;
 			}
-			//Dont want to merge script component cmd
+			//Dont want to merge script component cmd and sprite sheet component
 			else if (std::is_same<T, scriptComponentType>::value || std::is_same<T, spriteSheetComponentType>::value) {
 				return false;
 			}
@@ -56,6 +85,12 @@ namespace png {
 				return false;
 			}
 		}
+		/*
+		\brief
+			Merge the two command. newData of the later command will be used as new newData
+		\param otherCmd
+			unique pointer of baseCommandType, the later command
+		*/
 		void merge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			changeComponentDataCommandType<T>* derivedCmd = dynamic_cast<changeComponentDataCommandType<T>*>(otherCmd.get());
 			newData = derivedCmd->newData;
@@ -69,15 +104,36 @@ namespace png {
 	template <typename T>
 	class addComponentCommandType : public baseCommandType {
 	public:
+		/*
+		\brief
+			Constructor that initialize the entityID
+		*/
 		addComponentCommandType(factoryType& cf, entityType entityID) : baseCommandType(cf), entityID{ entityID } {}
+		/*
+		\brief
+			Execute the addition of component
+		*/
 		void execute() override {
 			std::cerr << "addComponentCommandType executed" << std::endl;
 			componentFactory.setComponent<T>(entityID, T{});
 		}
+		/*
+		\brief
+			Reverse of the execution
+		*/
 		void undo() override {
 			std::cerr << "addComponentCommandType undoed" << std::endl;
 			componentFactory.removeComponent<T>(entityID);
 		}
+		/*
+		\brief
+			if the new command have the same type and from the same entity, two command will be merged.
+			This is to avoid dulplicate command
+		\param otherCmd
+			unique pointer of baseCommandType, the other command
+		\return
+			bool, true if satisfy the criteria and mergeable
+		*/
 		bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			//Check whether the same type as this cmd using dynamic cast
 			addComponentCommandType<T>* derivedCmd = dynamic_cast<addComponentCommandType<T>*>(otherCmd.get());
@@ -91,6 +147,12 @@ namespace png {
 				return false;
 			}
 		}
+		/*
+		\brief
+			Nothing to merge for this type of command
+		\param otherCmd
+			unique pointer of baseCommandType, the later command
+		*/
 		void merge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			(void)(otherCmd);
 		}
@@ -101,15 +163,36 @@ namespace png {
 	template <typename T>
 	class deleteComponentCommandType : public baseCommandType {
 	public:
+		/*
+		\brief
+			Constructor that initialize the entityID nad the component data before component is deleted
+		*/
 		deleteComponentCommandType(factoryType& cf, entityType entityID, T oldData) : baseCommandType(cf), entityID{ entityID }, oldData{oldData} {}
+		/*
+		\brief
+			Execute the deletion of component
+		*/
 		void execute() override {
 			std::cerr << "deleteComponentCommandType executed" << std::endl;
 			componentFactory.removeComponent<T>(entityID);
 		}
+		/*
+		\brief
+			Reverse of the execution
+		*/
 		void undo() override {
 			std::cerr << "deleteComponentCommandType undoed" << std::endl;
 			componentFactory.setComponent<T>(entityID, oldData);
 		}
+		/*
+		\brief
+			if the new command have the same type and from the same entity, two command will be merged.
+			This is to avoid dulplicate command
+		\param otherCmd
+			unique pointer of baseCommandType, the other command
+		\return
+			bool, true if satisfy the criteria and mergeable
+		*/
 		bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			//Check whether the same type as this cmd using dynamic cast
 			deleteComponentCommandType<T>* derivedCmd = dynamic_cast<deleteComponentCommandType<T>*>(otherCmd.get());
@@ -123,6 +206,12 @@ namespace png {
 				return false;
 			}
 		}
+		/*
+		\brief
+			Nothing to merge for this type of command
+		\param otherCmd
+			unique pointer of baseCommandType, the later command
+		*/
 		void merge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			(void)(otherCmd);
 		}
@@ -133,21 +222,49 @@ namespace png {
 
 	class addObjectCommandType : public baseCommandType {
 	public:
+		/*
+		\brief
+			Constructor that initialize the base command
+		*/
 		addObjectCommandType(factoryType& cf) : baseCommandType{ cf }, entityID{} {}
+		/*
+		\brief
+			Execute the addition of entity and save the new entityID
+		*/
 		void execute() override;
+		/*
+		\brief
+			Reverse of the execution
+		*/
 		void undo() override;
+		/*
+		\brief
+			Nothing to merge for this type of command. So always return false
+		\param otherCmd
+			unique pointer of baseCommandType, the other command
+		\return
+			bool, always false
+		*/
 		bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override;
+		/*
+		\brief
+			Nothing to merge for this type of command. So always return false
+		\param otherCmd
+			unique pointer of baseCommandType, the other command
+		*/
 		void merge(std::unique_ptr<baseCommandType>& otherCmd) override;
 	private:
 		entityType entityID;
 	};
 
-	class deleteObjectType : baseCommandType {
+	class deleteObjectType : public baseCommandType {
 	public:
 		void execute() override;
 		void undo() override;
 		bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override;
 		void merge(std::unique_ptr<baseCommandType>& otherCmd) override;
+	private:
+
 	};
 
 }
