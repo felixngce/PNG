@@ -84,6 +84,7 @@
     <Compile Include="PauseController.cs" />
     <Compile Include="ProgressionController.cs" />
     <Compile Include="Rotator.cs" />
+    <Compile Include="TextBox.cs" />
     <Compile Include="TileGemini.cs" />
     <Compile Include="UIController.cs" />
     <Compile Include="BoardController.cs" />
