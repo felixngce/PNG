@@ -770,11 +770,11 @@
                 "Script Name": "png.PauseMenuController",
                 "Referenced Entities": [
                     17,
+                    18,
+                    21,
                     19,
                     20,
-                    21,
-                    22,
-                    18
+                    22
                 ]
             },
             "Name Component": {

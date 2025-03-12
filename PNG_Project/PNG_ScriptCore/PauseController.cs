@@ -10,25 +10,53 @@ namespace png
 {
     internal class PauseMenuController : entityType
     {
+        public static PauseMenuController instance;
+
+
+        //0: background
+        //1: Pause Text
+        //2: Resume Game
+        //3: Options
+        //4: Quit
+        //5: Arrow
         entityType[] refEntity = null;
 
-        private bool isPaused = false;
+        public enum pauseMenuStateType
+        {
+            kPlaying,
+            kPaused,
+            kOption,
+        }
+
+        private pauseMenuStateType pauseMenuState = pauseMenuStateType.kPlaying;
+
         private bool onUIResume = false;
         private bool onUIOptions = false;
         private bool onUIQuit = false;
 
         private positionComponentType resumeBtn;
+        private vector2DType resumeTexSize;
+
         private positionComponentType optionsBtn;
+        private vector2DType optionTexSize;
+
         private positionComponentType quitBtn;
+        private vector2DType quitTexSize;
 
         void onCreate()
         {
+            instance = this;
+
             // Get the UI button positions
             getReferencedEntities(ref refEntity);
-            // 21, 19, 20
-            resumeBtn = refEntity[0].getComponent<positionComponentType>();
-            optionsBtn = refEntity[1].getComponent<positionComponentType>();
-            quitBtn = refEntity[2].getComponent<positionComponentType>();
+
+            resumeBtn = refEntity[2].getComponent<positionComponentType>();
+            optionsBtn = refEntity[3].getComponent<positionComponentType>();
+            quitBtn = refEntity[4].getComponent<positionComponentType>();
+
+            refEntity[2].getTextureSize(out resumeTexSize);
+            refEntity[3].getTextureSize(out optionTexSize);
+            refEntity[4].getTextureSize(out quitTexSize);
 
             for (int i = 0; i < refEntity.Count(); i++)
             {
@@ -42,12 +70,29 @@ namespace png
 
         void onUpdate(double dt)
         {
-            // if escape press then pause menu
-            if (inputType.isKeyPressed(keycodeType.kESCAPE))
+            #region Playing State
+            if (pauseMenuState == pauseMenuStateType.kPlaying)
             {
-                Console.WriteLine("escape is pressed");
-                isPaused = !isPaused;
-
+                //Disable All Pause menu Entity
+                for (int i = 0; i < refEntity.Count(); i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+                //If esc pressed during playing state
+                if (inputType.isKeyClicked(keycodeType.kESCAPE))
+                {
+                    pauseMenuState = pauseMenuStateType.kPaused;
+                    Console.WriteLine("Change to pause State");
+                }
+            }
+            #endregion
+            #region Pause State
+            else if (pauseMenuState == pauseMenuStateType.kPaused)
+            {
+                //Show Pause Entity
                 for (int i = 0; i < refEntity.Count(); i++)
                 {
                     colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
@@ -56,92 +101,115 @@ namespace png
                     colorClass.color = color;
                 }
 
-            }
-            
-            // mouse UI
-            inputType.getCurMousePos(out vector2DType mousePos);
-            //Console.WriteLine($"Mouse Pos: {mousePos.x}, {mousePos.y}");
+                // mouse UI
+                inputType.getCurMousePos(out vector2DType mousePos);
+                getTextureSize(out vector2DType textureSize);
 
-            getTextureSize(out vector2DType textureSize);
-            Console.WriteLine($"Texture Size: {textureSize.x}, {textureSize.y}");
-
-
-            // resume
-            if (Utility.isAonB(mousePos, resumeBtn.pos, textureSize.x, textureSize.y))
-            {
-                if (!onUIResume)
+                #region Resume
+                if (Utility.isAonB(mousePos, resumeBtn.pos, resumeTexSize.x, resumeTexSize.y))
                 {
-                    audioType.playSFX("UIHover");
-                    onUIResume = true;
-                }
-                toggleHighlightResumeButton(true);
+                    if (!onUIResume)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIResume = true;
+                    }
+                    toggleHighlightResumeButton(true);
+                    Console.WriteLine("mouse on Resume");
 
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    audioType.playSFX("StartGame");
-                    
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        pauseMenuState = pauseMenuStateType.kPlaying;
+                        Console.WriteLine("Resume Pressed");
+                    }
                 }
+                else
+                {
+                    toggleHighlightResumeButton(false);
+                    onUIResume = false;
+                }
+
+                if (inputType.isKeyClicked(keycodeType.kESCAPE))
+                {
+                    pauseMenuState = pauseMenuStateType.kPlaying;
+                    Console.WriteLine("Resume thru esc");
+                }
+                #endregion
+
+                #region Options
+                if (Utility.isAonB(mousePos, optionsBtn.pos, optionTexSize.x, optionTexSize.y))
+                {
+                    if (!onUIOptions)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIOptions = true;
+                    }
+                    toggleHighlightOptionsButton(true);
+                    Console.WriteLine("mouse on Options");
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        pauseMenuState = pauseMenuStateType.kOption;
+                        Console.WriteLine("Options Pressed");
+                    }
+                }
+                else
+                {
+                    toggleHighlightOptionsButton(false);
+                    onUIOptions = false;
+                }
+                #endregion
+
+                #region Quit
+                if (Utility.isAonB(mousePos, quitBtn.pos, quitTexSize.x, quitTexSize.y))
+                {
+                    if (!onUIQuit)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIQuit = true;
+                    }
+                    toggleHighlightQuitButton(true);
+                    Console.WriteLine("mouse on Quit");
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        pauseMenuState = pauseMenuStateType.kOption;
+                        Console.WriteLine("Quit Pressed");
+                    }
+                }
+                else
+                {
+                    toggleHighlightQuitButton(false);
+                    onUIQuit = false;
+                }
+                #endregion
             }
+            #endregion
+            #region Option State
             else
             {
-                toggleHighlightResumeButton(false);
-                onUIResume = false;
-            }
+                //Show Whatever button at options 
 
-            // options
-            if (Utility.isAonB(mousePos, optionsBtn.pos, textureSize.x, textureSize.y))
-            {
-                if (!onUIOptions)
+                //Do option state input logic
+                if (inputType.isKeyClicked(keycodeType.kESCAPE))
                 {
-                    audioType.playSFX("UIHover");
-                    onUIOptions = true;
-                }
-                toggleHighlightOptionsButton(true);
-
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    audioType.playSFX("StartGame");
-
+                    pauseMenuState = pauseMenuStateType.kPaused;
+                    Console.WriteLine("Back to pause menu thru esc");
                 }
             }
-            else
-            {
-                toggleHighlightOptionsButton(false);
-                onUIOptions = false;
-            }
-
-            // quit
-            if (Utility.isAonB(mousePos, quitBtn.pos, textureSize.x, textureSize.y))
-            {
-                if (!onUIQuit)
-                {
-                    audioType.playSFX("UIHover");
-                    onUIQuit = true;
-                }
-                toggleHighlightQuitButton(true);
-
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    audioType.playSFX("StartGame");
-
-                }
-            }
-            else
-            {
-                toggleHighlightQuitButton(false);
-                onUIQuit = false;
-            }
-
-            
+            #endregion
 
         } // end update
 
-        
+        public pauseMenuStateType getPauseMenuState()
+        {
+            return pauseMenuState;
+        }
+
         void toggleHighlightResumeButton(bool isHighlight)
         {
             textureComponentType tileTex = resumeBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
-            //newTex.textureName = isHighlight ? "ResumeGameHighlighted" : "cantsee";
+            newTex.textureName = isHighlight ? "ResumeGameHighlighted" : "ResumeGameDefault";
             tileTex.texture = newTex;
         }
 
@@ -149,7 +217,7 @@ namespace png
         {
             textureComponentType tileTex = optionsBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
-            //newTex.textureName = isHighlight ? "OptionsHighlighted" : "OptionDefault";
+            newTex.textureName = isHighlight ? "ResumeGameHighlighted" : "Text_Options";
             tileTex.texture = newTex;
         }
 
@@ -157,7 +225,7 @@ namespace png
         {
             textureComponentType tileTex = quitBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
-            //newTex.textureName = isHighlight ? "QuitHighlighted" : "QuitDefault";
+            newTex.textureName = isHighlight ? "ResumeGameHighlighted" : "Text_Quit ToLevelSelect";
             tileTex.texture = newTex;
         }
 
