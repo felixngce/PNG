@@ -380,7 +380,7 @@ namespace png {
     void audioSystemType::adjustBGM(float volume)
     {
         sgpImplementation->mChannelGrp["BGM"]->setVolume(volume);
-        std::cout << "Volume: " << volume << std::endl;
+        //std::cout << "Volume: " << volume << std::endl;
     }
 
     void audioSystemType::adjustMaster(float volume) {

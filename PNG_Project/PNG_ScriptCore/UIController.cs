@@ -213,6 +213,10 @@ namespace png
             {
                 return "Stage_Select";
             }
+            else if (sceneType.getCurrentScene() == "Game_Tutorial-1")
+            {
+                return "Game_Tutorial-1";
+            }
             //else if (sceneType.getCurrentScene() == "Game_Gemini-8")
             //{
             //    return "Game_Gemini-9";
