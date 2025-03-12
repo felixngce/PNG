@@ -217,7 +217,7 @@ namespace png
         {
             textureComponentType tileTex = optionsBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
-            newTex.textureName = isHighlight ? "ResumeGameHighlighted" : "Text_Options";
+            newTex.textureName = isHighlight ? "OptionsHighlighted" : "Text_Options";
             tileTex.texture = newTex;
         }
 
@@ -225,7 +225,7 @@ namespace png
         {
             textureComponentType tileTex = quitBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
-            newTex.textureName = isHighlight ? "ResumeGameHighlighted" : "Text_Quit ToLevelSelect";
+            newTex.textureName = isHighlight ? "QuitHighlighted" : "Text_Quit ToLevelSelect";
             tileTex.texture = newTex;
         }
 
