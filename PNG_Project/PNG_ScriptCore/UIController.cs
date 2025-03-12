@@ -40,7 +40,7 @@ namespace png
 
             //Play BGM
             audioType.playBGM("AirStageBGM");
-            audioType.setBGMVol(0);          
+            audioType.setBGMVol(1);          
         }
 
         void onUpdate(double dt)

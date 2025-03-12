@@ -13,7 +13,6 @@ namespace png
         public static PauseMenuController instance;
         public static bool optionsPressed = false;
 
-
         //0: background
         //1: Pause Text
         //2: Resume Game
@@ -43,6 +42,8 @@ namespace png
 
         private positionComponentType quitBtn;
         private vector2DType quitTexSize;
+
+        
 
         void onCreate()
         {
