@@ -351,45 +351,7 @@ namespace png {
 		glClearColor(0.f, 0.f, 0.f, 0.f);
 		//glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 
-		//================ BATCH RENDERING ================//
-		RenderBatch::BeginBatch();
-		// Sends game frame to imgui to render as texture
-		for (size_t i = 0; i < componentFactory.getMaxEntity(); i++) {
-			if (componentFactory.hasComponent<textComponentType>(i)
-				&& componentFactory.hasComponent<positionComponentType>(i)
-				&& componentFactory.hasComponent<xformComponentType>(i)
-				&& componentFactory.hasComponent<colorComponentType>(i))
-			{
-				textComponentType text = componentFactory.getComponentData<textComponentType>(i);
-				positionComponentType pos = componentFactory.getComponentData<positionComponentType>(i);
-				xformComponentType scale = componentFactory.getComponentData<xformComponentType>(i);
-				colorComponentType color = componentFactory.getComponentData<colorComponentType>(i);
-				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(i);
-
-
-				// Scaling the value to fit 
-
-				glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
-				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
-				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
-
-				glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
-
-				glm::mat4 glmXformData{};
-				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
-				glmXformData = glm::transpose(glmXformData);
-				//std::cout << "Text xformdata" << std::endl;
-				//printGLMMatrix(glmXformData);
-				//std::cout << std::endl;
-				RenderBatch::DrawString(text.text, glm::vec2(0, 0),
-					glm::vec2(glmScale.x, glmScale.y),
-					glm::vec4(color.r, color.g, color.b, color.a), 27, vp, glmXformData);
-			}
-		}
-
-		RenderBatch::EndBatch();
-		RenderBatch::Flush();
-		//================ BATCH RENDERING ================//
+		
 		//=================================================== BACKGROUND RENDERING ===========================================================//
 		// Render the background quad
 		textureType& texture = assetsManager.getAsset<textureType>("WorldMap");
@@ -558,7 +520,45 @@ namespace png {
 		//=================================================== DEBUG DRAWING ===========================================================//
 
 		}
-		
+		//================ BATCH RENDERING ================//
+		RenderBatch::BeginBatch();
+		// Sends game frame to imgui to render as texture
+		for (size_t i = 0; i < componentFactory.getMaxEntity(); i++) {
+			if (componentFactory.hasComponent<textComponentType>(i)
+				&& componentFactory.hasComponent<positionComponentType>(i)
+				&& componentFactory.hasComponent<xformComponentType>(i)
+				&& componentFactory.hasComponent<colorComponentType>(i))
+			{
+				textComponentType text = componentFactory.getComponentData<textComponentType>(i);
+				positionComponentType pos = componentFactory.getComponentData<positionComponentType>(i);
+				xformComponentType scale = componentFactory.getComponentData<xformComponentType>(i);
+				colorComponentType color = componentFactory.getComponentData<colorComponentType>(i);
+				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(i);
+
+
+				// Scaling the value to fit 
+
+				glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
+				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
+				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
+
+				glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+
+				glm::mat4 glmXformData{};
+				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+				glmXformData = glm::transpose(glmXformData);
+				//std::cout << "Text xformdata" << std::endl;
+				//printGLMMatrix(glmXformData);
+				//std::cout << std::endl;
+				RenderBatch::DrawString(text.text, glm::vec2(0, 0),
+					glm::vec2(glmScale.x, glmScale.y),
+					glm::vec4(color.r, color.g, color.b, color.a), 27, vp, glmXformData);
+			}
+		}
+
+		RenderBatch::EndBatch();
+		RenderBatch::Flush();
+		//================ BATCH RENDERING ================//
 		
 		glUseProgram(0);
 		glBindVertexArray(0);
