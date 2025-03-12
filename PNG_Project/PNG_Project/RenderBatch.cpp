@@ -233,6 +233,16 @@ namespace png {
 
 		s_Data.IndexCount = 0;
 		s_Data.TextureSlotIndex = 1;
+
+		// Cleanup: unbind textures and reset shader program
+		for (unsigned int i = 0; i < s_Data.TextureSlotIndex; i++) {
+			glActiveTexture(GL_TEXTURE0 + i);
+			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind the texture
+		}
+
+		glUseProgram(0);  // Unbind the shader program
+		glBindVertexArray(0);  // Unbind the vertex array
+
 	}
 
 	
