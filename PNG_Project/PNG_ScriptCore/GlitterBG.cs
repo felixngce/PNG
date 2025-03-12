@@ -10,7 +10,7 @@ namespace png
     {
         void onCreate()
         {
-            PlayCustomBGAnimation();
+            //PlayCustomBGAnimation();
         }
 
         void onUpdate(double dt)
