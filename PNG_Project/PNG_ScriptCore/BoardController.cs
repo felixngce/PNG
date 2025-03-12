@@ -18,12 +18,13 @@ namespace png
         private boardGrid[] combinedGrid = Array.Empty<boardGrid>();
 
         private int row, col;
+        private bool isTileMoving = false; // Checks if a tile is being moved
         
         //Assume is rectangle grid 
         //Assumption of function:
         //1. All left, right, level and ref grid must be at the same size
-        //2. Grid entity ID must exist in the map (doesnt need reference anymore)
-        //3. Text seperating left and right grid must be "Left:" and "Right:"
+        //2. Grid entity ID must exist in the map (doesn't need reference anymore)
+        //3. Text separating left and right grid must be "Left:" and "Right:"
         //4. File exist at both of the file
         public void initializeGrids(string levelName)
         {
@@ -145,6 +146,50 @@ namespace png
 
         }
 
+        //public void SetLEntities(ref entityType[] leftEntities, int row, int col)
+        //{
+        //    this.row = row;
+        //    this.col = col;
+
+        //    Array.Resize(ref leftGrids, leftEntities.Count());
+
+        //    for (int y = 0; y < row; y++)
+        //    {
+        //        for (int x = 0; x < col; x++)
+        //        {
+        //            boardSide side = boardSide.left;
+        //            coordinate coord = new coordinate(x, y, side);
+        //            int entityIndex = (y * col) + x;
+        //            int gridType = getGridType(entityIndex, side);
+        //            entityType tileEntity = getActiveTile(entityIndex, side);
+
+        //            boardGrid grid = new boardGrid(tileEntity, coord, leftEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, leftEntities[entityIndex].entityID);
+        //            leftGrids[entityIndex] = grid;
+        //        }
+        //    }
+        //}
+
+        //public void SetREntities(ref entityType[] rightEntities, int row, int col)
+        //{
+        //    //int rowColSize = (int)Math.Sqrt((double)(rightEntities.Count()));
+        //    Array.Resize(ref rightGrids, rightEntities.Count());
+
+        //    for (int y = 0; y < row; y++)
+        //    {
+        //        for (int x = 0; x < col; x++)
+        //        {
+        //            boardSide side = boardSide.right;
+        //            coordinate coord = new coordinate(x, y, side);
+        //            int entityIndex = (y * col) + x;
+        //            int gridType = getGridType(entityIndex, side);
+        //            entityType tileEntity = getActiveTile(entityIndex, side);
+
+        //            boardGrid grid = new boardGrid(tileEntity, coord, rightEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, rightEntities[entityIndex].entityID);
+        //            rightGrids[entityIndex] = grid;
+        //        }
+        //    }
+        //}
+
         private static BoardController instance;
 
         public static BoardController Instance
@@ -159,9 +204,10 @@ namespace png
             }
         }
 
-        public void placeTile(boardGrid targetGrid, tile tile)
+        public void placeTile(boardGrid targetGrid, Tile tile)
         {
             targetGrid.setActiveTile(tile);
+            checkBoardSymmetry();
         }
         
         public void handleTileShift(boardGrid fromGrid, boardGrid toGrid)
@@ -186,19 +232,29 @@ namespace png
             if (activeGrid == null || oppositeGrid == null) return;
             entityType activeTile = activeGrid.getActiveTile();
             entityType oppositeTile = oppositeGrid.getActiveTile();
+
             int activeGridType = activeGrid.getGridType();
             int oppositeGridType = oppositeGrid.getGridType();
 
             audioType.playSFX("TileShortPush"); // Change to swap SFX?
 
-            activeGrid.setActiveTile(oppositeTile);
+            if (oppositeTile != null)
+            {
+                activeGrid.handleTileMove(oppositeTile);
+            }
+            else
+            {
+                activeGrid.setActiveTile(null);
+            }
+
             activeGrid.setGridType(oppositeGridType);
+
             oppositeGrid.handleTileMove(activeTile);
             oppositeGrid.setGridType(activeGridType);
         }
 
         #region Visual Aids
-        public void highlightPlaceableGrids(tile tile)
+        public void highlightPlaceableGrids(Tile tile)
         {
             for (int i = 0; i < leftGrids.Length; i++)
             {
@@ -239,19 +295,68 @@ namespace png
                 rightGrids[j].toggleHighlight(false);
             }
         }
+
+        private async void TriggerCheckSequenceHighlight()
+        {
+            await Task.Delay(500); // Wait 0.5 seconds before checking highlight
+
+            for (int i = 0; i < leftGrids.Count(); i++)
+            {
+                await Task.Delay(100); // Wait 0.1 seconds
+
+                /// PLAY CHECK AUDIO HERE
+                /// 
+                if (leftGrids[i].getGridType() != -1)
+                {
+                    leftGrids[i].toggleHighlight(true);
+                }
+                if (rightGrids[i].getGridType() != -1)
+                {
+                    rightGrids[i].toggleHighlight(true);
+                }
+            }
+
+            await Task.Delay(500); // Wait 0.5 seconds before handling win
+
+            gameController.Instance.handleWin();
+        }
         #endregion
 
         public void checkBoardSymmetry()
         {
+            // Every time a tile is used, it checks
+            Inventory.Instance.TileUsed();
+
+            // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
             for (int i = 0; i < leftGrids.Count(); i++)
             {
-                if (leftGrids[i].getGridType() != rightGrids[i].getGridType())
+                //Console.WriteLine($"left grid {i}: {leftGrids[i].getGridType()}");
+                //Console.WriteLine($"right grid {i}: {rightGrids[i].getGridType()}");
+
+                int leftGridType = leftGrids[i].getGridType();
+                int rightGridType = rightGrids[i].getGridType();
+
+                if (leftGridType != rightGridType)
                 {
+                    // Blank grids check against no active tile (correct solve)
+                    if (leftGridType == -1 && rightGridType == 0 ||
+                        leftGridType == 0 && rightGridType == -1)
+                    {
+                        continue;
+                    }
+
+                    // Blink reset button if unsolved with empty inventory slot
+                    if (Inventory.Instance.IsInventoryEmpty())
+                    {
+                        RestartButton.Instance.GlowAlert();
+                    }
+
                     // No win
                     return;
                 }
             }
-            gameController.Instance.handleWin();
+            gameController.Instance.setIsChecking();
+            TriggerCheckSequenceHighlight();
         }
 
         public boardGrid[] getAllGrids() 
@@ -267,6 +372,16 @@ namespace png
         public int getGridCol()
         {
             return col;
+        }
+
+        public bool getIsTileMoving()
+        {
+            return isTileMoving;
+        }
+
+        public void setIsTileMoving(bool isMoving)
+        {
+            isTileMoving = isMoving;
         }
 
         public boardGrid getOppositeGrid(boardGrid boardGrid)

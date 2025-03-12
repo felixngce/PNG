@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    internal class TileStar : tile
+    internal class TileStar : Tile
     {
         protected override void onCreate()
         {
@@ -35,8 +35,8 @@ namespace png
             tileTransform.scale = new vector2DType(1, 1);
             transform.transform = tileTransform;
 
-            BoardController.Instance.placeTile(activeGrid, this);
             activeGrid.setGridType(1);
+            BoardController.Instance.placeTile(activeGrid, this);
             base.triggerEffect(activeGrid, false);
         }
     }

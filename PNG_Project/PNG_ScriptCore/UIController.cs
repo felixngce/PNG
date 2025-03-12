@@ -14,8 +14,6 @@ namespace png
     /// </summary>
     public class UIController : entityType
     {
-        protected positionComponentType restartBtnPos;
-
         private float delayTime = 1f;
         private double elapsedTime = 0f;
         private bool isDelayTransition = false;
@@ -23,8 +21,7 @@ namespace png
 
         entityType[] transEntity = null;
         public bool restarting = false; // to change
-        bool entering = true;
-        bool onUI = false;
+        private bool entering = true;
 
         public static UIController Instance;
 
@@ -32,7 +29,6 @@ namespace png
         {
             Instance = this; // To remove
 
-            restartBtnPos = getComponent<positionComponentType>();
             //Get the transition entity (black texture)
             getReferencedEntities(ref transEntity);
             colorComponentType colorClass = transEntity[0].getComponent<colorComponentType>();
@@ -44,8 +40,7 @@ namespace png
 
             //Play BGM
             audioType.playBGM("AirStageBGM");
-            audioType.setBGMVol(0);
-            
+            audioType.setBGMVol(1);          
         }
 
         void onUpdate(double dt)
@@ -77,32 +72,8 @@ namespace png
                 entering = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, 1.0);
             }
             #endregion
-            else {
-                //Check for clicking of restart button
-                inputType.getCurMousePos(out vector2DType mousePos);
-                getTextureSize(out vector2DType textureSize);
-                if (!gameController.Instance.getIsWin() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
-                {
-                    if (!onUI)
-                    {
-                        audioType.playSFX("UIHover");
-                        onUI = true;
-                    }
-
-                    toggleHighlight(true);
-
-                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                    {
-                        audioType.playSFX("Restart");
-                        restarting = true;
-                    }
-                }
-                else
-                {
-                    toggleHighlight(false);
-                    onUI = false;
-                }
-
+            else 
+            {
                 //Activate transition if exiting
                 #region onExit transition
                 if (gameController.Instance.endAnimation())
@@ -111,15 +82,11 @@ namespace png
                 }
                 #endregion
             }
-
         }
 
-        public void toggleHighlight(bool isHighlight)
+        public void Restart()
         {
-            textureComponentType tileTex = getComponent<textureComponentType>();
-            textureType newTex = tileTex.texture;
-            newTex.textureName = isHighlight ? "Restart_Button_Glow" : "Reset_Button";
-            tileTex.texture = newTex;
+            restarting = true;
         }
 
         void endTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
@@ -132,15 +99,12 @@ namespace png
             #endregion
 
             #region Audio Transition
-            if (!restarting)
+            if (accumulatedTime > transitionTime - 0.5)
             {
-                if (accumulatedTime > transitionTime - 0.5)
-                {
-                    audioType.stopBGM();
-                    accumulatedTime = transitionTime - 0.5;
-                }
-                audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
+                audioType.stopBGM();
+                accumulatedTime = transitionTime - 0.5;
             }
+            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
             #endregion
         }
 
@@ -162,23 +126,22 @@ namespace png
             #endregion
 
             #region Audio Transition
-            if (!sceneType.isSceneRestarted())
+            if (accumulatedTime > 0.3)
             {
-                if (accumulatedTime > 0.3)
-                {
-                    audioType.setBGMVol(accumulatedTime / transitionTime);
-                }
-                else
-                {
-                    audioType.setBGMVol(0);
-                }
+                audioType.setBGMVol(accumulatedTime / transitionTime);
             }
+            else
+            {
+                audioType.setBGMVol(0);
+            }
+
             #endregion
         }
 
         // TO CHANGE
         private string getSceneToLoad()
         {
+            #region Libra Level Scene Loads
             if (sceneType.getCurrentScene() == "Game_Libra-1")
             {
                 return "Game_Libra-2";
@@ -211,14 +174,67 @@ namespace png
             {
                 return "Game_Gemini-1";
             }
+            #endregion
+
+            #region Gemini Level Scene Loads
             else if (sceneType.getCurrentScene() == "Game_Gemini-1")
             {
-                return "Pause_Menu";
+                return "Game_Gemini-2";
             }
-            /*else if (sceneType.getCurrentScene() == "Game_Gemini-1")
+            else if (sceneType.getCurrentScene() == "Game_Gemini-2")
             {
-                return "Pause_Menu";
-            }*/
+                return "Game_Gemini-3";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-3")
+            {
+                return "Game_Gemini-4";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-4")
+            {
+                return "Game_Gemini-5";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-5")
+            {
+                return "Game_Gemini-6";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-6")
+            {
+                return "Game_Gemini-7";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-7")
+            {
+                return "Game_Gemini-8";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-8")
+            {
+                return "Stage_Select";
+            }
+
+            
+
+
+            //else if (sceneType.getCurrentScene() == "Game_Gemini-8")
+            //{
+            //    return "Game_Gemini-9";
+            //}
+            //else if (sceneType.getCurrentScene() == "Game_Gemini-9")
+            //{
+            //    return "Game_Gemini-10";
+            //}
+            //else if (sceneType.getCurrentScene() == "Game_Gemini-10")
+            //{
+            //    return "Game_Gemini-11";
+            //}
+            //else if (sceneType.getCurrentScene() == "Game_Gemini-11")
+            //{
+            //    return "Game_Gemini-12";
+            //}
+            //else if (sceneType.getCurrentScene() == "Game_Gemini-12")
+            //{
+            //    return "Stage_Select";
+            //}
+            #endregion
+
             return "Main_Menu"; // default
         }
     }

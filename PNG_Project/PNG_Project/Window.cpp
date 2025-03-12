@@ -37,6 +37,8 @@ namespace png {
 	GLint GLHelper::width;
 	GLint GLHelper::height;
 
+	GLint GLHelper::texwidth;
+	GLint GLHelper::texheight;
 	GLint GLHelper::original_width;
 	GLfloat GLHelper::NDCHeight;
 	GLfloat GLHelper::NDCWidth;
@@ -47,22 +49,28 @@ namespace png {
 	GLFWwindow* GLHelper::ptr_window;
 	const GLFWvidmode* GLHelper::monitorDimension = nullptr;
 	GLFWmonitor* GLHelper::ptr_monitor;
-	bool GLHelper::isFullScreen = false;
+	bool GLHelper::isFullScreen = true;
 	 GLFWwindow* GLHelper::windowStatus = nullptr;
 	 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
-		 float w = (float)height / 980.0f * 1640.0f;
-		 float h = (float)width * 980.0f / 1640.0f;
-		 if (w / (float)height < width / h) {
-			GLHelper::NDCHeight = height/height;
-			GLHelper::NDCWidth = w/width;
+		 float w = (float)height * 1600.0f / 900.0f;
+		 float h = (float)width * 900.0f / 1600.0f;
+		 if (height != 0 && width != 0) {
+			 if (w / (float)height > width / h) {
+				GLHelper::NDCHeight = height/height;
+				GLHelper::NDCWidth = width/width;
+			 }
+			 else {
+				GLHelper::NDCWidth = width/width;
+				GLHelper::NDCHeight = height/height;
+			 }
+			
+			 GLHelper::width = width;
+			 GLHelper::height = height;
+			 GLHelper::texwidth = w;
+			 GLHelper::texheight = h;
 		 }
-		 else {
-			GLHelper::NDCWidth = width/width;
-			GLHelper::NDCHeight = h/height;
-		 }
-		 GLHelper::width = width;
-		 GLHelper::height = height;
-		 glViewport(0, 0,GLHelper::width, GLHelper::height); // Update viewport size
+
+		 glViewport(0, 0, GLHelper::width, GLHelper::height); // Update viewport size
 
 	 }
 	void errorCallback(int error, const char* description) {
@@ -94,7 +102,11 @@ namespace png {
 	glfwWindowHint(GLFW_DEPTH_BITS, 24);
 	glfwWindowHint(GLFW_RED_BITS, 8); glfwWindowHint(GLFW_GREEN_BITS, 8);
 	glfwWindowHint(GLFW_BLUE_BITS, 8); glfwWindowHint(GLFW_ALPHA_BITS, 8);
-
+	
+#ifdef ENABLE_EDITOR
+#else
+	glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
+#endif
 	GLHelper::ptr_window = glfwCreateWindow(GLHelper::width, GLHelper::height, GLHelper::title.c_str(), NULL, NULL);
 	if (!GLHelper::ptr_window) {
 
@@ -120,6 +132,7 @@ namespace png {
 #ifdef ENABLE_EDITOR
 #else
 	glfwSetFramebufferSizeCallback(ptr_window, framebuffer_size_callback);
+	toggleFullscreen(GLHelper::ptr_window);
 #endif
 	return true;
 }

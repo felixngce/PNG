@@ -351,6 +351,7 @@ namespace png {
 		glClearColor(0.f, 0.f, 0.f, 0.f);
 		//glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 
+		
 		//=================================================== BACKGROUND RENDERING ===========================================================//
 		// Render the background quad
 		textureType& texture = assetsManager.getAsset<textureType>("WorldMap");
@@ -446,9 +447,47 @@ namespace png {
 			std::vector<glm::vec4> instanceTexCoords; // Only used for instancing, for non-instanced rendering we use standard tex coords
 
 			for (size_t i = 0; i < matchingEntities.size(); i++) {
-
 				size_t index = matchingEntities[i];
+				//================ BATCH RENDERING ================//
+// Sends game frame to imgui to render as texture
+				if (componentFactory.hasComponent<textComponentType>(index)
+					&& componentFactory.hasComponent<positionComponentType>(index)
+					&& componentFactory.hasComponent<xformComponentType>(index)
+					&& componentFactory.hasComponent<colorComponentType>(index))
+				{
+					RenderBatch::BeginBatch();
+					textComponentType text = componentFactory.getComponentData<textComponentType>(index);
+					positionComponentType pos = componentFactory.getComponentData<positionComponentType>(index);
+					xformComponentType scale = componentFactory.getComponentData<xformComponentType>(index);
+					colorComponentType color = componentFactory.getComponentData<colorComponentType>(index);
+					xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(index);
 
+
+					// Scaling the value to fit 
+
+					glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
+					glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
+					glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
+
+					glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+
+					glm::mat4 glmXformData{};
+					Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
+					glmXformData = glm::transpose(glmXformData);
+					//std::cout << "Text xformdata" << std::endl;
+					//printGLMMatrix(glmXformData);
+					//std::cout << std::endl;
+					RenderBatch::DrawString(text.text, glm::vec2(0, 0),
+						glm::vec2(glmScale.x, glmScale.y),
+						glm::vec4(color.r, color.g, color.b, color.a), 27, vp, glmXformData);
+					RenderBatch::EndBatch();
+					RenderBatch::Flush();
+					continue;
+				}
+				//================ BATCH RENDERING ================//
+				glUseProgram(alphaShader.id);  // Activate the shader program before rendering
+
+				glBindVertexArray(squareMesh.vao);
 				//xformComponentType xformData = componentFactory.getComponentData<xformComponentType>(index);
 				//positionComponentType posData = componentFactory.getComponentData<positionComponentType>(index);
 				colorComponentType colorData = componentFactory.getComponentData<colorComponentType>(index);
@@ -509,6 +548,8 @@ namespace png {
 				}	
 
 			}
+
+			
 			while ((err = glGetError()) != GL_NO_ERROR) {
 				//std::cerr << "OpenGL error: " << err << std::endl;
 				pngDebug::output("OpenGL error when rendering");
@@ -518,8 +559,8 @@ namespace png {
 
 		}
 
-		// Sends game frame to imgui to render as texture
 
+		
 		glUseProgram(0);
 		glBindVertexArray(0);
 	}
@@ -538,7 +579,8 @@ namespace png {
 		matchingEntities.clear();
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if (componentFactory.entityIsActive(i) && (getSignature() & componentFactory.getSignature(i)) == getSignature()) {
+			if (componentFactory.entityIsActive(i) && ((getSignature() & componentFactory.getSignature(i)) == getSignature() ||
+				componentFactory.hasComponent<textComponentType>(i))) {
 				entityCount++;
 				matchingEntities.push_back(i);
 			}
@@ -552,6 +594,8 @@ namespace png {
 			size_t zB = componentFactory.getComponentData<positionComponentType>(entityB).layer;
 			return zA < zB;
 			});
+
+
 	}
 
 	bool renderingSystemType::getFade() {
@@ -653,72 +697,7 @@ namespace png {
 		editorRenderingSystemType::renderColorPicker();
 		editorRenderingSystemType::renderLinesOnAxis();
 		renderingSystemType::render();
-		//================ BATCH RENDERING ================//
-		RenderBatch::BeginBatch();
 
-		//std::string userInput(globalText);
-		//float userInputTextX(globalTextSizeX);
-		//float userInputTextY(globalTextSizeY);
-		//float userInputRed(globalRed);
-		//float userInputGreen(globalGreen);
-		//float userInputBlue(globalBlue);
-		//float userInputAlpha(globalAlpha);
-		//float userInputX(globalX);
-		//float userInputY(globalY);
-		//float userEnable(globalEnable);
-		//std::string fpsStr(fpsString);
-
-		for (size_t i = 0; i < componentFactory.getMaxEntity(); i++) {
-			if (componentFactory.hasComponent<textComponentType>(i)
-				&& componentFactory.hasComponent<positionComponentType>(i)
-				&& componentFactory.hasComponent<xformComponentType>(i)
-				&& componentFactory.hasComponent<colorComponentType>(i))
-			{
-				textComponentType text = componentFactory.getComponentData<textComponentType>(i);
-				positionComponentType pos = componentFactory.getComponentData<positionComponentType>(i);
-				xformComponentType scale = componentFactory.getComponentData<xformComponentType>(i);
-				colorComponentType color = componentFactory.getComponentData<colorComponentType>(i);
-				xformMatrixComponentType xformMatrixData = componentFactory.getComponentData<xformMatrixComponentType>(i);
-
-				
-				// Scaling the value to fit 
-
-				
-
-				glm::vec2 glmPos = { pos.pos.x , pos.pos.y };
-				glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
-				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
-
-				glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
-
-				glm::mat4 glmXformData{};
-				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
-				glmXformData = glm::transpose(glmXformData);
-				//std::cout << "Text xformdata" << std::endl;
-				//printGLMMatrix(glmXformData);
-				//std::cout << std::endl;
-				RenderBatch::DrawString(text.text, glm::vec2(0,0),
-					glm::vec2(glmScale.x, glmScale.y),
-					glm::vec4(color.r, color.g, color.b, color.a), 27, vp, glmXformData);
-			}
-		}
-		glm::mat4 baseMatrix = glm::mat4(1.0f);
-		////////////////////Rendering FPS in Game/////////////////////////////
-		if (globalEnable) {
-			RenderBatch::DrawString("FPS: ", glm::vec2(globalX, globalY),
-				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
-				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27, baseMatrix, baseMatrix);
-			
-
-			RenderBatch::DrawString(globalFps, glm::vec2(globalX + 0.08f, globalY),
-				glm::vec2(globalTextSizeX / 7.f, globalTextSizeY / 7.f),
-				glm::vec4(globalRed, globalGreen, globalBlue, globalAlpha), 27, baseMatrix, baseMatrix);
-		}
-		////////////////////////////////////////////////////////////////////////
-
-		RenderBatch::EndBatch();
-		RenderBatch::Flush();
-		//================ BATCH RENDERING ================//
 		
 		//drawSelectedEntityOutline(HUDSystem::getSelectedEntity());
 		//static bool prevValue = true;

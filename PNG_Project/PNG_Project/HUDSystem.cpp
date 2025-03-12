@@ -442,6 +442,24 @@ namespace png
 		return fileCount;
 	}
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
+		////Update the entitiesArr every loop here
+		entitiesArr.clear();
+		for (entityType i{}; i < componentFactory.getMaxEntity(); ++i) {
+			if (componentFactory.entityIsActive(i)) {
+				entitiesArr.emplace_back(i);
+			}
+			if (entityCount == componentFactory.getEntityCount()) {
+				break;
+			}
+		}
+
+
+
+		
+
+
+
+
 		commandManager.update();
 
 		//static std::unordered_map<std::string, audioType> audioBGMMap{};
@@ -794,22 +812,19 @@ namespace png
 		}
 
 
-		for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < componentFactory.getMaxEntity(); ++i) {
-			//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
-			if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.entityIsActive(i)) {
-				//(componentFactory.isEntity(i))
-				entityCount++;
-				entitiesArr.emplace_back(i);
+		//for (std::size_t i{}; entitiesArr.size() < componentFactory.getEntityCount() && i < componentFactory.getMaxEntity(); ++i) {
+		//	//if (!componentFactory.isPrefab(i) && (componentFactory.getSignature(i)) == 1 ) {
+		//	if (std::count(entitiesArr.begin(), entitiesArr.end(), i) <= 0 && componentFactory.entityIsActive(i)) {
+		//		//(componentFactory.isEntity(i))
+		//		entityCount++;
+		//		entitiesArr.emplace_back(i);
+		//	}
 
 
-
-			}
-
-
-			if (entityCount == componentFactory.getEntityCount()) {
-				break;
-			}
-		}
+		//	if (entityCount == componentFactory.getEntityCount()) {
+		//		break;
+		//	}
+		//}
 		for (prefabIDType i{}; i < componentFactory.getPrefabCount(); ++i) {
 			prefabArr.emplace_back(i);
 		}

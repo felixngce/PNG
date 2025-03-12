@@ -65,7 +65,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board"
+                "texture Name": "Board_Small"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -102,7 +102,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board"
+                "texture Name": "Board_Small"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -524,7 +524,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 14
             },
             "Color Component": {
@@ -557,6 +557,16 @@
                 "isGrid": false,
                 "Width": 564.4800415039063,
                 "Height": 141.12001037597656
+            },
+            "Script Component": {
+                "Script Name": "png.Inventory",
+                "Referenced Entities": [
+                    15,
+                    16
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Inventory"
             }
         },
         {
@@ -873,7 +883,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 23
             },
             "Color Component": {
@@ -908,15 +918,18 @@
                 "Height": 115.20000457763672
             },
             "Script Component": {
-                "Script Name": "png.UIController",
+                "Script Name": "png.RestartButton",
                 "Referenced Entities": [
-                    26
+                    30
                 ]
+            },
+            "Name Component": {
+                "Entity Name": "Reset_Button"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 24
             },
             "Color Component": {
@@ -927,7 +940,7 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 80.0,
+                "y": 0.0,
                 "z": 1
             },
             "Transform Matrix": {
@@ -948,12 +961,15 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1920.0,
-                "Height": 869.0
+                "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "Gradient_Lighting"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 25
             },
             "Color Component": {
@@ -986,18 +1002,27 @@
                 "isGrid": false,
                 "Width": 6.0,
                 "Height": 515.0
+            },
+            "Script Component": {
+                "Script Name": "png.UIController",
+                "Referenced Entities": [
+                    26
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Line_of_Symmetry"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 26
             },
             "Color Component": {
-                "r": 0.04705847427248955,
-                "g": 0.9504079222679138,
-                "b": 0.671869158744812,
-                "a": 0.5080000162124634
+                "r": 0.0470588244497776,
+                "g": 0.9490196108818054,
+                "b": 0.6705882549285889,
+                "a": 0.6431372761726379
             },
             "Position Component": {
                 "x": -798.0,
@@ -1023,11 +1048,14 @@
                 "isGrid": false,
                 "Width": 3507.0,
                 "Height": 1134.0
+            },
+            "Name Component": {
+                "Entity Name": "Black_Tint"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 27
             },
             "Color Component": {
@@ -1060,11 +1088,14 @@
                 "isGrid": false,
                 "Width": 475.20001220703125,
                 "Height": 207.72000122070313
+            },
+            "Name Component": {
+                "Entity Name": "Objective_Box"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 28
             },
             "Color Component": {
@@ -1080,8 +1111,8 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.5400000214576721,
-                    "y": 0.5400000214576721
+                    "x": 0.36000001430511475,
+                    "y": 0.36000001430511475
                 },
                 "Rotation": 0.0
             },
@@ -1095,13 +1126,16 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 367.7400207519531,
-                "Height": 57.78000259399414
+                "Width": 367.5600280761719,
+                "Height": 51.840003967285156
+            },
+            "Name Component": {
+                "Entity Name": "Objective_Text"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 29
             },
             "Color Component": {
@@ -1134,6 +1168,49 @@
                 "isGrid": false,
                 "Width": 96.0,
                 "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_R(1,0)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 30
+            },
+            "Color Component": {
+                "r": 0.03035755455493927,
+                "g": 0.32546359300613403,
+                "b": 0.5529412031173706,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 720.0,
+                "y": 400.0,
+                "z": 1
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Button_Glow"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 199.0,
+                "Height": 196.0
+            },
+            "Name Component": {
+                "Entity Name": "Button_Glow"
             }
         }
     ]

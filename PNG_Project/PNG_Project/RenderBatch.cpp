@@ -218,16 +218,31 @@ namespace png {
 
 	void RenderBatch::Flush() {
 		glUseProgram(ShaderProgam);
+		for (unsigned int i = 0; i < s_Data.TextureSlotIndex; i++) {
+			glActiveTexture(GL_TEXTURE0 + i);
+			glBindTexture(GL_TEXTURE_2D, s_Data.TextureSlots[i]);  // Ensure textures are properly bound
+		}
 
 		GLint texture = glGetUniformLocation(ShaderProgam, "u_Textures");
 		glUniform1iv(texture, 32, sampler2d);
 
 		glBindVertexArray(s_Data.QuadVA);
 		glDrawElements(GL_TRIANGLES, s_Data.IndexCount, GL_UNSIGNED_INT, nullptr);
+
 		RenderStats.DrawCount++;
 
 		s_Data.IndexCount = 0;
 		s_Data.TextureSlotIndex = 1;
+
+		// Cleanup: unbind textures and reset shader program
+		for (unsigned int i = 0; i < s_Data.TextureSlotIndex; i++) {
+			glActiveTexture(GL_TEXTURE0 + i);
+			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind the texture
+		}
+
+		glUseProgram(0);  // Unbind the shader program
+		glBindVertexArray(0);  // Unbind the vertex array
+
 	}
 
 	
@@ -313,28 +328,37 @@ namespace png {
 
 		s_Data.IndexCount += 6;
 	}
-	void printGLMMatrix2(const glm::mat4& matrix) {
-		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
-		for (int i = 0; i < 4; ++i) {
-			std::cout << "| ";
-			for (int j = 0; j < 4; ++j) {
-				std::cout << matrix[i][j] << " ";
-			}
-			std::cout << "|" << std::endl;
-		}
-	}
+
 	void RenderBatch::DrawString(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index, const glm::mat4& vp, const glm::mat4 model) {
+		float textLength{};
+		char prevChar = ' ';
+		for (char c : text) {
+			Character ch = FontRenderer::CharMapList[0][c];
+			FT_Vector kerning = { 0, 0 };
+			if (prevChar != ' ' && (FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
+				FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], prevChar);
+				FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
+				FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
+			}
+			textLength += (ch.Advance >> 6) + static_cast<float>(kerning.x >> 6);
+			//if (!(FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
+			//	std::cout << "Kerning not supported in this font!" << std::endl;
+			//}
 
+			//if (prevChar == 'f' || prevChar == 'd') {
+			//	std::cout << "Letter: " << prevChar << std::endl;
+			//	std::cout << "Kerning x: " << static_cast<float>(kerning.x >> 6) << std::endl;
+			//}
 
+			prevChar = c;
+		}
+
+		prevChar = ' ';
 		float startX = position.x;
 		float startY = position.y;
 		
-		float entityWidth{};
 		glm::vec2 objSize{};
-		for (char c : text) {
-			Character ch = FontRenderer::CharMapList[0][c];
-			entityWidth += ch.Size.x;
-		}
+
 		for (char c : text)
 		{
 			if (s_Data.IndexCount >= MaxIndexCount) {
@@ -342,44 +366,62 @@ namespace png {
 				Flush();
 				BeginBatch();
 			}
+			FT_Vector kerning = { 0, 0 };
+			if (prevChar != ' ' && (FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
+				FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], prevChar);
+				FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
+				FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
+			}
 
 			Character ch = FontRenderer::CharMapList[0][c];
 
-			bool isWideChar = (c == 'w' || c == 'm');
-			//float xpos = startX + (ch.Bearing.x * size.x);
 			float xpos = startX;
+			if (prevChar == 'i' ) {
+				if (c == 'l') {
+					xpos; // Adjust this value as needed for more spacing
+				}
+			}
+			else if (c == 'l') {
+				xpos -= 0.01f;
+			}
+			if (prevChar == 'l') {
+				xpos += 0.005f; // Adjust this value as needed for more spacing
+			}
+			if (prevChar == 'm') {
+				xpos -= 0.001f; // Adjust this value as needed for more spacing
+			}
 
-			// cringe fixed
-			bool isDescender = (c == 'p' || c == 'q' || c == 'g' || c == 'j' || c == 'y');
-			//float ypos = startY + ((ch.Size.y * size.y) / 8.f) - ((ch.Bearing.y * size.y) / (isDescender ? 2.8f : 3.5f));
 			float ypos = startY;
+			float baselineOffset = (ch.Size.y / 2);
+			FontRenderer::faceList[0]->units_per_EM;
+			float advanceInPixels{};
 
-			float w = ch.Size.x * size.x / 100;
-			float h = ch.Size.y * size.y / 100;
-			//std::cout << "Alphabet size is: " << ch.Size.x << std::endl;
-			//std::cout << std::endl;
-			glm::vec4 pos3D = glm::vec4(xpos, ypos, 0.0f, 1.0f);
-			glm::vec4 scale3D = glm::vec4(ch.Size.x / entityWidth, 1, 0.0f, 0.0f);
+			//if (prevChar != ' '){
+			//	FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], prevChar);
+			//	FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
+			//	FT_Vector kerning;
+			//	FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
+			//}
+			advanceInPixels = (ch.Advance >> 6) + static_cast<float>(kerning.x >> 6);
 
+			glm::vec4 pos3D = glm::vec4(xpos + (ch.Bearing.x / textLength), static_cast<float>((-ch.Bearing.y) + baselineOffset) / static_cast<float>(FontRenderer::GetLineHeight()), 0.0f, 1.0f);
+			glm::vec4 scale3D = glm::vec4(ch.Size.x / textLength, static_cast<float>(ch.Size.y)/ static_cast<float>(FontRenderer::GetLineHeight()), 0.0f, 0.0f);
+			glm::vec4 advance3D = glm::vec4(advanceInPixels / textLength, 0.0f, 0.0f, 0.0f);
 
 			glm::vec4 finalPos = vp * model * pos3D;
 			glm::vec4 finalScale = vp * model * scale3D;
+			glm::vec4 finalAdvance = vp * model * advance3D;
 
-			std::cout << "Bearing for: " << c << " " << ch.Bearing.x  << " " << ch.Bearing.y << " " << std::endl;
-			
 			//std::cout << "finalPosV4: " << finalPos.x << " " << finalPos.y << " " << finalPos.z << " " << finalPos.w << std::endl;
 			DrawQuad(glm::vec2(finalPos.x, finalPos.y), glm::vec2(finalScale.x, finalScale.y),
-				color,  // Ensure this is the correct color
+				color,  
 				tex_index,
 				ch.TexCoordX1, ch.TexCoordY2, ch.TexCoordX2, ch.TexCoordY2,
 				ch.TexCoordX1, ch.TexCoordY1, ch.TexCoordX2, ch.TexCoordY1);
 			
-			// this line set the x-bearing(advance for the next ch)
-			//startX += ((isWideChar ? ch.Advance * 0.9f : ch.Advance) / 640.f) * size.x;
-			startX += ch.Size.x / entityWidth;
-
+			startX += advanceInPixels / textLength;
+			prevChar = c;
 		}
-		std::cout << "render width" << startX << std::endl;
 	}
 }
 

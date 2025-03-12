@@ -121,6 +121,8 @@ public:
     static bool spawning;
     static bool fade;
     static bool faded;
+    static bool spaceIsPressed;
+    static bool shiftIsPressed;
     static bool playTransitionAudio;
     static bool audio5;
     static bool audio6;

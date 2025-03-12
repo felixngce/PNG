@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public class TileGemini : tile
+    public class TileGemini : Tile
     {
         protected override void onCreate()
         {
