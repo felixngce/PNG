@@ -139,6 +139,4 @@ namespace png
             tileTex.texture = newTex;
         }
     }
-
 }
-
