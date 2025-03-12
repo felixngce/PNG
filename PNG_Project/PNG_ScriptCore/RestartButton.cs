@@ -38,6 +38,9 @@ namespace png
             //At pause state, cant press restart
             if (PauseMenuController.instance.getPauseMenuState() != PauseMenuController.pauseMenuStateType.kPlaying) return;
 
+            // at option, cant press restart
+            //if (OptionsController.instance.getOptionsState() != OptionsController.optionsStateType.kPlaying) return;
+
             if (glow)
             {
                 colorComponentType colorClass = glowEntity[0].getComponent<colorComponentType>();

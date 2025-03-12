@@ -539,7 +539,7 @@
                 "r": 0.04705847427248955,
                 "g": 0.9504079222679138,
                 "b": 0.671869158744812,
-                "a": 0.6449999809265137
+                "a": 0.009999990463256836
             },
             "Position Component": {
                 "x": -32.573974609375,
@@ -699,7 +699,7 @@
                 "r": 0.7956513166427612,
                 "g": 0.13324105739593506,
                 "b": 0.8941176533699036,
-                "a": 0.843137264251709
+                "a": 0.0
             },
             "Position Component": {
                 "x": 12.0,
@@ -739,7 +739,7 @@
                 "r": 0.27325719594955444,
                 "g": 0.7214901447296143,
                 "b": 0.4287978410720825,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 0.0,
@@ -790,7 +790,7 @@
                 "r": 0.06090235337615013,
                 "g": 0.22331586480140686,
                 "b": 0.6012414693832397,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 0.0,
@@ -830,7 +830,7 @@
                 "r": 0.22108887135982513,
                 "g": 0.3940279185771942,
                 "b": 0.7199004292488098,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 0.0,
@@ -870,7 +870,7 @@
                 "r": 0.14947570860385895,
                 "g": 0.7818939685821533,
                 "b": 0.029363581910729408,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 1.9938774108886719,
@@ -910,7 +910,7 @@
                 "r": 0.17185376584529877,
                 "g": 0.5971164703369141,
                 "b": 0.03229846805334091,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": -400.0,
@@ -939,6 +939,175 @@
             },
             "Name Component": {
                 "Entity Name": "that arrow"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000011111101110",
+                "id": 23
+            },
+            "Color Component": {
+                "r": 0.6595388054847717,
+                "g": 0.6409621238708496,
+                "b": 0.6928769946098328,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -2.3392333984375,
+                "y": 4.684691905975342,
+                "z": 17
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.8399999737739563,
+                    "y": 0.8399999737739563
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "OptionsBackground"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1612.7999267578125,
+                "Height": 907.199951171875
+            },
+            "Script Component": {
+                "Script Name": "png.OptionsCOntroller",
+                "Referenced Entities": [
+                    24,
+                    25,
+                    26,
+                    23
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Background"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 24
+            },
+            "Color Component": {
+                "r": 0.8933619260787964,
+                "g": 0.8031935095787048,
+                "b": 0.1652468740940094,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -234.17138671875,
+                "y": 29.1195068359375,
+                "z": 18
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Music_0"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1472.0,
+                "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "music"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 25
+            },
+            "Color Component": {
+                "r": 0.07719283550977707,
+                "g": 0.4746086597442627,
+                "b": 0.5727948546409607,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -511.903564453125,
+                "y": 354.6673583984375,
+                "z": 20
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.8399999737739563,
+                    "y": 0.8399999737739563
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "BackButton"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 114.23999786376953,
+                "Height": 40.31999969482422
+            },
+            "Name Component": {
+                "Entity Name": "Back Button"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 26
+            },
+            "Color Component": {
+                "r": 0.31703829765319824,
+                "g": 0.16194169223308563,
+                "b": 0.63871830701828,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -8.9989013671875,
+                "y": 74.26202392578125,
+                "z": 19
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "SoundEffects_0"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1009.0,
+                "Height": 95.0
+            },
+            "Name Component": {
+                "Entity Name": "sfx"
             }
         }
     ]

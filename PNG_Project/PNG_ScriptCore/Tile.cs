@@ -26,6 +26,10 @@ namespace png
             //At pause state, cant move tile
             if (PauseMenuController.instance.getPauseMenuState() != PauseMenuController.pauseMenuStateType.kPlaying) return;
 
+            // at option, cant move tile
+            //if (OptionsController.instance.getOptionsState() != OptionsController.optionsStateType.kPlaying) return;
+
+
             // When a tile is being moved, don't allow players to place another tile until it has reached its position
             if (!isDraggable || BoardController.Instance.getIsTileMoving()) return;
             //if (UIController.Instance.restarting) return; // To change
