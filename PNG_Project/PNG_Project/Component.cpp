@@ -19,6 +19,10 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Entity.h"
 
 namespace png {
+	bool positionComponentType::operator==(const positionComponentType& other) const{
+		return pos == other.pos && layer == other.layer;
+	}
+
 	void componentDataBaseType::setID(componentIDType newComponentID) {
 		this->componentID = newComponentID;
 		return;

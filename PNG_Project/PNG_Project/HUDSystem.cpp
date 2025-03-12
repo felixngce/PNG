@@ -2228,6 +2228,12 @@ namespace png
 
 	}
 	void HUDSystem::positionFn() {
+		//Store old value for Cmd Manager
+		positionComponentType oldPos{};
+		oldPos.pos = Vector2DType{ pos[0], pos[1] };
+		oldPos.layer = zComp;
+
+
 		ImGui::SeparatorText("Position");
 
 		float inspectorWidth = ImGui::GetContentRegionAvail().x / 3.0f - 10; // Adjust width
@@ -2246,6 +2252,13 @@ namespace png
 		ImGui::SameLine();
 		if (ImGui::InputFloat("##posZ", &zComp, 1.0f, 1.0f, "%1.f")) {
 			zChanged = true;
+		}
+		//Cmd manager
+		if ((posChanged || zChanged) && HUDSystem::selectedEntity != NO_ENTITY) {
+			positionComponentType newPos{};
+			newPos.pos = Vector2DType{ pos[0], pos[1] };
+			newPos.layer = zComp;
+			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<positionComponentType>>(componentFactory, HUDSystem::selectedEntity, oldPos, newPos));
 		}
 
 		if (posChanged && HUDSystem::selectedEntity != NO_ENTITY) {

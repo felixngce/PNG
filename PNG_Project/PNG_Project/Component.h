@@ -65,6 +65,8 @@ namespace png {
 	struct positionComponentType {
 		Vector2DType pos;
 		size_t layer{};
+
+		bool operator==(const positionComponentType& other) const;
 	};
 
 	struct xformComponentType {
