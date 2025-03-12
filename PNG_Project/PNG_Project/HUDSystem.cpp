@@ -2818,14 +2818,13 @@ namespace png
 				}
 				
 			}
-			static bool moved = false;
 			// Loop through the states to display them
 			for (size_t i = 0; i < selectedController.states.size(); i++) {
 				auto& state = selectedController.states[i];
-				if (state.position.x == UnclashStatePos.x && state.position.y == UnclashStatePos.y && !moved) {
+				if (state.position.x == UnclashStatePos.x && state.position.y == UnclashStatePos.y) {
 					state.position.x += boxSize.x;
 					state.position.x += boxSize.y;
-					moved = true;
+					
 					if (state.position.x >= basePos.x && state.position.y >= basePos.y) {
 						state.position.x -= boxSize.x * 2;
 						state.position.y -= boxSize.y * 2;
@@ -2847,7 +2846,7 @@ namespace png
 
 				if (ImGui::IsMouseClicked(0) && ImGui::IsMouseHoveringRect(statePos, statePos2)) {
 					// This state was clicked, open the animation clip editor window for this state
-					//clipEditorOpen = true;
+					clipEditorOpen = true;
 				}
 				if (ImGui::IsMouseDown(0) && ImGui::IsMouseDragging(0) && ImGui::IsMouseHoveringRect(statePos, statePos2)){
 					std::cout << "STATE POS X" << state.position.x <<std::endl;
