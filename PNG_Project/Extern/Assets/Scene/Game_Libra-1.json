@@ -940,6 +940,94 @@
             "Name Component": {
                 "Entity Name": "that arrow"
             }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010111101110",
+                "id": 23
+            },
+            "Color Component": {
+                "r": 0.91847825050354,
+                "g": 0.31339380145072937,
+                "b": 0.09983456879854202,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 219.706298828125,
+                "y": 384.6317138671875,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.5299999713897705,
+                    "y": 0.5299999713897705
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 365.6999816894531,
+                "Height": 22.78999900817871
+            },
+            "Name Component": {
+                "Entity Name": ""
+            },
+            "Text Component": {
+                "Text": "Drag tiles to make both boards",
+                "Font Type": "Brawler-Bold"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010111101110",
+                "id": 24
+            },
+            "Color Component": {
+                "r": 0.8247957825660706,
+                "g": 0.9295779466629028,
+                "b": 0.7116632461547852,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 284.5252685546875,
+                "y": 420.0,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.5299999713897705,
+                    "y": 0.5299999713897705
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 229.489990234375,
+                "Height": 22.78999900817871
+            },
+            "Name Component": {
+                "Entity Name": ""
+            },
+            "Text Component": {
+                "Text": "mirror one another",
+                "Font Type": "Brawler-Bold"
+            }
         }
     ]
 }

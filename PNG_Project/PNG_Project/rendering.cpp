@@ -524,6 +524,12 @@ namespace png {
 
 		//================ BATCH RENDERING ================//
 		RenderBatch::BeginBatch();
+
+		//std::string fps = "FPS: " + std::string(globalFps);
+		//RenderBatch::DrawString(fps, glm::vec2(-15.f, 5.f),
+		//	glm::vec2(10.f, 10.f),
+		//	glm::vec4(0.66, 0.55, 0.23, 1), 27, 1, 0.05f);
+
 		// Sends game frame to imgui to render as texture
 		for (size_t i = 0; i < componentFactory.getMaxEntity(); i++) {
 			if (componentFactory.hasComponent<textComponentType>(i)
@@ -545,13 +551,10 @@ namespace png {
 				glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
 
 				glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
-
 				glm::mat4 glmXformData{};
 				Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
 				glmXformData = glm::transpose(glmXformData);
-				//std::cout << "Text xformdata" << std::endl;
-				//printGLMMatrix(glmXformData);
-				//std::cout << std::endl;
+
 				RenderBatch::DrawString(text.text, glm::vec2(0, 0),
 					glm::vec2(glmScale.x, glmScale.y),
 					glm::vec4(color.r, color.g, color.b, color.a), 27, vp, glmXformData);
