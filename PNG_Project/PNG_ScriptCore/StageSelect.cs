@@ -9,9 +9,9 @@ namespace png
 {
     public class StageSelect : entityType
     {
+        //0: Libra
+        //1: Gemini
         entityType[] refEntity = null;
-
-        //entityType[] transEntity = null;
 
         bool transitToGame = false;
         bool onUILibra = false;
@@ -19,20 +19,22 @@ namespace png
 
         private positionComponentType libraBtn;
         private positionComponentType geminiBtn;
+
+        private vector2DType libraTexSize;
+        private vector2DType geminiTexSize;
         void onCreate()
         {
             transitToGame = false;
 
-            PlayCustomBGAnimation();
+            //PlayCustomBGAnimation();
             getReferencedEntities(ref refEntity);
 
             libraBtn = refEntity[0].getComponent<positionComponentType>();
-            geminiBtn = refEntity[1].getComponent<positionComponentType>();
+            refEntity[0].getTextureSize(out libraTexSize);
 
-            /*Array.Resize(ref transEntity, refEntity.Count() - 2);
-            transEntity[0] = refEntity[2];
-            //transEntity[0] = refEntity[2];
-            */
+            geminiBtn = refEntity[1].getComponent<positionComponentType>();
+            refEntity[1].getTextureSize(out geminiTexSize);
+
             //Play BGM
             audioType.playBGM("MainBGM");
             audioType.setBGMVol(1.0);
@@ -45,15 +47,14 @@ namespace png
             {
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
             }
             #endregion
-            Console.WriteLine();
             #region UI
             inputType.getCurMousePos(out vector2DType mousePos);
-            getTextureSize(out vector2DType textureSize);
 
-            if (transitToGame) return;
-            if (Utility.isAonB(mousePos, libraBtn.pos, textureSize.x, textureSize.y))
+            #region Libra Button
+            if (Utility.isAonB(mousePos, libraBtn.pos, libraTexSize.x, libraTexSize.y))
             {
                 if (!onUILibra)
                 {
@@ -73,8 +74,9 @@ namespace png
                 toggleHighlightLibraButton(false);
                 onUILibra = false;
             }
+            #endregion
 
-            if (Utility.isAonB(mousePos, geminiBtn.pos, textureSize.x, textureSize.y))
+            if (Utility.isAonB(mousePos, geminiBtn.pos, geminiTexSize.x, geminiTexSize.y))
             {
                 if (!onUIGemini)
                 {
