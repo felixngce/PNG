@@ -32,8 +32,6 @@ namespace png
         
         // for back button
         private bool onUIBack = false;
-
-        // back button pos and scale
         private positionComponentType backBtn;
         private vector2DType backTexSize;
 
@@ -52,9 +50,6 @@ namespace png
         private vector2DType sfxMinusTexSize;
         private bool sfxOnUIPlus = false;
         private bool sfxOnUIMinus = false;
-
-
-
 
         void onCreate()
         {
@@ -88,8 +83,6 @@ namespace png
                 color.a = 0;
                 colorClass.color = color;
             }
-
-
 
         }
 
@@ -278,11 +271,6 @@ namespace png
             }
 
         } // end update
-
-        /*public optionsStateType getOptionsState()
-        {
-            return optionsState;
-        }*/
 
         void toggleHighlightBackButton(bool isHighlight)
         {
