@@ -67,7 +67,7 @@ namespace png {
 	};
 
 	template <typename T>
-	class addComponentCommandType : baseCommandType {
+	class addComponentCommandType : public baseCommandType {
 	public:
 		addComponentCommandType(factoryType& cf, entityType entityID) : baseCommandType(cf), entityID{ entityID } {}
 		void execute() override {
@@ -92,14 +92,14 @@ namespace png {
 			}
 		}
 		void merge(std::unique_ptr<baseCommandType>& otherCmd) override {
-			
+			(void)(otherCmd);
 		}
 	private:
 		entityType entityID;
 	};
 
 	template <typename T>
-	class deleteComponentCommandType : baseCommandType {
+	class deleteComponentCommandType : public baseCommandType {
 	public:
 		deleteComponentCommandType(factoryType& cf, entityType entityID, T oldData) : baseCommandType(cf), entityID{ entityID }, oldData{oldData} {}
 		void execute() override {
@@ -124,19 +124,22 @@ namespace png {
 			}
 		}
 		void merge(std::unique_ptr<baseCommandType>& otherCmd) override {
-
+			(void)(otherCmd);
 		}
 	private:
 		T oldData;
 		entityType entityID;
 	};
 
-	class addObjectCommandType : baseCommandType {
+	class addObjectCommandType : public baseCommandType {
 	public:
+		addObjectCommandType(factoryType& cf) : baseCommandType{ cf }, entityID{} {}
 		void execute() override;
 		void undo() override;
 		bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override;
 		void merge(std::unique_ptr<baseCommandType>& otherCmd) override;
+	private:
+		entityType entityID;
 	};
 
 	class deleteObjectType : baseCommandType {

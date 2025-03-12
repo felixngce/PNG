@@ -50,7 +50,7 @@ namespace png {
 	};
 
 	struct nameComponentType {
-		std::string name;
+		std::string name = "";
 
 		bool operator==(const nameComponentType& other) const;
 	};
@@ -75,7 +75,7 @@ namespace png {
 	};
 
 	struct xformComponentType {
-		Vector2DType scale;
+		Vector2DType scale{1.f, 1.f};
 		float rotation{};
 		
 		bool operator==(const xformComponentType& other) const;
@@ -90,14 +90,14 @@ namespace png {
 	};
 
 	struct textureComponentType {
-		std::string textureName;
+		std::string textureName = "Tile_Cracked_Star_Fill";
 
 		bool operator==(const textureComponentType& other) const;
 	};
 
 	struct spriteSheetComponentType {
-		size_t rows;
-		size_t columns;
+		size_t rows = 1;
+		size_t columns = 1;
 		float animationSpeed;
 
 		bool operator==(const spriteSheetComponentType& other) const;
@@ -119,14 +119,14 @@ namespace png {
 	};
 
 	struct scriptComponentType {
-		std::string scriptName;
+		std::string scriptName = "png.none";
 		std::vector<entityType> referencedEntity;
 
 		bool operator==(const scriptComponentType& other) const;
 	};
 
 	struct animatorComponentType {
-		std::string controller;
+		std::string controller = "testController";
 
 		bool operator==(const animatorComponentType& other) const;
 	};

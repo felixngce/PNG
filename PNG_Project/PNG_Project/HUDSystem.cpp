@@ -1518,7 +1518,8 @@ namespace png
 
 		ImGui::SeparatorText("Object");
 		if (ImGui::Button("Add Game Object")) {
-			componentFactory.addSquareEntity();
+			//componentFactory.addEntity();
+			commandManager.addCommand(std::make_unique<addObjectCommandType>(componentFactory));
 			pngDebug::output("Object Added");
 			objectNames.clear();
 
@@ -2710,7 +2711,7 @@ namespace png
 
 	}
 
-
+	//To Serene: could have use template maybe T_T
 	void HUDSystem::delComponentFn(componentIDType id) {
 		if (selectedEntity == NO_ENTITY) {
 			return;
@@ -2720,52 +2721,89 @@ namespace png
 			break;
 		}
 		case png::componentIDType::kColor: {
-			componentFactory.removeComponent<colorComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<colorComponentType>(HUDSystem::selectedEntity)){
+				colorComponentType oldData = componentFactory.getComponentData<colorComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<colorComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		case png::componentIDType::kPosition: {
-			componentFactory.removeComponent<positionComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<positionComponentType>(HUDSystem::selectedEntity)) {
+				positionComponentType oldData = componentFactory.getComponentData<positionComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<positionComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		case png::componentIDType::kXForm: {
-			componentFactory.removeComponent<xformComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<xformComponentType>(HUDSystem::selectedEntity)) {
+				xformComponentType oldData = componentFactory.getComponentData<xformComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<xformComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		case png::componentIDType::kVelocity: {
-			componentFactory.removeComponent<velocityComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<velocityComponentType>(HUDSystem::selectedEntity)) {
+				velocityComponentType oldData = componentFactory.getComponentData<velocityComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<velocityComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		case png::componentIDType::kXFormMatrix: {
-			componentFactory.removeComponent<xformMatrixComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<xformMatrixComponentType>(HUDSystem::selectedEntity)) {
+				xformMatrixComponentType oldData = componentFactory.getComponentData<xformMatrixComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<xformMatrixComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		case png::componentIDType::kTexture: {
-			componentFactory.removeComponent<textureComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<textureComponentType>(HUDSystem::selectedEntity)) {
+				textureComponentType oldData = componentFactory.getComponentData<textureComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<textureComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+
+			}
 			break;
 		}
 		case png::componentIDType::kSpriteSheet: {
-			componentFactory.removeComponent<spriteSheetComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<spriteSheetComponentType>(HUDSystem::selectedEntity)) {
+				spriteSheetComponentType oldData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<spriteSheetComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		case png::componentIDType::kBoxCollider2D: {
-			componentFactory.removeComponent<boxCollider2DComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity)) {
+				boxCollider2DComponentType oldData = componentFactory.getComponentData<boxCollider2DComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<boxCollider2DComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		case png::componentIDType::kScript: {
-			componentFactory.removeComponent<scriptComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
+				scriptComponentType oldData = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<scriptComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		case png::componentIDType::kName: {
-			componentFactory.removeComponent<nameComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<nameComponentType>(HUDSystem::selectedEntity)) {
+				nameComponentType oldData = componentFactory.getComponentData<nameComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<nameComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		case png::componentIDType::kAnimator: {
 			///TO CHECK W FELIX WHAT COMPONENTS ARE REQUIRED FOR A ANIMATOR
-			componentFactory.removeComponent<animatorComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<animatorComponentType>(HUDSystem::selectedEntity)) {
+				animatorComponentType oldData = componentFactory.getComponentData<animatorComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<animatorComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		case png::componentIDType::kText: {
-			componentFactory.removeComponent<textComponentType>(selectedEntity);
+			if (componentFactory.hasComponent<textComponentType>(HUDSystem::selectedEntity)) {
+				textComponentType oldData = componentFactory.getComponentData<textComponentType>(HUDSystem::selectedEntity);
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<textComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+			}
 			break;
 		}
 		default: {
@@ -2794,12 +2832,13 @@ namespace png
 			if (componentFactory.hasComponent<colorComponentType>(selectedEntity)) {
 				return;
 			}
-			colorComponentType comp;
+			/*colorComponentType comp;
 			comp.a = 255;
 			comp.r = 255;
 			comp.g = 255;
 			comp.b = 255;
-			componentFactory.setComponent<colorComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<colorComponentType>(selectedEntity, comp);*/
+			commandManager.addCommand(std::make_unique<addComponentCommandType<colorComponentType>>(componentFactory, HUDSystem::selectedEntity));
 			break;
 		}
 		case png::componentIDType::kPosition: {
