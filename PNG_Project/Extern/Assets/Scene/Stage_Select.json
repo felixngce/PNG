@@ -70,7 +70,8 @@
                 "Script Name": "png.StageSelect",
                 "Referenced Entities": [
                     4,
-                    5
+                    5,
+                    1
                 ]
             },
             "Name Component": {

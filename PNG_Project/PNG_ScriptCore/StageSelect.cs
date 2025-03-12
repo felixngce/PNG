@@ -12,19 +12,24 @@ namespace png
         //0: Libra
         //1: Gemini
         entityType[] refEntity = null;
+        entityType[] transEntity = null;
 
-        bool transitToGame = false;
+        bool transitToLibraLevelSelect = false;
+        bool transitToGeminiLevelSelect = false;
         bool onUILibra = false;
         bool onUIGemini = false;
 
         private positionComponentType libraBtn;
         private positionComponentType geminiBtn;
+        private positionComponentType blackScreen;
 
         private vector2DType libraTexSize;
         private vector2DType geminiTexSize;
+        private vector2DType blackScreenTexSize;
         void onCreate()
         {
-            transitToGame = false;
+            transitToLibraLevelSelect = false;
+            transitToGeminiLevelSelect = false;
 
             //PlayCustomBGAnimation();
             getReferencedEntities(ref refEntity);
@@ -35,17 +40,31 @@ namespace png
             geminiBtn = refEntity[1].getComponent<positionComponentType>();
             refEntity[1].getTextureSize(out geminiTexSize);
 
+            blackScreen = refEntity[2].getComponent<positionComponentType>();
+            refEntity[2].getTextureSize(out blackScreenTexSize);
+
+            Array.Resize(ref transEntity, refEntity.Count() - 2);
+            transEntity[0] = refEntity[2];
+
+
             //Play BGM
-            audioType.playBGM("MainBGM");
-            audioType.setBGMVol(1.0);
+            //audioType.playBGM("MainBGM");
+            //audioType.setBGMVol(1.0);
         }
 
         void onUpdate(double dt)
         {
             #region Start Game
-            if (transitToGame)
+            if (transitToLibraLevelSelect)
             {
+                sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+
+            if (transitToGeminiLevelSelect)
+            {
+                sceneType.endSceneTransition("Game_Gemini-2", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -66,7 +85,7 @@ namespace png
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("StartGame");
-                    transitToGame = true;
+                    transitToLibraLevelSelect = true;
                 }
             }
             else
@@ -76,6 +95,7 @@ namespace png
             }
             #endregion
 
+            #region Gemini Button
             if (Utility.isAonB(mousePos, geminiBtn.pos, geminiTexSize.x, geminiTexSize.y))
             {
                 if (!onUIGemini)
@@ -88,7 +108,7 @@ namespace png
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("StartGame");
-                    transitToGame = true;
+                   transitToGeminiLevelSelect = true;
 
                 }
             }
@@ -97,6 +117,7 @@ namespace png
                 toggleHighlightGeminiButton(false);
                 onUIGemini = false;
             }
+            #endregion
             #endregion
         }
 

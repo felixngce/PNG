@@ -141,8 +141,22 @@ namespace png
         // TO CHANGE
         private string getSceneToLoad()
         {
+            #region Level Select
+            if (sceneType.getCurrentScene() == "Stage_Select")
+            {
+                return "Stage_Select";
+            }
+            else if (sceneType.getCurrentScene() == "Stage_Select_Gemini")
+            {
+                return "Stage_Select_Gemini";
+            }
+            else if (sceneType.getCurrentScene() == "Stage_Select_Libra")
+            {
+                return "Stage_Select_Libra";
+            }
+            #endregion
             #region Libra Level Scene Loads
-            if (sceneType.getCurrentScene() == "Game_Libra-1")
+            else if (sceneType.getCurrentScene() == "Game_Libra-1")
             {
                 return "Stage_Select";
             }

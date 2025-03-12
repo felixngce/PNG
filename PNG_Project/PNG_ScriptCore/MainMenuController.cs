@@ -42,7 +42,7 @@ namespace png
             if (exiting)
             {
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
-                sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 2.5);
             }
             #endregion
 
