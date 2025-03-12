@@ -163,6 +163,10 @@ namespace png
                 }
 
                 // music stuff
+                // current music vol
+                double currentVolume = audioType.getBGMVol();
+                Console.WriteLine($"Current BGM Volume: {currentVolume}");
+
                 // music +
                 if (Utility.isAonB(mousePos, musicPlusButton.pos, musicPlusTexSize.x, musicPlusTexSize.y))
                 {
@@ -175,8 +179,14 @@ namespace png
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
-                        //internalCall.getBGMVol();
-               
+                        
+
+                        // increase music
+                        double newVolume = Math.Min(1.0, currentVolume + 0.1);
+                        audioType.setBGMVol(newVolume);
+                        Console.WriteLine($"New BGM Volume: {newVolume}");
+
+
                     }
                 }
                 else
@@ -198,6 +208,11 @@ namespace png
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         //internalCall.getBGMVol();
+
+                        // decrease music
+                        double newVolume = Math.Max(0.0, currentVolume - 0.1);
+                        audioType.setBGMVol(newVolume);
+                        Console.WriteLine($"New BGM Volume: {newVolume}");
                     }
                 }
                 else
@@ -207,6 +222,10 @@ namespace png
                 }
 
                 // sfx stuff
+                // current sfx
+                double currentSFXVolume = audioType.getSFXVol();
+                Console.WriteLine($"Current SFX Volume: {currentSFXVolume}");
+
                 // sfx +
                 if (Utility.isAonB(mousePos, sfxPlusButton.pos, sfxPlusTexSize.x, sfxPlusTexSize.y))
                 {
@@ -220,6 +239,9 @@ namespace png
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         //internalCall.getSFXVol();
+                        double newSFXVolume = Math.Min(1.0, currentSFXVolume + 0.1);
+                        audioType.setBGMVol(newSFXVolume);
+                        Console.WriteLine($"New SFX Volume: {newSFXVolume}");
                     }
                 }
                 else
@@ -241,6 +263,10 @@ namespace png
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         //internalCall.getSFXVol();
+
+                        double newSFXVolume = Math.Max(0.0, currentSFXVolume - 0.1);
+                        audioType.setSFXVol(newSFXVolume);
+                        Console.WriteLine($"New SFX Volume: {newSFXVolume}");
                     }
                 }
                 else
@@ -281,48 +307,5 @@ namespace png
             tileTex.texture = newTex;
 
         }
-        /*
-        // music
-        // Increase music volume function
-        void increaseMusicVolume()
-        {
-            double currentVolume = audioType.getBGMVol();
-            currentVolume += 0.1; // Step size
-            currentVolume = Math.Min(1.0, currentVolume); // Limit to max 1.0
-            audioType.setBGMVol(currentVolume);
-            Console.WriteLine($"Volume increased to: {currentVolume}");
-        }
-
-        // Decrease volume function
-        void decreaseMusicVolume()
-        {
-            double currentVolume = audioType.getBGMVol();
-            currentVolume -= 0.1; // Step size
-            currentVolume = Math.Max(0.0, currentVolume); // Limit to min 0.0
-            audioType.setBGMVol(currentVolume);
-            Console.WriteLine($"Volume decreased to: {currentVolume}");
-        }
-
-        // SFX
-        // Increase sfx volume function
-        void increaseSFXVolume()
-        {
-            double currentVolume = audioType.getSFXVol();
-            currentVolume += 0.1; // Step size
-            currentVolume = Math.Min(1.0, currentVolume); // Limit to max 1.0
-            audioType.setBGMVol(currentVolume);
-            Console.WriteLine($"Volume increased to: {currentVolume}");
-        }
-
-        // Decrease volume function
-        void decreaseSFXVolume()
-        {
-            double currentVolume = audioType.getSFXVol();
-            currentVolume -= 0.1; // Step size
-            currentVolume = Math.Max(0.0, currentVolume); // Limit to min 0.0
-            audioType.setBGMVol(currentVolume);
-            Console.WriteLine($"Volume decreased to: {currentVolume}");
-        }
-        */
     }
 }
