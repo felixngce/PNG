@@ -39,7 +39,7 @@ namespace png
             if (PauseMenuController.instance.getPauseMenuState() != PauseMenuController.pauseMenuStateType.kPlaying) return;
 
             // at option, cant press restart
-            //if (OptionsController.instance.getOptionsState() != OptionsController.optionsStateType.kPlaying) return;
+            //if (OptionsCOntroller.instance.getOptionsState() != OptionsCOntroller.optionsStateType.kPause) return;
 
             if (glow)
             {

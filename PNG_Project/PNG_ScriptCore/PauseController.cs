@@ -152,13 +152,28 @@ namespace png
                         pauseMenuState = pauseMenuStateType.kOption;
                         Console.WriteLine("Options Pressed");
                         optionsPressed = true;
+
+                    }
+                    //optionsPressed = false;
+                    if (optionsPressed)
+                    {
+                        // if option pressed, unsee this pause menu
+                        for (int i = 0; i < refEntity.Count(); i++)
+                        {
+                            colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                            colorType color = colorClass.color;
+                            color.a = 0;
+                            colorClass.color = color;
+                        }
+
                     }
                 }
+                
                 else
                 {
                     toggleHighlightOptionsButton(false);
                     onUIOptions = false;
-                    optionsPressed = false;
+                    
                 }
                 #endregion
 
@@ -200,6 +215,12 @@ namespace png
                 }
             }
             #endregion
+
+            if (OptionsCOntroller.backPressed)
+            {
+                pauseMenuState = pauseMenuStateType.kPaused;
+
+            }
 
         } // end update
 

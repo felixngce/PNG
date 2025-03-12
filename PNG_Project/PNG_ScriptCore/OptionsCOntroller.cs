@@ -10,6 +10,13 @@ namespace png
     internal class OptionsCOntroller : entityType
     {
         public static OptionsCOntroller instance;
+        public static bool backPressed = false;
+
+        public enum optionsStateType
+        {
+            kPause,
+            kOptions,
+        }
 
         // 3: background
         // 0: music
@@ -17,6 +24,8 @@ namespace png
         // 1: back
         entityType[] refEntity = null;
 
+        private optionsStateType optionsState = optionsStateType.kPause;
+        
         private bool onUIBack = false;
 
         private positionComponentType backBtn;
@@ -46,18 +55,37 @@ namespace png
 
         void onUpdate(double dt)
         {
-            if (PauseMenuController.optionsPressed)
+            if (optionsState == optionsStateType.kPause)
             {
-
+                // disable options entity
                 for (int i = 0; i < refEntity.Count(); i++)
                 {
-                    
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                // if optionsPressed during the pausemenu state
+                if (PauseMenuController.optionsPressed)
+                {
+                    optionsState = optionsStateType.kOptions;
+                    Console.WriteLine("Change to options State");
+                }
+                PauseMenuController.optionsPressed = false;
+            }
+
+            else if (optionsState == optionsStateType.kOptions)
+            {
+                // show options entity
+                for (int i = 0; i < refEntity.Count(); i++)
+                {
+
                     colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
                     colorType color = colorClass.color;
                     color.a = 1;
                     colorClass.color = color;
                 }
-
                 // mouse UI
                 inputType.getCurMousePos(out vector2DType mousePos);
                 getTextureSize(out vector2DType textureSize);
@@ -74,27 +102,34 @@ namespace png
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
-                        
+                        optionsState = optionsStateType.kPause;
                         Console.WriteLine("back Pressed");
-                       
+                        backPressed = true;
+
                     }
                 }
                 else
                 {
                     toggleHighlightBackButton(false);
                     onUIBack = false;
-                    
+
                 }
+
+                /*if (PauseMenuController.optionsPressed)
+                {
+                    optionsState = optionsStateType.kOptions;
+                    //backPressed = false;
+                }*/
+
             }
 
-            
+        } // end update
 
+        /*public optionsStateType getOptionsState()
+        {
+            return optionsState;
+        }*/
 
-
-
-
-
-        }
         void toggleHighlightBackButton(bool isHighlight)
         {
             textureComponentType tileTex = backBtn.entity.getComponent<textureComponentType>();
