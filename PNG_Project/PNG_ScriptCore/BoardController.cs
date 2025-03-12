@@ -302,22 +302,25 @@ namespace png
 
             for (int i = 0; i < leftGrids.Count(); i++)
             {
-                await Task.Delay(100); // Wait 0.1 seconds
+                bool leftValid = leftGrids[i].getGridType() != -1;
+                bool rightValid = rightGrids[i].getGridType() != -1;
 
-                /// PLAY CHECK AUDIO HERE
-                /// 
-                if (leftGrids[i].getGridType() != -1)
+                if (leftValid)
                 {
+                    await Task.Delay(100); // Wait 0.1 seconds
                     leftGrids[i].toggleHighlight(true);
+                    /// PLAY CHECK AUDIO HERE
                 }
-                if (rightGrids[i].getGridType() != -1)
+
+                if (rightValid)
                 {
+                    await Task.Delay(100); // Wait 0.1 seconds
                     rightGrids[i].toggleHighlight(true);
+                    /// PLAY CHECK AUDIO HERE
                 }
             }
 
             await Task.Delay(500); // Wait 0.5 seconds before handling win
-
             gameController.Instance.handleWin();
         }
         #endregion
