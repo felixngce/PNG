@@ -30,6 +30,23 @@ namespace png
         bool transitToLevel_3 = false;
         bool onUILevel_3 = false;
 
+        bool transitToLevel_41 = false;
+        bool onUILevel_41 = false;
+
+        bool transitToLevel_42 = false;
+        bool onUILevel_42 = false;
+
+        bool transitToLevel_5 = false;
+        bool onUILevel_5 = false;
+
+        bool transitToLevel_6 = false;
+        bool onUILevel_6 = false;
+
+        bool transitToLevel_7 = false;
+        bool onUILevel_7 = false;
+
+        bool transitToLevel_back = false;
+        bool onUILevel_back = false;
 
 
         private positionComponentType Level_1_Btn;
@@ -40,6 +57,7 @@ namespace png
         private positionComponentType Level_5_Btn;
         private positionComponentType Level_6_Btn;
         private positionComponentType Level_7_Btn;
+        private positionComponentType back_Btn;
         private positionComponentType blackScreen;
 
 
@@ -52,6 +70,7 @@ namespace png
         private vector2DType TexSize_5;
         private vector2DType TexSize_6;
         private vector2DType TexSize_7;
+        private vector2DType TexSize_backBtn;
         private vector2DType blackScreenTexSize;
 
         vector2DType currentCameraPos;
@@ -68,6 +87,12 @@ namespace png
             transitToLevel_1 = false;
             transitToLevel_2 = false;
             transitToLevel_3 = false;
+            transitToLevel_41 = false;
+            transitToLevel_42 = false;
+            transitToLevel_5 = false;
+            transitToLevel_6 = false;
+            transitToLevel_7 = false;
+            transitToLevel_back = false;
 
             getReferencedEntities(ref refEntity);
 
@@ -95,11 +120,14 @@ namespace png
             Level_7_Btn = refEntity[7].getComponent<positionComponentType>();
             refEntity[7].getTextureSize(out TexSize_7);
 
-            blackScreen = refEntity[8].getComponent<positionComponentType>();
-            refEntity[8].getTextureSize(out blackScreenTexSize);
+            back_Btn = refEntity[8].getComponent<positionComponentType>();
+            refEntity[8].getTextureSize(out TexSize_backBtn);
 
-            Array.Resize(ref transEntity, refEntity.Count() - 8);
-            transEntity[0] = refEntity[8];
+            blackScreen = refEntity[9].getComponent<positionComponentType>();
+            refEntity[9].getTextureSize(out blackScreenTexSize);
+
+            Array.Resize(ref transEntity, refEntity.Count() - 9);
+            transEntity[0] = refEntity[9];
 
             InitializeButtons();
             UpdateLevelTextures("Libra"); // Example stage
@@ -129,7 +157,55 @@ namespace png
             if (transitToLevel_3)
             {
 
+                sceneType.endSceneTransition("Game_Libra-3", transitionFunction, transEntity, dt, 0);
+                cameraType.setPosition(defaultCameraPos);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToLevel_41)
+            {
+
                 sceneType.endSceneTransition("Game_Libra-4", transitionFunction, transEntity, dt, 0);
+                cameraType.setPosition(defaultCameraPos);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToLevel_42)
+            {
+
+                sceneType.endSceneTransition("Game_Libra-5", transitionFunction, transEntity, dt, 0);
+                cameraType.setPosition(defaultCameraPos);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToLevel_5)
+            {
+
+                sceneType.endSceneTransition("Game_Libra-6", transitionFunction, transEntity, dt, 0);
+                cameraType.setPosition(defaultCameraPos);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToLevel_6)
+            {
+
+                sceneType.endSceneTransition("Game_Libra-7", transitionFunction, transEntity, dt, 0);
+                cameraType.setPosition(defaultCameraPos);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToLevel_7)
+            {
+
+                sceneType.endSceneTransition("Game_Libra-8", transitionFunction, transEntity, dt, 0);
+                cameraType.setPosition(defaultCameraPos);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToLevel_back)
+            {
+
+                sceneType.endSceneTransition("Stage_Select_Libra", transitionFunction, transEntity, dt, 0);
                 cameraType.setPosition(defaultCameraPos);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
@@ -168,8 +244,8 @@ namespace png
                 #endregion
 
 
-                #region UI
-                inputType.getCurMousePos(out vector2DType mousePos);
+            #region UI
+            inputType.getCurMousePos(out vector2DType mousePos);
             #region Level 1 Button
             if (Utility.isAonB(mousePos, Level_1_Btn.pos, TexSize_1.x, TexSize_1.y))
             {
@@ -193,7 +269,6 @@ namespace png
                 onUILevel_1 = false;
             }
             #endregion
-
 
             #region Level 2 Button
             if (Utility.isAonB(mousePos, Level_2_Btn.pos, TexSize_2.x, TexSize_2.y))
@@ -246,6 +321,163 @@ namespace png
                 onUILevel_3 = false;
             }
             #endregion
+
+            #region Level 41 Button
+            if (Utility.isAonB(mousePos, Level_41_Btn.pos, TexSize_41.x, TexSize_41.y))
+            {
+                textureComponentType tileTex = getComponent<textureComponentType>();
+                textureType newTex = tileTex.texture;
+                Console.WriteLine("hello");
+                if (!onUILevel_41 && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("UIHover");
+                    onUILevel_41 = true;
+                }
+                toggleHighlightLevelButton(true, Level_41_Btn);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT) && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("StartGame");
+                    transitToLevel_41 = true;
+                }
+            }
+            else
+            {
+                toggleHighlightLevelButton(false, Level_41_Btn);
+                onUILevel_41 = false;
+            }
+            #endregion
+
+            #region Level 42 Button
+            if (Utility.isAonB(mousePos, Level_42_Btn.pos, TexSize_42.x, TexSize_42.y))
+            {
+                textureComponentType tileTex = getComponent<textureComponentType>();
+                textureType newTex = tileTex.texture;
+                Console.WriteLine("hello");
+                if (!onUILevel_42 && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("UIHover");
+                    onUILevel_42 = true;
+                }
+                toggleHighlightLevelButton(true, Level_42_Btn);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT) && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("StartGame");
+                    transitToLevel_42 = true;
+                }
+            }
+            else
+            {
+                toggleHighlightLevelButton(false, Level_42_Btn);
+                onUILevel_42 = false;
+            }
+            #endregion
+
+            #region Level 5 Button
+            if (Utility.isAonB(mousePos, Level_5_Btn.pos, TexSize_5.x, TexSize_5.y))
+            {
+                textureComponentType tileTex = getComponent<textureComponentType>();
+                textureType newTex = tileTex.texture;
+                Console.WriteLine("hello");
+                if (!onUILevel_5 && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("UIHover");
+                    onUILevel_5 = true;
+                }
+                toggleHighlightLevelButton(true, Level_5_Btn);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT) && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("StartGame");
+                    transitToLevel_5 = true;
+                }
+            }
+            else
+            {
+                toggleHighlightLevelButton(false, Level_5_Btn);
+                onUILevel_5 = false;
+            }
+            #endregion
+
+            #region Level 6 Button
+            if (Utility.isAonB(mousePos, Level_6_Btn.pos, TexSize_6.x, TexSize_6.y))
+            {
+                textureComponentType tileTex = getComponent<textureComponentType>();
+                textureType newTex = tileTex.texture;
+                Console.WriteLine("hello");
+                if (!onUILevel_6 && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("UIHover");
+                    onUILevel_6 = true;
+                }
+                toggleHighlightLevelButton(true, Level_6_Btn);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT) && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("StartGame");
+                    transitToLevel_6 = true;
+                }
+            }
+            else
+            {
+                toggleHighlightLevelButton(false, Level_6_Btn);
+                onUILevel_6 = false;
+            }
+            #endregion
+
+            #region Level 7 Button
+            if (Utility.isAonB(mousePos, Level_7_Btn.pos, TexSize_7.x, TexSize_7.y))
+            {
+                textureComponentType tileTex = getComponent<textureComponentType>();
+                textureType newTex = tileTex.texture;
+                Console.WriteLine("hello");
+                if (!onUILevel_7 && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("UIHover");
+                    onUILevel_7 = true;
+                }
+                toggleHighlightLevelButton(true, Level_7_Btn);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT) && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("StartGame");
+                    transitToLevel_7 = true;
+                }
+            }
+            else
+            {
+                toggleHighlightLevelButton(false, Level_7_Btn);
+                onUILevel_7 = false;
+            }
+            #endregion
+
+            #region Back Button
+            if (Utility.isAonB(mousePos, back_Btn.pos, TexSize_backBtn.x, TexSize_backBtn.y))
+            {
+                textureComponentType tileTex = getComponent<textureComponentType>();
+                textureType newTex = tileTex.texture;
+                Console.WriteLine("hello");
+                if (!onUILevel_back && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("UIHover");
+                    onUILevel_back = true;
+                }
+                toggleHighlightLevelButton(true, back_Btn);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT) && newTex.textureName != "Button Level_Locked")
+                {
+                    audioType.playSFX("StartGame");
+                    transitToLevel_back = true;
+                }
+            }
+            else
+            {
+                toggleHighlightLevelButton(false, back_Btn);
+                onUILevel_back = false;
+            }
+            #endregion
+
             #endregion
 
 
@@ -299,9 +531,16 @@ namespace png
             {
                 newTex.textureName = "Button Level_CompletedLevel_Normal";
             }
-            else
+            else if (newTex.textureName == "BackSelected" && isHighlight)
             {
-                
+                newTex.textureName = "BackSelected_Glow";
+            }
+            else if (newTex.textureName == "BackSelected_Glow" && !isHighlight)
+            {
+                newTex.textureName = "BackSelected";
+            }
+            else
+            { 
                 return;
             }
 
@@ -357,6 +596,8 @@ namespace png
 
         private void UpdateLevelTextures(string stage)
         {
+            bool allLevelsCompleted = true; // Track if all levels are completed
+
             foreach (var entry in levelButtons)
             {
                 int level = entry.Key + 1;
@@ -366,12 +607,23 @@ namespace png
                 // Get the level status from the ProgressionController
                levelstatus status = ProgressionController.Instance.getLevelStatus(stage, level);
 
+                // If at least one level is not completed, set flag to false
+                if (status != levelstatus.kCompleted)
+                {
+                    allLevelsCompleted = false;
+                }
+
                 // Get the correct texture based on the status
                 if (levelTextures.TryGetValue(status, out string fileName))
                 {
                     ApplyTexture(button, fileName);
                     Console.WriteLine($"Stage: {stage}, Level {level} -> Texture: {fileName}\n Value: {button}");
                 }
+            }
+            //If Level 8 is completed, transition back to Stage Select
+            if (allLevelsCompleted)
+            {
+                Console.WriteLine("All levels completed! Transitioning to Stage Select...");
             }
         }
 
