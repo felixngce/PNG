@@ -48,8 +48,8 @@ namespace png
 
 
             //Play BGM
-            //audioType.playBGM("MainBGM");
-            //audioType.setBGMVol(1.0);
+            audioType.playBGM("MainBGM");
+            audioType.setBGMVol(1.0);
         }
 
         void onUpdate(double dt)
