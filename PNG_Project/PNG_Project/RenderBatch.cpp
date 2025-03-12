@@ -384,6 +384,11 @@ namespace png {
 			else if (c == 'l') {
 				xpos -= 0.01f;
 			}
+			if (prevChar == 'm') {
+				if (c == 'i') {
+					xpos -= 0.025f; // Adjust this value as needed for more spacing
+				}
+			}
 			if (prevChar == 'l') {
 				xpos += 0.005f; // Adjust this value as needed for more spacing
 			}
