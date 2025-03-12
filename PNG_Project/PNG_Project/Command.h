@@ -8,6 +8,7 @@
 This file defines different type of command for the command manager
 **************************************************************************/
 #include <iostream>
+#include <type_traits>
 
 #include "Factory.h"
 
@@ -38,10 +39,14 @@ namespace png {
 			std::cerr << "changeComponentData undoed" << std::endl;
 			componentFactory.setComponent<T>(entityID, oldData);
 		}
-		bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override {
+		virtual bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			//Check whether the same type as this cmd using dynamic cast
 			changeComponentDataCommandType<T>* derivedCmd = dynamic_cast<changeComponentDataCommandType<T>*>(otherCmd.get());
 			if (derivedCmd == nullptr) {
+				return false;
+			}
+			//Dont want to merge script component cmd
+			else if (std::is_same<T, scriptComponentType>::value || std::is_same<T, spriteSheetComponentType>::value) {
 				return false;
 			}
 			else {

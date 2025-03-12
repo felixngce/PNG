@@ -51,6 +51,8 @@ namespace png {
 
 	struct nameComponentType {
 		std::string name;
+
+		bool operator==(const nameComponentType& other) const;
 	};
 
 	struct colorComponentType {
@@ -58,6 +60,9 @@ namespace png {
 		float g;
 		float b; 
 		float a = 1;
+
+		bool operator==(const colorComponentType& other) const;
+		bool operator!=(const colorComponentType& other) const;
 	};
 
 
@@ -86,12 +91,17 @@ namespace png {
 
 	struct textureComponentType {
 		std::string textureName;
+
+		bool operator==(const textureComponentType& other) const;
 	};
 
 	struct spriteSheetComponentType {
 		size_t rows;
 		size_t columns;
 		float animationSpeed;
+
+		bool operator==(const spriteSheetComponentType& other) const;
+		bool operator!=(const spriteSheetComponentType& other) const;
 	};
 
 	struct audioComponentType {
@@ -104,15 +114,21 @@ namespace png {
 	struct boxCollider2DComponentType {		
 		float width, height;
 		bool isGrid;
+
+		bool operator==(const boxCollider2DComponentType& other) const;
 	};
 
 	struct scriptComponentType {
 		std::string scriptName;
 		std::vector<entityType> referencedEntity;
+
+		bool operator==(const scriptComponentType& other) const;
 	};
 
 	struct animatorComponentType {
 		std::string controller;
+
+		bool operator==(const animatorComponentType& other) const;
 	};
 	////////////
 	struct textComponentType {

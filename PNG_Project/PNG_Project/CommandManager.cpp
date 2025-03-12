@@ -9,12 +9,12 @@ namespace png {
 		if (!commandHistory.empty() && currentIndex <= static_cast<int>(commandHistory.size() - 1)) {
 			commandHistory.erase(commandHistory.begin() + (currentIndex + 1), commandHistory.end());
 		}
-		
 
 		//Check whether can merge with the last cmd
 		if (!commandHistory.empty() && commandHistory[currentIndex]->canMerge(newCmd)) {
 			//merge latest cmd with the newCmd
 			commandHistory[currentIndex]->merge(newCmd);
+			std::cerr << "merge" << std::endl;
 		}
 		else {
 			commandHistory.emplace_back(std::move(newCmd));
