@@ -1,0 +1,109 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using static System.TimeZoneInfo;
+
+namespace png
+{
+    public class RestartButton : entityType
+    {
+        private entityType[] glowEntity = null;
+        private positionComponentType restartBtnPos;
+
+        private bool onUI = false;
+        private bool glow = false;
+        private bool increasing = true; // Track direction of fade
+        private double glowTimer = 0f; // Time tracker
+        private double glowDuration = 0.5; // How fast the glow flickers between states
+
+        public static RestartButton Instance;
+
+        void onCreate()
+        {
+            Instance = this;
+            getReferencedEntities(ref glowEntity);
+            restartBtnPos = getComponent<positionComponentType>();
+
+            // Start the glow transparent
+            colorComponentType colorClass = glowEntity[0].getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 0;
+            colorClass.color = color;
+        }
+
+        void onUpdate(double dt)
+        {
+            //At pause state, cant press restart
+            if (PauseMenuController.instance.getPauseMenuState() != PauseMenuController.pauseMenuStateType.kPlaying) return;
+
+            if (glow)
+            {
+                colorComponentType colorClass = glowEntity[0].getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+
+                // Increase or decrease the glowTimer
+                if (increasing)
+                {
+                    glowTimer += dt / glowDuration; // Increase over time
+                    if (glowTimer >= 1f)
+                    {
+                        glowTimer = 1f;
+                        increasing = false; // Start decreasing
+                    }
+                }
+                else
+                {
+                    glowTimer -= dt / glowDuration; // Decrease over time
+                    if (glowTimer <= 0f)
+                    {
+                        glowTimer = 0f;
+                        increasing = true; // Start increasing again
+                    }
+                }
+
+                color.a = (float)glowTimer; // Set alpha between 0 and 1
+                colorClass.color = color;
+            }
+
+            //Check for clicking of restart button
+            inputType.getCurMousePos(out vector2DType mousePos);
+            getTextureSize(out vector2DType textureSize);
+            if (!gameController.Instance.getIsChecking() && Utility.isAonB(mousePos, restartBtnPos.pos, textureSize.x, textureSize.y))
+            {
+                if (!onUI)
+                {
+                    audioType.playSFX("UIHover");
+                    onUI = true;
+                }
+
+                ToggleRestartHighlight(true);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                {
+                    audioType.playSFX("Restart");
+                    UIController.Instance.Restart();
+                }
+            }
+            else
+            {
+                ToggleRestartHighlight(false);
+                onUI = false;
+            }
+        }
+
+        public void GlowAlert()
+        {
+            glow = true;
+        }
+
+        public void ToggleRestartHighlight(bool isHighlight)
+        {
+            textureComponentType tileTex = getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Restart_Button_Glow" : "Reset_Button";
+            tileTex.texture = newTex;
+        }
+    }
+}

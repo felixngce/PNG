@@ -23,8 +23,8 @@ namespace png
         //Assume is rectangle grid 
         //Assumption of function:
         //1. All left, right, level and ref grid must be at the same size
-        //2. Grid entity ID must exist in the map (doesnt need reference anymore)
-        //3. Text seperating left and right grid must be "Left:" and "Right:"
+        //2. Grid entity ID must exist in the map (doesn't need reference anymore)
+        //3. Text separating left and right grid must be "Left:" and "Right:"
         //4. File exist at both of the file
         public void initializeGrids(string levelName)
         {
@@ -204,7 +204,7 @@ namespace png
             }
         }
 
-        public void placeTile(boardGrid targetGrid, tile tile)
+        public void placeTile(boardGrid targetGrid, Tile tile)
         {
             targetGrid.setActiveTile(tile);
             checkBoardSymmetry();
@@ -242,6 +242,11 @@ namespace png
             {
                 activeGrid.handleTileMove(oppositeTile);
             }
+            else
+            {
+                activeGrid.setActiveTile(null);
+            }
+
             activeGrid.setGridType(oppositeGridType);
 
             oppositeGrid.handleTileMove(activeTile);
@@ -249,7 +254,7 @@ namespace png
         }
 
         #region Visual Aids
-        public void highlightPlaceableGrids(tile tile)
+        public void highlightPlaceableGrids(Tile tile)
         {
             for (int i = 0; i < leftGrids.Length; i++)
             {
@@ -290,22 +295,6 @@ namespace png
                 rightGrids[j].toggleHighlight(false);
             }
         }
-        #endregion
-
-        public void checkBoardSymmetry()
-        {
-            // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
-            for (int i = 0; i < leftGrids.Count(); i++)
-            {
-                if (leftGrids[i].getGridType() != rightGrids[i].getGridType())
-                {
-                    // No win
-                    return;
-                }
-            }
-            gameController.Instance.setIsChecking();
-            TriggerCheckSequenceHighlight();
-        }
 
         private async void TriggerCheckSequenceHighlight()
         {
@@ -331,579 +320,44 @@ namespace png
 
             gameController.Instance.handleWin();
         }
+        #endregion
 
-        //private int getGridType(int entityIndex, boardSide side)
-        //{
-        //    int gridType = 0; // default 0 = empty grid; 1 = white star
+        public void checkBoardSymmetry()
+        {
+            // Every time a tile is used, it checks
+            Inventory.Instance.TileUsed();
 
-        //    string sceneString = sceneType.getCurrentScene();
+            // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
+            for (int i = 0; i < leftGrids.Count(); i++)
+            {
+                //Console.WriteLine($"left grid {i}: {leftGrids[i].getGridType()}");
+                //Console.WriteLine($"right grid {i}: {rightGrids[i].getGridType()}");
 
-        //    if (sceneString == "Game_Libra-1")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                    gridType = 0;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-2")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 3:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-3")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 1:
-        //                    gridType = 1;
-        //                    break;
-        //                case 5:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 1:
-        //                    gridType = 1;
-        //                    break;
-        //                case 2:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-4")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 2:
-        //                case 6:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 4:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-5")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 1:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-6")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 1:
-        //                case 3:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 3:
-        //                case 4:
-        //                case 5:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-7")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 2:
-        //                case 3:
-        //                case 4:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                case 2:
-        //                case 5:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-8")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 1:
-        //                case 5:
-        //                case 6:
-        //                case 7:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                case 2:
-        //                case 4:
-        //                case 6:
-        //                    gridType = 1;
-        //                    break;
-        //                default:
-        //                    gridType = 0;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
+                int leftGridType = leftGrids[i].getGridType();
+                int rightGridType = rightGrids[i].getGridType();
 
-        //    return gridType;
-        //}
+                if (leftGridType != rightGridType)
+                {
+                    // Blank grids check against no active tile (correct solve)
+                    if (leftGridType == -1 && rightGridType == 0 ||
+                        leftGridType == 0 && rightGridType == -1)
+                    {
+                        continue;
+                    }
 
-        //private entityType getActiveTile(int entityIndex, boardSide side)
-        //{
-        //    entityType entID = null;
+                    // Blink reset button if unsolved with empty inventory slot
+                    if (Inventory.Instance.IsInventoryEmpty())
+                    {
+                        RestartButton.Instance.GlowAlert();
+                    }
 
-        //    string sceneString = sceneType.getCurrentScene();
-
-        //    if (sceneString == "Game_Libra-1")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                    entID = new entityType(6);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-2")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 3:
-        //                    entID = new entityType(6);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                    entID = new entityType(22);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-3")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 1:
-        //                    entID = new entityType(17);
-        //                    break;
-        //                case 5:
-        //                    entID = new entityType(18);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 1:
-        //                    entID = new entityType(20);
-        //                    break;
-        //                case 2:
-        //                    entID = new entityType(31);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-4")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 2:
-        //                    entID = new entityType(25);
-        //                    break;
-        //                case 6:
-        //                    entID = new entityType(26);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 4:
-        //                    entID = new entityType(27);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-5")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 1:
-        //                    entID = new entityType(6);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                    entID = new entityType(18);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-6")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 1:
-        //                    entID = new entityType(18);
-        //                    break;
-        //                case 3:
-        //                    entID = new entityType(19);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 3:
-        //                    entID = new entityType(20);
-        //                    break;
-        //                case 4:
-        //                    entID = new entityType(21);
-        //                    break;
-        //                case 5:
-        //                    entID = new entityType(22);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-7")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 2:
-        //                    entID = new entityType(17);
-        //                    break;
-        //                case 3:
-        //                    entID = new entityType(18);
-        //                    break;
-        //                case 4:
-        //                    entID = new entityType(20);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                    entID = new entityType(29);
-        //                    break;
-        //                case 2:
-        //                    entID = new entityType(30);
-        //                    break;
-        //                case 5:
-        //                    entID = new entityType(31);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-        //    else if (sceneString == "Game_Libra-8")
-        //    {
-        //        if (side == boardSide.left)
-        //        {
-        //            #region Left Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 1:
-        //                    entID = new entityType(25);
-        //                    break;
-        //                case 5:
-        //                    entID = new entityType(26);
-        //                    break;
-        //                case 6:
-        //                    entID = new entityType(27);
-        //                    break;
-        //                case 7:
-        //                    entID = new entityType(28);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //        else
-        //        {
-        //            #region Right Grid Types
-        //            switch (entityIndex)
-        //            {
-        //                case 0:
-        //                    entID = new entityType(29);
-        //                    break;
-        //                case 2:
-        //                    entID = new entityType(30);
-        //                    break;
-        //                case 4:
-        //                    entID = new entityType(31);
-        //                    break;
-        //                case 6:
-        //                    entID = new entityType(32);
-        //                    break;
-        //                default:
-        //                    entID = null;
-        //                    break;
-        //            }
-        //            #endregion
-        //        }
-        //    }
-
-        //    return entID;
-        //}
+                    // No win
+                    return;
+                }
+            }
+            gameController.Instance.setIsChecking();
+            TriggerCheckSequenceHighlight();
+        }
 
         public boardGrid[] getAllGrids() 
         {
