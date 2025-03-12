@@ -2755,12 +2755,13 @@ namespace png
 
 			ImVec2 ctrllerWindowTestSize = { 800.f, 500.f };
 			ImGui::SetWindowSize(ctrllerWindowTestSize);
-			ImGui::Begin("Animation Controller", nullptr);
+			ImGui::Begin("Animation Controller", nullptr, ImGuiWindowFlags_NoMove);
 			DrawGraphBackground();
 			ImVec2 windowPos = ImGui::GetWindowPos();
 			ImVec2 mousePos = ImGui::GetMousePos();
 			ImVec2 basePos = { ImGui::GetWindowSize()};
-
+			ImVec2 UnclashStatePos = {};
+			
 			/*std::cout << "X WinPos:" << windowPos.x << std::endl;
 			std::cout << "Y WinPos:" << windowPos.y << std::endl;
 			std::cout << std::endl;
@@ -2770,50 +2771,69 @@ namespace png
 
 			ImVec2 boxSize = { basePos.x / 5.f, basePos.y / 10.f };
 			// Draw arrows between the states
-			for (size_t i = 0; i < selectedController.states.size() - 1; i++) {
+			for (size_t i = 0; i < selectedController.states.size(); i++) {
 				//ImVec2 startPos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };
 				//ImVec2 endPos = { 50 + static_cast<float>(i + 1) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i + 1) * 100 + 50 };
 				auto& state = selectedController.states[i];
+				//auto& state = selectedController.states[i];
+				UnclashStatePos = { selectedController.states[i].position.x, selectedController.states[i].position.x };
+				for (size_t j = 0; j < selectedController.states.size() ; j++) {
+					auto& state2 = selectedController.states[j];
+					if (state2.name == state.transitions[0].toState) {
+						//auto& state2 = selectedController.states[i+1];
+						ImVec2 startPos = { windowPos.x + state.position.x,windowPos.y + state.position.y };
+						ImVec2 endPos = { windowPos.x + state2.position.x,windowPos.y + state2.position.y };
 
-				auto& state2 = selectedController.states[i+1];
-				ImVec2 startPos = { windowPos.x + state.position.x,windowPos.y + state.position.y };
-				ImVec2 endPos = { windowPos.x + state2.position.x,windowPos.y + state2.position.y };
+						//// Calculate the midpoint between the two states
+						/*ImVec2 midStart = { windowPos.x + basePos.x / 2.0f + state.position.x + 60 ,windowPos.y + basePos.y / 2.0f + state.position.y + 20 };
+						ImVec2 midEnd = { windowPos.x + basePos.x / 2.0f + state.position.x +60 ,windowPos.y + basePos.y / 2.0f + state.position.y +20};*/
 
-				//// Calculate the midpoint between the two states
-				/*ImVec2 midStart = { windowPos.x + basePos.x / 2.0f + state.position.x + 60 ,windowPos.y + basePos.y / 2.0f + state.position.y + 20 };
-				ImVec2 midEnd = { windowPos.x + basePos.x / 2.0f + state.position.x +60 ,windowPos.y + basePos.y / 2.0f + state.position.y +20};*/
+						ImVec2 midStart = ImVec2(startPos.x + boxSize.x / 2.f, startPos.y + boxSize.y / 2.f);  // Center of the starting state
+						ImVec2 midEnd = ImVec2(endPos.x + boxSize.x / 2.f, endPos.y + boxSize.y / 2.f);      // Center of the ending state
+						ImVec2 midHalf = ImVec2((midStart.x + midEnd.x) / 2.f, (midStart.y + midEnd.y) / 2.f);      // Center of the ending state
 
-				ImVec2 midStart = ImVec2(startPos.x + boxSize.x/2.f, startPos.y + boxSize.y/2.f);  // Center of the starting state
-				ImVec2 midEnd = ImVec2(endPos.x + boxSize.x/2.f, endPos.y + boxSize.y/2.f);      // Center of the ending state
+						// Draw a white line between the two states
+						ImGui::GetWindowDrawList()->AddLine(midStart, midEnd, IM_COL32(255, 255, 255, 255), 2.0f);
 
-				// Draw a white line between the two states
-				ImGui::GetWindowDrawList()->AddLine(midStart, midEnd, IM_COL32(255, 255, 255, 255), 2.0f);
+						// Calculate the direction vector from midStart to midEnd
+						ImVec2 direction = ImVec2(midEnd.x - midStart.x, midEnd.y - midStart.y);
 
-				// Calculate the direction vector from midStart to midEnd
-				ImVec2 direction = ImVec2(midEnd.x - midStart.x, midEnd.y - midStart.y);
+						// Normalize the direction vector
+						float length = sqrt(direction.x * direction.x + direction.y * direction.y);
+						direction = ImVec2(direction.x / length, direction.y / length);
 
-				// Normalize the direction vector
-				float length = sqrt(direction.x * direction.x + direction.y * direction.y);
-				direction = ImVec2(direction.x / length, direction.y / length);
+						// Perpendicular vector for the arrowhead
+						ImVec2 perpendicular = ImVec2(-direction.y, direction.x);
 
-				// Perpendicular vector for the arrowhead
-				ImVec2 perpendicular = ImVec2(-direction.y, direction.x);
+						// Arrowhead size
+						float arrowSize = 10.0f;
 
-				// Arrowhead size
-				float arrowSize = 10.0f;
+						// Calculate the positions of the arrowhead (perpendicular direction from the end of the line)
+						ImVec2 arrowLeft = ImVec2(midHalf.x - direction.x * arrowSize + perpendicular.x * 5, midHalf.y - direction.y * arrowSize + perpendicular.y * 5);
+						ImVec2 arrowRight = ImVec2(midHalf.x - direction.x * arrowSize - perpendicular.x * 5, midHalf.y - direction.y * arrowSize - perpendicular.y * 5);
 
-				// Calculate the positions of the arrowhead (perpendicular direction from the end of the line)
-				ImVec2 arrowLeft = ImVec2(midEnd.x - direction.x * arrowSize + perpendicular.x * 5, midEnd.y - direction.y * arrowSize + perpendicular.y * 5);
-				ImVec2 arrowRight = ImVec2(midEnd.x - direction.x * arrowSize - perpendicular.x * 5, midEnd.y - direction.y * arrowSize - perpendicular.y * 5);
-
-				// Draw the arrowhead (filled triangle)
-				ImGui::GetWindowDrawList()->AddTriangleFilled(midEnd, arrowLeft, arrowRight, IM_COL32(255, 255, 255, 255));
+						// Draw the arrowhead (filled triangle)
+						ImGui::GetWindowDrawList()->AddTriangleFilled(midHalf, arrowLeft, arrowRight, IM_COL32(255, 255, 255, 255));
+					}
+				}
+				
 			}
+			static bool moved = false;
 			// Loop through the states to display them
 			for (size_t i = 0; i < selectedController.states.size(); i++) {
 				auto& state = selectedController.states[i];
+				if (state.position.x == UnclashStatePos.x && state.position.y == UnclashStatePos.y && !moved) {
+					state.position.x += boxSize.x;
+					state.position.x += boxSize.y;
+					moved = true;
+					if (state.position.x >= basePos.x && state.position.y >= basePos.y) {
+						state.position.x -= boxSize.x * 2;
+						state.position.y -= boxSize.y * 2;
+					}
+				}
+
 				//ImVec2 statePos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };
-				ImVec2 statePos = { windowPos.x + state.position.x,windowPos.y +state.position.y };
+				ImVec2 statePos = { windowPos.x + state.position.x, windowPos.y + state.position.y };
 				// Draw the rectangle for the state
 				ImVec2 statePos2{ statePos.x + boxSize.x, statePos.y + boxSize.y };
 				if (selectedController.states[i].name == selectedController.entryState)
@@ -2823,15 +2843,71 @@ namespace png
 
 				// Draw the name of the state inside the rectangle
 				ImVec2 textPos = { (statePos2.x - statePos.x) / 3.f + statePos.x, (statePos2.y - statePos.y) / 3.f + statePos.y };
-				ImGui::GetWindowDrawList()->AddText({ textPos.x, textPos.y}, IM_COL32(0, 0, 0, 255), state.name.c_str());
+				ImGui::GetWindowDrawList()->AddText({ textPos.x, textPos.y }, IM_COL32(0, 0, 0, 255), state.name.c_str());
 
 				if (ImGui::IsMouseClicked(0) && ImGui::IsMouseHoveringRect(statePos, statePos2)) {
 					// This state was clicked, open the animation clip editor window for this state
-					clipEditorOpen = true;
+					//clipEditorOpen = true;
 				}
+				if (ImGui::IsMouseDown(0) && ImGui::IsMouseDragging(0) && ImGui::IsMouseHoveringRect(statePos, statePos2)){
+					std::cout << "STATE POS X" << state.position.x <<std::endl;
+					std::cout << "STATE POS Y" << state.position.y << std::endl;
+					
+					std::cout << "DATA POS X" << statePos.x << std::endl;
+					std::cout << "DATA POS Y" << statePos.y << std::endl;
+					/*ImVec2 mousePos2 = ImGui::GetMousePos();
+					mousePos2.x -= windowPos.x;
+					mousePos2.y -= windowPos.y;*/
+					ImVec2 mousePos2 = ImGui::GetMouseDragDelta(0);
+					std::cout << "MOUSE POS X" << mousePos2.x << std::endl;
+					std::cout << "MOUSE POS Y" << mousePos2.y << std::endl;
+					
+					//if ((mousePos2.x - windowPos.x >= 0 && mousePos2.x - windowPos.x <= basePos.x) || ((mousePos2.y - windowPos.y) >= 0 && (mousePos2.y - windowPos.y) <= basePos.y)) {
+					/*state.position.x = (mousePos2.x - windowPos.x);
+					state.position.y = (mousePos2.y - windowPos.y);*/
+
+					//}
+					if (mousePos2.x != 6 || mousePos2.y != -1) {
+
+						state.position.x = mousePos2.x;
+						state.position.y = mousePos2.y;
+					}
+					//transitionControllerType trans = state.transitions[0];
+					
+					//assetsManager.editAsset<controllerAssetType>(selectedController, controllerName);
+					
+					std::cout << "STATE POS X" << state.position.x;
+					std::cout << "STATE POS Y" << state.position.y;
+					
+				}
+
 			}
 
-		
+			if (ImGui::Button("Add State")) {
+				/*struct conditionsControllerType {
+					std::string parameter;
+					std::string comparison;
+					std::string value;
+				};
+				struct transitionControllerType {
+					std::string toState;
+					std::vector<conditionsControllerType> conditions;
+					float exitTime;
+					float transitionDuration;
+				};
+				struct stateControllerType {
+					std::string name;
+					std::string animationClip;
+					bool loop;
+					std::vector<transitionControllerType> transitions;
+					Vector2DType position;
+				};*/
+
+				stateControllerType stateCon{};
+				stateCon.position = { 0, 0 };
+				selectedController.states.push_back(stateCon);
+
+			}
 
 			ImGui::End(); // End the animation controller area
 
