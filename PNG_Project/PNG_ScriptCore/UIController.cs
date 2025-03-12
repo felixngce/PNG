@@ -158,35 +158,43 @@ namespace png
             #region Libra Level Scene Loads
             else if (sceneType.getCurrentScene() == "Game_Libra-1")
             {
-                return "Stage_Select";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-2")
             {
-                return "Game_Libra-3";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-3")
             {
-                return "Game_Libra-4";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-4")
             {
-                return "Game_Libra-5";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-5")
             {
-                return "Game_Libra-6";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-6")
             {
-                return "Game_Libra-7";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-7")
             {
-                return "Game_Libra-8";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-8")
             {
-                return "Game_Gemini-1";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             #endregion
 
