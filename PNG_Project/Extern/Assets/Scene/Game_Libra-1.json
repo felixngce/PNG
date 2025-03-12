@@ -983,7 +983,11 @@
                     24,
                     25,
                     26,
-                    23
+                    23,
+                    27,
+                    28,
+                    29,
+                    30
                 ]
             },
             "Name Component": {
@@ -1108,6 +1112,166 @@
             },
             "Name Component": {
                 "Entity Name": "sfx"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 27
+            },
+            "Color Component": {
+                "r": 0.8489755392074585,
+                "g": 0.761658251285553,
+                "b": 0.6593841910362244,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 486.62371826171875,
+                "y": -68.27326202392578,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "PlusDefault"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 32.0,
+                "Height": 32.0
+            },
+            "Name Component": {
+                "Entity Name": "music plus"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 28
+            },
+            "Color Component": {
+                "r": 0.42945507168769836,
+                "g": 0.8958548307418823,
+                "b": 0.8764194250106812,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 478.3017578125,
+                "y": 102.99102783203125,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "PlusDefault"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 32.0,
+                "Height": 32.0
+            },
+            "Name Component": {
+                "Entity Name": "sfx plus"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 29
+            },
+            "Color Component": {
+                "r": 0.5330154895782471,
+                "g": 0.6766956448554993,
+                "b": 0.12939679622650146,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -503.9364929199219,
+                "y": -66.89899444580078,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "MinusDefault"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 32.0,
+                "Height": 32.0
+            },
+            "Name Component": {
+                "Entity Name": "music minus"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 30
+            },
+            "Color Component": {
+                "r": 0.31641408801078796,
+                "g": 0.952546238899231,
+                "b": 0.7332553863525391,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -495.7255859375,
+                "y": 106.9560546875,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "MinusDefault"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 32.0,
+                "Height": 32.0
+            },
+            "Name Component": {
+                "Entity Name": "sfx minus"
             }
         }
     ]
