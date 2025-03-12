@@ -22,7 +22,6 @@ namespace png
         entityType[] transEntity = null;
 
         bool transitToLevel_1 = false;
-
         bool onUILevel_1 = false;
        
 
@@ -37,6 +36,7 @@ namespace png
         private positionComponentType blackScreen;
 
 
+
         private vector2DType TexSize_1;
         private vector2DType TexSize_2;
         private vector2DType TexSize_31;
@@ -46,6 +46,12 @@ namespace png
         private vector2DType TexSize_6;
         private vector2DType TexSize_7;
         private vector2DType blackScreenTexSize;
+
+        vector2DType currentCameraPos;
+        vector2DType defaultCameraPos = new vector2DType(0.0f, 0.0f);
+
+        float targetY = 0.0f;
+        float camSpeed = 5.0f;
 
         void onCreate()
         {
@@ -86,23 +92,44 @@ namespace png
 
         void onUpdate(double dt)
         {
+            //Console.WriteLine("nihao");
             #region Start Game
             if (transitToLevel_1)
             {
+                
                 sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 0);
+                cameraType.setPosition(defaultCameraPos);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
-
-          
             #endregion
+
+            #region Camera Movement
+            cameraType.getPosition(out currentCameraPos);
+            targetY = currentCameraPos.y + 10.0f;
+
+            if (currentCameraPos.y > -(1030.0f))
+            {
+                currentCameraPos.y -= camSpeed * 2;
+
+                // Clamp to the target position to prevent overshooting
+                if (currentCameraPos.y > targetY)
+                {
+                    currentCameraPos.y = targetY;
+                }
+
+                cameraType.setPosition(currentCameraPos);
+            }
+            #endregion
+            
 
             #region UI
             inputType.getCurMousePos(out vector2DType mousePos);
-
-            #region Libra Button
+            Console.WriteLine(Level_1_Btn.pos.y);
+            #region Level 1 Button
             if (Utility.isAonB(mousePos, Level_1_Btn.pos, TexSize_1.x, TexSize_1.y))
             {
+                Console.WriteLine("hello");
                 if (!onUILevel_1)
                 {
                     audioType.playSFX("UIHover");
