@@ -24,7 +24,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Game_BG"
+                "texture Name": "Stage_Select_BG_1"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -57,7 +57,7 @@
             },
             "Position Component": {
                 "x": -288.0,
-                "y": -24.0,
+                "y": 24.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -77,8 +77,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 352.0,
-                "Height": 483.0
+                "Width": 381.0,
+                "Height": 370.0
             },
             "Name Component": {
                 "Entity Name": "Left_Board"
@@ -97,7 +97,7 @@
             },
             "Position Component": {
                 "x": 288.0,
-                "y": -24.0,
+                "y": 24.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -117,8 +117,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 352.0,
-                "Height": 483.0
+                "Width": 381.0,
+                "Height": 370.0
             },
             "Name Component": {
                 "Entity Name": "Right_Board"
@@ -137,7 +137,7 @@
             },
             "Position Component": {
                 "x": -344.0,
-                "y": 98.0,
+                "y": 78.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -177,12 +177,12 @@
             },
             "Position Component": {
                 "x": -240.0,
-                "y": 370.0,
+                "y": 420.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.7200000286102295,
+                    "x": 1.0,
                     "y": 0.7200000286102295
                 },
                 "Rotation": 0.0
@@ -197,8 +197,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 564.4800415039063,
-                "Height": 141.12001037597656
+                "Width": 784.0,
+                "Height": 99.36000061035156
             },
             "Script Component": {
                 "Script Name": "png.Inventory",
@@ -225,7 +225,7 @@
             },
             "Position Component": {
                 "x": -232.0,
-                "y": -10.0,
+                "y": -30.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -265,13 +265,13 @@
             },
             "Position Component": {
                 "x": -360.0,
-                "y": 370.0,
+                "y": 420.0,
                 "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -285,8 +285,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.tileUp",
@@ -309,7 +309,7 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": -380.0,
+                "y": -400.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -346,10 +346,10 @@
                 "id": 8
             },
             "Color Component": {
-                "r": 0.11031395196914673,
-                "g": 0.18484097719192505,
-                "b": 0.878378689289093,
-                "a": 1.0
+                "r": 0.11023452132940292,
+                "g": 0.18253539502620697,
+                "b": 0.8784313797950745,
+                "a": 0.0
             },
             "Position Component": {
                 "x": -1920.0,
@@ -396,7 +396,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 720.0,
+                "x": 740.0,
                 "y": 400.0,
                 "z": 2
             },
@@ -436,10 +436,10 @@
                 "id": 10
             },
             "Color Component": {
-                "r": 0.8080750107765198,
-                "g": 0.6786431074142456,
-                "b": 0.6146389245986938,
-                "a": 1.0
+                "r": 0.8078431487083435,
+                "g": 0.6782528162002563,
+                "b": 0.6145943999290466,
+                "a": 0.0
             },
             "Position Component": {
                 "x": 0.0,
@@ -483,13 +483,13 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 0.0,
+                "y": 30.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -503,8 +503,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 6.0,
-                "Height": 515.0
+                "Width": 3.8399999141693115,
+                "Height": 329.6000061035156
             },
             "Script Component": {
                 "Script Name": "png.UIController",
@@ -528,14 +528,14 @@
                 "a": 0.6431372761726379
             },
             "Position Component": {
-                "x": -255.0,
-                "y": -8.0,
+                "x": 0.0,
+                "y": 0.0,
                 "z": 10
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 7.0,
-                    "y": 4.5
+                    "x": 4.0,
+                    "y": 5.0
                 },
                 "Rotation": 0.0
             },
@@ -549,8 +549,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 3507.0,
-                "Height": 1134.0
+                "Width": 2004.0,
+                "Height": 1260.0
             },
             "Name Component": {
                 "Entity Name": "Black_Tint"
@@ -568,8 +568,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 300.0,
-                "y": 370.0,
+                "x": 400.0,
+                "y": 390.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -608,8 +608,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 298.0,
-                "y": 374.0,
+                "x": 398.0,
+                "y": 394.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -649,7 +649,7 @@
             },
             "Position Component": {
                 "x": -232.0,
-                "y": -10.0,
+                "y": -30.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -689,7 +689,7 @@
             },
             "Position Component": {
                 "x": 344.0,
-                "y": 98.0,
+                "y": 78.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -729,7 +729,7 @@
             },
             "Position Component": {
                 "x": 344.0,
-                "y": -10.0,
+                "y": -30.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -769,7 +769,7 @@
             },
             "Position Component": {
                 "x": 232.0,
-                "y": -10.0,
+                "y": -30.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -809,7 +809,7 @@
             },
             "Position Component": {
                 "x": -344.0,
-                "y": 98.0,
+                "y": 78.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -849,13 +849,13 @@
             },
             "Position Component": {
                 "x": -120.0,
-                "y": 370.0,
+                "y": 420.0,
                 "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -869,8 +869,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.TileGemini",
@@ -893,13 +893,13 @@
             },
             "Position Component": {
                 "x": -240.0,
-                "y": 370.0,
+                "y": 420.0,
                 "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -913,8 +913,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.tileLeft",
@@ -936,7 +936,7 @@
                 "a": 0.0
             },
             "Position Component": {
-                "x": 720.0,
+                "x": 740.0,
                 "y": 400.0,
                 "z": 1
             },

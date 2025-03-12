@@ -13,9 +13,11 @@ namespace png
 
         entityType[] transEntity = null;
         bool exiting = false;
+        bool onUICredits = false;
         bool onUIStart = false;
         bool onUIQuit = false;
 
+        private positionComponentType creditsBtn;
         private positionComponentType startBtn;
         private positionComponentType quitBtn;
 
@@ -25,11 +27,12 @@ namespace png
 
             getReferencedEntities(ref refEntity);
 
-            startBtn = refEntity[0].getComponent<positionComponentType>();
-            quitBtn = refEntity[1].getComponent<positionComponentType>();
+            creditsBtn = refEntity[0].getComponent<positionComponentType>();
+            startBtn = refEntity[1].getComponent<positionComponentType>();
+            quitBtn = refEntity[2].getComponent<positionComponentType>();
 
-            Array.Resize(ref transEntity, refEntity.Count() - 2);
-            transEntity[0] = refEntity[2];
+            Array.Resize(ref transEntity, refEntity.Count() - 3);
+            transEntity[0] = refEntity[3];
 
             //Play BGM
             audioType.playBGM("MainBGM");
@@ -41,7 +44,6 @@ namespace png
             #region Start Game
             if (exiting)
             {
-                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
             }
             #endregion
@@ -51,6 +53,27 @@ namespace png
             getTextureSize(out vector2DType textureSize);
 
             if (exiting) return;
+            if (Utility.isAonB(mousePos, creditsBtn.pos, textureSize.x, textureSize.y))
+            {
+                //if (!onUICredits)
+                //{
+                //    audioType.playSFX("UIHover");
+                //    onUICredits = true;
+                //}
+                //toggleHighlightCreditsButton(true);
+
+                //if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                //{
+                //    audioType.playSFX("UIHover");
+                //    // Open credits
+                //}
+            }
+            else
+            {
+                //toggleHighlightCreditsButton(false);
+                //onUICredits = false;
+            }
+
             if (Utility.isAonB(mousePos, startBtn.pos, textureSize.x, textureSize.y))
             {
                 if (!onUIStart)
@@ -96,11 +119,20 @@ namespace png
             #endregion
         }
 
+        void toggleHighlightCreditsButton(bool isHighlight)
+        {
+            textureComponentType tileTex = creditsBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Credits_New_Glow" : "Credits_New";
+            tileTex.texture = newTex;
+        }
+
         void toggleHighlightStartButton(bool isHighlight)
         {
             textureComponentType tileTex = startBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
-            newTex.textureName = isHighlight ? "Play_Button_Glow_Small" : "Play_Button_Default_Small";
+            //newTex.textureName = isHighlight ? "Play_Button_Glow_Small" : "Play_Button_Default_Small";
+            newTex.textureName = isHighlight ? "Start_New_Glow" : "Start_New";
             tileTex.texture = newTex;
         }
 
@@ -108,7 +140,8 @@ namespace png
         {
             textureComponentType tileTex = quitBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
-            newTex.textureName = isHighlight ? "Quit_Button_Glow_Small" : "Quit_Button_Default_Small";
+            //newTex.textureName = isHighlight ? "Quit_Button_Glow_Small" : "Quit_Button_Default_Small";
+            newTex.textureName = isHighlight ? "Quit_New_Glow" : "Quit_New";
             tileTex.texture = newTex;
         }
 
