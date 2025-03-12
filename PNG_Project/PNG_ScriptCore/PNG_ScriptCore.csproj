@@ -72,6 +72,7 @@
     <Compile Include="RestartButton.cs" />
     <Compile Include="GlitterBG.cs" />
     <Compile Include="LevelSelect.cs" />
+    <Compile Include="Tutorial.cs" />
     <Compile Include="Libra8.cs" />
     <Compile Include="Libra7.cs" />
     <Compile Include="Libra6.cs" />

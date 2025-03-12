@@ -65,7 +65,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board"
+                "texture Name": "Board_Small"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -102,7 +102,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board"
+                "texture Name": "Board_Small"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -117,7 +117,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000001111101110",
                 "id": 3
             },
             "Color Component": {
@@ -150,6 +150,10 @@
                 "isGrid": false,
                 "Width": 96.0,
                 "Height": 96.0
+            },
+            "Script Component": {
+                "Script Name": "png.none",
+                "Referenced Entities": []
             }
         },
         {
@@ -404,7 +408,7 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.2000000476837158,
+                    "x": 1.1999998092651367,
                     "y": 1.2000000476837158
                 },
                 "Rotation": 0.0
@@ -419,11 +423,11 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 115.20000457763672,
+                "Width": 115.19998168945313,
                 "Height": 115.20000457763672
             },
             "Script Component": {
-                "Script Name": "png.UIController",
+                "Script Name": "png.RestartButton",
                 "Referenced Entities": [
                     13
                 ]
@@ -641,8 +645,8 @@
                 "a": 0.6666666865348816
             },
             "Position Component": {
-                "x": -10.296875,
-                "y": 81.86148834228516,
+                "x": 47.703125,
+                "y": 23.86151123046875,
                 "z": 4
             },
             "Transform Matrix": {

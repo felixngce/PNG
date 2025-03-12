@@ -144,6 +144,10 @@ namespace png
             #region Libra Level Scene Loads
             if (sceneType.getCurrentScene() == "Game_Libra-1")
             {
+                return "Game_Tutorial-1";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Libra-1")
+            {
                 return "Game_Libra-2";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-2")
