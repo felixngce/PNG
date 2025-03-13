@@ -125,67 +125,18 @@ namespace png {
             });
     }
     void audioSystemType::playAudio(const std::string& audioName) {
-        // Fetch the audio asset from assetsManager
-        try {
-            auto& audioAsset = assetsManager.getAsset<audioType>(audioName);
-            // Check if this audio is already playing
-            if (audioAsset.type == audioAsset.BGM) {
-                //sgpImplementation->stopBGM();
-
-                for (auto& [channelId, channel] : sgpImplementation->mChannels) {
-                    if (channel) {
-                        bool isPlaying = false;
-                        channel->isPlaying(&isPlaying);
-
-                        FMOD::Sound* currentSound = nullptr;
-                        channel->getCurrentSound(&currentSound);
-
-                        if (isPlaying && currentSound == audioAsset.sound) {
-                            return; // Avoid playing the same sound again
-                        }
-                    }
-                }
+        //Find the channel from the audio Name
+        audioType& audioAsset = assetsManager.getAsset<audioType>(audioName);
+        for (const std::pair<int, FMOD::Channel*>& curChannel : sgpImplementation->mChannels) {
+            FMOD::Sound* currentSound = nullptr;
+            curChannel.second->getCurrentSound(&currentSound);
+            if (currentSound == audioAsset.sound) {
+                curChannel.second->setVolumeRamp(true);
+                curChannel.second->setPosition(0, FMOD_TIMEUNIT_MS);
+                curChannel.second->setMode(FMOD_LOOP_NORMAL); // Enables looping
+                curChannel.second->setLoopCount(audioAsset.type == audioType::BGM ? -1 : 0); // Infinite loop for BGM, once for SFX
+                curChannel.second->setPaused(false);
             }
-            FMOD::Channel* channel = nullptr;
-
-            //  Look for an available channel to reuse
-            for (auto& [channelId, ch] : sgpImplementation->mChannels) {
-                bool isPlaying = false;
-                if (ch) ch->isPlaying(&isPlaying);
-                if (!isPlaying) {
-                    channel = ch;  // Found an available channel, reuse it
-                    break;
-                }
-            }
-
-            //  If no free channel is found, let FMOD assign a new one
-            FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
-                audioAsset.sound,
-                nullptr,
-                false,
-                &channel
-            );
-
-            if (result != FMOD_OK) {
-                std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << " while playing: " << audioName << std::endl;
-                return;
-            }
-
-            sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
-
-            //        // Configure channel settings
-            //        if (channel) {
-             //float masterVolume = (audioAsset.type == audioType::BGM) ? bgmVolume : sfxVolume;
-             //std::cout << "Playing audio '" << audioName << "' with volume " << masterVolume * audioAsset.volume << std::endl;
-             //channel->setVolume(masterVolume * audioAsset.volume); // Volume range: 0.0f to 1.0f
-            //            channel->setMode(FMOD_LOOP_NORMAL); // Enables looping
-            //            channel->setLoopCount(audioAsset.type == audioType::BGM ? -1 : 0); // Infinite loop for BGM, once for SFX
-            //            currBGMChannelId = audioAsset.type == audioType::BGM ? sgpImplementation->mnNextChannelId : currBGMChannelId;
-            //            sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
-            //        }
-        }
-        catch (const std::exception& ex) {
-            std::cerr << "Error: Failed to play audio '" << audioName << "'. " << ex.what() << std::endl;
         }
     }
 
