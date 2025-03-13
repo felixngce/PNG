@@ -72,14 +72,6 @@ namespace png
             //Console.WriteLine("WIN");
             audioType.playSFX("LevelSolved");
             string scene = internalCall.getCurrentScene();
-            if (scene == "Game_Tutorial-1")
-            {
-
-                //Make animations here
-                //I am so sorry I didnt know where to go for after winning condition
-                Tutorial.Instance.setWon(true);
-               
-            }
             await Task.Delay(500);
             isWin = true;
             //isSliding = true; // Trigger sliding on win /// HIDE SOLVED OVERLAY FOR NOW
