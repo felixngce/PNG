@@ -88,6 +88,7 @@
     <Compile Include="Rotator.cs" />
     <Compile Include="TextBox.cs" />
     <Compile Include="TileGemini.cs" />
+    <Compile Include="Tutorial.cs" />
     <Compile Include="UIController.cs" />
     <Compile Include="BoardController.cs" />
     <Compile Include="BoardGrid.cs" />
