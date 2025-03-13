@@ -1,0 +1,90 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000011111101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.5677438378334045,
+                "g": 0.571943998336792,
+                "b": 0.7072563171386719,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 1920.0,
+                "y": 0.0,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Cutscenes"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 5760.0,
+                "Height": 1080.0
+            },
+            "Script Component": {
+                "Script Name": "png.CutsceneController",
+                "Referenced Entities": [
+                    1
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Background"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.322870135307312,
+                "g": 0.7169434428215027,
+                "b": 0.7959640026092529,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 840.0,
+                "y": 450.0,
+                "z": 1
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Next_Button"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 64.0,
+                "Height": 64.0
+            },
+            "Name Component": {
+                "Entity Name": "Next_Button"
+            }
+        }
+    ]
+}

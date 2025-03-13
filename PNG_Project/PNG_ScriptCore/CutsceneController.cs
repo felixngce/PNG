@@ -8,25 +8,59 @@ namespace png
 {
     internal class CutsceneController : entityType
     {
-        entityType[] cutscenes;
+        entityType[] entities;
+        entityType nextBtn;
+        positionComponentType nextBtnPos;
+
         positionComponentType cutscenePos;
+        vector2DType currentPos;
+
+        bool isNextCutscene = false;
+        int cutscenes = 3;
         int activeIndex = 0;
+        private float targetX;
+        private float xInterval = 1920f;
+        private float slideSpeed = 640f; // Speed of sliding to the left
 
         void onCreate()
         {
-            getReferencedEntities(ref cutscenes);
-            DisplayCutscene(activeIndex);
+            getReferencedEntities(ref entities);
+            nextBtn = entities[0];
+            nextBtnPos = nextBtn.getComponent<positionComponentType>();
+
+            cutscenePos = getComponent<positionComponentType>();
+            currentPos = cutscenePos.pos;
         }
 
         void onUpdate(double dt)
         {
+            vector2DType cutscenePosVector = cutscenePos.pos;
+            if (isNextCutscene && cutscenePosVector.x > targetX)
+            {
+                cutscenePosVector.x -= slideSpeed * (float)dt;
+                cutscenePos.pos = cutscenePosVector;
+
+                if (cutscenePosVector.x <= targetX)
+                {
+                    activeIndex++;
+                    cutscenePosVector.x = targetX;
+                    cutscenePos.pos = cutscenePosVector;
+                    isNextCutscene = false;
+
+                    if (activeIndex >= cutscenes)
+                    {
+                        Console.WriteLine("GOOO StageSelect");
+                    }
+                }
+            }
+
             internalCall.getSceneMousePosition(out vector2DType mousePos);
             internalCall.getTextureSize(entityID, out vector2DType texSize);
 
-            if (cutscenePos == null) return;
+            if (nextBtnPos == null) return;
 
-            // Check if mouse on current cutscene
-            if (Utility.isAonB(mousePos, cutscenePos.pos, texSize.x, texSize.y))
+            // Check if mouse on "next button"
+            if (Utility.isAonB(mousePos, nextBtnPos.pos, texSize.x, texSize.y))
             {
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
@@ -35,24 +69,10 @@ namespace png
 
                 if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT))
                 {
-                    
-                }             
-            }
-        }
-
-        private void DisplayCutscene(int displayIndex)
-        {
-            if (cutscenes.Count() > 0)
-            {
-                cutscenePos = cutscenes[activeIndex].getComponent<positionComponentType>();
-
-                for (int i = 0; i < cutscenes.Count(); i++)
-                {
-                    // Only show the cutscene texture passed by the displayIndex
-                    colorComponentType cutsceneColorClass = cutscenes[i].getComponent<colorComponentType>();
-                    colorType color = cutsceneColorClass.color;
-                    color.a = i == displayIndex ? 1 : 0;
-                    cutsceneColorClass.color = color;
+                    // next cutscene
+                    Console.WriteLine("clicked");
+                    targetX = currentPos.x + xInterval;
+                    isNextCutscene = true;
                 }
             }
         }
