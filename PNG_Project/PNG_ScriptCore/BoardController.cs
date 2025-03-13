@@ -363,6 +363,7 @@ namespace png
                 }
             }
             gameController.Instance.setIsChecking();
+            ProgressionController.Instance.updateProgression();
             TriggerCheckSequenceHighlight();
         }
 

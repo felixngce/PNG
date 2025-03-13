@@ -141,42 +141,60 @@ namespace png
         // TO CHANGE
         private string getSceneToLoad()
         {
-            #region Libra Level Scene Loads
-            if (sceneType.getCurrentScene() == "Game_Tutorial-1")
+            #region Level Select
+            if (sceneType.getCurrentScene() == "Stage_Select")
             {
-                return "Game_Libra-2";
+                return "Stage_Select";
             }
+            else if (sceneType.getCurrentScene() == "Stage_Select_Gemini")
+            {
+                return "Stage_Select_Gemini";
+            }
+            else if (sceneType.getCurrentScene() == "Stage_Select_Libra")
+            {
+                return "Stage_Select_Libra";
+            }
+            #endregion
+            #region Libra Level Scene Loads
             else if (sceneType.getCurrentScene() == "Game_Libra-1")
             {
-                return "Game_Libra-2";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-2")
             {
-                return "Game_Libra-3";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-3")
             {
-                return "Game_Libra-4";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-4")
             {
-                return "Game_Libra-5";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-5")
             {
-                return "Game_Libra-6";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-6")
             {
-                return "Game_Libra-7";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-7")
             {
-                return "Game_Libra-8";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-8")
             {
-                return "Game_Gemini-1";
+                StageSelectLibra.camTransit = false;
+                return "Stage_Select_Libra";
             }
             #endregion
 

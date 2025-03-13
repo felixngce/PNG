@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000011101101110",
+                "signature": "00000000000000000000010101101110",
                 "id": 0
             },
             "Color Component": {
@@ -31,28 +31,24 @@
                 "Width": 1920.0,
                 "Height": 1080.0
             },
-            "Script Component": {
-                "Script Name": "png.GlitterBG",
-                "Referenced Entities": []
-            },
             "Name Component": {
                 "Entity Name": "Background"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000011101101110",
                 "id": 1
             },
             "Color Component": {
-                "r": 0.08913494646549225,
-                "g": 0.9882352948188782,
-                "b": 0.5333961248397827,
+                "r": 0.08970966935157776,
+                "g": 0.987553596496582,
+                "b": 0.5327094197273254,
                 "a": 0.0
             },
             "Position Component": {
-                "x": 187.5,
-                "y": 151.75537109375,
+                "x": 279.5,
+                "y": 143.75537109375,
                 "z": 10
             },
             "Transform Matrix": {
@@ -69,6 +65,14 @@
                 "isGrid": false,
                 "Width": 2004.0,
                 "Height": 1260.0
+            },
+            "Script Component": {
+                "Script Name": "png.StageSelect",
+                "Referenced Entities": [
+                    4,
+                    5,
+                    1
+                ]
             },
             "Name Component": {
                 "Entity Name": "Black_Tint"
@@ -636,46 +640,6 @@
             },
             "Name Component": {
                 "Entity Name": "Stage_Button_Sagittarius"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000010111101110",
-                "id": 16
-            },
-            "Color Component": {
-                "r": 0.8034766912460327,
-                "g": 0.43552738428115845,
-                "b": 0.07617539167404175,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -750.0,
-                "y": 420.0,
-                "z": 11
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Back_Button_White"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 136.0,
-                "Height": 48.0
-            },
-            "Name Component": {
-                "Entity Name": "Back_Button"
             }
         }
     ]
