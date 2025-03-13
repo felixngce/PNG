@@ -146,7 +146,7 @@ namespace png
 	std::string HUDSystem::curAnimationController{};
 
 
-	static int item_current = 0;  // Set to default font index (0 for the first font)
+	static int item_current = 1;  // Set to default font index (0 for the first font)
 	int fontSize = 48;
 	//const char* fontPaths[] = {
 	//	"../Extern/Assets/Font/BrawlerRegular.ttf",
