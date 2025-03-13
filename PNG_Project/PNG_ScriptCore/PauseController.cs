@@ -28,8 +28,12 @@ namespace png
         //11: music minus
         //12: sfx minus
         //13: back button
+        //14-23: music 1-10
+        //24-33: sfx 1-10
 
         entityType[] refEntity = null;
+        entityType[] bgmEntity = null;
+        entityType[] sfxEntity = null;
 
         public enum pauseMenuStateType
         {
@@ -74,12 +78,29 @@ namespace png
         private bool sfxOnUIPlus = false;
         private bool sfxOnUIMinus = false;
 
+        // music and sfx box
+        private positionComponentType musicBox;
+        private positionComponentType sfxBox;
+        private vector2DType musicBoxTexSize;
+        private vector2DType sfxBoxTexSize;
+        private bool onUImusicBox = false;
+        private bool onUIsfxBox = false;
+
         void onCreate()
         {
             instance = this;
 
             // Get the UI button positions
             getReferencedEntities(ref refEntity);
+
+            //Initialize bgm and sfx array
+            bgmEntity = new entityType[10];
+            sfxEntity = new entityType[10];
+            for (int i = 0; i < 10; ++i)
+            {
+                bgmEntity[i] = refEntity[i + 14];
+                sfxEntity[i] = refEntity[i + 24];
+            }
 
             resumeBtn = refEntity[2].getComponent<positionComponentType>();
             optionsBtn = refEntity[3].getComponent<positionComponentType>();
@@ -108,16 +129,6 @@ namespace png
 
             refEntity[10].getTextureSize(out sfxPlusTexSize);
             refEntity[12].getTextureSize(out sfxMinusTexSize);
-
-            // pause menu + options
-            
-            for (int i = 0; i < refEntity.Count(); i++)
-            {
-                colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
-                colorType color = colorClass.color;
-                color.a = 0;
-                colorClass.color = color;
-            }
 
         }
 
@@ -315,13 +326,14 @@ namespace png
                 {
                     if (!musicOnUIPlus)
                     {
-                        audioType.playSFX("UIHover");
+                        //audioType.playSFX("UIHover");
                         musicOnUIPlus = true;
                     }
                     musicToggleHighlightPlusButton(true);
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
+                        audioType.playSFX("UIHover");
 
 
                         // increase music
@@ -329,10 +341,14 @@ namespace png
                         audioType.setBGMVol(newVolume);*/
                         //Console.WriteLine($"New BGM Volume: {newVolume}");
 
-                        audioType.setBGMVol(Math.Min(1.0, audioType.getBGMVol() + 0.1));
+                        audioType.setBGMVol(Math.Min(1.0, currentVolume + 0.1));
                         Console.WriteLine($"New BGM Volume: {audioType.getBGMVol()}");
 
+                        //toggleHighlightMusicBox(true);
 
+                    }
+                    else {
+                        //toggleHighlightMusicBox(false);
                     }
                 }
                 else
@@ -346,13 +362,14 @@ namespace png
                 {
                     if (!musicOnUIMinus)
                     {
-                        audioType.playSFX("UIHover");
+                        //audioType.playSFX("UIHover");
                         musicOnUIMinus = true;
                     }
                     musicToggleHighlightMinusButton(true);
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
+                        audioType.playSFX("UIHover");
                         //internalCall.getBGMVol();
 
                         // decrease music
@@ -360,9 +377,13 @@ namespace png
                         audioType.setBGMVol(newVolume);
                         Console.WriteLine($"New BGM Volume: {newVolume}");*/
 
-                        audioType.setBGMVol(Math.Max(0.0, audioType.getBGMVol() - 0.1));
+                        audioType.setBGMVol(Math.Max(0.0, currentVolume - 0.1));
                         Console.WriteLine($"New BGM Volume: {audioType.getBGMVol()}");
+
+                        //toggleHighlightMusicBox(true);
                     }
+
+                    //else { toggleHighlightMusicBox(false); }
                 }
                 else
                 {
@@ -380,23 +401,25 @@ namespace png
                 {
                     if (!sfxOnUIPlus)
                     {
-                        audioType.playSFX("UIHover");
+                        //audioType.playSFX("UIHover");
                         sfxOnUIPlus = true;
                     }
                     sfxToggleHighlightPlusButton(true);
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
+                        audioType.playSFX("UIHover");
                         //internalCall.getSFXVol();
                         /*double newSFXVolume = Math.Min(1.0, currentSFXVolume + 0.1);
                         audioType.setSFXVol(newSFXVolume);
                         Console.WriteLine($"New SFX Volume: {newSFXVolume}");*/
 
-                        audioType.setSFXVol(Math.Min(1.0, audioType.getSFXVol() + 0.1));
+                        audioType.setSFXVol(Math.Min(1.0, currentSFXVolume + 0.1));
                         Console.WriteLine($"New SFX Volume: {audioType.getSFXVol()}");
 
-
+                        //toggleHighlightSFXBox(true);
                     }
+                    //else { toggleHighlightSFXBox(false); }
                 }
                 else
                 {
@@ -409,22 +432,26 @@ namespace png
                 {
                     if (!sfxOnUIMinus)
                     {
-                        audioType.playSFX("UIHover");
+                        //audioType.playSFX("UIHover");
                         sfxOnUIMinus = true;
                     }
                     sfxToggleHighlightMinusButton(true);
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
+                        audioType.playSFX("UIHover");
                         //internalCall.getSFXVol();
 
                         /*double newSFXVolume = Math.Max(0.0, currentSFXVolume - 0.1);
                         audioType.setSFXVol(newSFXVolume);
                         Console.WriteLine($"New SFX Volume: {newSFXVolume}");*/
 
-                        audioType.setSFXVol(Math.Max(0.0, audioType.getSFXVol() - 0.1));
+                        audioType.setSFXVol(Math.Max(0.0, currentSFXVolume - 0.1));
                         Console.WriteLine($"New SFX Volume: {audioType.getSFXVol()}");
+
+                        //toggleHighlightSFXBox(true);
                     }
+                    //else { toggleHighlightSFXBox(false); }
                 }
                 else
                 {
@@ -432,6 +459,18 @@ namespace png
                     sfxOnUIMinus = false;
                 }
 
+                for (int i = 0; i < 10; ++i)
+                {
+                    textureComponentType tileTex = bgmEntity[i].getComponent<textureComponentType>();
+                    textureType newTex = tileTex.texture;
+                    newTex.textureName = i < (currentVolume * 10) ? "volHighlighted" : "volDefault";
+                    tileTex.texture = newTex;
+
+                    tileTex = sfxEntity[i].getComponent<textureComponentType>();
+                    newTex = tileTex.texture;
+                    newTex.textureName = i < (currentSFXVolume * 10) ? "volHighlighted" : "volDefault";
+                    tileTex.texture = newTex;
+                }
 
             }
             #endregion
@@ -505,6 +544,23 @@ namespace png
             textureComponentType tileTex = musicMinusButton.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
             newTex.textureName = isHighlight ? "sfxMinusDefault" : "sfxMinusDefault";
+            tileTex.texture = newTex;
+
+        }
+        void toggleHighlightMusicBox(bool isHighlight)
+        {
+            textureComponentType tileTex = musicBox.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "volHighlighted" : "volDefault";
+            tileTex.texture = newTex;
+
+        }
+
+        void toggleHighlightSFXBox(bool isHighlight)
+        {
+            textureComponentType tileTex = sfxBox.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "volHighlighted" : "volDefault";
             tileTex.texture = newTex;
 
         }

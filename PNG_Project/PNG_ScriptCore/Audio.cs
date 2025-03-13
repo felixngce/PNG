@@ -115,9 +115,9 @@ namespace png
 
         private static string currentBGM;
 
-        private static double masterVol;
-        private static double sfxVol;
-        private static double bgmVol;
+        private static double masterVol = 1;
+        private static double sfxVol = 1;
+        private static double bgmVol = 1;
 
     }
 }

@@ -76,10 +76,10 @@ namespace png
             {
                 //Activate transition if exiting
                 #region onExit transition
-                if (gameController.Instance.endAnimation())
-                {
-                    isDelayTransition = true;
-                }
+                //if (gameController.Instance.endAnimation())
+                //{
+                //    isDelayTransition = true;
+                //}
                 #endregion
             }
         }
