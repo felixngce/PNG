@@ -16,20 +16,25 @@ namespace png
 
         bool transitToLibraLevelSelect = false;
         bool transitToGeminiLevelSelect = false;
+        bool transitToMainMenu = false;
         bool onUILibra = false;
         bool onUIGemini = false;
+        bool onUIBackBtn = false;
 
         private positionComponentType libraBtn;
         private positionComponentType geminiBtn;
+        private positionComponentType backBtn;
         private positionComponentType blackScreen;
 
         private vector2DType libraTexSize;
         private vector2DType geminiTexSize;
+        private vector2DType backBtnTexSize;
         private vector2DType blackScreenTexSize;
         void onCreate()
         {
             transitToLibraLevelSelect = false;
             transitToGeminiLevelSelect = false;
+            transitToMainMenu = false;
 
             //PlayCustomBGAnimation();
             getReferencedEntities(ref refEntity);
@@ -40,11 +45,14 @@ namespace png
             geminiBtn = refEntity[1].getComponent<positionComponentType>();
             refEntity[1].getTextureSize(out geminiTexSize);
 
-            blackScreen = refEntity[2].getComponent<positionComponentType>();
-            refEntity[2].getTextureSize(out blackScreenTexSize);
+            backBtn = refEntity[2].getComponent<positionComponentType>();
+            refEntity[2].getTextureSize(out backBtnTexSize);
 
-            Array.Resize(ref transEntity, refEntity.Count() - 2);
-            transEntity[0] = refEntity[2];
+            blackScreen = refEntity[3].getComponent<positionComponentType>();
+            refEntity[3].getTextureSize(out blackScreenTexSize);
+
+            Array.Resize(ref transEntity, refEntity.Count() - 3);
+            transEntity[0] = refEntity[3];
 
 
             //Play BGM
@@ -65,6 +73,12 @@ namespace png
             if (transitToGeminiLevelSelect)
             {
                 sceneType.endSceneTransition("Game_Gemini-2", transitionFunction, transEntity, dt, 0);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToMainMenu)
+            {
+                sceneType.endSceneTransition("Main_Menu", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -119,6 +133,30 @@ namespace png
                 onUIGemini = false;
             }
             #endregion
+
+            #region Back Button
+            if (Utility.isAonB(mousePos, backBtn.pos, backBtnTexSize.x, backBtnTexSize.y))
+            {
+                if (!onUIBackBtn)
+                {
+                    audioType.playSFX("UIHover");
+                    onUIBackBtn = true;
+                }
+                toggleHighlightBackButton(true);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                {
+                    audioType.playSFX("StartGame");
+                    transitToMainMenu = true;
+
+                }
+            }
+            else
+            {
+                toggleHighlightBackButton(false);
+                onUIBackBtn = false;
+            }
+            #endregion
             #endregion
         }
 
@@ -163,6 +201,15 @@ namespace png
             newTex.textureName = isHighlight ? "Stage_Button_Gemini_Glow" : "Stage_Button_Gemini";
             tileTex.texture = newTex;
         }
+
+        void toggleHighlightBackButton(bool isHighlight)
+        {
+            textureComponentType tileTex = backBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "BackSelected_Glow" : "BackSelected";
+            tileTex.texture = newTex;
+        }
+
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
             #region Visual Transition
