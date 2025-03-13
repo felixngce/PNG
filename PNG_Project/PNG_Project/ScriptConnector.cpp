@@ -210,10 +210,10 @@ namespace png {
 				InputHandler::getScenePosition(mouseX, mouseY);
 				float fMouseX = static_cast<float>(mouseX);
 				float fMouseY = static_cast<float>(mouseY);
-				engineType::screenToWorldCoords(fMouseX, fMouseY, GLHelper::width, GLHelper::height);
-				outPosition->x = fMouseX - GLHelper::width / 2;
-				outPosition->y = -(- fMouseY + GLHelper::height / 2);
-				
+				engineType::screenToWorldCoords(fMouseX, fMouseY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
+				outPosition->x = fMouseX;
+				outPosition->y = -fMouseY;
+
 			}
 			#endif // ENABLE_EDITOR
 

@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000011101101110",
+                "signature": "00000000000000000000010101101110",
                 "id": 0
             },
             "Color Component": {
@@ -31,20 +31,13 @@
                 "Width": 1920.0,
                 "Height": 1080.0
             },
-            "Script Component": {
-                "Script Name": "png.StageSelect",
-                "Referenced Entities": [
-                    16,
-                    1
-                ]
-            },
             "Name Component": {
                 "Entity Name": "Background"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000011101101110",
                 "id": 1
             },
             "Color Component": {
@@ -72,6 +65,15 @@
                 "isGrid": false,
                 "Width": 2004.0,
                 "Height": 1260.0
+            },
+            "Script Component": {
+                "Script Name": "png.StageSelect",
+                "Referenced Entities": [
+                    4,
+                    5,
+                    16,
+                    1
+                ]
             },
             "Name Component": {
                 "Entity Name": "Black_Tint"
@@ -647,15 +649,15 @@
                 "id": 16
             },
             "Color Component": {
-                "r": 0.8034766912460327,
-                "g": 0.43552738428115845,
-                "b": 0.07617539167404175,
+                "r": 0.027975503355264664,
+                "g": 0.07201939821243286,
+                "b": 0.544666588306427,
                 "a": 1.0
             },
             "Position Component": {
-                "x": -750.0,
-                "y": 420.0,
-                "z": 11
+                "x": -714.35546875,
+                "y": 410.4928894042969,
+                "z": 50
             },
             "Transform Matrix": {
                 "Scale": {
@@ -665,7 +667,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Back_Button_White"
+                "texture Name": "BackSelected"
             },
             "SpriteSheet Component": {
                 "Rows": 1,

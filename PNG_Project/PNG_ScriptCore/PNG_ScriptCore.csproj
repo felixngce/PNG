@@ -70,8 +70,12 @@
     <Compile Include="Gemini6.cs" />
     <Compile Include="StageSelect.cs" />
     <Compile Include="Inventory.cs" />
+    <Compile Include="OptionsCOntroller.cs" />
     <Compile Include="RestartButton.cs" />
     <Compile Include="GlitterBG.cs" />
+    <Compile Include="StageSelectGemini.cs" />
+    <Compile Include="StageSelectLibra.cs" />
+    <Compile Include="StageSelect.cs" />
     <Compile Include="LevelSelect.cs" />
     <Compile Include="Libra8.cs" />
     <Compile Include="Libra7.cs" />

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,47 +9,224 @@ namespace png
 {
     public class StageSelect : entityType
     {
-        entityType[] entities;
-        entityType backBtn;
-        entityType blackTint;
-        positionComponentType backBtnPos;
+        //0: Libra
+        //1: Gemini
+        entityType[] refEntity = null;
+        entityType[] transEntity = null;
 
-        bool entering = true;
+        bool transitToLibraLevelSelect = false;
+        bool transitToGeminiLevelSelect = false;
+        bool transitToMainMenu = false;
+        bool onUILibra = false;
+        bool onUIGemini = false;
+        bool onUIBackBtn = false;
 
+        private positionComponentType libraBtn;
+        private positionComponentType geminiBtn;
+        private positionComponentType backBtn;
+        private positionComponentType blackScreen;
+
+        private vector2DType libraTexSize;
+        private vector2DType geminiTexSize;
+        private vector2DType backBtnTexSize;
+        private vector2DType blackScreenTexSize;
         void onCreate()
         {
-            getReferencedEntities(ref entities);
-            backBtn = entities[0];
-            backBtnPos = backBtn.getComponent<positionComponentType>();
+            transitToLibraLevelSelect = false;
+            transitToGeminiLevelSelect = false;
+            transitToMainMenu = false;
 
-            blackTint = entities[1];
-            colorComponentType colorClass = blackTint.getComponent<colorComponentType>();
-            colorType color = colorClass.color;
-            color.a = 1;
-            colorClass.color = color;
+            //PlayCustomBGAnimation();
+            getReferencedEntities(ref refEntity);
+
+            libraBtn = refEntity[0].getComponent<positionComponentType>();
+            refEntity[0].getTextureSize(out libraTexSize);
+
+            geminiBtn = refEntity[1].getComponent<positionComponentType>();
+            refEntity[1].getTextureSize(out geminiTexSize);
+
+            backBtn = refEntity[2].getComponent<positionComponentType>();
+            refEntity[2].getTextureSize(out backBtnTexSize);
+
+            blackScreen = refEntity[3].getComponent<positionComponentType>();
+            refEntity[3].getTextureSize(out blackScreenTexSize);
+
+            Array.Resize(ref transEntity, refEntity.Count() - 3);
+            transEntity[0] = refEntity[3];
+
+
+            //Play BGM
+            audioType.playBGM("MainBGM");
+            audioType.setBGMVol(1.0);
         }
 
         void onUpdate(double dt)
         {
-            if (entering)
+            #region Start Game
+            if (transitToLibraLevelSelect)
             {
-                // Fade in
-                FadeIn(dt);
+                sceneType.endSceneTransition("Stage_Select_Libra", transitionFunction, transEntity, dt, 0);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
             }
+
+            if (transitToGeminiLevelSelect)
+            {
+                sceneType.endSceneTransition("Stage_Select_Gemini", transitionFunction, transEntity, dt, 0);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToMainMenu)
+            {
+                sceneType.endSceneTransition("Main_Menu", transitionFunction, transEntity, dt, 0);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            #endregion
+            #region UI
+            inputType.getCurMousePos(out vector2DType mousePos);
+
+            #region Libra Button
+            if (Utility.isAonB(mousePos, libraBtn.pos, libraTexSize.x, libraTexSize.y))
+            {
+                Console.WriteLine("hello");
+                if (!onUILibra)
+                {
+                    audioType.playSFX("UIHover");
+                    onUILibra = true;
+                }
+                toggleHighlightLibraButton(true);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                {
+                    audioType.playSFX("StartGame");
+                    transitToLibraLevelSelect = true;
+                }
+            }
+            else
+            {
+                toggleHighlightLibraButton(false);
+                onUILibra = false;
+            }
+            #endregion
+
+            #region Gemini Button
+            if (Utility.isAonB(mousePos, geminiBtn.pos, geminiTexSize.x, geminiTexSize.y))
+            {
+                if (!onUIGemini)
+                {
+                    audioType.playSFX("UIHover");
+                    onUIGemini = true;
+                }
+                toggleHighlightGeminiButton(true);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                {
+                    audioType.playSFX("StartGame");
+                   transitToGeminiLevelSelect = true;
+
+                }
+            }
+            else
+            {
+                toggleHighlightGeminiButton(false);
+                onUIGemini = false;
+            }
+            #endregion
+
+            #region Back Button
+            if (Utility.isAonB(mousePos, backBtn.pos, backBtnTexSize.x, backBtnTexSize.y))
+            {
+                if (!onUIBackBtn)
+                {
+                    audioType.playSFX("UIHover");
+                    onUIBackBtn = true;
+                }
+                toggleHighlightBackButton(true);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                {
+                    audioType.playSFX("StartGame");
+                    transitToMainMenu = true;
+
+                }
+            }
+            else
+            {
+                toggleHighlightBackButton(false);
+                onUIBackBtn = false;
+            }
+            #endregion
+            #endregion
         }
 
-        private void FadeIn(double dt)
+        private async void PlayCustomBGAnimation()
         {
-            colorComponentType colorClass = blackTint.getComponent<colorComponentType>();
-            colorType color = colorClass.color;
-
-            color.a -= (float)(dt / 0.5); // Fade in
-            if (color.a <= 0)
+            for (int i = 1; i <= 6; i++)
             {
-                color.a = 0;
-                entering = false;
+                SwitchBGTexture(i);
+                await Task.Delay(100); // 0.1 seconds
             }
+
+            for (int i = 6; i >= 1; i--)
+            {
+                SwitchBGTexture(i);
+                await Task.Delay(100); // 0.1 seconds
+            }
+
+            // Recursive loop
+            PlayCustomBGAnimation();
+        }
+
+        private void SwitchBGTexture(int texIndex)
+        {
+            textureComponentType tileTex = getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = $"Stage_Select_BG_{texIndex.ToString()}";
+            tileTex.texture = newTex;
+        }
+
+        void toggleHighlightLibraButton(bool isHighlight)
+        {
+            textureComponentType tileTex = libraBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Stage_Button_Libra_Glow" : "Stage_Button_Libra";
+            tileTex.texture = newTex;
+        }
+
+        void toggleHighlightGeminiButton(bool isHighlight)
+        {
+            textureComponentType tileTex = geminiBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Stage_Button_Gemini_Glow" : "Stage_Button_Gemini";
+            tileTex.texture = newTex;
+        }
+
+        void toggleHighlightBackButton(bool isHighlight)
+        {
+            textureComponentType tileTex = backBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "BackSelected_Glow" : "BackSelected";
+            tileTex.texture = newTex;
+        }
+
+        void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
+            #region Visual Transition
+            colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = (float)(accumulatedTime / transitionTime);
             colorClass.color = color;
+            #endregion
+
+            #region Audio Transition
+            if (accumulatedTime > transitionTime - 0.5)
+            {
+                audioType.stopBGM();
+                accumulatedTime = transitionTime - 0.5;
+            }
+            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
+            #endregion
         }
     }
 }
