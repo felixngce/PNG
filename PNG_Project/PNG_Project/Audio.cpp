@@ -7,7 +7,7 @@
 \brief
 This file defines the audio.
 it contains initialisation of audio, loading of audio files,
-playing of audio files, changing the volume, as well as 
+playing of audio files, changing the volume, as well as
 terminating the files loaded.
 
 Copyright (C) 2024 DigiPen Institute of Technology.
@@ -38,18 +38,12 @@ namespace png {
     FMOD::System* pSystem = nullptr;
     std::map<std::string, FMOD::Sound*> sounds;
 
-    // constructor initialize what's in fmod system to allow the playing of sound
+    // constructor initialise whats in fmod system to allow the playing of sound
     implementation::implementation() : mpStudioSystem(nullptr), mMasterGrp{ nullptr }, mnNextChannelId(0) {
         // error check for if fmod calls are successful
         audioSystemType::errorCheck(FMOD::Studio::System::create(&mpStudioSystem));
-        // initializing fmod with 32 channels
+        // initialising fmod with 32 channels
         audioSystemType::errorCheck(mpStudioSystem->initialize(MAX_CHANNELS, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, nullptr));
-        // Get the low-level system to configure max channels
-        FMOD::System* system;
-        mpStudioSystem->getCoreSystem(&system);
-
-        // Set the maximum number of channels
-        system->setSoftwareChannels(MAX_CHANNELS);
     }
 
     // destructor fmod to unload fmod system
@@ -73,16 +67,16 @@ namespace png {
         sgpImplementation->mChannelGrp["BGM"]->setPaused(true);
     }
 
-    void implementation::unpauseBGM(){
+    void implementation::unpauseBGM() {
         sgpImplementation->mChannelGrp["BGM"]->setPaused(false);
     }
 
-    
+
 
 
     // initialise audio engine and fmod system
     void audioSystemType::init() {
-      
+
         sgpImplementation = new implementation;
 
         bgmVolume = 1.f;
@@ -93,19 +87,19 @@ namespace png {
 
         InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 
-        //Create Audio Grp (BGM/SFX)
+        //Create Audio Grp (BGM/ SFX)
         FMOD::ChannelGroup* SFXGroup = nullptr;
         assetsManager.getFMODSystem()->createChannelGroup("SFX", &SFXGroup);
         sgpImplementation->mChannelGrp["SFX"] = SFXGroup;
         FMOD::ChannelGroup* BGMGroup = nullptr;
         assetsManager.getFMODSystem()->createChannelGroup("BGM", &BGMGroup);
         sgpImplementation->mChannelGrp["BGM"] = BGMGroup;
-        
+
         //Add to master group
         assetsManager.getFMODSystem()->getMasterChannelGroup(&sgpImplementation->mMasterGrp);
         sgpImplementation->mMasterGrp->addGroup(SFXGroup);
         sgpImplementation->mMasterGrp->addGroup(BGMGroup);
-        
+
         //Create audio
         //For each assets in BGM and SFX, Create audio Channel
         //For different type of group of audio, add to audio grp
@@ -125,71 +119,22 @@ namespace png {
             });
     }
     void audioSystemType::playAudio(const std::string& audioName) {
-        // Fetch the audio asset from assetsManager
-        try {
-            auto& audioAsset = assetsManager.getAsset<audioType>(audioName);
-            // Check if this audio is already playing
-            if (audioAsset.type == audioAsset.BGM) {
-                //sgpImplementation->stopBGM();
-
-                for (auto& [channelId, channel] : sgpImplementation->mChannels) {
-                    if (channel) {
-                        bool isPlaying = false;
-                        channel->isPlaying(&isPlaying);
-
-                        FMOD::Sound* currentSound = nullptr;
-                        channel->getCurrentSound(&currentSound);
-
-                        if (isPlaying && currentSound == audioAsset.sound) {
-                            return; // Avoid playing the same sound again
-                        }
-                    }
-                }
+        //Find the channel from the audio Name
+        audioType& audioAsset = assetsManager.getAsset<audioType>(audioName);
+        for (const std::pair<int, FMOD::Channel*>& curChannel : sgpImplementation->mChannels) {
+            FMOD::Sound* currentSound = nullptr;
+            curChannel.second->getCurrentSound(&currentSound);
+            if (currentSound == audioAsset.sound) {
+                curChannel.second->setVolumeRamp(true);
+                curChannel.second->setPosition(0, FMOD_TIMEUNIT_MS);
+                curChannel.second->setMode(FMOD_LOOP_NORMAL); // Enables looping
+                curChannel.second->setLoopCount(audioAsset.type == audioType::BGM ? -1 : 0); // Infinite loop for BGM, once for SFX
+                curChannel.second->setPaused(false);
             }
-            FMOD::Channel* channel = nullptr;
-
-            //  Look for an available channel to reuse
-            for (auto& [channelId, ch] : sgpImplementation->mChannels) {
-                bool isPlaying = false;
-                if (ch) ch->isPlaying(&isPlaying);
-                if (!isPlaying) {
-                    channel = ch;  // Found an available channel, reuse it
-                    break;
-                }
-            }
-
-            //  If no free channel is found, let FMOD assign a new one
-            FMOD_RESULT result = assetsManager.getFMODSystem()->playSound(
-                audioAsset.sound,
-                nullptr,
-                false,
-                &channel
-            );
-
-            if (result != FMOD_OK) {
-                std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << " while playing: " << audioName << std::endl;
-                return;
-            }
-
-            sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
-
-            //        // Configure channel settings
-            //        if (channel) {
-             //float masterVolume = (audioAsset.type == audioType::BGM) ? bgmVolume : sfxVolume;
-             //std::cout << "Playing audio '" << audioName << "' with volume " << masterVolume * audioAsset.volume << std::endl;
-             //channel->setVolume(masterVolume * audioAsset.volume); // Volume range: 0.0f to 1.0f
-            //            channel->setMode(FMOD_LOOP_NORMAL); // Enables looping
-            //            channel->setLoopCount(audioAsset.type == audioType::BGM ? -1 : 0); // Infinite loop for BGM, once for SFX
-            //            currBGMChannelId = audioAsset.type == audioType::BGM ? sgpImplementation->mnNextChannelId : currBGMChannelId;
-            //            sgpImplementation->mChannels[sgpImplementation->mnNextChannelId++] = channel;
-            //        }
-        }
-        catch (const std::exception& ex) {
-            std::cerr << "Error: Failed to play audio '" << audioName << "'. " << ex.what() << std::endl;
         }
     }
 
-    void audioSystemType::pauseBGM(std::string audioName){
+    void audioSystemType::pauseBGM(std::string audioName) {
         //sgpImplementation->pauseBGM();
         audioType& audioAsset = assetsManager.getAsset<audioType>(audioName);
         for (const std::pair<int, FMOD::Channel*>& curChannel : sgpImplementation->mChannels) {
@@ -217,7 +162,7 @@ namespace png {
     }
 
     void audioSystemType::stopBGM() {
-        //Ensure only set pause and reset all audio position at the first frame
+        //Ensure only setpause and reset all audio position at the first frame
         if (!audioStopped) {
             for (const std::pair<int, FMOD::Channel*>& curChannel : sgpImplementation->mChannels) {
                 curChannel.second->setPosition(0, FMOD_TIMEUNIT_MS);
@@ -225,21 +170,21 @@ namespace png {
             }
             audioStopped = true;
         }
-        
+
     }
-    
+
     bool isSoundPlaying = false;
     bool isSubSoundPlaying = false;
-    // update implementation instance
-  
+    // update implemenation instance
+
     void audioSystemType::update() {
         currentContextType& currentContext = currentContextType::getInstance();
-        
-		if (currentContext.getSceneContext().currState() == testSceneStateType::kStop)
-		{
+
+        if (currentContext.getSceneContext().currState() == testSceneStateType::kStop)
+        {
             stopBGM();
-			return;
-		}
+            return;
+        }
         else if (currentContext.getSceneContext().currState() == testSceneStateType::kPause) {
             pauseBGM();
             return;
@@ -371,13 +316,13 @@ namespace png {
     // Stops channels and clears the channel map
     void audioSystemType::stopChannel(int nChannelId) {
         auto it = sgpImplementation->mChannels.find(nChannelId);
-        
+
         if (it != sgpImplementation->mChannels.end()) {
             audioSystemType::errorCheck(it->second->stop());
             sgpImplementation->mChannels.erase(it);
         }
     }
-    
+
     // convert from linear volume to dBs
     // Maps a vector3 to an FMOD_VECTOR for 3D spatial positioning
     FMOD_VECTOR audioSystemType::vectorToFmod(const vector3& vPosition) {
@@ -403,7 +348,7 @@ namespace png {
     // change Master BGM volume
     void audioSystemType::changeBGM(std::string newBGM) //change the bgm from singular 
     {
-        
+
         /*auto it = sgpImplementation->mChannels.find(nChannelId);
 
         if (it != sgpImplementation->mChannels.end()) {
@@ -416,7 +361,7 @@ namespace png {
         /*for (int i = 0; i < MAX_CHANNELS; i++) {
             stopChannel(i);
         }*/
-		sgpImplementation->pauseBGM();
+        sgpImplementation->pauseBGM();
 
         selectedBGMName.clear();
         selectedBGMName.push_back(newBGM);
@@ -428,14 +373,14 @@ namespace png {
     }
     void audioSystemType::deleteBGM(int id) //add bgm to existing
     {
-        selectedBGMName.erase(selectedBGMName.begin()+id);
+        selectedBGMName.erase(selectedBGMName.begin() + id);
     }
 
     // change Master BGM volume
     void audioSystemType::adjustBGM(float volume)
     {
         sgpImplementation->mChannelGrp["BGM"]->setVolume(volume);
-        //std::cout << "Volume: " << volume << std::endl;
+        std::cout << "Volume: " << volume << std::endl;
     }
 
     void audioSystemType::adjustMaster(float volume) {
