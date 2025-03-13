@@ -166,7 +166,7 @@ namespace png {
 		//printGLMMatrix2(getProjectionMatrix());
 		//std::cout << "View Matrix" << std::endl;
 		//printGLMMatrix2(getViewMatrix());
-		#ifdef DEBUG
+		#ifdef ENABLE_EDITOR
 		glm::mat4 inverseVP = glm::inverse(getProjectionMatrix() * getViewMatrix());
 		glm::vec4 screenPos = glm::vec4(x, y, 0.0f, 1.0f);
 		glm::vec4 worldPos = inverseVP * screenPos;
