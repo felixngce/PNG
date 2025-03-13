@@ -9,6 +9,9 @@ namespace png
 {
     public class gameController : entityType
     {
+        public bool textAppear = true;
+        public bool textDisappear = false;
+
         private positionComponentType winOverlayPos;
         private ulong tileDragID = 0;
         private bool isChecking, isWin, isSliding = false; // isChecking disables the restart button if true

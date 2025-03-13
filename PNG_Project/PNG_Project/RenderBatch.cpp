@@ -413,6 +413,21 @@ namespace png {
 			if (c == 'r') {
 				xpos -= 0.008; // hard fix 'r' spacing kerneling
 			}
+			if (prevChar == 'r') {
+				if (c == 'i') {
+					xpos -= 0.01f; // hard fix 'grid' spacing kerneling
+				}
+			}
+			if (prevChar == 'e') {
+				if (c == 'm') {
+					xpos += 0.008f; // hard fix 'empty' spacing kerneling
+				}
+			}
+			if (prevChar == 'p') {
+				if (c == 't') {
+					xpos -= 0.005f; // hard fix 'empty' spacing kerneling
+				}
+			}
 			//if (c == 'l') {
 			//	xpos -= 0.005f; // hard fix 'l' spacing kerneling
 			//}

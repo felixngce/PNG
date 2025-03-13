@@ -42,10 +42,20 @@ namespace png
             // Check if mouse on tile
             if (isPressing || isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
             {
+
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     // Play SFX
                     audioType.playSFX("TilePickUp"); // Play one shot
+
+                    gameController.Instance.textAppear = false;
+                    gameController.Instance.textDisappear = true;
+                }
+
+                if (inputType.isMouseReleased(mouse.kMOUSE_BUTTON_LEFT))
+                {
+                    gameController.Instance.textAppear = true;
+                    gameController.Instance.textDisappear = false;
                 }
 
                 if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && gameController.Instance.canDragTile(entityID))
@@ -54,6 +64,7 @@ namespace png
 
                     // Show placeable grid hints
                     BoardController.Instance.highlightPlaceableGrids(this);
+
 
                     //Console.WriteLine("Pressed");
                     tilePos.pos = mousePos;
