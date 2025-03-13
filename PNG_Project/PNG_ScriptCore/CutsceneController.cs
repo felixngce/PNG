@@ -51,8 +51,8 @@ namespace png
             currentPos = cutscenePos.pos;
 
             //Play BGM
-            //audioType.playBGM("AirStageBGM"); // cutscene bgm?
-            //audioType.setBGMVol(0);
+            audioType.playBGM("AirStageBGM"); // cutscene bgm?
+            audioType.setBGMVol(1);
         }
 
         void onUpdate(double dt)
@@ -79,7 +79,7 @@ namespace png
             if (nextBtnPos == null) return;
 
             // Check if mouse is on the "next button" and not anywhere else
-            if (isInteractable && isAonB(mousePos, nextBtnPos.pos, texSize.x, texSize.y))
+            if (isInteractable && Utility.isAonB(mousePos, nextBtnPos.pos, texSize.x, texSize.y))
             {
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
@@ -145,19 +145,8 @@ namespace png
             }
             else
             {
-                color.a += (float)(dt / 2); // Fade out
-                if (color.a >= 1)
-                {
-                    color.a = 1;
-                    TransitionToStageSelect();
-                }
-                colorClass.color = color;
+                sceneType.endSceneTransition("Stage_Select", transitionFunction, entities, dt, 2);
             }
-        }
-
-        private void TransitionToStageSelect()
-        {
-            internalCall.loadScene("Stage_Select");
         }
 
         private void SetButtonInteraction(bool isInteractable)
@@ -169,15 +158,23 @@ namespace png
             btnColorClass.color = nextBtnColor;
         }
 
-        // Utility function to check if mouse is over button
-        private bool isAonB(vector2DType aPos, vector2DType bPos, float width, float height)
+        void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
-            float halfWidth = width / 2;
-            float halfHeight = height / 2;
-            return (bPos.x > aPos.x - halfWidth &&
-                    bPos.x < aPos.x + halfWidth &&
-                    bPos.y > aPos.y - halfHeight &&
-                    bPos.y < aPos.y + halfHeight);
+            #region Visual Transition
+            colorComponentType colorClass = entities[1].getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = (float)(accumulatedTime / transitionTime);
+            colorClass.color = color;
+            #endregion
+
+            #region Audio Transition
+            if (accumulatedTime > transitionTime - 0.5)
+            {
+                audioType.stopBGM();
+                accumulatedTime = transitionTime - 0.5;
+            }
+            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
+            #endregion
         }
     }
 }

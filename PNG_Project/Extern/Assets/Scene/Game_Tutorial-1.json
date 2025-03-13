@@ -216,14 +216,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -36.0,
-                "y": 374.0,
+                "x": 0.0,
+                "y": 430.0,
                 "z": 8
             },
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 0.7200000286102295
+                    "y": 1.0
                 },
                 "Rotation": 0.0
             },
@@ -238,7 +238,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1208.0,
-                "Height": 93.60000610351563
+                "Height": 130.0
             },
             "Script Component": {
                 "Script Name": "png.Inventory",
@@ -303,7 +303,7 @@
             },
             "Position Component": {
                 "x": -200.0,
-                "y": 374.0,
+                "y": 440.0,
                 "z": 8
             },
             "Transform Matrix": {
@@ -420,7 +420,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 10
             },
             "Color Component": {
@@ -430,8 +430,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 740.0,
-                "y": 400.0,
+                "x": 770.0,
+                "y": 430.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -453,12 +453,6 @@
                 "isGrid": false,
                 "Width": 115.20000457763672,
                 "Height": 115.20000457763672
-            },
-            "Script Component": {
-                "Script Name": "png.RestartButton",
-                "Referenced Entities": [
-                    16
-                ]
             },
             "Name Component": {
                 "Entity Name": "Reset_Button"
@@ -651,8 +645,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 0.2283935546875,
-                "y": 133.73870849609375,
+                "x": 10.2283935546875,
+                "y": 193.73870849609375,
                 "z": 8
             },
             "Transform Matrix": {
@@ -673,7 +667,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 348.8000183105469,
-                "Height": 320.8000183105469
+                "Height": 456.0
             },
             "Name Component": {
                 "Entity Name": "Arrow"
@@ -691,8 +685,8 @@
                 "a": 0.0
             },
             "Position Component": {
-                "x": 720.0,
-                "y": 400.0,
+                "x": 770.0,
+                "y": 430.0,
                 "z": 1
             },
             "Transform Matrix": {
