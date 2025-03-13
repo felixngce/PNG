@@ -12,6 +12,7 @@ namespace png
     internal class PauseMenuController : entityType
     {
         public static PauseMenuController instance;
+        public static bool quitPressed = false;
         //public static bool optionsPressed = false;
 
         //0: background
@@ -250,10 +251,12 @@ namespace png
                     {
                         //pauseMenuState = pauseMenuStateType.kOption;
                         Console.WriteLine("Quit Pressed");
+                        quitPressed = true;
                     }
                 }
                 else
                 {
+                    quitPressed = false;
                     toggleHighlightQuitButton(false);
                     onUIQuit = false;
                 }
