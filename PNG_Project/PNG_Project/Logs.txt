@@ -383,50 +383,6 @@ Thu Mar  6 10:12:23 2025
 Attempt to getData to asset
 Thu Mar  6 10:49:53 2025
 Attempt to getData to asset
-Mon Mar 10 22:34:26 2025
-Attempt to getData to asset
-Mon Mar 10 22:42:11 2025
-Attempt to getData to asset
-Mon Mar 10 22:44:29 2025
-Attempt to getData to asset
-Mon Mar 10 22:48:24 2025
-Attempt to getData to asset
-Tue Mar 11 04:47:17 2025
-Attempt to getData to asset
-Wed Mar 12 09:40:51 2025
-Attempt to getData to asset
-Wed Mar 12 14:46:05 2025
-Attempt to getData to asset
-Wed Mar 12 14:46:27 2025
-Attempt to getData to asset
-Wed Mar 12 18:18:41 2025
-Attempt to getData to asset
-Wed Mar 12 18:24:23 2025
-Attempt to getData to asset
-Wed Mar 12 20:46:04 2025
-Attempt to getData to asset
-Wed Mar 12 20:58:24 2025
-Attempt to getData to asset
-Thu Mar 13 00:46:15 2025
-Attempt to getData to asset
-Thu Mar 13 00:47:11 2025
-Attempt to getData to asset
-Thu Mar 13 00:48:55 2025
-Attempt to getData to asset
-Thu Mar 13 02:19:18 2025
-Attempt to getData to asset
-Thu Mar 13 02:19:35 2025
-Attempt to getData to asset
-Thu Mar 13 02:20:07 2025
-Attempt to getData to asset
-Thu Mar 13 02:21:04 2025
-Attempt to getData to asset
-Thu Mar 13 02:22:41 2025
-Attempt to getData to asset
-Thu Mar 13 02:23:16 2025
-Attempt to getData to asset
-Thu Mar 13 02:26:12 2025
-Attempt to getData to asset
 Tue Mar 11 16:26:20 2025
 No mono Type found in this entity
 Tue Mar 11 16:26:43 2025
@@ -457,9 +413,20 @@ Tue Mar 11 17:48:53 2025
 Attempt to getData to asset
 Wed Mar 12 06:00:04 2025
 Attempt to getData to asset
-Wed Mar 12 22:29:33 2025
-accessing invalid component
-Wed Mar 12 22:31:03 2025
-accessing invalid component
-Wed Mar 12 22:31:37 2025
-accessing invalid component
+Failed to Create ChannelUIHover
+Failed to Create ChannelUIHover
+Thu Mar 13 02:09:18 2025
+Attempt to getData to asset
+Failed to Create ChannelUIHover
+Failed to Create ChannelUIHover
+Failed to Create ChannelUIHover
+Failed to Create ChannelUIHover
+Failed to Create ChannelUIHover
+Failed to Create ChannelUIHover
+Failed to Create ChannelUIHover
+Failed to Create ChannelTilePickUp
+Failed to Create ChannelTilePickUp
+Failed to Create ChannelTilePickUp
+Failed to Create ChannelTilePickUp
+Failed to Create ChannelTilePickUp
+Failed to Create ChannelTilePickUp

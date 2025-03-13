@@ -233,19 +233,20 @@ namespace png
 
                     cameraType.setPosition(currentCameraPos);
                 }
-                
+
             }
             
 
                 #endregion
 
             #region UI
+            
             inputType.getCurMousePos(out vector2DType mousePos);
+            //mousePos.y -= 1030f;
             #region Level 1 Button
             if (Utility.isAonB(mousePos, Level_1_Btn.pos, TexSize_1.x, TexSize_1.y))
             {
-
-
+                //mousePos.y -= 1030.0f;
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
                 Console.WriteLine("Mouse over Level 1 Button");

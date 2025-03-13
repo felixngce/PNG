@@ -61,6 +61,17 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 
 namespace png {
+
+	void printGLMMatrix2(const glm::mat4& matrix) {
+		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
+		for (int i = 0; i < 4; ++i) {
+			std::cout << "| ";
+			for (int j = 0; j < 4; ++j) {
+				std::cout << matrix[i][j] << " ";
+			}
+			std::cout << "|" << std::endl;
+		}
+	}
 	Camera::Camera(float camWidth, float camHeight, glm::vec3 pos) : width(camWidth), height(camHeight), position(pos),
 		orientation(0.0f, 0.0f, -1.f), up(0.f, 1.f, 0.f), orthographicSize(height / 2.0f), nearPlane(-10.f), farPlane(10.f) {
 		//GLint w = GLHelper::width, h = GLHelper::height;
@@ -148,13 +159,29 @@ namespace png {
 		return farPlane;
 	}
 	void Camera::screenToWorldCoords(float& x, float& y, float screenWidth, float screenHeight) {
-		x = 2.f * x / screenWidth;
-		y = 2.f * y / screenHeight;
-		glm::mat4 inverseVP = glm::inverse(getProjectionMatrix() * glm::transpose(getViewMatrix()));
+		x = 2.f * x / screenWidth -1.f;
+		y = 1.f - (2.f * y / screenHeight);
+		//std::cout << "Proj Matrix" << std::endl;
+
+		//printGLMMatrix2(getProjectionMatrix());
+		//std::cout << "View Matrix" << std::endl;
+		//printGLMMatrix2(getViewMatrix());
+		#ifdef DEBUG
+		glm::mat4 inverseVP = glm::inverse(getProjectionMatrix() * getViewMatrix());
 		glm::vec4 screenPos = glm::vec4(x, y, 0.0f, 1.0f);
 		glm::vec4 worldPos = inverseVP * screenPos;
 		x = worldPos.x;
 		y = worldPos.y;
+		#else
+		glm::vec3 tempPos = position;
+		position = glm::vec3(position.x, -position.y, position.z);
+		glm::mat4 inverseVP = glm::inverse(getProjectionMatrix() * getViewMatrix());
+		glm::vec4 screenPos = glm::vec4(x, y, 0.0f, 1.0f);
+		glm::vec4 worldPos = inverseVP * screenPos;
+		x = worldPos.x;
+		y = worldPos.y;
+		position = tempPos;
+		#endif
 	}
 
 	glm::vec3& Camera::getPosition() {
