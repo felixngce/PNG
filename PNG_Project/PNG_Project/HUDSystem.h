@@ -28,6 +28,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Events.h"
 #include "Camera.h"
 #include "CurrentContext.h"
+#include "CommandManager.h"
 
 namespace png
 {
@@ -44,9 +45,10 @@ namespace png
 	extern char globalFps[16];
 
 	class fileManagerType;
+	class commandManagerType;
 	class HUDSystem {
 	public:
-		HUDSystem(factoryType& cF, assetsManagerType& ass, sceneManagerType& scene, systemManagerType& sys, eventManagerType& event) : componentFactory{ cF }, sceneManager{ scene }, assetsManager{ ass }, systemManager{ sys }, eventManager{ event }{
+		HUDSystem(factoryType& cF, assetsManagerType& ass, sceneManagerType& scene, systemManagerType& sys, eventManagerType& event) : componentFactory{ cF }, sceneManager{ scene }, assetsManager{ ass }, systemManager{ sys }, eventManager{ event }, commandManager{ cF } {
 		
 		}
 		int countFilesInPath(const std::filesystem::path& directoryPath);
@@ -207,10 +209,9 @@ namespace png
 		eventManagerType& eventManager;
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
+		commandManagerType commandManager;
 	
-
 		currentContextType& currentContext = currentContextType::getInstance();
-
 	};
 	//extern HUDSystem* hudSys;
 	extern HUDSystem* levelEditor;

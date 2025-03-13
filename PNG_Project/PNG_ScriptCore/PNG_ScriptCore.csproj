@@ -68,6 +68,7 @@
     <Compile Include="Gemini7.cs" />
     <Compile Include="Gemini6.cs" />
     <Compile Include="Inventory.cs" />
+    <Compile Include="OptionsCOntroller.cs" />
     <Compile Include="RestartButton.cs" />
     <Compile Include="StageSelectLibra.cs" />
     <Compile Include="StageSelect.cs" />
@@ -84,6 +85,7 @@
     <Compile Include="PauseController.cs" />
     <Compile Include="ProgressionController.cs" />
     <Compile Include="Rotator.cs" />
+    <Compile Include="TextBox.cs" />
     <Compile Include="TileGemini.cs" />
     <Compile Include="UIController.cs" />
     <Compile Include="BoardController.cs" />

@@ -23,6 +23,14 @@ namespace png
 
         protected virtual void onUpdate(double dt)
         {
+            //At pause state, cant move tile
+            //Disable for now
+            //if (PauseMenuController.instance.getPauseMenuState() != PauseMenuController.pauseMenuStateType.kPlaying) return;
+
+            // at option, cant move tile
+            //if (OptionsCOntroller.instance.getOptionsState() != OptionsCOntroller.optionsStateType.kPause) return;
+
+
             // When a tile is being moved, don't allow players to place another tile until it has reached its position
             if (!isDraggable || BoardController.Instance.getIsTileMoving()) return;
             //if (UIController.Instance.restarting) return; // To change

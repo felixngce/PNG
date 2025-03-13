@@ -31,6 +31,10 @@ namespace png {
 		MonoString* textureName;
 	};
 
+	struct monoTextComponentType {
+		MonoString* text;
+	};
+
 	/*
 		Script Connector connects c# function back to c++. It allows C# mono environment to use and reference function in the game engine
 	*/
@@ -276,6 +280,9 @@ namespace png {
 
 			void textureComponentGetData(entityType entityID, monoTextureComponentType* texture);
 			void textureComponentSetData(entityType entityID, monoTextureComponentType* texture);
+
+			void textComponentGetData(entityType entityID, monoTextComponentType* text);
+			void textComponentSetData(entityType entityID, monoTextComponentType* text);
 
 			//Scene
 			MonoString* getCurrentScene();

@@ -218,16 +218,31 @@ namespace png {
 
 	void RenderBatch::Flush() {
 		glUseProgram(ShaderProgam);
+		for (unsigned int i = 0; i < s_Data.TextureSlotIndex; i++) {
+			glActiveTexture(GL_TEXTURE0 + i);
+			glBindTexture(GL_TEXTURE_2D, s_Data.TextureSlots[i]);  // Ensure textures are properly bound
+		}
 
 		GLint texture = glGetUniformLocation(ShaderProgam, "u_Textures");
 		glUniform1iv(texture, 32, sampler2d);
 
 		glBindVertexArray(s_Data.QuadVA);
 		glDrawElements(GL_TRIANGLES, s_Data.IndexCount, GL_UNSIGNED_INT, nullptr);
+
 		RenderStats.DrawCount++;
 
 		s_Data.IndexCount = 0;
 		s_Data.TextureSlotIndex = 1;
+
+		// Cleanup: unbind textures and reset shader program
+		for (unsigned int i = 0; i < s_Data.TextureSlotIndex; i++) {
+			glActiveTexture(GL_TEXTURE0 + i);
+			glBindTexture(GL_TEXTURE_2D, 0);  // Unbind the texture
+		}
+
+		glUseProgram(0);  // Unbind the shader program
+		glBindVertexArray(0);  // Unbind the vertex array
+
 	}
 
 	
@@ -334,12 +349,7 @@ namespace png {
 			//	std::cout << "Letter: " << prevChar << std::endl;
 			//	std::cout << "Kerning x: " << static_cast<float>(kerning.x >> 6) << std::endl;
 			//}
-			if (c == 'f' || c == 'd') {		
-				std::cout << "Letter: " << c << std::endl;
-				std::cout << (ch.Bearing.x) <<  " :Bearing" << std::endl;
-				std::cout << (ch.Size.x) << " :Width" << std::endl;
-				std::cout << (ch.Advance >> 6) << " :Advance" << std::endl;
-			}
+
 			prevChar = c;
 		}
 
@@ -378,7 +388,7 @@ namespace png {
 				xpos += 0.005f; // Adjust this value as needed for more spacing
 			}
 			if (prevChar == 'm') {
-				xpos -= 0.005f; // Adjust this value as needed for more spacing
+				xpos -= 0.001f; // Adjust this value as needed for more spacing
 			}
 
 			float ypos = startY;
@@ -402,7 +412,6 @@ namespace png {
 			glm::vec4 finalScale = vp * model * scale3D;
 			glm::vec4 finalAdvance = vp * model * advance3D;
 
-			std::cout << c <<  ch.Bearing.x << std::endl;
 			//std::cout << "finalPosV4: " << finalPos.x << " " << finalPos.y << " " << finalPos.z << " " << finalPos.w << std::endl;
 			DrawQuad(glm::vec2(finalPos.x, finalPos.y), glm::vec2(finalScale.x, finalScale.y),
 				color,  
@@ -413,7 +422,6 @@ namespace png {
 			startX += advanceInPixels / textLength;
 			prevChar = c;
 		}
-		std::cout << "startX should be 1 -" << startX << std::endl;
 	}
 }
 

@@ -40,7 +40,7 @@ namespace png
 
             //Play BGM
             audioType.playBGM("AirStageBGM");
-            audioType.setBGMVol(0);          
+            audioType.setBGMVol(1);          
         }
 
         void onUpdate(double dt)
@@ -231,6 +231,10 @@ namespace png
             {
                 return "Stage_Select";
             }
+
+            
+
+
             //else if (sceneType.getCurrentScene() == "Game_Gemini-8")
             //{
             //    return "Game_Gemini-9";

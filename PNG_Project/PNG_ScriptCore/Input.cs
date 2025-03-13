@@ -147,6 +147,13 @@ namespace png
 
     public static class inputType
     {
+        static inputType()
+        {
+            foreach (keycodeType key in Enum.GetValues(typeof(keycodeType)))
+            {
+                keyClicked[key] = false;
+            }
+        }
         public static void getCurMousePos(out vector2DType mousePos)
         {
             internalCall.getSceneMousePosition(out mousePos);
@@ -194,7 +201,21 @@ namespace png
         {
             return internalCall.isKeyReleased((int)button);
         }
+        public static bool isKeyClicked(keycodeType button)
+        {
+            if (isKeyPressed(button) && !keyClicked[button])
+            {
+                keyClicked[button] = true;
+                return true;
+            }
+            if (isKeyReleased(button) && keyClicked[button])
+            {
+                keyClicked[button] = false;
+            }
+            return false;
+        }
 
         private static bool leftMouseCLicked = false;
+        private static Dictionary<keycodeType, bool> keyClicked = new Dictionary<keycodeType, bool>();
     }
 }

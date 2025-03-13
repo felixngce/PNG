@@ -39,6 +39,13 @@ namespace png
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void textureComponentSetData(ulong entityID, ref textureType texture);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void textComponentGetData(ulong entityID, out textType text);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void textComponentSetData(ulong entityID, ref textType text);
+
         #endregion
         #region Entity
         [MethodImplAttribute(MethodImplOptions.InternalCall)]

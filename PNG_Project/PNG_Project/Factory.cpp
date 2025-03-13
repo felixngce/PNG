@@ -112,8 +112,13 @@ namespace png {
 
 	entityType factoryType::addEntity() {
 		entityType newID = entityManager.createEntity();
-		nameComponentType newName = { "" };
-		setComponent<nameComponentType>(newID, newName);
+		setComponent<colorComponentType>(newID, colorComponentType{});
+		setComponent<nameComponentType>(newID, nameComponentType{});
+		setComponent<positionComponentType>(newID, positionComponentType{});
+		setComponent<xformComponentType>(newID, xformComponentType{});
+		setComponent<xformMatrixComponentType>(newID, xformMatrixComponentType{});
+		setComponent<textureComponentType>(newID, textureComponentType{});
+		setComponent<boxCollider2DComponentType>(newID, boxCollider2DComponentType{});
 		return newID;
 	}
 
