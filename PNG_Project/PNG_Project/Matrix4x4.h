@@ -275,6 +275,6 @@ namespace png {
         /**************************************************************************/
         static void Mtx44Inverse(Matrix4x4* pResult, float* determinant, const Matrix4x4& pMtx);
 
-
+        bool operator==(const Matrix4x4& other) const;
     };
 }

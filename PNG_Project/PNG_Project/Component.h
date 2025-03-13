@@ -83,10 +83,14 @@ namespace png {
 
 	struct velocityComponentType {
 		Vector2DType velocity;
+
+		bool operator==(const velocityComponentType& other) const;
 	};
 
 	struct xformMatrixComponentType {
 		Matrix4x4 xformMatrix;
+		bool operator==(const xformMatrixComponentType& other) const;
+
 	};
 
 	struct textureComponentType {
@@ -109,6 +113,9 @@ namespace png {
 		std::string type;
 		float volume;
 		bool isPlaying;
+
+		bool operator==(const audioComponentType& other) const;
+
 	};
 	
 	struct boxCollider2DComponentType {		
@@ -134,6 +141,8 @@ namespace png {
 	struct textComponentType {
 		std::string text;
 		std::string ttf;
+		bool operator==(const textComponentType& other) const;
+
 	};
 	
 	/*

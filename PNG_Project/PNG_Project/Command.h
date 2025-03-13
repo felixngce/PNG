@@ -11,6 +11,7 @@ This file defines different type of command for the command manager
 #include <type_traits>
 
 #include "Factory.h"
+#include "Assets.h"
 
 
 namespace png {
@@ -18,12 +19,26 @@ namespace png {
 	\brief
 		The base command class and the abstract function for each command
 	*/
+	class assetsManagerType;
+	enum class ComponentType
+	{
+		Texture,
+		Animator, 
+		Text, 
+		Others
+	};
 	class baseCommandType {
 	public:
 		baseCommandType(factoryType& cf) : componentFactory{ cf } {}
 		virtual ~baseCommandType() = default;
 		virtual void execute() = 0;
 		virtual void undo() = 0;
+		template <typename T>
+		T getNewData();
+		template <typename T>
+		T getOldData();
+		virtual ComponentType getComponentType() const { return ComponentType::Others; };
+		//virtual std::string check() = 0;
 		virtual bool canMerge(std::unique_ptr<baseCommandType>& otherCmd) = 0;
 		virtual void merge(std::unique_ptr<baseCommandType>& otherCmd) = 0;
 	protected:
@@ -41,7 +56,7 @@ namespace png {
 		\brief
 			Constructor that initialize the data before and after the command, entityID
 		*/
-		changeComponentDataCommandType(factoryType& cf, entityType entityID, T oldData, T newData) : baseCommandType(cf),
+		changeComponentDataCommandType(factoryType& cf, assetsManagerType& ass, entityType entityID, T oldData, T newData) : baseCommandType(cf),
 			oldData{ oldData }, newData{ newData }, entityID{ entityID } {}
 		/*
 		\brief
@@ -52,12 +67,24 @@ namespace png {
 			componentFactory.setComponent<T>(entityID, newData);
 		}
 		/*
+
 		\brief
 			Reverse of the execution
 		*/
 		void undo() override {
 			std::cerr << "changeComponentData undoed" << std::endl;
 			componentFactory.setComponent<T>(entityID, oldData);
+		}
+		ComponentType getComponentType() const 
+		{
+			if constexpr (std::is_same<T, textureComponentType>::value)
+				return ComponentType::Texture;
+			else if constexpr (std::is_same<T, textComponentType>::value)
+				return ComponentType::Text;
+			else if constexpr (std::is_same<T, animatorComponentType>::value)
+				return ComponentType::Animator;
+			else
+				return ComponentType::Others;
 		}
 		/*
 		\brief
@@ -85,6 +112,24 @@ namespace png {
 				return false;
 			}
 		}
+		/*T check() override {
+			std::cerr << "checkComponentCommandType executed" << std::endl;
+			if constexpr (std::is_same<T, textureComponentType>::value) {
+				textureComponentType texture = componentFactory.getComponentData<textureComponentType>(entityID);
+				return texture.name;
+			}
+			if constexpr (std::is_same<T, animatorComponentType>::value) {
+				animatorComponentType animator = componentFactory.getComponentData<animatorComponentType>(entityID);
+				return animator;
+			}
+
+		}*/
+		T getNewData() {
+			return newData;
+		}
+		T getOldData() {
+			return oldData;
+		}
 		/*
 		\brief
 			Merge the two command. newData of the later command will be used as new newData
@@ -108,7 +153,7 @@ namespace png {
 		\brief
 			Constructor that initialize the entityID
 		*/
-		addComponentCommandType(factoryType& cf, entityType entityID) : baseCommandType(cf), entityID{ entityID } {}
+		addComponentCommandType(factoryType& cf, assetsManagerType& ass, entityType entityID) : baseCommandType(cf), entityID{ entityID } {}
 		/*
 		\brief
 			Execute the addition of component
@@ -117,6 +162,7 @@ namespace png {
 			std::cerr << "addComponentCommandType executed" << std::endl;
 			componentFactory.setComponent<T>(entityID, T{});
 		}
+		
 		/*
 		\brief
 			Reverse of the execution
@@ -156,6 +202,17 @@ namespace png {
 		void merge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			(void)(otherCmd);
 		}
+		ComponentType getComponentType() const override
+		{
+			if constexpr (std::is_same<T, textureComponentType>::value)
+				return ComponentType::Texture;
+			else if constexpr (std::is_same<T, textComponentType>::value)
+				return ComponentType::Text;
+			else if constexpr (std::is_same<T, animatorComponentType>::value)
+				return ComponentType::Animator;
+			else
+				return ComponentType::Others;
+		}
 	private:
 		entityType entityID;
 	};
@@ -167,7 +224,7 @@ namespace png {
 		\brief
 			Constructor that initialize the entityID nad the component data before component is deleted
 		*/
-		deleteComponentCommandType(factoryType& cf, entityType entityID, T oldData) : baseCommandType(cf), entityID{ entityID }, oldData{oldData} {}
+		deleteComponentCommandType(factoryType& cf, assetsManagerType& ass, entityType entityID, T oldData) : baseCommandType(cf), entityID{ entityID }, oldData{oldData} {}
 		/*
 		\brief
 			Execute the deletion of component
@@ -206,6 +263,9 @@ namespace png {
 				return false;
 			}
 		}
+		T getOldData() {
+			return oldData;
+		}
 		/*
 		\brief
 			Nothing to merge for this type of command
@@ -214,6 +274,17 @@ namespace png {
 		*/
 		void merge(std::unique_ptr<baseCommandType>& otherCmd) override {
 			(void)(otherCmd);
+		}
+		ComponentType getComponentType() const override
+		{
+			if constexpr (std::is_same<T, textureComponentType>::value)
+				return ComponentType::Texture;
+			else if constexpr (std::is_same<T, textComponentType>::value)
+				return ComponentType::Text;
+			else if constexpr (std::is_same<T, animatorComponentType>::value)
+				return ComponentType::Animator;
+			else
+				return ComponentType::Others;
 		}
 	private:
 		T oldData;

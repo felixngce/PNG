@@ -48,7 +48,7 @@ namespace png
 	class commandManagerType;
 	class HUDSystem {
 	public:
-		HUDSystem(factoryType& cF, assetsManagerType& ass, sceneManagerType& scene, systemManagerType& sys, eventManagerType& event) : componentFactory{ cF }, sceneManager{ scene }, assetsManager{ ass }, systemManager{ sys }, eventManager{ event }, commandManager{ cF } {
+		HUDSystem(factoryType& cF, assetsManagerType& ass, sceneManagerType& scene, systemManagerType& sys, eventManagerType& event) : componentFactory{ cF }, sceneManager{ scene }, assetsManager{ ass }, systemManager{ sys }, eventManager{ event }, commandManager{ass} {
 		
 		}
 		int countFilesInPath(const std::filesystem::path& directoryPath);

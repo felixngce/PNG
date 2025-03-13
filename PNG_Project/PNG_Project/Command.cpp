@@ -31,4 +31,5 @@ namespace png {
 	void deleteObjectType::merge(std::unique_ptr<baseCommandType>& otherCmd){
 		(void)(otherCmd);
 	}
+
 }

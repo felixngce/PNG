@@ -34,6 +34,13 @@ namespace png {
 	bool xformComponentType::operator==(const xformComponentType& other) const{
 		return scale == other.scale && rotation == other.rotation;
 	}
+	bool velocityComponentType::operator==(const velocityComponentType& other) const {
+		return velocity == other.velocity;
+	}
+	bool xformMatrixComponentType::operator==(const xformMatrixComponentType& other) const {
+		return false;
+
+	}
 	bool textureComponentType::operator==(const textureComponentType& other) const {
 		return textureName == other.textureName;
 	}

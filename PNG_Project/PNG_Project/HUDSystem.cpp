@@ -1661,7 +1661,7 @@ namespace png
 						nameComponentType nameComponent;
 						nameComponent.name = std::string(renameBuffer);
 						//componentFactory.setComponent<nameComponentType>(selectedEntity, nameComponent);
-						commandManager.addCommand(std::make_unique<changeComponentDataCommandType<nameComponentType>>(componentFactory, HUDSystem::selectedEntity, nameData, nameComponent));
+						commandManager.addCommand(std::make_unique<changeComponentDataCommandType<nameComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, nameData, nameComponent));
 					}
 				}
 				//nameFn();
@@ -2235,7 +2235,7 @@ namespace png
 				xformData.rotation = rot[0];
 				xformData.scale.x = scale[0];
 				xformData.scale.y = scale[1];
-				commandManager.addCommand(std::make_unique<changeComponentDataCommandType<xformComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, xformData));
+				commandManager.addCommand(std::make_unique<changeComponentDataCommandType<xformComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData, xformData));
 			}
 		}
 
@@ -2271,7 +2271,7 @@ namespace png
 			positionComponentType newPos{};
 			newPos.pos = Vector2DType{ pos[0], pos[1] };
 			newPos.layer = static_cast<std::size_t>(zComp);
-			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<positionComponentType>>(componentFactory, HUDSystem::selectedEntity, oldPos, newPos));
+			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<positionComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldPos, newPos));
 		}
 
 		ImGui::PopItemWidth();
@@ -2298,7 +2298,7 @@ namespace png
 			xformData.scale.x = scale[0];
 			xformData.scale.y = scale[1];
 			xformData.rotation = rot[0];
-			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<xformComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, xformData));
+			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<xformComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData, xformData));
 		}
 
 	}
@@ -2325,7 +2325,7 @@ namespace png
 			return;
 		}
 		ImGui::SeparatorText("Texture");
-
+		
 		// Load all texture assets for material
 		texMap = assetsManager.getAllAssets<textureType>();
 		if (texKeys.size() == 0) {
@@ -2390,8 +2390,9 @@ namespace png
 					texComponentData.textureName = it->first;
 
 					if (HUDSystem::selectedEntity != NO_ENTITY) {
-						componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity, texComponentData);
-						//commandManager.addCommand(std::make_unique<changeComponentDataCommandType<textureComponentType>>(componentFactory, HUDSystem::selectedEntity, texComponent, texComponentData));
+						//HERE
+						//componentFactory.setComponent<textureComponentType>(HUDSystem::selectedEntity, texComponentData);
+						commandManager.addCommand(std::make_unique<changeComponentDataCommandType<textureComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, texComponent, texComponentData));
 					}
 				}
 
@@ -2417,7 +2418,7 @@ namespace png
 			if (oldData.isGrid != checkBox && HUDSystem::selectedEntity != NO_ENTITY) {
 				boxCollider2DComponentType xBoxData;
 				xBoxData.isGrid = checkBox;
-				commandManager.addCommand(std::make_unique<changeComponentDataCommandType<boxCollider2DComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, xBoxData));
+				commandManager.addCommand(std::make_unique<changeComponentDataCommandType<boxCollider2DComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData, xBoxData));
 			}
 		}
 	}
@@ -2438,7 +2439,7 @@ namespace png
 		clr.b = color[2];
 		clr.a = color[3];
 		if (oldData != clr) {
-			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<colorComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, clr));
+			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<colorComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData, clr));
 		}
 		
 
@@ -2469,7 +2470,7 @@ namespace png
 				newRefEntity.resize(end - newRefEntity.begin());
 				scriptComponentType newComponent{ componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity).scriptName, std::move(newRefEntity) };
 				//componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, std::move(newComponent));
-				commandManager.addCommand(std::make_unique<changeComponentDataCommandType<scriptComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, newComponent));
+				commandManager.addCommand(std::make_unique<changeComponentDataCommandType<scriptComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData, newComponent));
 				curRefEntity = "";
 				curRefEntityID = NO_ENTITY;
 				currentContext.getEditorContext().reloadScript = true;
@@ -2497,7 +2498,7 @@ namespace png
 					newRefEntity.emplace_back(curNewRefEntityID);
 					scriptComponentType newComponent{ componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity).scriptName, std::move(newRefEntity) };
 					//componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, std::move(newComponent));
-					commandManager.addCommand(std::make_unique<changeComponentDataCommandType<scriptComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, newComponent));
+					commandManager.addCommand(std::make_unique<changeComponentDataCommandType<scriptComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData, newComponent));
 					curNewRefEntity = "";
 					curNewRefEntityID = NO_ENTITY;
 					currentContext.getEditorContext().reloadScript = true;
@@ -2531,7 +2532,7 @@ namespace png
 							scriptComponent.scriptName = scriptClass.first;
 							scriptComponent.referencedEntity = std::vector<entityType>();
 							//componentFactory.setComponent<scriptComponentType>(HUDSystem::selectedEntity, scriptComponent);
-							commandManager.addCommand(std::make_unique<changeComponentDataCommandType<scriptComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, scriptComponent));
+							commandManager.addCommand(std::make_unique<changeComponentDataCommandType<scriptComponentType>>(componentFactory,assetsManager, HUDSystem::selectedEntity, oldData, scriptComponent));
 						}
 					}
 					if (isSelected) {
@@ -2657,7 +2658,7 @@ namespace png
 						animatorComponentType animatorComponent{};
 						animatorComponent.controller = controllerClass.first;
 						//componentFactory.setComponent<animatorComponentType>(HUDSystem::selectedEntity, animatorComponent);
-						commandManager.addCommand(std::make_unique<changeComponentDataCommandType<animatorComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, animatorComponent));
+						commandManager.addCommand(std::make_unique<changeComponentDataCommandType<animatorComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData, animatorComponent));
 					}
 				}
 				if (isSelected) {
@@ -2698,8 +2699,9 @@ namespace png
 		spriteSheetData.columns = ssColumnsVar;
 		spriteSheetData.animationSpeed = animationSpeedVar;
 		if (oldData != spriteSheetData && HUDSystem::selectedEntity != NO_ENTITY) {
-			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<spriteSheetComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, spriteSheetData));
+			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<spriteSheetComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData, spriteSheetData));
 		}
+		commandManager.checkCommandHistory(texKeys, audioBGMKeys, fontPaths);
 
 		//if (ssRowsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
 		//	spriteSheetComponentType spriteSheetData;
@@ -2738,42 +2740,42 @@ namespace png
 		case png::componentIDType::kColor: {
 			if (componentFactory.hasComponent<colorComponentType>(HUDSystem::selectedEntity)){
 				colorComponentType oldData = componentFactory.getComponentData<colorComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<colorComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<colorComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
 		case png::componentIDType::kPosition: {
 			if (componentFactory.hasComponent<positionComponentType>(HUDSystem::selectedEntity)) {
 				positionComponentType oldData = componentFactory.getComponentData<positionComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<positionComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<positionComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
 		case png::componentIDType::kXForm: {
 			if (componentFactory.hasComponent<xformComponentType>(HUDSystem::selectedEntity)) {
 				xformComponentType oldData = componentFactory.getComponentData<xformComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<xformComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<xformComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
 		case png::componentIDType::kVelocity: {
 			if (componentFactory.hasComponent<velocityComponentType>(HUDSystem::selectedEntity)) {
 				velocityComponentType oldData = componentFactory.getComponentData<velocityComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<velocityComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<velocityComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
 		case png::componentIDType::kXFormMatrix: {
 			if (componentFactory.hasComponent<xformMatrixComponentType>(HUDSystem::selectedEntity)) {
 				xformMatrixComponentType oldData = componentFactory.getComponentData<xformMatrixComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<xformMatrixComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<xformMatrixComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
 		case png::componentIDType::kTexture: {
 			if (componentFactory.hasComponent<textureComponentType>(HUDSystem::selectedEntity)) {
 				textureComponentType oldData = componentFactory.getComponentData<textureComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<textureComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<textureComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 
 			}
 			break;
@@ -2781,28 +2783,28 @@ namespace png
 		case png::componentIDType::kSpriteSheet: {
 			if (componentFactory.hasComponent<spriteSheetComponentType>(HUDSystem::selectedEntity)) {
 				spriteSheetComponentType oldData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<spriteSheetComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<spriteSheetComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
 		case png::componentIDType::kBoxCollider2D: {
 			if (componentFactory.hasComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity)) {
 				boxCollider2DComponentType oldData = componentFactory.getComponentData<boxCollider2DComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<boxCollider2DComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<boxCollider2DComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
 		case png::componentIDType::kScript: {
 			if (componentFactory.hasComponent<scriptComponentType>(HUDSystem::selectedEntity)) {
 				scriptComponentType oldData = componentFactory.getComponentData<scriptComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<scriptComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<scriptComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
 		case png::componentIDType::kName: {
 			if (componentFactory.hasComponent<nameComponentType>(HUDSystem::selectedEntity)) {
 				nameComponentType oldData = componentFactory.getComponentData<nameComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<nameComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<nameComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
@@ -2810,14 +2812,14 @@ namespace png
 			///TO CHECK W FELIX WHAT COMPONENTS ARE REQUIRED FOR A ANIMATOR
 			if (componentFactory.hasComponent<animatorComponentType>(HUDSystem::selectedEntity)) {
 				animatorComponentType oldData = componentFactory.getComponentData<animatorComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<animatorComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<animatorComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
 		case png::componentIDType::kText: {
 			if (componentFactory.hasComponent<textComponentType>(HUDSystem::selectedEntity)) {
 				textComponentType oldData = componentFactory.getComponentData<textComponentType>(HUDSystem::selectedEntity);
-				commandManager.addCommand(std::make_unique<deleteComponentCommandType<textComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData));
+				commandManager.addCommand(std::make_unique<deleteComponentCommandType<textComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity, oldData));
 			}
 			break;
 		}
@@ -2853,96 +2855,114 @@ namespace png
 			comp.g = 255;
 			comp.b = 255;
 			componentFactory.setComponent<colorComponentType>(selectedEntity, comp);*/
-			commandManager.addCommand(std::make_unique<addComponentCommandType<colorComponentType>>(componentFactory, HUDSystem::selectedEntity));
+			commandManager.addCommand(std::make_unique<addComponentCommandType<colorComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
 			break;
 		}
 		case png::componentIDType::kPosition: {
 			if (componentFactory.hasComponent<positionComponentType>(selectedEntity)) {
 				return;
 			}
-			positionComponentType comp;
+			/*positionComponentType comp;
 			comp.pos = { 10, 10 };
 			comp.layer = 1;
-			componentFactory.setComponent<positionComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<positionComponentType>(selectedEntity, comp);*/
+
+			commandManager.addCommand(std::make_unique<addComponentCommandType<positionComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
 			break;
 		}
 		case png::componentIDType::kXForm: {
 			if (componentFactory.hasComponent<xformComponentType>(selectedEntity)) {
 				return;
 			}
-			xformComponentType comp;
+			/*xformComponentType comp;
 			comp.rotation = 255;
 			comp.scale = { 10, 10 };
-			componentFactory.setComponent<xformComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<xformComponentType>(selectedEntity, comp);*/
+			commandManager.addCommand(std::make_unique<addComponentCommandType<xformComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
+
 			break;
 		}
 		case png::componentIDType::kVelocity: {
 			if (componentFactory.hasComponent<velocityComponentType>(selectedEntity)) {
 				return;
 			}
-			velocityComponentType comp;
+			/*velocityComponentType comp;
 			comp.velocity = { 10, 10 };
-			componentFactory.setComponent<velocityComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<velocityComponentType>(selectedEntity, comp);*/
+			commandManager.addCommand(std::make_unique<addComponentCommandType<velocityComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
+
 			break;
 		}
 		case png::componentIDType::kXFormMatrix: {
 			if (componentFactory.hasComponent<xformMatrixComponentType>(selectedEntity)) {
 				return;
 			}
-			xformMatrixComponentType comp;
+			/*xformMatrixComponentType comp;
 			comp.xformMatrix = { 0, 0 , 0, 0, 0, 0 , 0, 0, 0, 0 , 0, 0, 0, 0 , 0, 0 };
-			componentFactory.setComponent<xformMatrixComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<xformMatrixComponentType>(selectedEntity, comp);*/
+			commandManager.addCommand(std::make_unique<addComponentCommandType<xformMatrixComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
+
 			break;
 		}
 		case png::componentIDType::kTexture: {
 			if (componentFactory.hasComponent<textureComponentType>(selectedEntity)) {
 				return;
 			}
-			textureComponentType comp;
+			/*textureComponentType comp;
 			comp.textureName = "Tile_Cracked_Star_Fill";
-			componentFactory.setComponent<textureComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<textureComponentType>(selectedEntity, comp);*/
+			commandManager.addCommand(std::make_unique<addComponentCommandType<textureComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
+
 			break;
 		}
 		case png::componentIDType::kSpriteSheet: {
 			if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
 				return;
 			}
-			spriteSheetComponentType comp;
+			/*spriteSheetComponentType comp;
 			comp.animationSpeed = 0;
 			comp.columns = 1;
 			comp.rows = 1;
-			componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, comp);*/
+			commandManager.addCommand(std::make_unique<addComponentCommandType<spriteSheetComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
+
 			break;
 		}
 		case png::componentIDType::kBoxCollider2D: {
 			if (componentFactory.hasComponent<boxCollider2DComponentType>(selectedEntity)) {
 				return;
 			}
-			boxCollider2DComponentType comp;
+			/*boxCollider2DComponentType comp;
 			comp.height = 10;
 			comp.isGrid = true;
 			comp.width = 10;
-			componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<boxCollider2DComponentType>(selectedEntity, comp);*/
+			commandManager.addCommand(std::make_unique<addComponentCommandType<boxCollider2DComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
+
 			break;
 		}
 		case png::componentIDType::kScript: {
 			if (componentFactory.hasComponent<scriptComponentType>(selectedEntity)) {
 				return;
 			}
-			scriptComponentType comp;
+			/*scriptComponentType comp;
 			comp.referencedEntity = {};
 			comp.scriptName = true;
-			componentFactory.setComponent<scriptComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<scriptComponentType>(selectedEntity, comp);*/
+			commandManager.addCommand(std::make_unique<addComponentCommandType<scriptComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
+
 			break;
 		}
 		case png::componentIDType::kName: {
 			if (componentFactory.hasComponent<nameComponentType>(selectedEntity)) {
 				return;
 			}
-			nameComponentType comp;
+			/*nameComponentType comp;
 			std::string s = "New Object " + std::to_string(selectedEntity);
 			comp.name = s;
-			componentFactory.setComponent<nameComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<nameComponentType>(selectedEntity, comp);*/
+			commandManager.addCommand(std::make_unique<addComponentCommandType<nameComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
+
 			break;
 		}
 		case png::componentIDType::kAnimator: { 
@@ -2950,19 +2970,23 @@ namespace png
 			if (componentFactory.hasComponent<animatorComponentType>(selectedEntity)) {
 				return;
 			}
-			animatorComponentType comp;;
+			/*animatorComponentType comp;;
 			comp.controller = "testController";
-			componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);
+			componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);*/
+			commandManager.addCommand(std::make_unique<addComponentCommandType<animatorComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
+
 			break;
 		}
 		case png::componentIDType::kText: {
 			if (componentFactory.hasComponent<textComponentType>(selectedEntity)) {
 				return;
 			}
-			textComponentType comp;
-			comp.text = "";
-			comp.ttf = ""; // insert default tff here
-			componentFactory.setComponent<textComponentType>(selectedEntity, comp);
+			//textComponentType comp;
+			//comp.text = "";
+			//comp.ttf = ""; // insert default tff here
+			//componentFactory.setComponent<textComponentType>(selectedEntity, comp);
+			commandManager.addCommand(std::make_unique<addComponentCommandType<textComponentType>>(componentFactory, assetsManager, HUDSystem::selectedEntity));
+
 			break;
 		}
 		default: {

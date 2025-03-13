@@ -16,7 +16,6 @@ vector for redo/undo purposes.
 #include "Command.h"
 
 namespace png {
-	class factoryType;
 	class commandManagerType {
 	public:
 		/*
@@ -25,7 +24,7 @@ namespace png {
 		\param cf
 			factoryType ref, reference to component factory
 		*/
-		commandManagerType(factoryType& cf) : componentFactory{ cf }, currentIndex{-1} {};
+		commandManagerType(assetsManagerType& ass) : assetsManager{ass}, currentIndex { -1 } {};
 		/*
 		\brief
 			Add the command into the vector. Function first execute the command. Command will
@@ -36,6 +35,8 @@ namespace png {
 			unique pointer to the baseCommandType, the new command to be processed
 		*/
 		void addCommand(std::unique_ptr<baseCommandType> newCmd);
+		
+		
 		/*
 		\brief
 			Called every frame. It is to check for Ctrl + Z and Ctrl + Y quick key
@@ -46,6 +47,16 @@ namespace png {
 			To reset CommandHistory and the currentIndex back to default
 		*/
 		void resetCommandHistory();
+		/*
+		\brief
+			To remove from CommandHistory and the currentIndex
+		*/
+		void delCommand(int index);
+		/*
+		\brief
+			To remove from CommandHistory and the currentIndex
+		*/
+		void checkCommandHistory(std::vector<std::string>a, std::vector<std::string>b, std::vector<std::string> c);
 		/*
 		\brief
 			Call the undo function of the current command and move the currentIndex
@@ -60,6 +71,7 @@ namespace png {
 		std::vector<std::unique_ptr<baseCommandType>> commandHistory;
 		int	currentIndex;
 	private:
-		factoryType& componentFactory;
+		//factoryType& componentFactory;
+		assetsManagerType& assetsManager;
 	};
 }
