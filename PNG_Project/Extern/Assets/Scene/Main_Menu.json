@@ -315,52 +315,8 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000001010111101110",
-                "id": 7
-            },
-            "Color Component": {
-                "r": 0.7890290021896362,
-                "g": 0.3808317482471466,
-                "b": 0.6554539799690247,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 257.271240234375,
-                "y": -409.73004150390625,
-                "z": 0
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 2.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": ""
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 348.0,
-                "Height": 43.0
-            },
-            "Name Component": {
-                "Entity Name": ""
-            },
-            "Text Component": {
-                "Text": "asdfads",
-                "Font Type": "Brawler-Bold"
-            }
-        },
-        {
-            "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 8
+                "id": 9
             },
             "Color Component": {
                 "r": 0.827150821685791,
