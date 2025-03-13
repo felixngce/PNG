@@ -587,7 +587,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 14
             },
             "Color Component": {
@@ -620,10 +620,6 @@
                 "isGrid": false,
                 "Width": 1661.0,
                 "Height": 177.0
-            },
-            "Script Component": {
-                "Script Name": "png.gameController",
-                "Referenced Entities": []
             },
             "Name Component": {
                 "Entity Name": "Solve_Overlay"

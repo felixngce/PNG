@@ -9,16 +9,11 @@ namespace png
     public class Inventory : entityType
     {
         entityType[] tilesEntity = null;
-        int tileCount;
-
-        public static Inventory Instance;
 
         void onCreate()
         {
-            Instance = this;
             getReferencedEntities(ref tilesEntity);
-            tileCount = tilesEntity.Length;
-
+            gameController.Instance.setTileCount(tilesEntity.Length);
         }
 
         void onUpdate(double dt)
@@ -28,7 +23,7 @@ namespace png
 
         public void TileUsed()
         {
-            tileCount--;
+            
         }
 
         //public void UpdateLayering(entityType entityType)
@@ -43,7 +38,7 @@ namespace png
 
         public bool IsInventoryEmpty()
         {
-            return tileCount == 0;
+            return false;
         }
     }
 }

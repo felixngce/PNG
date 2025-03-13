@@ -6,7 +6,16 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    class TextBox
+    class TextBox : entityType
     {
+        void onCreate()
+        {
+
+        }
+
+        void onUpdate(double dt)
+        {
+            
+        }
     }
 }

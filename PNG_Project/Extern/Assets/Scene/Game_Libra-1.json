@@ -359,7 +359,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000000111101110",
                 "id": 9
             },
             "Color Component": {
@@ -392,10 +392,6 @@
                 "isGrid": false,
                 "Width": 1661.0,
                 "Height": 177.0
-            },
-            "Script Component": {
-                "Script Name": "png.gameController",
-                "Referenced Entities": []
             }
         },
         {
@@ -882,8 +878,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 287.8500061035156,
-                "Height": 36.099998474121094
+                "Width": 282.1499938964844,
+                "Height": 30.399999618530273
             },
             "Name Component": {
                 "Entity Name": "Quit To Level Select Text"

@@ -11,9 +11,6 @@ namespace png
 {
     internal class PauseMenuController : entityType
     {
-        public static PauseMenuController instance;
-        public static bool quitPressed = false;
-
         entityType[] transEntity = null;
         //public static bool optionsPressed = false;
 
@@ -37,15 +34,6 @@ namespace png
         entityType[] refEntity = null;
         entityType[] bgmEntity = null;
         entityType[] sfxEntity = null;
-
-        public enum pauseMenuStateType
-        {
-            kPlaying,
-            kPaused,
-            kOption,
-        }
-
-        private pauseMenuStateType pauseMenuState = pauseMenuStateType.kPlaying;
 
         private bool onUIResume = false;
         private bool onUIOptions = false;
@@ -91,8 +79,6 @@ namespace png
 
         void onCreate()
         {
-            instance = this;
-
             // Get the UI button positions
             getReferencedEntities(ref refEntity);
 
@@ -138,7 +124,7 @@ namespace png
         void onUpdate(double dt)
         {
             #region Playing State
-            if (pauseMenuState == pauseMenuStateType.kPlaying)
+            if (gameController.Instance.getPauseMenuState() == gameController.pauseMenuStateType.kPlaying)
             {
                 //Disable All Pause menu Entity
                 for (int i = 0; i < refEntity.Count(); i++)
@@ -151,13 +137,13 @@ namespace png
                 //If esc pressed during playing state
                 if (inputType.isKeyClicked(keycodeType.kESCAPE))
                 {
-                    pauseMenuState = pauseMenuStateType.kPaused;
+                    gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPaused);
                     Console.WriteLine("Change to pause State");
                 }
             }
             #endregion
             #region Pause State
-            else if (pauseMenuState == pauseMenuStateType.kPaused)
+            else if (gameController.Instance.getPauseMenuState() == gameController.pauseMenuStateType.kPaused)
             {
                 //Show Pause Entity
                 for (int i = 0; i < 5; i++)
@@ -193,7 +179,7 @@ namespace png
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
-                        pauseMenuState = pauseMenuStateType.kPlaying;
+                        gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPlaying);
                         Console.WriteLine("Resume Pressed");
                     }
                 }
@@ -205,7 +191,7 @@ namespace png
 
                 if (inputType.isKeyClicked(keycodeType.kESCAPE))
                 {
-                    pauseMenuState = pauseMenuStateType.kPlaying;
+                    gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPlaying);
                     Console.WriteLine("Resume thru esc");
                 }
                 #endregion
@@ -223,7 +209,7 @@ namespace png
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
-                        pauseMenuState = pauseMenuStateType.kOption;
+                        gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kOption);
                         Console.WriteLine("Options Pressed");
                         //optionsPressed = true;
 
@@ -253,7 +239,6 @@ namespace png
                     {
                         //pauseMenuState = pauseMenuStateType.kOption;
                         Console.WriteLine("Quit Pressed");
-                        //quitPressed = true;
                         sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 0);
 
                     }
@@ -261,7 +246,6 @@ namespace png
                 }
                 else
                 {
-                    //quitPressed = false;
                     toggleHighlightQuitButton(false);
                     onUIQuit = false;
                 }
@@ -269,7 +253,7 @@ namespace png
             }
             #endregion
             #region Option State
-            else if (pauseMenuState == pauseMenuStateType.kOption)
+            else if (gameController.Instance.getPauseMenuState() == gameController.pauseMenuStateType.kOption)
             {
                 //Show Whatever button at options
                 for (int i = 0; i < 5; i++)
@@ -290,7 +274,7 @@ namespace png
                 //Do option state input logic
                 if (inputType.isKeyClicked(keycodeType.kESCAPE))
                 {
-                    pauseMenuState = pauseMenuStateType.kPaused;
+                    gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPaused);
                     Console.WriteLine("Back to pause menu thru esc");
                 }
                
@@ -312,7 +296,7 @@ namespace png
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
-                        pauseMenuState = pauseMenuStateType.kPaused;
+                        gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPaused);
                         Console.WriteLine("back Pressed");
                         //backPressed = true;
 
@@ -486,11 +470,6 @@ namespace png
            
 
         } // end update
-
-        public pauseMenuStateType getPauseMenuState()
-        {
-            return pauseMenuState;
-        }
 
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {

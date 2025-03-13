@@ -433,7 +433,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000001111101110",
+                "signature": "00000000000000000000000111101110",
                 "id": 11
             },
             "Color Component": {
@@ -466,10 +466,6 @@
                 "isGrid": false,
                 "Width": 1661.0,
                 "Height": 177.0
-            },
-            "Script Component": {
-                "Script Name": "png.gameController",
-                "Referenced Entities": []
             }
         },
         {
