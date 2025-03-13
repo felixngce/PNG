@@ -105,6 +105,11 @@ namespace png
             return isWin;
         }
 
+        public void resetIsWin()
+        {
+            isWin = false;
+        }
+
         public bool endAnimation()
         {
             return isWin && !isSliding;

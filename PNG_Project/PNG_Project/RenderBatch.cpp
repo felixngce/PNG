@@ -384,13 +384,38 @@ namespace png {
 			else if (c == 'l') {
 				xpos -= 0.01f;
 			}
-			if (prevChar == 'l') {
-				xpos += 0.005f; // Adjust this value as needed for more spacing
-			}
 			if (prevChar == 'm') {
-				xpos -= 0.001f; // Adjust this value as needed for more spacing
+				if (c == 'i') {
+					xpos -= 0.025f; // Adjust this value as needed for more spacing
+				}
 			}
-
+			if (prevChar == 'l') {
+				xpos += 0.008f; // Adjust this value as needed for more spacing
+			}
+			if (prevChar == ' ') {
+				if (c == 'm') {
+					xpos += 0.015f; // fixed make space
+				}
+			}
+			if (c == 'o') {
+				xpos += 0.005f; // fixed 'o' spacing
+			}
+			if (prevChar == 'n') {
+				if (c == 'o') {
+					xpos -= 0.005f; // fixed ''no''aNOther' spacing
+				}
+			}
+			if (prevChar == 'o') {
+				if (c == 't') {
+					xpos -= 0.005f; // fixed 'to' spacing
+				}
+			}
+			if (c == 'r') {
+				xpos -= 0.008; // hard fix 'r' spacing kerneling
+			}
+			//if (c == 'l') {
+			//	xpos -= 0.005f; // hard fix 'l' spacing kerneling
+			//}
 			float ypos = startY;
 			float baselineOffset = (ch.Size.y / 2);
 			FontRenderer::faceList[0]->units_per_EM;

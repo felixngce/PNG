@@ -71,6 +71,7 @@
                 "Referenced Entities": [
                     4,
                     5,
+                    16,
                     1
                 ]
             },
@@ -640,6 +641,46 @@
             },
             "Name Component": {
                 "Entity Name": "Stage_Button_Sagittarius"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 16
+            },
+            "Color Component": {
+                "r": 0.027975503355264664,
+                "g": 0.07201939821243286,
+                "b": 0.544666588306427,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -714.35546875,
+                "y": 410.4928894042969,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "BackSelected"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 136.0,
+                "Height": 48.0
+            },
+            "Name Component": {
+                "Entity Name": "Back_Button"
             }
         }
     ]
