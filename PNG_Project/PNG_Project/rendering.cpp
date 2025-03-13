@@ -351,6 +351,7 @@ namespace png {
 		glClearColor(0.f, 0.f, 0.f, 0.f);
 		//glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 
+		
 		//=================================================== BACKGROUND RENDERING ===========================================================//
 		// Render the background quad
 		textureType& texture = assetsManager.getAsset<textureType>("WorldMap");
@@ -561,7 +562,8 @@ namespace png {
 		//=================================================== DEBUG DRAWING ===========================================================//
 
 		}
-		
+
+
 		
 		glUseProgram(0);
 		glBindVertexArray(0);
