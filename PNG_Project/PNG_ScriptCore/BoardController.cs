@@ -352,11 +352,15 @@ namespace png
 
                 if (leftGridType != rightGridType)
                 {
+
                     // Blank grids check against no active tile (correct solve)
                     if (leftGridType == -1 && rightGridType == 0 ||
                         leftGridType == 0 && rightGridType == -1)
                     {
+
+                     
                         continue;
+
                     }
 
                     // Blink reset button if unsolved with empty inventory slot
@@ -370,6 +374,7 @@ namespace png
                 }
             }
             gameController.Instance.setIsChecking();
+            ProgressionController.Instance.updateProgression();
             TriggerCheckSequenceHighlight();
         }
 

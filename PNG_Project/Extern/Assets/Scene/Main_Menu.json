@@ -131,8 +131,8 @@
                 "a": 0.0
             },
             "Position Component": {
-                "x": 177.7557373046875,
-                "y": 93.99996948242188,
+                "x": 0.0,
+                "y": 0.0,
                 "z": 10
             },
             "Transform Matrix": {
@@ -207,7 +207,7 @@
             "Position Component": {
                 "x": 488.0,
                 "y": 30.0,
-                "z": 4
+                "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
@@ -247,7 +247,7 @@
             "Position Component": {
                 "x": 562.0,
                 "y": 220.0,
-                "z": 4
+                "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
@@ -287,7 +287,7 @@
             "Position Component": {
                 "x": 540.0,
                 "y": -162.0,
-                "z": 4
+                "z": 5
             },
             "Transform Matrix": {
                 "Scale": {
@@ -311,6 +311,90 @@
             },
             "Name Component": {
                 "Entity Name": "Credits"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010111101110",
+                "id": 7
+            },
+            "Color Component": {
+                "r": 0.7890290021896362,
+                "g": 0.3808317482471466,
+                "b": 0.6554539799690247,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 257.271240234375,
+                "y": -409.73004150390625,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 2.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 348.0,
+                "Height": 43.0
+            },
+            "Name Component": {
+                "Entity Name": ""
+            },
+            "Text Component": {
+                "Text": "asdfads",
+                "Font Type": "Brawler-Bold"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 8
+            },
+            "Color Component": {
+                "r": 0.827150821685791,
+                "g": 0.6221694946289063,
+                "b": 0.02273315191268921,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Menu_Frame"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1888.0,
+                "Height": 1049.0
+            },
+            "Name Component": {
+                "Entity Name": "Menu_Frame"
             }
         }
     ]

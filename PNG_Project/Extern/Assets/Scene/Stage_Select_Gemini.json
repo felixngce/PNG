@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000011101101110",
                 "id": 0
             },
             "Color Component": {
@@ -24,12 +24,16 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "WorldMap"
+                "texture Name": "Stage_Select_BG_4"
             },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1920.0,
                 "Height": 1080.0
+            },
+            "Script Component": {
+                "Script Name": "png.StageSelect",
+                "Referenced Entities": []
             },
             "Name Component": {
                 "Entity Name": "Background"
@@ -41,14 +45,14 @@
                 "id": 1
             },
             "Color Component": {
-                "r": 0.08913494646549225,
-                "g": 0.9882352948188782,
-                "b": 0.5333961248397827,
-                "a": 0.8627451062202454
+                "r": 0.08970966935157776,
+                "g": 0.987553596496582,
+                "b": 0.5327094197273254,
+                "a": 0.0
             },
             "Position Component": {
-                "x": -830.1323852539063,
-                "y": -390.8975524902344,
+                "x": 279.5,
+                "y": 143.75537109375,
                 "z": 10
             },
             "Transform Matrix": {
@@ -68,45 +72,6 @@
             },
             "Name Component": {
                 "Entity Name": "Black_Tint"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000011101101110",
-                "id": 2
-            },
-            "Color Component": {
-                "r": 0.13585563004016876,
-                "g": 0.8980392217636108,
-                "b": 0.010565166361629963,
-                "a": 0.8627451062202454
-            },
-            "Position Component": {
-                "x": 1197.8367919921875,
-                "y": -8.40822982788086,
-                "z": 2
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Stars_BG"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 4704.0,
-                "Height": 1080.0
-            },
-            "Script Component": {
-                "Script Name": "png.StartBGLoop",
-                "Referenced Entities": []
-            },
-            "Name Component": {
-                "Entity Name": "Stars_BG"
             }
         },
         {

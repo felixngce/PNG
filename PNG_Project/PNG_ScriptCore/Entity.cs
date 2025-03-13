@@ -82,11 +82,15 @@ namespace png
         */
         public void getReferencedEntities(ref entityType[] entities)
         {
+            int entityCount = (int)getEntitiesSize();
+            Console.WriteLine("Entity Count: " + entityCount);
+
             Array.Resize(ref entities, (int)getEntitiesSize());
 
             for (int i = 0; i < entities.Length; i++)
             {
                 entities[i] = new entityType(internalCall.getReferencedEntity(entityID, i));
+                Console.WriteLine($"Entity at {i}: " + entities[i].entityID);
             }
         }
 

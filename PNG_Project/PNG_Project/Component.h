@@ -50,7 +50,9 @@ namespace png {
 	};
 
 	struct nameComponentType {
-		std::string name;
+		std::string name = "";
+
+		bool operator==(const nameComponentType& other) const;
 	};
 
 	struct colorComponentType {
@@ -58,6 +60,9 @@ namespace png {
 		float g;
 		float b; 
 		float a = 1;
+
+		bool operator==(const colorComponentType& other) const;
+		bool operator!=(const colorComponentType& other) const;
 	};
 
 
@@ -65,12 +70,15 @@ namespace png {
 	struct positionComponentType {
 		Vector2DType pos;
 		size_t layer{};
+
+		bool operator==(const positionComponentType& other) const;
 	};
 
 	struct xformComponentType {
-		Vector2DType scale;
+		Vector2DType scale{1.f, 1.f};
 		float rotation{};
-		//pos represents translate
+		
+		bool operator==(const xformComponentType& other) const;
 	};
 
 	struct velocityComponentType {
@@ -82,13 +90,18 @@ namespace png {
 	};
 
 	struct textureComponentType {
-		std::string textureName;
+		std::string textureName = "Tile_Cracked_Star_Fill";
+
+		bool operator==(const textureComponentType& other) const;
 	};
 
 	struct spriteSheetComponentType {
-		size_t rows;
-		size_t columns;
+		size_t rows = 1;
+		size_t columns = 1;
 		float animationSpeed;
+
+		bool operator==(const spriteSheetComponentType& other) const;
+		bool operator!=(const spriteSheetComponentType& other) const;
 	};
 
 	struct audioComponentType {
@@ -101,15 +114,21 @@ namespace png {
 	struct boxCollider2DComponentType {		
 		float width, height;
 		bool isGrid;
+
+		bool operator==(const boxCollider2DComponentType& other) const;
 	};
 
 	struct scriptComponentType {
-		std::string scriptName;
+		std::string scriptName = "png.none";
 		std::vector<entityType> referencedEntity;
+
+		bool operator==(const scriptComponentType& other) const;
 	};
 
 	struct animatorComponentType {
-		std::string controller;
+		std::string controller = "testController";
+
+		bool operator==(const animatorComponentType& other) const;
 	};
 	////////////
 	struct textComponentType {

@@ -94,6 +94,8 @@
     <ClCompile Include="AnimationClip.cpp">
       <Filter>Animation</Filter>
     </ClCompile>
+    <ClCompile Include="CommandManager.cpp" />
+    <ClCompile Include="Command.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -230,6 +232,8 @@
     <ClInclude Include="AnimationClip.h">
       <Filter>Animation</Filter>
     </ClInclude>
+    <ClInclude Include="CommandManager.h" />
+    <ClInclude Include="Command.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">

@@ -63,6 +63,7 @@ namespace png {
 		/*
 		\brief
 			Find the avalible ID for new entity
+			Add the essential component
 		\return
 			the Id of the new entity
 		*/

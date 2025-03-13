@@ -18,6 +18,7 @@ namespace png
             Instance = this;
             getReferencedEntities(ref tilesEntity);
             tileCount = tilesEntity.Length;
+
         }
 
         void onUpdate(double dt)
