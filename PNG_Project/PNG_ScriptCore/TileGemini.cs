@@ -45,6 +45,7 @@ namespace png
         {
             boardGrid oppositeGrid = BoardController.Instance.getOppositeGrid(activeGrid);
             BoardController.Instance.handleTileSwap(activeGrid, oppositeGrid);
+            audioType.playSFX("TileSwap");
             base.triggerEffect(activeGrid, true);
         }
     }

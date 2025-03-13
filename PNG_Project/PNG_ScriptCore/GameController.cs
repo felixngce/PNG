@@ -70,6 +70,7 @@ namespace png
         {
             //Console.WriteLine("WIN");
             audioType.playSFX("LevelSolved");
+            string scene = internalCall.getCurrentScene();
             await Task.Delay(500);
             isWin = true;
             //isSliding = true; // Trigger sliding on win /// HIDE SOLVED OVERLAY FOR NOW

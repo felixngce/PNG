@@ -37,6 +37,7 @@ namespace png
 
             activeGrid.setGridType(1);
             BoardController.Instance.placeTile(activeGrid, this);
+            audioType.playSFX("TileStar");
             base.triggerEffect(activeGrid, false);
         }
     }

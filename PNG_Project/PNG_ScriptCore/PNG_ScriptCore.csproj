@@ -57,6 +57,7 @@
   <ItemGroup>
     <Compile Include="Audio.cs" />
     <Compile Include="Camera.cs" />
+    <Compile Include="CutsceneController.cs" />
     <Compile Include="File.cs" />
     <Compile Include="Gemini1.cs" />
     <Compile Include="Gemini2.cs" />
@@ -70,6 +71,7 @@
     <Compile Include="Inventory.cs" />
     <Compile Include="OptionsCOntroller.cs" />
     <Compile Include="RestartButton.cs" />
+    <Compile Include="StageSelectLibra.cs" />
     <Compile Include="StageSelect.cs" />
     <Compile Include="LevelSelect.cs" />
     <Compile Include="Libra8.cs" />
@@ -86,6 +88,7 @@
     <Compile Include="Rotator.cs" />
     <Compile Include="TextBox.cs" />
     <Compile Include="TileGemini.cs" />
+    <Compile Include="Tutorial.cs" />
     <Compile Include="UIController.cs" />
     <Compile Include="BoardController.cs" />
     <Compile Include="BoardGrid.cs" />

@@ -18,6 +18,7 @@ namespace png
             Instance = this;
             getReferencedEntities(ref tilesEntity);
             tileCount = tilesEntity.Length;
+
         }
 
         void onUpdate(double dt)
@@ -29,6 +30,16 @@ namespace png
         {
             tileCount--;
         }
+
+        //public void UpdateLayering(entityType entityType)
+        //{
+        //    for (int i = 0; i < tilesEntity.Count(); i++)
+        //    {
+        //        //positionComponentType pos = tilesEntity[i].getComponent<positionComponentType>();
+        //        //int posZ = pos.
+        //        //tilesEntity[i].
+        //    }
+        //}
 
         public bool IsInventoryEmpty()
         {

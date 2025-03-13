@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000011101101110",
+                "signature": "00000000000000000000010101101110",
                 "id": 0
             },
             "Color Component": {
@@ -31,17 +31,13 @@
                 "Width": 1920.0,
                 "Height": 1080.0
             },
-            "Script Component": {
-                "Script Name": "png.StageSelect",
-                "Referenced Entities": []
-            },
             "Name Component": {
                 "Entity Name": "Background"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000011101101110",
                 "id": 1
             },
             "Color Component": {
@@ -70,6 +66,14 @@
                 "Width": 2004.0,
                 "Height": 1260.0
             },
+            "Script Component": {
+                "Script Name": "png.StageSelect",
+                "Referenced Entities": [
+                    4,
+                    5,
+                    1
+                ]
+            },
             "Name Component": {
                 "Entity Name": "Black_Tint"
             }
@@ -77,7 +81,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000011111101110",
-                "id": 3
+                "id": 2
             },
             "Color Component": {
                 "r": 0.9472366571426392,
@@ -121,7 +125,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 4
+                "id": 3
             },
             "Color Component": {
                 "r": 0.27687710523605347,
@@ -161,7 +165,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 5
+                "id": 4
             },
             "Color Component": {
                 "r": 0.5156558156013489,
@@ -201,7 +205,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 6
+                "id": 5
             },
             "Color Component": {
                 "r": 0.36451733112335205,
@@ -241,7 +245,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 7
+                "id": 6
             },
             "Color Component": {
                 "r": 0.3263818025588989,
@@ -281,7 +285,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 8
+                "id": 7
             },
             "Color Component": {
                 "r": 0.22866863012313843,
@@ -321,7 +325,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 9
+                "id": 8
             },
             "Color Component": {
                 "r": 0.03613317012786865,
@@ -361,7 +365,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 10
+                "id": 9
             },
             "Color Component": {
                 "r": 0.0171358585357666,
@@ -401,7 +405,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 11
+                "id": 10
             },
             "Color Component": {
                 "r": 0.3510966897010803,
@@ -441,7 +445,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 12
+                "id": 11
             },
             "Color Component": {
                 "r": 0.4005354046821594,
@@ -481,7 +485,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 13
+                "id": 12
             },
             "Color Component": {
                 "r": 0.843053936958313,
@@ -521,7 +525,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 14
+                "id": 13
             },
             "Color Component": {
                 "r": 0.7634836435317993,
@@ -561,7 +565,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 15
+                "id": 14
             },
             "Color Component": {
                 "r": 0.565369725227356,
@@ -601,7 +605,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 16
+                "id": 15
             },
             "Color Component": {
                 "r": 0.2661888003349304,

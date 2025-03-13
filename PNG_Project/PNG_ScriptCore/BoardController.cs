@@ -298,26 +298,40 @@ namespace png
 
         private async void TriggerCheckSequenceHighlight()
         {
-            await Task.Delay(500); // Wait 0.5 seconds before checking highlight
+            await Task.Delay(200); // Wait 0.2 seconds before checking highlight
 
+            int noteIndex = 1;
             for (int i = 0; i < leftGrids.Count(); i++)
             {
-                await Task.Delay(100); // Wait 0.1 seconds
+                bool leftValid = leftGrids[i].getGridType() != -1;
+                bool rightValid = rightGrids[i].getGridType() != -1;
 
-                /// PLAY CHECK AUDIO HERE
-                /// 
-                if (leftGrids[i].getGridType() != -1)
+                if (leftValid)
                 {
+                    await Task.Delay(50); // Wait 0.05 seconds
                     leftGrids[i].toggleHighlight(true);
                 }
-                if (rightGrids[i].getGridType() != -1)
+
+                if (rightValid)
                 {
+                    await Task.Delay(50); // Wait 0.05 seconds
                     rightGrids[i].toggleHighlight(true);
+                }
+
+                if (leftValid && rightValid)
+                {
+                    PlayCheckAudio(noteIndex);
+                    noteIndex++;
+
+                    // In case it becomes out of range
+                    if (noteIndex > 22)
+                    {
+                        noteIndex = 1;
+                    }
                 }
             }
 
-            await Task.Delay(500); // Wait 0.5 seconds before handling win
-
+            await Task.Delay(800); // Wait 0.8 seconds before handling win
             gameController.Instance.handleWin();
         }
         #endregion
@@ -338,11 +352,15 @@ namespace png
 
                 if (leftGridType != rightGridType)
                 {
+
                     // Blank grids check against no active tile (correct solve)
                     if (leftGridType == -1 && rightGridType == 0 ||
                         leftGridType == 0 && rightGridType == -1)
                     {
+
+                     
                         continue;
+
                     }
 
                     // Blink reset button if unsolved with empty inventory slot
@@ -356,7 +374,13 @@ namespace png
                 }
             }
             gameController.Instance.setIsChecking();
+            ProgressionController.Instance.updateProgression();
             TriggerCheckSequenceHighlight();
+        }
+
+        private void PlayCheckAudio(int i)
+        {
+            audioType.playSFX($"Note{i}");
         }
 
         public boardGrid[] getAllGrids() 
