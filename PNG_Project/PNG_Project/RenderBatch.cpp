@@ -400,7 +400,16 @@ namespace png {
 			if (c == 'o') {
 				xpos += 0.005f; // fixed 'o' spacing
 			}
-
+			if (prevChar == 'n') {
+				if (c == 'o') {
+					xpos -= 0.005f; // fixed ''no''aNOther' spacing
+				}
+			}
+			if (prevChar == 'o') {
+				if (c == 't') {
+					xpos -= 0.005f; // fixed 'to' spacing
+				}
+			}
 			float ypos = startY;
 			float baselineOffset = (ch.Size.y / 2);
 			FontRenderer::faceList[0]->units_per_EM;

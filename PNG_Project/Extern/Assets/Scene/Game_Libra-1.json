@@ -947,14 +947,14 @@
                 "id": 23
             },
             "Color Component": {
-                "r": 0.91847825050354,
-                "g": 0.31339380145072937,
-                "b": 0.09983456879854202,
+                "r": 0.6196518540382385,
+                "g": 0.19867640733718872,
+                "b": 0.2307630181312561,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 219.706298828125,
-                "y": 384.6317138671875,
+                "x": 220.0,
+                "y": 388.0,
                 "z": 0
             },
             "Transform Matrix": {
@@ -975,14 +975,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 365.6999816894531,
-                "Height": 22.78999900817871
+                "Height": 10.069999694824219
             },
             "Name Component": {
-                "Entity Name": "23. Text 1"
+                "Entity Name": "Text 1"
             },
             "Text Component": {
                 "Text": "Drag tiles to make both boards",
-                "Font Type": "Brawler-Bold"
+                "Font Type": "BrawlerRegular"
             }
         },
         {
@@ -991,14 +991,14 @@
                 "id": 24
             },
             "Color Component": {
-                "r": 0.8247957825660706,
-                "g": 0.9295779466629028,
-                "b": 0.7116632461547852,
+                "r": 0.9370092749595642,
+                "g": 0.8779497742652893,
+                "b": 0.6444551348686218,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 284.5252685546875,
-                "y": 420.0,
+                "x": 283.8984375,
+                "y": 419.41143798828125,
                 "z": 0
             },
             "Transform Matrix": {
@@ -1018,15 +1018,15 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 229.489990234375,
-                "Height": 22.78999900817871
+                "Width": 232.66998291015625,
+                "Height": 10.069999694824219
             },
             "Name Component": {
-                "Entity Name": "24. Text 2"
+                "Entity Name": ""
             },
             "Text Component": {
                 "Text": "mirror one another",
-                "Font Type": "Brawler-Bold"
+                "Font Type": "BrawlerRegular"
             }
         }
     ]
