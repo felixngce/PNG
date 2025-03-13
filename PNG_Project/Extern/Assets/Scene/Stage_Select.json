@@ -32,8 +32,11 @@
                 "Height": 1080.0
             },
             "Script Component": {
-                "Script Name": "png.GlitterBG",
-                "Referenced Entities": []
+                "Script Name": "png.StageSelect",
+                "Referenced Entities": [
+                    16,
+                    1
+                ]
             },
             "Name Component": {
                 "Entity Name": "Background"

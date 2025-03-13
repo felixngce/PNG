@@ -8,38 +8,47 @@ namespace png
 {
     public class StageSelect : entityType
     {
-        entityType[] backBtn;
+        entityType[] entities;
+        entityType backBtn;
+        entityType blackTint;
         positionComponentType backBtnPos;
+
+        bool entering = true;
 
         void onCreate()
         {
-            getReferencedEntities(ref backBtn);
-            backBtnPos = backBtn[0].getComponent<positionComponentType>();
+            getReferencedEntities(ref entities);
+            backBtn = entities[0];
+            backBtnPos = backBtn.getComponent<positionComponentType>();
+
+            blackTint = entities[1];
+            colorComponentType colorClass = blackTint.getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 1;
+            colorClass.color = color;
         }
 
         void onUpdate(double dt)
         {
-            //inputType.getCurMousePos(out vector2DType mousePos);
-            //getTextureSize(out vector2DType textureSize);
-            //if (Utility.isAonB(mousePos, backBtnPos.pos, textureSize.x, textureSize.y))
-            //{
-            //    ToggleBtnHighlight(true);
-
-            //    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-            //    {
-            //        audioType.playSFX("Restart");
-            //        UIController.Instance.Backto();
-            //    }
-            //}
-            //else
-            //{
-            //    ToggleBtnHighlight(false);
-            //}
+            if (entering)
+            {
+                // Fade in
+                FadeIn(dt);
+            }
         }
 
-        private void ToggleBtnHighlight(bool highlight)
+        private void FadeIn(double dt)
         {
+            colorComponentType colorClass = blackTint.getComponent<colorComponentType>();
+            colorType color = colorClass.color;
 
+            color.a -= (float)(dt / 0.5); // Fade in
+            if (color.a <= 0)
+            {
+                color.a = 0;
+                entering = false;
+            }
+            colorClass.color = color;
         }
     }
 }
