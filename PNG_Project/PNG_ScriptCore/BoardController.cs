@@ -298,8 +298,9 @@ namespace png
 
         private async void TriggerCheckSequenceHighlight()
         {
-            await Task.Delay(500); // Wait 0.5 seconds before checking highlight
+            await Task.Delay(200); // Wait 0.2 seconds before checking highlight
 
+            int noteIndex = 1;
             for (int i = 0; i < leftGrids.Count(); i++)
             {
                 bool leftValid = leftGrids[i].getGridType() != -1;
@@ -307,20 +308,30 @@ namespace png
 
                 if (leftValid)
                 {
-                    await Task.Delay(100); // Wait 0.1 seconds
+                    await Task.Delay(50); // Wait 0.05 seconds
                     leftGrids[i].toggleHighlight(true);
-                    /// PLAY CHECK AUDIO HERE
                 }
 
                 if (rightValid)
                 {
-                    await Task.Delay(100); // Wait 0.1 seconds
+                    await Task.Delay(50); // Wait 0.05 seconds
                     rightGrids[i].toggleHighlight(true);
-                    /// PLAY CHECK AUDIO HERE
+                }
+
+                if (leftValid && rightValid)
+                {
+                    PlayCheckAudio(noteIndex);
+                    noteIndex++;
+
+                    // In case it becomes out of range
+                    if (noteIndex > 22)
+                    {
+                        noteIndex = 1;
+                    }
                 }
             }
 
-            await Task.Delay(500); // Wait 0.5 seconds before handling win
+            await Task.Delay(800); // Wait 0.8 seconds before handling win
             gameController.Instance.handleWin();
         }
         #endregion
@@ -365,6 +376,11 @@ namespace png
             gameController.Instance.setIsChecking();
             ProgressionController.Instance.updateProgression();
             TriggerCheckSequenceHighlight();
+        }
+
+        private void PlayCheckAudio(int i)
+        {
+            audioType.playSFX($"Note{i}");
         }
 
         public boardGrid[] getAllGrids() 
