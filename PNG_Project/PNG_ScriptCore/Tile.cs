@@ -47,7 +47,6 @@ namespace png
                 {
                     // Play SFX
                     audioType.playSFX("TilePickUp"); // Play one shot
-
                     gameController.Instance.textAppear = false;
                     gameController.Instance.textDisappear = true;
                 }
@@ -56,6 +55,7 @@ namespace png
                 {
                     gameController.Instance.textAppear = true;
                     gameController.Instance.textDisappear = false;
+                    gameController.Instance.textDisappearUp = false;
                 }
 
                 if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && gameController.Instance.canDragTile(entityID))

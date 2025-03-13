@@ -1052,7 +1052,7 @@
             },
             "Position Component": {
                 "x": 215.0,
-                "y": 430.0,
+                "y": 435.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1095,7 +1095,7 @@
             },
             "Position Component": {
                 "x": 280.0,
-                "y": 460.0,
+                "y": 465.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1134,11 +1134,11 @@
                 "r": 1.0,
                 "g": 1.0,
                 "b": 1.0,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 260.0,
-                "y": 460.0,
+                "y": 465.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1166,6 +1166,45 @@
             "Text Component": {
                 "Text": "Place on an empty grid",
                 "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000011101101110",
+                "id": 28
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 430.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "whiteStarHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 270.0,
+                "Height": 55.5
+            },
+            "Script Component": {
+                "Script Name": "png.TextStar",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": ""
             }
         }
     ]

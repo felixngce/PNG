@@ -428,6 +428,21 @@ namespace png {
 					xpos -= 0.005f; // hard fix 'empty' spacing kerneling
 				}
 			}
+			if (prevChar == 'M') {
+				if (c == 'o') {
+					xpos -= 0.005f;
+				}
+			}
+			if (prevChar == 'x') {
+				if (c == 'i') {
+					xpos -= 0.01f;
+				}
+			}
+			if (prevChar == 't') {
+				if (c == 'i') {
+					xpos -= 0.005;
+				}
+			}
 			//if (c == 'l') {
 			//	xpos -= 0.005f; // hard fix 'l' spacing kerneling
 			//}
