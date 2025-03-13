@@ -4,6 +4,7 @@ using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
+//using static png.OptionsCOntroller;
 using static System.TimeZoneInfo;
 
 namespace png
@@ -11,8 +12,7 @@ namespace png
     internal class PauseMenuController : entityType
     {
         public static PauseMenuController instance;
-        public static bool optionsPressed = false;
-
+        //public static bool optionsPressed = false;
 
         //0: background
         //1: Pause Text
@@ -20,6 +20,15 @@ namespace png
         //3: Options
         //4: Quit
         //5: Arrow
+        //6: options background
+        //7: music
+        //8: sfx
+        //9: music plus
+        //10: sfx plus
+        //11: music minus
+        //12: sfx minus
+        //13: back button
+
         entityType[] refEntity = null;
 
         public enum pauseMenuStateType
@@ -44,6 +53,27 @@ namespace png
         private positionComponentType quitBtn;
         private vector2DType quitTexSize;
 
+        // for back button
+        private bool onUIBack = false;
+        private positionComponentType backBtn;
+        private vector2DType backTexSize;
+
+        // + and - Buttons music
+        private positionComponentType musicPlusButton;
+        private positionComponentType musicMinusButton;
+        private vector2DType musicPlusTexSize;
+        private vector2DType musicMinusTexSize;
+        private bool musicOnUIPlus = false;
+        private bool musicOnUIMinus = false;
+
+        // + and - Buttons sfx
+        private positionComponentType sfxPlusButton;
+        private positionComponentType sfxMinusButton;
+        private vector2DType sfxPlusTexSize;
+        private vector2DType sfxMinusTexSize;
+        private bool sfxOnUIPlus = false;
+        private bool sfxOnUIMinus = false;
+
         void onCreate()
         {
             instance = this;
@@ -59,6 +89,28 @@ namespace png
             refEntity[3].getTextureSize(out optionTexSize);
             refEntity[4].getTextureSize(out quitTexSize);
 
+            // back button
+            
+            backBtn = refEntity[13].getComponent<positionComponentType>();
+
+            refEntity[13].getTextureSize(out backTexSize);
+
+            // Assign the + and - buttons for music
+            musicPlusButton = refEntity[9].getComponent<positionComponentType>();
+            musicMinusButton = refEntity[11].getComponent<positionComponentType>();
+
+            refEntity[9].getTextureSize(out musicPlusTexSize);
+            refEntity[11].getTextureSize(out musicMinusTexSize);
+
+            // Assign the + and - buttons for sfx
+            sfxPlusButton = refEntity[10].getComponent<positionComponentType>();
+            sfxMinusButton = refEntity[12].getComponent<positionComponentType>();
+
+            refEntity[10].getTextureSize(out sfxPlusTexSize);
+            refEntity[12].getTextureSize(out sfxMinusTexSize);
+
+            // pause menu + options
+            
             for (int i = 0; i < refEntity.Count(); i++)
             {
                 colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
@@ -94,11 +146,19 @@ namespace png
             else if (pauseMenuState == pauseMenuStateType.kPaused)
             {
                 //Show Pause Entity
-                for (int i = 0; i < refEntity.Count(); i++)
+                for (int i = 0; i < 5; i++)
                 {
                     colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
                     colorType color = colorClass.color;
                     color.a = 1;
+                    colorClass.color = color;
+                }
+                //unshow the options Entity
+                for (int i = 5; i < refEntity.Count(); i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
                     colorClass.color = color;
                 }
 
@@ -151,20 +211,7 @@ namespace png
                     {
                         pauseMenuState = pauseMenuStateType.kOption;
                         Console.WriteLine("Options Pressed");
-                        optionsPressed = true;
-
-                    }
-                    //optionsPressed = false;
-                    if (optionsPressed)
-                    {
-                        // if option pressed, unsee this pause menu
-                        for (int i = 0; i < refEntity.Count(); i++)
-                        {
-                            colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
-                            colorType color = colorClass.color;
-                            color.a = 0;
-                            colorClass.color = color;
-                        }
+                        //optionsPressed = true;
 
                     }
                 }
@@ -190,7 +237,7 @@ namespace png
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
-                        pauseMenuState = pauseMenuStateType.kOption;
+                        //pauseMenuState = pauseMenuStateType.kOption;
                         Console.WriteLine("Quit Pressed");
                     }
                 }
@@ -203,9 +250,23 @@ namespace png
             }
             #endregion
             #region Option State
-            else
+            else if (pauseMenuState == pauseMenuStateType.kOption)
             {
-                //Show Whatever button at options 
+                //Show Whatever button at options
+                for (int i = 0; i < 5; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+                for (int i = 6; i < refEntity.Count(); i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
+                }
 
                 //Do option state input logic
                 if (inputType.isKeyClicked(keycodeType.kESCAPE))
@@ -213,20 +274,169 @@ namespace png
                     pauseMenuState = pauseMenuStateType.kPaused;
                     Console.WriteLine("Back to pause menu thru esc");
                 }
+               
+
+                // mouse UI
+                inputType.getCurMousePos(out vector2DType mousePos);
+                getTextureSize(out vector2DType textureSize);
+
+                // check if mouse is on back button
+                if (Utility.isAonB(mousePos, backBtn.pos, backTexSize.x, backTexSize.y))
+                {
+                    if (!onUIBack)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIBack = true;
+                    }
+                    toggleHighlightBackButton(true);
+                    Console.WriteLine("mouse on Options");
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        pauseMenuState = pauseMenuStateType.kPaused;
+                        Console.WriteLine("back Pressed");
+                        //backPressed = true;
+
+                    }
+                }
+                else
+                {
+                    toggleHighlightBackButton(false);
+                    onUIBack = false;
+                }
+
+                // music stuff
+                // current music vol
+                double currentVolume = audioType.getBGMVol();
+                Console.WriteLine($"Current BGM Volume: {currentVolume}");
+
+                // music +
+                if (Utility.isAonB(mousePos, musicPlusButton.pos, musicPlusTexSize.x, musicPlusTexSize.y))
+                {
+                    if (!musicOnUIPlus)
+                    {
+                        audioType.playSFX("UIHover");
+                        musicOnUIPlus = true;
+                    }
+                    musicToggleHighlightPlusButton(true);
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+
+
+                        // increase music
+                        /*double newVolume = Math.Min(1.0, currentVolume + 0.1);
+                        audioType.setBGMVol(newVolume);*/
+                        //Console.WriteLine($"New BGM Volume: {newVolume}");
+
+                        audioType.setBGMVol(Math.Min(1.0, audioType.getBGMVol() + 0.1));
+                        Console.WriteLine($"New BGM Volume: {audioType.getBGMVol()}");
+
+
+                    }
+                }
+                else
+                {
+                    musicToggleHighlightPlusButton(false);
+                    musicOnUIPlus = false;
+                }
+
+                // music -
+                if (Utility.isAonB(mousePos, musicMinusButton.pos, musicMinusTexSize.x, musicMinusTexSize.y))
+                {
+                    if (!musicOnUIMinus)
+                    {
+                        audioType.playSFX("UIHover");
+                        musicOnUIMinus = true;
+                    }
+                    musicToggleHighlightMinusButton(true);
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        //internalCall.getBGMVol();
+
+                        // decrease music
+                        /*double newVolume = Math.Max(0.0, currentVolume - 0.1);
+                        audioType.setBGMVol(newVolume);
+                        Console.WriteLine($"New BGM Volume: {newVolume}");*/
+
+                        audioType.setBGMVol(Math.Max(0.0, audioType.getBGMVol() - 0.1));
+                        Console.WriteLine($"New BGM Volume: {audioType.getBGMVol()}");
+                    }
+                }
+                else
+                {
+                    musicToggleHighlightMinusButton(false);
+                    musicOnUIMinus = false;
+                }
+
+                // sfx stuff
+                // current sfx
+                double currentSFXVolume = audioType.getSFXVol();
+                Console.WriteLine($"Current SFX Volume: {currentSFXVolume}");
+
+                // sfx +
+                if (Utility.isAonB(mousePos, sfxPlusButton.pos, sfxPlusTexSize.x, sfxPlusTexSize.y))
+                {
+                    if (!sfxOnUIPlus)
+                    {
+                        audioType.playSFX("UIHover");
+                        sfxOnUIPlus = true;
+                    }
+                    sfxToggleHighlightPlusButton(true);
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        //internalCall.getSFXVol();
+                        /*double newSFXVolume = Math.Min(1.0, currentSFXVolume + 0.1);
+                        audioType.setSFXVol(newSFXVolume);
+                        Console.WriteLine($"New SFX Volume: {newSFXVolume}");*/
+
+                        audioType.setSFXVol(Math.Min(1.0, audioType.getSFXVol() + 0.1));
+                        Console.WriteLine($"New SFX Volume: {audioType.getSFXVol()}");
+
+
+                    }
+                }
+                else
+                {
+                    sfxToggleHighlightPlusButton(false);
+                    sfxOnUIPlus = false;
+                }
+
+                // sfx -
+                if (Utility.isAonB(mousePos, sfxMinusButton.pos, sfxMinusTexSize.x, sfxMinusTexSize.y))
+                {
+                    if (!sfxOnUIMinus)
+                    {
+                        audioType.playSFX("UIHover");
+                        sfxOnUIMinus = true;
+                    }
+                    sfxToggleHighlightMinusButton(true);
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        //internalCall.getSFXVol();
+
+                        /*double newSFXVolume = Math.Max(0.0, currentSFXVolume - 0.1);
+                        audioType.setSFXVol(newSFXVolume);
+                        Console.WriteLine($"New SFX Volume: {newSFXVolume}");*/
+
+                        audioType.setSFXVol(Math.Max(0.0, audioType.getSFXVol() - 0.1));
+                        Console.WriteLine($"New SFX Volume: {audioType.getSFXVol()}");
+                    }
+                }
+                else
+                {
+                    sfxToggleHighlightMinusButton(false);
+                    sfxOnUIMinus = false;
+                }
+
+
             }
             #endregion
 
-            if (OptionsCOntroller.backPressed)
-            {
-                pauseMenuState = pauseMenuStateType.kPaused;
-
-                onUIResume = false;
-                onUIOptions = false;
-                onUIQuit = false;
-
-                OptionsCOntroller.backPressed = false;
-
-            }
+           
 
         } // end update
 
@@ -257,6 +467,46 @@ namespace png
             textureType newTex = tileTex.texture;
             newTex.textureName = isHighlight ? "QuitHighlighted" : "Text_Quit ToLevelSelect";
             tileTex.texture = newTex;
+        }
+
+        void toggleHighlightBackButton(bool isHighlight)
+        {
+            textureComponentType tileTex = backBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "BackButtonHighlighted" : "BackButtonDefault";
+            tileTex.texture = newTex;
+        }
+        void musicToggleHighlightPlusButton(bool isHighlight)
+        {
+            textureComponentType tileTex = musicPlusButton.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "PlusDefault" : "PlusDefault";
+            tileTex.texture = newTex;
+        }
+
+        void musicToggleHighlightMinusButton(bool isHighlight)
+        {
+            textureComponentType tileTex = musicMinusButton.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "MinusDefault" : "MinusDefault";
+            tileTex.texture = newTex;
+
+        }
+        void sfxToggleHighlightPlusButton(bool isHighlight)
+        {
+            textureComponentType tileTex = musicPlusButton.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "sfxPlusDefault" : "sfxPlusDefault";
+            tileTex.texture = newTex;
+        }
+
+        void sfxToggleHighlightMinusButton(bool isHighlight)
+        {
+            textureComponentType tileTex = musicMinusButton.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "sfxMinusDefault" : "sfxMinusDefault";
+            tileTex.texture = newTex;
+
         }
 
     }

@@ -55,6 +55,7 @@ namespace png
         public static void setBGMVol(double volume)
         {
             internalCall.setBGMVol(currentBGM, volume);
+            bgmVol = volume;
         }
         /*
 		\brief
@@ -64,7 +65,8 @@ namespace png
 		*/
         public static double getBGMVol()
         {
-            return internalCall.getBGMVol();
+            //return internalCall.getBGMVol();
+            return bgmVol;
         }
         /*
 		\brief
@@ -75,6 +77,7 @@ namespace png
         public static void setSFXVol(double volume)
         {
             internalCall.setSFXVol(volume);
+            sfxVol = volume;
         }
         /*
 		\brief
@@ -84,7 +87,8 @@ namespace png
 		*/
         public static double getSFXVol()
         {
-            return internalCall.getSFXVol();
+            //return internalCall.getSFXVol();
+            return sfxVol;
         }
         /*
 		\brief
@@ -95,6 +99,7 @@ namespace png
         public static void setMasterVol(double volume)
         {
             internalCall.setMasterVol(volume);
+            masterVol = volume;
         }
         /*
 		\brief
@@ -104,9 +109,15 @@ namespace png
 		*/
         public static double getMasterVol()
         {
-            return internalCall.getMasterVol();
+            //return internalCall.getMasterVol();
+            return masterVol;
         }
 
         private static string currentBGM;
+
+        private static double masterVol;
+        private static double sfxVol;
+        private static double bgmVol;
+
     }
 }
