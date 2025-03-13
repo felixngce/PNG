@@ -237,8 +237,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 784.0,
-                "Height": 99.36000061035156
+                "Width": 1208.0,
+                "Height": 93.60000610351563
             },
             "Script Component": {
                 "Script Name": "png.Inventory",
@@ -302,7 +302,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -2.0,
+                "x": -200.0,
                 "y": 374.0,
                 "z": 8
             },
@@ -602,8 +602,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -245.5733642578125,
-                "y": 109.46878051757813,
+                "x": -285.5733642578125,
+                "y": -90.53121948242188,
                 "z": 8
             },
             "Transform Matrix": {
@@ -651,16 +651,16 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 150.2283935546875,
-                "y": 173.73870849609375,
+                "x": 0.2283935546875,
+                "y": 133.73870849609375,
                 "z": 8
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 0.800000011920929,
+                    "y": 0.800000011920929
                 },
-                "Rotation": 0.2
+                "Rotation": 0.20000000298023224
             },
             "Texture Component": {
                 "texture Name": "ArrowFlipped"
@@ -672,8 +672,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 171.0,
-                "Height": 398.0
+                "Width": 348.8000183105469,
+                "Height": 320.8000183105469
             },
             "Name Component": {
                 "Entity Name": "Arrow"

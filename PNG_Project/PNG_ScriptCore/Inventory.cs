@@ -31,6 +31,16 @@ namespace png
             tileCount--;
         }
 
+        //public void UpdateLayering(entityType entityType)
+        //{
+        //    for (int i = 0; i < tilesEntity.Count(); i++)
+        //    {
+        //        //positionComponentType pos = tilesEntity[i].getComponent<positionComponentType>();
+        //        //int posZ = pos.
+        //        //tilesEntity[i].
+        //    }
+        //}
+
         public bool IsInventoryEmpty()
         {
             return tileCount == 0;

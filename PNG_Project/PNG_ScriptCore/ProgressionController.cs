@@ -33,8 +33,21 @@ namespace png
         //Update the internal array
         //Update the txt file
         public void updateProgression() {
+
+            if (gameLevel == null)
+            {
+                Console.WriteLine("Error: gameLevel is null!");
+                return;
+            }
             string stage = gameLevel.stage;
             int level = gameLevel.level;
+
+            if (string.IsNullOrEmpty(stage))
+            {
+                Console.WriteLine(gameLevel.stage);
+                Console.WriteLine("Error: stage is null or empty!");
+                return;
+            }
             //Update the array
             if (!allStages.ContainsKey(stage) || level >= allStages[stage].Count()){
                 return;
@@ -42,6 +55,12 @@ namespace png
             else
             {
                 allStages[stage][level] = levelstatus.kCompleted;
+
+                // Unlock next level
+                if (level + 1 < allStages[stage].Length && allStages[stage][level + 1] == levelstatus.kUnavailable)
+                {
+                    allStages[stage][level + 1] = levelstatus.kIncomplete;
+                }
             }
             //write to the text
             string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";

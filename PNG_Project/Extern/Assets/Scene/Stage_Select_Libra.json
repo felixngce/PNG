@@ -24,7 +24,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "WorldMap"
+                "texture Name": "Stage_Select_BG_4"
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -37,7 +37,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000011101101110",
                 "id": 1
             },
             "Color Component": {
@@ -47,8 +47,8 @@
                 "a": 0.0
             },
             "Position Component": {
-                "x": 56.683719635009766,
-                "y": -364.1629638671875,
+                "x": 279.5,
+                "y": 143.75537109375,
                 "z": 10
             },
             "Transform Matrix": {
@@ -66,53 +66,29 @@
                 "Width": 2004.0,
                 "Height": 1260.0
             },
+            "Script Component": {
+                "Script Name": "png.StageSelectLibra",
+                "Referenced Entities": [
+                    30,
+                    31,
+                    29,
+                    26,
+                    28,
+                    22,
+                    23,
+                    24,
+                    33,
+                    1
+                ]
+            },
             "Name Component": {
                 "Entity Name": "Black_Tint"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000011101101110",
-                "id": 2
-            },
-            "Color Component": {
-                "r": 0.1413162350654602,
-                "g": 0.8974632620811462,
-                "b": 0.011303246021270752,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 1390.0,
-                "y": 1.9999998807907104,
-                "z": 2
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Stars_BG"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 4704.0,
-                "Height": 1080.0
-            },
-            "Script Component": {
-                "Script Name": "png.StartBGLoop",
-                "Referenced Entities": []
-            },
-            "Name Component": {
-                "Entity Name": "Stars_BG"
-            }
-        },
-        {
-            "entity": {
                 "signature": "00000000000000000000011111101110",
-                "id": 3
+                "id": 2
             },
             "Color Component": {
                 "r": 0.9472366571426392,
@@ -121,8 +97,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -8.0,
-                "y": -2.384185791015625e-7,
+                "x": 0.0,
+                "y": 0.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -156,7 +132,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 4
+                "id": 3
             },
             "Color Component": {
                 "r": 0.27687710523605347,
@@ -196,7 +172,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 5
+                "id": 4
             },
             "Color Component": {
                 "r": 0.5156558156013489,
@@ -236,7 +212,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 6
+                "id": 5
             },
             "Color Component": {
                 "r": 0.36451733112335205,
@@ -276,7 +252,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 7
+                "id": 6
             },
             "Color Component": {
                 "r": 0.3263818025588989,
@@ -316,7 +292,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 8
+                "id": 7
             },
             "Color Component": {
                 "r": 0.22866863012313843,
@@ -356,7 +332,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 9
+                "id": 8
             },
             "Color Component": {
                 "r": 0.03613317012786865,
@@ -396,7 +372,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 10
+                "id": 9
             },
             "Color Component": {
                 "r": 0.0171358585357666,
@@ -436,7 +412,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 11
+                "id": 10
             },
             "Color Component": {
                 "r": 0.3510966897010803,
@@ -476,7 +452,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 12
+                "id": 11
             },
             "Color Component": {
                 "r": 0.4005354046821594,
@@ -516,7 +492,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 13
+                "id": 12
             },
             "Color Component": {
                 "r": 0.843053936958313,
@@ -556,7 +532,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 14
+                "id": 13
             },
             "Color Component": {
                 "r": 0.7634836435317993,
@@ -596,7 +572,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 15
+                "id": 14
             },
             "Color Component": {
                 "r": 0.565369725227356,
@@ -636,7 +612,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 16
+                "id": 15
             },
             "Color Component": {
                 "r": 0.2661888003349304,
@@ -676,7 +652,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 17
+                "id": 16
             },
             "Color Component": {
                 "r": 0.07767914980649948,
@@ -710,13 +686,13 @@
                 "Height": 1080.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Stage_Selete_Background"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 18
+                "id": 17
             },
             "Color Component": {
                 "r": 0.8992687463760376,
@@ -725,8 +701,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 6.586594581604004,
-                "y": -1179.4095458984375,
+                "x": 6.5865936279296875,
+                "y": -1062.0765380859375,
                 "z": 50
             },
             "Transform Matrix": {
@@ -737,7 +713,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_2"
+                "texture Name": "LibraLevelSelect_NoProgress_4"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -746,17 +722,17 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 12.0,
-                "Height": 404.0
+                "Width": 13.0,
+                "Height": 229.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Progress_Bar_4"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 19
+                "id": 18
             },
             "Color Component": {
                 "r": 0.6782465577125549,
@@ -777,7 +753,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_1"
+                "texture Name": "LibraLevelSelect_HalfProgress_1"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -790,13 +766,13 @@
                 "Height": 44.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Progress_Bar_1"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 20
+                "id": 19
             },
             "Color Component": {
                 "r": 0.43806660175323486,
@@ -830,23 +806,23 @@
                 "Height": 99.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Progress_Bar_5.2"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 21
+                "id": 20
             },
             "Color Component": {
-                "r": 0.06756476312875748,
-                "g": 0.27809861302375793,
-                "b": 0.08880705386400223,
+                "r": 0.8992687463760376,
+                "g": 0.17828400433063507,
+                "b": 0.5801910758018494,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 196.66073608398438,
-                "y": -1126.9881591796875,
+                "x": 6.586594581604004,
+                "y": -1283.942626953125,
                 "z": 50
             },
             "Transform Matrix": {
@@ -857,7 +833,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_5.1"
+                "texture Name": "LibraLevelSelect_TopLine"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -866,17 +842,17 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 392.0,
-                "Height": 124.0
+                "Width": 12.0,
+                "Height": 229.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Progress_Bar_TopLine"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 22
+                "id": 21
             },
             "Color Component": {
                 "r": 0.5773798823356628,
@@ -897,7 +873,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_4.1"
+                "texture Name": "LibraLevelSelect_NoProgress_4"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -907,16 +883,16 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 13.0,
-                "Height": 230.0
+                "Height": 229.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Progress_Bar_2"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 23
+                "id": 22
             },
             "Color Component": {
                 "r": 0.5507034063339233,
@@ -950,13 +926,13 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Level_5"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 24
+                "id": 23
             },
             "Color Component": {
                 "r": 0.4139372706413269,
@@ -990,13 +966,13 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Level_6"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 25
+                "id": 24
             },
             "Color Component": {
                 "r": 0.13322007656097412,
@@ -1005,7 +981,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 675.7066650390625,
+                "x": 677.8400268554688,
                 "y": -748.6834716796875,
                 "z": 54
             },
@@ -1030,13 +1006,13 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Level_7"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 26
+                "id": 25
             },
             "Color Component": {
                 "r": 0.6677702069282532,
@@ -1070,13 +1046,13 @@
                 "Height": 118.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Progress_Bar_3.1"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 27
+                "id": 26
             },
             "Color Component": {
                 "r": 0.9798835515975952,
@@ -1110,13 +1086,13 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Level_4.1"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 28
+                "id": 27
             },
             "Color Component": {
                 "r": 0.7838670611381531,
@@ -1150,13 +1126,13 @@
                 "Height": 110.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Progress_Bar_3.2"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 29
+                "id": 28
             },
             "Color Component": {
                 "r": 0.6732878088951111,
@@ -1190,13 +1166,13 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Level_4.2"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 30
+                "id": 29
             },
             "Color Component": {
                 "r": 0.5907736420631409,
@@ -1230,13 +1206,13 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Level_3"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 31
+                "id": 30
             },
             "Color Component": {
                 "r": 0.8307862877845764,
@@ -1270,13 +1246,13 @@
                 "Height": 184.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Level_1"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 32
+                "id": 31
             },
             "Color Component": {
                 "r": 0.5907736420631409,
@@ -1310,13 +1286,13 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Level_2"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 33
+                "id": 32
             },
             "Color Component": {
                 "r": 0.022378506138920784,
@@ -1350,13 +1326,13 @@
                 "Height": 196.5
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Libra_TopLogo"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 34
+                "id": 33
             },
             "Color Component": {
                 "r": 0.16211147606372833,
@@ -1390,13 +1366,13 @@
                 "Height": 48.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Back_Button"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 35
+                "id": 34
             },
             "Color Component": {
                 "r": 0.35600003600120544,
@@ -1430,13 +1406,13 @@
                 "Height": 44.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Progress_Bar_7"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 36
+                "id": 35
             },
             "Color Component": {
                 "r": 0.5773798823356628,
@@ -1457,7 +1433,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_4.1"
+                "texture Name": "LibraLevelSelect_NoProgress_6"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -1466,11 +1442,51 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 13.0,
-                "Height": 230.0
+                "Width": 23.0,
+                "Height": 231.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Progress_Bar_6"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 36
+            },
+            "Color Component": {
+                "r": 0.06756476312875748,
+                "g": 0.27809861302375793,
+                "b": 0.08880705386400223,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 196.66073608398438,
+                "y": -1126.9881591796875,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "LibraLevelSelect_NoProgress_5.1"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 392.0,
+                "Height": 124.0
+            },
+            "Name Component": {
+                "Entity Name": "Progress_Bar_5.1"
             }
         }
     ]

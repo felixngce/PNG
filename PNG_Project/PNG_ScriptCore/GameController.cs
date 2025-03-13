@@ -23,48 +23,47 @@ namespace png
         {
             Instance = this;
 
-            winOverlayPos = getComponent<positionComponentType>();
-            if (winOverlayPos == null)
-            {
-                Console.WriteLine("Position component is missing!");
-                return;
-            }
+            //winOverlayPos = getComponent<positionComponentType>();
+            //if (winOverlayPos == null)
+            //{
+            //    Console.WriteLine("Position component is missing!");
+            //    return;
+            //}
         }
 
         void onUpdate(double dt)
         {
-            // Cheat code to instantly trigger win overlay
-            //if (!isSliding && inputType.isKeyPressed(keycodeType.kW))
+            //// Cheat code to instantly trigger win overlay
+            ////if (!isSliding && inputType.isKeyPressed(keycodeType.kW))
+            ////{
+            ////    handleWin();
+            ////}
+
+            //if (isSliding)
             //{
-            //    handleWin();
+            //    vector2DType winOverlayVector = winOverlayPos.pos;
+
+            //    // Slide rapidly to the right
+            //    if (Math.Abs(winOverlayVector.x - centerX) > stopThreshold)
+            //    {
+            //        float direction = Math.Sign(centerX - winOverlayVector.x); // +1 if moving right
+            //        winOverlayVector.x += direction * slideSpeed * (float)dt;
+
+            //        // Clamp to ensure it doesn't overshoot the center
+            //        if (direction > 0 && winOverlayVector.x > centerX)
+            //            winOverlayVector.x = centerX;
+            //    }
+            //    else
+            //    {
+            //        // Stop sliding
+            //        winOverlayVector.x = centerX;
+            //        isSliding = false; // Stop further updates
+                    
+            //    }
+
+            //    winOverlayPos.pos = winOverlayVector;
             //}
            
-
-            if (isSliding)
-            {
-                vector2DType winOverlayVector = winOverlayPos.pos;
-
-                // Slide rapidly to the right
-                if (Math.Abs(winOverlayVector.x - centerX) > stopThreshold)
-                {
-                    float direction = Math.Sign(centerX - winOverlayVector.x); // +1 if moving right
-                    winOverlayVector.x += direction * slideSpeed * (float)dt;
-
-                    // Clamp to ensure it doesn't overshoot the center
-                    if (direction > 0 && winOverlayVector.x > centerX)
-                        winOverlayVector.x = centerX;
-                }
-                else
-                {
-                    // Stop sliding
-                    winOverlayVector.x = centerX;
-                    isSliding = false; // Stop further updates
-
-                }
-
-                winOverlayPos.pos = winOverlayVector;
-            }
-
         }
 
         public async void handleWin()
