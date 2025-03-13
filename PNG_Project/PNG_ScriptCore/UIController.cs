@@ -236,13 +236,14 @@ namespace png
                 return "Stage_Select";
             }
 
-            else if(PauseMenuController.quitPressed && sceneType.getCurrentScene() == "Pause_Menu")
+            /*if(PauseMenuController.quitPressed)
             {
                 //PauseMenuController.quitPressed = false;
+                Console.WriteLine($"Current Scene: {sceneType.getCurrentScene()}");
                 Console.WriteLine("quit button is pressed");
                 return "Stage_Select";
                 
-            }
+            }*/
             
 
 

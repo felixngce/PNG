@@ -13,6 +13,8 @@ namespace png
     {
         public static PauseMenuController instance;
         public static bool quitPressed = false;
+
+        entityType[] transEntity = null;
         //public static bool optionsPressed = false;
 
         //0: background
@@ -251,12 +253,15 @@ namespace png
                     {
                         //pauseMenuState = pauseMenuStateType.kOption;
                         Console.WriteLine("Quit Pressed");
-                        quitPressed = true;
+                        //quitPressed = true;
+                        sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 0);
+
                     }
+                
                 }
                 else
                 {
-                    quitPressed = false;
+                    //quitPressed = false;
                     toggleHighlightQuitButton(false);
                     onUIQuit = false;
                 }
@@ -485,6 +490,25 @@ namespace png
         public pauseMenuStateType getPauseMenuState()
         {
             return pauseMenuState;
+        }
+
+        void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
+            /*#region Visual Transition
+            colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = (float)(accumulatedTime / transitionTime);
+            colorClass.color = color;
+            #endregion
+
+            #region Audio Transition
+            if (accumulatedTime > transitionTime - 0.5)
+            {
+                audioType.stopBGM();
+                accumulatedTime = transitionTime - 0.5;
+            }
+            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
+            #endregion*/
         }
 
         void toggleHighlightResumeButton(bool isHighlight)
