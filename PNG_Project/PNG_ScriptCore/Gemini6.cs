@@ -11,6 +11,8 @@ namespace png
         void onCreate()
         {
             BoardController.Instance.initializeGrids("Gemini6");
+            ProgressionController.Instance.setCurrentLevel("Gemini", 6);
+            cameraType.setPosition(StageSelectLibra.defaultCameraPos);
         }
 
         void onUpdate(double dt)

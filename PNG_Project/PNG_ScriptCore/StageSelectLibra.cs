@@ -58,6 +58,7 @@ namespace png
         private positionComponentType Level_6_Btn;
         private positionComponentType Level_7_Btn;
         private positionComponentType back_Btn;
+        private positionComponentType LevelLockPopUp;
         private positionComponentType blackScreen;
 
 
@@ -71,10 +72,11 @@ namespace png
         private vector2DType TexSize_6;
         private vector2DType TexSize_7;
         private vector2DType TexSize_backBtn;
+        private vector2DType LevelLockPopUpTexSize;
         private vector2DType blackScreenTexSize;
 
         vector2DType currentCameraPos;
-        vector2DType defaultCameraPos = new vector2DType(0.0f, 0.0f);
+        public static vector2DType defaultCameraPos = new vector2DType(0.0f, 0.0f);
 
         float targetY = 0.0f;
         float camSpeed = 5.0f;
@@ -123,11 +125,16 @@ namespace png
             back_Btn = refEntity[8].getComponent<positionComponentType>();
             refEntity[8].getTextureSize(out TexSize_backBtn);
 
-            blackScreen = refEntity[9].getComponent<positionComponentType>();
-            refEntity[9].getTextureSize(out blackScreenTexSize);
+            LevelLockPopUp = refEntity[9].getComponent<positionComponentType>();
+            refEntity[9].getTextureSize(out LevelLockPopUpTexSize);
 
-            Array.Resize(ref transEntity, refEntity.Count() - 9);
-            transEntity[0] = refEntity[9];
+            blackScreen = refEntity[10].getComponent<positionComponentType>();
+            refEntity[10].getTextureSize(out blackScreenTexSize);
+
+            Array.Resize(ref transEntity, refEntity.Count() - 10);
+            transEntity[0] = refEntity[10];
+
+            MakePopUpInvisible();
 
             InitializeButtons();
             UpdateLevelTextures("Libra"); // Example stage
@@ -142,7 +149,7 @@ namespace png
             {
                 
                 sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 0);
-                cameraType.setPosition(defaultCameraPos);
+                
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -150,7 +157,7 @@ namespace png
             {
 
                 sceneType.endSceneTransition("Game_Libra-2", transitionFunction, transEntity, dt, 0);
-                cameraType.setPosition(defaultCameraPos);
+                
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -158,7 +165,7 @@ namespace png
             {
 
                 sceneType.endSceneTransition("Game_Libra-3", transitionFunction, transEntity, dt, 0);
-                cameraType.setPosition(defaultCameraPos);
+                
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -166,7 +173,7 @@ namespace png
             {
 
                 sceneType.endSceneTransition("Game_Libra-4", transitionFunction, transEntity, dt, 0);
-                cameraType.setPosition(defaultCameraPos);
+                
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -174,7 +181,7 @@ namespace png
             {
 
                 sceneType.endSceneTransition("Game_Libra-5", transitionFunction, transEntity, dt, 0);
-                cameraType.setPosition(defaultCameraPos);
+                
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -182,7 +189,7 @@ namespace png
             {
 
                 sceneType.endSceneTransition("Game_Libra-6", transitionFunction, transEntity, dt, 0);
-                cameraType.setPosition(defaultCameraPos);
+                
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -190,7 +197,7 @@ namespace png
             {
 
                 sceneType.endSceneTransition("Game_Libra-7", transitionFunction, transEntity, dt, 0);
-                cameraType.setPosition(defaultCameraPos);
+                
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -198,7 +205,7 @@ namespace png
             {
 
                 sceneType.endSceneTransition("Game_Libra-8", transitionFunction, transEntity, dt, 0);
-                cameraType.setPosition(defaultCameraPos);
+                
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -206,7 +213,7 @@ namespace png
             {
 
                 sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 0);
-                cameraType.setPosition(defaultCameraPos);
+                
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -264,10 +271,12 @@ namespace png
                 {
                     toggleHighlightLevelButton(false, Level_1_Btn);
                     //audioType.playSFX("UIHover");
+                    MakePopUpVisible();
                     onUILevel_1 = false;
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         Console.WriteLine("no access");
+                        //MakePopUpVisible(0);
                         transitToLevel_1 = false;
                     }
 
@@ -289,6 +298,7 @@ namespace png
             else
             {
                 toggleHighlightLevelButton(false, Level_1_Btn);
+                MakePopUpInvisible();
                 onUILevel_1 = false;
             }
             #endregion
@@ -308,10 +318,12 @@ namespace png
                 {
                     toggleHighlightLevelButton(false, Level_2_Btn);
                     //audioType.playSFX("UIHover");
+                    MakePopUpVisible();
                     onUILevel_2 = false;
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         Console.WriteLine("no access");
+                        //MakePopUpVisible(1);
                         transitToLevel_2 = false;
                     }
                     
@@ -333,6 +345,7 @@ namespace png
             else
             {
                 toggleHighlightLevelButton(false, Level_2_Btn);
+                MakePopUpInvisible();
                 onUILevel_2 = false;
             }
             #endregion
@@ -352,10 +365,12 @@ namespace png
                 {
                     toggleHighlightLevelButton(false, Level_3_Btn);
                     //audioType.playSFX("UIHover");
+                    MakePopUpVisible();
                     onUILevel_3 = false;
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         Console.WriteLine("no access");
+                        //MakePopUpVisible(2);
                         transitToLevel_3 = false;
                     }
 
@@ -377,6 +392,7 @@ namespace png
             else
             {
                 toggleHighlightLevelButton(false, Level_3_Btn);
+                MakePopUpInvisible();
                 onUILevel_3 = false;
             }
             #endregion
@@ -396,10 +412,12 @@ namespace png
                 {
                     toggleHighlightLevelButton(false, Level_41_Btn);
                     //audioType.playSFX("UIHover");
+                    MakePopUpVisible();
                     onUILevel_41 = false;
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         Console.WriteLine("no access");
+                        //MakePopUpVisible(3);
                         transitToLevel_41 = false;
                     }
 
@@ -421,6 +439,7 @@ namespace png
             else
             {
                 toggleHighlightLevelButton(false, Level_41_Btn);
+                MakePopUpInvisible();
                 onUILevel_41 = false;
             }
             #endregion
@@ -440,10 +459,12 @@ namespace png
                 {
                     toggleHighlightLevelButton(false, Level_42_Btn);
                     //audioType.playSFX("UIHover");
+                    MakePopUpVisible();
                     onUILevel_42 = false;
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         Console.WriteLine("no access");
+                        //MakePopUpVisible(4);
                         transitToLevel_42 = false;
                     }
 
@@ -465,6 +486,7 @@ namespace png
             else
             {
                 toggleHighlightLevelButton(false, Level_42_Btn);
+                MakePopUpInvisible();
                 onUILevel_42 = false;
             }
             #endregion
@@ -484,10 +506,12 @@ namespace png
                 {
                     toggleHighlightLevelButton(false, Level_5_Btn);
                     //audioType.playSFX("UIHover");
+                    MakePopUpVisible();
                     onUILevel_5 = false;
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         Console.WriteLine("no access");
+                        //MakePopUpVisible(5);
                         transitToLevel_5 = false;
                     }
 
@@ -509,6 +533,7 @@ namespace png
             else
             {
                 toggleHighlightLevelButton(false, Level_5_Btn);
+                MakePopUpInvisible();
                 onUILevel_5 = false;
             }
             #endregion
@@ -528,10 +553,12 @@ namespace png
                 {
                     toggleHighlightLevelButton(false, Level_6_Btn);
                     //audioType.playSFX("UIHover");
+                    MakePopUpVisible();
                     onUILevel_6 = false;
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         Console.WriteLine("no access");
+                        
                         transitToLevel_6 = false;
                     }
 
@@ -553,6 +580,7 @@ namespace png
             else
             {
                 toggleHighlightLevelButton(false, Level_6_Btn);
+                MakePopUpInvisible();
                 onUILevel_6 = false;
             }
             #endregion
@@ -562,7 +590,7 @@ namespace png
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
-                Console.WriteLine("Mouse over Level 8 Button");
+                //Console.WriteLine("Mouse over Level 8 Button");
 
                
                 levelstatus status = ProgressionController.Instance.getLevelStatus("Libra", 8);
@@ -572,10 +600,16 @@ namespace png
                 {
                     toggleHighlightLevelButton(false, Level_7_Btn);
                     //audioType.playSFX("UIHover");
+                    
                     onUILevel_7 = false;
+                   
+                    Console.WriteLine("Mouse over Level 8 Button");
+                    MakePopUpVisible();
+
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         Console.WriteLine("no access");
+                    
                         transitToLevel_7 = false;
                     }
 
@@ -599,6 +633,7 @@ namespace png
             {
                 toggleHighlightLevelButton(false, Level_7_Btn);
                 onUILevel_7 = false;
+                MakePopUpInvisible();
             }
             #endregion
 
@@ -783,6 +818,22 @@ namespace png
             textureType newTex = tileTex.texture;
             newTex.textureName = fileName;
             tileTex.texture = newTex;
+        }
+
+        private void MakePopUpVisible ()
+        {
+            colorComponentType colorClass = refEntity[9].getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 1;
+            colorClass.color = color;
+        }
+
+        private void MakePopUpInvisible()
+        {
+            colorComponentType colorClass = refEntity[9].getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 0;
+            colorClass.color = color;
         }
     }
 }

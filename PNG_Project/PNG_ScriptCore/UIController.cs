@@ -201,38 +201,51 @@ namespace png
             #region Gemini Level Scene Loads
             else if (sceneType.getCurrentScene() == "Game_Gemini-1")
             {
-                return "Game_Gemini-2";
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-2")
             {
-                return "Game_Gemini-3";
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-3")
             {
-                return "Game_Gemini-4";
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-4")
             {
-                return "Game_Gemini-5";
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-5")
             {
-                return "Game_Gemini-6";
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-6")
             {
-                return "Game_Gemini-7";
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-7")
             {
-                return "Game_Gemini-8";
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-8")
             {
-                return "Stage_Select";
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-9")
+            {
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
             }
 
-            
+
 
 
             //else if (sceneType.getCurrentScene() == "Game_Gemini-8")
