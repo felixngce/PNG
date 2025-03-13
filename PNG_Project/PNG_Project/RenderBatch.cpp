@@ -218,21 +218,28 @@ namespace png {
 
 	void RenderBatch::Flush() {
 		glUseProgram(ShaderProgam);
+		GLint currentTex;
+		if (s_Data.TextureSlotIndex < 32) {
+			s_Data.TextureSlots[s_Data.TextureSlotIndex] = FontRenderer::CharMapList[0][' '].TextureID;
+			s_Data.TextureSlotIndex++;
+		}
+		glGetIntegerv(GL_TEXTURE_BINDING_2D, &currentTex);  // Save current active texture
 		for (unsigned int i = 0; i < s_Data.TextureSlotIndex; i++) {
 			glActiveTexture(GL_TEXTURE0 + i);
 			glBindTexture(GL_TEXTURE_2D, s_Data.TextureSlots[i]);  // Ensure textures are properly bound
 		}
 
 		GLint texture = glGetUniformLocation(ShaderProgam, "u_Textures");
-		glUniform1iv(texture, 32, sampler2d);
-
+		glUniform1iv(texture, s_Data.TextureSlotIndex, sampler2d);
 		glBindVertexArray(s_Data.QuadVA);
+		glActiveTexture(GL_TEXTURE0 + (s_Data.TextureSlotIndex - 1));
+		glBindTexture(GL_TEXTURE_2D, FontRenderer::CharMapList[0][' '].TextureID);
 		glDrawElements(GL_TRIANGLES, s_Data.IndexCount, GL_UNSIGNED_INT, nullptr);
 
 		RenderStats.DrawCount++;
 
 		s_Data.IndexCount = 0;
-		s_Data.TextureSlotIndex = 1;
+		glBindTexture(GL_TEXTURE_2D, currentTex);
 
 		// Cleanup: unbind textures and reset shader program
 		for (unsigned int i = 0; i < s_Data.TextureSlotIndex; i++) {
@@ -330,16 +337,21 @@ namespace png {
 	}
 
 	void RenderBatch::DrawString(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index, const glm::mat4& vp, const glm::mat4 model) {
+
+		    std::cout << "Checking Font Texture ID: " << FontRenderer::CharMapList[0][' '].TextureID << std::endl;
+
+
+
 		float textLength{};
 		char prevChar = ' ';
 		for (char c : text) {
 			Character ch = FontRenderer::CharMapList[0][c];
 			FT_Vector kerning = { 0, 0 };
-			if (prevChar != ' ' && (FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
-				FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], prevChar);
-				FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
-				FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
-			}
+			//if (prevChar != ' ' && (FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
+			//	FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], prevChar);
+			//	FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
+			//	FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
+			//}
 			textLength += (ch.Advance >> 6) + static_cast<float>(kerning.x >> 6);
 			//if (!(FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
 			//	std::cout << "Kerning not supported in this font!" << std::endl;
@@ -367,11 +379,7 @@ namespace png {
 				BeginBatch();
 			}
 			FT_Vector kerning = { 0, 0 };
-			if (prevChar != ' ' && (FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
-				FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], prevChar);
-				FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
-				FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
-			}
+
 
 			Character ch = FontRenderer::CharMapList[0][c];
 
@@ -418,7 +426,6 @@ namespace png {
 			//}
 			float ypos = startY;
 			float baselineOffset = (ch.Size.y / 2);
-			FontRenderer::faceList[0]->units_per_EM;
 			float advanceInPixels{};
 
 			//if (prevChar != ' '){

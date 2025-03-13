@@ -93,6 +93,9 @@ namespace png {
 
 #endif
 		for (int step{}; step < currentContext.getFPSControl().noOfSteps; ++step) {
+			if (step == currentContext.getFPSControl().noOfSteps - 1) {
+				std::cout << "Checked again\n";
+			}
 			time = currentContext.getFPSControl().measureTime([this]() {animationSystem.update(); });
 		}
 #ifdef ENABLE_EDITOR
