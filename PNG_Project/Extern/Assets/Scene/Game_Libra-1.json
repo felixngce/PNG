@@ -978,7 +978,7 @@
                 "Height": 22.78999900817871
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "23. Text 1"
             },
             "Text Component": {
                 "Text": "Drag tiles to make both boards",
@@ -1022,7 +1022,7 @@
                 "Height": 22.78999900817871
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "24. Text 2"
             },
             "Text Component": {
                 "Text": "mirror one another",

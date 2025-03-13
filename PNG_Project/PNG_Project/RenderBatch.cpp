@@ -392,8 +392,13 @@ namespace png {
 			if (prevChar == 'l') {
 				xpos += 0.005f; // Adjust this value as needed for more spacing
 			}
-			if (prevChar == 'm') {
-				xpos -= 0.001f; // Adjust this value as needed for more spacing
+			if (prevChar == ' ') {
+				if (c == 'm') {
+					xpos += 0.015f; // fixed make space
+				}
+			}
+			if (c == 'o') {
+				xpos += 0.005f; // fixed 'o' spacing
 			}
 
 			float ypos = startY;
