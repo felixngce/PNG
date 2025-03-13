@@ -60,8 +60,6 @@ namespace png
         private positionComponentType back_Btn;
         private positionComponentType blackScreen;
 
-
-
         private vector2DType TexSize_1;
         private vector2DType TexSize_2;
         private vector2DType TexSize_3;
@@ -135,8 +133,6 @@ namespace png
 
         void onUpdate(double dt)
         {
-            
-            //Console.WriteLine("nihao");
             #region Start Game
             if (transitToLevel_1)
             {
@@ -242,7 +238,6 @@ namespace png
             
 
                 #endregion
-
 
             #region UI
             inputType.getCurMousePos(out vector2DType mousePos);
@@ -628,8 +623,6 @@ namespace png
             #endregion
 
             #endregion
-
-
         }
 
         private async void PlayCustomBGAnimation()
@@ -700,7 +693,6 @@ namespace png
         }
         #endregion
 
-
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
             #region Visual Transition
@@ -719,7 +711,6 @@ namespace png
             audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
             #endregion
         }
-
 
        
         private Dictionary<levelstatus, string> levelTextures = new Dictionary<levelstatus, string>()
