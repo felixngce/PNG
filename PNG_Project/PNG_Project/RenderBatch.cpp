@@ -390,7 +390,7 @@ namespace png {
 				}
 			}
 			if (prevChar == 'l') {
-				xpos += 0.005f; // Adjust this value as needed for more spacing
+				xpos += 0.008f; // Adjust this value as needed for more spacing
 			}
 			if (prevChar == ' ') {
 				if (c == 'm') {
@@ -410,6 +410,12 @@ namespace png {
 					xpos -= 0.005f; // fixed 'to' spacing
 				}
 			}
+			if (c == 'r') {
+				xpos -= 0.008; // hard fix 'r' spacing kerneling
+			}
+			//if (c == 'l') {
+			//	xpos -= 0.005f; // hard fix 'l' spacing kerneling
+			//}
 			float ypos = startY;
 			float baselineOffset = (ch.Size.y / 2);
 			FontRenderer::faceList[0]->units_per_EM;

@@ -947,9 +947,9 @@
                 "id": 23
             },
             "Color Component": {
-                "r": 0.6196518540382385,
-                "g": 0.19867640733718872,
-                "b": 0.2307630181312561,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
             },
             "Position Component": {
@@ -975,7 +975,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 365.6999816894531,
-                "Height": 10.069999694824219
+                "Height": 22.78999900817871
             },
             "Name Component": {
                 "Entity Name": "Text 1"
@@ -991,9 +991,9 @@
                 "id": 24
             },
             "Color Component": {
-                "r": 0.9370092749595642,
-                "g": 0.8779497742652893,
-                "b": 0.6444551348686218,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
             },
             "Position Component": {
@@ -1018,11 +1018,11 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 232.66998291015625,
-                "Height": 10.069999694824219
+                "Width": 229.489990234375,
+                "Height": 22.78999900817871
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Text 2"
             },
             "Text Component": {
                 "Text": "mirror one another",
