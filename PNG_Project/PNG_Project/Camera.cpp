@@ -166,12 +166,22 @@ namespace png {
 		//printGLMMatrix2(getProjectionMatrix());
 		//std::cout << "View Matrix" << std::endl;
 		//printGLMMatrix2(getViewMatrix());
+		#ifdef DEBUG
 		glm::mat4 inverseVP = glm::inverse(getProjectionMatrix() * getViewMatrix());
 		glm::vec4 screenPos = glm::vec4(x, y, 0.0f, 1.0f);
 		glm::vec4 worldPos = inverseVP * screenPos;
 		x = worldPos.x;
 		y = worldPos.y;
-		std::cout << "World Pos" << x << " " << y << std::endl;
+		#else
+		glm::vec3 tempPos = position;
+		position = glm::vec3(position.x, -position.y, position.z);
+		glm::mat4 inverseVP = glm::inverse(getProjectionMatrix() * getViewMatrix());
+		glm::vec4 screenPos = glm::vec4(x, y, 0.0f, 1.0f);
+		glm::vec4 worldPos = inverseVP * screenPos;
+		x = worldPos.x;
+		y = worldPos.y;
+		position = tempPos;
+		#endif
 	}
 
 	glm::vec3& Camera::getPosition() {
