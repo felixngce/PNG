@@ -205,7 +205,7 @@ namespace png
             if (transitToLevel_back)
             {
 
-                sceneType.endSceneTransition("Stage_Select_Libra", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 0);
                 cameraType.setPosition(defaultCameraPos);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
@@ -249,7 +249,29 @@ namespace png
             #region Level 1 Button
             if (Utility.isAonB(mousePos, Level_1_Btn.pos, TexSize_1.x, TexSize_1.y))
             {
-                Console.WriteLine("hello");
+
+
+                textureComponentType tileTex = getComponent<textureComponentType>();
+                textureType newTex = tileTex.texture;
+                Console.WriteLine("Mouse over Level 1 Button");
+
+
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Libra", 1);
+
+
+                if (status == levelstatus.kUnavailable)
+                {
+                    toggleHighlightLevelButton(false, Level_1_Btn);
+                    //audioType.playSFX("UIHover");
+                    onUILevel_1 = false;
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        Console.WriteLine("no access");
+                        transitToLevel_1 = false;
+                    }
+
+                    return;
+                }
                 if (!onUILevel_1)
                 {
                     audioType.playSFX("UIHover");
@@ -275,10 +297,28 @@ namespace png
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
-                Console.WriteLine("hello");
+                Console.WriteLine("Mouse over Level 2 Button");
+
+
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Libra", 2);
+
+
+                if (status == levelstatus.kUnavailable)
+                {
+                    toggleHighlightLevelButton(false, Level_2_Btn);
+                    //audioType.playSFX("UIHover");
+                    onUILevel_2 = false;
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        Console.WriteLine("no access");
+                        transitToLevel_2 = false;
+                    }
+                    
+                    return;
+                }
                 if (!onUILevel_2 && newTex.textureName != "Button Level_Locked")
                 {
-                    audioType.playSFX("UIHover");
+                   audioType.playSFX("UIHover");
                     onUILevel_2 = true;
                 }
                 toggleHighlightLevelButton(true, Level_2_Btn);
@@ -301,7 +341,25 @@ namespace png
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
-                Console.WriteLine("hello");
+                Console.WriteLine("Mouse over Level 3 Button");
+
+
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Libra", 3);
+
+
+                if (status == levelstatus.kUnavailable)
+                {
+                    toggleHighlightLevelButton(false, Level_3_Btn);
+                    //audioType.playSFX("UIHover");
+                    onUILevel_3 = false;
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        Console.WriteLine("no access");
+                        transitToLevel_3 = false;
+                    }
+
+                    return;
+                }
                 if (!onUILevel_3 && newTex.textureName != "Button Level_Locked")
                 {
                     audioType.playSFX("UIHover");
@@ -327,7 +385,25 @@ namespace png
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
-                Console.WriteLine("hello");
+                Console.WriteLine("Mouse over Level 4 Button");
+
+
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Libra", 4);
+
+
+                if (status == levelstatus.kUnavailable)
+                {
+                    toggleHighlightLevelButton(false, Level_41_Btn);
+                    //audioType.playSFX("UIHover");
+                    onUILevel_41 = false;
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        Console.WriteLine("no access");
+                        transitToLevel_41 = false;
+                    }
+
+                    return;
+                }
                 if (!onUILevel_41 && newTex.textureName != "Button Level_Locked")
                 {
                     audioType.playSFX("UIHover");
@@ -353,7 +429,25 @@ namespace png
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
-                Console.WriteLine("hello");
+                Console.WriteLine("Mouse over Level 5 Button");
+
+
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Libra", 5);
+
+
+                if (status == levelstatus.kUnavailable)
+                {
+                    toggleHighlightLevelButton(false, Level_42_Btn);
+                    //audioType.playSFX("UIHover");
+                    onUILevel_42 = false;
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        Console.WriteLine("no access");
+                        transitToLevel_42 = false;
+                    }
+
+                    return;
+                }
                 if (!onUILevel_42 && newTex.textureName != "Button Level_Locked")
                 {
                     audioType.playSFX("UIHover");
@@ -379,7 +473,25 @@ namespace png
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
-                Console.WriteLine("hello");
+                Console.WriteLine("Mouse over Level 6 Button");
+
+
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Libra", 6);
+
+
+                if (status == levelstatus.kUnavailable)
+                {
+                    toggleHighlightLevelButton(false, Level_5_Btn);
+                    //audioType.playSFX("UIHover");
+                    onUILevel_5 = false;
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        Console.WriteLine("no access");
+                        transitToLevel_5 = false;
+                    }
+
+                    return;
+                }
                 if (!onUILevel_5 && newTex.textureName != "Button Level_Locked")
                 {
                     audioType.playSFX("UIHover");
@@ -405,7 +517,25 @@ namespace png
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
-                Console.WriteLine("hello");
+                Console.WriteLine("Mouse over Level 7 Button");
+
+
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Libra", 7);
+
+
+                if (status == levelstatus.kUnavailable)
+                {
+                    toggleHighlightLevelButton(false, Level_6_Btn);
+                    //audioType.playSFX("UIHover");
+                    onUILevel_6 = false;
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        Console.WriteLine("no access");
+                        transitToLevel_6 = false;
+                    }
+
+                    return;
+                }
                 if (!onUILevel_6 && newTex.textureName != "Button Level_Locked")
                 {
                     audioType.playSFX("UIHover");
@@ -431,7 +561,26 @@ namespace png
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
-                Console.WriteLine("hello");
+                Console.WriteLine("Mouse over Level 8 Button");
+
+               
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Libra", 8);
+
+
+                if (status == levelstatus.kUnavailable)
+                {
+                    toggleHighlightLevelButton(false, Level_7_Btn);
+                    //audioType.playSFX("UIHover");
+                    onUILevel_7 = false;
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        Console.WriteLine("no access");
+                        transitToLevel_7 = false;
+                    }
+
+                    return;
+                }
+
                 if (!onUILevel_7 && newTex.textureName != "Button Level_Locked")
                 {
                     audioType.playSFX("UIHover");
