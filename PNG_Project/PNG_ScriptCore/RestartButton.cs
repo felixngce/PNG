@@ -35,6 +35,12 @@ namespace png
 
         void onUpdate(double dt)
         {
+            //At pause state, cant press restart
+            //if (PauseMenuController.instance.getPauseMenuState() != PauseMenuController.pauseMenuStateType.kPlaying) return;
+
+            // at option, cant press restart
+            //if (OptionsCOntroller.instance.getOptionsState() != OptionsCOntroller.optionsStateType.kPause) return;
+
             if (glow)
             {
                 colorComponentType colorClass = glowEntity[0].getComponent<colorComponentType>();

@@ -19,6 +19,40 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "Entity.h"
 
 namespace png {
+	bool nameComponentType::operator==(const nameComponentType& other) const {
+		return name == other.name;
+	}
+	bool colorComponentType::operator==(const colorComponentType& other) const {
+		return r == other.r && g == other.g && b == other.b && a == other.a;
+	}
+	bool colorComponentType::operator!=(const colorComponentType& other) const {
+		return !(*this == other);
+	}
+	bool positionComponentType::operator==(const positionComponentType& other) const{
+		return pos == other.pos && layer == other.layer;
+	}
+	bool xformComponentType::operator==(const xformComponentType& other) const{
+		return scale == other.scale && rotation == other.rotation;
+	}
+	bool textureComponentType::operator==(const textureComponentType& other) const {
+		return textureName == other.textureName;
+	}
+	bool spriteSheetComponentType::operator==(const spriteSheetComponentType& other) const {
+		return animationSpeed == other.animationSpeed && columns == other.columns && rows == other.rows;
+	}
+	bool spriteSheetComponentType::operator!=(const spriteSheetComponentType& other) const {
+		return !(*this == other);
+	}
+	bool boxCollider2DComponentType::operator==(const boxCollider2DComponentType& other) const {
+		return height == other.height && width == other.width && isGrid == other.isGrid;
+	}
+	bool scriptComponentType::operator==(const scriptComponentType& other) const {
+		return scriptName == other.scriptName && std::equal(referencedEntity.begin(), referencedEntity.end(), other.referencedEntity.begin());
+	}
+	bool animatorComponentType::operator==(const animatorComponentType& other) const {
+		return controller == other.controller;
+	}
+
 	void componentDataBaseType::setID(componentIDType newComponentID) {
 		this->componentID = newComponentID;
 		return;
@@ -48,6 +82,5 @@ namespace png {
 		component->deserializeComponent(entityObject, entityID);
 		return;
 	}
-
 
 }
