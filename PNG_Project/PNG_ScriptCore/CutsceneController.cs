@@ -10,8 +10,9 @@ namespace png
     {
         entityType[] entities;
         entityType nextBtn;
-        positionComponentType nextBtnPos;
+        entityType tintEntity = null;
 
+        positionComponentType nextBtnPos;
         positionComponentType cutscenePos;
         vector2DType currentPos;
 
@@ -20,7 +21,15 @@ namespace png
         int activeIndex = 0;
         private float targetX;
         private float xInterval = 1920f;
-        private float slideSpeed = 640f; // Speed of sliding to the left
+        //private float slideSpeed = 640f; // Speed of sliding to the left
+
+        //private float delayTime = 1f;
+        //private double elapsedTime = 0f;
+        //private bool isDelayTransition = false;
+        //private bool initTransition = false;
+        private bool entering = true;
+        private bool fading = false;
+        private bool isInteractable = false;
 
         void onCreate()
         {
@@ -28,53 +37,147 @@ namespace png
             nextBtn = entities[0];
             nextBtnPos = nextBtn.getComponent<positionComponentType>();
 
+            // Hide next button first
+            SetButtonInteraction(false);
+
+            // Fade in default
+            tintEntity = entities[1];
+            colorComponentType colorClass = tintEntity.getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 1;
+            colorClass.color = color;
+
             cutscenePos = getComponent<positionComponentType>();
             currentPos = cutscenePos.pos;
+
+            //Play BGM
+            //audioType.playBGM("AirStageBGM"); // cutscene bgm?
+            //audioType.setBGMVol(0);
         }
 
         void onUpdate(double dt)
         {
-            vector2DType cutscenePosVector = cutscenePos.pos;
-            if (isNextCutscene && cutscenePosVector.x > targetX)
+            //Activate onEnter Transition
+            #region onEnter Transition
+            if (entering)
             {
-                cutscenePosVector.x -= slideSpeed * (float)dt;
-                cutscenePos.pos = cutscenePosVector;
+                // Fade in
+                FadeIn(dt);
+            }
+            #endregion
 
-                if (cutscenePosVector.x <= targetX)
-                {
-                    activeIndex++;
-                    cutscenePosVector.x = targetX;
-                    cutscenePos.pos = cutscenePosVector;
-                    isNextCutscene = false;
-
-                    if (activeIndex >= cutscenes)
-                    {
-                        Console.WriteLine("GOOO StageSelect");
-                    }
-                }
+            if (fading)
+            {
+                // Fade out
+                FadeOut(dt);
             }
 
+            // Handle button clicks
             internalCall.getSceneMousePosition(out vector2DType mousePos);
-            internalCall.getTextureSize(entityID, out vector2DType texSize);
+            internalCall.getTextureSize(nextBtn.entityID, out vector2DType texSize);
 
             if (nextBtnPos == null) return;
 
-            // Check if mouse on "next button"
-            if (Utility.isAonB(mousePos, nextBtnPos.pos, texSize.x, texSize.y))
+            // Check if mouse is on the "next button" and not anywhere else
+            if (isInteractable && isAonB(mousePos, nextBtnPos.pos, texSize.x, texSize.y))
             {
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     // Play SFX
+                    audioType.playSFX("UIHover");
                 }
 
-                if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT))
+                if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && !isNextCutscene)
                 {
-                    // next cutscene
                     Console.WriteLine("clicked");
-                    targetX = currentPos.x + xInterval;
-                    isNextCutscene = true;
+                    targetX = currentPos.x - xInterval;  // Set new target position
+                    Console.WriteLine(targetX);
+
+                    // Fade out
+                    fading = true;
+                    SetButtonInteraction(false);
                 }
             }
+        }
+
+        private void FadeIn(double dt)
+        {
+            colorComponentType colorClass = tintEntity.getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+
+            color.a -= (float)(dt / 0.5); // Fade in
+            if (color.a <= 0)
+            {
+                color.a = 0;
+                entering = false;
+
+                // Fade in finished, set button to be interactable
+                SetButtonInteraction(true);
+            }
+            colorClass.color = color;
+        }
+
+        private void FadeOut(double dt)
+        {
+            colorComponentType colorClass = tintEntity.getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+
+            if (activeIndex < cutscenes - 1)
+            {
+                color.a += (float)(dt / 0.5); // Fade out
+                if (color.a >= 1)
+                {
+                    color.a = 1;
+
+                    // Update to new cutscene
+                    vector2DType cutscenePosVector = cutscenePos.pos;
+                    cutscenePosVector.x = targetX;
+                    activeIndex++;
+                    currentPos = cutscenePosVector;
+                    cutscenePos.pos = currentPos;
+
+                    fading = false;
+
+                    // Re-enter with new cutscene
+                    entering = true;
+                }
+                colorClass.color = color;
+            }
+            else
+            {
+                color.a += (float)(dt / 2); // Fade out
+                if (color.a >= 1)
+                {
+                    color.a = 1;
+                    TransitionToStageSelect();
+                }
+                colorClass.color = color;
+            }
+        }
+
+        private void TransitionToStageSelect()
+        {
+            internalCall.loadScene("Stage_Select");
+        }
+
+        private void SetButtonInteraction(bool isInteractable)
+        {
+            colorComponentType btnColorClass = nextBtn.getComponent<colorComponentType>();
+            colorType nextBtnColor = btnColorClass.color;
+            nextBtnColor.a = isInteractable ? 1 : 0.5f;
+            this.isInteractable = isInteractable;
+            btnColorClass.color = nextBtnColor;
+        }
+
+        // Utility function to check if mouse is over button
+        private bool isAonB(vector2DType aPos, vector2DType bPos, float width, float height)
+        {
+            float halfWidth = width / 2;
+            float halfHeight = height / 2;
+            return (bPos.x > aPos.x - halfWidth &&
+                    bPos.x < aPos.x + halfWidth &&
+                    bPos.y > aPos.y - halfHeight &&
+                    bPos.y < aPos.y + halfHeight);
         }
     }
 }

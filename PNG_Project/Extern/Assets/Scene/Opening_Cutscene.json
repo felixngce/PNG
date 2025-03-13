@@ -39,7 +39,8 @@
             "Script Component": {
                 "Script Name": "png.CutsceneController",
                 "Referenced Entities": [
-                    1
+                    1,
+                    2
                 ]
             },
             "Name Component": {
@@ -84,6 +85,46 @@
             },
             "Name Component": {
                 "Entity Name": "Next_Button"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 0.7504172921180725,
+                "g": 0.7647058963775635,
+                "b": 0.3598615825176239,
+                "a": 0.6431372761726379
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 10
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 5.0,
+                    "y": 5.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Black_Texture"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 2505.0,
+                "Height": 1260.0
+            },
+            "Name Component": {
+                "Entity Name": "Black_Tint"
             }
         }
     ]
