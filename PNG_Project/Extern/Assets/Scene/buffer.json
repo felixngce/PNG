@@ -768,7 +768,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Level_Header_Gemini-11"
+                "texture Name": "Level_Header_Gemini-12"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -781,7 +781,7 @@
                 "Height": 244.8000030517578
             },
             "Script Component": {
-                "Script Name": "png.Gemini11",
+                "Script Name": "png.Gemini12",
                 "Referenced Entities": []
             },
             "Name Component": {
@@ -976,8 +976,8 @@
                 "a": 0.6431372761726379
             },
             "Position Component": {
-                "x": 190.0,
-                "y": -846.0000610351563,
+                "x": 0.0,
+                "y": 0.0,
                 "z": 10
             },
             "Transform Matrix": {
@@ -2436,8 +2436,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -346.0,
-                "y": 172.00001525878906,
+                "x": -348.0,
+                "y": -84.0,
                 "z": 4
             },
             "Transform Matrix": {

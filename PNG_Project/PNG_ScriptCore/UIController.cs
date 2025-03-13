@@ -155,6 +155,7 @@ namespace png
                 return "Stage_Select_Libra";
             }
             #endregion
+
             #region Libra Level Scene Loads
             else if (sceneType.getCurrentScene() == "Game_Tutorial-1")
             {
@@ -233,6 +234,10 @@ namespace png
                 return "Game_Gemini-11";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-11")
+            {
+                return "Game_Gemini-12";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-12")
             {
                 return "Stage_Select";
             }
