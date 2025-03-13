@@ -4,11 +4,13 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+//using static png.PauseMenuController;
 
 namespace png
 {
     internal class MainMenuController : entityType
     {
+        //public static MainMenuController instance;
         entityType[] refEntity = null;
 
         entityType[] transEntity = null;
@@ -16,20 +18,44 @@ namespace png
         bool onUICredits = false;
         bool onUIStart = false;
         bool onUIQuit = false;
+        bool onUIYes = false;
+        bool onUINo = false;
 
         private positionComponentType creditsBtn;
         private positionComponentType startBtn;
         private positionComponentType quitBtn;
+        private positionComponentType yesBtn;
+        private positionComponentType noBtn;
+        private positionComponentType bg;
+
+        private vector2DType yesTexSize;
+        private vector2DType noTexSize;
+        private vector2DType bgTexSize;
+
+        public enum mainMenuStateType
+        {
+            kMainMenu,
+            kQuit,
+        }
+        private mainMenuStateType mainMenuState = mainMenuStateType.kMainMenu;
 
         void onCreate()
         {
             exiting = false;
+            //instance = this;
 
             getReferencedEntities(ref refEntity);
 
             creditsBtn = refEntity[0].getComponent<positionComponentType>();
             startBtn = refEntity[1].getComponent<positionComponentType>();
             quitBtn = refEntity[2].getComponent<positionComponentType>();
+            yesBtn = refEntity[11].getComponent<positionComponentType>();
+            noBtn = refEntity[12].getComponent<positionComponentType>();
+            bg = refEntity[10].getComponent<positionComponentType>();
+
+            refEntity[11].getTextureSize(out yesTexSize);
+            refEntity[12].getTextureSize(out noTexSize);
+            refEntity[10].getTextureSize(out bgTexSize);
 
             Array.Resize(ref transEntity, refEntity.Count() - 3);
             transEntity[0] = refEntity[3];
@@ -41,83 +67,202 @@ namespace png
 
         void onUpdate(double dt)
         {
-            #region Start Game
-            if (exiting)
+            #region Start Game (MainMenu State)
+            if (mainMenuState == mainMenuStateType.kMainMenu)
             {
-                sceneType.endSceneTransition("Opening_Cutscene", transitionFunction, transEntity, dt, 2.5);
+                
+
+
+                if (exiting)
+                {
+                    sceneType.endSceneTransition("Opening_Cutscene", transitionFunction, transEntity, dt, 2.5);
+                }
+                #endregion
+
+                #region UI
+
+               
+
+                // unshow quit entity
+                for (int i = 10; i <= 12; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                //Show main Entity
+                for (int i = 0; i < 3; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
+                }
+
+                inputType.getCurMousePos(out vector2DType mousePos);
+                getTextureSize(out vector2DType textureSize);
+
+                if (exiting) return;
+
+                
+
+                if (Utility.isAonB(mousePos, creditsBtn.pos, textureSize.x, textureSize.y))
+                {
+                    //if (!onUICredits)
+                    //{
+                    //    audioType.playSFX("UIHover");
+                    //    onUICredits = true;
+                    //}
+                    //toggleHighlightCreditsButton(true);
+
+                    //if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    //{
+                    //    audioType.playSFX("UIHover");
+                    //    // Open credits
+                    //}
+                }
+                else
+                {
+                    //toggleHighlightCreditsButton(false);
+                    //onUICredits = false;
+                }
+
+                if (Utility.isAonB(mousePos, startBtn.pos, textureSize.x, textureSize.y))
+                {
+                    if (!onUIStart)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIStart = true;
+                    }
+                    toggleHighlightStartButton(true);
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        audioType.playSFX("StartGame");
+                        exiting = true;
+                    }
+                }
+                else
+                {
+                    toggleHighlightStartButton(false);
+                    onUIStart = false;
+                }
+
+                if (Utility.isAonB(mousePos, quitBtn.pos, textureSize.x, textureSize.y))
+                {
+                    if (!onUIQuit)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIQuit = true;
+                        Console.WriteLine("mouse on quit");
+                    }
+                    toggleHighlightQuitButton(true);
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        audioType.playSFX("QuitGame");
+                        mainMenuState = mainMenuStateType.kQuit;
+                        //internalCall.quitGame();
+                        // Exit Game
+                        Console.WriteLine("quit is pressed");
+                    }
+                }
+                else
+                {
+                    toggleHighlightQuitButton(false);
+                    onUIQuit = false;
+                }
             }
+
             #endregion
 
-            #region UI
-            inputType.getCurMousePos(out vector2DType mousePos);
-            getTextureSize(out vector2DType textureSize);
-
-            if (exiting) return;
-            if (Utility.isAonB(mousePos, creditsBtn.pos, textureSize.x, textureSize.y))
+            #region quit state
+            else if (mainMenuState == mainMenuStateType.kQuit)
             {
-                //if (!onUICredits)
-                //{
-                //    audioType.playSFX("UIHover");
-                //    onUICredits = true;
-                //}
-                //toggleHighlightCreditsButton(true);
-
-                //if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                //{
-                //    audioType.playSFX("UIHover");
-                //    // Open credits
-                //}
-            }
-            else
-            {
-                //toggleHighlightCreditsButton(false);
-                //onUICredits = false;
-            }
-
-            if (Utility.isAonB(mousePos, startBtn.pos, textureSize.x, textureSize.y))
-            {
-                if (!onUIStart)
+                
+                //Show quit Entity
+                for (int i = 10; i <= 12; i++)
                 {
-                    audioType.playSFX("UIHover");
-                    onUIStart = true;
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
                 }
-                toggleHighlightStartButton(true);
-
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                
+                //unshow the main menu Entity
+                for (int i = 0; i < 3; i++)
                 {
-                    audioType.playSFX("StartGame");
-                    exiting = true;
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
                 }
-            }
-            else
-            {
-                toggleHighlightStartButton(false);
-                onUIStart = false;
-            }
+                
 
-            if (Utility.isAonB(mousePos, quitBtn.pos, textureSize.x, textureSize.y))
-            {
-                if (!onUIQuit)
-                {
-                    audioType.playSFX("UIHover");
-                    onUIQuit = true;
-                }
-                toggleHighlightQuitButton(true);
+                // mouse UI
+                inputType.getCurMousePos(out vector2DType mousePos);
+                getTextureSize(out vector2DType textureSize);
+               
 
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                // on yes
+                if (Utility.isAonB(mousePos, yesBtn.pos, yesTexSize.x, yesTexSize.y))
                 {
-                    audioType.playSFX("QuitGame");
-                    internalCall.quitGame();
-                    // Exit Game
+                    if (!onUIYes)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIYes = true;
+                    }
+                    toggleHighlightYesButton(true);
+                    
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        internalCall.quitGame();
+                    }
                 }
-            }
-            else
-            {
-                toggleHighlightQuitButton(false);
-                onUIQuit = false;
+                else
+                {
+                    toggleHighlightYesButton(false);
+                    onUIYes = false;
+                }
+                
+
+                // on no
+                if (Utility.isAonB(mousePos, noBtn.pos, noTexSize.x, noTexSize.y))
+                {
+                    if (!onUINo)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUINo = true;
+                    }
+                    toggleHighlightNoButton(true);
+
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        // go back main menu
+                        mainMenuState = mainMenuStateType.kMainMenu;
+                    }
+                }
+                else
+                {
+                    toggleHighlightNoButton(false);
+                    onUINo = false;
+                }
+               
+
             }
             #endregion
-        }
+        } // end update
+
+      /*  public mainMenuStateType getMainMenuState()
+        {
+            Console.WriteLine("do we come to 4?");
+            return mainMenuState;
+        }*/
+        
 
         void toggleHighlightCreditsButton(bool isHighlight)
         {
@@ -144,6 +289,25 @@ namespace png
             newTex.textureName = isHighlight ? "Quit_New_Glow" : "Quit_New";
             tileTex.texture = newTex;
         }
+
+        void toggleHighlightYesButton(bool isHighlight)
+        {
+            textureComponentType tileTex = yesBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "yesHover" : "YesDefault";
+            tileTex.texture = newTex;
+
+        }
+
+        void toggleHighlightNoButton(bool isHighlight)
+        {
+            textureComponentType tileTex = noBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "noHover" : "NoDefault";
+            tileTex.texture = newTex;
+
+        }
+
 
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
