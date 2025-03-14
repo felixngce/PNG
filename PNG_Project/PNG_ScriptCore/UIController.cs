@@ -253,7 +253,7 @@ namespace png
                 StageSelectGemini.camTransit = false;
                 return "Stage_Select";
             };
-            }
+            
             // else if (sceneType.getCurrentScene() == "Game_Gemini-12")
             // {
             //     StageSelectGemini.camTransit = false;
