@@ -262,7 +262,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Aquarius"
+                "texture Name": "Stage_Button_Aquarius_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -302,7 +302,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Scorpio"
+                "texture Name": "Stage_Button_Scorpio_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -342,7 +342,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Cancer"
+                "texture Name": "Stage_Button_Cancer_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -382,7 +382,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Pisces"
+                "texture Name": "Stage_Button_Pisces_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -422,7 +422,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Taurus"
+                "texture Name": "Stage_Button_Taurus_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -462,7 +462,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Virgo"
+                "texture Name": "Stage_Button_Virgo_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -502,7 +502,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Capricorn"
+                "texture Name": "Stage_Button_Capricorn_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -542,7 +542,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Aries"
+                "texture Name": "Stage_Button_Aries_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -582,7 +582,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Leo"
+                "texture Name": "Stage_Button_Leo_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -622,7 +622,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Sagittarius"
+                "texture Name": "Stage_Button_Sagittarius_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -1776,6 +1776,46 @@
             },
             "Name Component": {
                 "Entity Name": "Level_Lock_PopUp"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 44
+            },
+            "Color Component": {
+                "r": 0.48728272318840027,
+                "g": 0.6305698752403259,
+                "b": 0.6310688853263855,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 2.25,
+                "y": -6.559999942779541,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Level_Select_Centre Piece"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 440.0,
+                "Height": 445.0
+            },
+            "Name Component": {
+                "Entity Name": ""
             }
         }
     ]
