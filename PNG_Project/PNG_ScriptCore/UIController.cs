@@ -20,27 +20,25 @@ namespace png
         private bool initTransition = false;
 
         entityType[] transEntity = null;
-        public bool restarting = false; // to change
         private bool entering = true;
-
-        public static UIController Instance;
 
         void onCreate()
         {
-            Instance = this; // To remove
-
             //Get the transition entity (black texture)
             getReferencedEntities(ref transEntity);
             colorComponentType colorClass = transEntity[0].getComponent<colorComponentType>();
 
             colorType color = colorClass.color;
 
+            gameController.Instance.resetIsWin();
+            gameController.Instance.setLevelRestarting(false);
+
             color.a = 1;
             colorClass.color = color;
 
             //Play BGM
             audioType.playBGM("AirStageBGM");
-            audioType.setBGMVol(1);          
+            audioType.setBGMVol(audioType.getBGMVol());          
         }
 
         void onUpdate(double dt)
@@ -57,13 +55,13 @@ namespace png
 
             //Activate transition if restarting
             #region restart Transition
-            if (restarting)
+            if (gameController.Instance.isLevelRestarting())
             {
                 sceneType.endSceneTransition(sceneType.getCurrentScene(), endTransitionFunction, transEntity, dt, 1.0);
             }
             #endregion
 
-            if (restarting) return;
+            if (gameController.Instance.isLevelRestarting()) return;
 
             //Activate onEnter Transition
             #region onEnter Transition
@@ -86,7 +84,7 @@ namespace png
 
         public void Restart()
         {
-            restarting = true;
+            //restarting = true;
         }
 
         void endTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
@@ -104,7 +102,7 @@ namespace png
                 audioType.stopBGM();
                 accumulatedTime = transitionTime - 0.5;
             }
-            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
+            audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
             #endregion
         }
 
@@ -128,11 +126,11 @@ namespace png
             #region Audio Transition
             if (accumulatedTime > 0.3)
             {
-                audioType.setBGMVol(accumulatedTime / transitionTime);
+                audioType.setBGMVolAtTransition(audioType.getBGMVol() * (accumulatedTime / transitionTime));
             }
             else
             {
-                audioType.setBGMVol(0);
+                audioType.setBGMVolAtTransition(0);
             }
 
             #endregion
@@ -155,6 +153,7 @@ namespace png
                 return "Stage_Select_Libra";
             }
             #endregion
+
             #region Libra Level Scene Loads
             else if (sceneType.getCurrentScene() == "Game_Libra-1")
             {
@@ -244,8 +243,21 @@ namespace png
                 StageSelectGemini.camTransit = false;
                 return "Stage_Select_Gemini";
             }
-
-
+            else if (sceneType.getCurrentScene() == "Game_Gemini-10")
+            {
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-11")
+            {
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-12")
+            {
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
+            }
 
 
             //else if (sceneType.getCurrentScene() == "Game_Gemini-8")

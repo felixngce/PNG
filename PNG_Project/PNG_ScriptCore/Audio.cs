@@ -55,6 +55,19 @@ namespace png
         public static void setBGMVol(double volume)
         {
             internalCall.setBGMVol(currentBGM, volume);
+            bgmVol = volume;
+        }
+        /*
+		\brief
+			set the BGM volume during transition. The volume variable wont be updated during transition
+		\param audioName
+			std::string, BGM name (without extension)
+		\param volume
+			double, volume (range from 0 smallest to 1 largest)
+		*/
+        public static void setBGMVolAtTransition(double volume)
+        {
+            internalCall.setBGMVol(currentBGM, volume);
         }
         /*
 		\brief
@@ -64,7 +77,8 @@ namespace png
 		*/
         public static double getBGMVol()
         {
-            return internalCall.getBGMVol();
+            //return internalCall.getBGMVol();
+            return bgmVol;
         }
         /*
 		\brief
@@ -75,6 +89,7 @@ namespace png
         public static void setSFXVol(double volume)
         {
             internalCall.setSFXVol(volume);
+            sfxVol = volume;
         }
         /*
 		\brief
@@ -84,7 +99,8 @@ namespace png
 		*/
         public static double getSFXVol()
         {
-            return internalCall.getSFXVol();
+            //return internalCall.getSFXVol();
+            return sfxVol;
         }
         /*
 		\brief
@@ -95,6 +111,7 @@ namespace png
         public static void setMasterVol(double volume)
         {
             internalCall.setMasterVol(volume);
+            masterVol = volume;
         }
         /*
 		\brief
@@ -104,9 +121,15 @@ namespace png
 		*/
         public static double getMasterVol()
         {
-            return internalCall.getMasterVol();
+            //return internalCall.getMasterVol();
+            return masterVol;
         }
 
         private static string currentBGM;
+
+        private static double masterVol = 1;
+        private static double sfxVol = 1;
+        private static double bgmVol = 1;
+
     }
 }

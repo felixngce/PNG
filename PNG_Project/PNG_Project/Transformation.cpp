@@ -49,7 +49,9 @@ namespace png {
 		
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
-
+			if (i == maxEntity - 1) {
+				std::cout << "Check" << std::endl;
+			}
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				if (i == 7) {
 					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);
@@ -92,11 +94,11 @@ namespace png {
 					for (char c : textStr) {
 						FT_Vector kerning = { 0, 0 };
 						if (characters.find(c) != characters.end()) {
-							if (prevChar != ' ' && (FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
-								FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0],prevChar);
-								FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
-								FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
-							}
+							//if (prevChar != ' ' && (FontRenderer::faceList[0]->face_flags & FT_FACE_FLAG_KERNING)) {
+							//	FT_UInt prevGlyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0],prevChar);
+							//	FT_UInt glyphIndex = FT_Get_Char_Index(FontRenderer::faceList[0], c);
+							//	FT_Get_Kerning(FontRenderer::faceList[0], prevGlyphIndex, glyphIndex, FT_KERNING_DEFAULT, &kerning);
+							//}
 							float kerningOffset = static_cast<float>(kerning.x >> 6);
 							const Character& ch = characters.at(c);
 

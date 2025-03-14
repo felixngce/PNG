@@ -178,6 +178,14 @@ namespace png {
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RED, atlasWidth, atlasHeight, 0, GL_RED, GL_UNSIGNED_BYTE, atlasData.data());
 
         CharMapList.push_back(characters);
+        if (!CharMapList.empty()) {
+            for (auto& pair : CharMapList[0]) {
+                pair.second.TextureID = textureAtlas;
+                
+            }
+            std::cout << "THIS IS CHAR MAP LIST: " << CharMapList[0][0].TextureID << std::endl;
+            //std::cout << "Assigned Texture ID: " << textureAtlas << " to all characters in CharMapList[0]" << std::endl;
+        }
         glBindTextureUnit(texture_slot, textureAtlas);
         // Clean up
         //FT_Done_Face(face);

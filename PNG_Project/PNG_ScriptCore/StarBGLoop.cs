@@ -11,6 +11,7 @@ namespace png
         protected positionComponentType bgPos;
         protected vector2DType startPos;
 
+        //private float startX = 1390f;
         private float endX = -2330f;
         private float slideSpeed = 120f; // Speed of sliding to the left
 

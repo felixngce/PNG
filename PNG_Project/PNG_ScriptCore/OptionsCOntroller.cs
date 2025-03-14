@@ -7,10 +7,10 @@ using static png.PauseMenuController;
 
 namespace png
 {
-    internal class OptionsCOntroller : entityType
+    internal class OptionsController : entityType
     {
-        public static OptionsCOntroller instance;
-        public static bool backPressed = false;
+        public static OptionsController instance;
+        //public static bool backPressed = false;
 
         public enum optionsStateType
         {
@@ -99,13 +99,12 @@ namespace png
                     colorClass.color = color;
                 }
 
-                // if optionsPressed during the pausemenu state
-                if (PauseMenuController.optionsPressed)
+                //If esc pressed during playing state
+                if (inputType.isKeyClicked(keycodeType.kESCAPE))
                 {
                     optionsState = optionsStateType.kOptions;
-                    Console.WriteLine("Change to options State");
-                }
-                PauseMenuController.optionsPressed = false;
+                    Console.WriteLine("Change to pause State");
+                }              
             }
 
             else if (optionsState == optionsStateType.kOptions)
@@ -119,6 +118,21 @@ namespace png
                     color.a = 1;
                     colorClass.color = color;
                 }
+
+                if (inputType.isKeyClicked(keycodeType.kESCAPE))
+                {
+                    // Switch back to pause menu instead of returning to game
+                    optionsState = optionsStateType.kPause;
+
+                    // Disable options UI and reset state
+
+
+                    // Reset backPressed flag
+                    //backPressed = true;
+
+                    Console.WriteLine("Back to Pause Menu");
+                }
+
                 // mouse UI
                 inputType.getCurMousePos(out vector2DType mousePos);
                 getTextureSize(out vector2DType textureSize);
@@ -138,7 +152,7 @@ namespace png
                     {
                         optionsState = optionsStateType.kPause;
                         Console.WriteLine("back Pressed");
-                        backPressed = true;
+                        //backPressed = true;
 
                     }
                 }
@@ -148,14 +162,12 @@ namespace png
                     onUIBack = false;
                 }
 
-                if (PauseMenuController.optionsPressed)
-                {
-                    optionsState = optionsStateType.kOptions;
-                    //backPressed = false;
-                    PauseMenuController.optionsPressed = false;
-                }
+               
 
-                // music stuff
+                
+
+
+                /*// music stuff
                 // current music vol
                 double currentVolume = audioType.getBGMVol();
                 Console.WriteLine($"Current BGM Volume: {currentVolume}");
@@ -266,9 +278,10 @@ namespace png
                 {
                     toggleHighlightMinusButton(false);
                     sfxOnUIMinus = false;
-                }
+                }*/
 
             }
+            
 
         } // end update
 

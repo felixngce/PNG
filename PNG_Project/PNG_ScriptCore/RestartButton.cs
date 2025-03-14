@@ -13,16 +13,12 @@ namespace png
         private positionComponentType restartBtnPos;
 
         private bool onUI = false;
-        private bool glow = false;
         private bool increasing = true; // Track direction of fade
         private double glowTimer = 0f; // Time tracker
         private double glowDuration = 0.5; // How fast the glow flickers between states
 
-        public static RestartButton Instance;
-
         void onCreate()
         {
-            Instance = this;
             getReferencedEntities(ref glowEntity);
             restartBtnPos = getComponent<positionComponentType>();
 
@@ -36,12 +32,12 @@ namespace png
         void onUpdate(double dt)
         {
             //At pause state, cant press restart
-            //if (PauseMenuController.instance.getPauseMenuState() != PauseMenuController.pauseMenuStateType.kPlaying) return;
+            if (gameController.Instance.getPauseMenuState() != gameController.pauseMenuStateType.kPlaying) return;
 
             // at option, cant press restart
             //if (OptionsCOntroller.instance.getOptionsState() != OptionsCOntroller.optionsStateType.kPause) return;
 
-            if (glow)
+            if (gameController.Instance.getRestartBtnGlow())
             {
                 colorComponentType colorClass = glowEntity[0].getComponent<colorComponentType>();
                 colorType color = colorClass.color;
@@ -86,7 +82,7 @@ namespace png
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("Restart");
-                    UIController.Instance.Restart();
+                    gameController.Instance.setLevelRestarting(true);
                 }
             }
             else
@@ -98,7 +94,7 @@ namespace png
 
         public void GlowAlert()
         {
-            glow = true;
+            gameController.Instance.setRestartBtnGlow(true);
         }
 
         public void ToggleRestartHighlight(bool isHighlight)

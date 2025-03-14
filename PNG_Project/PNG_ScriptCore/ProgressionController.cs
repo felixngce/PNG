@@ -95,6 +95,7 @@ namespace png
 
         private ProgressionController()
         {
+            addNewStage("Tutorial", 1);
             addNewStage("Libra", 8);
             addNewStage("Gemini", 9);
             Console.WriteLine("Contructed");
