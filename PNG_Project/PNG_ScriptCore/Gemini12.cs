@@ -1,4 +1,24 @@
-﻿using System;
+﻿/* Start Header
+*****************************************************************/
+/*!
+\file   Gemini12.cs
+\author Gan Kah Loke, g.kahloke, 2303193
+        Harriman Yuen, harriman.yuen, 2301447
+
+\par	g.kahloke@digipen.edu
+        harriman.yuen@digipen.edu
+
+\date   Mar 10, 2025
+\brief  this is cs for gemini level 12
+
+Copyright (C) 2025 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;

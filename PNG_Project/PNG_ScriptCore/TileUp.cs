@@ -1,4 +1,22 @@
-﻿using System;
+﻿/* Start Header
+*****************************************************************/
+/*!
+\file   TileUp.cs
+\author Gan Kah Loke, g.kahloke, 2303193
+
+\par	g.kahloke@digipen.edu
+
+\date   Mar 10, 2025
+\brief  this is cs for the tiles
+
+Copyright (C) 2025 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;

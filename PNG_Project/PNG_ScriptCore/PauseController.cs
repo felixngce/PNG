@@ -1,4 +1,22 @@
-﻿using System;
+﻿/* Start Header
+*****************************************************************/
+/*!
+\file   PauseController.cs
+\author Yu XiaoTing, xiaoting.yu, 2301512
+\par	xiaoting.yu@digipen.edu
+
+\date   Mar 10, 2025
+\brief  this is cs for the pause controller and 
+        option and music and sfx control
+
+Copyright (C) 2025 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;

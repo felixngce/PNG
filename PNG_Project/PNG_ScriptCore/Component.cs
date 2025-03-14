@@ -1,11 +1,11 @@
 ﻿/* Start Header
 *****************************************************************/
 /*!
-\file Component.cs
+\file   Component.cs
 \author Harriman Yuen, harriman.yuen, 2301447 (100%)
-\par harriman.yuen@digipen.edu
-\date Nov 29, 2024
-\brief This contains definition of the component Type 
+\par    harriman.yuen@digipen.edu
+\date   Nov 29, 2024
+\brief  This contains definition of the component Type 
 
 Copyright (C) 2024 DigiPen Institute of Technology.
 Reproduction or disclosure of this file or its contents without the

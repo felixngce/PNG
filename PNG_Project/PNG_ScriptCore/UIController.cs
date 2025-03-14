@@ -1,4 +1,28 @@
-﻿using System;
+﻿/* Start Header
+*****************************************************************/
+/*!
+\file   UIController.cs
+\author Harriman Yuen, harriman.yuen, 2301447
+        Yu XiaoTing, xiaoting.yu, 2301512
+        Sherrayne Chloe Tay, tay.h, 2301525
+        Gan Kah Loke, g.kahloke, 2303193
+
+\par	harriman.yuen@digipen.edu
+        xiaoting.yu@digipen.edu
+        tay.h@digipen.edu
+        g.kahloke@digipen.edu
+
+\date Mar 10, 2025
+\brief this is cs for the controllers
+
+Copyright (C) 2025 DigiPen Institute of Technology.
+Reproduction or disclosure of this file or its contents without the
+prior written consent of DigiPen Institute of Technology is prohibited
+*/
+/*End Header
+*****************************************************************/
+
+using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Diagnostics;
