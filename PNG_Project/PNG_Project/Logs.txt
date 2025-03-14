@@ -447,3 +447,5 @@ Wed Mar 12 22:31:03 2025
 accessing invalid component
 Wed Mar 12 22:31:37 2025
 accessing invalid component
+Fri Mar 14 07:59:08 2025
+Attempt to getData to asset
