@@ -20,6 +20,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 
 #include <vector>
 #include <bitset>
+#include <unordered_map>
 
 #include "Serialization.h"
 
@@ -147,6 +148,8 @@ namespace png {
 		*/
 		entityType deserializeEntityData(rapidjson::Value&);
 
+		std::unordered_map<entityType, entityType>& getIdMap() { return localToNewIdMap; }
+
 	private:
 		static const std::size_t maxEntityNumber = 5000;
 		
@@ -155,6 +158,8 @@ namespace png {
 		std::vector<prefabInfoType> prefabArray;
 		std::size_t entityCount;
 		//std::size_t prefabCount;
+
+		std::unordered_map<entityType, entityType> localToNewIdMap;
 	};
 }
 

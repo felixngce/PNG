@@ -218,6 +218,10 @@ namespace png {
 		else return SIZE_MAX;
 	}
 
+	void factoryType::loadPrefabGroup(std::string prefabName){
+
+	}
+
 	void factoryType::savePrefab(entityType entityID, std::string prefabName) {
 		/*const std::vector<prefabInfoType>& prefabArrayRf = entityManager.getPrefabArray();
 		for (std::size_t i{}; i < getPrefabCount(); ++i) {

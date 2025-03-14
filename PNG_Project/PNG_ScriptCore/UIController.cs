@@ -32,6 +32,8 @@ namespace png
 
             gameController.Instance.resetIsWin();
             gameController.Instance.setLevelRestarting(false);
+            gameController.Instance.setRestartBtnGlow(false);
+            gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPlaying);
 
             color.a = 1;
             colorClass.color = color;

@@ -238,6 +238,8 @@ namespace png {
 			entity ID of the entity created from the prefab
 		*/
 		entityType loadPrefab(std::string prefabName);
+
+		void loadPrefabGroup(std::string prefabName);
 		/*
 		\brief
 			Save the prefab into json file

@@ -216,6 +216,8 @@ namespace png {
 	}
 
 	entityType entityManagerType::deserializeEntityData(rapidjson::Value& entityObject) {
+		localToNewIdMap.clear();
+		
 		rapidjson::Value item{};
 		entityType entityID(createEntity());
 		if (entityObject.HasMember("entity") && entityObject["entity"].IsObject()) {
@@ -223,6 +225,7 @@ namespace png {
 			if (!item.HasMember("id") || !item["id"].IsUint64()) {
 				throw("dersilize entity id error");
 			}
+			localToNewIdMap[item["id"].GetUint64()] = entityID;
 		}
 		else if (entityObject.HasMember("prefab") && entityObject["prefab"].IsObject()) {
 			item = entityObject["prefab"];
