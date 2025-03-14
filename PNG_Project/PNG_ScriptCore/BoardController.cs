@@ -339,7 +339,7 @@ namespace png
         public void checkBoardSymmetry()
         {
             // Every time a tile is used, it checks
-            Inventory.Instance.TileUsed();
+            gameController.Instance.tileUsed();
 
             // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
             for (int i = 0; i < leftGrids.Count(); i++)
@@ -364,9 +364,9 @@ namespace png
                     }
 
                     // Blink reset button if unsolved with empty inventory slot
-                    if (Inventory.Instance.IsInventoryEmpty())
+                    if (gameController.Instance.IsInventoryEmpty())
                     {
-                        RestartButton.Instance.GlowAlert();
+                        gameController.Instance.setRestartBtnGlow(true);
                     }
 
                     // No win

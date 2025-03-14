@@ -59,6 +59,18 @@ namespace png
         }
         /*
 		\brief
+			set the BGM volume during transition. The volume variable wont be updated during transition
+		\param audioName
+			std::string, BGM name (without extension)
+		\param volume
+			double, volume (range from 0 smallest to 1 largest)
+		*/
+        public static void setBGMVolAtTransition(double volume)
+        {
+            internalCall.setBGMVol(currentBGM, volume);
+        }
+        /*
+		\brief
 			get the BGM volume
 		\return 
 			double, volume (range from 0 smallest to 1 largest)

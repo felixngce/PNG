@@ -57,7 +57,7 @@ namespace png
 
             //Play BGM
             audioType.playBGM("MainBGM");
-            audioType.setBGMVol(1.0);
+            audioType.setBGMVol(audioType.getBGMVol());
         }
 
         void onUpdate(double dt)
@@ -225,7 +225,7 @@ namespace png
                 audioType.stopBGM();
                 accumulatedTime = transitionTime - 0.5;
             }
-            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
+            audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
             #endregion
         }
     }

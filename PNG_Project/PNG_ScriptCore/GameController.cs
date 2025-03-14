@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace png
 {
-    public class gameController : entityType
+    public class gameController
     {
         public bool textAppear = true;
         public bool textDisappear = false;
@@ -17,57 +17,72 @@ namespace png
         private ulong tileDragID = 0;
         private bool isChecking, isWin, isSliding = false; // isChecking disables the restart button if true
 
-        public static gameController Instance;
+        private int tileCount;
 
-        private float centerX = 0f;
-        private float slideSpeed = 4000f; // Speed of sliding to the right
-        private float stopThreshold = 1f; // Threshold to stop near the center
-
-        void onCreate()
+        public enum pauseMenuStateType
         {
-            Instance = this;
+            kPlaying,
+            kPaused,
+            kOption,
+        }
+        private pauseMenuStateType pauseMenuState = pauseMenuStateType.kPlaying;
 
-            //winOverlayPos = getComponent<positionComponentType>();
-            //if (winOverlayPos == null)
-            //{
-            //    Console.WriteLine("Position component is missing!");
-            //    return;
-            //}
+        private bool restartBtnGlow = false;
+
+        private bool LevelRestarting = false;
+
+        private static gameController instance;
+
+        public static gameController Instance
+        {
+            get
+            {
+                if (instance == null)
+                {
+                    instance = new gameController();
+                }
+                return instance;
+            }
         }
 
-        void onUpdate(double dt)
+        public void setTileCount(int count)
         {
-            //// Cheat code to instantly trigger win overlay
-            ////if (!isSliding && inputType.isKeyPressed(keycodeType.kW))
-            ////{
-            ////    handleWin();
-            ////}
+            this.tileCount = count;
+        }
+        public void tileUsed()
+        {
+            tileCount--;
+        }
+        public bool IsInventoryEmpty()
+        {
+            return tileCount == 0;
+        }
 
-            //if (isSliding)
-            //{
-            //    vector2DType winOverlayVector = winOverlayPos.pos;
+        public void setPauseMenuState(pauseMenuStateType state)
+        {
+            pauseMenuState = state;
+        }
+        public pauseMenuStateType getPauseMenuState()
+        {
+            return pauseMenuState;
+        }
 
-            //    // Slide rapidly to the right
-            //    if (Math.Abs(winOverlayVector.x - centerX) > stopThreshold)
-            //    {
-            //        float direction = Math.Sign(centerX - winOverlayVector.x); // +1 if moving right
-            //        winOverlayVector.x += direction * slideSpeed * (float)dt;
+        public void setRestartBtnGlow(bool glow)
+        {
+            restartBtnGlow = glow;
+        }
+        public bool getRestartBtnGlow()
+        {
+            return restartBtnGlow;
+        }
 
-            //        // Clamp to ensure it doesn't overshoot the center
-            //        if (direction > 0 && winOverlayVector.x > centerX)
-            //            winOverlayVector.x = centerX;
-            //    }
-            //    else
-            //    {
-            //        // Stop sliding
-            //        winOverlayVector.x = centerX;
-            //        isSliding = false; // Stop further updates
-                    
-            //    }
-
-            //    winOverlayPos.pos = winOverlayVector;
-            //}
-           
+        public bool isLevelRestarting()
+        {
+            return LevelRestarting;
+        }
+        public void setLevelRestarting(bool restarting)
+        {
+            LevelRestarting = restarting;
         }
 
         public async void handleWin()
@@ -93,6 +108,11 @@ namespace png
         public bool getIsWin()
         {
             return isWin;
+        }
+
+        public void resetIsWin()
+        {
+            isWin = false;
         }
 
         public bool endAnimation()

@@ -28,7 +28,7 @@ namespace png
         void onUpdate(double dt)
         {
             //win liao
-            if (Inventory.Instance.IsInventoryEmpty())
+            if (gameController.Instance.IsInventoryEmpty())
             {
                 //Show the second text only but unshow the rest
                 colorType color;

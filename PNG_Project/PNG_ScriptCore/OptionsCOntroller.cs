@@ -7,9 +7,9 @@ using static png.PauseMenuController;
 
 namespace png
 {
-    internal class OptionsCOntroller : entityType
+    internal class OptionsController : entityType
     {
-        public static OptionsCOntroller instance;
+        public static OptionsController instance;
         //public static bool backPressed = false;
 
         public enum optionsStateType
@@ -104,9 +104,7 @@ namespace png
                 {
                     optionsState = optionsStateType.kOptions;
                     Console.WriteLine("Change to pause State");
-                }
-
-                
+                }              
             }
 
             else if (optionsState == optionsStateType.kOptions)
