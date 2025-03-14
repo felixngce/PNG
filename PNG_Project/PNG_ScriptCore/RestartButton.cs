@@ -34,6 +34,9 @@ namespace png
             //At pause state, cant press restart
             if (gameController.Instance.getPauseMenuState() != gameController.pauseMenuStateType.kPlaying) return;
 
+            //At tutorial, no restart
+            if (sceneType.getCurrentScene() == "Game_Tutorial-1") return ;
+
             // at option, cant press restart
             //if (OptionsCOntroller.instance.getOptionsState() != OptionsCOntroller.optionsStateType.kPause) return;
 
