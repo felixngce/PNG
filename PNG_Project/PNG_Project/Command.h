@@ -75,7 +75,7 @@ namespace png {
 				return false;
 			}
 			//Dont want to merge script component cmd and sprite sheet component
-			else if (std::is_same<T, scriptComponentType>::value || std::is_same<T, spriteSheetComponentType>::value) {
+			else if constexpr(std::is_same<T, scriptComponentType>::value || std::is_same<T, spriteSheetComponentType>::value) {
 				return false;
 			}
 			else {

@@ -13,7 +13,7 @@ namespace png
         public bool textDisappear = false;
         public bool textDisappearUp = false;
 
-        private positionComponentType winOverlayPos;
+        //private positionComponentType winOverlayPos;
         private ulong tileDragID = 0;
         private bool isChecking, isWin, isSliding = false; // isChecking disables the restart button if true
 

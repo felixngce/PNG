@@ -442,6 +442,7 @@ namespace png
 		return fileCount;
 	}
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
+		(void)camera;
 		////Update the entitiesArr every loop here
 		entitiesArr.clear();
 		for (entityType i{}; i < componentFactory.getMaxEntity(); ++i) {
@@ -633,7 +634,7 @@ namespace png
 #else
 		InputHandler::isMouseInScreen(window); // Update scene mouse position
 #endif
-		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
+		//ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 #ifdef ENABLE_EDITOR
 
 		// Render the texture at the framebuffer's size

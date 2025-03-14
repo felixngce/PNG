@@ -70,17 +70,6 @@ namespace png {
 			checkOpenGLError(#stmt, __FILE__, __LINE__); \
 	} while (0)
 
-	void printMatrix(const glm::mat4& matrix) {
-		int rows = matrix.length();       // Number of columns (mat3: 3, mat4: 4)
-		int cols = matrix[0].length();    // Number of rows (mat3: 3, mat4: 4)
-
-		for (int row = 0; row < cols; ++row) {
-			for (int col = 0; col < rows; ++col) {
-				std::cout << matrix[col][row] << " ";
-			}
-			std::cout << std::endl;
-		}
-	}
 
 	void printGLMMatrix(const glm::mat4& matrix) {
 		std::cout << std::fixed << std::setprecision(4);  // Set precision for floating point
@@ -475,14 +464,14 @@ namespace png {
 						glm::vec2 glmScale = { scale.scale.x, scale.scale.y };
 						glm::vec4 glmColor = { color.r, color.g, color.b, color.a };
 
-						glm::mat4 vp = engineType::projectionMatrix() * engineType::viewMatrix();
+						glm::mat4 vpp = engineType::projectionMatrix() * engineType::viewMatrix();
 						glm::mat4 glmXformData{};
 						Matrix4x4::convertToGLM(xformMatrixData.xformMatrix, glmXformData);
 						glmXformData = glm::transpose(glmXformData);
 
 						RenderBatch::DrawString(text.text, glm::vec2(0, 0),
 							glm::vec2(glmScale.x, glmScale.y),
-							glm::vec4(color.r, color.g, color.b, color.a), 27, vp, glmXformData);
+							glm::vec4(color.r, color.g, color.b, color.a), 27, vpp, glmXformData);
 						RenderBatch::EndBatch();
 						RenderBatch::Flush();
 						continue;
@@ -519,7 +508,7 @@ namespace png {
 					// Example: assume spriteSheetData contains the portion of the texture to use
 					texCoords = glm::vec4(0.0f, 0.0f, 0.5f, 0.5f);; // Example texCoords coming from spriteSheetComponentType
 					
-					texCoords = getSpriteSheetCoords(spriteSheetData.columns, spriteSheetData.rows, spriteSheetData.animationSpeed);
+					texCoords = getSpriteSheetCoords(static_cast<int>(spriteSheetData.columns), static_cast<int>(spriteSheetData.rows), spriteSheetData.animationSpeed);
 				}
 				//Add alpha to tex
 				glUniform1f(alphaLocation, colorData.a);
@@ -1060,6 +1049,7 @@ namespace png {
 		glBindFramebuffer(GL_FRAMEBUFFER, 0); // Unbind
 	}
 	void renderingSystemType::rescaleFrameBuffer(GLuint h) {
+		(void)h;
 		// Bind the framebuffer
 		//glViewport(0, 0, GLHelper::width, GLHelper::height);
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);

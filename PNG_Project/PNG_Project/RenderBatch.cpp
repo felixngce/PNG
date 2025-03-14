@@ -339,7 +339,7 @@ namespace png {
 	void RenderBatch::DrawString(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index, const glm::mat4& vp, const glm::mat4 model) {
 
 
-
+		(void)size;
 
 		float textLength{};
 		char prevChar = ' ';
@@ -366,7 +366,6 @@ namespace png {
 
 		prevChar = ' ';
 		float startX = position.x;
-		float startY = position.y;
 		
 		glm::vec2 objSize{};
 
@@ -418,7 +417,7 @@ namespace png {
 				}
 			}
 			if (c == 'r') {
-				xpos -= 0.008; // hard fix 'r' spacing kerneling
+				xpos -= 0.008f; // hard fix 'r' spacing kerneling
 			}
 			if (prevChar == 'r') {
 				if (c == 'i') {
@@ -447,14 +446,13 @@ namespace png {
 			}
 			if (prevChar == 't') {
 				if (c == 'i') {
-					xpos -= 0.005;
+					xpos -= 0.005f;
 				}
 			}
 			//if (c == 'l') {
 			//	xpos -= 0.005f; // hard fix 'l' spacing kerneling
 			//}
-			float ypos = startY;
-			float baselineOffset = (ch.Size.y / 2);
+			float baselineOffset = static_cast<float>(ch.Size.y / 2);
 			float advanceInPixels{};
 
 			//if (prevChar != ' '){

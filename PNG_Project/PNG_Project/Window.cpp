@@ -52,22 +52,23 @@ namespace png {
 	bool GLHelper::isFullScreen = true;
 	 GLFWwindow* GLHelper::windowStatus = nullptr;
 	 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
+		 (void)window;
 		 float w = (float)height * 1600.0f / 900.0f;
 		 float h = (float)width * 900.0f / 1600.0f;
 		 if (height != 0 && width != 0) {
 			 if (w / (float)height > width / h) {
-				GLHelper::NDCHeight = height/height;
-				GLHelper::NDCWidth = width/width;
+				GLHelper::NDCHeight = static_cast<GLfloat>(height/height);
+				GLHelper::NDCWidth = static_cast<GLfloat>(width/width);
 			 }
 			 else {
-				GLHelper::NDCWidth = width/width;
-				GLHelper::NDCHeight = height/height;
+				GLHelper::NDCWidth = static_cast<GLfloat>(width/width);
+				GLHelper::NDCHeight = static_cast<GLfloat>(height/height);
 			 }
 			
 			 GLHelper::width = width;
 			 GLHelper::height = height;
-			 GLHelper::texwidth = w;
-			 GLHelper::texheight = h;
+			 GLHelper::texwidth = static_cast<GLint>(w);
+			 GLHelper::texheight = static_cast<GLint>(h);
 		 }
 
 		 glViewport(0, 0, GLHelper::width, GLHelper::height); // Update viewport size
