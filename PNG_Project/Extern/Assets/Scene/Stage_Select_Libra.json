@@ -78,6 +78,7 @@
                     23,
                     24,
                     33,
+                    37,
                     1
                 ]
             },
@@ -1487,6 +1488,46 @@
             },
             "Name Component": {
                 "Entity Name": "Progress_Bar_5.1"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 37
+            },
+            "Color Component": {
+                "r": 0.047680970281362534,
+                "g": 0.5275096297264099,
+                "b": 0.8285017609596252,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 13.956487655639648,
+                "y": -1313.68896484375,
+                "z": 55
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "LevelLockPopUp"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1080.0,
+                "Height": 81.0
+            },
+            "Name Component": {
+                "Entity Name": "Level_Lock_PopUp"
             }
         }
     ]

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -15,6 +16,8 @@ namespace png
             int level = 1;
             BoardController.Instance.initializeGrids(stage + level.ToString());
             ProgressionController.Instance.setCurrentLevel(stage, level);
+            cameraType.setPosition(StageSelectLibra.defaultCameraPos);
+            
         }
 
         void onUpdate(double dt)

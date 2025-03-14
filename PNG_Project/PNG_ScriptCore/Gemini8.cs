@@ -15,6 +15,8 @@ namespace png
             int level = 8;
             BoardController.Instance.initializeGrids(stage + level.ToString());
             ProgressionController.Instance.setCurrentLevel(stage, level);
+
+            cameraType.setPosition(StageSelectGemini.defaultCameraPos);
         }
 
         void onUpdate(double dt)
