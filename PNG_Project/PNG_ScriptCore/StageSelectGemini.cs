@@ -63,13 +63,13 @@ namespace png
         bool transitToLevel_9 = false;
         bool onUILevel_9 = false;
 
-        //bool transitToLevel_10 = false;
+        bool transitToLevel_10 = false;
         bool onUILevel_10 = false;
 
-        //bool transitToLevel_11 = false;
+        bool transitToLevel_11 = false;
         bool onUILevel_11 = false;
 
-        //bool transitToLevel_12 = false;
+        bool transitToLevel_12 = false;
         bool onUILevel_12 = false;
 
         bool transitToLevel_back = false;
@@ -129,9 +129,9 @@ namespace png
             transitToLevel_7 = false;
             transitToLevel_8 = false;
             transitToLevel_9 = false;
-            //transitToLevel_10 = false;
-            //transitToLevel_11 = false;
-            //transitToLevel_12 = false;
+            transitToLevel_10 = false;
+            transitToLevel_11 = false;
+            transitToLevel_12 = false;
             transitToLevel_back = false;
 
             getReferencedEntities(ref refEntity);
@@ -186,6 +186,7 @@ namespace png
 
             MakePopUpInvisible();
             InitializeButtons();
+            InitializeNumbers();
             UpdateLevelTextures("Gemini"); // Example stage
             //Play BGM
             audioType.playBGM("MainBGM");
@@ -277,6 +278,31 @@ namespace png
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
+            if (transitToLevel_10)
+            {
+
+                sceneType.endSceneTransition("Game_Gemini-10", transitionFunction, transEntity, dt, 0);
+
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+
+            if (transitToLevel_11)
+            {
+
+                sceneType.endSceneTransition("Game_Gemini-11", transitionFunction, transEntity, dt, 0);
+
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToLevel_12)
+            {
+
+                sceneType.endSceneTransition("Game_Gemini-12", transitionFunction, transEntity, dt, 0);
+
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
             if (transitToLevel_back)
             {
 
@@ -285,7 +311,7 @@ namespace png
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
-
+            
             #endregion
 
 
@@ -763,10 +789,10 @@ namespace png
                 Console.WriteLine("Mouse over Level 10 Button");
 
 
-                //levelstatus status = ProgressionController.Instance.getLevelStatus("Gemini", 10);
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Gemini", 10);
 
 
-                /*if (status == levelstatus.kUnavailable)
+                if (status == levelstatus.kUnavailable)
                 {
                     toggleHighlightLevelButton(false, Level_10_Btn);
                     MakePopUpVisible();
@@ -780,23 +806,19 @@ namespace png
                     }
 
                     return;
-                }*/
+                }
                 if (!onUILevel_10)
                 {
-                    /*audioType.playSFX("UIHover");
-                    onUILevel_10 = true;*/
-
-                    toggleHighlightLevelButton(false, Level_10_Btn);
-                    MakePopUpVisible();
-                    onUILevel_10 = false;
+                    audioType.playSFX("UIHover");
+                    onUILevel_10 = true;
                 }
-                /*toggleHighlightLevelButton(true, Level_10_Btn);
+                toggleHighlightLevelButton(true, Level_10_Btn);
 
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("StartGame");
                     transitToLevel_10 = true;
-                }*/
+                }
             }
             else
             {
@@ -814,10 +836,10 @@ namespace png
                 Console.WriteLine("Mouse over Level 11 Button");
 
 
-                //levelstatus status = ProgressionController.Instance.getLevelStatus("Gemini", 11);
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Gemini", 11);
 
 
-                /*if (status == levelstatus.kUnavailable)
+                if (status == levelstatus.kUnavailable)
                 {
                     toggleHighlightLevelButton(false, Level_11_Btn);
                     MakePopUpVisible();
@@ -831,24 +853,19 @@ namespace png
                     }
 
                     return;
-                }*/
+                }
                 if (!onUILevel_11)
                 {
-                    /*audioType.playSFX("UIHover");
-                    onUILevel_11 = true;*/
-
-                    toggleHighlightLevelButton(false, Level_11_Btn);
-                    MakePopUpVisible();
-                    Console.WriteLine("whyyyyy");
-                    onUILevel_11 = false;
+                    audioType.playSFX("UIHover");
+                    onUILevel_11 = true;
                 }
-                /*toggleHighlightLevelButton(true, Level_11_Btn);
+                toggleHighlightLevelButton(true, Level_11_Btn);
 
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("StartGame");
                     transitToLevel_11 = true;
-                }*/
+                }
             }
             else
             {
@@ -866,10 +883,10 @@ namespace png
                 Console.WriteLine("Mouse over Level 12 Button");
 
 
-                //levelstatus status = ProgressionController.Instance.getLevelStatus("Gemini", 12);
+                levelstatus status = ProgressionController.Instance.getLevelStatus("Gemini", 12);
 
 
-                /*if (status == levelstatus.kUnavailable)
+                if (status == levelstatus.kUnavailable)
                 {
                     toggleHighlightLevelButton(false, Level_12_Btn);
                     MakePopUpVisible();
@@ -883,29 +900,25 @@ namespace png
                     }
 
                     return;
-                }*/
+                }
                 if (!onUILevel_12)
                 {
-                    /*audioType.playSFX("UIHover");
-                    onUILevel_12 = true;*/
-
-                    toggleHighlightLevelButton(false, Level_12_Btn);
-                   MakePopUpVisible();
-                    onUILevel_12 = false;
+                    audioType.playSFX("UIHover");
+                    onUILevel_12 = true;
                 }
-                /*toggleHighlightLevelButton(true, Level_12_Btn);
+                toggleHighlightLevelButton(true, Level_12_Btn);
 
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("StartGame");
                     transitToLevel_12 = true;
-                }*/
+                }
             }
             else
             {
-                toggleHighlightLevelButton(false, Level_12_Btn);
+                toggleHighlightLevelButton(false, Level_11_Btn);
                 MakePopUpInvisible();
-                onUILevel_12 = false;
+                onUILevel_11 = false;
             }
             #endregion
 
@@ -935,8 +948,7 @@ namespace png
             }
             #endregion
 
-#endregion
-
+            #endregion
 
 
         }
@@ -1037,6 +1049,7 @@ namespace png
         };
 
         private Dictionary<int, positionComponentType> levelButtons = new Dictionary<int, positionComponentType>();
+        private entityType[] levelNumbers = new entityType[12];
 
         private void InitializeButtons()
         {
@@ -1049,9 +1062,25 @@ namespace png
             levelButtons[6] = Level_7_Btn;
             levelButtons[7] = Level_8_Btn;
             levelButtons[8] = Level_9_Btn;
-            /*levelButtons[9] = Level_10_Btn;
+            levelButtons[9] = Level_10_Btn;
             levelButtons[10] = Level_11_Btn;
-            levelButtons[11] = Level_12_Btn;*/
+            levelButtons[11] = Level_12_Btn;
+        }
+
+        private void InitializeNumbers()
+        {
+            levelNumbers[0] = refEntity[15];
+            levelNumbers[1] = refEntity[16];
+            levelNumbers[2] = refEntity[17];
+            levelNumbers[3] = refEntity[18];
+            levelNumbers[4] = refEntity[19];
+            levelNumbers[5] = refEntity[20];
+            levelNumbers[6] = refEntity[21];
+            levelNumbers[7] = refEntity[22];
+            levelNumbers[8] = refEntity[23];
+            levelNumbers[9] = refEntity[24];
+            levelNumbers[10] = refEntity[25];
+            levelNumbers[11] = refEntity[26];
         }
 
         private void UpdateLevelTextures(string stage)
@@ -1079,11 +1108,27 @@ namespace png
                     ApplyTexture(button, fileName);
                     Console.WriteLine($"Stage: {stage}, Level {level} -> Texture: {fileName}\n Value: {button}");
                 }
+
+                // Hide numbers if they are unavailable
+                colorComponentType numberColor = levelNumbers[level - 1].getComponent<colorComponentType>();
+                colorType color = numberColor.color;
+                if (status == levelstatus.kUnavailable)
+                {
+                    color.a = 0;
+                    numberColor.color = color;
+                }
+                // Show numbers otherwise
+                else
+                {
+                    color.a = 1;
+                    numberColor.color = color;
+                }
             }
             //If Level 8 is completed, transition back to Stage Select
             if (allLevelsCompleted)
             {
-                Console.WriteLine("All levels completed! Transitioning to Stage Select...");
+                //Console.WriteLine("All levels completed! Transitioning to Stage Select...");
+                //sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, 1, 0);
             }
         }
 

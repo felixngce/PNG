@@ -665,10 +665,6 @@
                 "Width": 1661.0,
                 "Height": 177.0
             },
-            "Script Component": {
-                "Script Name": "png.gameController",
-                "Referenced Entities": []
-            },
             "Name Component": {
                 "Entity Name": "Solved_Overlay"
             }
