@@ -12,12 +12,26 @@ namespace png
         {
             base.onCreate();
         }
-
         protected override void onUpdate(double dt)
         {
             base.onUpdate(dt);
+
+        }
+        private void MakePopUpVisible()
+        {
+            colorComponentType colorClass = getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 1;
+            colorClass.color = color;
         }
 
+        private void MakePopUpInvisible()
+        {
+            colorComponentType colorClass = getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 0;
+            colorClass.color = color;
+        }
         public override bool getIsPlaceable(boardGrid activeGrid)
         {
             // On Existing

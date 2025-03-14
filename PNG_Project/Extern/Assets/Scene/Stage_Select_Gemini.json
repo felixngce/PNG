@@ -31,6 +31,10 @@
                 "Width": 1920.0,
                 "Height": 1080.0
             },
+            "Script Component": {
+                "Script Name": "png.none",
+                "Referenced Entities": []
+            },
             "Name Component": {
                 "Entity Name": "Background"
             }
@@ -258,7 +262,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Aquarius"
+                "texture Name": "Stage_Button_Aquarius_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -298,7 +302,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Scorpio"
+                "texture Name": "Stage_Button_Scorpio_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -338,7 +342,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Cancer"
+                "texture Name": "Stage_Button_Cancer_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -378,7 +382,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Pisces"
+                "texture Name": "Stage_Button_Pisces_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -418,7 +422,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Taurus"
+                "texture Name": "Stage_Button_Taurus_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -458,7 +462,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Virgo"
+                "texture Name": "Stage_Button_Virgo_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -498,7 +502,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Capricorn"
+                "texture Name": "Stage_Button_Capricorn_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -538,7 +542,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Aries"
+                "texture Name": "Stage_Button_Aries_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -578,7 +582,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Leo"
+                "texture Name": "Stage_Button_Leo_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -618,7 +622,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Sagittarius"
+                "texture Name": "Stage_Button_Sagittarius_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -1206,6 +1210,7 @@
                     39,
                     38,
                     42,
+                    43,
                     1
                 ]
             },
@@ -1731,6 +1736,86 @@
             },
             "Name Component": {
                 "Entity Name": "Back_Button"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 43
+            },
+            "Color Component": {
+                "r": 0.3999987244606018,
+                "g": 0.9813636541366577,
+                "b": 0.45695266127586365,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 3.066128730773926,
+                "y": -1350.61279296875,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "LevelLockPopUp"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1080.0,
+                "Height": 81.0
+            },
+            "Name Component": {
+                "Entity Name": "Level_Lock_PopUp"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 44
+            },
+            "Color Component": {
+                "r": 0.48728272318840027,
+                "g": 0.6305698752403259,
+                "b": 0.6310688853263855,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 2.25,
+                "y": -6.559999942779541,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Level_Select_Centre Piece"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 440.0,
+                "Height": 445.0
+            },
+            "Name Component": {
+                "Entity Name": ""
             }
         }
     ]

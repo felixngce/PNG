@@ -112,7 +112,8 @@ namespace png {
 		windowContextType& getWindowContext() { return windowContext; }
 		levelEditorContextType& getEditorContext() { return editorContext; }
 		sceneContextType& getSceneContext() { return sceneContext; }
-		fpsControlType& getFPSControl() { return fpsControl; }
+		fpsControlType& getFPSControl() {
+			return fpsControl; }
 	private:
 		windowContextType windowContext;
 		levelEditorContextType editorContext;
