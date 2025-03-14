@@ -135,6 +135,9 @@ namespace png
 
             InitializeButtons();
             UpdateLevelTextures("Libra"); // Example stage
+            //Play BGM
+            audioType.playBGM("MainBGM");
+            audioType.setBGMVol(audioType.getBGMVol());
         }
 
         void onUpdate(double dt)

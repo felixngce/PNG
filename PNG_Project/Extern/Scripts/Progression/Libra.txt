@@ -1,8 +1,8 @@
 kCompleted
-kIncomplete
-kUnavailable
-kUnavailable
-kUnavailable
-kUnavailable
-kUnavailable
-kUnavailable
+kCompleted
+kCompleted
+kCompleted
+kCompleted
+kCompleted
+kCompleted
+kCompleted

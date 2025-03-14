@@ -123,6 +123,8 @@ namespace png
 
         void onUpdate(double dt)
         {
+            if (gameController.Instance.getIsChecking()) return;
+
             #region Playing State
             if (gameController.Instance.getPauseMenuState() == gameController.pauseMenuStateType.kPlaying)
             {

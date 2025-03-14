@@ -160,37 +160,37 @@ namespace png
             else if (sceneType.getCurrentScene() == "Game_Tutorial-1")
             {
                 StageSelectLibra.camTransit = false;
-                return "Stage_Select_Libra";
+                return "Game_Libra-2";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-2")
             {
                 StageSelectLibra.camTransit = false;
-                return "Stage_Select_Libra";
+                return "Game_Libra-3";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-3")
             {
                 StageSelectLibra.camTransit = false;
-                return "Stage_Select_Libra";
+                return "Game_Libra-4";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-4")
             {
                 StageSelectLibra.camTransit = false;
-                return "Stage_Select_Libra";
+                return "Game_Libra-5";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-5")
             {
                 StageSelectLibra.camTransit = false;
-                return "Stage_Select_Libra";
+                return "Game_Libra-6";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-6")
             {
                 StageSelectLibra.camTransit = false;
-                return "Stage_Select_Libra";
+                return "Game_Libra-7";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-7")
             {
                 StageSelectLibra.camTransit = false;
-                return "Stage_Select_Libra";
+                return "Game_Libra-8";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-8")
             {
@@ -203,59 +203,64 @@ namespace png
             else if (sceneType.getCurrentScene() == "Game_Gemini-1")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select_Gemini";
+                return "Game_Gemini-2";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-2")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select_Gemini";
+                return "Game_Gemini-3";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-3")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select_Gemini";
+                return "Game_Gemini-4";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-4")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select_Gemini";
+                return "Game_Gemini-5";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-5")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select_Gemini";
+                return "Game_Gemini-6";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-6")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select_Gemini";
+                return "Game_Gemini-7";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-7")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select_Gemini";
+                return "Game_Gemini-8";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-8")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select_Gemini";
+                return "Game_Gemini-9";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-9")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select_Gemini";
+                return "Game_Gemini-10";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-10")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select_Gemini";
+                return "Game_Gemini-11";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-11")
             {
                 StageSelectGemini.camTransit = false;
-                return "Stage_Select";
-            };
-            
+                return "Game_Gemini-12";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-12")
+            {
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
+            }
+
             // else if (sceneType.getCurrentScene() == "Game_Gemini-12")
             // {
             //     StageSelectGemini.camTransit = false;

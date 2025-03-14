@@ -165,6 +165,9 @@ namespace png
             MakePopUpInvisible();
             InitializeButtons();
             UpdateLevelTextures("Gemini"); // Example stage
+            //Play BGM
+            audioType.playBGM("MainBGM");
+            audioType.setBGMVol(audioType.getBGMVol());
         }
 
         void onUpdate(double dt)
