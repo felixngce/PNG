@@ -34,5 +34,7 @@ namespace png
             currentCameraPos = camPos;
             internalCall.setCamPosition(currentCameraPos.x, currentCameraPos.y);
         }
+
+        public static vector2DType defaultCameraPos = new vector2DType(0.0f, 0.0f);
     }
 }

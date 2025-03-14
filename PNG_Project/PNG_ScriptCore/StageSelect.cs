@@ -54,7 +54,7 @@ namespace png
             Array.Resize(ref transEntity, refEntity.Count() - 3);
             transEntity[0] = refEntity[3];
 
-            cameraType.setPosition(StageSelectLibra.defaultCameraPos);
+            cameraType.setPosition(cameraType.defaultCameraPos);
             //Play BGM
             audioType.playBGM("MainBGM");
             audioType.setBGMVol(audioType.getBGMVol());

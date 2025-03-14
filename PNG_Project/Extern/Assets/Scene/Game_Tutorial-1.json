@@ -416,7 +416,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 10
             },
             "Color Component": {
@@ -449,6 +449,12 @@
                 "isGrid": false,
                 "Width": 115.20000457763672,
                 "Height": 115.20000457763672
+            },
+            "Script Component": {
+                "Script Name": "png.RestartButton",
+                "Referenced Entities": [
+                    16
+                ]
             },
             "Name Component": {
                 "Entity Name": "Reset_Button"

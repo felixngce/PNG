@@ -87,7 +87,7 @@ namespace png
         private vector2DType blackScreenTexSize;
 
         vector2DType currentCameraPos;
-        public static vector2DType defaultCameraPos = new vector2DType(0.0f, 0.0f);
+        //public static vector2DType defaultCameraPos = new vector2DType(0.0f, 0.0f);
 
         float targetY = 0.0f;
         float camSpeed = 5.0f;

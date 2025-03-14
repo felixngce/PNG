@@ -157,7 +157,7 @@ namespace png
             #endregion
 
             #region Libra Level Scene Loads
-            else if (sceneType.getCurrentScene() == "Game_Libra-1")
+            else if (sceneType.getCurrentScene() == "Game_Tutorial-1")
             {
                 StageSelectLibra.camTransit = false;
                 return "Stage_Select_Libra";

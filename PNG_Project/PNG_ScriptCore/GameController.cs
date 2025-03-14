@@ -113,6 +113,7 @@ namespace png
         public void resetIsWin()
         {
             isWin = false;
+            isChecking = false;
         }
 
         public bool endAnimation()
