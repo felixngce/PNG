@@ -19,7 +19,7 @@ namespace png
         {
             getReferencedEntities(ref tilesEntity);
 
-            string stage = "Tutorial";
+            string stage = "Libra";
             int level = 1;
             BoardController.Instance.initializeGrids(stage + level.ToString());
             ProgressionController.Instance.setCurrentLevel(stage, level);

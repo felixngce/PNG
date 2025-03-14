@@ -10,11 +10,11 @@ namespace png
     {
         void onCreate()
         {
-            string stage = "Libra";
-            int level = 1;
-            BoardController.Instance.initializeGrids(stage + level.ToString());
-            ProgressionController.Instance.setCurrentLevel(stage, level);
-            cameraType.setPosition(cameraType.defaultCameraPos);
+            //string stage = "Libra";
+            //int level = 1;
+            //BoardController.Instance.initializeGrids(stage + level.ToString());
+            //ProgressionController.Instance.setCurrentLevel(stage, level);
+            //cameraType.setPosition(cameraType.defaultCameraPos);
         }
 
         void onUpdate(double dt)
