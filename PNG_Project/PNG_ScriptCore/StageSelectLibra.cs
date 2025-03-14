@@ -137,7 +137,7 @@ namespace png
             if (transitToLevel_1)
             {
                 
-                sceneType.endSceneTransition("Game_Tutorial-1", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 0);
                 cameraType.setPosition(defaultCameraPos);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
