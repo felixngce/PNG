@@ -635,8 +635,9 @@ namespace png
 		InputHandler::isMouseInScreen(window); // Update scene mouse position
 #endif
 		//ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
+		
 #ifdef ENABLE_EDITOR
-
+		ImTextureID texID = (void*)(intptr_t)currentContext.getEditorContext().gameTextureID;
 		// Render the texture at the framebuffer's size
 		ImGui::Image(texID, availableSize);
 
