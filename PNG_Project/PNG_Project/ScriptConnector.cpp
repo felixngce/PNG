@@ -154,6 +154,8 @@ namespace png {
 
 		ADD_INTERNAL_CALL(getCamPosition);
 		ADD_INTERNAL_CALL(setCamPosition);
+
+		ADD_INTERNAL_CALL(errorThrow);
 	}
 
 	void scriptConnectorType::addComponents() {
@@ -381,6 +383,10 @@ namespace png {
 			}
 			void setCamPosition(float x, float y) {
 				engineType::camera.setPosition(x, y);
+			}
+			void errorThrow(MonoString* message){
+				std::string convertedMsg{ mono_string_to_utf8(message) };
+				throw convertedMsg;
 			}
 		}
 	}
