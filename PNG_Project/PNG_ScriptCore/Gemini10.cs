@@ -10,7 +10,12 @@ namespace png
     {
         void onCreate()
         {
-            BoardController.Instance.initializeGrids("Gemini10");
+            string stage = "Gemini";
+            int level = 10;
+            BoardController.Instance.initializeGrids(stage + level.ToString());
+            ProgressionController.Instance.setCurrentLevel(stage, level);
+
+            cameraType.setPosition(cameraType.defaultCameraPos);
         }
 
         void onUpdate(double dt)
