@@ -88,12 +88,12 @@ namespace png
         private bool sfxOnUIMinus = false;
 
         // music and sfx box
-        private positionComponentType musicBox;
-        private positionComponentType sfxBox;
-        private vector2DType musicBoxTexSize;
-        private vector2DType sfxBoxTexSize;
-        private bool onUImusicBox = false;
-        private bool onUIsfxBox = false;
+        //private positionComponentType musicBox = null;
+        //private positionComponentType sfxBox;
+        //private vector2DType musicBoxTexSize;
+        //private vector2DType sfxBoxTexSize;
+       // private bool onUImusicBox = false;
+       // private bool onUIsfxBox = false;
 
         void onCreate()
         {
@@ -573,23 +573,23 @@ namespace png
             tileTex.texture = newTex;
 
         }
-        void toggleHighlightMusicBox(bool isHighlight)
-        {
-            textureComponentType tileTex = musicBox.entity.getComponent<textureComponentType>();
-            textureType newTex = tileTex.texture;
-            newTex.textureName = isHighlight ? "volHighlighted" : "volDefault";
-            tileTex.texture = newTex;
+        //void toggleHighlightMusicBox(bool isHighlight)
+        //{
+        //    //textureComponentType tileTex = musicBox.entity.getComponent<textureComponentType>();
+        //    //textureType newTex = tileTex.texture;
+        //    //newTex.textureName = isHighlight ? "volHighlighted" : "volDefault";
+        //    //tileTex.texture = newTex;
 
-        }
+        //}
 
-        void toggleHighlightSFXBox(bool isHighlight)
-        {
-            textureComponentType tileTex = sfxBox.entity.getComponent<textureComponentType>();
-            textureType newTex = tileTex.texture;
-            newTex.textureName = isHighlight ? "volHighlighted" : "volDefault";
-            tileTex.texture = newTex;
+        //void toggleHighlightSFXBox(bool isHighlight)
+        //{
+        //    //textureComponentType tileTex = sfxBox.entity.getComponent<textureComponentType>();
+        //    //textureType newTex = tileTex.texture;
+        //    //newTex.textureName = isHighlight ? "volHighlighted" : `"volDefault";
+        //    //tileTex.texture = newTex;
 
-        }
+        //}
 
     }
    

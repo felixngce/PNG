@@ -238,7 +238,8 @@ namespace png {
 	//Load audio
 	template<>
 	void assetsManagerType::loadAsset<fontType>(fontType& font, std::string fileName) {
-
+		(void)font;
+		(void)fileName;
 		//InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), audioKeyPress);
 
 		//std::cout << fileName << std::endl;
@@ -501,6 +502,7 @@ namespace png {
 	} 
 	template<>
 	void unloadAsset(controllerAssetType& controller) {
+		(void)controller;
 		return;
 	}
 }

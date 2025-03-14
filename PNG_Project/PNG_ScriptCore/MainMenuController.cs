@@ -37,7 +37,7 @@ namespace png
 
         entityType[] transEntity = null;
         bool exiting = false;
-        bool onUICredits = false;
+        //bool onUICredits = false;
         bool onUIStart = false;
         bool onUIQuit = false;
         bool onUIYes = false;

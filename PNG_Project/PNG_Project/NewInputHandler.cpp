@@ -327,9 +327,9 @@ void InputHandler::getMousePosition(double& x, double& y, GLFWwindow* window) {
 }
 #else
 
-static Vector2DType getAvailableSize() {
-    return { static_cast<float>(png::GLHelper::width), static_cast<float>(png::GLHelper::height) };
-}
+//static Vector2DType getAvailableSize() {
+//    return { static_cast<float>(png::GLHelper::width), static_cast<float>(png::GLHelper::height) };
+//}
 
 // Game screen origin at TOP LEFT, y increases downwards
 void InputHandler::getMousePosition(double& x, double& y, GLFWwindow* window) {
