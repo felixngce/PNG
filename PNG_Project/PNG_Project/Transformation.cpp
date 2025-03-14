@@ -49,9 +49,7 @@ namespace png {
 		
 		size_t maxEntity = componentFactory.getMaxEntity();
 		for (std::size_t i{}; i < maxEntity; ++i) {
-			if (i == maxEntity - 1) {
-				std::cout << "Check" << std::endl;
-			}
+
 			if ((getSignature() & componentFactory.getSignature(i)) == getSignature()) {
 				if (i == 7) {
 					positionComponentType posData = componentFactory.getComponentData<positionComponentType>(i);

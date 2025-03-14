@@ -121,26 +121,40 @@ namespace png {
 				&& HUDSystem::getSelectedEntity() < componentFactory.getMaxEntity()) {
 			//std::cout << "only moouse click" << std::endl;
 			double mouseX{}, mouseY{};
+	
+		ImVec2 prevMouse{ InputHandler::mousePrevPos };
+
+			// Get the current mouse position in scene coordinates
 			InputHandler::getScenePosition(mouseX, mouseY);
-			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
-			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
+
+
+			// Calculate the mouse offset in screen space (pixels)
+			float mouseOffsetX = static_cast<float>(mouseX - InputHandler::mousePrevPos.x) + GLHelper::width/2;
+			float mouseOffsetY = -static_cast<float>(InputHandler::mousePrevPos.y - mouseY)  + GLHelper::height / 2;
+
+			// Convert mouse offset from screen space to world space
 			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
+
+			// Apply the mouse offset to the selected entity's position
 			inputLogicSystemType::addOntoEntityPos(HUDSystem::getSelectedEntity(), mouseOffsetX, mouseOffsetY);
 
 		}
 
-		if ((!InputHandler::spaceIsPressed) && !InputHandler::shiftIsPressed && InputHandler::isCameraDragging) {
-			//std::cout << "only moouse click" << std::endl;
-			double mouseX{}, mouseY{}; 
-			InputHandler::getScenePosition(mouseX, mouseY);
-			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
-			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
-			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
-			
-			float camX{}, camY{};
-			engineType::getCameraPosition(camX, camY);
-			engineType::setCameraPosition(camX - mouseOffsetX, camY - mouseOffsetY);
-		}
+		//if ((!InputHandler::spaceIsPressed) && !InputHandler::shiftIsPressed && InputHandler::isCameraDragging) {
+		//	//std::cout << "only moouse click" << std::endl;
+		//	double mouseX{}, mouseY{}; 
+		//	ImVec2 prevMouse{ InputHandler::mousePrevPos };
+
+		//	InputHandler::getScenePosition(mouseX, mouseY);
+		//	// Calculate the mouse offset in screen space (pixels)
+		//	float mouseOffsetX = static_cast<float>(mouseX - InputHandler::mousePrevPos.x) + GLHelper::width / 2;
+		//	float mouseOffsetY = -static_cast<float>(InputHandler::mousePrevPos.y - mouseY) + GLHelper::height / 2;
+		//	engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY, static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height));
+		//	
+		//	float camX{}, camY{};
+		//	engineType::getCameraPosition(camX, camY);
+		//	engineType::setCameraPosition(camX - mouseOffsetX, camY - mouseOffsetY);
+		//}
 
 		// if space is pressed
 		//if (InputHandler::spaceIsPressed) {
@@ -149,13 +163,13 @@ namespace png {
 
 		if (InputHandler::spaceIsPressed && HUDSystem::getSelectedEntity() < componentFactory.getMaxEntity() &&
 			ImGui::IsMouseDragging(ImGuiMouseButton_Left)) {
-
+			ImVec2 prevMouse{ InputHandler::mousePrevPos };
 			double mouseX{}, mouseY{};
 			InputHandler::getScenePosition(mouseX, mouseY);
 
 			// Mouse offset (change in position)
-			float mouseOffsetX = (float)mouseX - InputHandler::mousePrevPos.x;
-			float mouseOffsetY = InputHandler::mousePrevPos.y - (float)mouseY;
+			float mouseOffsetX = static_cast<float>(mouseX - InputHandler::mousePrevPos.x) + GLHelper::width / 2;
+			float mouseOffsetY = -static_cast<float>(InputHandler::mousePrevPos.y - mouseY) + GLHelper::height / 2;
 
 			// Convert screen coordinates to world coordinates
 			engineType::screenToWorldCoords(mouseOffsetX, mouseOffsetY,
