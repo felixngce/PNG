@@ -164,6 +164,7 @@ namespace png
 
             MakePopUpInvisible();
             InitializeButtons();
+            InitializeNumbers();
             UpdateLevelTextures("Gemini"); // Example stage
             //Play BGM
             audioType.playBGM("MainBGM");
@@ -1026,6 +1027,7 @@ namespace png
         };
 
         private Dictionary<int, positionComponentType> levelButtons = new Dictionary<int, positionComponentType>();
+        private entityType[] levelNumbers = new entityType[12];
 
         private void InitializeButtons()
         {
@@ -1041,6 +1043,22 @@ namespace png
             levelButtons[9] = Level_10_Btn;
             levelButtons[10] = Level_11_Btn;
             levelButtons[11] = Level_12_Btn;
+        }
+
+        private void InitializeNumbers()
+        {
+            levelNumbers[0] = refEntity[15];
+            levelNumbers[1] = refEntity[16];
+            levelNumbers[2] = refEntity[17];
+            levelNumbers[3] = refEntity[18];
+            levelNumbers[4] = refEntity[19];
+            levelNumbers[5] = refEntity[20];
+            levelNumbers[6] = refEntity[21];
+            levelNumbers[7] = refEntity[22];
+            levelNumbers[8] = refEntity[23];
+            levelNumbers[9] = refEntity[24];
+            levelNumbers[10] = refEntity[25];
+            levelNumbers[11] = refEntity[26];
         }
 
         private void UpdateLevelTextures(string stage)
@@ -1067,6 +1085,21 @@ namespace png
                 {
                     ApplyTexture(button, fileName);
                     Console.WriteLine($"Stage: {stage}, Level {level} -> Texture: {fileName}\n Value: {button}");
+                }
+
+                // Hide numbers if they are unavailable
+                colorComponentType numberColor = levelNumbers[level - 1].getComponent<colorComponentType>();
+                colorType color = numberColor.color;
+                if (status == levelstatus.kUnavailable)
+                {
+                    color.a = 0;
+                    numberColor.color = color;
+                }
+                // Show numbers otherwise
+                else
+                {
+                    color.a = 1;
+                    numberColor.color = color;
                 }
             }
             //If Level 8 is completed, transition back to Stage Select

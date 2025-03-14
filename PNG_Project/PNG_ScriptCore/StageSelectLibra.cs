@@ -19,6 +19,15 @@ namespace png
         //6: Level 6
         //7: Level 7
 
+        //8: Number 1
+        //9: Number 2
+        //10: Number 3
+        //11: Number 4
+        //12: Number 5
+        //13: Number 6
+        //14: Number 7
+        //15: Number 8
+
         entityType[] refEntity = null;
         entityType[] transEntity = null;
 
@@ -136,6 +145,7 @@ namespace png
             MakePopUpInvisible();
 
             InitializeButtons();
+            InitializeNumbers();
             UpdateLevelTextures("Libra"); // Example stage
             //Play BGM
             audioType.playBGM("MainBGM");
@@ -763,6 +773,7 @@ namespace png
         };
 
         private Dictionary<int, positionComponentType> levelButtons = new Dictionary<int, positionComponentType>();
+        private entityType[] levelNumbers = new entityType[8];
 
         private void InitializeButtons()
         {
@@ -776,6 +787,18 @@ namespace png
             levelButtons[7] = Level_7_Btn;
         }
 
+        private void InitializeNumbers()
+        {
+            levelNumbers[0] = refEntity[11];
+            levelNumbers[1] = refEntity[12];
+            levelNumbers[2] = refEntity[13];
+            levelNumbers[3] = refEntity[14];
+            levelNumbers[4] = refEntity[15];
+            levelNumbers[5] = refEntity[16];
+            levelNumbers[6] = refEntity[17];
+            levelNumbers[7] = refEntity[18];
+        }
+
         private void UpdateLevelTextures(string stage)
         {
             bool allLevelsCompleted = true; // Track if all levels are completed
@@ -787,7 +810,7 @@ namespace png
 
 
                 // Get the level status from the ProgressionController
-               levelstatus status = ProgressionController.Instance.getLevelStatus(stage, level);
+                levelstatus status = ProgressionController.Instance.getLevelStatus(stage, level);
 
                 // If at least one level is not completed, set flag to false
                 if (status != levelstatus.kCompleted)
@@ -800,6 +823,21 @@ namespace png
                 {
                     ApplyTexture(button, fileName);
                     Console.WriteLine($"Stage: {stage}, Level {level} -> Texture: {fileName}\n Value: {button}");
+                }
+
+                // Hide numbers if they are unavailable
+                colorComponentType numberColor = levelNumbers[level - 1].getComponent<colorComponentType>();
+                colorType color = numberColor.color;
+                if (status == levelstatus.kUnavailable)
+                {
+                    color.a = 0;
+                    numberColor.color = color;
+                }
+                // Show numbers otherwise
+                else
+                {
+                    color.a = 1;
+                    numberColor.color = color;
                 }
             }
             //If Level 8 is completed, transition back to Stage Select
