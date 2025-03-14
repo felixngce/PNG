@@ -235,12 +235,12 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-11")
             {
-                return "Game_Gemini-12";
-            }
-            else if (sceneType.getCurrentScene() == "Game_Gemini-12")
-            {
                 return "Stage_Select";
             }
+            /*else if (sceneType.getCurrentScene() == "Game_Gemini-12")
+            {
+                return "Stage_Select";
+            }*/
             #endregion
 
             return "Main_Menu"; // default
