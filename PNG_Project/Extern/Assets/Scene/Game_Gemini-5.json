@@ -959,6 +959,41 @@
             "Name Component": {
                 "Entity Name": "Button_Glow"
             }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 23
+            },
+            "Color Component": {
+                "r": 0.77173912525177,
+                "g": 0.77173912525177,
+                "b": 0.77173912525177,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 378.0,
+                "y": 434.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.30000001192092896,
+                    "y": 0.30000001192092896
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Objective_Text"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 306.3000183105469,
+                "Height": 43.20000076293945
+            },
+            "Name Component": {
+                "Entity Name": ""
+            }
         }
     ]
 }
