@@ -22,6 +22,7 @@ namespace png
             xFormType tileTransform = transform.transform;
             tileTransform.rotation += rotationSpeed * (float)dt;
             transform.transform = tileTransform;
+            
         }
     }
 }

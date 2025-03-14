@@ -114,7 +114,11 @@ namespace png
         internal extern static void getCamPosition(out float x, out float y);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void setCamPosition(float x, float y);
-        #endregion 
+        #endregion
+        #region Error
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void errorThrow(string message);
+        #endregion
 
 
     }

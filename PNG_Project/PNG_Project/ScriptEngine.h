@@ -60,7 +60,7 @@ namespace png {
 		\param
 			pointer of the parameter
 		*/
-		void invokeMethod(MonoMethod* method, MonoObject* object, void** param);
+		void invokeMethod(MonoMethod* method, uint32_t gchandle, void** param);
 	private:
 		std::string nameSpace;
 		std::string className;
@@ -103,7 +103,7 @@ namespace png {
 		void invokeOnUpdate(double dt);
 	private:
 		scriptClassType* scriptClass;
-
+		uint32_t gcHandle;
 		MonoObject* instance = nullptr;
 		MonoMethod* ctorWithParam = nullptr;
 		MonoMethod* onCreateMethod = nullptr;

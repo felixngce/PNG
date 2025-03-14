@@ -306,6 +306,9 @@ namespace png {
 			//Camera
 			void getCamPosition(float* x, float* y);
 			void setCamPosition(float x, float y);
+
+			//Debug
+			void errorThrow(MonoString* message);
 		}
 	}
 

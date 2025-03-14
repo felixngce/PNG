@@ -41,6 +41,8 @@ namespace png {
 	MonoObject* scriptClassType::instantiate() {
 		MonoObject* instance = mono_object_new(scriptEngineType::getInstance().getAppDomain(), monoClass);
 		mono_runtime_object_init(instance);
+		if (!instance)
+			std::cout << "Failed to init mono instance\n";
 		return instance;
 	}
 
@@ -48,13 +50,22 @@ namespace png {
 		return mono_class_get_method_from_name(monoClass, functionName.c_str(), paramCount);
 	}
 
-	void scriptClassType::invokeMethod(MonoMethod* method, MonoObject* object, void** param) {
-		mono_runtime_invoke(method, object, param, nullptr);
+	void scriptClassType::invokeMethod(MonoMethod* method, uint32_t gchandle, void** param) {
+		MonoObject* exception = nullptr;
+		mono_runtime_invoke(method, mono_gchandle_get_target(gchandle), param, &exception);
+		if (exception) {
+			MonoString* excStr = mono_object_to_string(exception, nullptr);
+			if (excStr) {
+				char* excMsg = mono_string_to_utf8(excStr);
+				printf("Exception: %s\n", excMsg);
+				mono_free(excMsg);
+			}
+		}
 	}
 
 	scriptInstanceType::scriptInstanceType(scriptClassType* newScriptClass, entityType entityID) : scriptClass{ newScriptClass } {
 		instance = scriptClass->instantiate();
-
+		gcHandle = mono_gchandle_new(instance, true);
 		ctorWithParam = scriptEngineType::getInstance().getParentClass().getMethod(".ctor", 1);
 		onCreateMethod = scriptClass->getMethod("onCreate", 0);
 		onUpdateMethod = scriptClass->getMethod("onUpdate", 1);
@@ -64,16 +75,19 @@ namespace png {
 
 	void scriptInstanceType::invokeCtorWithParam(entityType entityID) {
 		void* param = &entityID;
-		scriptClass->invokeMethod(ctorWithParam, instance, &param);
+		scriptClass->invokeMethod(ctorWithParam, gcHandle, &param);
 	}
 
 	void scriptInstanceType::invokeOnCreate() {
-		scriptClass->invokeMethod(onCreateMethod, instance, nullptr);
+		scriptClass->invokeMethod(onCreateMethod, gcHandle, nullptr);
 	}
 
 	void scriptInstanceType::invokeOnUpdate(double dt) {
 		void* param = &dt;
-		scriptClass->invokeMethod(onUpdateMethod, instance, &param);
+		if (!instance->synchronisation && !instance->vtable) {
+			std::cerr << "break" << std::endl;
+		}
+		scriptClass->invokeMethod(onUpdateMethod, gcHandle, &param);
 	}
 
 
