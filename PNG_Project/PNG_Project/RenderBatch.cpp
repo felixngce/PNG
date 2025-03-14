@@ -338,7 +338,6 @@ namespace png {
 
 	void RenderBatch::DrawString(const std::string& text, const glm::vec2& position, const glm::vec2& size, const glm::vec4& color, int tex_index, const glm::mat4& vp, const glm::mat4 model) {
 
-		    std::cout << "Checking Font Texture ID: " << FontRenderer::CharMapList[0][' '].TextureID << std::endl;
 
 
 
