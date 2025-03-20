@@ -74,6 +74,7 @@
     <Compile Include="GlitterBG.cs" />
     <Compile Include="InputHandler.cs" />
     <Compile Include="Inventory.cs" />
+    <Compile Include="Aquarius1.cs" />
     <Compile Include="OptionsController.cs" />
     <Compile Include="RestartButton.cs" />
     <Compile Include="StageSelectGemini.cs" />
@@ -94,6 +95,7 @@
     <Compile Include="Rotator.cs" />
     <Compile Include="TextBox.cs" />
     <Compile Include="TextStar.cs" />
+    <Compile Include="TileAquarius.cs" />
     <Compile Include="TileGemini.cs" />
     <Compile Include="Tutorial.cs" />
     <Compile Include="UIController.cs" />
