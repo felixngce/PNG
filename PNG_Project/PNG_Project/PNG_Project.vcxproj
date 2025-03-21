@@ -255,6 +255,7 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     <ClInclude Include="Serialization.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="stb_image.h" />
+    <ClInclude Include="stb_image_write.h" />
     <ClInclude Include="System.h" />
     <ClInclude Include="SystemManager.h" />
     <ClInclude Include="Transformation.h" />

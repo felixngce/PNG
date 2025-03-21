@@ -17,6 +17,7 @@ This file declares the animation controller class
 #include <utility>
 #include <string>
 #include "Assets.h"
+#include "Vector2D.h"
 
 namespace png {
 	struct parameterControllerType {
@@ -41,6 +42,7 @@ namespace png {
 		std::string animationClip;
 		bool loop;
 		std::vector<transitionControllerType> transitions;
+		Vector2DType position;
 	};
 
 	class controllerType{

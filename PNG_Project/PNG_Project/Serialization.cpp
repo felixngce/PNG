@@ -15,6 +15,7 @@
 
 #include "Component.h"
 #include "Controller.h"
+#include "AnimationClip.h"
 #include "Assets.h"
 namespace png {
 	namespace serialization {
@@ -428,7 +429,7 @@ namespace png {
 			const rapidjson::Value& component = entityObject["Controller Component"];
 
 			if (!component.HasMember("Controller Name") || !component["Controller Name"].IsString()) {
-				std::cerr << "No member audio Name " << "Function: " << __FUNCSIG__ << std::endl;
+				std::cerr << "No Contoller Name " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
 			dataRef.controller = component["Controller Name"].GetString();
@@ -495,11 +496,21 @@ namespace png {
 
 
 		// serialization functions for assets
-		void serializeAssetData(const controllerAssetType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
-			(void*)(&data);
-			(void*)(&entityObject);
-			(void*)(&allocator);
+		void serializeAssetData(const controllerAssetType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value asset{ rapidjson::kObjectType };
+
+			rapidjson::Value controllerName;
+			controllerName.SetString(rapidjson::StringRef(data.controllerName.c_str(), data.controllerName.size()));
+			assetObject.AddMember("controller name", controllerName, allocator);
+
+			rapidjson::Value entryState;
+			entryState.SetString(rapidjson::StringRef(data.entryState.c_str(), data.entryState.size()));
+			assetObject.AddMember("entryState", entryState, allocator);
+
 		}
+
+
+
 
 		void deserializeAssetData(controllerAssetType& dataRef, rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("controller name") || !entityObject["controller name"].IsString()) {
@@ -621,20 +632,201 @@ namespace png {
 				return;
 			}
 
+			if (!stateObj.HasMember("position") || !stateObj["position"].IsObject()) {
+				std::cerr << "No State Position" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			const rapidjson::Value& position = stateObj["position"];
+
+
+			if (!position.HasMember("x") || !position["x"].IsNumber()) {
+				std::cerr << "No x value in position" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.position.x = position["x"].GetFloat(); 
+
+			if (!position.HasMember("y") || !position["y"].IsNumber()) {
+				std::cerr << "No y value in position" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.position.y = position["y"].GetFloat();  
+
+
+
 			dataRef.loop = stateObj["loop"].GetBool();
 
-			//if (!stateObj.HasMember("transitions") || !stateObj["transitions"].IsArray()) {
-			//	std::cerr << "No Transitions" << "Function: " << __FUNCSIG__ << std::endl;
-			//	return;
-			//}
-
-			//const rapidjson::Value& transitions = stateObj["transitions"];
-			//for (auto& transition : transitions.GetArray()) {
-			//	transitionControllerType newTransition;
-			//	deserializeAssetData(newTransition, transition);
-			//	dataRef.transitions.push_back(newTransition);
-			//}
 		}
+
+		void serializeAssetData(const stateControllerType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
+
+			rapidjson::Value name;
+			name.SetString(rapidjson::StringRef(data.name.c_str(), data.name.size()));
+			std::cout << "State Name" << data.name << std::endl;
+			assetObject.AddMember("name", name, allocator);
+
+			rapidjson::Value animationClip;
+			animationClip.SetString(rapidjson::StringRef(data.animationClip.c_str(), data.animationClip.size()));
+			assetObject.AddMember("animationClip", animationClip, allocator);
+
+			rapidjson::Value loop;
+			loop.SetBool(data.loop);
+			assetObject.AddMember("loop", loop, allocator);
+
+			rapidjson::Value positionValue(rapidjson::kObjectType);
+			rapidjson::Value xVal;
+			xVal.SetFloat(data.position.x);
+			positionValue.AddMember("x", xVal, allocator);
+
+
+			rapidjson::Value yVal;
+			yVal.SetFloat(data.position.y);
+			positionValue.AddMember("y", yVal, allocator);
+
+			assetObject.AddMember("position", positionValue, allocator);
+
+		}
+
+		void serializeAssetData(const spriteSheetType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
+
+			rapidjson::Value value;
+			value.SetString(rapidjson::StringRef(data.spriteSheetName.c_str(), data.spriteSheetName.size()));
+			assetObject.AddMember("spriteSheetName", value, allocator);
+
+			rapidjson::Value rowsValue;
+			rowsValue.SetUint64(data.rows);
+			assetObject.AddMember("rows", rowsValue, allocator);
+
+			rapidjson::Value columnsValue;
+			columnsValue.SetUint64(data.columns);
+			assetObject.AddMember("columns", columnsValue, allocator);
+
+			rapidjson::Value lastSlicedValue;
+			lastSlicedValue.SetInt64(data.lastModifiedTime);
+			assetObject.AddMember("lastSliced", lastSlicedValue, allocator);
+
+			//entityObject.AddMember("SpriteSheet Component", component, allocator);
+		}
+
+		void deserializeAssetData(spriteSheetType& dataRef, rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("spriteSheetName") || !entityObject["spriteSheetName"].IsString()) {
+				std::cerr << "No SpriteSheet Name" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			//dataRef.name = entityObject["name"].GetString();
+
+			if (!entityObject.HasMember("rows") || !entityObject["rows"].IsInt()) {
+				std::cerr << "No Rows" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.rows = entityObject["rows"].GetInt();
+
+			if (!entityObject.HasMember("columns") || !entityObject["columns"].IsInt()) {
+				std::cerr << "No Columns" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.columns = entityObject["columns"].GetInt();
+
+			if (!entityObject.HasMember("lastSliced") || !entityObject["lastSliced"].IsInt64()) {
+				std::cerr << "No Last Sliced" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.lastModifiedTime = entityObject["lastSliced"].GetInt64();
+
+		}
+
+		void deserializeAssetData(clipEventsType& dataRef, const rapidjson::Value& entityObject) {
+			if (!entityObject.HasMember("time") || !entityObject["time"].IsFloat()) {
+				std::cerr << "No Event Time" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.time = entityObject["time"].GetFloat();
+
+			if (!entityObject.HasMember("type") || !entityObject["type"].IsString()) {
+				std::cerr << "No Rows" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			dataRef.type = entityObject["type"].GetString();
+
+			if (!entityObject.HasMember("functionName") || !entityObject["functionName"].IsString()) {
+				std::cerr << "No Function Name" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.functionName = entityObject["functionName"].GetString();
+
+		}
+
+		void deserializeAssetData(animationClipAssetType& dataRef, rapidjson::Value& entityObject) {
+
+			if (!entityObject.HasMember("stateName") || !entityObject["stateName"].IsString()) {
+				std::cerr << "No State Name" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.stateName = entityObject["stateName"].GetString();
+
+			if (!entityObject.HasMember("spriteSheetName") || !entityObject["spriteSheetName"].IsString()) {
+				std::cerr << "No Sprite Sheet Name" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.spriteSheetName = entityObject["spriteSheetName"].GetString();
+
+			if (!entityObject.HasMember("loop") || !entityObject["loop"].IsBool()) {
+				std::cerr << "No Loop" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.loop = entityObject["loop"].GetBool();
+
+			if (!entityObject.HasMember("duration") || !entityObject["duration"].IsFloat()) {
+				std::cerr << "No Event Duration" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.duration = entityObject["duration"].GetFloat();
+
+			if (!entityObject["events"].IsArray()) {
+				std::cerr << "No Events" << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
+			if (entityObject.HasMember("events")) {
+				const rapidjson::Value& events = entityObject["events"];
+				for (rapidjson::SizeType i = 0; i < events.Size(); i++) {
+					clipEventsType newEvent;
+					deserializeAssetData(newEvent, events[i]);
+					dataRef.events.push_back(newEvent);
+				}
+			}
+
+			if (entityObject.HasMember("sprites")) {
+				rapidjson::Value& sprites = entityObject["sprites"];
+				for (rapidjson::SizeType i = 0; i < sprites.Size(); i++) {
+					if (!sprites[i].HasMember("spriteID") || !sprites[i]["spriteID"].IsInt()) {
+						std::cerr << "No sprite ID" << "Function: " << __FUNCSIG__ << std::endl;
+						return;
+					}
+					if (!sprites[i].HasMember("startTime") || !sprites[i]["startTime"].IsFloat()) {
+						std::cerr << "No sprite Start Time" << "Function: " << __FUNCSIG__ << std::endl;
+						return;
+					}
+					if (!sprites[i].HasMember("endTime") || !sprites[i]["endTime"].IsFloat()) {
+						std::cerr << "No sprite End Time" << "Function: " << __FUNCSIG__ << std::endl;
+						return;
+					}
+
+					dataRef.spriteMap[sprites[i]["spriteID"].GetInt()] = { sprites[i]["startTime"].GetFloat(), sprites[i]["endTime"].GetFloat() };
+
+				}
+			}
+		}
+
+
+
 
 	}
 }

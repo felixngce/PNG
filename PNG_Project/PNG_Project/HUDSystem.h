@@ -120,11 +120,11 @@ namespace png
 		void gridFn();
 		void scriptFn();
 		void animationFn();
-		void animationControllerFn();
+		void animationControllerFn(bool);
 		void spritesheetFn();
 		void colorFn();
 		void textFn();
-
+		void spriteSheetAssetFn();
 		void delComponentFn(componentIDType id);
 		void addComponentFn(componentIDType id);
 		void openAnimationClipEditor();
@@ -138,6 +138,7 @@ namespace png
 		static float timelineEnd;
 		static size_t initialAudioCount;
 		static size_t initialTextureCount;
+		static size_t initialSpriteCount;
 		static size_t initialFontCount;
 		static std::string curRefEntity;
 		static entityType curRefEntityID;
@@ -160,6 +161,7 @@ namespace png
 		static std::string curScript;
 		static int audioBGMItemIndex;
 		static int audioSFXItemIndex;
+		static int spriteIndex;
 		/*End Assets Explorer Here*/
 		
 		static std::map<componentIDType, std::string> components;
@@ -167,13 +169,16 @@ namespace png
 		static std::vector<std::string> selectedComponents;
 		
 		static std::vector<std::string> texKeys;
+		static std::vector<std::string> spriteKeys;
 		static std::vector<std::string> fontPaths;
 		static std::vector<std::string> audioKeys;
 		static std::vector<std::string> audioBGMKeys;
 		static int texCount;
+		static int spriteCount;
 		static int audioSFXCount;
 		static int audioBGMCount;
 		static int selectedTex;
+		static int selectedSprite;
 		static int selectedSFXAudio;
 		static int selectedBGMAudio;
 		//static int selectedPrefab = NO_ENTITY;
@@ -200,6 +205,7 @@ namespace png
 
 		//static std::unordered_map<std::string, audioType> audioBGMMap{};
 		static std::unordered_map<std::string, textureType> textureMap;
+		static std::unordered_map<std::string, spriteSheetType> spriteMap;
 		//static std::vector<std::string> objectNames;
 		static std::unordered_map<entityType, std::string> objectNames;
 		//GLuint loadTexture(fileManagerType);

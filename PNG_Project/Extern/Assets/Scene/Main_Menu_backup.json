@@ -1,0 +1,269 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.39741116762161255,
+                "g": 0.3072856068611145,
+                "b": 0.2074703872203827,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Cloud_Background"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1920.0,
+                "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "Background"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.12058847397565842,
+                "g": 0.48236560821533203,
+                "b": 0.2188948094844818,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.8600000143051147,
+                    "y": 0.8600000143051147
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Menu_Frame"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1623.6800537109375,
+                "Height": 902.1400146484375
+            },
+            "Name Component": {
+                "Entity Name": "Menu_Frame"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000011101101110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 0.22329427301883698,
+                "g": 0.5581521987915039,
+                "b": 0.20068135857582092,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": -150.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.399999976158142,
+                    "y": 1.399999976158142
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Libra_Logo"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 560.0,
+                "Height": 201.59999084472656
+            },
+            "Script Component": {
+                "Script Name": "png.MainMenuController",
+                "Referenced Entities": [
+                    3,
+                    4,
+                    5
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Libra_Logo"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000011101101110",
+                "id": 3
+            },
+            "Color Component": {
+                "r": 0.8843867182731628,
+                "g": 0.5434669852256775,
+                "b": 0.06659823656082153,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 100.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.9599999785423279,
+                    "y": 0.9599999785423279
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Play_Button_Default_Small"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 384.0,
+                "Height": 116.15999603271484
+            },
+            "Script Component": {
+                "Script Name": "png.none",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Start_Button"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000011101101110",
+                "id": 4
+            },
+            "Color Component": {
+                "r": 0.33173173666000366,
+                "g": 0.5745866298675537,
+                "b": 0.32037800550460815,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 276.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.9599999785423279,
+                    "y": 0.9599999785423279
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Quit_Button_Default_Small"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 384.0,
+                "Height": 116.15999603271484
+            },
+            "Script Component": {
+                "Script Name": "png.none",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Quit_Button"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 5
+            },
+            "Color Component": {
+                "r": 0.08970966935157776,
+                "g": 0.987553596496582,
+                "b": 0.5327094197273254,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 20.29278564453125,
+                "y": 33.755340576171875,
+                "z": 10
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 4.0,
+                    "y": 5.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Black_Texture"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 2004.0,
+                "Height": 1260.0
+            },
+            "Name Component": {
+                "Entity Name": "Black_Tint"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000011101101110",
+                "id": 6
+            },
+            "Color Component": {
+                "r": 0.1413162350654602,
+                "g": 0.8974632620811462,
+                "b": 0.011303246021270752,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 1390.0,
+                "y": 0.0,
+                "z": 2
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Stars_BG"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 4704.0,
+                "Height": 1080.0
+            },
+            "Script Component": {
+                "Script Name": "png.StartBGLoop",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Stars_BG"
+            }
+        }
+    ]
+}

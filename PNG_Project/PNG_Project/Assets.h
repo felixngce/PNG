@@ -25,10 +25,13 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "GraphicsInclude.h"
 #include "Debug.h"
 #include "stb_image.h"
+#include "stb_image_write.h"
+
 #include "Audio.h"
 #include "File.h"
 #include "Serialization.h"
 #include "Controller.h"
+#include "AnimationClip.h"
 
 namespace png {
 
@@ -65,6 +68,15 @@ namespace png {
 		int height;
 	};
 
+	struct spriteSheetType {
+		std::string spriteSheetName;
+		std::map<std::string, textureType> spriteMap;
+		textureType spriteSheetTexture;
+		int rows;
+		int columns;
+		std::time_t lastModifiedTime;
+	};
+
 	struct fontType {
 		std::string fontFile;
 	};
@@ -74,7 +86,16 @@ namespace png {
 		std::string entryState;
 		std::vector<parameterControllerType> parameters;
 		std::vector<stateControllerType> states;
+	};
 
+	struct animationClipAssetType {
+		std::string stateName;
+		std::string spriteSheetName;
+		float duration;
+		bool loop;
+		std::vector<clipEventsType> events;
+		// Map: spriteIndex : <startTime, endTime>
+		std::map<int, std::pair<float, float>> spriteMap;
 	};
 
 
@@ -188,7 +209,7 @@ namespace png {
 
 		/*
 			call the function of individual asset type to add assets to the map
-			Prevent the asset with the same type and same name to replace to old asset (To avoid potential memory leak)
+			Prevent the asset with the same type and same name to replace the old asset (To avoid potential memory leak)
 			Template Type is assetsType
 		*/
 		template <typename T, typename... Args>
@@ -208,40 +229,32 @@ namespace png {
 			}
 		}
 
-		//template <typename T>
-		//void addAsset(std::string key, std::string fileName1, std::string fileName2) {
-		//	assetsIDType assetsID = getID<T>();
-		//	std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-		//	assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
-		//	if (typedAsset == nullptr) {
-		//		throw("Fail d_casting for asset");
-		//	}
-		//	else {
-		//		if (!typedAsset->haveAsset(key)) {
-		//			T assetItem{};
-		//			loadAsset<T>(assetItem, fileName1, fileName2);
-		//			typedAsset->pushAsset(key, std::move(assetItem));
-		//		}
-		//	}
-		//}
 
-		/*
-			for assets that create internally in the engine like mesh and shader
-			call the function of individual asset type to add assets to the map
-			Template Type is assetsType
-		*/
-		//template <typename T>
-		//void addAsset(std::string key, T&& assets) {
-		//	assetsIDType assetsID = getID<T>();
-		//	std::unique_ptr<assetsBaseType>& asset = assetsTypeArray[assetsID];
-		//	assetsType<T>* typedAsset = dynamic_cast<assetsType<T>*>(asset.get());
-		//	if (typedAsset == nullptr) {
-		//		throw("Fail d_casting for asset");
-		//	}
-		//	else {
-		//		typedAsset->pushAsset(key, std::move(assets));
-		//	}
-		//}
+		template<typename T>
+		void addMetaData(T&, std::string) = delete;
+
+		template<typename T>
+		void getMetaData(T&, std::string) = delete;
+
+
+		template<>
+		void addMetaData<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
+
+		template<>
+		void getMetaData<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
+
+
+		template<typename T>
+		void editAsset(T&, std::string) = delete;
+
+		template<>
+		void editAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName);
+
+		template<>
+		void editAsset<controllerAssetType>(controllerAssetType& controller, std::string fileName);
+
+		template<>
+		void editAsset<animationClipAssetType>(animationClipAssetType& animationClip, std::string fileName);
 
 
 		template <typename T>
@@ -294,7 +307,7 @@ namespace png {
 		
 		void deleteAllTextureAssets();
 		void deleteAllFontAssets();
-
+		void deleteAllSpriteAssets();
 		void deleteAllAudioAssets();
 
 		FMOD::System* getFMODSystem() const {
@@ -336,6 +349,10 @@ namespace png {
 			throw("No loadAsset Function for assets type");
 		}
 
+		template<typename T>
+		void loadAsset(T& asset, std::string fileName, std::time_t lastModifiedTime) {
+			throw("No loadAsset Function for assets type");
+		}
 
 
 
@@ -349,6 +366,15 @@ namespace png {
 	template<>
 	void assetsManagerType::loadAsset<textureType>(textureType& texture, std::string fileName);
 
+
+	template<>
+	void assetsManagerType::loadAsset<spriteSheetType>(spriteSheetType& spriteSheet, std::string fileName, std::time_t lastModifiedTime);
+
+
+	template<>
+	void assetsManagerType::loadAsset<animationClipAssetType>(animationClipAssetType& animationClip, std::string fileName);
+
+
 	//template specialization function to unload each type of asset
 	template <typename T>
 	void unloadAsset(T&);
@@ -356,6 +382,8 @@ namespace png {
 	void unloadAsset(audioType&);
 	template<>
 	void unloadAsset(textureType&);
+	template<>
+	void unloadAsset(spriteSheetType&);
 	template<>
 	void unloadAsset(fontType&);
 	template<>

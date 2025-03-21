@@ -38,6 +38,9 @@ namespace png {
 	struct transitionControllerType;
 	struct stateControllerType;
 	struct controllerAssetType;
+	struct spriteSheetType;
+	struct animationClipAssetType;
+	struct clipEventsType;
 
 	namespace serialization {
 
@@ -84,11 +87,31 @@ namespace png {
 		void serializeComponentData(const animatorComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeComponentData(animatorComponentType& dataRef, rapidjson::Value& entityObject);
 
+
+		// Assets Serialization
+		void serializeAssetData(const spriteSheetType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeAssetData(spriteSheetType& data, rapidjson::Value& entityObject);
+
+		void serializeAssetData(const controllerAssetType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeAssetData(controllerAssetType& data, rapidjson::Value& entityObject);
+
+		void serializeAssetData(const parameterControllerType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeAssetData(parameterControllerType& data, rapidjson::Value& entityObject);
+
+		void serializeAssetData(const conditionsControllerType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeAssetData(conditionsControllerType& data, rapidjson::Value& entityObject);
+
+		void serializeAssetData(const transitionControllerType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeAssetData(transitionControllerType& data, rapidjson::Value& entityObject);
+
+		void serializeAssetData(const stateControllerType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeAssetData(stateControllerType& data, rapidjson::Value& entityObject);
+
+		void serializeAssetData(const animationClipAssetType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeAssetData(animationClipAssetType& data, rapidjson::Value& entityObject);
+
+		void serializeAssetData(const clipEventsType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeAssetData(clipEventsType& data, rapidjson::Value& entityObject);
 
 	}
 }
