@@ -2663,6 +2663,7 @@ namespace png
 	}
 	void HUDSystem::animationControllerFn(bool controllerSwitch){
 		static int selectedStateIndex = -1;
+		static int selectedTransitionIndex = -1;
 		/*Animation Controller Editor starts here*/
 		if (componentFactory.hasComponent<animatorComponentType>(HUDSystem::selectedEntity)) {
 			std::string controllerName = componentFactory.getComponentData<animatorComponentType>(HUDSystem::selectedEntity).controller;
@@ -2721,48 +2722,114 @@ namespace png
 			if (selectedStateIndex >= 0) {
 				stateControllerType& selectedState = selectedController.states[selectedStateIndex];
 				ImGui::SeparatorText("State Settings");
-				char stateNameBuffer[256] = "";
-				strncpy_s(stateNameBuffer, selectedState.name.c_str(), sizeof(stateNameBuffer));
-				if (ImGui::InputText("State Name", stateNameBuffer, IM_ARRAYSIZE(stateNameBuffer))) {
-					selectedState.name = stateNameBuffer;
-				}
+					char stateNameBuffer[256] = "";
+					strncpy_s(stateNameBuffer, selectedState.name.c_str(), sizeof(stateNameBuffer));
+					if (ImGui::InputText("State Name", stateNameBuffer, IM_ARRAYSIZE(stateNameBuffer))) {
+						selectedState.name = stateNameBuffer;
+					}
 
-				char clipNameBuffer[256] = "";
-				strncpy_s(clipNameBuffer, selectedState.animationClip.c_str(), sizeof(clipNameBuffer));
-				if (ImGui::InputText("Clip Name", clipNameBuffer, IM_ARRAYSIZE(clipNameBuffer))) {
-					selectedState.animationClip = clipNameBuffer;
-				}
+					char clipNameBuffer[256] = "";
+					strncpy_s(clipNameBuffer, selectedState.animationClip.c_str(), sizeof(clipNameBuffer));
+					if (ImGui::InputText("Clip Name", clipNameBuffer, IM_ARRAYSIZE(clipNameBuffer))) {
+						selectedState.animationClip = clipNameBuffer;
+					}
 
-				ImGui::Checkbox("Loop", &selectedState.loop);
+					ImGui::Checkbox("Loop", &selectedState.loop);
 
 				ImGui::SeparatorText("Transitions");
-				for (auto& transition : selectedState.transitions) {
-					char toStateBuffer[256] = "";
-					strncpy_s(toStateBuffer, selectedState.name.c_str(), sizeof(toStateBuffer));
-					if (ImGui::InputText("To State", stateNameBuffer, IM_ARRAYSIZE(stateNameBuffer))) {
-						transition.toState = toStateBuffer;
+					if (ImGui::Button("+"))
+					{
+						transitionControllerType newTransition;
+						newTransition.toState = "";
+						newTransition.exitTime = 0.0f;
+						newTransition.transitionDuration = 0.0f;
+						selectedState.transitions.push_back(newTransition);
 					}
-					ImGui::InputFloat("##Exit Time",&transition.exitTime, 0.1f, 0.1f, "%.1f");
-					ImGui::SameLine();
-					ImGui::Text("Exit Time");
+					ImGui::SameLine(); // Make sure the buttons appear side by side
+					if (ImGui::Button("-"))
+					{
+					}
+					// Example dropdowns in the sidebar
+					//if (ImGui::BeginCombo("Transition Select", selectedTransitionIndex >= 0 ? selectedController.states[selectedStateIndex].transitions[selectedTransitionIndex].toState.c_str() : "Select Transition")) {
 
-					ImGui::InputFloat("##Transition Time", &transition.transitionDuration, 0.1f, 0.1f, "%.1f");
-					ImGui::SameLine();
-					ImGui::Text("Transition Time");
-					ImGui::Spacing();
+					//	for (size_t i = 0; i < selectedController.states[selectedStateIndex].transitions.size(); i++) {
+					//		bool isSelected = (i == selectedTransitionIndex);
+					//		if (ImGui::Selectable(selectedController.states[selectedStateIndex].transitions[i].toState.c_str(), isSelected)) {
+					//			selectedTransitionIndex = static_cast<int>(i); // Store the index
+					//		}
+					//		if (isSelected) {
+					//			ImGui::SetItemDefaultFocus();
+					//		}
+					//	}
 
-					ImGui::Text("Conditions");
-					ImGui::Separator();
-					for (auto& condition : transition.conditions) {
-						char parameterConditionBuffer[256] = "";
-						strncpy_s(parameterConditionBuffer, condition.parameter.c_str(), sizeof(parameterConditionBuffer));
-						if (ImGui::InputText("Condition Name", parameterConditionBuffer, IM_ARRAYSIZE(parameterConditionBuffer))) {
-							condition.parameter = parameterConditionBuffer;
+					//	ImGui::EndCombo();
+					//}
+					//if (selectedTransitionIndex >= 0) {
+					//	auto& selectedTransition = selectedController.states[selectedStateIndex].transitions[selectedTransitionIndex];
+					//	ImGui::InputFloat("##Exit Time", &selectedTransition.exitTime, 0.1f, 0.1f, "%.1f");
+					//	ImGui::SameLine();
+					//	ImGui::Text("Exit Time");
+
+					//	ImGui::InputFloat("##Transition Time", &selectedTransition.transitionDuration, 0.1f, 0.1f, "%.1f");
+					//	ImGui::SameLine();
+					//	ImGui::Text("Transition Time");
+					//	ImGui::Spacing();
+
+					//	ImGui::Text("Conditions");
+					//	ImGui::Separator();
+					//	for (auto& condition : selectedTransition.conditions) {
+					//		char parameterConditionBuffer[256] = "";
+					//		strncpy_s(parameterConditionBuffer, condition.parameter.c_str(), sizeof(parameterConditionBuffer));
+					//		if (ImGui::InputText("Condition Name", parameterConditionBuffer, IM_ARRAYSIZE(parameterConditionBuffer))) {
+					//			condition.parameter = parameterConditionBuffer;
+					//		}
+
+
+					//	}
+					//}
+					for (auto& transition : selectedState.transitions) {
+						if (ImGui::BeginCombo("To Move To", !transition.toState.empty() ? transition.toState.c_str() : "Select Transition")) {
+							static int selectedTransitionIndex2 = -1;
+
+							// Loop through all states to allow transition selection
+							for (size_t i = 0; i < selectedController.states.size(); i++) {
+								bool isSelected = (transition.toState == selectedController.states[i].name); // Check if the transition is pointing to this state
+
+								if (ImGui::Selectable(selectedController.states[i].name.c_str(), isSelected)) {
+									// When selected, update the transition's toState to the selected state
+									transition.toState = selectedController.states[i].name;
+									selectedTransitionIndex2 = static_cast<int>(i); // Update the index to reflect the selected state
+								}
+
+								// Set focus on the selected item
+								if (isSelected) {
+									ImGui::SetItemDefaultFocus();
+								}
+							}
+
+							ImGui::EndCombo();
 						}
+						ImGui::InputFloat("##Exit Time",&transition.exitTime, 0.1f, 0.1f, "%.1f");
+						ImGui::SameLine();
+						ImGui::Text("Exit Time");
+
+						ImGui::InputFloat("##Transition Time", &transition.transitionDuration, 0.1f, 0.1f, "%.1f");
+						ImGui::SameLine();
+						ImGui::Text("Transition Time");
+						ImGui::Spacing();
+
+						ImGui::Text("Conditions");
+						ImGui::Separator();
+						for (auto& condition : transition.conditions) {
+							char parameterConditionBuffer[256] = "";
+							strncpy_s(parameterConditionBuffer, condition.parameter.c_str(), sizeof(parameterConditionBuffer));
+							if (ImGui::InputText("Condition Name", parameterConditionBuffer, IM_ARRAYSIZE(parameterConditionBuffer))) {
+								condition.parameter = parameterConditionBuffer;
+							}
 						
 
+						}
 					}
-				}
 				ImGui::SeparatorText("Conditions");
 
 				if (ImGui::Button("Save")) {

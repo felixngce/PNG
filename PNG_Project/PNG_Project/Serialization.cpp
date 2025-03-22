@@ -587,6 +587,24 @@ namespace png {
 
 		}
 
+		void serializeAssetData(const transitionControllerType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value toState;
+			toState.SetString(rapidjson::StringRef(data.toState.c_str(), data.toState.size()));
+			entityObject.AddMember("toState", toState, allocator);
+
+
+			rapidjson::Value exitTime;
+			exitTime.SetFloat(roundf(data.exitTime * 10.f) / 10.f);
+			std::cout << "Exit Time" << (data.exitTime * 10.f) / 10.f << std::endl;
+			entityObject.AddMember("exitTime", exitTime, allocator);
+
+			rapidjson::Value transitionDuration;
+			transitionDuration.SetFloat(roundf(data.transitionDuration * 10.f) / 10.f);
+			std::cout << "Transition Duration" << (data.transitionDuration * 10.f) / 10.f << std::endl;
+			entityObject.AddMember("transitionDuration", transitionDuration, allocator);
+
+		}
+
 
 		void deserializeAssetData(transitionControllerType& dataRef, rapidjson::Value& transitionObj) {
 			if (!transitionObj.HasMember("toState") || !transitionObj["toState"].IsString()) {

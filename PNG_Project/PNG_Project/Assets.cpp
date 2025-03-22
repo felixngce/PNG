@@ -563,11 +563,20 @@ namespace png {
 		rapidjson::Value assetJSONObj(rapidjson::kObjectType);
 		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
 		serialization::serializeAssetData(controller, assetJSONObj, allocator);
-
 		rapidjson::Value statesJSONArr(rapidjson::kArrayType);
+		//Serialization of each state
 		for (int i = 0; i < controller.states.size(); i++) {
 			rapidjson::Value stateObj(rapidjson::kObjectType);
 			serialization::serializeAssetData(controller.states[i], stateObj, allocator);
+			rapidjson::Value transitionsJSONArr(rapidjson::kArrayType);
+			//Serialization of each transition within each state
+			for (int j = 0; j < controller.states[i].transitions.size(); j++) {
+				rapidjson::Value transitionObj(rapidjson::kObjectType);
+				serialization::serializeAssetData(controller.states[i].transitions[j], transitionObj, allocator);
+				rapidjson::Value conditionsJSONArr(rapidjson::kArrayType);
+				transitionsJSONArr.PushBack(transitionObj, allocator);
+			}
+			stateObj.AddMember("transitions", transitionsJSONArr, allocator);
 			statesJSONArr.PushBack(stateObj, allocator);
 		}
 		assetJSONObj.AddMember("states", statesJSONArr, allocator);
