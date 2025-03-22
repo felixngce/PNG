@@ -29,6 +29,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "DragAndDrop.h"
 #include "iostream"
 #include <cstdio>  // For snprintf
+#include <random> // For adding States
 
 namespace png
 {
@@ -458,11 +459,13 @@ namespace png
 		(void)camera;
 		////Update the entitiesArr every loop here
 		entitiesArr.clear();
+
 		for (entityType i{}; i < componentFactory.getMaxEntity(); ++i) {
 			if (componentFactory.entityIsActive(i)) {
 				entitiesArr.emplace_back(i);
 			}
 			if (entityCount == componentFactory.getEntityCount()) {
+				std::cout << "Hit" << '\n';
 				break;
 			}
 		}
@@ -2802,7 +2805,10 @@ namespace png
 				UnclashStatePos = { selectedController.states[i].position.x, selectedController.states[i].position.x };
 				for (size_t j = 0; j < selectedController.states.size() ; j++) {
 					auto& state2 = selectedController.states[j];
-					if (state2.name == state.transitions[0].toState) {
+					if (state.transitions.size() == 0) {
+						continue;
+					}
+ 					if (state2.name == state.transitions[0].toState) {
 						//auto& state2 = selectedController.states[i+1];
 						ImVec2 startPos = { windowPos.x + state.position.x,windowPos.y + state.position.y };
 						ImVec2 endPos = { windowPos.x + state2.position.x,windowPos.y + state2.position.y };
@@ -2841,6 +2847,8 @@ namespace png
 				}
 				
 			}
+
+			bool stateDrag = false;
 			// Loop through the states to display them
 			for (size_t i = 0; i < selectedController.states.size(); i++) {
 				auto& state = selectedController.states[i];
@@ -2871,7 +2879,8 @@ namespace png
 					// This state was clicked, open the animation clip editor window for this state
 					clipEditorOpen = true;
 				}
-				if (ImGui::IsMouseDown(0) && ImGui::IsMouseDragging(0) && ImGui::IsMouseHoveringRect(statePos, statePos2)){
+				if (ImGui::IsMouseDown(0) && ImGui::IsMouseDragging(0) && ImGui::IsMouseHoveringRect(statePos, statePos2) && !stateDrag){
+					stateDrag = true;
 					std::cout << "STATE POS X" << state.position.x <<std::endl;
 					std::cout << "STATE POS Y" << state.position.y << std::endl;
 					
@@ -2926,7 +2935,17 @@ namespace png
 				};*/
 
 				stateControllerType stateCon{};
-				stateCon.position = { 0, 0 };
+				std::random_device rd;  // Obtain a random seed from the system
+				std::mt19937 gen(rd()); // Mersenne Twister random number generator
+				std::uniform_int_distribution<> disX(0, 500);
+				float randX = static_cast<float>(disX(gen));
+				std::uniform_int_distribution<> disY(0, 250);
+				float randY = static_cast<float>(disY(gen));
+				stateCon.name = "State" + std::to_string(selectedController.states.size());
+				stateCon.animationClip = "Clip" + std::to_string(selectedController.states.size());
+				stateCon.loop = false;
+				stateCon.position = { randX, randY};
+				std::cout << "RAND X" << randX << "RAND Y" << randY << std::endl;
 				selectedController.states.push_back(stateCon);
 
 			}

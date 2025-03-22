@@ -234,6 +234,7 @@
     </ClInclude>
     <ClInclude Include="CommandManager.h" />
     <ClInclude Include="Command.h" />
+    <ClInclude Include="stb_image_write.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
