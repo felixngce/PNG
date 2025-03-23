@@ -249,14 +249,14 @@ namespace png
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
-            
+
             #endregion
 
             #region Camera Movement
             if (!camTransit)
             {
                 float x = 0.0f;
-                float y = -(1030.0f);
+                float y = -(1300.0f);
                 cameraType.setPosition(x, y);
             }
 
@@ -265,7 +265,7 @@ namespace png
                 cameraType.getPosition(out currentCameraPos);
                 targetY = currentCameraPos.y + 10.0f;
 
-                if (currentCameraPos.y > -(1030.0f))
+                if (currentCameraPos.y > -(1300.0f))
                 {
                     currentCameraPos.y -= camSpeed * 2;
 
@@ -279,12 +279,12 @@ namespace png
                 }
 
             }
-            
 
-                #endregion
+
+            #endregion
 
             #region UI
-            
+
             inputType.getCurMousePos(out vector2DType mousePos);
             //mousePos.y -= 1030f;
             #region Level 1 Button
@@ -892,5 +892,8 @@ namespace png
             color.a = 0;
             colorClass.color = color;
         }
+
     }
+
+
 }

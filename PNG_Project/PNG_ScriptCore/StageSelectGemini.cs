@@ -115,7 +115,8 @@ namespace png
         float camSpeed = 5.0f;
 
         public static bool camTransit = true;
-       
+        bool isCameraMovingBack = false;
+
 
         void onCreate()
         {
@@ -306,6 +307,7 @@ namespace png
             if (transitToLevel_back)
             {
 
+
                 sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 0);
 
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
@@ -319,7 +321,7 @@ namespace png
             if (!camTransit)
             {
                 float x = 0.0f;
-                float y = -(1060.0f);
+                float y = -(1300.0f);
                 cameraType.setPosition(x, y);
             }
 
@@ -328,7 +330,7 @@ namespace png
                 cameraType.getPosition(out currentCameraPos);
                 targetY = currentCameraPos.y + 10.0f;
 
-                if (currentCameraPos.y > -(1060.0f))
+                if (currentCameraPos.y > -(1300.0f))
                 {
                     currentCameraPos.y -= camSpeed * 2;
 
@@ -343,10 +345,35 @@ namespace png
 
             }
 
+            if (isCameraMovingBack)
+            {
+
+                cameraType.getPosition(out currentCameraPos);
+                if (currentCameraPos.y < 0.0f)
+                {
+                    currentCameraPos.y += camSpeed * 2;
+
+                    // Clamp to the target position to prevent overshooting
+                    if (currentCameraPos.y < targetY)
+                    {
+                        currentCameraPos.y = targetY;
+                    }
+
+                    cameraType.setPosition(currentCameraPos);
+                }
+                cameraType.getPosition(out currentCameraPos);
+                if ((currentCameraPos.y - targetY) == 0.00f)
+                {
+                    transitToLevel_back = true;
+                    isCameraMovingBack = false; // stop further movement
+                }
+
+            }
+
 
             #endregion
-            
-            
+
+
             #region UI
             inputType.getCurMousePos(out vector2DType mousePos);
             //mousePos.y -= 1060f;
@@ -937,8 +964,20 @@ namespace png
 
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT) && newTex.textureName != "Button Level_Locked")
                 {
+                    
                     audioType.playSFX("StartGame");
-                    transitToLevel_back = true;
+                   
+
+                    #region Camera Movement
+                    cameraType.getPosition(out currentCameraPos);
+                    targetY = currentCameraPos.y + 1300.0f;
+
+                    isCameraMovingBack = true;
+
+
+
+
+                    #endregion
                 }
             }
             else

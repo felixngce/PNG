@@ -94,7 +94,7 @@ namespace png
 
             if (transitToGeminiLevelSelect)
             {
-                sceneType.endSceneTransition("Stage_Select_Gemini", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition("Stage_Select_Gemini_2", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
