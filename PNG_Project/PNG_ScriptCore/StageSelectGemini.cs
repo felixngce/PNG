@@ -314,7 +314,9 @@ namespace png
             #region Camera Movement
             if (camTransit)
             {
-                camTransit = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, 2);
+                //Camera movement only happen if coming from stage select scene
+                double transTime = sceneType.getLastScene() == "Stage_Select" ? 2 : 0;
+                camTransit = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, transTime);
             }
             #endregion
 
@@ -888,9 +890,9 @@ namespace png
             }
             else
             {
-                toggleHighlightLevelButton(false, Level_11_Btn);
+                toggleHighlightLevelButton(false, Level_12_Btn);
                 MakePopUpInvisible();
-                onUILevel_11 = false;
+                onUILevel_12 = false;
             }
             #endregion
 
@@ -955,28 +957,28 @@ namespace png
             #region cam movement
             vector2DType camPosition;
             cameraType.getPosition(out camPosition);
-            camPosition.y = defaultCamPosition.y * (float)(accumulatedTime / transitionTime);
+            camPosition.y = transitionTime == 0.0 ? defaultCamPosition.y : defaultCamPosition.y * (float)(accumulatedTime / transitionTime);
             cameraType.setPosition(camPosition);
             #endregion
         }
 
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
-            #region Visual Transition
-            colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
-            colorType color = colorClass.color;
-            color.a = (float)(accumulatedTime / transitionTime);
-            colorClass.color = color;
-            #endregion
+            //#region Visual Transition
+            //colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+            //colorType color = colorClass.color;
+            //color.a = (float)(accumulatedTime / transitionTime);
+            //colorClass.color = color;
+            //#endregion
 
-            #region Audio Transition
-            if (accumulatedTime > transitionTime - 0.5)
-            {
-                audioType.stopBGM();
-                accumulatedTime = transitionTime - 0.5;
-            }
-            audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
-            #endregion
+            //#region Audio Transition
+            //if (accumulatedTime > transitionTime - 0.5)
+            //{
+            //    audioType.stopBGM();
+            //    accumulatedTime = transitionTime - 0.5;
+            //}
+            //audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
+            //#endregion
         }
 
         private void backTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)

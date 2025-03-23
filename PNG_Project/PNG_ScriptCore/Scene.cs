@@ -93,12 +93,12 @@ namespace png
         {
             if (entering)
             {
+                transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);
                 if (accumulatedTransTime >= transTime)
                 {
                     entering = false;
                     return true;
                 }
-                transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);
                 accumulatedTransTime += dt;
             }
             else
@@ -127,6 +127,11 @@ namespace png
         public static bool isSceneRestarted()
         {
             return lastScene == getCurrentScene();
+        }
+
+        public static string getLastScene()
+        {
+            return lastScene;
         }
 
         private static double accumulatedTransTime;

@@ -3,6 +3,6 @@ kCompleted
 kCompleted
 kCompleted
 kCompleted
-kIncomplete
-kUnavailable
-kUnavailable
+kCompleted
+kCompleted
+kCompleted
