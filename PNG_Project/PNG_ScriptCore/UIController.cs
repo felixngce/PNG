@@ -30,6 +30,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static System.TimeZoneInfo;
+using static System.Runtime.CompilerServices.RuntimeHelpers;
 
 namespace png
 {
@@ -106,6 +107,18 @@ namespace png
                 }
                 #endregion
             }
+
+            // cheat code
+
+            // if press W you win the level
+            if (inputType.isKeyClicked(keycodeType.kW))
+            {
+                gameController.Instance.handleWin();
+            }
+
+            
+
+
         }
 
         public void Restart()
@@ -285,42 +298,15 @@ namespace png
                 return "Stage_Select_Gemini";
             }
 
-            // else if (sceneType.getCurrentScene() == "Game_Gemini-12")
-            // {
-            //     StageSelectGemini.camTransit = false;
-            //                     return "Stage_Select";
-
-            // }
-
-
-            //else if (sceneType.getCurrentScene() == "Game_Gemini-8")
-            //{
-            //    return "Game_Gemini-9";
-            //}
-            //else if (sceneType.getCurrentScene() == "Game_Gemini-9")
-            //{
-            //    return "Game_Gemini-10";
-            //}
-            //else if (sceneType.getCurrentScene() == "Game_Gemini-10")
-            //{
-            //    return "Game_Gemini-11";
-            //}
-            //else if (sceneType.getCurrentScene() == "Game_Gemini-11")
-            //{
-            //    return "Game_Gemini-12";
-            //}
-            //else if (sceneType.getCurrentScene() == "Game_Gemini-12")
-            //{
-            //    return "Stage_Select";
-            //}
-
-            /*else if (sceneType.getCurrentScene() == "Game_Gemini-12")
-            {
-                return "Stage_Select";
-            }*/
             #endregion
+
+           
 
             return "Main_Menu"; // default
         }
+
+
+
+        
     }
 }
