@@ -25,6 +25,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace png
@@ -52,10 +53,20 @@ namespace png
         private vector2DType geminiTexSize;
         private vector2DType backBtnTexSize;
         private vector2DType blackScreenTexSize;
+
+        private textComponentType stageCounterText;
+
+        private colorComponentType geminiUnlockedImgColor;
+        private bool showGeminiImage = false;
+        private double geminiImageTimer = 0.0;
+        private bool geminiCompletionImageShown = false;
+
         void onCreate()
         {
             transitToLibraLevelSelect = false;
+             geminiCompletionImageShown = false;
             transitToGeminiLevelSelect = false;
+
             transitToMainMenu = false;
 
             //PlayCustomBGAnimation();
@@ -76,6 +87,11 @@ namespace png
             Array.Resize(ref transEntity, refEntity.Count() - 3);
             transEntity[0] = refEntity[3];
 
+            stageCounterText = refEntity[4].getComponent<textComponentType>();
+
+            geminiUnlockedImgColor = refEntity[5].getComponent<colorComponentType>();
+
+
             cameraType.setPosition(cameraType.defaultCameraPos);
             //Play BGM
             audioType.playBGM("MainBGM");
@@ -84,6 +100,15 @@ namespace png
 
         void onUpdate(double dt)
         {
+            Console.WriteLine($"{ProgressionController.GetUnlockedStageCount()}/12 Stages Unlocked");
+            Console.WriteLine($"{ProgressionController.AreAllLevelsCompleted("Libra", 8)} isit true???");
+
+            int unlockedStages = ProgressionController.GetUnlockedStageCount();
+           // int totalStages = 8;
+            textType newText = stageCounterText.text;
+            newText.textName = $"{unlockedStages}/12";
+            stageCounterText.text = newText;
+
             #region Start Game
             if (transitToLibraLevelSelect)
             {
@@ -135,6 +160,14 @@ namespace png
             #region Gemini Button
             if (Utility.isAonB(mousePos, geminiBtn.pos, geminiTexSize.x, geminiTexSize.y))
             {
+                if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+                {
+                    // Show locked state
+                    toggleHighlightGeminiButton(false); // optional: use a locked visual
+                    Console.WriteLine("Gemini is locked until Libra is completed.");
+                    return;
+                }
+
                 if (!onUIGemini)
                 {
                     audioType.playSFX("UIHover");
@@ -180,6 +213,37 @@ namespace png
             }
             #endregion
             #endregion
+            if (!geminiCompletionImageShown && ProgressionController.AreAllLevelsCompleted("Libra", 8))
+            {
+                
+                showGeminiImage = true;
+                geminiImageTimer = 5.0; // Show for 5 seconds
+                geminiCompletionImageShown = true;
+
+                Console.WriteLine("Libra completed! Showing Gemini image for 5 seconds.");
+            }
+
+            // Show image while timer is active
+            if (showGeminiImage)
+            {
+                geminiImageTimer -= dt;
+
+                colorType color = geminiUnlockedImgColor.color;
+                color.a = 1.0f;
+                geminiUnlockedImgColor.color = color;
+
+                if (geminiImageTimer <= 0.0)
+                {
+                    // Hide the image
+                    color.a = 0.0f;
+                    geminiUnlockedImgColor.color = color;
+
+                    showGeminiImage = false;
+
+                    Console.WriteLine("Hiding image after 5 seconds.");
+                }
+            }
+
         }
 
         private async void PlayCustomBGAnimation()
@@ -220,7 +284,14 @@ namespace png
         {
             textureComponentType tileTex = geminiBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
-            newTex.textureName = isHighlight ? "Stage_Button_Gemini_Glow" : "Stage_Button_Gemini";
+
+            if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+            {
+                newTex.textureName = "Stage_Button_Gemini_Locked";
+            }
+            else { 
+                newTex.textureName = isHighlight ? "Stage_Button_Gemini_Glow" : "Stage_Button_Gemini";
+            }
             tileTex.texture = newTex;
         }
 
@@ -250,5 +321,6 @@ namespace png
             audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
             #endregion
         }
+
     }
 }

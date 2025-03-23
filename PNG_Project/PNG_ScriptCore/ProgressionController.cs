@@ -153,6 +153,38 @@ namespace png
             }
         }
 
+
+        public static bool AreAllLevelsCompleted(string stage, int totalLevels)
+        {
+            for (int i = 1; i <= totalLevels; i++)
+            {
+                levelstatus status = ProgressionController.Instance.getLevelStatus(stage, i);
+                if (status != levelstatus.kCompleted)
+                    return false; // As soon as one is not completed, return false
+            }
+            return true; // All are completed
+        }
+
+        public static readonly Dictionary<string, int> stageLevelCount = new Dictionary<string, int>()
+        {
+            { "Libra", 8 },
+            { "Gemini", 12 },
+           // { "Aquarius", 5 }
+        };
+
+        public static int GetUnlockedStageCount()
+        {
+            int count = 1;
+
+            foreach (var kvp in stageLevelCount)
+            {
+                if (AreAllLevelsCompleted(kvp.Key, kvp.Value))
+                    count++;
+            }
+
+            return count;
+        }
+
         private static ProgressionController instance;
         private Dictionary<string, levelstatus[]> allStages = new Dictionary<string, levelstatus[]>();
         private gameLevelType gameLevel = new gameLevelType();

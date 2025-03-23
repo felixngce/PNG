@@ -107,6 +107,8 @@ namespace png
         private vector2DType TexSize_backBtn;
         private vector2DType LevelLockPopUpTexSize;
         private vector2DType blackScreenTexSize;
+        
+
 
         vector2DType currentCameraPos;
         //public static vector2DType defaultCameraPos = new vector2DType(0.0f, 0.0f);
