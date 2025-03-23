@@ -92,7 +92,6 @@ namespace png {
 		std::string stateName;
 		std::string spriteSheetName;
 		float duration;
-		bool loop;
 		std::vector<clipEventsType> events;
 		// Map: spriteIndex : <startTime, endTime>
 		std::map<int, std::pair<float, float>> spriteMap;

@@ -41,6 +41,7 @@ namespace png {
 	struct spriteSheetType;
 	struct animationClipAssetType;
 	struct clipEventsType;
+	struct clipSpriteType;
 
 	namespace serialization {
 
@@ -112,6 +113,9 @@ namespace png {
 
 		void serializeAssetData(const clipEventsType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
 		void deserializeAssetData(clipEventsType& data, rapidjson::Value& entityObject);
+
+		void serializeAssetData(const clipSpriteType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator);
+		void deserializeAssetData(clipSpriteType& data, rapidjson::Value& entityObject);
 
 	}
 }

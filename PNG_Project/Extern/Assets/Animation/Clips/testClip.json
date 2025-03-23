@@ -4,9 +4,7 @@
         "spriteSheetName": "Test_SS1",
   
         "duration": 3.0,
-  
-        "loop": true,
-  
+    
         "events": [
           {
             "time": 0.0,

@@ -758,6 +758,60 @@ namespace png {
 
 		}
 
+		void serializeAssetData(const animationClipAssetType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value component{ rapidjson::kObjectType };
+
+			rapidjson::Value stateName;
+			stateName.SetString(rapidjson::StringRef(data.stateName.c_str(), data.stateName.size()));
+			assetObject.AddMember("stateName", stateName, allocator);
+
+			rapidjson::Value spriteSheetName;
+			spriteSheetName.SetString(rapidjson::StringRef(data.spriteSheetName.c_str(), data.spriteSheetName.size()));
+			assetObject.AddMember("spriteSheetName", spriteSheetName, allocator);
+
+			rapidjson::Value duration;
+			duration.SetFloat(data.duration);
+			assetObject.AddMember("duration", duration, allocator);
+
+			rapidjson::Value events{ rapidjson::kArrayType };
+			for (const auto& event : data.events) {
+				rapidjson::Value eventValue{ rapidjson::kObjectType };
+				rapidjson::Value time;
+				time.SetFloat(event.time);
+				eventValue.AddMember("time", time, allocator);
+
+				rapidjson::Value type;
+				type.SetString(rapidjson::StringRef(event.type.c_str(), event.type.size()));
+				eventValue.AddMember("type", type, allocator);
+
+				rapidjson::Value functionName;
+				functionName.SetString(rapidjson::StringRef(event.functionName.c_str(), event.functionName.size()));
+				eventValue.AddMember("functionName", functionName, allocator);
+
+				events.PushBack(eventValue, allocator);
+			}
+			assetObject.AddMember("events", events, allocator);
+
+			rapidjson::Value sprites{ rapidjson::kArrayType };
+			for (const auto& sprite : data.spriteMap) {
+				rapidjson::Value spriteValue{ rapidjson::kObjectType };
+				rapidjson::Value spriteID;
+				spriteID.SetInt(sprite.first);
+				spriteValue.AddMember("spriteID", spriteID, allocator);
+
+				rapidjson::Value startTime;
+				startTime.SetFloat(sprite.second.first);
+				spriteValue.AddMember("startTime", startTime, allocator);
+
+				rapidjson::Value endTime;
+				endTime.SetFloat(sprite.second.second);
+				spriteValue.AddMember("endTime", endTime, allocator);
+
+				sprites.PushBack(spriteValue, allocator);
+			}
+			assetObject.AddMember("sprites", sprites, allocator);
+		}
+
 		void deserializeAssetData(clipEventsType& dataRef, const rapidjson::Value& entityObject) {
 			if (!entityObject.HasMember("time") || !entityObject["time"].IsFloat()) {
 				std::cerr << "No Event Time" << "Function: " << __FUNCSIG__ << std::endl;
@@ -779,6 +833,7 @@ namespace png {
 			}
 			dataRef.functionName = entityObject["functionName"].GetString();
 
+
 		}
 
 		void deserializeAssetData(animationClipAssetType& dataRef, rapidjson::Value& entityObject) {
@@ -795,11 +850,6 @@ namespace png {
 			}
 			dataRef.spriteSheetName = entityObject["spriteSheetName"].GetString();
 
-			if (!entityObject.HasMember("loop") || !entityObject["loop"].IsBool()) {
-				std::cerr << "No Loop" << "Function: " << __FUNCSIG__ << std::endl;
-				return;
-			}
-			dataRef.loop = entityObject["loop"].GetBool();
 
 			if (!entityObject.HasMember("duration") || !entityObject["duration"].IsFloat()) {
 				std::cerr << "No Event Duration" << "Function: " << __FUNCSIG__ << std::endl;

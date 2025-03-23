@@ -127,7 +127,7 @@ namespace png
 		void spriteSheetAssetFn();
 		void delComponentFn(componentIDType id);
 		void addComponentFn(componentIDType id);
-		void openAnimationClipEditor();
+		void openAnimationClipEditor(const stateControllerType& selectedState);
 	private:
 		
 		//Map of Functions

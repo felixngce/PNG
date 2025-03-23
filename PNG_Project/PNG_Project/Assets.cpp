@@ -235,6 +235,7 @@ namespace png {
 		std::vector<fs::path> clipFiles = fileManagerType::getInstance().getFilesByExtension("../Extern/Assets/Animation/Clips", ".json");
 		for (const fs::path& file : clipFiles) {
 			this->addAsset<animationClipAssetType>(file.stem().string(), file.string());
+			std::cout << "Clip Name: " << file.stem().string() << std::endl;
 		}
 
 		//this->setAsset<meshType>("squareMesh", renderingSystemType::createSquareMesh());

@@ -298,11 +298,19 @@ namespace png
 		}
 	}
 
-	void HUDSystem::openAnimationClipEditor() {
+	void HUDSystem::openAnimationClipEditor(const stateControllerType& selectedState) {
 		// This is a simple setup, you can extend it to include an actual animation clip editor UI
 		ImGui::SetNextWindowSize(ImVec2(800, 400)); // Set the size of the animation clip editor window
 		ImGui::Begin("Animation Clip Editor");
 
+		animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(selectedState.animationClip);
+		std::cout << "Clip ssName and duration: " << currClipData.spriteSheetName << " " << currClipData.duration << std::endl;
+		for (auto& i : currClipData.events) {
+			std::cout << "Event: " << i.functionName << " " << i.time << " " << i.type << std::endl;
+		}
+		for (auto& i : currClipData.spriteMap) {
+			std::cout << "Sprite Data: " << i.first << " " << i.second.first << " " << i.second.second << std::endl;
+		}
 		// Display the name of the selected state
 		//ImGui::Text("Editing animation for state: %s", selectedState.name.c_str());
 
@@ -2720,13 +2728,47 @@ namespace png
 			}
 
 			if (selectedStateIndex >= 0) {
-				stateControllerType& selectedState = selectedController.states[selectedStateIndex];
+				selectedState = selectedController.states[selectedStateIndex];
 				ImGui::SeparatorText("State Settings");
 					char stateNameBuffer[256] = "";
 					strncpy_s(stateNameBuffer, selectedState.name.c_str(), sizeof(stateNameBuffer));
 					if (ImGui::InputText("State Name", stateNameBuffer, IM_ARRAYSIZE(stateNameBuffer))) {
 						selectedState.name = stateNameBuffer;
 					}
+
+					std::vector<std::string> clipNames;
+					for (auto& clip : assetsManager.getAllAssets<animationClipAssetType>()) {
+						clipNames.push_back(clip.first);
+					}
+					if (ImGui::BeginCombo("Clip Select", !selectedState.animationClip.empty() ? selectedController.states[selectedStateIndex].animationClip.c_str() : "Select State")) {
+						static int selectedClipIndex = -1;
+						// Display all existing states
+						for (size_t i = 0; i < clipNames.size(); i++) {
+							bool isSelected = (clipNames[i] == selectedState.animationClip);
+							if (ImGui::Selectable(clipNames[i].c_str(), isSelected)) {
+								selectedClipIndex = static_cast<int>(i); // Store the index
+							}
+							if (isSelected) {
+								ImGui::SetItemDefaultFocus();
+							}
+						}
+
+						// Add the "Add New State" option as the last item
+						if (ImGui::Selectable("Add New Clip")) {
+							std::string clipFileName = "newState" + std::to_string(clipNames.size()); // Placeholder; replace with input logic
+							std::string filePath = "../Extern/Assets/Animation/Clips/" + clipFileName + ".json"; // Placeholder; replace with input logic
+							std::ofstream outFile(filePath);
+							outFile.close();
+							// Logic to add a new state
+							animationClipAssetType newClip;
+							assetsManager.addAsset<animationClipAssetType>(clipFileName, filePath);
+							selectedClipIndex = static_cast<int>(clipNames.size()); // Set the new state as selected
+						}
+
+						ImGui::EndCombo();
+					}
+
+
 
 					char clipNameBuffer[256] = "";
 					strncpy_s(clipNameBuffer, selectedState.animationClip.c_str(), sizeof(clipNameBuffer));
@@ -2943,6 +2985,8 @@ namespace png
 				ImGui::GetWindowDrawList()->AddText({ textPos.x, textPos.y }, IM_COL32(0, 0, 0, 255), state.name.c_str());
 
 				if (ImGui::IsMouseClicked(0) && ImGui::IsMouseHoveringRect(statePos, statePos2)) {
+					selectedState = state;
+					selectedStateIndex = i;
 					// This state was clicked, open the animation clip editor window for this state
 					clipEditorOpen = true;
 				}
@@ -3023,12 +3067,13 @@ namespace png
 
 			ImGui::End(); // End the main window
 
+			if (clipEditorOpen) {
+				openAnimationClipEditor(selectedState);
+			}
 			
 		}
 
-		if (clipEditorOpen) {
-			openAnimationClipEditor();
-		}
+
 
 	}
 	void HUDSystem::animationFn() {
