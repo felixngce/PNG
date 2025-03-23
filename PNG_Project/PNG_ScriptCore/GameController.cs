@@ -62,6 +62,17 @@ namespace png
             }
         }
 
+        /*
+            Reset at the start of the level 
+        */
+        public void gameControllerInit()
+        {
+            resetIsWin();
+            setLevelRestarting(false);
+            setRestartBtnGlow(false);
+            setPauseMenuState(gameController.pauseMenuStateType.kPlaying);
+        }
+
         public void setTileCount(int count)
         {
             this.tileCount = count;

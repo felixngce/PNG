@@ -166,50 +166,6 @@ namespace png
 
         }
 
-        //public void SetLEntities(ref entityType[] leftEntities, int row, int col)
-        //{
-        //    this.row = row;
-        //    this.col = col;
-
-        //    Array.Resize(ref leftGrids, leftEntities.Count());
-
-        //    for (int y = 0; y < row; y++)
-        //    {
-        //        for (int x = 0; x < col; x++)
-        //        {
-        //            boardSide side = boardSide.left;
-        //            coordinate coord = new coordinate(x, y, side);
-        //            int entityIndex = (y * col) + x;
-        //            int gridType = getGridType(entityIndex, side);
-        //            entityType tileEntity = getActiveTile(entityIndex, side);
-
-        //            boardGrid grid = new boardGrid(tileEntity, coord, leftEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, leftEntities[entityIndex].entityID);
-        //            leftGrids[entityIndex] = grid;
-        //        }
-        //    }
-        //}
-
-        //public void SetREntities(ref entityType[] rightEntities, int row, int col)
-        //{
-        //    //int rowColSize = (int)Math.Sqrt((double)(rightEntities.Count()));
-        //    Array.Resize(ref rightGrids, rightEntities.Count());
-
-        //    for (int y = 0; y < row; y++)
-        //    {
-        //        for (int x = 0; x < col; x++)
-        //        {
-        //            boardSide side = boardSide.right;
-        //            coordinate coord = new coordinate(x, y, side);
-        //            int entityIndex = (y * col) + x;
-        //            int gridType = getGridType(entityIndex, side);
-        //            entityType tileEntity = getActiveTile(entityIndex, side);
-
-        //            boardGrid grid = new boardGrid(tileEntity, coord, rightEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, rightEntities[entityIndex].entityID);
-        //            rightGrids[entityIndex] = grid;
-        //        }
-        //    }
-        //}
-
         private static BoardController instance;
 
         public static BoardController Instance

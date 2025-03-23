@@ -55,10 +55,7 @@ namespace png
 
             colorType color = colorClass.color;
 
-            gameController.Instance.resetIsWin();
-            gameController.Instance.setLevelRestarting(false);
-            gameController.Instance.setRestartBtnGlow(false);
-            gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPlaying);
+            gameController.Instance.gameControllerInit();
 
             color.a = 1;
             colorClass.color = color;
@@ -109,16 +106,12 @@ namespace png
             }
 
             // cheat code
-
             // if press W you win the level
             if (inputType.isKeyClicked(keycodeType.kW))
             {
                 gameController.Instance.handleWin();
+                ProgressionController.Instance.updateProgression();
             }
-
-            
-
-
         }
 
         public void Restart()
@@ -171,7 +164,6 @@ namespace png
             //{
             //    audioType.setBGMVolAtTransition(0);
             //}
-
             #endregion
         }
 

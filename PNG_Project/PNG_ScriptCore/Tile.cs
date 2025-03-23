@@ -44,7 +44,6 @@ namespace png
         protected virtual void onUpdate(double dt)
         {
             //At pause state, cant move tile
-            //Disable for now
             if (gameController.Instance.getPauseMenuState() != gameController.pauseMenuStateType.kPlaying) return;
 
             // at option, cant move tile
