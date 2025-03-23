@@ -123,12 +123,12 @@ namespace png
             #endregion
 
             #region Audio Transition
-            if (accumulatedTime > transitionTime - 0.5)
-            {
-                audioType.stopBGM();
-                accumulatedTime = transitionTime - 0.5;
-            }
-            audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
+            //if (accumulatedTime > transitionTime - 0.5)
+            //{
+            //    audioType.stopBGM();
+            //    accumulatedTime = transitionTime - 0.5;
+            //}
+            //audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
             #endregion
         }
 
@@ -150,14 +150,14 @@ namespace png
             #endregion
 
             #region Audio Transition
-            if (accumulatedTime > 0.3)
-            {
-                audioType.setBGMVolAtTransition(audioType.getBGMVol() * (accumulatedTime / transitionTime));
-            }
-            else
-            {
-                audioType.setBGMVolAtTransition(0);
-            }
+            //if (accumulatedTime > 0.3)
+            //{
+            //    audioType.setBGMVolAtTransition(audioType.getBGMVol() * (accumulatedTime / transitionTime));
+            //}
+            //else
+            //{
+            //    audioType.setBGMVolAtTransition(0);
+            //}
 
             #endregion
         }
