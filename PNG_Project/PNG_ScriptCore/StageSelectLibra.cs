@@ -32,6 +32,8 @@ namespace png
 {
     public class StageSelectLibra : entityType
     {
+        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1080);
+
         //0: Level 1
         //1: Level 2
         //2: Level 3
@@ -106,16 +108,12 @@ namespace png
         private vector2DType LevelLockPopUpTexSize;
         private vector2DType blackScreenTexSize;
 
-        vector2DType currentCameraPos;
-
-        float targetY = 0.0f;
-        float camSpeed = 5.0f;
-
-        public static bool camTransit = true;
+        private bool camTransit = true;
 
         void onCreate()
         {
-            
+            camTransit = true;
+
             transitToLevel_1 = false;
             transitToLevel_2 = false;
             transitToLevel_3 = false;
@@ -244,47 +242,23 @@ namespace png
             if (transitToLevel_back)
             {
 
-                sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition("Stage_Select", backTransitionFunction, transEntity, dt, 2);
 
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
-            
+
             #endregion
 
             #region Camera Movement
-            if (!camTransit)
+            if (camTransit)
             {
-                float x = 0.0f;
-                float y = -(1030.0f);
-                cameraType.setPosition(x, y);
+                camTransit = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, 2);
             }
-
-            else
-            {
-                cameraType.getPosition(out currentCameraPos);
-                targetY = currentCameraPos.y + 10.0f;
-
-                if (currentCameraPos.y > -(1030.0f))
-                {
-                    currentCameraPos.y -= camSpeed * 2;
-
-                    // Clamp to the target position to prevent overshooting
-                    if (currentCameraPos.y > targetY)
-                    {
-                        currentCameraPos.y = targetY;
-                    }
-
-                    cameraType.setPosition(currentCameraPos);
-                }
-
-            }
-            
-
-                #endregion
+            #endregion
 
             #region UI
-            
+
             inputType.getCurMousePos(out vector2DType mousePos);
             //mousePos.y -= 1030f;
             #region Level 1 Button
@@ -767,6 +741,16 @@ namespace png
         }
         #endregion
 
+        private void enterTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
+            #region cam movement
+            vector2DType camPosition;
+            cameraType.getPosition(out camPosition);
+            camPosition.y = defaultCamPosition.y * (float)(accumulatedTime / transitionTime);
+            cameraType.setPosition(camPosition);
+            #endregion
+        }
+
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
             #region Visual Transition
@@ -785,8 +769,17 @@ namespace png
             audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
             #endregion
         }
+        private void backTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
+            #region cam movement
+            vector2DType camPosition;
+            cameraType.getPosition(out camPosition);
+            camPosition.y = defaultCamPosition.y * (1 - (float)(accumulatedTime / transitionTime));
+            cameraType.setPosition(camPosition);
+            #endregion
+        }
 
-       
+
         private Dictionary<levelstatus, string> levelTextures = new Dictionary<levelstatus, string>()
         {
             { levelstatus.kIncomplete, "Button Level_NewLevel_Normal" },

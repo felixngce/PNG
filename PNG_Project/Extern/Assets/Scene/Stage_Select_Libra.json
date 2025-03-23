@@ -676,8 +676,8 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 1.100000023841858,
+                    "y": 1.100000023841858
                 },
                 "Rotation": 0.0
             },
@@ -691,8 +691,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1920.0,
-                "Height": 1080.0
+                "Width": 2112.0,
+                "Height": 1188.0
             },
             "Name Component": {
                 "Entity Name": "Stage_Selete_Background"
