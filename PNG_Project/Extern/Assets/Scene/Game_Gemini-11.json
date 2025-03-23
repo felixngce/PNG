@@ -137,7 +137,7 @@
             },
             "Position Component": {
                 "x": -348.0,
-                "y": -36.0,
+                "y": -30.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -177,7 +177,7 @@
             },
             "Position Component": {
                 "x": -460.0,
-                "y": 182.0,
+                "y": 186.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -217,7 +217,7 @@
             },
             "Position Component": {
                 "x": -460.0,
-                "y": -146.0,
+                "y": -138.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -257,7 +257,7 @@
             },
             "Position Component": {
                 "x": 238.0,
-                "y": 182.0,
+                "y": 186.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -297,7 +297,7 @@
             },
             "Position Component": {
                 "x": 348.0,
-                "y": 74.0,
+                "y": 78.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -337,7 +337,7 @@
             },
             "Position Component": {
                 "x": 460.0,
-                "y": 74.0,
+                "y": 78.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -417,7 +417,7 @@
             },
             "Position Component": {
                 "x": 348.0,
-                "y": -36.0,
+                "y": -30.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -664,6 +664,10 @@
                 "isGrid": false,
                 "Width": 1661.0,
                 "Height": 177.0
+            },
+            "Script Component": {
+                "Script Name": "png.none",
+                "Referenced Entities": []
             },
             "Name Component": {
                 "Entity Name": "Solved_Overlay"
@@ -974,7 +978,7 @@
             },
             "Position Component": {
                 "x": -348.0,
-                "y": 182.0,
+                "y": 186.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1014,7 +1018,7 @@
             },
             "Position Component": {
                 "x": 460.0,
-                "y": 182.0,
+                "y": 186.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1234,7 +1238,7 @@
             },
             "Position Component": {
                 "x": -570.0,
-                "y": 74.0,
+                "y": 78.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1274,7 +1278,7 @@
             },
             "Position Component": {
                 "x": -460.0,
-                "y": 74.0,
+                "y": 78.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1314,7 +1318,7 @@
             },
             "Position Component": {
                 "x": -460.0,
-                "y": -36.0,
+                "y": -30.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1354,7 +1358,7 @@
             },
             "Position Component": {
                 "x": -236.0,
-                "y": 182.0,
+                "y": 186.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1394,7 +1398,7 @@
             },
             "Position Component": {
                 "x": -124.0,
-                "y": 182.0,
+                "y": 186.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1434,7 +1438,7 @@
             },
             "Position Component": {
                 "x": -236.0,
-                "y": -36.0,
+                "y": -30.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1474,7 +1478,7 @@
             },
             "Position Component": {
                 "x": -348.0,
-                "y": -146.0,
+                "y": -138.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1514,7 +1518,7 @@
             },
             "Position Component": {
                 "x": 348.0,
-                "y": 182.0,
+                "y": 186.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1554,7 +1558,7 @@
             },
             "Position Component": {
                 "x": 570.0,
-                "y": 74.0,
+                "y": 78.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1674,7 +1678,7 @@
             },
             "Position Component": {
                 "x": -460.0,
-                "y": 74.0,
+                "y": 78.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1714,7 +1718,7 @@
             },
             "Position Component": {
                 "x": -348.0,
-                "y": -36.0,
+                "y": -30.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1798,7 +1802,7 @@
             },
             "Position Component": {
                 "x": 348.0,
-                "y": 182.0,
+                "y": 186.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1878,7 +1882,7 @@
             },
             "Position Component": {
                 "x": 570.0,
-                "y": 74.0,
+                "y": 78.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1918,7 +1922,7 @@
             },
             "Position Component": {
                 "x": 460.0,
-                "y": 74.0,
+                "y": 78.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -3390,6 +3394,671 @@
             },
             "Name Component": {
                 "Entity Name": "s10"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 82
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -570.0,
+                "y": -138.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid1"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 83
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -236.0,
+                "y": -138.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid2"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 84
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -124.0,
+                "y": -138.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid3"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 85
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -124.0,
+                "y": -30.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid4"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 86
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -570.0,
+                "y": -30.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid5"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 87
+            },
+            "Color Component": {
+                "r": 0.9945651888847351,
+                "g": 0.46485114097595215,
+                "b": 0.46485114097595215,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -348.0,
+                "y": 78.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid6"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 88
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -236.0,
+                "y": 78.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid7"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 89
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -124.0,
+                "y": 78.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid8"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 90
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -570.0,
+                "y": 186.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid9"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 91
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 570.0,
+                "y": -138.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid10"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 92
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 236.0,
+                "y": -138.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid11"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 93
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": -138.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid12"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 94
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": -30.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid13"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 95
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 236.0,
+                "y": -30.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid14"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 96
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 570.0,
+                "y": -30.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid15"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 97
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": 78.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid16"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 98
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 236.0,
+                "y": 78.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid17"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 99
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 570.0,
+                "y": 186.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid18"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 100
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": 186.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid19"
             }
         }
     ]
