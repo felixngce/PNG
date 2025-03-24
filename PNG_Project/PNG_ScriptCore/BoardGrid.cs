@@ -29,14 +29,51 @@ namespace png
 {
     public class boardGrid : entityType
     {
+        private positionComponentType gridPosVec;
+
         void onCreate()
         {
-
+            gridPosVec = getComponent<positionComponentType>();
         }
 
         void onUpdate(double dt)
         {
+            internalCall.getSceneMousePosition(out vector2DType mousePos);
+            internalCall.getTextureSize(entityID, out vector2DType textureSize);
 
+            //Check for hover on grid when player is not dragging a tile
+            if (/*!gameController.Instance.getIsDragTile() &&
+                !gameController.Instance.getIsChecking() &&*/
+                isAonB(mousePos, gridPosVec.pos, textureSize.x, textureSize.y))
+            {
+                Console.WriteLine("WEEE");
+                toggleHighlight(true);
+                boardGrid oppGrid = BoardController.Instance.getOppositeGrid(this);
+                oppGrid?.toggleHighlight(true);
+            }
+            else
+            {
+                toggleHighlight(false);
+                boardGrid oppGrid = BoardController.Instance.getOppositeGrid(this);
+                oppGrid?.toggleHighlight(false);
+            }
+        }
+
+        private bool isAonB(vector2DType aPos, vector2DType bPos, float gridWidth, float gridHeight)
+        {
+            float halfGridWidth = gridWidth / 2;
+            float halfGridHeight = gridHeight / 2;
+            if (bPos.x > aPos.x - halfGridWidth &&
+                bPos.x < aPos.x + halfGridWidth &&
+                bPos.y > aPos.y - halfGridHeight &&
+                bPos.y < aPos.y + halfGridHeight)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         private entityType activeTileEntity;

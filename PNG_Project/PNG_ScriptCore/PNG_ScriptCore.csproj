@@ -55,6 +55,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Aquarius8.cs" />
+    <Compile Include="Aquarius7.cs" />
+    <Compile Include="Aquarius6.cs" />
+    <Compile Include="Aquarius5.cs" />
+    <Compile Include="Aquarius4.cs" />
+    <Compile Include="Aquarius3.cs" />
     <Compile Include="Aquarius2.cs" />
     <Compile Include="Audio.cs" />
     <Compile Include="Camera.cs" />

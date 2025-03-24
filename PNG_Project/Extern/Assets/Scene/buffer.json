@@ -2,7 +2,7 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 0
             },
             "Color Component": {
@@ -36,13 +36,17 @@
                 "Width": 1920.0,
                 "Height": 1080.0
             },
+            "Script Component": {
+                "Script Name": "png.none",
+                "Referenced Entities": []
+            },
             "Name Component": {
                 "Entity Name": "Background"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 1
             },
             "Color Component": {
@@ -52,7 +56,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -288.0,
+                "x": -348.0,
                 "y": 24.0,
                 "z": 2
             },
@@ -64,7 +68,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board_Small"
+                "texture Name": "Board_Large"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -73,8 +77,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 381.0,
-                "Height": 370.0
+                "Width": 589.0,
+                "Height": 582.0
             },
             "Name Component": {
                 "Entity Name": "Left_Board"
@@ -82,7 +86,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 2
             },
             "Color Component": {
@@ -92,7 +96,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 288.0,
+                "x": 348.0,
                 "y": 24.0,
                 "z": 2
             },
@@ -104,7 +108,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board_Small"
+                "texture Name": "Board_Large"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -113,8 +117,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 381.0,
-                "Height": 370.0
+                "Width": 589.0,
+                "Height": 582.0
             },
             "Name Component": {
                 "Entity Name": "Right_Board"
@@ -122,7 +126,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000000111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 3
             },
             "Color Component": {
@@ -132,128 +136,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -400.0,
+                "x": -460.0,
                 "y": 24.0,
-                "z": 3
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Grid_Empty"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 96.0,
-                "Height": 96.0
-            },
-            "Name Component": {
-                "Entity Name": "L(1,0)"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000111101110",
-                "id": 7
-            },
-            "Color Component": {
-                "r": 0.6938042044639587,
-                "g": 0.7184575796127319,
-                "b": 0.9465144276618958,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -288.0,
-                "y": 24.0,
-                "z": 3
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Grid_Empty"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 96.0,
-                "Height": 96.0
-            },
-            "Name Component": {
-                "Entity Name": "L(1,1)"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000111101110",
-                "id": 8
-            },
-            "Color Component": {
-                "r": 0.14552444219589233,
-                "g": 0.2103874683380127,
-                "b": 0.2934420704841614,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -176.0,
-                "y": 132.0,
-                "z": 3
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Grid_Empty"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 96.0,
-                "Height": 96.0
-            },
-            "Name Component": {
-                "Entity Name": "L(0,2)"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000111101110",
-                "id": 9
-            },
-            "Color Component": {
-                "r": 0.19236838817596436,
-                "g": 0.3736989498138428,
-                "b": 0.7838788032531738,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -288.0,
-                "y": -83.99999237060547,
                 "z": 3
             },
             "Transform Matrix": {
@@ -283,6 +167,126 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
+                "id": 4
+            },
+            "Color Component": {
+                "r": 0.6938042044639587,
+                "g": 0.7184575796127319,
+                "b": 0.9465144276618958,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -348.0,
+                "y": 24.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(2,2)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 5
+            },
+            "Color Component": {
+                "r": 0.14552444219589233,
+                "g": 0.2103874683380127,
+                "b": 0.2934420704841614,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -124.0,
+                "y": 24.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(2,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 6
+            },
+            "Color Component": {
+                "r": 0.19236838817596436,
+                "g": 0.3736989498138428,
+                "b": 0.7838788032531738,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -348.0,
+                "y": -83.99999237060547,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(3,2)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
                 "id": 7
             },
             "Color Component": {
@@ -292,8 +296,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 176.0,
-                "y": 132.0,
+                "x": 348.0,
+                "y": 240.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -332,7 +336,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 176.0,
+                "x": 236.0,
                 "y": 24.0,
                 "z": 3
             },
@@ -357,7 +361,7 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "R(1,2)"
+                "Entity Name": "R(2,3)"
             }
         },
         {
@@ -372,7 +376,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 400.0,
+                "x": 460.0,
                 "y": 24.0,
                 "z": 3
             },
@@ -397,7 +401,7 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "R(1,0)"
+                "Entity Name": "R(2,1)"
             }
         },
         {
@@ -412,7 +416,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 288.0,
+                "x": 348.0,
                 "y": 24.0,
                 "z": 3
             },
@@ -437,7 +441,7 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "R(1,1)"
+                "Entity Name": "R(2,2)"
             }
         },
         {
@@ -452,7 +456,47 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 400.0,
+                "x": 348.0,
+                "y": -192.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(4,2)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 12
+            },
+            "Color Component": {
+                "r": 0.33426088094711304,
+                "g": 0.6130697131156921,
+                "b": 0.24038165807724,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 348.0,
                 "y": -84.0,
                 "z": 3
             },
@@ -477,44 +521,7 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "R(2,0)"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000010111101110",
-                "id": 12
-            },
-            "Color Component": {
-                "r": 0.33426088094711304,
-                "g": 0.6130697131156921,
-                "b": 0.24038165807724,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 288.0,
-                "y": -84.0,
-                "z": 3
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Grid_Empty"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 96.0,
-                "Height": 96.0
+                "Entity Name": "R(3,2)"
             }
         },
         {
@@ -557,7 +564,8 @@
                 "Script Name": "png.Inventory",
                 "Referenced Entities": [
                     15,
-                    38
+                    70,
+                    73
                 ]
             },
             "Name Component": {
@@ -576,8 +584,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -176.0,
-                "y": -84.0,
+                "x": -348.0,
+                "y": -192.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -601,7 +609,7 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "L(2,2)"
+                "Entity Name": "L(4,2)"
             }
         },
         {
@@ -616,7 +624,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -280.0,
+                "x": -300.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -660,7 +668,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -288.0,
+                "x": -348.0,
                 "y": 132.0,
                 "z": 3
             },
@@ -685,53 +693,13 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "L(0,1)"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000000111101110",
-                "id": 26
-            },
-            "Color Component": {
-                "r": 0.26966148614883423,
-                "g": 0.07602953910827637,
-                "b": 0.5150051116943359,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": -288.0,
-                "y": -84.0,
-                "z": 4
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Tile_White_Star"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 96.0,
-                "Height": 96.0
-            },
-            "Name Component": {
-                "Entity Name": "White_Star_L(2,1)"
+                "Entity Name": "L(1,2)"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 18
+                "id": 17
             },
             "Color Component": {
                 "r": 0.26966148614883423,
@@ -740,7 +708,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 288.0,
+                "x": 236.0,
                 "y": 132.0,
                 "z": 4
             },
@@ -765,7 +733,47 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "White_Star_R(0,1)"
+                "Entity Name": "White_Star_R(1,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 18
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -348.0,
+                "y": 129.82220458984375,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_L(1,2)"
             }
         },
         {
@@ -792,7 +800,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Level_Header_Aquarius-2"
+                "texture Name": "Level_Header_Aquarius-3"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -805,8 +813,11 @@
                 "Height": 244.8000030517578
             },
             "Script Component": {
-                "Script Name": "png.Aquarius2",
+                "Script Name": "png.Aquarius3",
                 "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Level_Header"
             }
         },
         {
@@ -888,7 +899,7 @@
             "Script Component": {
                 "Script Name": "png.RestartButton",
                 "Referenced Entities": [
-                    41
+                    30
                 ]
             },
             "Name Component": {
@@ -930,6 +941,9 @@
                 "isGrid": false,
                 "Width": 1920.0,
                 "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "Gradient_Lighting"
             }
         },
         {
@@ -986,7 +1000,7 @@
             "Color Component": {
                 "r": 0.0470588244497776,
                 "g": 0.9490196108818054,
-                "b": 0.6705882549285889,
+                "b": 0.6627451181411743,
                 "a": 0.6431372761726379
             },
             "Position Component": {
@@ -1053,6 +1067,9 @@
                 "isGrid": false,
                 "Width": 475.20001220703125,
                 "Height": 207.72000122070313
+            },
+            "Name Component": {
+                "Entity Name": "Objective_Box"
             }
         },
         {
@@ -1062,19 +1079,19 @@
             },
             "Color Component": {
                 "r": 0.8941176533699036,
-                "g": 0.38070642948150635,
-                "b": 0.0035063435789197683,
-                "a": 0.0
+                "g": 0.3803921639919281,
+                "b": 0.003921568859368563,
+                "a": 1.0
             },
             "Position Component": {
-                "x": 398.0,
-                "y": 394.0,
+                "x": 378.0,
+                "y": 434.0,
                 "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.36000001430511475,
-                    "y": 0.36000001430511475
+                    "x": 0.30000001192092896,
+                    "y": 0.30000001192092896
                 },
                 "Rotation": 0.0
             },
@@ -1088,8 +1105,11 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 367.5600280761719,
-                "Height": 51.840003967285156
+                "Width": 306.3000183105469,
+                "Height": 43.20000076293945
+            },
+            "Name Component": {
+                "Entity Name": "Objective_Text"
             }
         },
         {
@@ -1104,8 +1124,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -400.0,
-                "y": 132.0,
+                "x": -348.0,
+                "y": 240.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1129,7 +1149,7 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "L(0,0)"
+                "Entity Name": "L(0,2)"
             }
         },
         {
@@ -1144,8 +1164,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -176.0,
-                "y": 24.0,
+                "x": -572.0,
+                "y": 132.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1169,13 +1189,53 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "White_Star_L(1,2)"
+                "Entity Name": "White_Star_L(1,0)"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
                 "id": 29
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 348.0,
+                "y": 132.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_R(1,2)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 30
             },
             "Color Component": {
                 "r": 0.5921568870544434,
@@ -1215,7 +1275,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 30
+                "id": 31
             },
             "Color Component": {
                 "r": 0.21610647439956665,
@@ -1224,8 +1284,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -400.0,
-                "y": -84.0,
+                "x": -572.0,
+                "y": 24.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -1255,7 +1315,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 31
+                "id": 32
             },
             "Color Component": {
                 "r": 0.14552444219589233,
@@ -1264,7 +1324,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -176.0,
+                "x": -236.0,
                 "y": 24.0,
                 "z": 3
             },
@@ -1289,47 +1349,7 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "L(1,2)"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000010111101110",
-                "id": 32
-            },
-            "Color Component": {
-                "r": 0.8338098526000977,
-                "g": 0.5515187978744507,
-                "b": 0.497361421585083,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 400.0,
-                "y": 132.0,
-                "z": 3
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Grid_Empty"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 96.0,
-                "Height": 96.0
-            },
-            "Name Component": {
-                "Entity Name": "R(0,0)"
+                "Entity Name": "L(2,3)"
             }
         },
         {
@@ -1338,15 +1358,15 @@
                 "id": 33
             },
             "Color Component": {
-                "r": 0.26966148614883423,
-                "g": 0.07602953910827637,
-                "b": 0.5150051116943359,
+                "r": 0.8338098526000977,
+                "g": 0.5515187978744507,
+                "b": 0.497361421585083,
                 "a": 1.0
             },
             "Position Component": {
-                "x": -288.0,
+                "x": 572.0,
                 "y": 24.0,
-                "z": 4
+                "z": 3
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1356,7 +1376,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Tile_White_Star"
+                "texture Name": "Grid_Empty"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -1369,7 +1389,7 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "White_Star_L(1,1)"
+                "Entity Name": "R(2,0)"
             }
         },
         {
@@ -1378,94 +1398,14 @@
                 "id": 34
             },
             "Color Component": {
-                "r": 0.8338098526000977,
-                "g": 0.5515187978744507,
-                "b": 0.497361421585083,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 176.0,
-                "y": -84.0,
-                "z": 3
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Grid_Empty"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 96.0,
-                "Height": 96.0
-            },
-            "Name Component": {
-                "Entity Name": "R(2,2)"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000010111101110",
-                "id": 35
-            },
-            "Color Component": {
-                "r": 0.010136723518371582,
-                "g": 0.8456559181213379,
-                "b": 0.6638100147247314,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 288.0,
-                "y": 132.0,
-                "z": 3
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Grid_Empty"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 96.0,
-                "Height": 96.0
-            },
-            "Name Component": {
-                "Entity Name": "R(0,1)"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000010111101110",
-                "id": 36
-            },
-            "Color Component": {
                 "r": 0.26966148614883423,
                 "g": 0.07602953910827637,
                 "b": 0.5150051116943359,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 288.0,
-                "y": 24.0,
+                "x": 460.0,
+                "y": 132.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -1495,6 +1435,86 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
+                "id": 35
+            },
+            "Color Component": {
+                "r": 0.8338098526000977,
+                "g": 0.5515187978744507,
+                "b": 0.497361421585083,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": 24.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(2,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 36
+            },
+            "Color Component": {
+                "r": 0.010136723518371582,
+                "g": 0.8456559181213379,
+                "b": 0.6638100147247314,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 348.0,
+                "y": 132.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(1,2)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
                 "id": 37
             },
             "Color Component": {
@@ -1504,7 +1524,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 400.0,
+                "x": -236.0,
                 "y": 24.0,
                 "z": 4
             },
@@ -1529,13 +1549,1133 @@
                 "Height": 96.0
             },
             "Name Component": {
-                "Entity Name": "White_Star_R(1,0)"
+                "Entity Name": "White_Star_L(2,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 38
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -572.0,
+                "y": -192.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(4,0)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 39
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -460.0,
+                "y": -192.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(4,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 40
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -236.0,
+                "y": -190.00001525878906,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(4,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 41
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -124.0,
+                "y": -192.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(4,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 42
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -124.0,
+                "y": -84.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(3,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 43
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -236.0,
+                "y": -84.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(3,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 44
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -460.0,
+                "y": -84.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(3,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 45
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -572.0,
+                "y": -84.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(3,0)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 46
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -572.0,
+                "y": 132.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(1,0)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 47
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -460.0,
+                "y": 132.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(1,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 48
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -236.0,
+                "y": 132.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(1,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 49
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -124.0,
+                "y": 132.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(1,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 50
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -124.0,
+                "y": 240.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(0,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 51
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -236.0,
+                "y": 240.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(0,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 52
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -460.0,
+                "y": 240.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(0,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 53
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -572.0,
+                "y": 240.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "L(0,0)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 54
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 572.0,
+                "y": -192.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(4,0)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 55
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 460.0,
+                "y": -192.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(4,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 56
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 236.0,
+                "y": -192.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(4,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 57
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": -192.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(4,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 58
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": -84.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(3,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 59
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 236.0,
+                "y": -84.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(3,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 60
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 460.0,
+                "y": -84.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(3,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 61
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 570.0,
+                "y": -84.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(3,0)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 62
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 570.0,
+                "y": 132.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(1,0)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 63
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 460.0,
+                "y": 132.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(1,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 64
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 236.0,
+                "y": 132.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(1,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 65
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": 132.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(1,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 66
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": 240.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(0,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 67
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 236.0,
+                "y": 240.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(0,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 68
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 460.0,
+                "y": 240.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(0,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 69
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 572.0,
+                "y": 240.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Grid_Empty"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "R(0,0)"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000011111101110",
-                "id": 38
+                "id": 70
             },
             "Color Component": {
                 "r": 0.6656507253646851,
@@ -1544,8 +2684,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -140.0,
-                "y": 440.0,
+                "x": -200.0,
+                "y": 442.1776428222656,
                 "z": 5
             },
             "Transform Matrix": {
@@ -1574,6 +2714,450 @@
             },
             "Name Component": {
                 "Entity Name": "Aquarius_Tile_2"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 71
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -124.0,
+                "y": 132.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_L(1,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 72
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -460.0,
+                "y": 24.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_L(2,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000011111101110",
+                "id": 73
+            },
+            "Color Component": {
+                "r": 0.6656507253646851,
+                "g": 0.9124805927276611,
+                "b": 0.9117341637611389,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -100.0,
+                "y": 442.177734375,
+                "z": 5
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Aquarius"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
+            },
+            "Script Component": {
+                "Script Name": "png.TileAquarius",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Aquarius_Tile_3"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 74
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -460.0,
+                "y": -84.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_L(3,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 75
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -236.0,
+                "y": -84.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_L(3,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 76
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -348.0,
+                "y": -84.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_L(3,2)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 77
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 572.0,
+                "y": 24.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_R(2,0)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 78
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": 24.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_R(2,4)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 79
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 460.0,
+                "y": -84.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_R(3,1)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 80
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 236.0,
+                "y": -84.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_R(3,3)"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 81
+            },
+            "Color Component": {
+                "r": 0.26966148614883423,
+                "g": 0.07602953910827637,
+                "b": 0.5150051116943359,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 348.0,
+                "y": -84.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_White_Star"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "White_Star_R(3,2)"
             }
         }
     ]

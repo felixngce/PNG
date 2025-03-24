@@ -251,34 +251,65 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-8")
             {
-                return "Game_Gemini-9";
-            }
-            else if (sceneType.getCurrentScene() == "Game_Gemini-9")
-            {
-                return "Game_Gemini-10";
-            }
-            else if (sceneType.getCurrentScene() == "Game_Gemini-10")
-            {
-                return "Game_Gemini-11";
-            }
-            else if (sceneType.getCurrentScene() == "Game_Gemini-11")
-            {
-                return "Game_Gemini-12";
-            }
-            else if (sceneType.getCurrentScene() == "Game_Gemini-12")
-            {
                 return "Stage_Select_Gemini";
+            }
+            /// MOVE TO BONUS LEVELS (Gemini-9 to Gemini-12)
+            //else if (sceneType.getCurrentScene() == "Game_Gemini-9")
+            //{
+            //    return "Game_Gemini-10";
+            //}
+            //else if (sceneType.getCurrentScene() == "Game_Gemini-10")
+            //{
+            //    return "Game_Gemini-11";
+            //}
+            //else if (sceneType.getCurrentScene() == "Game_Gemini-11")
+            //{
+            //    return "Game_Gemini-12";
+            //}
+            //else if (sceneType.getCurrentScene() == "Game_Gemini-12")
+            //{
+            //    return "Stage_Select_Gemini";
+            //}
+
+            #endregion
+
+            #region Aquarius Level Scene Loads
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-1")
+            {
+                return "Game_Aquarius-2";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-2")
+            {
+                return "Game_Aquarius-3";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-3")
+            {
+                return "Game_Aquarius-4";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-4")
+            {
+                return "Game_Aquarius-5";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-5")
+            {
+                return "Game_Aquarius-6";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-6")
+            {
+                return "Game_Aquarius-7";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-7")
+            {
+                return "Game_Aquarius-8";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-8")
+            {
+                return "Stage_Select_Aquarius";
             }
 
             #endregion
 
-           
-
             return "Main_Menu"; // default
-        }
-
-
-
-        
+        }      
     }
 }

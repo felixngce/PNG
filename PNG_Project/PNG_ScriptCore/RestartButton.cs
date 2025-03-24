@@ -113,11 +113,6 @@ namespace png
             }
         }
 
-        public void GlowAlert()
-        {
-            gameController.Instance.setRestartBtnGlow(true);
-        }
-
         public void ToggleRestartHighlight(bool isHighlight)
         {
             textureComponentType tileTex = getComponent<textureComponentType>();

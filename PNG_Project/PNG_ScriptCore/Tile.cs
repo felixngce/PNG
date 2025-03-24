@@ -61,7 +61,6 @@ namespace png
             // Check if mouse on tile
             if (isPressing || isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
             {
-
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     // Play SFX
@@ -113,6 +112,9 @@ namespace png
 
         protected virtual void triggerEffect(boardGrid targetGrid, bool isRemovedAfterEffect) 
         {
+            // Minus one tile count from inventory
+            gameController.Instance.tileUsed();
+
             if (isRemovedAfterEffect) factoryType.removeEntity(entityID);
         }
 
