@@ -55,6 +55,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Aquarius2.cs" />
     <Compile Include="Audio.cs" />
     <Compile Include="Camera.cs" />
     <Compile Include="CutsceneController.cs" />
