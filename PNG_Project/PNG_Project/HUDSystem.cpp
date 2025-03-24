@@ -104,6 +104,7 @@ namespace png
 	std::unordered_map<std::string, spriteSheetType> HUDSystem::spriteMap;
 
 	std::unordered_map < std::string, png::textureType, std::hash<std::string>, std::equal_to < std::string>, std::allocator<std::pair<std::string const, textureType>>> HUDSystem::texMap;
+	static std::unordered_map<std::string, animationClipAssetType> clipAssets;
 
 
 	//const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
@@ -303,7 +304,9 @@ namespace png
 		ImGui::SetNextWindowSize(ImVec2(800, 400)); // Set the size of the animation clip editor window
 		ImGui::Begin("Animation Clip Editor");
 
-		animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(selectedState.animationClip);
+		//animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(selectedState.animationClip);
+		animationClipAssetType currClipData = clipAssets[selectedState.animationClip];
+
 		std::cout << "Clip ssName and duration: " << currClipData.spriteSheetName << " " << currClipData.duration << std::endl;
 		for (auto& i : currClipData.events) {
 			std::cout << "Event: " << i.functionName << " " << i.time << " " << i.type << std::endl;
@@ -429,6 +432,9 @@ namespace png
 		animationSpeedVar = {};
 
 		controllerClassMap = assetsManager.getAllAssets<controllerAssetType>();
+
+		clipAssets = assetsManager.getAllAssets<animationClipAssetType>();
+
 		///To be replaced
 		components =  {			
 			{png::componentIDType::kColor, "Color"},
@@ -2675,8 +2681,11 @@ namespace png
 		/*Animation Controller Editor starts here*/
 		if (componentFactory.hasComponent<animatorComponentType>(HUDSystem::selectedEntity)) {
 			std::string controllerName = componentFactory.getComponentData<animatorComponentType>(HUDSystem::selectedEntity).controller;
-			controllerAssetType& selectedController = assetsManager.getAsset<controllerAssetType>(curAnimationController.empty() ? controllerName : curAnimationController);
-			
+			controllerAssetType& currController = assetsManager.getAsset<controllerAssetType>(curAnimationController.empty() ? controllerName : curAnimationController);
+			static controllerAssetType selectedController = currController;
+			if (selectedController.controllerName.empty() || selectedController.controllerName != currController.controllerName) {
+				selectedController = currController;
+			}
 			ImVec2 ctrllerWindowSize = { 1000.f, 1000.f };
 			ImGui::SetWindowSize(ctrllerWindowSize);
 			// Create a window with two sections: a sidebar and the animation controller content
@@ -2728,41 +2737,38 @@ namespace png
 			}
 
 			if (selectedStateIndex >= 0) {
-				selectedState = selectedController.states[selectedStateIndex];
+				auto& selectedState = selectedController.states[selectedStateIndex];
 				ImGui::SeparatorText("State Settings");
 					char stateNameBuffer[256] = "";
 					strncpy_s(stateNameBuffer, selectedState.name.c_str(), sizeof(stateNameBuffer));
 					if (ImGui::InputText("State Name", stateNameBuffer, IM_ARRAYSIZE(stateNameBuffer))) {
 						selectedState.name = stateNameBuffer;
 					}
-
-					std::vector<std::string> clipNames;
-					for (auto& clip : assetsManager.getAllAssets<animationClipAssetType>()) {
-						clipNames.push_back(clip.first);
-					}
-					if (ImGui::BeginCombo("Clip Select", !selectedState.animationClip.empty() ? selectedController.states[selectedStateIndex].animationClip.c_str() : "Select State")) {
+					std::cout << "this is curr state's clip: " << selectedState.animationClip << std::endl;
+					if (ImGui::BeginCombo("Clip Select", !selectedState.animationClip.empty() ? selectedState.animationClip.c_str() : "Select State")) {
 						static int selectedClipIndex = -1;
+						int i = 0;
 						// Display all existing states
-						for (size_t i = 0; i < clipNames.size(); i++) {
-							bool isSelected = (clipNames[i] == selectedState.animationClip);
-							if (ImGui::Selectable(clipNames[i].c_str(), isSelected)) {
+						for (const auto& pair : clipAssets) {
+							bool isSelected = (pair.first == selectedState.animationClip);
+							if (ImGui::Selectable(pair.first.c_str(), isSelected)) {
 								selectedClipIndex = static_cast<int>(i); // Store the index
 							}
 							if (isSelected) {
 								ImGui::SetItemDefaultFocus();
 							}
+							i++;
 						}
 
 						// Add the "Add New State" option as the last item
 						if (ImGui::Selectable("Add New Clip")) {
-							std::string clipFileName = "newState" + std::to_string(clipNames.size()); // Placeholder; replace with input logic
-							std::string filePath = "../Extern/Assets/Animation/Clips/" + clipFileName + ".json"; // Placeholder; replace with input logic
-							std::ofstream outFile(filePath);
-							outFile.close();
-							// Logic to add a new state
-							animationClipAssetType newClip;
-							assetsManager.addAsset<animationClipAssetType>(clipFileName, filePath);
-							selectedClipIndex = static_cast<int>(clipNames.size()); // Set the new state as selected
+							animationClipAssetType newClip{};
+							newClip.stateName = selectedState.name;
+							std::string clipFileName = "newClip" + std::to_string(clipAssets.size()); // Placeholder; replace with input logic
+							clipAssets[clipFileName] = newClip;
+							selectedClipIndex = static_cast<int>(clipAssets.size()) - 1;
+							selectedState.animationClip = clipFileName; // Set the newly added clip as selected
+
 						}
 
 						ImGui::EndCombo();
@@ -2770,11 +2776,7 @@ namespace png
 
 
 
-					char clipNameBuffer[256] = "";
-					strncpy_s(clipNameBuffer, selectedState.animationClip.c_str(), sizeof(clipNameBuffer));
-					if (ImGui::InputText("Clip Name", clipNameBuffer, IM_ARRAYSIZE(clipNameBuffer))) {
-						selectedState.animationClip = clipNameBuffer;
-					}
+
 
 					ImGui::Checkbox("Loop", &selectedState.loop);
 
@@ -2874,11 +2876,11 @@ namespace png
 					}
 				ImGui::SeparatorText("Conditions");
 
-				if (ImGui::Button("Save")) {
-					if (selectedStateIndex >= 0 && !selectedState.name.empty()) {
-						assetsManager.editAsset<controllerAssetType>(selectedController, controllerName);
-					}
-				}
+				//if (ImGui::Button("Save")) {
+				//	if (selectedStateIndex >= 0 && !selectedState.name.empty()) {
+				//		assetsManager.editAsset<controllerAssetType>(selectedController, controllerName);
+				//	}
+				//}
 			}
 
 			// You can add more dropdowns, checkboxes, or text fields as needed
@@ -3024,7 +3026,21 @@ namespace png
 				}
 
 			}
+			if (ImGui::Button("Save")) {
+				const std::string animationPath = "../Extern/Assets/Animation"; // Placeholder; replace with input logic
+				std::string controllerPath = animationPath + "/" + selectedController.controllerName + ".json";
+				std::string clipPath = animationPath + "/Clips";
+				for (auto& clip : clipAssets) {
+					if (!fileManagerType::getInstance().fileExists(clipPath + "/" + clip.first + ".json")){
+						fileManagerType::getInstance().createEmptyFile(clipPath + "/" + clip.first + ".json");
+					}
+					assetsManager.editAsset<animationClipAssetType>(clip.second, clip.first);
 
+				}
+				assetsManager.editAsset<controllerAssetType>(selectedController, controllerName);
+
+
+			}
 			if (ImGui::Button("Add State")) {
 				/*struct conditionsControllerType {
 					std::string parameter;

@@ -57,6 +57,18 @@ namespace png {
         return true;
     }
 
+	bool fileManagerType::createEmptyFile(const std::string& filePath) {
+		std::ofstream os;
+		os.open(filePath);
+		if (!os.is_open()) {
+			std::cerr << "Cant open file" << filePath << __FUNCSIG__ << std::endl;
+			return false;
+		}
+
+		os.close();
+		return true;
+	}
+
     void fileManagerType::deleteDirectoryRecursively(const std::string& dirPath) {
         // Check if the directory exists
         if (std::filesystem::exists(dirPath) && std::filesystem::is_directory(dirPath)) {

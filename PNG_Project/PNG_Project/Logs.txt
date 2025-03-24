@@ -482,3 +482,9 @@ Attempt to getData to asset
 Failed to open file: ../Extern/Assets/AnimationClips/ew State.json
 Failed to open file: ../Extern/Assets/AnimationClips/ew State.json
 Failed to open file: ../Extern/Assets/AnimationClips/ew State.json
+Mon Mar 24 07:34:28 2025
+Attempt to getData to asset
+Mon Mar 24 07:35:34 2025
+Attempt to getData to asset
+Mon Mar 24 07:37:03 2025
+Attempt to getData to asset

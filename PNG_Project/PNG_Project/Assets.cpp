@@ -591,6 +591,19 @@ namespace png {
 
 	template<>
 	void assetsManagerType::editAsset <animationClipAssetType>(animationClipAssetType& animationClip , std::string fileName){
+		std::string filePath = "../Extern/Assets/Animation/Clips/" + fileName + ".json";
+		rapidjson::Document document;
+		document.SetObject();
+		rapidjson::Value assetJSONObj(rapidjson::kObjectType);
+		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+		serialization::serializeAssetData(animationClip, assetJSONObj, allocator);
+		//if (assetJSONObj.IsObject()) {
+		//	std::cout << "Serialized JSON: " << assetJSONObj.GetString() << std::endl;
+		//}
+		document.CopyFrom(assetJSONObj, allocator);
+		fileManagerType::getInstance().writeJSON(filePath, document);
+
+		getAllEditableAssets<animationClipAssetType>()[fileName] = animationClip;
 
 	}
 

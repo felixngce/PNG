@@ -56,6 +56,29 @@ namespace png {
 
 		/*
 		\brief
+		    To check if the file exists
+		\param filename
+		    the full file path of the file to be checked
+		\return
+		    return true if file exists and false otherwise
+		*/
+        bool fileExists(const std::string& filename) {
+            std::ifstream file(filename);
+            return file.good();  // Returns true if the file exists and is openable
+        }
+
+		/*
+		\brief
+		    To create an empty file
+		\param filePath
+		    the full file path of the file to be created
+		\return
+		    return true if file is succesfullly created and false otherwise
+		*/
+        bool createEmptyFile(const std::string& filePath);
+
+		/*
+		\brief
 		    To delete the directory and all the file in the directory
 		\param dirPath
 		    the full file path of the directory to be deleted

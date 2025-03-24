@@ -1,43 +1,39 @@
-      {
-        "stateName": "Idle",
-  
-        "spriteSheetName": "Test_SS1",
-  
-        "duration": 3.0,
-    
-        "events": [
-          {
+{
+    "stateName": "Idle",
+    "spriteSheetName": "Test_SS1",
+    "duration": 3.0,
+    "events": [
+        {
             "time": 0.0,
             "type": "function",
-            "functionName": "startIdleFX" 
-          },
-          {
+            "functionName": "startIdleFX"
+        },
+        {
             "time": 1.5,
             "type": "function",
             "functionName": "playFootstepSound"
-          },
-          {
+        },
+        {
             "time": 2.5,
             "type": "function",
             "functionName": "spawnParticles"
-          }
-        ],
-  
-        "sprites": [
-          {
+        }
+    ],
+    "sprites": [
+        {
             "spriteID": 0,
             "startTime": 0.0,
             "endTime": 1.0
-          },
-          {
+        },
+        {
             "spriteID": 1,
             "startTime": 1.0,
             "endTime": 1.5
-          },
-          {
+        },
+        {
             "spriteID": 2,
             "startTime": 1.5,
             "endTime": 3.0
-          }
-        ]
-      }
+        }
+    ]
+}
