@@ -30,6 +30,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "iostream"
 #include <cstdio>  // For snprintf
 #include <random> // For adding States
+#include <algorithm>
 
 namespace png
 {
@@ -352,8 +353,83 @@ namespace png
 			}
 		}
 
-		// You can extend this window with more controls to manipulate the animation, such as easing, duration, etc.
+		//// Bar representing total clip duration
+		//ImGui::PushID("ClipBar");
+		//ImVec2 editorPos = ImGui::GetCursorScreenPos();
+		//float editorWidth = ImGui::GetContentRegionAvail().x;
 
+		//// Draw the clip bar (a white rectangle)
+		//ImDrawList* draw_list = ImGui::GetWindowDrawList();
+		//draw_list->AddRectFilled(editorPos, ImVec2(editorPos.x + editorWidth, editorPos.y + 50), IM_COL32(255, 255, 255, 255));
+
+		//// Draw frames as small lines/icons
+		//for (auto& frame : frames) {
+		//	float frameStart = frame.startTime / totalDuration * editorWidth;
+		//	float frameEnd = frame.endTime / totalDuration * editorWidth;
+		//	float frameWidth = frameEnd - frameStart;
+
+		//	// Represent each frame as a small line (or icon)
+		//	draw_list->AddLine(
+		//		ImVec2(editorPos.x + frameStart, editorPos.y + 25),
+		//		ImVec2(editorPos.x + frameEnd, editorPos.y + 25),
+		//		IM_COL32(0, 255, 0, 255), 2.0f); // Line color and thickness
+		//}
+
+		//// Allow user to adjust frame durations by dragging the lines
+		//ImVec2 mousePos = ImGui::GetIO().MousePos;
+		//for (size_t i = 0; i < frames.size(); ++i) {
+		//	Frame& frame = frames[i];
+
+		//	float frameStart = frame.startTime / totalDuration * editorWidth;
+		//	float frameEnd = frame.endTime / totalDuration * editorWidth;
+		//	float frameWidth = frameEnd - frameStart;
+
+		//	// Create draggable points (or a small line) for each frame
+		//	ImGui::SetCursorScreenPos(ImVec2(editorPos.x + frameStart - 5, editorPos.y)); // Start position
+		//	if (ImGui::InvisibleButton("##frameStart", ImVec2(10, 50))) {
+		//		if (ImGui::IsMouseDragging(0)) {
+		//			float delta = ImGui::GetIO().MouseDelta.x;
+		//			frame.startTime += delta / editorWidth * totalDuration;
+		//			frame.startTime = std::max(0.0f, frame.startTime); // Prevent negative time
+		//			frame.duration = frame.endTime - frame.startTime; // Adjust duration based on new start time
+		//		}
+		//	}
+
+		//	ImGui::SetCursorScreenPos(ImVec2(editorPos.x + frameEnd - 5, editorPos.y)); // End position
+		//	if (ImGui::InvisibleButton("##frameEnd", ImVec2(10, 50))) {
+		//		if (ImGui::IsMouseDragging(0)) {
+		//			float delta = ImGui::GetIO().MouseDelta.x;
+		//			frame.endTime += delta / editorWidth * totalDuration;
+		//			frame.endTime = std::max(frame.startTime + 0.1f, frame.endTime); // Prevent end before start
+		//			frame.duration = frame.endTime - frame.startTime; // Adjust duration
+		//		}
+		//	}
+
+		//	// Draw the start and end markers (optional, you could use small icons instead of circles)
+		//	draw_list->AddCircleFilled(ImVec2(editorPos.x + frameStart, editorPos.y + 25), 5.0f, IM_COL32(255, 0, 0, 255)); // Start marker
+		//	draw_list->AddCircleFilled(ImVec2(editorPos.x + frameEnd, editorPos.y + 25), 5.0f, IM_COL32(0, 0, 255, 255)); // End marker
+		//}
+
+		//// Add a new frame button
+		//if (ImGui::Button("Add Frame")) {
+		//	if (!frames.empty()) {
+		//		// Add a new frame based on the last frame's end time
+		//		float newStartTime = frames.back().endTime;
+		//		frames.push_back({ newStartTime, newStartTime + 1.0f, 1.0f });
+		//		totalDuration = frames.back().endTime; // Update total duration
+		//	}
+		//	else {
+		//		frames.push_back({ 0.0f, 1.0f, 1.0f });
+		//		totalDuration = 1.0f;
+		//	}
+		//}
+
+		//// Update total duration
+		//if (!frames.empty()) {
+		//	totalDuration = frames.back().endTime;
+		//}
+
+		//ImGui::PopID();
 		ImGui::End();
 	}
 
@@ -1763,15 +1839,15 @@ namespace png
 				checkBox = colliData.isGrid;
 				gridFn();
 			}
-			if (componentFactory.hasComponent<spriteSheetComponentType>(HUDSystem::selectedEntity)) {
-				spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
-				//spriteIndex++;
+			//if (componentFactory.hasComponent<spriteSheetComponentType>(HUDSystem::selectedEntity)) {
+			//	spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
+			//	//spriteIndex++;
 
-				ssRowsVar = spriteSheetData.rows;
-				ssColumnsVar = spriteSheetData.columns;
-				animationSpeedVar = spriteSheetData.animationSpeed;
-				spritesheetFn();
-			}
+			//	ssRowsVar = spriteSheetData.rows;
+			//	ssColumnsVar = spriteSheetData.columns;
+			//	animationSpeedVar = spriteSheetData.animationSpeed;
+			//	spritesheetFn();
+			//}
 			
 			if (componentFactory.hasComponent<nameComponentType>(HUDSystem::selectedEntity)) {
 				nameComponentType nameData = componentFactory.getComponentData<nameComponentType>(HUDSystem::selectedEntity);
@@ -2744,15 +2820,15 @@ namespace png
 					if (ImGui::InputText("State Name", stateNameBuffer, IM_ARRAYSIZE(stateNameBuffer))) {
 						selectedState.name = stateNameBuffer;
 					}
-					std::cout << "this is curr state's clip: " << selectedState.animationClip << std::endl;
 					if (ImGui::BeginCombo("Clip Select", !selectedState.animationClip.empty() ? selectedState.animationClip.c_str() : "Select State")) {
 						static int selectedClipIndex = -1;
 						int i = 0;
-						// Display all existing states
+						// Display all existing clips
 						for (const auto& pair : clipAssets) {
 							bool isSelected = (pair.first == selectedState.animationClip);
 							if (ImGui::Selectable(pair.first.c_str(), isSelected)) {
 								selectedClipIndex = static_cast<int>(i); // Store the index
+								selectedState.animationClip = pair.first; // Set the selected clip
 							}
 							if (isSelected) {
 								ImGui::SetItemDefaultFocus();
@@ -3148,56 +3224,56 @@ namespace png
 
 	void HUDSystem::spritesheetFn() {
 		//Store old value for Cmd Manager
-		spriteSheetComponentType oldData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
-		oldData.animationSpeed = animationSpeedVar;
-		oldData.columns = ssColumnsVar;
-		oldData.rows = ssRowsVar;
-		
-		ImGui::SeparatorText("SpriteSheet");
-		// InputFloat fields for position
-		//bool ssRowsChanged = false;
-		//bool ssColumnsChanged = false;
-		//bool ssAnimationSpeed = false;
-		if (ImGui::InputScalar("##SSrows", ImGuiDataType_U64, &ssRowsVar)) {
-			//ssRowsChanged = true;
-		}
-		if (ImGui::InputScalar("##SScolumns", ImGuiDataType_U64, &ssColumnsVar)) {
-			//ssColumnsChanged = true;
-		}
-		if (ImGui::InputFloat("##SSanimationSpeed", &animationSpeedVar, 0.5f, 0.5f, "%.1f")) {
-			//ssAnimationSpeed = true;
-		}
-
-		spriteSheetComponentType spriteSheetData;
-		spriteSheetData.rows = ssRowsVar;
-		spriteSheetData.columns = ssColumnsVar;
-		spriteSheetData.animationSpeed = animationSpeedVar;
-		if (oldData != spriteSheetData && HUDSystem::selectedEntity != NO_ENTITY) {
-			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<spriteSheetComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, spriteSheetData));
-		}
-
-		//if (ssRowsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-		//	spriteSheetComponentType spriteSheetData;
-		//	spriteSheetData.rows = ssRowsVar;
-		//	spriteSheetData.columns = ssColumnsVar;
-		//	spriteSheetData.animationSpeed = animationSpeedVar;
-		//	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		//spriteSheetComponentType oldData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
+		//oldData.animationSpeed = animationSpeedVar;
+		//oldData.columns = ssColumnsVar;
+		//oldData.rows = ssRowsVar;
+		//
+		//ImGui::SeparatorText("SpriteSheet");
+		//// InputFloat fields for position
+		////bool ssRowsChanged = false;
+		////bool ssColumnsChanged = false;
+		////bool ssAnimationSpeed = false;
+		//if (ImGui::InputScalar("##SSrows", ImGuiDataType_U64, &ssRowsVar)) {
+		//	//ssRowsChanged = true;
+		//}
+		//if (ImGui::InputScalar("##SScolumns", ImGuiDataType_U64, &ssColumnsVar)) {
+		//	//ssColumnsChanged = true;
+		//}
+		//if (ImGui::InputFloat("##SSanimationSpeed", &animationSpeedVar, 0.5f, 0.5f, "%.1f")) {
+		//	//ssAnimationSpeed = true;
 		//}
 
-		//if (ssColumnsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-		//	spriteSheetComponentType spriteSheetData;
-		//	spriteSheetData.rows = ssRowsVar;
-		//	spriteSheetData.columns = ssColumnsVar;
-		//	spriteSheetData.animationSpeed = animationSpeedVar;
-		//	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		//spriteSheetComponentType spriteSheetData;
+		//spriteSheetData.rows = ssRowsVar;
+		//spriteSheetData.columns = ssColumnsVar;
+		//spriteSheetData.animationSpeed = animationSpeedVar;
+		//if (oldData != spriteSheetData && HUDSystem::selectedEntity != NO_ENTITY) {
+		//	commandManager.addCommand(std::make_unique<changeComponentDataCommandType<spriteSheetComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, spriteSheetData));
 		//}
-		//if (ssAnimationSpeed && HUDSystem::selectedEntity != NO_ENTITY) {
-		//	spriteSheetComponentType spriteSheetData;
-		//	spriteSheetData.rows = ssRowsVar;
-		//	spriteSheetData.columns = ssColumnsVar;
-		//	spriteSheetData.animationSpeed = animationSpeedVar;
-		//	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
-		//}
+
+		////if (ssRowsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
+		////	spriteSheetComponentType spriteSheetData;
+		////	spriteSheetData.rows = ssRowsVar;
+		////	spriteSheetData.columns = ssColumnsVar;
+		////	spriteSheetData.animationSpeed = animationSpeedVar;
+		////	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		////}
+
+		////if (ssColumnsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
+		////	spriteSheetComponentType spriteSheetData;
+		////	spriteSheetData.rows = ssRowsVar;
+		////	spriteSheetData.columns = ssColumnsVar;
+		////	spriteSheetData.animationSpeed = animationSpeedVar;
+		////	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		////}
+		////if (ssAnimationSpeed && HUDSystem::selectedEntity != NO_ENTITY) {
+		////	spriteSheetComponentType spriteSheetData;
+		////	spriteSheetData.rows = ssRowsVar;
+		////	spriteSheetData.columns = ssColumnsVar;
+		////	spriteSheetData.animationSpeed = animationSpeedVar;
+		////	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		////}
 
 	}
 
@@ -3378,17 +3454,17 @@ namespace png
 			componentFactory.setComponent<textureComponentType>(selectedEntity, comp);
 			break;
 		}
-		case png::componentIDType::kSpriteSheet: {
-			if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
-				return;
-			}
-			spriteSheetComponentType comp;
-			comp.animationSpeed = 0;
-			comp.columns = 1;
-			comp.rows = 1;
-			componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, comp);
-			break;
-		}
+		//case png::componentIDType::kSpriteSheet: {
+		//	if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
+		//		return;
+		//	}
+		//	spriteSheetComponentType comp;
+		//	comp.animationSpeed = 0;
+		//	comp.columns = 1;
+		//	comp.rows = 1;
+		//	componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, comp);
+		//	break;
+		//}
 		case png::componentIDType::kBoxCollider2D: {
 			if (componentFactory.hasComponent<boxCollider2DComponentType>(selectedEntity)) {
 				return;

@@ -506,9 +506,9 @@ namespace png {
 					// Update the texture coordinates for sprite sheet rendering (e.g., select specific part of the texture)
 					spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(index);
 					// Example: assume spriteSheetData contains the portion of the texture to use
-					texCoords = glm::vec4(0.0f, 0.0f, 0.5f, 0.5f);; // Example texCoords coming from spriteSheetComponentType
+					//texCoords = glm::vec4(0.0f, 0.0f, 0.5f, 0.5f);; // Example texCoords coming from spriteSheetComponentType
 					
-					texCoords = getSpriteSheetCoords(static_cast<int>(spriteSheetData.columns), static_cast<int>(spriteSheetData.rows), spriteSheetData.animationSpeed);
+					//texCoords = getSpriteSheetCoords(static_cast<int>(spriteSheetData.columns), static_cast<int>(spriteSheetData.rows), spriteSheetData.animationSpeed);
 				}
 				//Add alpha to tex
 				glUniform1f(alphaLocation, colorData.a);

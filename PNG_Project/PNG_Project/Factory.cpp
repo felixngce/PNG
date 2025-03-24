@@ -364,11 +364,11 @@ namespace png {
 		texture.textureName = "Tile_Cracked_Star_Fill";
 		setComponent<textureComponentType>(sqrEntityId, texture);
 
-		spriteSheetComponentType spriteSheet{};
-		spriteSheet.rows = 1;
-		spriteSheet.columns = 1;
-		spriteSheet.animationSpeed = 5.0f;
-		setComponent<spriteSheetComponentType>(sqrEntityId, spriteSheet);
+		//spriteSheetComponentType spriteSheet{};
+		//spriteSheet.rows = 1;
+		//spriteSheet.columns = 1;
+		//spriteSheet.animationSpeed = 5.0f;
+		//setComponent<spriteSheetComponentType>(sqrEntityId, spriteSheet);
 
 
 		boxCollider2DComponentType boxCollider{};
@@ -433,11 +433,11 @@ namespace png {
 		texture.textureName = "";
 		setComponent<textureComponentType>(sqrEntityId, texture);
 
-		spriteSheetComponentType spriteSheet{};
-		spriteSheet.rows = 1;
-		spriteSheet.columns = 1;
-		spriteSheet.animationSpeed = 5.0f;
-		setComponent<spriteSheetComponentType>(sqrEntityId, spriteSheet);
+		//spriteSheetComponentType spriteSheet{};
+		//spriteSheet.rows = 1;
+		//spriteSheet.columns = 1;
+		//spriteSheet.animationSpeed = 5.0f;
+		//setComponent<spriteSheetComponentType>(sqrEntityId, spriteSheet);
 
 
 		boxCollider2DComponentType boxCollider{};
@@ -508,11 +508,11 @@ namespace png {
 		texture.textureName = textureToUse;
 		setComponent<textureComponentType>(sqrEntityId, texture);
 
-		spriteSheetComponentType spriteSheet{};
-		spriteSheet.rows = 1;
-		spriteSheet.columns = 1;
-		spriteSheet.animationSpeed = 5.0f;
-		setComponent<spriteSheetComponentType>(sqrEntityId, spriteSheet);
+		//spriteSheetComponentType spriteSheet{};
+		//spriteSheet.rows = 1;
+		//spriteSheet.columns = 1;
+		//spriteSheet.animationSpeed = 5.0f;
+		//setComponent<spriteSheetComponentType>(sqrEntityId, spriteSheet);
 
 
 		boxCollider2DComponentType boxCollider{};

@@ -282,18 +282,15 @@ namespace png {
 		void serializeComponentData(const spriteSheetComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
+			rapidjson::Value jsonName;
+			jsonName.SetString(rapidjson::StringRef(data.spriteSheetName.c_str(), data.spriteSheetName.size()));
+			component.AddMember("spriteSheetName", jsonName, allocator);
+
 
 			rapidjson::Value rowsValue;
-			rowsValue.SetUint64(data.rows);
-			component.AddMember("Rows", rowsValue, allocator);
+			rowsValue.SetUint64(data.spriteSheetID);
+			component.AddMember("spriteSheetID", rowsValue, allocator);
 
-			rapidjson::Value columnsValue;
-			columnsValue.SetUint64(data.columns);
-			component.AddMember("Columns", columnsValue, allocator);
-
-			rapidjson::Value animationSpeedValue;
-			animationSpeedValue.SetFloat(data.animationSpeed);
-			component.AddMember("animationSpeed", animationSpeedValue, allocator);
 		
 			entityObject.AddMember("SpriteSheet Component", component, allocator);
 		}
@@ -305,23 +302,18 @@ namespace png {
 			}
 			const rapidjson::Value& component = entityObject["SpriteSheet Component"];
 
+			if (!component.HasMember("spriteSheetName") || !component["spriteSheetName"].IsString()) {
+				std::cerr << "No SpriteSheet Name " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+
 			if (!component.HasMember("Rows") || !component["Rows"].IsUint64()) {
-				std::cerr << "No SpriteSheet Rows " << "Function: " << __FUNCSIG__ << std::endl;
+				std::cerr << "No SpriteSheet ID " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-			dataRef.rows = component["Rows"].GetUint64();
+			dataRef.spriteSheetID = component["spriteSheetID"].GetUint64();
 
-			if (!component.HasMember("Columns") || !component["Columns"].IsUint64()) {
-				std::cerr << "No SpriteSheet Columns " << "Function: " << __FUNCSIG__ << std::endl;
-				return;
-			}
-			dataRef.columns = component["Columns"].GetUint64();
 
-			if (!component.HasMember("animationSpeed") || !component["animationSpeed"].IsFloat()) {
-				std::cerr << "No SpriteSheet animationSpeed " << "Function: " << __FUNCSIG__ << std::endl;
-				return;
-			}
-			dataRef.animationSpeed = component["animationSpeed"].GetFloat();
 		}
 
 		void serializeComponentData(const scriptComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {

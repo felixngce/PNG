@@ -38,7 +38,7 @@ namespace png {
 		return textureName == other.textureName;
 	}
 	bool spriteSheetComponentType::operator==(const spriteSheetComponentType& other) const {
-		return animationSpeed == other.animationSpeed && columns == other.columns && rows == other.rows;
+		return spriteSheetName == other.spriteSheetName && spriteSheetID == other.spriteSheetID;
 	}
 	bool spriteSheetComponentType::operator!=(const spriteSheetComponentType& other) const {
 		return !(*this == other);
