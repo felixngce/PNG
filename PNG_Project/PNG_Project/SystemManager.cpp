@@ -95,7 +95,8 @@ namespace png {
 		for (int step{}; step < currentContext.getFPSControl().noOfSteps; ++step) {
 			if (step == currentContext.getFPSControl().noOfSteps - 1) {
 			}
-			time = currentContext.getFPSControl().measureTime([this]() {animationSystem.update(); });
+			time = currentContext.getSceneContext().currState() == testSceneStateType::kPlay ? currentContext.getFPSControl().measureTime([this]() {animationSystem.update(); }) : 0;
+			//time = currentContext.getFPSControl().measureTime([this]() {animationSystem.update(); });
 		}
 #ifdef ENABLE_EDITOR
 

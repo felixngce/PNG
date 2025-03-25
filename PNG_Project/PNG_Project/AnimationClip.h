@@ -14,7 +14,6 @@ This file declares the animation Clip class.
 #include <typeindex>
 #include <utility>
 #include <string>
-#include "Assets.h"
 
 namespace png {
 	struct clipEventsType {

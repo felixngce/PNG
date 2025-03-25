@@ -10,15 +10,90 @@ machine related functions.
 **************************************************************************/
 
 #include "Controller.h"
-#include "Assets.h"
+#include <functional>
 
 namespace png {
 
 	controllerType::controllerType(controllerAssetType cat) 
-		: name{ cat.controllerName }, currState{ cat.entryState }, entryState{cat.entryState} {
+		: name{ cat.controllerName }, entryState{ cat.entryState }, elapsedTime{ 0.0f } {
+		for (auto& state : cat.states) {
+			states.push_back(state);
+			if (state.name == entryState)
+				this->currentState = state;
+		}
 	}
 
+	void controllerType::update(float dt, assetsManagerType& assetsManager, factoryType& componentFactory, entityType entityID) {
+		std::cout << currentState.animationClip << std::endl;
+		animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(currentState.animationClip);
+		spriteSheetType currSSData = assetsManager.getAsset<spriteSheetType>(currClipData.spriteSheetName);
+		elapsedTime += dt;
+		float normalizedTime = (currClipData.duration > 0.0f) ? (elapsedTime / currClipData.duration) : 0.0f;
 
+		// Check Transitions
+		bool transitionFound = false;
+		std::string nextState;
+		for (auto& transition : currentState.transitions) {
+			if (normalizedTime >= (transition.exitTime / currClipData.duration)) {
+				bool conditionsMet = true;
+				//for (auto& condition : transition.conditions) {
+				//	if (condition.comparison == "greater") {
+				//		if (condition.parameter == "normalizedTime") {
+				//			if (normalizedTime <= std::stof(condition.value)) {
+				//				conditionsMet = false;
+				//				break;
+				//			}
+				//		}
+				//	}
+				//}
+				if (conditionsMet) {
+					transitionFound = true;
+					nextState = transition.toState;
+					break;
+				}
+			}
+		}
+
+		if (transitionFound) {
+			for (auto& state : states) {
+				if (state.name == nextState) {
+					currentState = state;
+					elapsedTime = 0.0f;
+					break;
+				}
+			}
+		}
+
+		if (currentState.loop) {
+			if (elapsedTime > currClipData.duration) {
+				elapsedTime = fmod(elapsedTime, currClipData.duration);
+			}
+		}
+		else {
+			if (elapsedTime > currClipData.duration) {
+				elapsedTime = currClipData.duration;
+			}
+		}
+
+		for (auto& sprite : currClipData.spriteMap) {
+			int ssID = sprite.first;
+			std::pair<float, float> startEnd = sprite.second;
+			std::cout << "Elapsed Time: " << elapsedTime << std::endl;
+			if (elapsedTime >= startEnd.first && elapsedTime <= startEnd.second) {
+				
+				//Set spritesheet index
+				spriteSheetComponentType ssComp{};
+				ssComp.spriteSheetName = currSSData.spriteSheetName;
+				ssComp.spriteSheetID = ssID;
+				componentFactory.setComponent<spriteSheetComponentType>(entityID, ssComp);
+				std::cout << "SpriteSheetID: " << ssID << std::endl;
+			}
+		}
+
+		//for (auto& state : states) {
+		//	std::cout << "State: " << state.name << std::endl;
+		//}
+	}
 
 
 	//void controllerType::deserializeController(std::string filename) {

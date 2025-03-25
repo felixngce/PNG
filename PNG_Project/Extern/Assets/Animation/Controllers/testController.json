@@ -25,7 +25,7 @@
             "transitions": [
                 {
                     "toState": "Move",
-                    "exitTime": 0.10000000149011612,
+                    "exitTime": 5.0,
                     "transitionDuration": 0.20000000298023224,
                     "conditions": [
                         {
@@ -41,7 +41,7 @@
         },
         {
             "name": "Move",
-            "animationClip": "tileMoving",
+            "animationClip": "testClip",
             "loop": false,
             "position": {
                 "x": 206.5,
@@ -50,7 +50,7 @@
             "transitions": [
                 {
                     "toState": "Idle",
-                    "exitTime": 0.0,
+                    "exitTime": 5.0,
                     "transitionDuration": 0.20000000298023224,
                     "conditions": [
                         {

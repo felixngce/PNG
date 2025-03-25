@@ -16,10 +16,11 @@ This file declares the animation controller class
 #include <typeindex>
 #include <utility>
 #include <string>
-#include "Assets.h"
 #include "Vector2D.h"
+#include "Assets.h"
 
 namespace png {
+	class assetsManagerType;
 	struct parameterControllerType {
 		std::string name;
 		std::string type;
@@ -45,6 +46,7 @@ namespace png {
 		Vector2DType position;
 	};
 
+
 	class controllerType{
 	public:
 		
@@ -52,7 +54,7 @@ namespace png {
 		controllerType(controllerAssetType cat);
 		~controllerType() = default;
 
-		void update(float dt);
+		void update(float dt, assetsManagerType& assetsManager, factoryType& componentFactory, entityType entityID);
 
 		void setName(const std::string& givenName) {
 			name = givenName;
@@ -61,7 +63,7 @@ namespace png {
 			return name;
 		}
 		std::string getCurrentState() const {
-			return currState;
+			return currentState.name;
 		}
 
 		//Parameters
@@ -93,9 +95,9 @@ namespace png {
 		void editCondition(conditionsControllerType& condition, transitionControllerType& transition);
 		void deleteCondition(conditionsControllerType& condition, transitionControllerType& transition);
 
-		void changeEntryState(const std::string& state) {
-			currState = state;
-		}
+		//void changeEntryState(const std::string& state) {
+		//	currState = state;
+		//}
 
 
 
@@ -103,11 +105,12 @@ namespace png {
 
 
 	private:
-		std::string name;
+		std::string &name;
 		std::vector<parameterControllerType> parameters;
 		std::vector<stateControllerType> states;
-		std::string currState;
 		std::string entryState;
+		stateControllerType currentState;
+		float elapsedTime;
 	};
 
 }

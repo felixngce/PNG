@@ -488,3 +488,9 @@ Mon Mar 24 07:35:34 2025
 Attempt to getData to asset
 Mon Mar 24 07:37:03 2025
 Attempt to getData to asset
+Tue Mar 25 12:11:08 2025
+Attempt to getData to asset
+Tue Mar 25 12:57:29 2025
+accessing invalid component
+Tue Mar 25 13:03:28 2025
+Attempt to getData to asset
