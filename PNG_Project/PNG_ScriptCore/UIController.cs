@@ -114,6 +114,7 @@ namespace png
             if (inputType.isKeyClicked(keycodeType.kW))
             {
                 gameController.Instance.handleWin();
+                ProgressionController.Instance.updateProgression();
             }
 
             
