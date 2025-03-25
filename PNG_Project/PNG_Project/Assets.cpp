@@ -564,6 +564,15 @@ namespace png {
 		rapidjson::Value assetJSONObj(rapidjson::kObjectType);
 		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
 		serialization::serializeAssetData(controller, assetJSONObj, allocator);
+
+		//Serialization of parameters
+		rapidjson::Value parametersJSONArr(rapidjson::kArrayType);
+		for (int i = 0; i < controller.parameters.size(); i++) {
+			rapidjson::Value parameterObj(rapidjson::kObjectType);
+			serialization::serializeAssetData(controller.parameters[i], parameterObj, allocator);
+			parametersJSONArr.PushBack(parameterObj, allocator);
+		}
+		assetJSONObj.AddMember("parameters", parametersJSONArr, allocator);
 		rapidjson::Value statesJSONArr(rapidjson::kArrayType);
 		//Serialization of each state
 		for (int i = 0; i < controller.states.size(); i++) {
@@ -575,6 +584,13 @@ namespace png {
 				rapidjson::Value transitionObj(rapidjson::kObjectType);
 				serialization::serializeAssetData(controller.states[i].transitions[j], transitionObj, allocator);
 				rapidjson::Value conditionsJSONArr(rapidjson::kArrayType);
+				//Serialization of each condition within each transition
+				for (int k = 0; k < controller.states[i].transitions[j].conditions.size(); k++) {
+					rapidjson::Value conditionObj(rapidjson::kObjectType);
+					serialization::serializeAssetData(controller.states[i].transitions[j].conditions[k], conditionObj, allocator);
+					conditionsJSONArr.PushBack(conditionObj, allocator);
+				}
+				transitionObj.AddMember("conditions", conditionsJSONArr, allocator);
 				transitionsJSONArr.PushBack(transitionObj, allocator);
 			}
 			stateObj.AddMember("transitions", transitionsJSONArr, allocator);

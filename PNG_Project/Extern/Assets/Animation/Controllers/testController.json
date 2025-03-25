@@ -1,64 +1,68 @@
 {
     "controller name": "testController",
+    "entryState": "Idle",
     "parameters": [
-      {
-        "name": "isMoving",
-        "type": "bool",
-        "defaultValue": false
-      },
-      {
-        "name": "speed",
-        "type": "float",
-        "defaultValue": 0.0
-      }
+        {
+            "name": "isMoving",
+            "type": "bool",
+            "defaultValue": "0"
+        },
+        {
+            "name": "speed",
+            "type": "float",
+            "defaultValue": "0.0"
+        }
     ],
     "states": [
-      {
-        "name": "Idle",
-        "animationClip": "testClip",
-        "loop": true,
-        "position": {
-          "x": 30.0,
-          "y": 30.0
+        {
+            "name": "Idle",
+            "animationClip": "testClip",
+            "loop": true,
+            "position": {
+                "x": 30.0,
+                "y": 30.0
+            },
+            "transitions": [
+                {
+                    "toState": "Move",
+                    "exitTime": 0.10000000149011612,
+                    "transitionDuration": 0.20000000298023224,
+                    "conditions": [
+                        {
+                            "Condition": {
+                                "parameter": "isMoving",
+                                "comparison": "equals",
+                                "value": "1"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
-        "transitions": [
-          {
-            "toState": "Move",
-            "conditions": [
-              {
-                "parameter": "isMoving",
-                "comparison": "equals",
-                "value": true
-              }
-            ],
-            "exitTime": 0.0,
-            "transitionDuration": 0.2
-          }
-        ]
-      },
-      {
-        "name": "Move",
-        "animationClip": "tileMoving",
-        "loop": false,
-        "position": {
-          "x": -10.0,
-          "y": -10.0
-        },
-        "transitions": [
-          {
-            "toState": "Idle",
-            "conditions": [
-              {
-                "parameter": "speed",
-                "comparison": "lessThan",
-                "value": 0.1
-              }
-            ],
-            "exitTime": 0.0,
-            "transitionDuration": 0.2
-          }
-        ]
-      }
-    ],
-    "entryState": "Idle"
-  }
+        {
+            "name": "Move",
+            "animationClip": "tileMoving",
+            "loop": false,
+            "position": {
+                "x": 206.5,
+                "y": -10.0
+            },
+            "transitions": [
+                {
+                    "toState": "Idle",
+                    "exitTime": 0.0,
+                    "transitionDuration": 0.20000000298023224,
+                    "conditions": [
+                        {
+                            "Condition": {
+                                "parameter": "speed",
+                                "comparison": "lessThan",
+                                "value": "0.100000"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

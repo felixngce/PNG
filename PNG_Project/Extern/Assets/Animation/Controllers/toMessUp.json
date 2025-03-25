@@ -9,7 +9,7 @@
         {
           "name": "speed",
           "type": "float",
-          "defaultValue": 0.0
+          "defaultValue": "0.0"
         }
       ],
       "states": [

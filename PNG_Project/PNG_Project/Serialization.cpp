@@ -525,6 +525,24 @@ namespace png {
 
 		//Deserializing each section of Animation Controller
 
+
+		void serializeAssetData(const parameterControllerType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value parameter{ rapidjson::kObjectType };
+
+			rapidjson::Value name;
+			name.SetString(rapidjson::StringRef(data.name.c_str(), data.name.size()));
+			assetObject.AddMember("name", name, allocator);
+
+			rapidjson::Value type;
+			type.SetString(rapidjson::StringRef(data.type.c_str(), data.type.size()));
+			assetObject.AddMember("type", type, allocator);
+
+			rapidjson::Value defaultValue;
+			defaultValue.SetString(rapidjson::StringRef(data.defaultValue.c_str(), data.defaultValue.size()));
+			assetObject.AddMember("defaultValue", defaultValue, allocator);
+
+		}
+
 		void deserializeAssetData(parameterControllerType& dataRef,rapidjson::Value& paramObj) {
 			
 
@@ -551,6 +569,25 @@ namespace png {
 
 			
 
+
+		}
+
+		void serializeAssetData(const conditionsControllerType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
+			rapidjson::Value condition{ rapidjson::kObjectType };
+
+			rapidjson::Value parameter;
+			parameter.SetString(rapidjson::StringRef(data.parameter.c_str(), data.parameter.size()));
+			condition.AddMember("parameter", parameter, allocator);
+
+			rapidjson::Value comparison;
+			comparison.SetString(rapidjson::StringRef(data.comparison.c_str(), data.comparison.size()));
+			condition.AddMember("comparison", comparison, allocator);
+
+			rapidjson::Value value;
+			value.SetString(rapidjson::StringRef(data.value.c_str(), data.value.size()));
+			condition.AddMember("value", value, allocator);
+
+			assetObject.AddMember("Condition", condition, allocator);
 
 		}
 
