@@ -563,22 +563,22 @@ namespace png
 		}
 
 		glfwMakeContextCurrent(window);
-		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
-		glClear(GL_COLOR_BUFFER_BIT);*/
+		
 		static bool hasBeenPaused = false;
-		/*
+		
 		//ALT TAB
+
+		//extern bool altTabOrCtrlAltDeletePressed;
 		if (!inputLogicSystemType::isFocused(window)) {
 			glfwIconifyWindow(window);
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 				currentContext.getSceneContext().setState(testSceneStateType::kPause);
 				systemManager.pauseAllChannels();
 				hasBeenPaused = true;
-
 			}
-
 		}
 		else {
+			//altTabOrCtrlAltDeletePressed = false;
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 
 				systemManager.unpauseAllChannels();
@@ -590,17 +590,9 @@ namespace png
 				hasBeenPaused = false;
 			}
 		}
-		*/
+		
 
-		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
-
-
-		//std::string audioFilePath = "../Extern/Assets/Mini-Level-Starting-Breath_1.wav";
-
-
-
-		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
-
+		
 
 		/* -------------------------------------------start of scene manager code -------------------------------------------*/
 

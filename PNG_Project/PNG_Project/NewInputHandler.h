@@ -123,6 +123,10 @@ public:
     static bool faded;
     static bool spaceIsPressed;
     static bool shiftIsPressed;
+    static bool ctrlIsPressed;
+    static bool altIsPressed;
+    static bool deleteIsPressed;
+    static bool tabIsPressed;
     static bool playTransitionAudio;
     static bool audio5;
     static bool audio6;
