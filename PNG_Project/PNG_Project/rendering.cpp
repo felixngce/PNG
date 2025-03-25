@@ -305,18 +305,15 @@ namespace png {
 	}
 	//=================================================== COLOR PICKING LOGIC ===========================================================//
 
-	glm::vec4 getSpriteSheetCoords(int totalCols, int totalRows, float frameDuration) {
-		// Total frames in the spritesheet
+	glm::vec4 getSpriteSheetCoords(int currentIndex, int totalCols, int totalRows) {
+
+		// Ensure currentIndex is within the valid range
 		int totalFrames = totalCols * totalRows;
-		static float dt{};
-		dt += frameDuration;
-		// Calculate current frame based on time and frame duration
+		currentIndex = currentIndex % totalFrames;  // Wrap around if currentIndex exceeds totalFrames
 
-		int currentFrame = static_cast<int>(dt / frameDuration) % totalFrames;
-
-		// Determine the row and column from the frame number
-		int currentCol = currentFrame % totalCols;
-		int currentRow = currentFrame / totalCols;
+		// Determine the row and column from the currentIndex
+		int currentCol = currentIndex % totalCols;  // Column (horizontal position)
+		int currentRow = currentIndex / totalCols;  // Row (vertical position)
 
 		// Compute UV coordinates
 		float spriteWidth = 1.0f / totalCols;   // Width of a single sprite
@@ -501,14 +498,20 @@ namespace png {
 				//positionData += " Rotation: " + std::to_string(xformData.rotation);
 				//pngDebug::output(positionData, true);
 				bool hasSpriteSheet = componentFactory.hasComponent<spriteSheetComponentType>(index);
+				bool hasController = componentFactory.hasComponent<animatorComponentType>(index);
 				glm::vec4 texCoords = glm::vec4(0.0f, 0.0f, 1.0f, 1.0f);  // Default texture coordinates
-				if (hasSpriteSheet) {
+				if (hasSpriteSheet && hasController) {
 					// Update the texture coordinates for sprite sheet rendering (e.g., select specific part of the texture)
 					spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(index);
+					spriteSheetType ssData = assetsManager.getAsset<spriteSheetType>(spriteSheetData.spriteSheetName);
+
+					//spriteTex = ssData.spriteSheetTexture;
 					// Example: assume spriteSheetData contains the portion of the texture to use
 					//texCoords = glm::vec4(0.0f, 0.0f, 0.5f, 0.5f);; // Example texCoords coming from spriteSheetComponentType
-					
-					//texCoords = getSpriteSheetCoords(static_cast<int>(spriteSheetData.columns), static_cast<int>(spriteSheetData.rows), spriteSheetData.animationSpeed);
+					//std::cout << "SS Name: " << spriteSheetData.spriteSheetName << "\n";
+					//std::cout << "SSID: " << spriteSheetData.spriteSheetID << "\n";
+					texCoords = getSpriteSheetCoords(spriteSheetData.spriteSheetID, ssData.rows, ssData.columns);
+					std::cout << "TexCoords: " << texCoords.x << ", " << texCoords.y << ", " << texCoords.z << ", " << texCoords.w << "\n";
 				}
 				//Add alpha to tex
 				glUniform1f(alphaLocation, colorData.a);

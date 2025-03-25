@@ -78,7 +78,6 @@ namespace png {
 		for (auto& sprite : currClipData.spriteMap) {
 			int ssID = sprite.first;
 			std::pair<float, float> startEnd = sprite.second;
-			std::cout << "Elapsed Time: " << elapsedTime << std::endl;
 			if (elapsedTime >= startEnd.first && elapsedTime <= startEnd.second) {
 				
 				//Set spritesheet index
@@ -86,7 +85,6 @@ namespace png {
 				ssComp.spriteSheetName = currSSData.spriteSheetName;
 				ssComp.spriteSheetID = ssID;
 				componentFactory.setComponent<spriteSheetComponentType>(entityID, ssComp);
-				std::cout << "SpriteSheetID: " << ssID << std::endl;
 			}
 		}
 

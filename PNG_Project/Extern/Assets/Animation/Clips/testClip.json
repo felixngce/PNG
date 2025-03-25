@@ -1,7 +1,7 @@
 {
     "stateName": "Idle",
     "spriteSheetName": "Test_SS1",
-    "duration": 5.0,
+    "duration": 3.5,
     "events": [
         {
             "time": 0.0,
@@ -28,12 +28,25 @@
         {
             "spriteID": 1,
             "startTime": 1.0,
-            "endTime": 3.5
+            "endTime": 1.5
         },
         {
             "spriteID": 2,
-            "startTime": 3.5,
-            "endTime": 5.0
+            "startTime": 1.5,
+            "endTime": 2.0
+        },
+        {
+            "spriteID": 3,
+            "startTime": 2.0,
+            "endTime": 2.5
+        },        {
+            "spriteID": 4,
+            "startTime": 2.5,
+            "endTime": 3.0
+        },        {
+            "spriteID": 5,
+            "startTime": 3.0,
+            "endTime": 3.5
         }
     ]
 }
