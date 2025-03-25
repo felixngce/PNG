@@ -1,6 +1,6 @@
 {
     "stateName": "Idle",
-    "spriteSheetName": "Test_SS1",
+    "spriteSheetName": "Reset_Button",
     "duration": 3.0,
     "events": [
         {

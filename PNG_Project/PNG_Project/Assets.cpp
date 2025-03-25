@@ -313,7 +313,7 @@ namespace png {
 			getMetaData<spriteSheetType>(tempSheet, fileName);
 
 			if (tempSheet.lastModifiedTime == lastModifiedFileTime && fileManagerType::getInstance().doesDirectoryExist("../Extern/Assets/SlicedSprites/" + fileName)) {
-				return;
+				
 			}
 			else {
 				fs::create_directory("../Extern/Assets/SlicedSprites/" + fileName);

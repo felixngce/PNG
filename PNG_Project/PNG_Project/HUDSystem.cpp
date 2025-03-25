@@ -301,57 +301,106 @@ namespace png
 	}
 
 	void HUDSystem::openAnimationClipEditor(const stateControllerType& selectedState) {
+
+		const std::unordered_map<std::string,spriteSheetType> spriteSheetsMap = assetsManager.getAllAssets<spriteSheetType>();
+
+		for (auto& i : spriteSheetsMap) {
+			std::cout << "SpriteSheet: " << i.first << std::endl;
+			std::cout << "Name is: " << i.second.spriteSheetName << std::endl << std::endl;
+		}
+
+
 		// This is a simple setup, you can extend it to include an actual animation clip editor UI
 		ImGui::SetNextWindowSize(ImVec2(800, 400)); // Set the size of the animation clip editor window
 		ImGui::Begin("Animation Clip Editor");
 
-		//animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(selectedState.animationClip);
-		animationClipAssetType currClipData = clipAssets[selectedState.animationClip];
 
-		std::cout << "Clip ssName and duration: " << currClipData.spriteSheetName << " " << currClipData.duration << std::endl;
-		for (auto& i : currClipData.events) {
-			std::cout << "Event: " << i.functionName << " " << i.time << " " << i.type << std::endl;
+
+
+		//animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(selectedState.animationClip);
+		animationClipAssetType& currClipData = clipAssets[selectedState.animationClip];
+		spriteSheetType currSpriteSheet;
+		auto it = spriteSheetsMap.find(currClipData.spriteSheetName);
+		if (it != spriteSheetsMap.end()) {
+			currSpriteSheet = it->second;
 		}
-		for (auto& i : currClipData.spriteMap) {
-			std::cout << "Sprite Data: " << i.first << " " << i.second.first << " " << i.second.second << std::endl;
+		else {
+			currSpriteSheet = spriteSheetsMap.at("Test_SS1");
 		}
+		std::cout << "curr ssName: " << currSpriteSheet.spriteSheetName << std::endl;
+		static int ssIndex = -1;
+		// Example dropdowns in the sidebar
+		if (ImGui::BeginCombo("State Select", ssIndex >= 0 ?currSpriteSheet.spriteSheetName.c_str() : "Select SpriteSheet")) {
+			int i = 0;
+			for (const auto& pair : spriteSheetsMap) {
+				bool isSelected = (i == ssIndex);
+				if (ImGui::Selectable(pair.first.c_str(), isSelected)) {
+					ssIndex = i;
+					currSpriteSheet = pair.second;
+					currClipData.spriteSheetName = pair.first;
+				}
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();
+				}
+				i++;
+			}
+
+			ImGui::EndCombo();
+		}
+
+
+
+
+
+
+
+
+
+
+		//std::cout << "Clip ssName and duration: " << currClipData.spriteSheetName << " " << currClipData.duration << std::endl;
+		//for (auto& i : currClipData.events) {
+		//	std::cout << "Event: " << i.functionName << " " << i.time << " " << i.type << std::endl;
+		//}
+		//for (auto& i : currClipData.spriteMap) {
+		//	std::cout << "Sprite Data: " << i.first << " " << i.second.first << " " << i.second.second << std::endl;
+		//}
 		// Display the name of the selected state
 		//ImGui::Text("Editing animation for state: %s", selectedState.name.c_str());
 
 		// Add a timeline for keyframes (dummy example)
 		
-		ImGui::SliderFloat("Timeline", &timelineStart, 0.0f, 10.0f);
+		//ImGui::SliderFloat("Timeline", &timelineStart, 0.0f, 10.0f);
 
-		// Display keyframes in the timeline (for now it's just a static list, replace with actual keyframes)
-		ImGui::Text("Keyframes:");
-		static std::vector<float> timelineStartVec{};
-		static std::vector<float> timelineEndVec{};
-		ImGui::Indent();
-		/*for (int i = 0; i < 5; ++i) {
-			ImGui::Text("Keyframe %d: %.2f", i, timelineStart + i);
-		}*/
-		for (int i = 0; i < timelineStartVec.size(); i++) {
-			ImGui::Text("Keyframe %.2f: %.2f", timelineStartVec[i], timelineStartVec[i] + 1);
-		}
-		ImGui::Unindent();
+		//// Display keyframes in the timeline (for now it's just a static list, replace with actual keyframes)
+		//ImGui::Text("Keyframes:");
+		//static std::vector<float> timelineStartVec{};
+		//static std::vector<float> timelineEndVec{};
+		//ImGui::Indent();
+		///*for (int i = 0; i < 5; ++i) {
+		//	ImGui::Text("Keyframe %d: %.2f", i, timelineStart + i);
+		//}*/
+		//for (int i = 0; i < timelineStartVec.size(); i++) {
+		//	ImGui::Text("Keyframe %.2f: %.2f", timelineStartVec[i], timelineStartVec[i] + 1);
+		//}
+		//ImGui::Unindent();
 
-		// Add buttons for adding/removing keyframes
-		if (ImGui::Button("Add Keyframe")) {
-			// Add a keyframe at the current timeline position
-			std::cout << "Adding keyframe at time: " << timelineStart << std::endl;
-			timelineStartVec.push_back(timelineStart);
-		}
+		//// Add buttons for adding/removing keyframes
+		//if (ImGui::Button("Add Keyframe")) {
+		//	// Add a keyframe at the current timeline position
+		//	std::cout << "Adding keyframe at time: " << timelineStart << std::endl;
+		//	timelineStartVec.push_back(timelineStart);
+		//}
 
-		if (ImGui::Button("Remove Keyframe")) {
-			// Remove the keyframe (if any)
-			std::cout << "Removing keyframe at time: " << timelineStart << std::endl;
-			auto key = std::find(timelineStartVec.begin(), timelineStartVec.end(), timelineStart);
-			if(key!= timelineStartVec.end())
-			timelineStartVec.erase(key);
-			else {
-				std::cout << "Keyframe unfound" << std::endl;
-			}
-		}
+		//if (ImGui::Button("Remove Keyframe")) {
+		//	// Remove the keyframe (if any)
+		//	std::cout << "Removing keyframe at time: " << timelineStart << std::endl;
+		//	auto key = std::find(timelineStartVec.begin(), timelineStartVec.end(), timelineStart);
+		//	if(key!= timelineStartVec.end())
+		//	timelineStartVec.erase(key);
+		//	else {
+		//		std::cout << "Keyframe unfound" << std::endl;
+		//	}
+		//}
 
 		//// Bar representing total clip duration
 		//ImGui::PushID("ClipBar");
@@ -1955,6 +2004,9 @@ namespace png
 			// Use default selection.Adapter: Pass index to SetNextItemSelectionUserData(), store index in Selection
 			std::vector <std::string> ExampleNames;
 			for (std::map<componentIDType, std::string>::iterator i = components.begin(); i != components.end(); ++i) {
+				if (i->second == "SpriteSheet") {
+					continue;
+				}
 				ExampleNames.emplace_back(i->second);
 			}
 			static ImVector<int> items;
@@ -3497,9 +3549,14 @@ namespace png
 			break;
 		}
 		case png::componentIDType::kAnimator: { 
-			///TO CHECK W FELIX WHAT COMPONENTS ARE REQUIRED FOR A ANIMATOR
 			if (componentFactory.hasComponent<animatorComponentType>(selectedEntity)) {
-				return;
+				if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
+					return;
+				}
+				spriteSheetComponentType ssComp;
+				ssComp.spriteSheetName = "";
+				ssComp.spriteSheetID = 0;
+				componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, ssComp);
 			}
 			animatorComponentType comp;;
 			comp.controller = "testController";

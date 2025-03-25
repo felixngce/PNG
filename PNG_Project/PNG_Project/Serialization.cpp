@@ -307,7 +307,7 @@ namespace png {
 				return;
 			}
 
-			if (!component.HasMember("Rows") || !component["Rows"].IsUint64()) {
+			if (!component.HasMember("spriteSheetID") || !component["spriteSheetID"].IsUint64()) {
 				std::cerr << "No SpriteSheet ID " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
@@ -725,7 +725,7 @@ namespace png {
 				return;
 			}
 
-			//dataRef.name = entityObject["name"].GetString();
+			dataRef.spriteSheetName = entityObject["spriteSheetName"].GetString();
 
 			if (!entityObject.HasMember("rows") || !entityObject["rows"].IsInt()) {
 				std::cerr << "No Rows" << "Function: " << __FUNCSIG__ << std::endl;
