@@ -259,7 +259,7 @@ namespace png {
 
 		int width, height, nrChannels;
 		//stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
-
+		std::cout << "Normal fileName" << fileName << std::endl;
 		unsigned char* data = stbi_load(fileName.c_str(), &width, &height, &nrChannels, STBI_rgb_alpha);
 		if (data) {
 			GLenum format = (nrChannels == 3) ? GL_RGB : GL_RGBA;
@@ -320,6 +320,42 @@ namespace png {
 				cutEqualSpriteSheet(spriteSheetPath, "../Extern/Assets/SlicedSprites/" + fileName, fileName, tempSheet.rows, tempSheet.columns);
 			}
 		}
+
+		//Load the spritesheet
+		GLuint textureID{};
+		glGenTextures(1, &textureID);
+		glBindTexture(GL_TEXTURE_2D, textureID);
+
+		int width, height, nrChannels;
+		//stbi_set_flip_vertically_on_load(true);  // Flip the image vertically
+
+		unsigned char* data = stbi_load(spriteSheetPath.c_str(), &width, &height, &nrChannels, STBI_rgb_alpha);
+		if (data) {
+			GLenum format = (nrChannels == 3) ? GL_RGB : GL_RGBA;
+			glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+			glGenerateMipmap(GL_TEXTURE_2D);
+
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		}
+		else {
+			//std::cerr << "Failed to load texture: " << filename << std::endl;
+			pngDebug::output("Failed to load texture");
+			pngDebug::output(fileName, true);
+			glDeleteTextures(1, &textureID);
+			textureID = 0;
+		}
+
+		stbi_image_free(data);  // Free the loaded image
+
+		tempSheet.spriteSheetTexture.id = textureID;
+		tempSheet.spriteSheetTexture.width = width;
+		tempSheet.spriteSheetTexture.height = height;
+
+
+
 		spriteSheet = tempSheet;
 	}
 

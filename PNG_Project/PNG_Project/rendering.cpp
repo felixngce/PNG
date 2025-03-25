@@ -505,12 +505,15 @@ namespace png {
 					spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(index);
 					spriteSheetType ssData = assetsManager.getAsset<spriteSheetType>(spriteSheetData.spriteSheetName);
 
-					//spriteTex = ssData.spriteSheetTexture;
+					spriteTex = ssData.spriteSheetTexture;
+					/*std::cout << "ssTexture ID: " << ssData.spriteSheetTexture.id;
+					std::cout << "ssTexture Width and Height: " << ssData.spriteSheetTexture.width << ", " << ssData.spriteSheetTexture.height << "\n";*/
 					// Example: assume spriteSheetData contains the portion of the texture to use
 					//texCoords = glm::vec4(0.0f, 0.0f, 0.5f, 0.5f);; // Example texCoords coming from spriteSheetComponentType
 					//std::cout << "SS Name: " << spriteSheetData.spriteSheetName << "\n";
 					//std::cout << "SSID: " << spriteSheetData.spriteSheetID << "\n";
-					texCoords = getSpriteSheetCoords(spriteSheetData.spriteSheetID, ssData.rows, ssData.columns);
+					texCoords = getSpriteSheetCoords(spriteSheetData.spriteSheetID, ssData.columns, ssData.rows);
+					std::cout << "SSID: " << spriteSheetData.spriteSheetID << "\n";
 					std::cout << "TexCoords: " << texCoords.x << ", " << texCoords.y << ", " << texCoords.z << ", " << texCoords.w << "\n";
 				}
 				//Add alpha to tex
