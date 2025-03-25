@@ -1,7 +1,7 @@
 {
     "stateName": "Idle",
-    "spriteSheetName": "Test_SS1",
-    "duration": 3.0,
+    "spriteSheetName": "Restart_Button_Glow",
+    "duration": 3.59999942779541,
     "events": [
         {
             "time": 0.0,

@@ -349,7 +349,9 @@ namespace png
 		}
 
 
-
+		ImGui::InputFloat("##Duration", &currClipData.duration, 0.1f, 0.1f, "%.1f");
+		ImGui::SameLine();
+		ImGui::Text("Total Duration");
 
 
 

@@ -30,9 +30,9 @@
                     "conditions": [
                         {
                             "Condition": {
-                                "parameter": "isMoving",
-                                "comparison": "equals",
-                                "value": "1"
+                                "parameter": "",
+                                "comparison": "",
+                                "value": ""
                             }
                         }
                     ]
@@ -55,9 +55,9 @@
                     "conditions": [
                         {
                             "Condition": {
-                                "parameter": "speed",
-                                "comparison": "lessThan",
-                                "value": "0.100000"
+                                "parameter": "",
+                                "comparison": "",
+                                "value": ""
                             }
                         }
                     ]
