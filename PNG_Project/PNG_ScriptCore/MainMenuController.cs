@@ -42,6 +42,8 @@ namespace png
         bool onUIQuit = false;
         bool onUIYes = false;
         bool onUINo = false;
+        bool onUICredits = false;
+        bool onUIBack = false;
 
         private positionComponentType creditsBtn;
         private positionComponentType startBtn;
@@ -49,15 +51,18 @@ namespace png
         private positionComponentType yesBtn;
         private positionComponentType noBtn;
         private positionComponentType bg;
+        private positionComponentType backBtn;
 
         private vector2DType yesTexSize;
         private vector2DType noTexSize;
         private vector2DType bgTexSize;
+        private vector2DType backTexSize;
 
         public enum mainMenuStateType
         {
             kMainMenu,
             kQuit,
+            kCredits
         }
         private mainMenuStateType mainMenuState = mainMenuStateType.kMainMenu;
 
@@ -92,7 +97,7 @@ namespace png
             #region Start Game (MainMenu State)
             if (mainMenuState == mainMenuStateType.kMainMenu)
             {
-                
+
 
 
                 if (exiting)
@@ -103,7 +108,7 @@ namespace png
 
                 #region UI
 
-               
+
 
                 // unshow quit entity
                 for (int i = 10; i <= 12; i++)
@@ -128,7 +133,7 @@ namespace png
 
                 if (exiting) return;
 
-                
+
 
                 if (Utility.isAonB(mousePos, creditsBtn.pos, textureSize.x, textureSize.y))
                 {
@@ -203,7 +208,7 @@ namespace png
             #region quit state
             else if (mainMenuState == mainMenuStateType.kQuit)
             {
-                
+
                 //Show quit Entity
                 for (int i = 10; i <= 12; i++)
                 {
@@ -212,7 +217,7 @@ namespace png
                     color.a = 1;
                     colorClass.color = color;
                 }
-                
+
                 //unshow the main menu Entity
                 for (int i = 0; i < 3; i++)
                 {
@@ -221,12 +226,12 @@ namespace png
                     color.a = 0;
                     colorClass.color = color;
                 }
-                
+
 
                 // mouse UI
                 inputType.getCurMousePos(out vector2DType mousePos);
                 getTextureSize(out vector2DType textureSize);
-               
+
 
                 // on yes
                 if (Utility.isAonB(mousePos, yesBtn.pos, yesTexSize.x, yesTexSize.y))
@@ -237,7 +242,7 @@ namespace png
                         onUIYes = true;
                     }
                     toggleHighlightYesButton(true);
-                    
+
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
@@ -249,7 +254,7 @@ namespace png
                     toggleHighlightYesButton(false);
                     onUIYes = false;
                 }
-                
+
 
                 // on no
                 if (Utility.isAonB(mousePos, noBtn.pos, noTexSize.x, noTexSize.y))
@@ -273,18 +278,27 @@ namespace png
                     toggleHighlightNoButton(false);
                     onUINo = false;
                 }
-               
+
 
             }
             #endregion
+
+            #region credits state
+            else if (mainMenuState == mainMenuStateType.kCredits)
+            {
+
+            }
+            #endregion
+
+
         } // end update
 
-      /*  public mainMenuStateType getMainMenuState()
-        {
-            Console.WriteLine("do we come to 4?");
-            return mainMenuState;
-        }*/
-        
+        /*  public mainMenuStateType getMainMenuState()
+          {
+              Console.WriteLine("do we come to 4?");
+              return mainMenuState;
+          }*/
+
 
         void toggleHighlightCreditsButton(bool isHighlight)
         {
