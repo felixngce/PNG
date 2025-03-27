@@ -569,7 +569,7 @@ namespace png
 		//ALT TAB
 
 		//extern bool altTabOrCtrlAltDeletePressed;
-		if (!inputLogicSystemType::isFocused(window)) {
+		if (!inputLogicSystemType::isFocused(window) && !altTabOrCtrlAltDeletePressed) {
 			glfwIconifyWindow(window);
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 				currentContext.getSceneContext().setState(testSceneStateType::kPause);
@@ -578,7 +578,7 @@ namespace png
 			}
 		}
 		else {
-			//altTabOrCtrlAltDeletePressed = false;
+			altTabOrCtrlAltDeletePressed = false;
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 
 				systemManager.unpauseAllChannels();

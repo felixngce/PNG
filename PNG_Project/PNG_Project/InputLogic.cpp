@@ -25,7 +25,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "SceneManager.h"
 
 namespace png { 
-	bool altTabOrCtrlAltDeletePressed;
+	bool altTabOrCtrlAltDeletePressed = false;
 
 	void inputLogicSystemType::init() {
 		InputHandler::dispatcher.registerListener(
@@ -283,6 +283,7 @@ namespace png {
 		InputHandler::tabIsPressed = false;
 		InputHandler::ctrlIsPressed = false;
 		InputHandler::deleteIsPressed = false;
+		//altTabOrCtrlAltDeletePressed = false;
 
 		
 

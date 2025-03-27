@@ -117,9 +117,6 @@ namespace png
                 ProgressionController.Instance.updateProgression();
             }
 
-            
-
-
         }
 
         public void Restart()
