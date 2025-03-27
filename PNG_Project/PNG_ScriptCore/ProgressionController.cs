@@ -183,6 +183,24 @@ namespace png
             }
 
             return count;
+
+        }
+
+        public static int GetCompletedLevelCount(string stage, int totalLevels)
+        {
+            int completedLevelsCount = 0;
+            for (int i = 1; i <= totalLevels+1; i++)
+            {
+                levelstatus status = ProgressionController.Instance.getLevelStatus(stage, i);
+                if (status == levelstatus.kCompleted)
+                    completedLevelsCount++;
+                else
+                {
+                    continue;
+                }
+            }
+            return completedLevelsCount; // All are completed
+ 
         }
 
         private static ProgressionController instance;

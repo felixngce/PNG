@@ -55,11 +55,15 @@ namespace png
         private vector2DType blackScreenTexSize;
 
         private textComponentType stageCounterText;
+        private textComponentType levelCompleteText;
 
         private colorComponentType geminiUnlockedImgColor;
+        private colorComponentType girlCenterPiece;
+
         private bool showGeminiImage = false;
         private double geminiImageTimer = 0.0;
         private bool geminiCompletionImageShown = false;
+        
 
         void onCreate()
         {
@@ -68,6 +72,8 @@ namespace png
             transitToGeminiLevelSelect = false;
 
             transitToMainMenu = false;
+
+            
 
             //PlayCustomBGAnimation();
             getReferencedEntities(ref refEntity);
@@ -91,23 +97,23 @@ namespace png
 
             geminiUnlockedImgColor = refEntity[5].getComponent<colorComponentType>();
 
+            levelCompleteText = refEntity[6].getComponent<textComponentType>();
+
+            girlCenterPiece = refEntity[7].getComponent<colorComponentType>();
+
 
             cameraType.setPosition(cameraType.defaultCameraPos);
             //Play BGM
             audioType.playBGM("MainBGM");
             audioType.setBGMVol(audioType.getBGMVol());
+            hideNumberOfLevelsCompleted("Libra", 8);
+            centrePieceVisible(true);
         }
 
         void onUpdate(double dt)
         {
-            Console.WriteLine($"{ProgressionController.GetUnlockedStageCount()}/12 Stages Unlocked");
-            Console.WriteLine($"{ProgressionController.AreAllLevelsCompleted("Libra", 8)} isit true???");
 
-            int unlockedStages = ProgressionController.GetUnlockedStageCount();
-           // int totalStages = 8;
-            textType newText = stageCounterText.text;
-            newText.textName = $"{unlockedStages}/12";
-            stageCounterText.text = newText;
+            
 
             #region Start Game
             if (transitToLibraLevelSelect)
@@ -140,6 +146,7 @@ namespace png
                 if (!onUILibra)
                 {
                     audioType.playSFX("UIHover");
+                    hoverForNumberOfLevelsCompleted("Libra", 8);
                     onUILibra = true;
                 }
                 toggleHighlightLibraButton(true);
@@ -152,6 +159,10 @@ namespace png
             }
             else
             {
+                if (onUILibra)
+                {
+                  hideNumberOfLevelsCompleted("Libra", 8);
+                }
                 toggleHighlightLibraButton(false);
                 onUILibra = false;
             }
@@ -171,6 +182,7 @@ namespace png
                 if (!onUIGemini)
                 {
                     audioType.playSFX("UIHover");
+                    hoverForNumberOfLevelsCompleted("Gemini", 12);
                     onUIGemini = true;
                 }
                 toggleHighlightGeminiButton(true);
@@ -184,6 +196,10 @@ namespace png
             }
             else
             {
+                if (onUIGemini)
+                {
+                    hideNumberOfLevelsCompleted("Gemini", 12);
+                }
                 toggleHighlightGeminiButton(false);
                 onUIGemini = false;
             }
@@ -301,6 +317,50 @@ namespace png
             textureType newTex = tileTex.texture;
             newTex.textureName = isHighlight ? "BackSelected_Glow" : "BackSelected";
             tileTex.texture = newTex;
+        }
+
+        void hoverForNumberOfLevelsCompleted(string stage, int levelsCount)
+        {
+            centrePieceVisible(false);
+            Console.WriteLine($"{ProgressionController.GetCompletedLevelCount(stage, levelsCount)}/8 Level Unlocked");
+
+            int unlockedLevels = ProgressionController.GetCompletedLevelCount(stage, levelsCount);
+            // int totalStages = 8;
+  
+            string formattedLevel = unlockedLevels.ToString("D2");
+
+            string formattedLevelsCount = levelsCount.ToString("D2");
+
+            textType newText = stageCounterText.text;
+            newText.textName = $"{formattedLevel}/{formattedLevelsCount}";
+            stageCounterText.text = newText;
+
+            textType newText2 = levelCompleteText.text;
+            newText2.textName = "levels completed.";
+            levelCompleteText.text = newText2;
+
+        
+
+        }
+
+        private void centrePieceVisible(bool value)
+        {
+            colorComponentType colorClass = girlCenterPiece;
+            colorType color = colorClass.color;
+            color.a = value ? 1 : 0;
+            colorClass.color = color;
+            Console.WriteLine("i am pop up");
+        }
+
+        void hideNumberOfLevelsCompleted(string stage, int levelsCount)
+        {
+            centrePieceVisible(true);
+            textType newText = stageCounterText.text;
+            newText.textName = "";
+            stageCounterText.text = newText;
+            textType newText2 = levelCompleteText.text;
+            newText2.textName = "";
+            levelCompleteText.text = newText2;
         }
 
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
