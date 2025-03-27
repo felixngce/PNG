@@ -113,10 +113,8 @@ namespace png
 
         private ProgressionController()
         {
-            addNewStage("Tutorial", 1);
             addNewStage("Libra", 8);
             addNewStage("Gemini", 12);
-            Console.WriteLine("Contructed");
         }
 
         private void addNewStage(string stageName, int numberOfLevel)
@@ -147,7 +145,7 @@ namespace png
                 Console.WriteLine("${stageName} created");
                 for (int i = 0; i < numberOfLevel; ++i)
                 {
-                    allStages[stageName][i] = levelstatus.kIncomplete;
+                    allStages[stageName][i] = levelstatus.kUnavailable;
                 }
                 File.WriteAllLines(stagesFilePath, allStages[stageName].Select(status => status.ToString()));
             }
