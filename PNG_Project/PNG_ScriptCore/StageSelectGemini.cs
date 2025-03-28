@@ -192,7 +192,6 @@ namespace png
         void onUpdate(double dt)
         {
             
-            //Console.WriteLine("nihao");
             #region Start Game
             if (transitToLevel_1)
             {
@@ -327,11 +326,8 @@ namespace png
             #region Level 1 Button
             if (Utility.isAonB(mousePos, Level_1_Btn.pos, TexSize_1.x, TexSize_1.y))
             {
-
-
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
-                Console.WriteLine("Mouse over Level 1 Button");
 
 
                 levelstatus status = ProgressionController.Instance.getLevelStatus("Gemini", 1);
@@ -345,8 +341,6 @@ namespace png
                     onUILevel_1 = false;
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
-                        Console.WriteLine("no access");
-                        
                         transitToLevel_1 = false;
                     }
 
@@ -378,8 +372,6 @@ namespace png
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
-                Console.WriteLine("Mouse over Level 2 Button");
-
 
                 levelstatus status = ProgressionController.Instance.getLevelStatus("Gemini", 2);
 
@@ -392,8 +384,6 @@ namespace png
                     onUILevel_2 = false;
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
-                        Console.WriteLine("no access");
-
                         transitToLevel_2 = false;
                     }
 
@@ -1122,7 +1112,6 @@ namespace png
             //If Level 8 is completed, transition back to Stage Select
             if (allLevelsCompleted)
             {
-                //Console.WriteLine("All levels completed! Transitioning to Stage Select...");
                 //sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, 1, 0);
             }
         }
@@ -1141,7 +1130,6 @@ namespace png
             colorType color = colorClass.color;
             color.a = 1;
             colorClass.color = color;
-            Console.WriteLine("i am pop up");
         }
 
         private void MakePopUpInvisible()

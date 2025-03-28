@@ -76,6 +76,7 @@
     <Compile Include="InputHandler.cs" />
     <Compile Include="Inventory.cs" />
     <Compile Include="Aquarius1.cs" />
+    <Compile Include="MoveManager.cs" />
     <Compile Include="OptionsController.cs" />
     <Compile Include="RestartButton.cs" />
     <Compile Include="StageSelectGemini.cs" />

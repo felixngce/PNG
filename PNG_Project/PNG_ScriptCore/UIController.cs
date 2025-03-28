@@ -56,6 +56,7 @@ namespace png
             colorType color = colorClass.color;
 
             gameController.Instance.gameControllerInit();
+            moveManagerType.Instance.resetMoveHistory();
 
             color.a = 1;
             colorClass.color = color;
@@ -123,9 +124,14 @@ namespace png
                 allGrid[i].getTextureSize(out vector2DType texSize);
                 if (Utility.isAonB(mousePos, allGrid[i].getComponent<positionComponentType>().pos, texSize.x, texSize.y))
                 {
-                    Console.WriteLine($"Side: {allGrid[i].getGridCoordinate().side}, x: {allGrid[i].getGridCoordinate().x}, y: {allGrid[i].getGridCoordinate().y}");
+                    //whatever logic
                     break;
                 }
+            }
+
+            if (inputType.isKeyClicked(keycodeType.kZ))
+            {
+                moveManagerType.Instance.undo();
             }
 
         }
