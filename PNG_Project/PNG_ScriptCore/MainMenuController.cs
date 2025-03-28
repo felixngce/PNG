@@ -26,6 +26,8 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.TimeZoneInfo;
+
 //using static png.PauseMenuController;
 
 namespace png
@@ -53,12 +55,20 @@ namespace png
         private positionComponentType bg;
         private positionComponentType backBtn;
         private positionComponentType creditsBg;
+        private positionComponentType creditsRoll;
 
         private vector2DType yesTexSize;
         private vector2DType noTexSize;
         private vector2DType bgTexSize;
         private vector2DType backTexSize;
         private vector2DType creditsBgTexSize;
+        private vector2DType creditsRollTexSize;
+
+        // rolling credit init
+        const float startYPos = 1800;
+        const float endYPos = -1100;
+        const float duration = 18.0f;
+        float startTime, yPos, t, elapsedTime;
 
         public enum mainMenuStateType
         {
@@ -101,6 +111,8 @@ namespace png
             refEntity[13].getTextureSize(out creditsBgTexSize);
             backBtn = refEntity[15].getComponent<positionComponentType>();
             refEntity[15].getTextureSize(out backTexSize);
+            creditsRoll = refEntity[14].getComponent<positionComponentType>();
+            refEntity[14].getTextureSize(out creditsRollTexSize);
 
 
             Array.Resize(ref transEntity, refEntity.Count() - 3);
@@ -110,7 +122,7 @@ namespace png
             audioType.playBGM("MainBGM");
             audioType.setBGMVol(audioType.getBGMVol());
         }
-
+        
         void onUpdate(double dt)
         {
             #region Start Game (MainMenu State)
@@ -340,6 +352,38 @@ namespace png
                     colorClass.color = color;
                 }
 
+                
+
+                // roll credit
+
+                // Record start time when entering credit state
+                if (startTime == 0)
+                {
+                    // starttime in milliseconds
+                    startTime = System.Environment.TickCount; 
+                }
+
+                // Calculate elapsed time in seconds
+                elapsedTime = (System.Environment.TickCount - startTime) / 1000.0f;
+
+               
+
+                if (elapsedTime < duration)
+                {
+                    t = elapsedTime / duration;
+                    yPos = startYPos + t * (endYPos - startYPos);
+                }
+                else
+                {
+                    yPos = endYPos; // to stop at end pos
+                }
+
+                // y pos from 0 to 1100
+                positionComponentType posClass = refEntity[14].getComponent<positionComponentType>();
+                vector2DType pos = posClass.pos;
+                pos.y = yPos;
+                posClass.pos = pos;
+
                 // show credits entity
                 for (int i = 13; i <= 15; i++)
                 {
@@ -348,6 +392,7 @@ namespace png
                     color.a = 1;
                     colorClass.color = color;
                 }
+
 
                 // mouse UI
                 inputType.getCurMousePos(out vector2DType mousePos);
@@ -369,6 +414,7 @@ namespace png
                     {
                         // go back main menu
                         mainMenuState = mainMenuStateType.kMainMenu;
+                        startTime = 0; // reset start time
 
                     }
                 }
@@ -389,7 +435,7 @@ namespace png
               Console.WriteLine("do we come to 4?");
               return mainMenuState;
           }*/
-
+        
 
         void toggleHighlightCreditsButton(bool isHighlight)
         {

@@ -602,8 +602,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1490.0,
-                "Height": 2766.0
+                "Width": 1433.0,
+                "Height": 2674.0
             },
             "Name Component": {
                 "Entity Name": "creditsList"
