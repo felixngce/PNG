@@ -12,7 +12,7 @@ namespace png
         {
             getTextureSize(out textureSize);
             btnState = btnStateType.kUnavailable;
-            hoverSound = false
+            hoverSound = false;
         }
 
         void onUpdate(double dt)

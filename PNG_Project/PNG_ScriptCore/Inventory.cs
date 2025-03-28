@@ -38,10 +38,10 @@ namespace png
 
         }
 
-        public void TileUsed()
-        {
+        //public void TileUsed()
+        //{
             
-        }
+        //}
 
         //public void UpdateLayering(entityType entityType)
         //{
@@ -53,9 +53,9 @@ namespace png
         //    }
         //}
 
-        public bool IsInventoryEmpty()
-        {
-            return false;
-        }
+        //public bool IsInventoryEmpty()
+        //{
+        //    return false;
+        //}
     }
 }

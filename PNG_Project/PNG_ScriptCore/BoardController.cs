@@ -35,7 +35,6 @@ namespace png
 
         private boardGrid[] leftGrids = Array.Empty<boardGrid>();
         private boardGrid[] rightGrids = Array.Empty<boardGrid>();
-        private boardGrid[] combinedGrid = Array.Empty<boardGrid>();
 
         private int row, col;
         private bool isTileMoving = false; // Checks if a tile is being moved
@@ -163,7 +162,6 @@ namespace png
                     rightGrids[entityIndex] = grid;
                 }
             }
-
         }
 
         private static BoardController instance;
@@ -300,7 +298,7 @@ namespace png
                     noteIndex++;
 
                     // In case it becomes out of range
-                    if (noteIndex > 22)
+                    if (noteIndex > 15)
                     {
                         noteIndex = 1;
                     }
@@ -314,8 +312,6 @@ namespace png
 
         public void checkBoardSymmetry()
         {
-            // Every time a tile is used, it checks            
-
             // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
             for (int i = 0; i < leftGrids.Count(); i++)
             {
@@ -325,15 +321,11 @@ namespace png
 
                 if (leftGridType != rightGridType)
                 {
-
                     // Blank grids check against no active tile (correct solve)
                     if (leftGridType == -1 && rightGridType == 0 ||
                         leftGridType == 0 && rightGridType == -1)
                     {
-
-                     
                         continue;
-
                     }
 
                     // Blink reset button if unsolved with empty inventory slot
@@ -356,9 +348,12 @@ namespace png
             audioType.playSFX($"Note{i}");
         }
 
-        public boardGrid[] getAllGrids() 
+        // Ignores non-existent grids
+        public boardGrid[] getAllGrids()
         {
-            return leftGrids.Concat(rightGrids).ToArray();
+            return leftGrids.Where(grid => grid.getGridType() != -1).Concat
+                (rightGrids.Where(grid => grid.getGridType() != -1))
+                .ToArray();
         }
 
         public int getGridRow()
