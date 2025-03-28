@@ -113,7 +113,21 @@ namespace png
                 ProgressionController.Instance.updateProgression();
             }
 
-    
+            //Hover board grid effect
+            //If it cause lag, consider section into two parts for checks
+            boardGrid[] allGrid = BoardController.Instance.getAllGrids();
+            for (int i = 0; i < allGrid.Length; i++)
+            {
+                if (allGrid[i].getGridType() == -1) continue;
+                inputType.getCurMousePos(out vector2DType mousePos);
+                allGrid[i].getTextureSize(out vector2DType texSize);
+                if (Utility.isAonB(mousePos, allGrid[i].getComponent<positionComponentType>().pos, texSize.x, texSize.y))
+                {
+                    Console.WriteLine($"Side: {allGrid[i].getGridCoordinate().side}, x: {allGrid[i].getGridCoordinate().x}, y: {allGrid[i].getGridCoordinate().y}");
+                    break;
+                }
+            }
+
         }
 
         public void Restart()
