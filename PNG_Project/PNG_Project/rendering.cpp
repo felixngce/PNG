@@ -513,8 +513,8 @@ namespace png {
 					//std::cout << "SS Name: " << spriteSheetData.spriteSheetName << "\n";
 					//std::cout << "SSID: " << spriteSheetData.spriteSheetID << "\n";
 					texCoords = getSpriteSheetCoords(spriteSheetData.spriteSheetID, ssData.columns, ssData.rows);
-					std::cout << "SSID: " << spriteSheetData.spriteSheetID << "\n";
-					std::cout << "TexCoords: " << texCoords.x << ", " << texCoords.y << ", " << texCoords.z << ", " << texCoords.w << "\n";
+					std::cout << spriteSheetData.spriteSheetID << "\n";
+					//std::cout << "TexCoords: " << texCoords.x << ", " << texCoords.y << ", " << texCoords.z << ", " << texCoords.w << "\n";
 				}
 				//Add alpha to tex
 				glUniform1f(alphaLocation, colorData.a);

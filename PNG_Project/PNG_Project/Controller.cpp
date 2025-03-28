@@ -15,7 +15,7 @@ machine related functions.
 namespace png {
 
 	controllerType::controllerType(controllerAssetType cat) 
-		: name{ cat.controllerName }, entryState{ cat.entryState }, elapsedTime{ 0.0f } {
+		: name{ cat.controllerName }, entryState{ cat.entryState }, elapsedTime{ 0.0f }, isReverseLooped(false) {
 		for (auto& state : cat.states) {
 			states.push_back(state);
 			if (state.name == entryState)
@@ -24,12 +24,16 @@ namespace png {
 	}
 
 	void controllerType::update(float dt, assetsManagerType& assetsManager, factoryType& componentFactory, entityType entityID) {
-		std::cout << currentState.animationClip << std::endl;
+
+		//std::cout << currentState.animationClip << std::endl;
 		animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(currentState.animationClip);
 		spriteSheetType currSSData = assetsManager.getAsset<spriteSheetType>(currClipData.spriteSheetName);
-		elapsedTime += dt;
+		if (isReverseLooped)
+			elapsedTime -= dt;
+		else
+			elapsedTime += dt;
 		float normalizedTime = (currClipData.duration > 0.0f) ? (elapsedTime / currClipData.duration) : 0.0f;
-
+		normalizedTime = std::clamp(normalizedTime, 0.0f, 1.0f);
 		// Check Transitions
 		bool transitionFound = false;
 		std::string nextState;
@@ -64,11 +68,27 @@ namespace png {
 			}
 		}
 
-		if (currentState.loop) {
+		if (currentState.loop == 1) {
 			if (elapsedTime > currClipData.duration) {
 				elapsedTime = fmod(elapsedTime, currClipData.duration);
 			}
 		}
+		else if (currentState.loop == 2) {
+
+			if (!isReverseLooped) {
+				if (elapsedTime > currClipData.duration) {
+					elapsedTime = currClipData.duration - (elapsedTime - currClipData.duration);
+					isReverseLooped = true;
+				}
+			}
+			else if(isReverseLooped){
+				if (elapsedTime < 0.0f) {
+					elapsedTime = -elapsedTime;
+					isReverseLooped = false;
+				}
+			}
+		}
+
 		else {
 			if (elapsedTime > currClipData.duration) {
 				elapsedTime = currClipData.duration;

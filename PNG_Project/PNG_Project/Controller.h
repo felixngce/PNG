@@ -41,7 +41,7 @@ namespace png {
 	struct stateControllerType {
 		std::string name;
 		std::string animationClip;
-		bool loop;
+		int loop;
 		std::vector<transitionControllerType> transitions;
 		Vector2DType position;
 	};
@@ -111,6 +111,7 @@ namespace png {
 		std::string entryState;
 		stateControllerType currentState;
 		float elapsedTime;
+		bool isReverseLooped;
 	};
 
 }

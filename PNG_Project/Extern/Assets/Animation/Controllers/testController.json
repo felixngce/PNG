@@ -17,7 +17,7 @@
         {
             "name": "Idle",
             "animationClip": "testClip",
-            "loop": true,
+            "loop": 2,
             "position": {
                 "x": 30.0,
                 "y": 30.0
@@ -42,7 +42,7 @@
         {
             "name": "Move",
             "animationClip": "testClip",
-            "loop": false,
+            "loop": 2,
             "position": {
                 "x": 206.5,
                 "y": -10.0

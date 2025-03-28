@@ -2905,10 +2905,20 @@ namespace png
 					}
 
 
-
-
-
-					ImGui::Checkbox("Loop", &selectedState.loop);
+					const char* loopOptions[] = { "None", "Loop", "Reverse Loop" };
+					if (ImGui::BeginCombo("Loop Type", loopOptions[selectedState.loop])) {
+						for (int i = 0; i < IM_ARRAYSIZE(loopOptions); ++i) {
+							bool isSelected = (selectedState.loop == i);
+							if (ImGui::Selectable(loopOptions[i], isSelected)) {
+								selectedState.loop = i;  // Update selected state when an option is chosen
+							}
+							if (isSelected) {
+								ImGui::SetItemDefaultFocus(); // Set default focus on the currently selected item
+							}
+						}
+						ImGui::EndCombo();
+					}
+					//ImGui::Checkbox("Loop", &selectedState.loop);
 
 				ImGui::SeparatorText("Transitions");
 					if (ImGui::Button("+"))

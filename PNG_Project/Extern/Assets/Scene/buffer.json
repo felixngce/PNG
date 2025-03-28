@@ -516,6 +516,44 @@
             "Name Component": {
                 "Entity Name": "no"
             }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000110101101110",
+                "id": 13
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 6
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 128.0,
+                "Height": 128.0
+            },
+            "Name Component": {
+                "Entity Name": ""
+            },
+            "Controller Component": {
+                "Controller Name": "testController"
+            }
         }
     ]
 }

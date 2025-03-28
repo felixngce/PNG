@@ -16,7 +16,7 @@
         {
           "name": "Idle",
           "animationClip": "Idle",
-          "loop": true,
+          "loop": 1,
           "position": {
             "x": 30.0,
             "y": 30.0
@@ -39,7 +39,7 @@
         {
           "name": "Move",
           "animationClip": "tileMoving",
-          "loop": false,
+          "loop": 0,
           "position": {
             "x": -10.0,
             "y": -10.0

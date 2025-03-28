@@ -674,7 +674,7 @@ namespace png {
 
 			dataRef.animationClip = stateObj["animationClip"].GetString();
 
-			if (!stateObj.HasMember("loop") || !stateObj["loop"].IsBool()) {
+			if (!stateObj.HasMember("loop") || !stateObj["loop"].IsNumber()) {
 				std::cerr << "No Loop" << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
@@ -700,7 +700,7 @@ namespace png {
 
 
 
-			dataRef.loop = stateObj["loop"].GetBool();
+			dataRef.loop = stateObj["loop"].GetUint64();
 
 		}
 
@@ -717,7 +717,7 @@ namespace png {
 			assetObject.AddMember("animationClip", animationClip, allocator);
 
 			rapidjson::Value loop;
-			loop.SetBool(data.loop);
+			loop.SetUint64(data.loop);
 			assetObject.AddMember("loop", loop, allocator);
 
 			rapidjson::Value positionValue(rapidjson::kObjectType);
