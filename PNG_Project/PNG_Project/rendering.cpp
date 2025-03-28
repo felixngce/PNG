@@ -500,6 +500,9 @@ namespace png {
 				bool hasSpriteSheet = componentFactory.hasComponent<spriteSheetComponentType>(index);
 				bool hasController = componentFactory.hasComponent<animatorComponentType>(index);
 				glm::vec4 texCoords = glm::vec4(0.0f, 0.0f, 1.0f, 1.0f);  // Default texture coordinates
+				if (index == 16) {
+					std::cout << "Hit" << std::endl;
+				}
 				if (hasSpriteSheet && hasController) {
 					// Update the texture coordinates for sprite sheet rendering (e.g., select specific part of the texture)
 					spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(index);

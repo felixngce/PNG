@@ -620,22 +620,22 @@ namespace png
 		}
 
 		glfwMakeContextCurrent(window);
-		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
-		glClear(GL_COLOR_BUFFER_BIT);*/
+		
 		static bool hasBeenPaused = false;
-		/*
+		
 		//ALT TAB
-		if (!inputLogicSystemType::isFocused(window)) {
+
+		//extern bool altTabOrCtrlAltDeletePressed;
+		if (!inputLogicSystemType::isFocused(window) && !altTabOrCtrlAltDeletePressed) {
 			glfwIconifyWindow(window);
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 				currentContext.getSceneContext().setState(testSceneStateType::kPause);
 				systemManager.pauseAllChannels();
 				hasBeenPaused = true;
-
 			}
-
 		}
 		else {
+			altTabOrCtrlAltDeletePressed = false;
 			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 
 				systemManager.unpauseAllChannels();
@@ -647,17 +647,9 @@ namespace png
 				hasBeenPaused = false;
 			}
 		}
-		*/
+		
 
-		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
-
-
-		//std::string audioFilePath = "../Extern/Assets/Mini-Level-Starting-Breath_1.wav";
-
-
-
-		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
-
+		
 
 		/* -------------------------------------------start of scene manager code -------------------------------------------*/
 
@@ -3445,14 +3437,20 @@ namespace png
 				if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
 					return;
 				}
-				spriteSheetComponentType ssComp;
-				ssComp.spriteSheetName = "";
-				ssComp.spriteSheetID = 0;
-				componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, ssComp);
+				
 			}
-			animatorComponentType comp;;
-			comp.controller = "testController";
-			componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);
+			else {
+				animatorComponentType comp;;
+				comp.controller = "testController";
+				componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);
+			}
+			if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
+				break;
+			}
+			spriteSheetComponentType ssComp;
+			ssComp.spriteSheetName = "Test_SS1";
+			ssComp.spriteSheetID = 0;
+			componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, ssComp);
 			break;
 		}
 		case png::componentIDType::kText: {

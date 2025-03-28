@@ -21,6 +21,7 @@ namespace png {
 			if (state.name == entryState)
 				this->currentState = state;
 		}
+
 	}
 
 	void controllerType::update(float dt, assetsManagerType& assetsManager, factoryType& componentFactory, entityType entityID) {
@@ -28,6 +29,7 @@ namespace png {
 		//std::cout << currentState.animationClip << std::endl;
 		animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(currentState.animationClip);
 		spriteSheetType currSSData = assetsManager.getAsset<spriteSheetType>(currClipData.spriteSheetName);
+
 		if (isReverseLooped)
 			elapsedTime -= dt;
 		else

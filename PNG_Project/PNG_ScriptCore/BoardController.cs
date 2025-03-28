@@ -166,50 +166,6 @@ namespace png
 
         }
 
-        //public void SetLEntities(ref entityType[] leftEntities, int row, int col)
-        //{
-        //    this.row = row;
-        //    this.col = col;
-
-        //    Array.Resize(ref leftGrids, leftEntities.Count());
-
-        //    for (int y = 0; y < row; y++)
-        //    {
-        //        for (int x = 0; x < col; x++)
-        //        {
-        //            boardSide side = boardSide.left;
-        //            coordinate coord = new coordinate(x, y, side);
-        //            int entityIndex = (y * col) + x;
-        //            int gridType = getGridType(entityIndex, side);
-        //            entityType tileEntity = getActiveTile(entityIndex, side);
-
-        //            boardGrid grid = new boardGrid(tileEntity, coord, leftEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, leftEntities[entityIndex].entityID);
-        //            leftGrids[entityIndex] = grid;
-        //        }
-        //    }
-        //}
-
-        //public void SetREntities(ref entityType[] rightEntities, int row, int col)
-        //{
-        //    //int rowColSize = (int)Math.Sqrt((double)(rightEntities.Count()));
-        //    Array.Resize(ref rightGrids, rightEntities.Count());
-
-        //    for (int y = 0; y < row; y++)
-        //    {
-        //        for (int x = 0; x < col; x++)
-        //        {
-        //            boardSide side = boardSide.right;
-        //            coordinate coord = new coordinate(x, y, side);
-        //            int entityIndex = (y * col) + x;
-        //            int gridType = getGridType(entityIndex, side);
-        //            entityType tileEntity = getActiveTile(entityIndex, side);
-
-        //            boardGrid grid = new boardGrid(tileEntity, coord, rightEntities[entityIndex].getComponent<positionComponentType>().pos, gridType, rightEntities[entityIndex].entityID);
-        //            rightGrids[entityIndex] = grid;
-        //        }
-        //    }
-        //}
-
         private static BoardController instance;
 
         public static BoardController Instance
@@ -358,14 +314,11 @@ namespace png
 
         public void checkBoardSymmetry()
         {
-            // Every time a tile is used, it checks
-            gameController.Instance.tileUsed();
+            // Every time a tile is used, it checks            
 
             // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
             for (int i = 0; i < leftGrids.Count(); i++)
             {
-                //Console.WriteLine($"left grid {i}: {leftGrids[i].getGridType()}");
-                //Console.WriteLine($"right grid {i}: {rightGrids[i].getGridType()}");
 
                 int leftGridType = leftGrids[i].getGridType();
                 int rightGridType = rightGrids[i].getGridType();
@@ -439,8 +392,6 @@ namespace png
                 {
                     if (leftGrids[i].getGridCoordinate() == originalCoord)
                     {
-                        Console.WriteLine(leftGrids[i].getGridCoordinate().x);
-                        Console.WriteLine(leftGrids[i].getGridCoordinate().y);
                         return leftGrids[i];
                     }
                 }
@@ -451,8 +402,6 @@ namespace png
                 {
                     if (rightGrids[i].getGridCoordinate() == originalCoord)
                     {
-                        Console.WriteLine(rightGrids[i].getGridCoordinate().x);
-                        Console.WriteLine(rightGrids[i].getGridCoordinate().y);
                         return rightGrids[i];
                     }
                 }

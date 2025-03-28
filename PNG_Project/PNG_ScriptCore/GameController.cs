@@ -62,6 +62,17 @@ namespace png
             }
         }
 
+        /*
+            Reset at the start of the level 
+        */
+        public void gameControllerInit()
+        {
+            resetIsWin();
+            setLevelRestarting(false);
+            setRestartBtnGlow(false);
+            setPauseMenuState(gameController.pauseMenuStateType.kPlaying);
+        }
+
         public void setTileCount(int count)
         {
             this.tileCount = count;
@@ -69,6 +80,12 @@ namespace png
         public void tileUsed()
         {
             tileCount--;
+            Console.WriteLine($"tile count{tileCount}");
+        }
+        public void undoTileUsed()
+        {
+            tileCount++;
+            Console.WriteLine($"tile count{tileCount}");
         }
         public bool IsInventoryEmpty()
         {
@@ -104,7 +121,6 @@ namespace png
 
         public async void handleWin()
         {
-            //Console.WriteLine("WIN");
             audioType.playSFX("LevelSolved");
             string scene = internalCall.getCurrentScene();
             await Task.Delay(500);

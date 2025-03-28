@@ -86,6 +86,13 @@ namespace png
                 color.a = (float)glowTimer; // Set alpha between 0 and 1
                 colorClass.color = color;
             }
+            else
+            {
+                colorComponentType colorClass = glowEntity[0].getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+                color.a = 0;
+                colorClass.color = color;
+            }
 
             //Check for clicking of restart button
             inputType.getCurMousePos(out vector2DType mousePos);

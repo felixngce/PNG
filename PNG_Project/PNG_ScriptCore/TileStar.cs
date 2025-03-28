@@ -43,7 +43,17 @@ namespace png
             return true;
         }
 
-        protected override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
+        public override void undo(boardGrid targetGrid)
+        {
+            base.undo(targetGrid);
+            Console.WriteLine($"{targetGrid.getGridCoordinate().x}, {targetGrid.getGridCoordinate().y}, {targetGrid.getGridCoordinate().side}");
+            Console.WriteLine($"Grid before Type: {targetGrid.getGridType()}");
+            targetGrid.setGridType(0);
+            targetGrid.setActiveTile(null);
+            Console.WriteLine($"Grid Type: {targetGrid.getGridType()}");
+        }
+
+        public override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
             isDraggable = false;
 

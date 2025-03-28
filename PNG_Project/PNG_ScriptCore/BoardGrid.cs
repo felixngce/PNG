@@ -56,8 +56,6 @@ namespace png
         {
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
             StartSmoothMovement(tileEntity, tilePos.pos, gridPos, 0.1); // Adjust move speed if needed
-
-            //Console.WriteLine(coord.x + "/" + coord.y);
         }
 
         private async void StartSmoothMovement(entityType tileEntity, vector2DType startPos, vector2DType targetPos, double duration)

@@ -68,11 +68,20 @@ namespace png
             return false;
         }
 
-        protected override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
+        public override void undo(boardGrid targetGrid)
+        {
+            base.undo(targetGrid);
+
+            BoardController.Instance.handleTileShift(nextGridUp, currGridUp);
+            BoardController.Instance.handleTileShift(nextGridDown, currGridDown);
+            BoardController.Instance.handleTileShift(nextGridLeft, currGridLeft);
+            BoardController.Instance.handleTileShift(nextGridRight, currGridRight);
+        }
+
+        public override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
             // Push all tiles in grid directions
             // Assumed to be checked beforehand for placeable and referenced the respective grids accordingly
-            Console.WriteLine("Aquarius push!");
 
             BoardController.Instance.handleTileShift(currGridUp, nextGridUp);
             BoardController.Instance.handleTileShift(currGridDown, nextGridDown);

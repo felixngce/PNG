@@ -27,7 +27,8 @@ namespace png
     public static class audioType{
         /*
 		\brief
-			Play the BGM
+			If the new BGM is different from current one, the current BGM will stop before laying new one
+            If the new BGM is the same, will unpause only if the current BGM is paused
 		\param audioName
 			std::string, BGM name (without extension)
 		*/
@@ -35,6 +36,7 @@ namespace png
         {
             if (currentBGM != audioName)
             {
+                if (currentBGM != null) internalCall.stopBGM(currentBGM);
                 currentBGM = audioName;
                 internalCall.playBGM(audioName);
             }
@@ -143,7 +145,7 @@ namespace png
             return masterVol;
         }
 
-        private static string currentBGM;
+        private static string currentBGM = null;
 
         private static double masterVol = 1;
         private static double sfxVol = 1;
