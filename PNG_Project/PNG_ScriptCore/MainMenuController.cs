@@ -52,37 +52,56 @@ namespace png
         private positionComponentType noBtn;
         private positionComponentType bg;
         private positionComponentType backBtn;
+        private positionComponentType creditsBg;
 
         private vector2DType yesTexSize;
         private vector2DType noTexSize;
         private vector2DType bgTexSize;
         private vector2DType backTexSize;
+        private vector2DType creditsBgTexSize;
 
         public enum mainMenuStateType
         {
+            kCredits,
             kMainMenu,
-            kQuit,
-            kCredits
+            kQuit
         }
         private mainMenuStateType mainMenuState = mainMenuStateType.kMainMenu;
 
         void onCreate()
         {
             exiting = false;
-            //instance = this;
-
+           
             getReferencedEntities(ref refEntity);
 
             creditsBtn = refEntity[0].getComponent<positionComponentType>();
             startBtn = refEntity[1].getComponent<positionComponentType>();
             quitBtn = refEntity[2].getComponent<positionComponentType>();
+
+            /*
+             * 10: quit background
+             * 11: yes button
+             * 12: no button
+            */
+
             yesBtn = refEntity[11].getComponent<positionComponentType>();
             noBtn = refEntity[12].getComponent<positionComponentType>();
             bg = refEntity[10].getComponent<positionComponentType>();
-
             refEntity[11].getTextureSize(out yesTexSize);
             refEntity[12].getTextureSize(out noTexSize);
             refEntity[10].getTextureSize(out bgTexSize);
+
+            /*
+             * 13: credits background
+             * 14: credits roll
+             * 15: back button
+            */
+       
+            creditsBg = refEntity[13].getComponent<positionComponentType>();
+            refEntity[13].getTextureSize(out creditsBgTexSize);
+            backBtn = refEntity[15].getComponent<positionComponentType>();
+            refEntity[15].getTextureSize(out backTexSize);
+
 
             Array.Resize(ref transEntity, refEntity.Count() - 3);
             transEntity[0] = refEntity[3];
@@ -98,8 +117,6 @@ namespace png
             if (mainMenuState == mainMenuStateType.kMainMenu)
             {
 
-
-
                 if (exiting)
                 {
                     sceneType.endSceneTransition("Opening_Cutscene", transitionFunction, transEntity, dt, 2.5);
@@ -107,8 +124,6 @@ namespace png
                 #endregion
 
                 #region UI
-
-
 
                 // unshow quit entity
                 for (int i = 10; i <= 12; i++)
@@ -128,34 +143,44 @@ namespace png
                     colorClass.color = color;
                 }
 
+                // unshow credits entity
+                for (int i = 13; i <= 15; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
                 inputType.getCurMousePos(out vector2DType mousePos);
                 getTextureSize(out vector2DType textureSize);
 
                 if (exiting) return;
 
 
-
+                // for credits button
                 if (Utility.isAonB(mousePos, creditsBtn.pos, textureSize.x, textureSize.y))
                 {
-                    //if (!onUICredits)
-                    //{
-                    //    audioType.playSFX("UIHover");
-                    //    onUICredits = true;
-                    //}
-                    //toggleHighlightCreditsButton(true);
+                    if (!onUICredits)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUICredits = true;
+                    }
+                    toggleHighlightCreditsButton(true);
 
-                    //if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                    //{
-                    //    audioType.playSFX("UIHover");
-                    //    // Open credits
-                    //}
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        audioType.playSFX("UIHover");
+                        mainMenuState = mainMenuStateType.kCredits;
+                    }
                 }
                 else
                 {
-                    //toggleHighlightCreditsButton(false);
-                    //onUICredits = false;
+                    toggleHighlightCreditsButton(false);
+                    onUICredits = false;
                 }
 
+                // for start button
                 if (Utility.isAonB(mousePos, startBtn.pos, textureSize.x, textureSize.y))
                 {
                     if (!onUIStart)
@@ -177,6 +202,7 @@ namespace png
                     onUIStart = false;
                 }
 
+                // for quit button
                 if (Utility.isAonB(mousePos, quitBtn.pos, textureSize.x, textureSize.y))
                 {
                     if (!onUIQuit)
@@ -220,6 +246,15 @@ namespace png
 
                 //unshow the main menu Entity
                 for (int i = 0; i < 3; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                // unshow credits entity
+                for (int i = 13; i <= 15; i++)
                 {
                     colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
                     colorType color = colorClass.color;
@@ -287,6 +322,62 @@ namespace png
             else if (mainMenuState == mainMenuStateType.kCredits)
             {
 
+                // unshow quit Entity
+                for (int i = 10; i <= 12; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                //unshow the main menu Entity
+                for (int i = 0; i < 3; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                // show credits entity
+                for (int i = 13; i <= 15; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
+                }
+
+                // mouse UI
+                inputType.getCurMousePos(out vector2DType mousePos);
+                getTextureSize(out vector2DType textureSize);
+
+
+                // on back
+                if (Utility.isAonB(mousePos, backBtn.pos, backTexSize.x, backTexSize.y))
+                {
+                    if (!onUIBack)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIBack = true;
+                    }
+                    toggleHighlightBackButton(true);
+                    
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        // go back main menu
+                        mainMenuState = mainMenuStateType.kMainMenu;
+
+                    }
+                }
+                else
+                {
+                    toggleHighlightBackButton(false);
+                    onUIBack = false;
+                }
+
             }
             #endregion
 
@@ -342,6 +433,14 @@ namespace png
             newTex.textureName = isHighlight ? "noHover" : "NoDefault";
             tileTex.texture = newTex;
 
+        }
+
+        void toggleHighlightBackButton(bool isHighlight)
+        {
+            textureComponentType tileTex = backBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "BackButtonHighlighted" : "BackButtonDefault";
+            tileTex.texture = newTex;
         }
 
 
