@@ -25,6 +25,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "SceneManager.h"
 
 namespace png { 
+	bool altTabOrCtrlAltDeletePressed = false;
 
 	void inputLogicSystemType::init() {
 		InputHandler::dispatcher.registerListener(
@@ -60,10 +61,30 @@ namespace png {
 				}
 				else { InputHandler::shiftIsPressed = false; }
 
+				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_CONTROL)) {
+					InputHandler::ctrlIsPressed = true;
+				}
+				else { InputHandler::ctrlIsPressed = false; }
+
+				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_ALT)) {
+					InputHandler::altIsPressed = true;
+				}
+				else { InputHandler::altIsPressed = false; }
+
+				if (keyEvent->isKeyPressed(GLFW_KEY_DELETE)) {
+					InputHandler::deleteIsPressed = true;
+				}
+				else { InputHandler::deleteIsPressed = false; }
+
+				if (keyEvent->isKeyPressed(GLFW_KEY_TAB)) {
+					InputHandler::tabIsPressed = true;
+				}
+				else { InputHandler::tabIsPressed = false; }
+
 			}
 		});
 	}
-
+	
 	void inputLogicSystemType::update() {
 		//check for 
 		//static const sceneManagerType& sceneMgr{ componentFactory };
@@ -247,55 +268,57 @@ namespace png {
 		if (!InputHandler::spaceIsPressed) { 
 			InputHandler::spaceIsPressed = false; 
 		}
+
+		
+		// if alt tab pressed or ctrl alt delete pressed
+		if (InputHandler::altIsPressed && InputHandler::tabIsPressed ||
+			InputHandler::ctrlIsPressed && InputHandler::altIsPressed && InputHandler::deleteIsPressed)
+		{
+			altTabOrCtrlAltDeletePressed = true;
+		
+
+		}
+		//altTabOrCtrlAltDeletePressed = false;
+		InputHandler::altIsPressed = false;
+		InputHandler::tabIsPressed = false;
+		InputHandler::ctrlIsPressed = false;
+		InputHandler::deleteIsPressed = false;
+		//altTabOrCtrlAltDeletePressed = false;
+
+		
+
 	}
 
 	void editorInputLogicSystemType::terminate() {
 	}
-	//void inputLogicSystemType::processEvent(baseEventType event) {
-	//}
 
-	//void inputLogicSystemType::windowFocusCallback(GLFWwindow* window, int focused) {
-	//	if (focused) {
-	//		std::cout << "Window gained focus\n";
-	//		// Resume game logic, rendering, etc.
-	//	}
-	//	else {
-	//		std::cout << "Window lost focus\n";
-	//		// Pause game logic, mute audio, etc.
-	//	}
-	//}
-
+	
 	void inputLogicSystemType::altTabKeyCheck(const InputEvents::Event& event) {
-		static bool altPressed = false;
+		//static bool altPressed = false;
 
-		const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
-		//std::cout << (inputLogicSystemType::isFocused ? "true" : "false") << std::endl;
-		if (true) {
-			
-			//std::cout << "Window focus status: " << inputLogicSystemType::isFocused<< '\n';
-
-			// Check if the Alt key is pressed or released
-			if (keyEvent.key == GLFW_KEY_LEFT_ALT) {
-				altPressed = (keyEvent.action == InputEvents::Action::PRESS);
-				if (altPressed) {
-					//std::cout << "Alt key is pressed.\n";
-				}
-			}
-			
-			// Check if the Tab key is pressed while Alt is held
-			if (keyEvent.key == GLFW_KEY_TAB && altPressed) {
-				if (keyEvent.action == InputEvents::Action::PRESS) {
-					//std::cout << "Tab key is pressed while Alt is held.\n";
-				}
-			}
-			// Reset Alt key state when the window loses focus
-			altPressed = false;
-		}
-		else {
-			//inputLogicSystemType::isMinimiseScreen(GLFWwindow * window);
-
-		}
+		//const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
+		//
+		//if (true) {
+	
+		//	// Check if the Alt key is pressed or released
+		//	if (keyEvent.key == GLFW_KEY_LEFT_ALT) {
+		//		altPressed = (keyEvent.action == InputEvents::Action::PRESS);
+		//		
+		//	}
+		//	
+		//	// Check if the Tab key is pressed while Alt is held
+		//	if (keyEvent.key == GLFW_KEY_TAB && altPressed) {
+		//		if (keyEvent.action == InputEvents::Action::PRESS) {
+		//			//std::cout << "Tab key is pressed while Alt is held.\n";
+		//		}
+		//	}
+		//	// Reset Alt key state when the window loses focus
+		//	altPressed = false;
+		//}
+		
 	}
+
+	// CTRL ALT DELETE
 
 	void inputLogicSystemType::spaceKeyCheck(const InputEvents::Event& event) {
 		
@@ -308,14 +331,7 @@ namespace png {
 		// Check if the space key is pressed and hold or released
 		if (keyEvent.key == GLFW_KEY_SPACE) {
 				
-			/*if (keyEvent.action == InputEvents::Action::PRESS || keyEvent.action == InputEvents::Action::REPEAT) {
-				std::cout << "Holding space...\n";
-				spacePressed = true;
-			}
-			else if (keyEvent.action == InputEvents::Action::RELEASE) {
-				std::cout << "Space key released.\n";
-				spacePressed = false;
-			}*/
+			
 		}
 		//}
 	}
@@ -331,14 +347,7 @@ namespace png {
 		// Check if the esc key is pressed and hold or released
 
 		if (keyEvent.key == GLFW_KEY_ESCAPE) {
-			//escPressed = (keyEvent.action == InputEvents::Action::PRESS);
-			//if (escPressed) {
-			//	std::cout << "esp key is pressed.\n";
-			//	isPaused = !isPaused;
-			//	// TODO uncomment this aft pausescreen can show
-			//	//togglePauseState(isPaused);
-			//}
-			//std::cout << "esp key is pressed.\n";
+		
 			
 		}
 		escPressed = false;
@@ -355,4 +364,8 @@ namespace png {
 	void inputLogicSystemType::isMinimiseScreen(GLFWwindow* window) {
 		glfwIconifyWindow(window);
 	}
+
+	
 }
+
+

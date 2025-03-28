@@ -41,7 +41,7 @@
 
 using namespace png;
 #ifdef ENABLE_EDITOR
-int main() {
+int main(){
 #else
 int WinMain() {
 #endif
@@ -50,7 +50,7 @@ int WinMain() {
     //_CrtSetBreakAlloc(38189);
 #endif
     try {
-
+        
         engineType coreEngine{};
         // Set error callback (optional but useful for debugging)
 

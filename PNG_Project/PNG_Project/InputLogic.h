@@ -27,6 +27,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "NewInputHandler.h"
 
 namespace png {
+	extern bool altTabOrCtrlAltDeletePressed;
 
 	class inputLogicSystemType : public baseSystemType {
 	public:
@@ -64,6 +65,7 @@ namespace png {
 		void escKeyCheck(const InputEvents::Event& event);
 		static bool isFocused(GLFWwindow* window);
 		void isMinimiseScreen(GLFWwindow* window);
+		
 
 		//void processEvent(baseEventType event);
 
