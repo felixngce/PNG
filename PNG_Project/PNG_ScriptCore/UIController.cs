@@ -128,12 +128,6 @@ namespace png
                     break;
                 }
             }
-
-            if (inputType.isKeyClicked(keycodeType.kZ))
-            {
-                moveManagerType.Instance.undo();
-            }
-
         }
 
         public void Restart()

@@ -52,10 +52,15 @@ namespace png
 
         public void undo()
         {
-            if (currentIndex >= 0)
+            if (isUndoable())
             {
                 moveHistory[currentIndex--].undo();
             }
+        }
+
+        public bool isUndoable()
+        {
+            return currentIndex != -1;
         }
 
         public void redo()

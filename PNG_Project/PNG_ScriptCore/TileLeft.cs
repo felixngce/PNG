@@ -87,7 +87,7 @@ namespace png
                 if (itrGridCoord == targetGridCoord)
                 {
                     endGrid = grids[i];
-                    BoardController.Instance.handleTileShift(activeGrid, grids[i]);
+                    BoardController.Instance.handleTileShift(activeGrid, endGrid);
                     break;
                 }
             }
