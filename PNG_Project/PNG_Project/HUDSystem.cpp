@@ -316,21 +316,22 @@ namespace png
 
 
 
-
+		static int ssIndex = -1;
 		//animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(selectedState.animationClip);
 		animationClipAssetType& currClipData = clipAssets[selectedState.animationClip];
 		spriteSheetType currSpriteSheet;
 		auto it = spriteSheetsMap.find(currClipData.spriteSheetName);
 		if (it != spriteSheetsMap.end()) {
 			currSpriteSheet = it->second;
+			ssIndex = std::distance(spriteSheetsMap.begin(), it);
 		}
 		else {
 			currSpriteSheet = spriteSheetsMap.at("Test_SS1");
+			ssIndex = 0;
 		}
-		std::cout << "curr ssName: " << currSpriteSheet.spriteSheetName << std::endl;
-		static int ssIndex = -1;
+
 		// Example dropdowns in the sidebar
-		if (ImGui::BeginCombo("State Select", ssIndex >= 0 ? currSpriteSheet.spriteSheetName.c_str() : "Select SpriteSheet")) {
+		if (ImGui::BeginCombo("SpriteSheet Select", ssIndex >= 0 ? currSpriteSheet.spriteSheetName.c_str() : "Select SpriteSheet")) {
 			int i = 0;
 			for (const auto& pair : spriteSheetsMap) {
 				bool isSelected = (i == ssIndex);
