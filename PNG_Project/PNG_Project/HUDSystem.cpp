@@ -302,7 +302,7 @@ namespace png
 
 	void HUDSystem::openAnimationClipEditor(const stateControllerType& selectedState) {
 
-		const std::unordered_map<std::string,spriteSheetType> spriteSheetsMap = assetsManager.getAllAssets<spriteSheetType>();
+		const std::unordered_map<std::string, spriteSheetType> spriteSheetsMap = assetsManager.getAllAssets<spriteSheetType>();
 
 		for (auto& i : spriteSheetsMap) {
 			std::cout << "SpriteSheet: " << i.first << std::endl;
@@ -330,7 +330,7 @@ namespace png
 		std::cout << "curr ssName: " << currSpriteSheet.spriteSheetName << std::endl;
 		static int ssIndex = -1;
 		// Example dropdowns in the sidebar
-		if (ImGui::BeginCombo("State Select", ssIndex >= 0 ?currSpriteSheet.spriteSheetName.c_str() : "Select SpriteSheet")) {
+		if (ImGui::BeginCombo("State Select", ssIndex >= 0 ? currSpriteSheet.spriteSheetName.c_str() : "Select SpriteSheet")) {
 			int i = 0;
 			for (const auto& pair : spriteSheetsMap) {
 				bool isSelected = (i == ssIndex);
@@ -352,135 +352,15 @@ namespace png
 		ImGui::InputFloat("##Duration", &currClipData.duration, 0.1f, 0.1f, "%.1f");
 		ImGui::SameLine();
 		ImGui::Text("Total Duration");
-
-
-
-
-
-
-
-		//std::cout << "Clip ssName and duration: " << currClipData.spriteSheetName << " " << currClipData.duration << std::endl;
-		//for (auto& i : currClipData.events) {
-		//	std::cout << "Event: " << i.functionName << " " << i.time << " " << i.type << std::endl;
-		//}
-		//for (auto& i : currClipData.spriteMap) {
-		//	std::cout << "Sprite Data: " << i.first << " " << i.second.first << " " << i.second.second << std::endl;
-		//}
-		// Display the name of the selected state
-		//ImGui::Text("Editing animation for state: %s", selectedState.name.c_str());
-
-		// Add a timeline for keyframes (dummy example)
-		
-		//ImGui::SliderFloat("Timeline", &timelineStart, 0.0f, 10.0f);
-
-		//// Display keyframes in the timeline (for now it's just a static list, replace with actual keyframes)
-		//ImGui::Text("Keyframes:");
-		//static std::vector<float> timelineStartVec{};
-		//static std::vector<float> timelineEndVec{};
-		//ImGui::Indent();
-		///*for (int i = 0; i < 5; ++i) {
-		//	ImGui::Text("Keyframe %d: %.2f", i, timelineStart + i);
-		//}*/
-		//for (int i = 0; i < timelineStartVec.size(); i++) {
-		//	ImGui::Text("Keyframe %.2f: %.2f", timelineStartVec[i], timelineStartVec[i] + 1);
-		//}
-		//ImGui::Unindent();
-
-		//// Add buttons for adding/removing keyframes
-		//if (ImGui::Button("Add Keyframe")) {
-		//	// Add a keyframe at the current timeline position
-		//	std::cout << "Adding keyframe at time: " << timelineStart << std::endl;
-		//	timelineStartVec.push_back(timelineStart);
-		//}
-
-		//if (ImGui::Button("Remove Keyframe")) {
-		//	// Remove the keyframe (if any)
-		//	std::cout << "Removing keyframe at time: " << timelineStart << std::endl;
-		//	auto key = std::find(timelineStartVec.begin(), timelineStartVec.end(), timelineStart);
-		//	if(key!= timelineStartVec.end())
-		//	timelineStartVec.erase(key);
-		//	else {
-		//		std::cout << "Keyframe unfound" << std::endl;
-		//	}
-		//}
-
-		//// Bar representing total clip duration
-		//ImGui::PushID("ClipBar");
-		//ImVec2 editorPos = ImGui::GetCursorScreenPos();
-		//float editorWidth = ImGui::GetContentRegionAvail().x;
-
-		//// Draw the clip bar (a white rectangle)
-		//ImDrawList* draw_list = ImGui::GetWindowDrawList();
-		//draw_list->AddRectFilled(editorPos, ImVec2(editorPos.x + editorWidth, editorPos.y + 50), IM_COL32(255, 255, 255, 255));
-
-		//// Draw frames as small lines/icons
-		//for (auto& frame : frames) {
-		//	float frameStart = frame.startTime / totalDuration * editorWidth;
-		//	float frameEnd = frame.endTime / totalDuration * editorWidth;
-		//	float frameWidth = frameEnd - frameStart;
-
-		//	// Represent each frame as a small line (or icon)
-		//	draw_list->AddLine(
-		//		ImVec2(editorPos.x + frameStart, editorPos.y + 25),
-		//		ImVec2(editorPos.x + frameEnd, editorPos.y + 25),
-		//		IM_COL32(0, 255, 0, 255), 2.0f); // Line color and thickness
-		//}
-
-		//// Allow user to adjust frame durations by dragging the lines
-		//ImVec2 mousePos = ImGui::GetIO().MousePos;
-		//for (size_t i = 0; i < frames.size(); ++i) {
-		//	Frame& frame = frames[i];
-
-		//	float frameStart = frame.startTime / totalDuration * editorWidth;
-		//	float frameEnd = frame.endTime / totalDuration * editorWidth;
-		//	float frameWidth = frameEnd - frameStart;
-
-		//	// Create draggable points (or a small line) for each frame
-		//	ImGui::SetCursorScreenPos(ImVec2(editorPos.x + frameStart - 5, editorPos.y)); // Start position
-		//	if (ImGui::InvisibleButton("##frameStart", ImVec2(10, 50))) {
-		//		if (ImGui::IsMouseDragging(0)) {
-		//			float delta = ImGui::GetIO().MouseDelta.x;
-		//			frame.startTime += delta / editorWidth * totalDuration;
-		//			frame.startTime = std::max(0.0f, frame.startTime); // Prevent negative time
-		//			frame.duration = frame.endTime - frame.startTime; // Adjust duration based on new start time
-		//		}
-		//	}
-
-		//	ImGui::SetCursorScreenPos(ImVec2(editorPos.x + frameEnd - 5, editorPos.y)); // End position
-		//	if (ImGui::InvisibleButton("##frameEnd", ImVec2(10, 50))) {
-		//		if (ImGui::IsMouseDragging(0)) {
-		//			float delta = ImGui::GetIO().MouseDelta.x;
-		//			frame.endTime += delta / editorWidth * totalDuration;
-		//			frame.endTime = std::max(frame.startTime + 0.1f, frame.endTime); // Prevent end before start
-		//			frame.duration = frame.endTime - frame.startTime; // Adjust duration
-		//		}
-		//	}
-
-		//	// Draw the start and end markers (optional, you could use small icons instead of circles)
-		//	draw_list->AddCircleFilled(ImVec2(editorPos.x + frameStart, editorPos.y + 25), 5.0f, IM_COL32(255, 0, 0, 255)); // Start marker
-		//	draw_list->AddCircleFilled(ImVec2(editorPos.x + frameEnd, editorPos.y + 25), 5.0f, IM_COL32(0, 0, 255, 255)); // End marker
-		//}
-
-		//// Add a new frame button
-		//if (ImGui::Button("Add Frame")) {
-		//	if (!frames.empty()) {
-		//		// Add a new frame based on the last frame's end time
-		//		float newStartTime = frames.back().endTime;
-		//		frames.push_back({ newStartTime, newStartTime + 1.0f, 1.0f });
-		//		totalDuration = frames.back().endTime; // Update total duration
-		//	}
-		//	else {
-		//		frames.push_back({ 0.0f, 1.0f, 1.0f });
-		//		totalDuration = 1.0f;
-		//	}
-		//}
-
-		//// Update total duration
-		//if (!frames.empty()) {
-		//	totalDuration = frames.back().endTime;
-		//}
-
-		//ImGui::PopID();
+		int i = 0;
+		for (auto &spriteMapData : currClipData.spriteMap) {
+			ImGui::Text("Sprite ID: %d", spriteMapData.first);
+			std::string label = "#StartEnd" + std::to_string(i);
+			ImGui::InputFloat2(label.c_str(), &spriteMapData.second.first);
+			ImGui::SameLine();
+			ImGui::Text("Start-End");
+			i++;
+		}
 		ImGui::End();
 	}
 
