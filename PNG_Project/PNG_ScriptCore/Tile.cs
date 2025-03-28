@@ -34,6 +34,12 @@ namespace png
         protected boardGrid[] grids;
         protected bool isPressing = false; // Handle checking is mouse is held
         protected bool isDraggable = true;
+        protected bool isScaling = false; // For picking and dropping feedback
+
+        private float scaleTime = 1f;
+        private float elapsedTime = 0f;
+        private float startScale = 0.64f; // Store initial scale
+        private float targetScale;
 
         protected virtual void onCreate()
         {
@@ -47,7 +53,7 @@ namespace png
             if (gameController.Instance.getPauseMenuState() != gameController.pauseMenuStateType.kPlaying) return;
 
             // at option, cant move tile
-            //if (OptionsCOntroller.instance.getOptionsState() != OptionsCOntroller.optionsStateType.kPause) return;
+            //if (OptionsController.instance.getOptionsState() != OptionsController.optionsStateType.kPause) return;
 
 
             // When a tile is being moved, don't allow players to place another tile until it has reached its position
@@ -80,6 +86,9 @@ namespace png
                 {
                     isPressing = true;
 
+                    // Subtly enlarge tile on pick
+                    scaleOnPick();
+
                     // Show placeable grid hints
                     BoardController.Instance.highlightPlaceableGrids(this);
 
@@ -91,6 +100,8 @@ namespace png
                 // Check if tile on any grid
                 else if (inputType.isMouseReleased(mouse.kMOUSE_BUTTON_LEFT) && isPressing)
                 {
+                    isScaling = false;
+
                     isPressing = false;
 
                     // Hide placeable grid hints
@@ -100,6 +111,22 @@ namespace png
                     handleTilePlacement(texSize);
 
                     gameController.Instance.setDragTile(0);
+                }
+            }
+
+            // Scaling
+            if (isScaling)
+            {
+                elapsedTime += (float)dt;
+                float t = elapsedTime / scaleTime; // Normalize time between 0 and 1
+                t = t > 1 ? 1 : t; // Clamp t to 1 to avoid overshooting
+
+                scaleTile(t);
+
+                if (t >= 1) // Stop scaling when fully reached
+                {
+                    isScaling = false;
+                    elapsedTime = 0; // Reset for next scaling
                 }
             }
         }
@@ -149,10 +176,62 @@ namespace png
                     // Play SFX
                     audioType.playSFX("TileReject");
 
+                    // Reset scale to inventory/tile shelf
+                    scaleOnDrop();
+
                     // Return tile to inventory box
                     tilePos.pos = inventoryPos;
                 }
             }
+        }
+
+        private void scaleTile(float t)
+        {
+            xformComponentType transform = getComponent<xformComponentType>();
+            xFormType tileTransform = transform.transform;
+            float newScale = lerp(tileTransform.scale.x, targetScale, t);
+            tileTransform.scale = new vector2DType(newScale, newScale);
+            transform.transform = tileTransform;
+        }
+
+        // Larger-sized scale when picked up while dragging
+        private void scaleOnPick()
+        {
+            if (isTargetScale(1.04f)) { return; }
+
+            startScale = getCurrentScale(); // Store current scale before scaling
+            targetScale = 1.04f;
+            isScaling = true;
+        }
+
+        // Smaller-sized scale when returning to inventory/tile shelf
+        private void scaleOnDrop()
+        {
+            if (isTargetScale(0.64f)) { return; }
+
+            startScale = getCurrentScale(); // Store current scale before scaling
+            targetScale = 0.64f;
+            isScaling = true;
+        }
+
+        private float lerp(float a, float b, float t)
+        {
+            return a + (b - a) * t;
+        }
+
+        // Get the current tile's scale
+        private float getCurrentScale()
+        {
+            xformComponentType transform = getComponent<xformComponentType>();
+            return transform.transform.scale.x;
+        }
+
+        // Return true if the current tile scale is already the target scale
+        private bool isTargetScale(float targetScale)
+        {
+            xformComponentType transform = getComponent<xformComponentType>();
+            xFormType tileTransform = transform.transform;
+            return tileTransform.scale.x == targetScale;
         }
 
         protected bool isAonB(vector2DType aPos, vector2DType bPos, float gridWidth, float gridHeight)

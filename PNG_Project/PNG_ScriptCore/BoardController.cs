@@ -35,7 +35,6 @@ namespace png
 
         private boardGrid[] leftGrids = Array.Empty<boardGrid>();
         private boardGrid[] rightGrids = Array.Empty<boardGrid>();
-        private boardGrid[] combinedGrid = Array.Empty<boardGrid>();
 
         private int row, col;
         private bool isTileMoving = false; // Checks if a tile is being moved
@@ -300,7 +299,7 @@ namespace png
                     noteIndex++;
 
                     // In case it becomes out of range
-                    if (noteIndex > 22)
+                    if (noteIndex > 15)
                     {
                         noteIndex = 1;
                     }
@@ -352,9 +351,12 @@ namespace png
             audioType.playSFX($"Note{i}");
         }
 
-        public boardGrid[] getAllGrids() 
+        // Ignores non-existent grids
+        public boardGrid[] getAllGrids()
         {
-            return leftGrids.Concat(rightGrids).ToArray();
+            return leftGrids.Where(grid => grid.getGridType() != -1).Concat
+                (rightGrids.Where(grid => grid.getGridType() != -1))
+                .ToArray();
         }
 
         public int getGridRow()

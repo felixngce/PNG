@@ -113,21 +113,39 @@ namespace png
                 ProgressionController.Instance.updateProgression();
             }
 
-            //Hover board grid effect
-            //If it cause lag, consider section into two parts for checks
-            boardGrid[] allGrid = BoardController.Instance.getAllGrids();
-            for (int i = 0; i < allGrid.Length; i++)
+            // If not dragging any tiles, enable hover over board grid highlights
+            if (!gameController.Instance.getIsDragTile() && !gameController.Instance.getIsChecking())
             {
-                if (allGrid[i].getGridType() == -1) continue;
-                inputType.getCurMousePos(out vector2DType mousePos);
-                allGrid[i].getTextureSize(out vector2DType texSize);
-                if (Utility.isAonB(mousePos, allGrid[i].getComponent<positionComponentType>().pos, texSize.x, texSize.y))
+                boardGrid[] allGrids = BoardController.Instance.getAllGrids();
+
+                // Unhighlight all grids before checking hover state
+                foreach (var grid in allGrids)
                 {
-                    Console.WriteLine($"Side: {allGrid[i].getGridCoordinate().side}, x: {allGrid[i].getGridCoordinate().x}, y: {allGrid[i].getGridCoordinate().y}");
-                    break;
+                    grid.toggleHighlight(false);
+                }
+
+                // Find the hovered grid and highlight it + its opposite
+                for (int i = 0; i < allGrids.Length; i++)
+                {
+                    boardGrid hoveredGrid = allGrids[i];
+                    boardGrid oppGrid = BoardController.Instance.getOppositeGrid(hoveredGrid);
+
+                    // Ignore invalid grids
+                    if (hoveredGrid.getGridType() == -1 || oppGrid.getGridType() == -1) continue;
+
+                    inputType.getCurMousePos(out vector2DType mousePos);
+                    hoveredGrid.getTextureSize(out vector2DType texSize);
+
+                    bool isHover = Utility.isAonB(mousePos, hoveredGrid.getComponent<positionComponentType>().pos, texSize.x, texSize.y);
+
+                    if (isHover)
+                    {
+                        hoveredGrid.toggleHighlight(true);
+                        oppGrid.toggleHighlight(true);
+                        break;  // Stop checking after first hover match (performance optimization)
+                    }
                 }
             }
-
         }
 
         public void Restart()

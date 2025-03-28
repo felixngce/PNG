@@ -104,6 +104,7 @@
     <Compile Include="TextStar.cs" />
     <Compile Include="TileAquarius.cs" />
     <Compile Include="TileGemini.cs" />
+    <Compile Include="TileCracked.cs" />
     <Compile Include="Tutorial.cs" />
     <Compile Include="UIController.cs" />
     <Compile Include="BoardController.cs" />
