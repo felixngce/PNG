@@ -43,7 +43,7 @@ namespace png
             return true;
         }
 
-        protected override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
+        public override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
             if (grids == null) return;
 

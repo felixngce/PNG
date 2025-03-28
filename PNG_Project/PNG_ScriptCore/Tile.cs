@@ -143,10 +143,6 @@ namespace png
 
         public virtual void undo(boardGrid targetGrid)
         {
-            // Minus one tile count from inventory
-            gameController.Instance.tileUsed();
-
-            if (isRemovedAfterEffect) factoryType.removeEntity(entityID);
             colorComponentType colorClass = getComponent<colorComponentType>();
             colorType color = colorClass.color;
             color.a = 1;

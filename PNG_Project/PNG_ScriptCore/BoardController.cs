@@ -162,7 +162,6 @@ namespace png
                     rightGrids[entityIndex] = grid;
                 }
             }
-
         }
 
         private static BoardController instance;
