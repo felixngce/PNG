@@ -28,6 +28,8 @@ namespace png
 {
     public class TileGemini : Tile
     {
+        boardGrid oppositeGrid = null;
+
         protected override void onCreate()
         {
             base.onCreate();
@@ -61,9 +63,14 @@ namespace png
             return false;
         }
 
-        protected override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
+        public override void undo(boardGrid targetGrid)
         {
-            boardGrid oppositeGrid = BoardController.Instance.getOppositeGrid(activeGrid);
+            base.undo(targetGrid);
+            BoardController.Instance.handleTileSwap(oppositeGrid, targetGrid);
+        }
+        public override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
+        {
+            oppositeGrid = BoardController.Instance.getOppositeGrid(activeGrid);
             BoardController.Instance.handleTileSwap(activeGrid, oppositeGrid);
             audioType.playSFX("TileSwap");
             base.triggerEffect(activeGrid, true);

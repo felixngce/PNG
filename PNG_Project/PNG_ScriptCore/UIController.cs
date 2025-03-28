@@ -56,6 +56,7 @@ namespace png
             colorType color = colorClass.color;
 
             gameController.Instance.gameControllerInit();
+            moveManagerType.Instance.resetMoveHistory();
 
             color.a = 1;
             colorClass.color = color;

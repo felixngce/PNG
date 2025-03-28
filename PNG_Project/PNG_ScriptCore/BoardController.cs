@@ -316,8 +316,6 @@ namespace png
             // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
             for (int i = 0; i < leftGrids.Count(); i++)
             {
-                //Console.WriteLine($"left grid {i}: {leftGrids[i].getGridType()}");
-                //Console.WriteLine($"right grid {i}: {rightGrids[i].getGridType()}");
 
                 int leftGridType = leftGrids[i].getGridType();
                 int rightGridType = rightGrids[i].getGridType();
@@ -390,8 +388,6 @@ namespace png
                 {
                     if (leftGrids[i].getGridCoordinate() == originalCoord)
                     {
-                        Console.WriteLine(leftGrids[i].getGridCoordinate().x);
-                        Console.WriteLine(leftGrids[i].getGridCoordinate().y);
                         return leftGrids[i];
                     }
                 }
@@ -402,8 +398,6 @@ namespace png
                 {
                     if (rightGrids[i].getGridCoordinate() == originalCoord)
                     {
-                        Console.WriteLine(rightGrids[i].getGridCoordinate().x);
-                        Console.WriteLine(rightGrids[i].getGridCoordinate().y);
                         return rightGrids[i];
                     }
                 }

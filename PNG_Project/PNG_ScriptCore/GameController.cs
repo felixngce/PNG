@@ -81,6 +81,12 @@ namespace png
         public void tileUsed()
         {
             tileCount--;
+            Console.WriteLine($"tile count{tileCount}");
+        }
+        public void undoTileUsed()
+        {
+            tileCount++;
+            Console.WriteLine($"tile count{tileCount}");
         }
 
         public bool IsInventoryEmpty()
@@ -119,7 +125,6 @@ namespace png
 
         public async void handleWin()
         {
-            //Console.WriteLine("WIN");
             audioType.playSFX("LevelSolved");
             string scene = internalCall.getCurrentScene();
             await Task.Delay(500);
