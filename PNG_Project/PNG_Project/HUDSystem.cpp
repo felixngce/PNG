@@ -3116,29 +3116,7 @@ namespace png
 			std::for_each(std::begin(controllerClassMap), std::end(controllerClassMap), [&](const std::pair<const std::string, controllerAssetType>& controllerClass) {
 				bool isSelected = !curAnimationController.empty();
 				if (ImGui::Selectable(controllerClass.first.c_str(), isSelected)) {
-					//std::cout << controllerClass.second.controllerName << std::endl;
-					//std::cout << controllerClass.second.entryState << std::endl;
-					//std::for_each(controllerClass.second.parameters.begin(), controllerClass.second.parameters.end(), [this](const parameterControllerType& parameter) {
-					//	std::cout << parameter.name << std::endl;
-					//	std::cout << parameter.type << std::endl;
-					//	std::cout << parameter.defaultValue << std::endl;
-					//	});
-					//std::cout << "Loop:" << std::endl;
-					//std::for_each(controllerClass.second.states.begin(), controllerClass.second.states.end(), [this](const stateControllerType& state) {
-					//	std::cout << state.name << std::endl;
-					//	std::cout << state.animationClip << std::endl;
-					//	std::cout << state.loop << std::endl;
-					//	std::for_each(state.transitions.begin(), state.transitions.end(), [this](const transitionControllerType& transition) {
-					//		std::cout << transition.toState << std::endl;
-					//		std::cout << transition.exitTime << std::endl;
-					//		std::cout << transition.transitionDuration << std::endl;
-					//		std::for_each(transition.conditions.begin(), transition.conditions.end(), [this](const conditionsControllerType& condition) {
-					//			std::cout << condition.parameter << std::endl;
-					//			std::cout << condition.comparison << std::endl;
-					//			std::cout << condition.value << std::endl;
-					//			});
-					//		});
-					//	});
+
 					curAnimationController = controllerClass.first;
 					if (HUDSystem::selectedEntity != NO_ENTITY) {
 						animatorComponentType animatorComponent{};
@@ -3151,11 +3129,49 @@ namespace png
 				if (isSelected) {
 					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 				}
+
+				
 				});
+			// -------- Add New Controller Option --------
+			if (ImGui::Selectable("Add New Controller")) {
+				std::string controllerNameString = "NewController" + std::to_string(controllerClassMap.size()); // e.g., "NewController3"
+
+				controllerAssetType newController{};
+				newController.controllerName = controllerNameString;
+				newController.entryState = "Idle"; // You can initialize with default values
+				assetsManager.editAsset<controllerAssetType>(newController, controllerNameString);
+				controllerClassMap[controllerNameString] = newController;
+
+				// Set newly added controller as the current one
+				curAnimationController = controllerNameString;
+
+				if (HUDSystem::selectedEntity != NO_ENTITY) {
+					animatorComponentType animatorComponent{};
+					animatorComponent.controller = controllerNameString;
+
+					commandManager.addCommand(std::make_unique<changeComponentDataCommandType<animatorComponentType>>(
+						componentFactory,
+						HUDSystem::selectedEntity,
+						oldData,
+						animatorComponent));
+				}
+
+				animationControllerFn(true);
+			}
 			ImGui::EndCombo();
 		}
+		//const std::string animationPath = "../Extern/Assets/Animation"; // Placeholder; replace with input logic
+		//std::string controllerPath = animationPath + "/" + selectedController.controllerName + ".json";
+		//std::string clipPath = animationPath + "/Clips";
+		//for (auto& clip : clipAssets) {
+		//	if (!fileManagerType::getInstance().fileExists(clipPath + "/" + clip.first + ".json")) {
+		//		fileManagerType::getInstance().createEmptyFile(clipPath + "/" + clip.first + ".json");
+		//	}
+		//	assetsManager.editAsset<animationClipAssetType>(clip.second, clip.first);
 
-		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
+		//}
+		//assetsManager.editAsset<controllerAssetType>(selectedController, controllerName);
+		////componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		
 	}
 

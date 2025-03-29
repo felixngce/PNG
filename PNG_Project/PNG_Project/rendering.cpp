@@ -504,14 +504,17 @@ namespace png {
 					std::cout << "Hit" << std::endl;
 				}
 				if (hasSpriteSheet && hasController) {
+					animatorComponentType animationData = componentFactory.getComponentData<animatorComponentType>(index);
+					controllerAssetType controllerData = assetsManager.getAsset<controllerAssetType>(animationData.controller);
+					if (controllerData.states.empty()) {
+						continue;
+					}
 					std::string ssName{};
 					int ssID{};
 					// Update the texture coordinates for sprite sheet rendering (e.g., select specific part of the texture)
 					if (currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kStop
 						//|| currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kPause
 						) {
-						animatorComponentType animationData = componentFactory.getComponentData<animatorComponentType>(index);
-						controllerAssetType controllerData = assetsManager.getAsset<controllerAssetType>(animationData.controller);
 						animationClipAssetType clipData = assetsManager.getAsset<animationClipAssetType>(controllerData.states[0].animationClip);
 						ssName = clipData.spriteSheetName;
 						ssID = 0;
