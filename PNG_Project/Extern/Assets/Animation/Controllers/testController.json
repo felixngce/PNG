@@ -17,10 +17,10 @@
         {
             "name": "Idle",
             "animationClip": "testClip",
-            "loop": 2,
+            "loop": 1,
             "position": {
-                "x": 30.0,
-                "y": 30.0
+                "x": 146.0,
+                "y": 183.0
             },
             "transitions": [
                 {
@@ -42,10 +42,10 @@
         {
             "name": "Move",
             "animationClip": "testClip",
-            "loop": 2,
+            "loop": 0,
             "position": {
-                "x": 206.5,
-                "y": -10.0
+                "x": 419.0,
+                "y": 252.0
             },
             "transitions": [
                 {

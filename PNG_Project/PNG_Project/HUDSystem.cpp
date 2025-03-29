@@ -3441,7 +3441,7 @@ namespace png
 				
 			}
 			else {
-				animatorComponentType comp;;
+				animatorComponentType comp;
 				comp.controller = "testController";
 				componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);
 			}

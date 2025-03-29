@@ -504,9 +504,25 @@ namespace png {
 					std::cout << "Hit" << std::endl;
 				}
 				if (hasSpriteSheet && hasController) {
+					std::string ssName{};
+					int ssID{};
 					// Update the texture coordinates for sprite sheet rendering (e.g., select specific part of the texture)
-					spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(index);
-					spriteSheetType ssData = assetsManager.getAsset<spriteSheetType>(spriteSheetData.spriteSheetName);
+					if (currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kStop
+						//|| currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kPause
+						) {
+						animatorComponentType animationData = componentFactory.getComponentData<animatorComponentType>(index);
+						controllerAssetType controllerData = assetsManager.getAsset<controllerAssetType>(animationData.controller);
+						animationClipAssetType clipData = assetsManager.getAsset<animationClipAssetType>(controllerData.states[0].animationClip);
+						ssName = clipData.spriteSheetName;
+						ssID = 0;
+					}
+					else {
+						spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(index);
+						ssName = spriteSheetData.spriteSheetName;
+						ssID = spriteSheetData.spriteSheetID;
+					}
+
+					spriteSheetType ssData = assetsManager.getAsset<spriteSheetType>(ssName);
 
 					spriteTex = ssData.spriteSheetTexture;
 					/*std::cout << "ssTexture ID: " << ssData.spriteSheetTexture.id;
@@ -515,8 +531,7 @@ namespace png {
 					//texCoords = glm::vec4(0.0f, 0.0f, 0.5f, 0.5f);; // Example texCoords coming from spriteSheetComponentType
 					//std::cout << "SS Name: " << spriteSheetData.spriteSheetName << "\n";
 					//std::cout << "SSID: " << spriteSheetData.spriteSheetID << "\n";
-					texCoords = getSpriteSheetCoords(spriteSheetData.spriteSheetID, ssData.columns, ssData.rows);
-					std::cout << spriteSheetData.spriteSheetID << "\n";
+					texCoords = getSpriteSheetCoords(ssID, ssData.columns, ssData.rows);
 					//std::cout << "TexCoords: " << texCoords.x << ", " << texCoords.y << ", " << texCoords.z << ", " << texCoords.w << "\n";
 				}
 				//Add alpha to tex
