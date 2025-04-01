@@ -306,12 +306,11 @@ namespace png {
 	//=================================================== COLOR PICKING LOGIC ===========================================================//
 
 	glm::vec4 getSpriteSheetCoords(int currentIndex, int totalCols, int totalRows) {
-
 		// Ensure currentIndex is within the valid range
 		int totalFrames = totalCols * totalRows;
 		currentIndex = currentIndex % totalFrames;  // Wrap around if currentIndex exceeds totalFrames
 
-		// Determine the row and column from the currentIndex
+		// In column-major order: first increment the row, then column
 		int currentCol = currentIndex % totalCols;  // Column (horizontal position)
 		int currentRow = currentIndex / totalCols;  // Row (vertical position)
 
@@ -319,14 +318,22 @@ namespace png {
 		float spriteWidth = 1.0f / totalCols;   // Width of a single sprite
 		float spriteHeight = 1.0f / totalRows;  // Height of a single sprite
 
+		// UV coordinates (bottom-left origin for OpenGL)
 		float u1 = currentCol * spriteWidth;        // Left
-		float v1 = currentRow * spriteHeight;       // Top
-		float u2 = u1 + spriteWidth;                // Right
-		float v2 = v1 + spriteHeight;               // Bottom
+		float v1 = currentRow * spriteHeight;       // Bottom (not Top!)
 
-		// OpenGL flips textures vertically, so invert Y
-		return glm::vec4(u1, 1.0f - v2, u2, 1.0f - v1);
+		float u2 = u1 + spriteWidth;                // Right
+		float v2 = v1 + spriteHeight;               // Top (not Bottom!)
+
+		if (totalRows > 1) {
+			std::cout << "currentCol: " << currentCol << " currentRow: " << currentRow << std::endl;
+			std::cout << "UV Coordinates (u1, v1, u2, v2): " << u1 << ", " << v1 << ", " << u2 << ", " << v2 << std::endl;
+		}
+
+		// OpenGL flips textures vertically, so invert Y by swapping v1 and v2
+		return glm::vec4(u1, v2, u2, v1); // Note: swapped v1 and v2 to correctly flip along the Y-axis.
 	}
+
 
 	//=================================================== OBJECT PICKING BUFFER SETTINGS ===========================================================//
 
@@ -500,9 +507,7 @@ namespace png {
 				bool hasSpriteSheet = componentFactory.hasComponent<spriteSheetComponentType>(index);
 				bool hasController = componentFactory.hasComponent<animatorComponentType>(index);
 				glm::vec4 texCoords = glm::vec4(0.0f, 0.0f, 1.0f, 1.0f);  // Default texture coordinates
-				if (index == 16) {
-					std::cout << "Hit" << std::endl;
-				}
+
 				if (hasSpriteSheet && hasController) {
 					animatorComponentType animationData = componentFactory.getComponentData<animatorComponentType>(index);
 					controllerAssetType controllerData = assetsManager.getAsset<controllerAssetType>(animationData.controller);

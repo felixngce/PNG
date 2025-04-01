@@ -106,8 +106,6 @@ namespace png {
 				spriteSheetComponentType ssComp{};
 				ssComp.spriteSheetName = currSSData.spriteSheetName;
 				ssComp.spriteSheetID = ssID;
-				std::cout << "SpriteSheet Name: " << ssComp.spriteSheetName << std::endl;
-				std::cout << "Entity ID: " << entityID << std::endl;
 				componentFactory.setComponent<spriteSheetComponentType>(entityID, ssComp);
 			}
 		}

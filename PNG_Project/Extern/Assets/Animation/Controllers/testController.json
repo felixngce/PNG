@@ -16,7 +16,7 @@
     "states": [
         {
             "name": "Idle",
-            "animationClip": "testClip",
+            "animationClip": "levelHover",
             "loop": 1,
             "position": {
                 "x": 146.0,
