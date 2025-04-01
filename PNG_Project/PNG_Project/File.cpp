@@ -21,6 +21,28 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <rapidjson/prettywriter.h>
 
 namespace png {
+
+
+#define F_OK 0
+#define R_OK 1
+#define W_OK 2
+#define X_OK 3
+    
+    int access(const std::filesystem::path& filePath, int mode) {
+        auto a = std::filesystem::status(filePath).permissions();
+        switch (mode) {
+        case F_OK:
+            return std::filesystem::perms::unknown != a ? 0 : -1;
+        case R_OK:
+            return (std::filesystem::perms::owner_read & a) == std::filesystem::perms::owner_read ? 0 : -1;
+        case W_OK:
+            return (std::filesystem::perms::owner_read & a) == std::filesystem::perms::owner_read && (std::filesystem::perms::owner_write & a) == std::filesystem::perms::owner_write ? 0 : -1;
+        case X_OK:
+            return (std::filesystem::perms::owner_read & a) == std::filesystem::perms::owner_read && (std::filesystem::perms::owner_exec & a) == std::filesystem::perms::owner_exec ? 0 : -1;
+        default:
+            return -1;
+        }
+    }
     std::string fileManagerType::readFile(const std::string& filePath) {
         std::ifstream is;
         is.open(filePath);
@@ -91,11 +113,14 @@ namespace png {
     }
 
     bool fileManagerType::writeJSON(const std::string& filePath, const rapidjson::Document& document) {
+      
         rapidjson::StringBuffer buffer;
         rapidjson::PrettyWriter<rapidjson::StringBuffer> writer{ buffer };
         document.Accept(writer);
 
         return writeFile(filePath, buffer.GetString());
+       
+        
 
     }
 

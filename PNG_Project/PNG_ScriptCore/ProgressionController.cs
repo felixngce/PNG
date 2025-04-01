@@ -50,6 +50,48 @@ namespace png
         //Call when completed level
         //Update the internal array
         //Update the txt file
+        public void copyAndUpdateProgression(string stage, string originalPath)
+        {
+            string FilePath = "/Extern/Scripts/Progression/" + stage + ".txt";
+
+            //string stagesFilePath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Libra", FilePath);
+            string newFilePath = //Environment.ExpandEnvironmentVariables("%appdata%");
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            string stagesFilePath = newFilePath + "/Libra" + FilePath;
+            string stagesDirPath = newFilePath + "/Libra" + "/Extern/Scripts/Progression/";
+
+            Console.WriteLine("RAN");
+            if (Directory.Exists(stagesFilePath))
+            {
+                Console.WriteLine("EXISTS");
+                File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));
+            }
+            else
+            {
+                Console.WriteLine("DOESNT EXIST");
+                string originalPathName = originalPath + FilePath;
+                Console.WriteLine("COPYING FROM " + originalPathName + " TO " + stagesFilePath);
+                //string newPath = Directory.GetCurrentDirectory() + stagesFilePath;
+                //string stagesFilePath = path + "/Scripts/Progression/" + stage + ".txt";
+                FileInfo fi = new FileInfo(stagesFilePath);
+                DirectoryInfo dir = new DirectoryInfo(stagesDirPath);
+                if (!dir.Exists)
+                {
+                    dir.Create();
+                }
+
+                if (!fi.Exists)
+                {
+                    File.Copy(originalPathName, stagesFilePath);
+
+//                    fi.Create().Dispose();
+
+                }
+                File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));
+            }
+            Console.WriteLine("OUT");
+
+        }
         public void updateProgression() {
 
             if (gameLevel == null)
@@ -81,8 +123,10 @@ namespace png
                 }
             }
             //write to the text
-            string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
-            File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));
+            //string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
+            string thisPath = Directory.GetCurrentDirectory();
+            thisPath = thisPath.Replace("PNG_Project\\PNG_Project", "PNG_Project");
+            copyAndUpdateProgression(stage, thisPath);
         }
         
         //Call in level Select
@@ -121,11 +165,23 @@ namespace png
         {
             allStages[stageName] = new levelstatus[numberOfLevel];
             //init the array by reading the text file
-            string stagesFilePath = "../Extern/Scripts/Progression/" + stageName + ".txt";
+            string path = "/Extern/Scripts/Progression/" + stageName + ".txt";
+            string thisPath = Directory.GetCurrentDirectory();
+
+            thisPath = thisPath.Replace("PNG_Project\\PNG_Project", "PNG_Project");
+
+            //string stagesFilePath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Libra", path);
+            string newFilePath = //Environment.ExpandEnvironmentVariables("%appdata%");
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            string stagesFilePath = newFilePath + "/Libra" + path;
+            string stagesDirPath = newFilePath + "/Libra" + "/Extern/Scripts/Progression/";
+
             //If exist, read the file data into the array
+
             if (File.Exists(stagesFilePath))
             {
                 Console.WriteLine("${stageName} exists");
+
                 string[] lines = File.ReadAllLines(stagesFilePath);
                 for (int i = 0; i < numberOfLevel; ++i)
                 {
@@ -138,16 +194,21 @@ namespace png
                         allStages[stageName][i] = levelstatus.kUnavailable;
                     }
                 }
+
             }
             //If not create the file the initiize zero
             else
             {
+                copyAndUpdateProgression(stageName, thisPath);
                 Console.WriteLine("${stageName} created");
                 for (int i = 0; i < numberOfLevel; ++i)
                 {
                     allStages[stageName][i] = levelstatus.kUnavailable;
                 }
+                
                 File.WriteAllLines(stagesFilePath, allStages[stageName].Select(status => status.ToString()));
+
+                
             }
         }
 

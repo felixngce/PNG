@@ -43,7 +43,8 @@ using namespace png;
 #ifdef ENABLE_EDITOR
 int main(){
 #else
-int WinMain() {
+        //int WinMain() {
+        int main() {
 #endif
 #if defined(DEBUG) | defined(_DEBUG)
     _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);

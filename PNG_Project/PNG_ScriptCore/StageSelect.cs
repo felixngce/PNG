@@ -111,7 +111,7 @@ namespace png
             #region Libra Button
             if (Utility.isAonB(mousePos, libraBtn.pos, libraTexSize.x, libraTexSize.y))
             {
-                Console.WriteLine("hello");
+                //Console.WriteLine("hello");
                 if (!onUILibra)
                 {
                     audioType.playSFX("UIHover");

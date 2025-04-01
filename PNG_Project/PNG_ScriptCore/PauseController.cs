@@ -331,7 +331,7 @@ namespace png
                 // music stuff
                 // current music vol
                 double currentVolume = audioType.getBGMVol();
-                Console.WriteLine($"Current BGM Volume: {currentVolume}");
+                //Console.WriteLine($"Current BGM Volume: {currentVolume}");
 
                 // music +
                 if (Utility.isAonB(mousePos, musicPlusButton.pos, musicPlusTexSize.x, musicPlusTexSize.y))
@@ -354,7 +354,7 @@ namespace png
                         //Console.WriteLine($"New BGM Volume: {newVolume}");
 
                         audioType.setBGMVol(Math.Min(1.0, currentVolume + 0.1));
-                        Console.WriteLine($"New BGM Volume: {audioType.getBGMVol()}");
+                        //Console.WriteLine($"New BGM Volume: {audioType.getBGMVol()}");
 
                         //toggleHighlightMusicBox(true);
 
@@ -390,7 +390,7 @@ namespace png
                         Console.WriteLine($"New BGM Volume: {newVolume}");*/
 
                         audioType.setBGMVol(Math.Max(0.0, currentVolume - 0.1));
-                        Console.WriteLine($"New BGM Volume: {audioType.getBGMVol()}");
+//                        Console.WriteLine($"New BGM Volume: {audioType.getBGMVol()}");
 
                         //toggleHighlightMusicBox(true);
                     }
@@ -427,7 +427,7 @@ namespace png
                         Console.WriteLine($"New SFX Volume: {newSFXVolume}");*/
 
                         audioType.setSFXVol(Math.Min(1.0, currentSFXVolume + 0.1));
-                        Console.WriteLine($"New SFX Volume: {audioType.getSFXVol()}");
+                        //Console.WriteLine($"New SFX Volume: {audioType.getSFXVol()}");
 
                         //toggleHighlightSFXBox(true);
                     }
@@ -459,7 +459,7 @@ namespace png
                         Console.WriteLine($"New SFX Volume: {newSFXVolume}");*/
 
                         audioType.setSFXVol(Math.Max(0.0, currentSFXVolume - 0.1));
-                        Console.WriteLine($"New SFX Volume: {audioType.getSFXVol()}");
+                        //Console.WriteLine($"New SFX Volume: {audioType.getSFXVol()}");
 
                         //toggleHighlightSFXBox(true);
                     }
