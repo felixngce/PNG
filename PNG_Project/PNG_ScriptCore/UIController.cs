@@ -114,10 +114,7 @@ namespace png
                 ProgressionController.Instance.updateProgression();
             }
 
-            if (inputType.isKeyClicked(keycodeType.kZ))
-            {
-                moveManagerType.Instance.undo();
-            }
+
 
             // If not dragging any tiles, enable hover over board grid highlights
             if (!gameController.Instance.getIsDragTile() && !gameController.Instance.getIsChecking())

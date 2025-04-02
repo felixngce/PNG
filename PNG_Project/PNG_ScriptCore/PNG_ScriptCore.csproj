@@ -127,6 +127,7 @@
     <Compile Include="TileRight.cs" />
     <Compile Include="TileStar.cs" />
     <Compile Include="TileUp.cs" />
+    <Compile Include="UndoBtn.cs" />
     <Compile Include="Utility.cs" />
     <Compile Include="Vector2D.cs" />
   </ItemGroup>
