@@ -7,11 +7,9 @@
 #pragma comment(lib, "Xinput.lib")
 
 // How sensitive the stick movement is
-const float SENSITIVITY = 5.0f;
+const float SENSITIVITY = 3.0f;
 
 bool prevA = false;
-bool prevB = false;
-
 
 void SimulateMouseClick(DWORD flags) {
     INPUT input = {};
@@ -19,6 +17,22 @@ void SimulateMouseClick(DWORD flags) {
     input.mi.dwFlags = flags;
     SendInput(1, &input, sizeof(INPUT));
 }
+
+void SimulateKeyPress(WORD vk) {
+    INPUT input[2] = {};
+
+    // Key down
+    input[0].type = INPUT_KEYBOARD;
+    input[0].ki.wVk = vk;
+
+    // Key up
+    input[1].type = INPUT_KEYBOARD;
+    input[1].ki.wVk = vk;
+    input[1].ki.dwFlags = KEYEVENTF_KEYUP;
+
+    SendInput(2, input, sizeof(INPUT));
+}
+
 
 void MoveMouseBy(float dx, float dy) {
     POINT p;
@@ -29,26 +43,11 @@ void MoveMouseBy(float dx, float dy) {
 void PollControllerAndMoveMouse() {
     XINPUT_STATE state;
     ZeroMemory(&state, sizeof(XINPUT_STATE));
-
     DWORD result = XInputGetState(0, &state);
 
-
-
+    //////////////// Wheel //////////////////
     if (result == ERROR_SUCCESS) {
         WORD buttons = state.Gamepad.wButtons;
-
-        if (buttons & XINPUT_GAMEPAD_A) {
-            std::cout << "A pressed!\n";
-        }
-        if (buttons & XINPUT_GAMEPAD_B) {
-            std::cout << "B pressed!\n";
-        }
-        if (buttons & XINPUT_GAMEPAD_X) {
-            std::cout << "X pressed!\n";
-        }
-        if (buttons & XINPUT_GAMEPAD_Y) {
-            std::cout << "Y pressed!\n";
-        }
 
         // Left stick movement
         SHORT lx = state.Gamepad.sThumbLX;
@@ -63,25 +62,46 @@ void PollControllerAndMoveMouse() {
 
             MoveMouseBy(normX * SENSITIVITY, normY * SENSITIVITY);
         }
+        //////////////// Wheel //////////////////
 
+        //////////////// A //////////////////
+        static bool prevA = false;
         bool isA = (buttons & XINPUT_GAMEPAD_A) != 0;
-        bool isB = (buttons & XINPUT_GAMEPAD_B) != 0;
 
-        // Detect "just pressed" for A
         if (isA && !prevA) {
+            // A just pressed hold down left click
             SimulateMouseClick(MOUSEEVENTF_LEFTDOWN);
+        }
+        else if (!isA && prevA) {
+            // A just released release left click
             SimulateMouseClick(MOUSEEVENTF_LEFTUP);
         }
 
-        // Detect "just pressed" for B
-        if (isB && !prevB) {
-            SimulateMouseClick(MOUSEEVENTF_RIGHTDOWN);
-            SimulateMouseClick(MOUSEEVENTF_RIGHTUP);
+        prevA = isA;
+        //////////////// A //////////////////
+
+
+        static bool prevX = false;
+        bool isX = (buttons & XINPUT_GAMEPAD_X) != 0;
+
+        if (isX && !prevX) {
+            // X just pressed  ESC key down
+            INPUT input = {};
+            input.type = INPUT_KEYBOARD;
+            input.ki.wVk = VK_ESCAPE;
+            SendInput(1, &input, sizeof(INPUT));
+        }
+        else if (!isX && prevX) {
+            // X just released  ESC key up
+            INPUT input = {};
+            input.type = INPUT_KEYBOARD;
+            input.ki.wVk = VK_ESCAPE;
+            input.ki.dwFlags = KEYEVENTF_KEYUP;
+            SendInput(1, &input, sizeof(INPUT));
         }
 
-        // Save current state for next frame
-        prevA = isA;
-        prevB = isB;
+        prevX = isX;
+
 
     }
 }
