@@ -40,7 +40,7 @@
 
 
 using namespace png;
-#ifdef ENABLE_EDITOR
+#if defined(DEBUG) | defined(_DEBUG)
 int main(){
 #else
 int WinMain() {
