@@ -96,6 +96,7 @@
     </ClCompile>
     <ClCompile Include="CommandManager.cpp" />
     <ClCompile Include="Command.cpp" />
+    <ClCompile Include="Xbox.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
@@ -234,6 +235,7 @@
     </ClInclude>
     <ClInclude Include="CommandManager.h" />
     <ClInclude Include="Command.h" />
+    <ClInclude Include="Xbox.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h">
