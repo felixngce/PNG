@@ -262,7 +262,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Aquarius_Locked"
+                "texture Name": "Stage_Button_Aquarius"
             },
             "SpriteSheet Component": {
                 "Rows": 1,

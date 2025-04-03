@@ -33,23 +33,28 @@ namespace png
     {
         //0: Libra
         //1: Gemini
+        //2: Aquarius
         entityType[] refEntity = null;
         entityType[] transEntity = null;
 
         bool transitToLibraLevelSelect = false;
         bool transitToGeminiLevelSelect = false;
+        bool transitToAquariusLevelSelect = false;
         bool transitToMainMenu = false;
         bool onUILibra = false;
         bool onUIGemini = false;
+        bool onUIAqua = false;
         bool onUIBackBtn = false;
 
         private positionComponentType libraBtn;
         private positionComponentType geminiBtn;
+        private positionComponentType aquaBtn;
         private positionComponentType backBtn;
         private positionComponentType blackScreen;
 
         private vector2DType libraTexSize;
         private vector2DType geminiTexSize;
+        private vector2DType aquaTexSize;
         private vector2DType backBtnTexSize;
         private vector2DType blackScreenTexSize;
 
@@ -58,6 +63,7 @@ namespace png
         {
             transitToLibraLevelSelect = false;
             transitToGeminiLevelSelect = false;
+            transitToAquariusLevelSelect = false;
             transitToMainMenu = false;
 
             if (sceneType.getLastScene() == "Opening_Cutscene")
@@ -82,6 +88,9 @@ namespace png
 
             blackScreen = refEntity[3].getComponent<positionComponentType>();
             refEntity[3].getTextureSize(out blackScreenTexSize);
+
+            aquaBtn = refEntity[4].getComponent<positionComponentType>();
+            refEntity[4].getTextureSize(out aquaTexSize);
 
             Array.Resize(ref transEntity, refEntity.Count() - 3);
             transEntity[0] = refEntity[3];
@@ -112,6 +121,11 @@ namespace png
             {
                 sceneType.endSceneTransition("Stage_Select_Gemini", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToAquariusLevelSelect)
+            {
+                sceneType.endSceneTransition("Stage_Select_Aquarius", transitionFunction, transEntity, dt, 0);
                 return;
             }
             if (transitToMainMenu)
@@ -169,6 +183,30 @@ namespace png
             {
                 toggleHighlightGeminiButton(false);
                 onUIGemini = false;
+            }
+            #endregion
+
+            #region Aquarius Button
+            if (Utility.isAonB(mousePos, aquaBtn.pos, aquaTexSize.x, aquaTexSize.y))
+            {
+                if (!onUIAqua)
+                {
+                    audioType.playSFX("UIHover");
+                    onUIAqua = true;
+                }
+                toggleHighlightAquariusButton(true);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                {
+                    audioType.playSFX("StartGame");
+                    transitToAquariusLevelSelect = true;
+
+                }
+            }
+            else
+            {
+                toggleHighlightAquariusButton(false);
+                onUIAqua = false;
             }
             #endregion
 
@@ -237,6 +275,13 @@ namespace png
             textureComponentType tileTex = geminiBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
             newTex.textureName = isHighlight ? "Stage_Button_Gemini_Glow" : "Stage_Button_Gemini";
+            tileTex.texture = newTex;
+        }
+        void toggleHighlightAquariusButton(bool isHighlight)
+        {
+            textureComponentType tileTex = aquaBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "Stage_Button_Aquarius_Glow" : "Stage_Button_Aquarius";
             tileTex.texture = newTex;
         }
 

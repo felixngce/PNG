@@ -115,6 +115,8 @@ namespace png
         {
             addNewStage("Libra", 8);
             addNewStage("Gemini", 12);
+            addNewStage("Aquarius", 8);
+
         }
 
         private void addNewStage(string stageName, int numberOfLevel)
