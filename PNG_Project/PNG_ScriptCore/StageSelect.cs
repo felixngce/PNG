@@ -188,7 +188,7 @@ namespace png
                 if (!onUIGemini)
                 {
                     audioType.playSFX("UIHover");
-                    hoverForNumberOfLevelsCompleted("Gemini", 12);
+                    hoverForNumberOfLevelsCompleted("Gemini", 8);
                     onUIGemini = true;
                 }
                 toggleHighlightGeminiButton(true);

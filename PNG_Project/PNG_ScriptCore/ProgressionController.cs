@@ -117,7 +117,7 @@ namespace png
         {
             addNewStage("Tutorial", 1);
             addNewStage("Libra", 8);
-            addNewStage("Gemini", 12);
+            addNewStage("Gemini", 8);
             Console.WriteLine("Contructed");
         }
 
@@ -170,7 +170,7 @@ namespace png
         public static readonly Dictionary<string, int> stageLevelCount = new Dictionary<string, int>()
         {
             { "Libra", 8 },
-            { "Gemini", 12 },
+            { "Gemini", 8 },
            // { "Aquarius", 5 }
         };
 

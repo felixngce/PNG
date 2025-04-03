@@ -84,10 +84,10 @@ namespace png
         private positionComponentType Level_6_Btn;
         private positionComponentType Level_7_Btn;
         private positionComponentType Level_8_Btn;
-        private positionComponentType Level_9_Btn;
+       /* private positionComponentType Level_9_Btn;
         private positionComponentType Level_10_Btn;
         private positionComponentType Level_11_Btn;
-        private positionComponentType Level_12_Btn;
+        private positionComponentType Level_12_Btn;*/
         private positionComponentType back_Btn;
         private positionComponentType LevelLockPopUp;
         private positionComponentType blackScreen;
@@ -100,10 +100,10 @@ namespace png
         private vector2DType TexSize_6;
         private vector2DType TexSize_7;
         private vector2DType TexSize_8;
-        private vector2DType TexSize_9;
+       /* private vector2DType TexSize_9;
         private vector2DType TexSize_10;
         private vector2DType TexSize_11;
-        private vector2DType TexSize_12;
+        private vector2DType TexSize_12;*/
         private vector2DType TexSize_backBtn;
         private vector2DType LevelLockPopUpTexSize;
         private vector2DType blackScreenTexSize;
@@ -131,10 +131,10 @@ namespace png
             transitToLevel_6 = false;
             transitToLevel_7 = false;
             transitToLevel_8 = false;
-            transitToLevel_9 = false;
+           /* transitToLevel_9 = false;
             transitToLevel_10 = false;
             transitToLevel_11 = false;
-            transitToLevel_12 = false;
+            transitToLevel_12 = false;*/
             transitToLevel_back = false;
 
             getReferencedEntities(ref refEntity);
@@ -163,7 +163,7 @@ namespace png
             Level_8_Btn = refEntity[7].getComponent<positionComponentType>();
             refEntity[7].getTextureSize(out TexSize_8);
 
-            Level_9_Btn = refEntity[8].getComponent<positionComponentType>();
+           /* Level_9_Btn = refEntity[8].getComponent<positionComponentType>();
             refEntity[8].getTextureSize(out TexSize_9);
 
             Level_10_Btn = refEntity[9].getComponent<positionComponentType>();
@@ -173,19 +173,19 @@ namespace png
             refEntity[10].getTextureSize(out TexSize_11);
 
             Level_12_Btn = refEntity[11].getComponent<positionComponentType>();
-            refEntity[11].getTextureSize(out TexSize_12);
+            refEntity[11].getTextureSize(out TexSize_12); */
 
-            back_Btn = refEntity[12].getComponent<positionComponentType>();
-            refEntity[12].getTextureSize(out TexSize_backBtn);
+            back_Btn = refEntity[8].getComponent<positionComponentType>();
+            refEntity[8].getTextureSize(out TexSize_backBtn);
 
-            LevelLockPopUp = refEntity[13].getComponent<positionComponentType>();
-            refEntity[13].getTextureSize(out LevelLockPopUpTexSize);
+            LevelLockPopUp = refEntity[9].getComponent<positionComponentType>();
+            refEntity[9].getTextureSize(out LevelLockPopUpTexSize);
 
-            blackScreen = refEntity[14].getComponent<positionComponentType>();
-            refEntity[14].getTextureSize(out blackScreenTexSize);
+            blackScreen = refEntity[10].getComponent<positionComponentType>();
+            refEntity[10].getTextureSize(out blackScreenTexSize);
 
-            Array.Resize(ref transEntity, refEntity.Count() - 14);
-            transEntity[0] = refEntity[14];
+            Array.Resize(ref transEntity, refEntity.Count() - 10);
+            transEntity[0] = refEntity[10];
 
             MakePopUpInvisible();
             InitializeButtons();
@@ -273,7 +273,7 @@ namespace png
                 return;
             }
 
-            if (transitToLevel_9)
+          /*  if (transitToLevel_9)
             {
 
                 sceneType.endSceneTransition("Game_Gemini-9", transitionFunction, transEntity, dt, 0);
@@ -305,7 +305,7 @@ namespace png
 
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
-            }
+            }*/
             if (transitToLevel_back)
             {
 
@@ -761,7 +761,8 @@ namespace png
             }
             #endregion
 
-
+            #region deleted level buttons
+            /*
             #region Level 9 Button
             if (Utility.isAonB(mousePos, Level_9_Btn.pos, TexSize_9.x, TexSize_9.y))
             {
@@ -945,12 +946,13 @@ namespace png
             }
             else
             {
-                toggleHighlightLevelButton(false, Level_11_Btn);
+                toggleHighlightLevelButton(false, Level_12_Btn);
                 MakePopUpInvisible();
-                onUILevel_11 = false;
+                onUILevel_12 = false;
             }
             #endregion
-
+            */
+            #endregion
             #region Back Button
             if (Utility.isAonB(mousePos, back_Btn.pos, TexSize_backBtn.x, TexSize_backBtn.y))
             {
@@ -1102,26 +1104,26 @@ namespace png
             levelButtons[5] = Level_6_Btn;
             levelButtons[6] = Level_7_Btn;
             levelButtons[7] = Level_8_Btn;
-            levelButtons[8] = Level_9_Btn;
+          /*  levelButtons[8] = Level_9_Btn;
             levelButtons[9] = Level_10_Btn;
             levelButtons[10] = Level_11_Btn;
-            levelButtons[11] = Level_12_Btn;
+            levelButtons[11] = Level_12_Btn;*/
         }
 
         private void InitializeNumbers()
         {
-            levelNumbers[0] = refEntity[15];
-            levelNumbers[1] = refEntity[16];
-            levelNumbers[2] = refEntity[17];
-            levelNumbers[3] = refEntity[18];
-            levelNumbers[4] = refEntity[19];
-            levelNumbers[5] = refEntity[20];
-            levelNumbers[6] = refEntity[21];
-            levelNumbers[7] = refEntity[22];
-            levelNumbers[8] = refEntity[23];
+            levelNumbers[0] = refEntity[11];
+            levelNumbers[1] = refEntity[12];
+            levelNumbers[2] = refEntity[13];
+            levelNumbers[3] = refEntity[14];
+            levelNumbers[4] = refEntity[15];
+            levelNumbers[5] = refEntity[16];
+            levelNumbers[6] = refEntity[17];
+            levelNumbers[7] = refEntity[18];
+           /* levelNumbers[8] = refEntity[23];
             levelNumbers[9] = refEntity[24];
             levelNumbers[10] = refEntity[25];
-            levelNumbers[11] = refEntity[26];
+            levelNumbers[11] = refEntity[26];*/
         }
 
         private void UpdateLevelTextures(string stage)
@@ -1183,7 +1185,7 @@ namespace png
 
         private void MakePopUpVisible()
         {
-            colorComponentType colorClass = refEntity[13].getComponent<colorComponentType>();
+            colorComponentType colorClass = refEntity[9].getComponent<colorComponentType>();
             colorType color = colorClass.color;
             color.a = 1;
             colorClass.color = color;
@@ -1192,7 +1194,7 @@ namespace png
 
         private void MakePopUpInvisible()
         {
-            colorComponentType colorClass = refEntity[13].getComponent<colorComponentType>();
+            colorComponentType colorClass = refEntity[9].getComponent<colorComponentType>();
             colorType color = colorClass.color;
             color.a = 0;
             colorClass.color = color;
