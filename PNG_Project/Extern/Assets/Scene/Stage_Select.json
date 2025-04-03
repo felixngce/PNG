@@ -76,7 +76,8 @@
                     20,
                     19,
                     18,
-                    17
+                    17, 
+                    21
                 ]
             },
             "Name Component": {
@@ -739,14 +740,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -126.0,
+                "x": -170.0,
                 "y": 78.35527038574219,
                 "z": 60
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.7000000476837158,
-                    "y": 0.7000000476837158
+                    "x": 0.6000000238418579,
+                    "y": 0.6000000238418579
                 },
                 "Rotation": 0.0
             },
@@ -755,18 +756,18 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 271.6000061035156,
-                "Height": 30.10000228881836
+                "Width": 244.8000030517578,
+                "Height": 25.80000114440918
             },
             "Script Component": {
                 "Script Name": "png.none",
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Levels_Completed_Text"
             },
             "Text Component": {
-                "Text": "levels completed.",
+                "Text": "Levels Completed:",
                 "Font Type": "BrawlerRegular"
             }
         },
@@ -822,6 +823,45 @@
                 "a": 1.0
             },
             "Position Component": {
+                "x": 103.0,
+                "y": 79.0,
+                "z": 60
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.6000000238418579,
+                    "y": 0.6000000238418579
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 75.60000610351563,
+                "Height": 25.80000114440918
+            },
+            "Name Component": {
+                "Entity Name": "07/08_Text"
+            },
+            "Text Component": {
+                "Text": "07/08",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 21
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 0.9529411792755127,
+                "b": 0.7921568751335144,
+                "a": 1.0
+            },
+            "Position Component": {
                 "x": -117.0,
                 "y": 20.0,
                 "z": 60
@@ -838,14 +878,14 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 283.5,
+                "Width": 281.25,
                 "Height": 96.75
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Libra_Text"
             },
             "Text Component": {
-                "Text": "07/08",
+                "Text": "Li bra",
                 "Font Type": "BrawlerRegular"
             }
         }

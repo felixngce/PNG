@@ -56,6 +56,8 @@ namespace png
 
         private textComponentType stageCounterText;
         private textComponentType levelCompleteText;
+        private textComponentType libraText;
+
 
         private colorComponentType geminiUnlockedImgColor;
         private colorComponentType girlCenterPiece;
@@ -101,6 +103,8 @@ namespace png
 
             girlCenterPiece = refEntity[7].getComponent<colorComponentType>();
 
+            libraText = refEntity[8].getComponent<textComponentType>();
+
 
             cameraType.setPosition(cameraType.defaultCameraPos);
             //Play BGM
@@ -108,12 +112,14 @@ namespace png
             audioType.setBGMVol(audioType.getBGMVol());
             hideNumberOfLevelsCompleted("Libra", 8);
             centrePieceVisible(true);
+
+            
+            
+            
         }
 
         void onUpdate(double dt)
         {
-
-            
 
             #region Start Game
             if (transitToLibraLevelSelect)
@@ -336,10 +342,12 @@ namespace png
             stageCounterText.text = newText;
 
             textType newText2 = levelCompleteText.text;
-            newText2.textName = "levels completed.";
+            newText2.textName = "Levels Completed:";
             levelCompleteText.text = newText2;
 
-        
+            textType newText3 = libraText.text;
+            newText3.textName = stage;
+            libraText.text = newText3;
 
         }
 
@@ -361,6 +369,9 @@ namespace png
             textType newText2 = levelCompleteText.text;
             newText2.textName = "";
             levelCompleteText.text = newText2;
+           textType newText3 = libraText.text;
+            newText3.textName = "";
+            libraText.text = newText3;
         }
 
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
