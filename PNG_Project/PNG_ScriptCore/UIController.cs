@@ -262,9 +262,9 @@ namespace png
             else if (sceneType.getCurrentScene() == "Game_Gemini-8")
             {
                 StageSelectGemini.camTransit = false;
-                return "Game_Gemini-9";
+                return "Stage_Select_Gemini_2";
             }
-            else if (sceneType.getCurrentScene() == "Game_Gemini-9")
+         /*else if (sceneType.getCurrentScene() == "Game_Gemini-9")
             {
                 StageSelectGemini.camTransit = false;
                 return "Game_Gemini-10";
@@ -283,7 +283,7 @@ namespace png
             {
                 StageSelectGemini.camTransit = false;
                 return "Stage_Select_Gemini";
-            }
+            }*/
 
             // else if (sceneType.getCurrentScene() == "Game_Gemini-12")
             // {

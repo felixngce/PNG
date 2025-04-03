@@ -890,9 +890,9 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -243.3800048828125,
-                "y": -1055.030029296875,
-                "z": 50
+                "x": -258.3800048828125,
+                "y": -1045.030029296875,
+                "z": 54
             },
             "Transform Matrix": {
                 "Scale": {
@@ -935,7 +935,14 @@
                     38,
                     39,
                     40,
-                    41
+                    41,
+                    42,
+                    20,
+                    17,
+                    18,
+                    19,
+                    43,
+                    21
                 ]
             },
             "Name Component": {
@@ -996,7 +1003,7 @@
             "Position Component": {
                 "x": -300.54998779296875,
                 "y": -1436.6500244140625,
-                "z": 50
+                "z": 59
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1116,7 +1123,7 @@
             "Position Component": {
                 "x": 347.94000244140625,
                 "y": -1436.280029296875,
-                "z": 50
+                "z": 59
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1156,7 +1163,7 @@
             "Position Component": {
                 "x": 208.17999267578125,
                 "y": -1051.7099609375,
-                "z": 50
+                "z": 59
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1394,9 +1401,9 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -243.3800048828125,
-                "y": -1055.030029296875,
-                "z": 60
+                "x": -258.3800048828125,
+                "y": -1045.030029296875,
+                "z": 55
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1660,6 +1667,86 @@
             },
             "Name Component": {
                 "Entity Name": "8"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 42
+            },
+            "Color Component": {
+                "r": 0.40960627794265747,
+                "g": 0.34941843152046204,
+                "b": 0.5551004409790039,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -280.4929504394531,
+                "y": -1246.739990234375,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.8500000238418579,
+                    "y": 0.8500000238418579
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "GeminiLevelSelect_NoProgress_1"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 56.10000228881836,
+                "Height": 413.95001220703125
+            },
+            "Name Component": {
+                "Entity Name": "progressbar_1"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 43
+            },
+            "Color Component": {
+                "r": 0.890248715877533,
+                "g": 0.9363357424736023,
+                "b": 0.922557532787323,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 285.421630859375,
+                "y": -1244.935302734375,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.8500000238418579,
+                    "y": 0.8500000238418579
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "GeminiLevelSelect_NoProgress_6"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 147.0500030517578,
+                "Height": 396.1000061035156
+            },
+            "Name Component": {
+                "Entity Name": ""
             }
         }
     ]

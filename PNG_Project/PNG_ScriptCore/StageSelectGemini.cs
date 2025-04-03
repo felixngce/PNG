@@ -91,6 +91,13 @@ namespace png
         private positionComponentType back_Btn;
         private positionComponentType LevelLockPopUp;
         private positionComponentType blackScreen;
+        private positionComponentType progressBar_1;
+        private positionComponentType progressBar_2;
+        private positionComponentType progressBar_3;
+        private positionComponentType progressBar_4;
+        private positionComponentType progressBar_5;
+        private positionComponentType progressBar_6;
+        private positionComponentType progressBar_7;
 
         private vector2DType TexSize_1;
         private vector2DType TexSize_2;
@@ -107,7 +114,14 @@ namespace png
         private vector2DType TexSize_backBtn;
         private vector2DType LevelLockPopUpTexSize;
         private vector2DType blackScreenTexSize;
-        
+        private vector2DType progressBarTexSize_1;
+        private vector2DType progressBarTexSize_2;
+        private vector2DType progressBarTexSize_3;
+        private vector2DType progressBarTexSize_4;
+        private vector2DType progressBarTexSize_5;
+        private vector2DType progressBarTexSize_6;
+        private vector2DType progressBarTexSize_7;
+
 
 
         vector2DType currentCameraPos;
@@ -190,7 +204,30 @@ namespace png
             MakePopUpInvisible();
             InitializeButtons();
             InitializeNumbers();
+            progressBar_1 = refEntity[19].getComponent<positionComponentType>();
+            refEntity[19].getTextureSize(out progressBarTexSize_1);
+
+            progressBar_2 = refEntity[20].getComponent<positionComponentType>();
+            refEntity[20].getTextureSize(out progressBarTexSize_2);
+
+            progressBar_3 = refEntity[21].getComponent<positionComponentType>();
+            refEntity[21].getTextureSize(out progressBarTexSize_3);
+
+            progressBar_4 = refEntity[22].getComponent<positionComponentType>();
+            refEntity[22].getTextureSize(out progressBarTexSize_4);
+
+            progressBar_5 = refEntity[23].getComponent<positionComponentType>();
+            refEntity[23].getTextureSize(out progressBarTexSize_5);
+
+            progressBar_6 = refEntity[24].getComponent<positionComponentType>();
+            refEntity[24].getTextureSize(out progressBarTexSize_6);
+
+            progressBar_7 = refEntity[25].getComponent<positionComponentType>();
+            refEntity[25].getTextureSize(out progressBarTexSize_7);
+
             UpdateLevelTextures("Gemini"); // Example stage
+           
+
             //Play BGM
             audioType.playBGM("MainBGM");
             audioType.setBGMVol(audioType.getBGMVol());
@@ -992,6 +1029,7 @@ namespace png
             #endregion
 
             #endregion
+            ProgressBarUpdate();
 
 
         }
@@ -1200,7 +1238,144 @@ namespace png
             colorClass.color = color;
         }
 
+        private void ProgressBarUpdate()
+        {
+            #region progress bar 1
+            textureComponentType tileTex1 = progressBar_1.entity.getComponent<textureComponentType>();
+            textureType newTex1 = tileTex1.texture;
+            if (ProgressionController.Instance.getLevelStatus("Gemini", 1) == levelstatus.kIncomplete)
+            {
+                newTex1.textureName = "GeminiLevelSelectt_NoProgress_1";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 1) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 2) == levelstatus.kIncomplete)
+            {
+                newTex1.textureName = "GeminiLevelSelect_HalfProgress_1";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 1) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 2) == levelstatus.kCompleted)
+            {
+                newTex1.textureName = "GeminiLevelSelect_FullProgress_1";
+
+            }
+            tileTex1.texture = newTex1;
+
+            #endregion
+
+            #region progress bar 2
+            textureComponentType tileTex2 = progressBar_2.entity.getComponent<textureComponentType>();
+            textureType newTex2 = tileTex2.texture;
+            if (ProgressionController.Instance.getLevelStatus("Gemini", 2) == levelstatus.kIncomplete)
+            {
+                newTex2.textureName = "GeminiLevelSelect_NoProgress_2";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 2) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 3) == levelstatus.kIncomplete)
+            {
+                newTex2.textureName = "GeminiLevelSelect_HalfProgress_2";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 2) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 3) == levelstatus.kCompleted)
+            {
+                newTex2.textureName = "GeminiLevelSelect_FullProgress_2";
+
+            }
+            tileTex2.texture = newTex2;
+            #endregion
+
+            #region progress bar 3
+            textureComponentType tileTex3= progressBar_3.entity.getComponent<textureComponentType>();
+            textureType newTex3= tileTex3.texture;
+            if (ProgressionController.Instance.getLevelStatus("Gemini", 3) == levelstatus.kIncomplete)
+            {
+                newTex3.textureName = "GeminiLevelSelect_NoProgress_3";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 3) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 4) == levelstatus.kIncomplete)
+            {
+                newTex3.textureName = "GeminiLevelSelect_HalfProgress_3";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 3) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 4) == levelstatus.kCompleted)
+            {
+                newTex3.textureName = "GeminiLevelSelect_FullProgress_3";
+
+            }
+            tileTex3.texture = newTex3;
+            #endregion
+
+            #region progress bar 4
+            textureComponentType tileTex4 = progressBar_4.entity.getComponent<textureComponentType>();
+            textureType newTex4 = tileTex4.texture;
+            if (ProgressionController.Instance.getLevelStatus("Gemini", 4) == levelstatus.kIncomplete)
+            {
+                newTex4.textureName = "GeminiLevelSelect_NoProgress_4";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 4) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 5) == levelstatus.kIncomplete)
+            {
+                newTex4.textureName = "GeminiLevelSelect_HalfProgress_4";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 4) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 5) == levelstatus.kCompleted)
+            {
+                newTex4.textureName = "GeminiLevelSelect_FullProgress_4";
+
+            }
+            tileTex4.texture = newTex4;
+            #endregion
+
+            #region progress bar 5
+            textureComponentType tileTex5 = progressBar_5.entity.getComponent<textureComponentType>();
+            textureType newTex5 = tileTex5.texture;
+            if (ProgressionController.Instance.getLevelStatus("Gemini", 5) == levelstatus.kIncomplete)
+            {
+                newTex5.textureName = "GeminiLevelSelect_NoProgress_5";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 5) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 6) == levelstatus.kIncomplete)
+            {
+                newTex5.textureName = "GeminiLevelSelect_HalfProgress_5";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 5) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 6) == levelstatus.kCompleted)
+            {
+                newTex5.textureName = "GeminiLevelSelect_FullProgress_5";
+
+            }
+            tileTex5.texture = newTex5;
+            #endregion
+
+            #region progress bar 6
+            textureComponentType tileTex6 = progressBar_6.entity.getComponent<textureComponentType>();
+            textureType newTex6 = tileTex6.texture;
+            if (ProgressionController.Instance.getLevelStatus("Gemini", 6) == levelstatus.kIncomplete)
+            {
+                newTex6.textureName = "GeminiLevelSelect_NoProgress_6";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 6) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 7) == levelstatus.kIncomplete)
+            {
+                newTex6.textureName = "GeminiLevelSelect_HalfProgress_6";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 6) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini",7) == levelstatus.kCompleted)
+            {
+                newTex6.textureName = "GeminiLevelSelect_FullProgress_6";
+
+            }
+            tileTex6.texture = newTex6;
+            #endregion
+
+            #region progress bar 7
+            textureComponentType tileTex7 = progressBar_7.entity.getComponent<textureComponentType>();
+            textureType newTex7 = tileTex7.texture;
+            if (ProgressionController.Instance.getLevelStatus("Gemini", 7) == levelstatus.kIncomplete)
+            {
+                newTex7.textureName = "GeminiLevelSelect_NoProgress_7";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 7) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 8) == levelstatus.kIncomplete)
+            {
+                newTex7.textureName = "GeminiLevelSelect_HalfProgress_7";
+            }
+            else if (ProgressionController.Instance.getLevelStatus("Gemini", 7) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 8) == levelstatus.kCompleted)
+            {
+                newTex7.textureName = "GeminiLevelSelect_FullProgress_7";
+
+            }
+            tileTex7.texture = newTex7;
+            #endregion
+        }
+
 
 
     }
-}
+    }
