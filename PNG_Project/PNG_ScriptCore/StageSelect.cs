@@ -52,13 +52,23 @@ namespace png
         private vector2DType geminiTexSize;
         private vector2DType backBtnTexSize;
         private vector2DType blackScreenTexSize;
+
+        private bool entering = false;
         void onCreate()
         {
             transitToLibraLevelSelect = false;
             transitToGeminiLevelSelect = false;
             transitToMainMenu = false;
 
-            //PlayCustomBGAnimation();
+            if (sceneType.getLastScene() == "Opening_Cutscene")
+            {
+                entering = true;
+                colorComponentType colorClass = getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+                color.a = 1;
+                colorClass.color = color;
+            }
+
             getReferencedEntities(ref refEntity);
 
             libraBtn = refEntity[0].getComponent<positionComponentType>();
@@ -84,6 +94,12 @@ namespace png
 
         void onUpdate(double dt)
         {
+            #region onEnter
+            if (entering)
+            {
+                entering = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, 1.5);
+            }
+            #endregion
             #region Start Game
             if (transitToLibraLevelSelect)
             {
@@ -155,6 +171,20 @@ namespace png
                 onUIGemini = false;
             }
             #endregion
+
+            inputType.mouseScroll(out double xoffSet, out double yOffset);
+            if (xoffSet > 0)
+            {
+                Console.WriteLine("scroll up");
+            }
+            else if (xoffSet < 0)
+            {
+                Console.WriteLine("scroll down");
+            }
+            else
+            {
+                Console.WriteLine("no scroll");
+            }
 
             #region Back Button
             if (Utility.isAonB(mousePos, backBtn.pos, backBtnTexSize.x, backBtnTexSize.y))
@@ -234,20 +264,24 @@ namespace png
 
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
+           
+        }
+
+        void enterTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
             #region Visual Transition
-            colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
-            colorType color = colorClass.color;
-            color.a = (float)(accumulatedTime / transitionTime);
-            colorClass.color = color;
+            if (accumulatedTime > 0.2)
+            {
+                colorComponentType colorClass = getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+                color.a = 1.0f - (float)(accumulatedTime / transitionTime);
+                colorClass.color = color;
+            }
+            
             #endregion
 
             #region Audio Transition
-            if (accumulatedTime > transitionTime - 0.5)
-            {
-                audioType.stopBGM();
-                accumulatedTime = transitionTime - 0.5;
-            }
-            audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
+            audioType.setBGMVolAtTransition(audioType.getBGMVol() * (accumulatedTime / transitionTime));
             #endregion
         }
     }

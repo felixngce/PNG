@@ -88,6 +88,10 @@ namespace png
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isMouseReleased(int button);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void mouseScroll(out double xOffset, out double yOffset);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void resetMouseScroll();
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isKeyDown(int button);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isKeyReleased(int button);

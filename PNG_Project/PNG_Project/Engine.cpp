@@ -61,7 +61,7 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "ScriptEngine.h"
 #include "File.h"
 #include "DragAndDrop.h"
-
+#include "Xbox.h"
 
 
 namespace png {
@@ -153,13 +153,13 @@ namespace png {
 	}
 
 	void engineType::run() {
-		levelEditor.Update(window->ptr_window, camera);
 		currentContext.update();
+		levelEditor.Update(window->ptr_window, camera);
 		//camera = { static_cast<float>(GLHelper::width), static_cast<float>(GLHelper::height), glm::vec3(0.0f,0.0f,10.0f) };
 		//setOrthographicSize(GLHelper::height/2.f);
 		glfwPollEvents();
+		PollControllerAndMoveMouse();
 
-		currentContext.update();
 		systemManager.update();
 		sceneManager.update();
 

@@ -133,7 +133,8 @@ namespace png
                 //audioType.stopBGM();
 
                 // Load stageselect 
-                internalCall.loadScene("Stage_Select");
+                sceneType.endSceneTransition("Stage_Select", transitionFunction, entities, dt, 2);
+                activeIndex = 3;
 
                 return;
             }
