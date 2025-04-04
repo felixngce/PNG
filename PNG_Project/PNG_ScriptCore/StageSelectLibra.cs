@@ -104,6 +104,7 @@ namespace png
         private positionComponentType progressBar_52;
         private positionComponentType progressBar_6;
         private positionComponentType progressBar_7;
+        private textureComponentType geminiBtn;
 
         private vector2DType TexSize_1;
         private vector2DType TexSize_2;
@@ -209,6 +210,9 @@ namespace png
             progressBar_7 = refEntity[27].getComponent<positionComponentType>();
             refEntity[27].getTextureSize(out progressBarTexSize_7);
 
+            geminiBtn = refEntity[28].getComponent<textureComponentType>();
+            
+
 
             MakePopUpInvisible();
 
@@ -217,10 +221,15 @@ namespace png
             //Play BGM
             audioType.playBGM("MainBGM");
             audioType.setBGMVol(audioType.getBGMVol());
+            ProgressBarUpdate();
+            HighlightGeminiButton();
+
+
         }
 
         void onUpdate(double dt)
         {
+            
             #region Start Game
             if (transitToLevel_1)
             {
@@ -722,7 +731,7 @@ namespace png
 
             #endregion
 
-            ProgressBarUpdate();
+            
 
         }
 
@@ -1009,6 +1018,29 @@ namespace png
             tileTex32.texture = newTex32;
             #endregion 
 
+            #region progress bar 4
+            textureComponentType tileTex4 = progressBar_4.entity.getComponent<textureComponentType>();
+            textureType newTex4 = tileTex4.texture;
+            if (ProgressionController.Instance.getLevelStatus("Libra", 4) == levelstatus.kIncomplete)
+            {
+                newTex4.textureName = "LibraLevelSelect_NoProgress_4";
+            }
+             if (ProgressionController.Instance.getLevelStatus("Libra", 4) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Libra", 5) == levelstatus.kIncomplete)
+            {
+                newTex4.textureName = "LibraLevelSelect_HalfProgress_ 4 to 5";
+            }
+            if (ProgressionController.Instance.getLevelStatus("Libra", 5) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Libra", 4) == levelstatus.kIncomplete)
+            {
+                newTex4.textureName = "LibraLevelSelect_HalfProgress_5 to 4";
+            }
+            if (ProgressionController.Instance.getLevelStatus("Libra", 4) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Libra", 5) == levelstatus.kCompleted)
+            {
+                newTex4.textureName = "LibraLevelSelect_FullProgress_4";
+
+            }
+            tileTex4.texture = newTex4;
+            #endregion 
+
             #region progress bar 5.1
             textureComponentType tileTex51 = progressBar_51.entity.getComponent<textureComponentType>();
             textureType newTex51 = tileTex51.texture;
@@ -1091,6 +1123,22 @@ namespace png
 
 
 
+        }
+
+        void HighlightGeminiButton()
+        {
+            textureComponentType tileTex = geminiBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+
+            if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+            {
+                newTex.textureName = "Stage_Button_Gemini_Locked";
+            }
+            else
+            {
+                newTex.textureName = "Stage_Button_Gemini";
+            }
+            tileTex.texture = newTex;
         }
     }
 

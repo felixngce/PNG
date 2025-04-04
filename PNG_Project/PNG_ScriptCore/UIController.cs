@@ -237,25 +237,31 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-4")
             {
-               
+                
+
                 if (ProgressionController.Instance.getLevelStatus("Libra", 5) == levelstatus.kCompleted)
-                { 
+                {
+                    ProgressionController.Instance.updateProgression();
                     return "Game_Libra-6"; 
                 }
                 else {
+                    //ProgressionController.Instance.updateProgression();
                     return "Game_Libra-5";
                         }
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-5")
             {
-               
-                if (ProgressionController.Instance.getLevelStatus("Libra", 4) == levelstatus.kIncomplete)
+                
+
+                if (ProgressionController.Instance.getLevelStatus("Libra", 4) == levelstatus.kCompleted)
                 {
-                    return "Game_Libra-4";
+                   //ProgressionController.Instance.updateProgression();
+                     return "Game_Libra-6";
                 }
                 else
                 {
-                    return "Game_Libra-6";
+                    // ProgressionController.Instance.updateProgression();
+                    return "Game_Libra-4";
                 }
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-6")

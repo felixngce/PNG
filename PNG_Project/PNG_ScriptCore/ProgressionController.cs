@@ -73,12 +73,9 @@ namespace png
 
             allStages[stage][level] = levelstatus.kCompleted;
 
-            if (stage == "Libra" && (level == 5 || level == 4))
-            {
-                CheckConditionalUnlocks();
-            }
-            else
-            {
+        
+                //CheckConditionalUnlocks();
+  
                 // Unlock next level
                 if (level + 1 < allStages[stage].Length && allStages[stage][level + 1] == levelstatus.kUnavailable)
                 {
@@ -86,8 +83,9 @@ namespace png
 
                 }
                 UnlockLevels(stage, level);
-                //CheckConditionalUnlocks();
-            }
+                CheckConditionalUnlocks();
+          
+
 
             //write to the text
             string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
@@ -245,9 +243,16 @@ namespace png
             {
                 // Check if the unlock target exists and is still locked
                 if (!allStages.ContainsKey(stageToUnlock) ||
-                    levelToUnlock >= allStages[stageToUnlock].Length ||
-                    allStages[stageToUnlock][levelToUnlock] != levelstatus.kUnavailable)
+                    levelToUnlock >= allStages[stageToUnlock].Length)
                 {
+                    Console.WriteLine($"[Skip] {stageToUnlock} or level index {levelToUnlock} is invalid.");
+                    continue;
+                }
+                Console.WriteLine($"Current status of stage to unlock: {stageToUnlock} level: {levelToUnlock}: {allStages[stageToUnlock][levelToUnlock]}");
+
+                if (allStages[stageToUnlock][levelToUnlock ] != levelstatus.kUnavailable)
+                {
+                    Console.WriteLine($"[Skip] {stageToUnlock} level {levelToUnlock} is not locked (status: {allStages[stageToUnlock][levelToUnlock]}).");
                     continue;
                 }
 
@@ -258,6 +263,7 @@ namespace png
                     if (lvl >= allStages[requiredStage].Length || allStages[requiredStage][lvl] != levelstatus.kCompleted)
                     {
                         allCompleted = false;
+                        Console.WriteLine($"[Fail] Required level {lvl} in {requiredStage} is not completed.");
                         break;
                     }
                 }

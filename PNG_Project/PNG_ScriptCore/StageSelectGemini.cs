@@ -226,6 +226,7 @@ namespace png
             //Play BGM
             audioType.playBGM("MainBGM");
             audioType.setBGMVol(audioType.getBGMVol());
+            ProgressBarUpdate();
         }
 
         void onUpdate(double dt)
