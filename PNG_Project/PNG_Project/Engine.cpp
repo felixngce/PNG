@@ -98,6 +98,7 @@ namespace png {
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseButtonEvent), onDragAndDrop);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::MouseScrollEvent), onScroll);
 		InputHandler::dispatcher.registerListener(typeid(InputEvents::KeyEvent), onCurrEntityDel);
+		glfwSetWindowFocusCallback(window->ptr_window, HUDSystem::focusCallBack);
 		//gui::init(window->ptr_window);
 #ifdef ENABLE_EDITOR
 		levelEditor.initialize(window->ptr_window);
