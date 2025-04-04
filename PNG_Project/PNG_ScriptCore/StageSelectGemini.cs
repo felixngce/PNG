@@ -949,16 +949,7 @@ namespace png
                     audioType.playSFX("StartGame");
                    
 
-                    #region Camera Movement
-                    cameraType.getPosition(out currentCameraPos);
-                    targetY = currentCameraPos.y + 1300.0f;
-
-                    isCameraMovingBack = true;
-
-
-
-
-                    #endregion
+                    transitToLevel_back = true;
                 }
             }
             else

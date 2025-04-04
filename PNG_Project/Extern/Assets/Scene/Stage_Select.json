@@ -44,7 +44,7 @@
                 "r": 0.09019608050584793,
                 "g": 0.9882352948188782,
                 "b": 0.5333333611488342,
-                "a": 0.0
+                "a": 0.8392156958580017
             },
             "Position Component": {
                 "x": 256.7444763183594,
@@ -53,7 +53,7 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 4.0,
+                    "x": 5.0,
                     "y": 5.0
                 },
                 "Rotation": 0.0
@@ -63,7 +63,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 2004.0,
+                "Width": 2505.0,
                 "Height": 1260.0
             },
             "Script Component": {

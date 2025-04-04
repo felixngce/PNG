@@ -80,17 +80,21 @@ namespace png
 
             transitToMainMenu = false;
 
-            
+
 
             //PlayCustomBGAnimation();
+            colorComponentType colorClass = getComponent<colorComponentType>();
+            colorType color = colorClass.color;
             if (sceneType.getLastScene() == "Opening_Cutscene")
             {
                 entering = true;
-                colorComponentType colorClass = getComponent<colorComponentType>();
-                colorType color = colorClass.color;
                 color.a = 1;
-                colorClass.color = color;
             }
+            else
+            {
+                color.a = 0;
+            }
+            colorClass.color = color;
 
             getReferencedEntities(ref refEntity);
 

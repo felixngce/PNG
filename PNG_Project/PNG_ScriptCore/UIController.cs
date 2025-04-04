@@ -237,7 +237,7 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-4")
             {
-                StageSelectLibra.camTransit = false;
+               
                 if (ProgressionController.Instance.getLevelStatus("Libra", 5) == levelstatus.kCompleted)
                 { 
                     return "Game_Libra-6"; 
@@ -248,7 +248,7 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-5")
             {
-                StageSelectLibra.camTransit = false;
+               
                 if (ProgressionController.Instance.getLevelStatus("Libra", 4) == levelstatus.kIncomplete)
                 {
                     return "Game_Libra-4";
@@ -303,7 +303,7 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-8")
             {
-                StageSelectGemini.camTransit = false;
+                
                 return "Stage_Select_Gemini_2";
             }
          /*else if (sceneType.getCurrentScene() == "Game_Gemini-9")
