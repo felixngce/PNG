@@ -86,12 +86,7 @@ namespace png {
 	}
 	
 	void inputLogicSystemType::update() {
-		//check for 
-		//static const sceneManagerType& sceneMgr{ componentFactory };
 
-	/*	if (InputHandler::faded == true) {
-			sceneMgr.changeScene("/");
-		}*/
 	}
 
 	void inputLogicSystemType::terminate() {

@@ -172,6 +172,20 @@ namespace png
             }
             #endregion
 
+            inputType.mouseScroll(out double xoffSet, out double yOffset);
+            if (xoffSet > 0)
+            {
+                Console.WriteLine("scroll up");
+            }
+            else if (xoffSet < 0)
+            {
+                Console.WriteLine("scroll down");
+            }
+            else
+            {
+                Console.WriteLine("no scroll");
+            }
+
             #region Back Button
             if (Utility.isAonB(mousePos, backBtn.pos, backBtnTexSize.x, backBtnTexSize.y))
             {

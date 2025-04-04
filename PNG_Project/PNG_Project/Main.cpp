@@ -43,7 +43,7 @@ using namespace png;
 #if defined(DEBUG) | defined(_DEBUG)
 int main(){
 #else
-int WinMain() {
+int WinMain() { 
 #endif
 #if defined(DEBUG) | defined(_DEBUG)
     _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
