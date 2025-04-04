@@ -623,7 +623,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -280.0,
+                "x": -235.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -1551,88 +1551,88 @@
                 "Entity Name": "White_Star_R(1,0)"
             }
         },
-      {
-        "entity": {
-          "signature": "00000000000000000000011111101110",
-          "id": 38
+        {
+            "entity": {
+                "signature": "00000000000000000000011111101110",
+                "id": 38
+            },
+            "Color Component": {
+                "r": 0.6656507253646851,
+                "g": 0.9124805927276611,
+                "b": 0.9117341637611389,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -135.0,
+                "y": 440.0,
+                "z": 5
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Aquarius"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 61.439998626708984,
+                "Height": 61.439998626708984
+            },
+            "Script Component": {
+                "Script Name": "png.TileAquarius",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Aquarius_Tile_2"
+            }
         },
-        "Color Component": {
-          "r": 0.6656507253646851,
-          "g": 0.9124805927276611,
-          "b": 0.9117341637611389,
-          "a": 1.0
-        },
-        "Position Component": {
-          "x": -140.0,
-          "y": 440.0,
-          "z": 5
-        },
-        "Transform Matrix": {
-          "Scale": {
-            "x": 0.6399999856948853,
-            "y": 0.6399999856948853
-          },
-          "Rotation": 0.0
-        },
-        "Texture Component": {
-          "texture Name": "Tile_Aquarius"
-        },
-        "SpriteSheet Component": {
-          "Rows": 1,
-          "Columns": 1,
-          "animationSpeed": 5.0
-        },
-        "Box Collider Component": {
-          "isGrid": false,
-          "Width": 61.439998626708984,
-          "Height": 61.439998626708984
-        },
-        "Script Component": {
-          "Script Name": "png.TileAquarius",
-          "Referenced Entities": []
-        },
-        "Name Component": {
-          "Entity Name": "Aquarius_Tile_2"
+        {
+            "entity": {
+                "signature": "00000000000000000000011101101110",
+                "id": 39
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 850.0,
+                "y": 430.0,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Undo_Btn"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 144.0,
+                "Height": 144.0
+            },
+            "Script Component": {
+                "Script Name": "png.UndoBtn",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Undo_Btn"
+            }
         }
-      },
-      {
-        "entity": {
-          "signature": "00000000000000000000011101101110",
-          "id": 72
-        },
-        "Color Component": {
-          "r": 0.0,
-          "g": 0.0,
-          "b": 0.0,
-          "a": 1.0
-        },
-        "Position Component": {
-          "x": 850.0,
-          "y": 430.0,
-          "z": 0
-        },
-        "Transform Matrix": {
-          "Scale": {
-            "x": 1.0,
-            "y": 1.0
-          },
-          "Rotation": 0.0
-        },
-        "Texture Component": {
-          "texture Name": "Undo_Btn"
-        },
-        "Box Collider Component": {
-          "isGrid": false,
-          "Width": 144.0,
-          "Height": 144.0
-        },
-        "Script Component": {
-          "Script Name": "png.UndoBtn",
-          "Referenced Entities": []
-        },
-        "Name Component": {
-          "Entity Name": "Undo_Btn"
-        }
-      }
     ]
 }
