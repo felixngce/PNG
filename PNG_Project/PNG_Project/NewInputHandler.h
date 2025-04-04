@@ -81,7 +81,6 @@ namespace InputEvents {
         double xoffset;
         double yoffset;
         MouseScrollEvent(double x, double y) : xoffset(x), yoffset(y) {}
- 
     };
 
     class MouseMoveEvent : public Event {
@@ -123,6 +122,10 @@ public:
     static bool faded;
     static bool spaceIsPressed;
     static bool shiftIsPressed;
+    static bool ctrlIsPressed;
+    static bool altIsPressed;
+    static bool deleteIsPressed;
+    static bool tabIsPressed;
     static bool playTransitionAudio;
     static bool audio5;
     static bool audio6;
@@ -141,6 +144,7 @@ public:
     static ImVec2 mouseDragOffset;
     static ImVec2 mousePrevPos;
     static ImVec2 mouseScreenPos;
+    static ImVec2 mouseScrollOffset;
 #ifdef ENABLE_EDITOR
     static void getMousePosition(double& x, double& y, GLFWwindow* window = nullptr);
     static bool isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);

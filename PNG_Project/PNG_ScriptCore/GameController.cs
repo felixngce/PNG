@@ -62,14 +62,33 @@ namespace png
             }
         }
 
+        /*
+            Reset at the start of the level 
+        */
+        public void gameControllerInit()
+        {
+            resetIsWin();
+            setLevelRestarting(false);
+            setRestartBtnGlow(false);
+            setPauseMenuState(pauseMenuStateType.kPlaying);
+        }
+
         public void setTileCount(int count)
         {
-            this.tileCount = count;
+            tileCount = count;
         }
+
         public void tileUsed()
         {
             tileCount--;
+            Console.WriteLine($"tile count{tileCount}");
         }
+        public void undoTileUsed()
+        {
+            tileCount++;
+            Console.WriteLine($"tile count{tileCount}");
+        }
+
         public bool IsInventoryEmpty()
         {
             return tileCount == 0;
@@ -79,6 +98,7 @@ namespace png
         {
             pauseMenuState = state;
         }
+
         public pauseMenuStateType getPauseMenuState()
         {
             return pauseMenuState;
@@ -88,6 +108,7 @@ namespace png
         {
             restartBtnGlow = glow;
         }
+
         public bool getRestartBtnGlow()
         {
             return restartBtnGlow;
@@ -104,7 +125,6 @@ namespace png
 
         public async void handleWin()
         {
-            //Console.WriteLine("WIN");
             audioType.playSFX("LevelSolved");
             string scene = internalCall.getCurrentScene();
             await Task.Delay(500);
@@ -136,6 +156,11 @@ namespace png
         public bool endAnimation()
         {
             return isWin && !isSliding;
+        }
+
+        public bool getIsDragTile()
+        {
+            return tileDragID != 0;
         }
 
         public void setDragTile(ulong entityID)

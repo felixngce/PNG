@@ -122,7 +122,6 @@ namespace png
 
         private ProgressionController()
         {
-            addNewStage("Tutorial", 1);
             addNewStage("Libra", 8);
             addNewStage("Gemini", 8);
             Console.WriteLine("Contructed");
@@ -136,7 +135,6 @@ namespace png
             //If exist, read the file data into the array
             if (File.Exists(stagesFilePath))
             {
-                Console.WriteLine("${stageName} exists");
                 string[] lines = File.ReadAllLines(stagesFilePath);
                 for (int i = 0; i < numberOfLevel; ++i)
                 {
@@ -153,10 +151,9 @@ namespace png
             //If not create the file the initiize zero
             else
             {
-                Console.WriteLine("${stageName} created");
                 for (int i = 0; i < numberOfLevel; ++i)
                 {
-                    allStages[stageName][i] = levelstatus.kIncomplete;
+                    allStages[stageName][i] = levelstatus.kUnavailable;
                 }
                 File.WriteAllLines(stagesFilePath, allStages[stageName].Select(status => status.ToString()));
             }

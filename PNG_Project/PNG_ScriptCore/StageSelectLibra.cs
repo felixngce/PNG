@@ -32,6 +32,8 @@ namespace png
 {
     public class StageSelectLibra : entityType
     {
+        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1080);
+
         //0: Level 1
         //1: Level 2
         //2: Level 3
@@ -124,15 +126,11 @@ namespace png
         private vector2DType progressBarTexSize_6;
         private vector2DType progressBarTexSize_7;
 
-        vector2DType currentCameraPos;
-
-        float targetY = 0.0f;
-        float camSpeed = 5.0f;
-
-        public static bool camTransit = true;
+        private bool camTransit = true;
 
         void onCreate()
         {
+            camTransit = true;
 
             transitToLevel_1 = false;
             transitToLevel_2 = false;
@@ -291,7 +289,7 @@ namespace png
             if (transitToLevel_back)
             {
 
-                sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition("Stage_Select", backTransitionFunction, transEntity, dt, 2);
 
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
@@ -300,37 +298,17 @@ namespace png
             #endregion
 
             #region Camera Movement
-            if (!camTransit)
+            if (camTransit)
             {
-                float x = 0.0f;
-                float y = -(1300.0f);
-                cameraType.setPosition(x, y);
+                //Camera movement only happen if coming from stage select scene
+                double transTime = sceneType.getLastScene() == "Stage_Select" ? 2 : 0;
+                camTransit = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, transTime);
             }
-
-            else
-            {
-                cameraType.getPosition(out currentCameraPos);
-                targetY = currentCameraPos.y + 10.0f;
-
-                if (currentCameraPos.y > -(1300.0f))
-                {
-                    currentCameraPos.y -= camSpeed * 2;
-
-                    // Clamp to the target position to prevent overshooting
-                    if (currentCameraPos.y > targetY)
-                    {
-                        currentCameraPos.y = targetY;
-                    }
-
-                    cameraType.setPosition(currentCameraPos);
-                }
-
-            }
-
-
             #endregion
 
             #region UI
+            //Cant use UI if cam transitioning 
+            if (camTransit) return;
 
             inputType.getCurMousePos(out vector2DType mousePos);
             //mousePos.y -= 1030f;
@@ -816,22 +794,41 @@ namespace png
         }
         #endregion
 
+        private void enterTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
+            #region cam movement
+            vector2DType camPosition;
+            cameraType.getPosition(out camPosition);
+            camPosition.y = transitionTime == 0.0 ? defaultCamPosition.y : defaultCamPosition.y * (float)(accumulatedTime / transitionTime);
+            cameraType.setPosition(camPosition);
+            #endregion
+        }
+
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
-            #region Visual Transition
-            colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
-            colorType color = colorClass.color;
-            color.a = (float)(accumulatedTime / transitionTime);
-            colorClass.color = color;
-            #endregion
+            //#region Visual Transition
+            //colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
+            //colorType color = colorClass.color;
+            //color.a = (float)(accumulatedTime / transitionTime);
+            //colorClass.color = color;
+            //#endregion
 
-            #region Audio Transition
-            if (accumulatedTime > transitionTime - 0.5)
-            {
-                audioType.stopBGM();
-                accumulatedTime = transitionTime - 0.5;
-            }
-            audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
+            //#region Audio Transition
+            //if (accumulatedTime > transitionTime - 0.5)
+            //{
+            //    audioType.stopBGM();
+            //    accumulatedTime = transitionTime - 0.5;
+            //}
+            //audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
+            //#endregion
+        }
+        private void backTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
+        {
+            #region cam movement
+            vector2DType camPosition;
+            cameraType.getPosition(out camPosition);
+            camPosition.y = defaultCamPosition.y * (1 - (float)(accumulatedTime / transitionTime));
+            cameraType.setPosition(camPosition);
             #endregion
         }
 

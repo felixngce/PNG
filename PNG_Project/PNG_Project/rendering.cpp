@@ -41,7 +41,7 @@
 
 
 #define STB_IMAGE_IMPLEMENTATION  // Required for stb_image.h
-#define COUNT_TO_SWITCH_TO_INSTANCING 100
+#define COUNT_TO_SWITCH_TO_INSTANCING 1000
 #include "stb_image.h"
 
 #include "ext/matrix_transform.hpp"

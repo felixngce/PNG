@@ -29,66 +29,76 @@ namespace png
 {
     public class boardGrid : entityType
     {
-        void onCreate()
-        {
-
-        }
-
-        void onUpdate(double dt)
-        {
-
-        }
-
         private entityType activeTileEntity;
         private coordinate coord;
-        private vector2DType gridPos;
-        private int gridType; //-1 = invalid(Non-exist), 0 = empty, 1 = Star, 2 = Arrow
+        private vector2DType gridVec;
+        private float moveDuration = 0.5f;
+        private int gridType; // -1 = invalid, 0 = empty, 1 = Star, 2 = Arrow
 
         public boardGrid(entityType activeTileEntity, coordinate coord, vector2DType gridPos, int gridType, ulong entityID) : base(entityID)
         {
             this.activeTileEntity = activeTileEntity;
             this.coord = coord;
-            this.gridPos = gridPos;
+            this.gridVec = gridPos;
             this.gridType = gridType;
         }
 
         public void handleTileMove(entityType tileEntity)
         {
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
-            StartSmoothMovement(tileEntity, tilePos.pos, gridPos, 0.1); // Adjust move speed if needed
-
-            //Console.WriteLine(coord.x + "/" + coord.y);
+            startSmoothMovement(tileEntity, tilePos.pos, gridVec, moveDuration);
         }
 
-        private async void StartSmoothMovement(entityType tileEntity, vector2DType startPos, vector2DType targetPos, double duration)
+        private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration)
         {
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
             double elapsedTime = 0;
-            int frameRate = 60;  // Approximate number of updates per second
-            double frameTime = 1.0 / frameRate;  // Time per frame
+            int frameRate = 60;
+            double frameTime = 1.0 / frameRate;
 
             BoardController.Instance.setIsTileMoving(true);
+
             while (elapsedTime < duration)
             {
-                double t = elapsedTime / duration;  // Normalized time (0 to 1)
-                tilePos.pos = Lerp(startPos, targetPos, t);
+                double t = elapsedTime / duration;
+                t = easeOutExpo((float)t); // Custom easing
 
-                await Task.Delay((int)(frameTime * 1000));  // Wait for the next frame
+                tilePos.pos = lerp(startVec, targetVec, (float)t);
+
+                await Task.Delay((int)(frameTime * 1000));
                 elapsedTime += frameTime;
             }
 
-            tilePos.pos = targetPos;  // Ensure the final position is exact
+            tilePos.pos = targetVec;
             activeTileEntity = tileEntity;
             BoardController.Instance.setIsTileMoving(false);
             BoardController.Instance.checkBoardSymmetry();
         }
 
-        private vector2DType Lerp(vector2DType start, vector2DType end, double t)
+        public void scaleGrid(float targetScale, float t)
+        {
+            xformComponentType transform = getComponent<xformComponentType>();
+            xFormType gridTransform = transform.transform;
+            float newScale = lerp(gridTransform.scale.x, targetScale, t);
+            gridTransform.scale = new vector2DType(newScale, newScale);
+            transform.transform = gridTransform;
+        }
+        private float lerp(float a, float b, float t)
+        {
+            return a + (b - a) * t;
+        }
+
+        private vector2DType lerp(vector2DType start, vector2DType end, float t)
         {
             return new vector2DType(
-                (float)(start.x + (end.x - start.x) * t),
-                (float)(start.y + (end.y - start.y) * t)
+                start.x + (end.x - start.x) * t,
+                start.y + (end.y - start.y) * t
             );
+        }
+
+        private float easeOutExpo(float t)
+        {
+            return (t >= 1) ? 1 : (1 - (float)Math.Pow(2, -10 * t));
         }
 
         public void toggleHighlight(bool isHighlight)
@@ -109,14 +119,14 @@ namespace png
             this.activeTileEntity = activeTileEntity;
         }
 
-        public coordinate getGridCoordinate() 
+        public coordinate getGridCoordinate()
         {
-            return coord; 
+            return coord;
         }
 
         public vector2DType getGridPos()
         {
-            return gridPos;
+            return gridVec;
         }
 
         public int getGridType()

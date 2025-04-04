@@ -30,6 +30,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static System.TimeZoneInfo;
+using static System.Runtime.CompilerServices.RuntimeHelpers;
 
 namespace png
 {
@@ -54,10 +55,8 @@ namespace png
 
             colorType color = colorClass.color;
 
-            gameController.Instance.resetIsWin();
-            gameController.Instance.setLevelRestarting(false);
-            gameController.Instance.setRestartBtnGlow(false);
-            gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPlaying);
+            gameController.Instance.gameControllerInit();
+            moveManagerType.Instance.resetMoveHistory();
 
             color.a = 1;
             colorClass.color = color;
@@ -106,6 +105,50 @@ namespace png
                 }
                 #endregion
             }
+
+            // cheat code
+            // if press W you win the level
+            if (inputType.isKeyClicked(keycodeType.kW))
+            {
+                gameController.Instance.handleWin();
+                ProgressionController.Instance.updateProgression();
+            }
+
+
+
+            // If not dragging any tiles, enable hover over board grid highlights
+            if (!gameController.Instance.getIsDragTile() && !gameController.Instance.getIsChecking())
+            {
+                boardGrid[] allGrids = BoardController.Instance.getAllGrids();
+
+                // Unhighlight all grids before checking hover state
+                foreach (var grid in allGrids)
+                {
+                    grid.toggleHighlight(false);
+                }
+
+                // Find the hovered grid and highlight it + its opposite
+                for (int i = 0; i < allGrids.Length; i++)
+                {
+                    boardGrid hoveredGrid = allGrids[i];
+                    boardGrid oppGrid = BoardController.Instance.getOppositeGrid(hoveredGrid);
+
+                    // Ignore invalid grids
+                    if (hoveredGrid.getGridType() == -1 || oppGrid.getGridType() == -1) continue;
+
+                    inputType.getCurMousePos(out vector2DType mousePos);
+                    hoveredGrid.getTextureSize(out vector2DType texSize);
+
+                    bool isHover = Utility.isAonB(mousePos, hoveredGrid.getComponent<positionComponentType>().pos, texSize.x, texSize.y);
+
+                    if (isHover)
+                    {
+                        hoveredGrid.toggleHighlight(true);
+                        oppGrid.toggleHighlight(true);
+                        break;  // Stop checking after first hover match (performance optimization)
+                    }
+                }
+            }
         }
 
         public void Restart()
@@ -123,12 +166,12 @@ namespace png
             #endregion
 
             #region Audio Transition
-            if (accumulatedTime > transitionTime - 0.5)
-            {
-                audioType.stopBGM();
-                accumulatedTime = transitionTime - 0.5;
-            }
-            audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
+            //if (accumulatedTime > transitionTime - 0.5)
+            //{
+            //    audioType.stopBGM();
+            //    accumulatedTime = transitionTime - 0.5;
+            //}
+            //audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
             #endregion
         }
 
@@ -150,15 +193,14 @@ namespace png
             #endregion
 
             #region Audio Transition
-            if (accumulatedTime > 0.3)
-            {
-                audioType.setBGMVolAtTransition(audioType.getBGMVol() * (accumulatedTime / transitionTime));
-            }
-            else
-            {
-                audioType.setBGMVolAtTransition(0);
-            }
-
+            //if (accumulatedTime > 0.3)
+            //{
+            //    audioType.setBGMVolAtTransition(audioType.getBGMVol() * (accumulatedTime / transitionTime));
+            //}
+            //else
+            //{
+            //    audioType.setBGMVolAtTransition(0);
+            //}
             #endregion
         }
 
@@ -183,17 +225,14 @@ namespace png
             #region Libra Level Scene Loads
             else if (sceneType.getCurrentScene() == "Game_Tutorial-1")
             {
-                StageSelectLibra.camTransit = false;
                 return "Game_Libra-2";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-2")
             {
-                StageSelectLibra.camTransit = false;
                 return "Game_Libra-3";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-3")
             {
-                StageSelectLibra.camTransit = false;
                 return "Game_Libra-4";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-4")
@@ -221,17 +260,14 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-6")
             {
-                StageSelectLibra.camTransit = false;
                 return "Game_Libra-7";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-7")
             {
-                StageSelectLibra.camTransit = false;
                 return "Game_Libra-8";
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-8")
             {
-                StageSelectLibra.camTransit = false;
                 return "Stage_Select_Libra";
             }
             #endregion
@@ -239,37 +275,30 @@ namespace png
             #region Gemini Level Scene Loads
             else if (sceneType.getCurrentScene() == "Game_Gemini-1")
             {
-                StageSelectGemini.camTransit = false;
                 return "Game_Gemini-2";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-2")
             {
-                StageSelectGemini.camTransit = false;
                 return "Game_Gemini-3";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-3")
             {
-                StageSelectGemini.camTransit = false;
                 return "Game_Gemini-4";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-4")
             {
-                StageSelectGemini.camTransit = false;
                 return "Game_Gemini-5";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-5")
             {
-                StageSelectGemini.camTransit = false;
                 return "Game_Gemini-6";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-6")
             {
-                StageSelectGemini.camTransit = false;
                 return "Game_Gemini-7";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-7")
             {
-                StageSelectGemini.camTransit = false;
                 return "Game_Gemini-8";
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-8")
@@ -324,16 +353,48 @@ namespace png
             //}
             //else if (sceneType.getCurrentScene() == "Game_Gemini-12")
             //{
-            //    return "Stage_Select";
+            //    return "Stage_Select_Gemini";
             //}
 
-            /*else if (sceneType.getCurrentScene() == "Game_Gemini-12")
+            #endregion
+
+            #region Aquarius Level Scene Loads
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-1")
             {
-                return "Stage_Select";
-            }*/
+                return "Game_Aquarius-2";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-2")
+            {
+                return "Game_Aquarius-3";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-3")
+            {
+                return "Game_Aquarius-4";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-4")
+            {
+                return "Game_Aquarius-5";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-5")
+            {
+                return "Game_Aquarius-6";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-6")
+            {
+                return "Game_Aquarius-7";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-7")
+            {
+                return "Game_Aquarius-8";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Aquarius-8")
+            {
+                return "Stage_Select_Aquarius";
+            }
+
             #endregion
 
             return "Main_Menu"; // default
-        }
+        }      
     }
 }

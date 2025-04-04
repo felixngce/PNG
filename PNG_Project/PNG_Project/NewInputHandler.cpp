@@ -42,6 +42,10 @@ bool InputHandler::fade = false;
 bool InputHandler::faded = false;
 bool InputHandler::spaceIsPressed = false;
 bool InputHandler::shiftIsPressed = false;
+bool InputHandler::ctrlIsPressed = false;
+bool InputHandler::altIsPressed = false;
+bool InputHandler::deleteIsPressed = false;
+bool InputHandler::tabIsPressed = false;
 bool InputHandler::playTransitionAudio = false;
 bool InputHandler::audio5 = false;
 bool InputHandler::audio6 = false;
@@ -60,6 +64,7 @@ double InputHandler::mouseDragReleasePosy{ 0 };
 ImVec2 InputHandler::mouseDragOffset{ 0,0 };
 ImVec2 InputHandler::mouseScreenPos{ 0,0 };
 ImVec2 InputHandler::mousePrevPos{ 0,0 };
+ImVec2 InputHandler::mouseScrollOffset{ 0.0f, 0.0f };
 
 bool InputEvents::MouseButtonEvent::leftButtonClicked = false;
 bool InputEvents::MouseButtonEvent::rightButtonClicked = false;
@@ -502,6 +507,8 @@ void onScroll(const InputEvents::Event& event) {
     // Use debug to output the scroll offsets (xoffset and yoffset)
     scrollOutput = "Scroll Event - X Offset: " + std::to_string(scrollEvent.xoffset)
                  + ", Scroll Event - Y Offset: " + std::to_string(scrollEvent.yoffset);
+    InputHandler::mouseScrollOffset.x = scrollEvent.xoffset;
+    InputHandler::mouseScrollOffset.x = scrollEvent.yoffset;
     debug.addOutput(scrollOutput);
  }
 

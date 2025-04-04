@@ -620,7 +620,7 @@
             "Position Component": {
                 "x": -140.0,
                 "y": 440.0,
-                "z": 5
+                "z": 6
             },
             "Transform Matrix": {
                 "Scale": {
@@ -969,14 +969,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 770.0,
-                "y": 430.0,
+                "x": 730.0,
+                "y": 470.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.2000000476837158,
-                    "y": 1.2000000476837158
+                    "x": 0.800000011920929,
+                    "y": 0.800000011920929
                 },
                 "Rotation": 0.0
             },
@@ -990,8 +990,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 115.20000457763672,
-                "Height": 115.20000457763672
+                "Width": 76.80000305175781,
+                "Height": 76.80000305175781
             },
             "Script Component": {
                 "Script Name": "png.RestartButton",
@@ -1215,14 +1215,14 @@
                 "a": 0.0
             },
             "Position Component": {
-                "x": 770.0,
-                "y": 430.0,
+                "x": 730.0,
+                "y": 470.0,
                 "z": 1
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 0.6499999761581421,
+                    "y": 0.6499999761581421
                 },
                 "Rotation": 0.0
             },
@@ -1236,8 +1236,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 199.0,
-                "Height": 196.0
+                "Width": 129.34999084472656,
+                "Height": 127.39999389648438
             },
             "Name Component": {
                 "Entity Name": "Button_Glow"
@@ -1435,8 +1435,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 287.8500061035156,
-                "Height": 36.099998474121094
+                "Width": 282.1499938964844,
+                "Height": 30.399999618530273
             },
             "Name Component": {
                 "Entity Name": "Quit To Level Select Text"
@@ -2767,48 +2767,87 @@
                 "Font Type": "BrawlerRegular"
             }
         },
-        {
-            "entity": {
-                "signature": "00000000000000000001011101101110",
-                "id": 69
-            },
-            "Color Component": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 280.0,
-                "y": 465.0,
-                "z": 4
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": ""
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 216.5,
-                "Height": 21.5
-            },
-            "Script Component": {
-                "Script Name": "png.TextBox",
-                "Referenced Entities": []
-            },
-            "Name Component": {
-                "Entity Name": "mirror one another"
-            },
-            "Text Component": {
-                "Text": "mirror one another",
-                "Font Type": "BrawlerRegular"
-            }
+      {
+        "entity": {
+          "signature": "00000000000000000001011101101110",
+          "id": 69
+        },
+        "Color Component": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        },
+        "Position Component": {
+          "x": 280.0,
+          "y": 465.0,
+          "z": 4
+        },
+        "Transform Matrix": {
+          "Scale": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "Rotation": 0.0
+        },
+        "Texture Component": {
+          "texture Name": ""
+        },
+        "Box Collider Component": {
+          "isGrid": false,
+          "Width": 216.5,
+          "Height": 21.5
+        },
+        "Script Component": {
+          "Script Name": "png.TextBox",
+          "Referenced Entities": []
+        },
+        "Name Component": {
+          "Entity Name": "mirror one another"
+        },
+        "Text Component": {
+          "Text": "mirror one another",
+          "Font Type": "BrawlerRegular"
         }
+      },
+      {
+        "entity": {
+          "signature": "00000000000000000000011101101110",
+          "id": 72
+        },
+        "Color Component": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        },
+        "Position Component": {
+          "x": 850.0,
+          "y": 430.0,
+          "z": 0
+        },
+        "Transform Matrix": {
+          "Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "Rotation": 0.0
+        },
+        "Texture Component": {
+          "texture Name": "Undo_Btn"
+        },
+        "Box Collider Component": {
+          "isGrid": false,
+          "Width": 144.0,
+          "Height": 144.0
+        },
+        "Script Component": {
+          "Script Name": "png.UndoBtn",
+          "Referenced Entities": []
+        },
+        "Name Component": {
+          "Entity Name": "Undo_Btn"
+        }
+      }
     ]
 }
