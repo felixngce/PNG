@@ -73,14 +73,21 @@ namespace png
 
             allStages[stage][level] = levelstatus.kCompleted;
 
-            // Unlock next level
-            if (level + 1 < allStages[stage].Length && allStages[stage][level + 1] == levelstatus.kUnavailable)
+            if (stage == "Libra" && (level == 5 || level == 4))
             {
-                allStages[stage][level + 1] = levelstatus.kIncomplete;
-                    
+                CheckConditionalUnlocks();
             }
-            UnlockLevels(stage, level);
-            //CheckConditionalUnlocks();
+            else
+            {
+                // Unlock next level
+                if (level + 1 < allStages[stage].Length && allStages[stage][level + 1] == levelstatus.kUnavailable)
+                {
+                    allStages[stage][level + 1] = levelstatus.kIncomplete;
+
+                }
+                UnlockLevels(stage, level);
+                //CheckConditionalUnlocks();
+            }
 
             //write to the text
             string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
@@ -235,7 +242,7 @@ namespace png
         };
 
 
-        /*void CheckConditionalUnlocks()
+        void CheckConditionalUnlocks()
         {
             foreach (var (stageToUnlock, levelToUnlock, requiredStage, requiredLevels) in conditionalUnlocks)
             {
@@ -272,7 +279,7 @@ namespace png
             // Only unlock Stage1 level 6 if Stage1 levels 4 and 5 are completed
             ("Libra", 6, "Libra", new int[] { 4, 5 })
         };
-        */
+        
         private static ProgressionController instance;
         private Dictionary<string, levelstatus[]> allStages = new Dictionary<string, levelstatus[]>();
         private gameLevelType gameLevel = new gameLevelType();

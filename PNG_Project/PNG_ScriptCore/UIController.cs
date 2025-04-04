@@ -199,12 +199,25 @@ namespace png
             else if (sceneType.getCurrentScene() == "Game_Libra-4")
             {
                 StageSelectLibra.camTransit = false;
-                return "Game_Libra-5";
+                if (ProgressionController.Instance.getLevelStatus("Libra", 5) == levelstatus.kCompleted)
+                { 
+                    return "Game_Libra-6"; 
+                }
+                else {
+                    return "Game_Libra-5";
+                        }
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-5")
             {
                 StageSelectLibra.camTransit = false;
-                return "Game_Libra-6";
+                if (ProgressionController.Instance.getLevelStatus("Libra", 4) == levelstatus.kIncomplete)
+                {
+                    return "Game_Libra-4";
+                }
+                else
+                {
+                    return "Game_Libra-6";
+                }
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-6")
             {

@@ -59,18 +59,22 @@ namespace png
         private textComponentType libraText;
 
 
-        private colorComponentType geminiUnlockedImgColor;
+        //private colorComponentType geminiUnlockedImgColor;
+        private positionComponentType geminiUnlockedImg;
+        private vector2DType geminiUnlockedImgTexSize;
         private colorComponentType girlCenterPiece;
 
         private bool showGeminiImage = false;
-        private double geminiImageTimer = 0.0;
-        private bool geminiCompletionImageShown = false;
-        
+        private double geminiImageTimer = 0.0f;
+        static private bool geminiCompletionImageShown = false;
+        private double  geminiSlideTimer = 0.0f;
+        float geminiSlideSpeed = 300.0f; // pixels per second
+        float geminiSlideDuration = 1.0f; // Slide in over 1 second
+
 
         void onCreate()
         {
             transitToLibraLevelSelect = false;
-             geminiCompletionImageShown = false;
             transitToGeminiLevelSelect = false;
 
             transitToMainMenu = false;
@@ -97,7 +101,8 @@ namespace png
 
             stageCounterText = refEntity[4].getComponent<textComponentType>();
 
-            geminiUnlockedImgColor = refEntity[5].getComponent<colorComponentType>();
+            geminiUnlockedImg = refEntity[5].getComponent<positionComponentType>();
+            refEntity[5].getTextureSize(out geminiUnlockedImgTexSize);
 
             levelCompleteText = refEntity[6].getComponent<textComponentType>();
 
@@ -239,30 +244,58 @@ namespace png
             {
                 
                 showGeminiImage = true;
-                geminiImageTimer = 5.0; // Show for 5 seconds
+                geminiImageTimer = 3.0f; // Show for 5 seconds
                 geminiCompletionImageShown = true;
 
-                Console.WriteLine("Libra completed! Showing Gemini image for 5 seconds.");
+                geminiSlideTimer = 0.0f;
+                Console.WriteLine("Libra completed! Slide in Gemini image.");
             }
 
             // Show image while timer is active
             if (showGeminiImage)
             {
-                geminiImageTimer -= dt;
+                float targetX = 700.53f;
 
+                /*
                 colorType color = geminiUnlockedImgColor.color;
                 color.a = 1.0f;
                 geminiUnlockedImgColor.color = color;
+                */
+                // If image hasn't reached target position
 
-                if (geminiImageTimer <= 0.0)
+                vector2DType currentPos = geminiUnlockedImg.pos;
+
+                if (currentPos.x > targetX)
                 {
-                    // Hide the image
-                    color.a = 0.0f;
-                    geminiUnlockedImgColor.color = color;
+                    currentPos.x -= geminiSlideSpeed * (float)dt;
 
-                    showGeminiImage = false;
+                    // Clamp to avoid overshooting
+                    if (currentPos.x < targetX)
+                        currentPos.x = targetX;
 
-                    Console.WriteLine("Hiding image after 5 seconds.");
+                    geminiUnlockedImg.pos = currentPos;
+                }
+
+
+                else
+                {
+                    // Image is fully visible; start timer
+                    geminiImageTimer -= dt;
+
+                    if (geminiImageTimer <= 0.0)
+                    {
+                        // Hide the image
+                        /*color.a = 0.0f;
+                        geminiUnlockedImgColor.color = color;
+                        */
+                        // Hide the image by moving it back off screen
+                        currentPos.x = 1180.53f;
+                        geminiUnlockedImg.pos = currentPos;
+
+                        showGeminiImage = false;
+
+                        Console.WriteLine("Hiding image after 5 seconds.");
+                    }
                 }
             }
 

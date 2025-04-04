@@ -76,7 +76,7 @@
                     20,
                     19,
                     18,
-                    17, 
+                    17,
                     21
                 ]
             },
@@ -105,7 +105,7 @@
                     "x": 1.0,
                     "y": 1.0
                 },
-                "Rotation": 0.0
+                "Rotation": 0.7824040651321411
             },
             "Texture Component": {
                 "texture Name": "Stage_Wheel_Outer"
@@ -756,7 +756,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 244.8000030517578,
+                "Width": 0.0,
                 "Height": 25.80000114440918
             },
             "Script Component": {
@@ -767,8 +767,8 @@
                 "Entity Name": "Levels_Completed_Text"
             },
             "Text Component": {
-                "Text": "Levels Completed:",
-                "Font Type": "BrawlerRegular"
+                "Text": "",
+                "Font Type": ""
             }
         },
         {
@@ -777,13 +777,13 @@
                 "id": 19
             },
             "Color Component": {
-                "r": 0.14279231429100037,
-                "g": 0.2426498383283615,
-                "b": 0.33466753363609314,
+                "r": 0.1411764770746231,
+                "g": 0.24313725531101227,
+                "b": 0.3333333432674408,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 662.52685546875,
+                "x": 1180.52685546875,
                 "y": -255.89971923828125,
                 "z": 50
             },
@@ -839,15 +839,15 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 75.60000610351563,
+                "Width": 0.0,
                 "Height": 25.80000114440918
             },
             "Name Component": {
                 "Entity Name": "07/08_Text"
             },
             "Text Component": {
-                "Text": "07/08",
-                "Font Type": "BrawlerRegular"
+                "Text": "",
+                "Font Type": ""
             }
         },
         {
@@ -878,15 +878,15 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 281.25,
+                "Width": 0.0,
                 "Height": 96.75
             },
             "Name Component": {
                 "Entity Name": "Libra_Text"
             },
             "Text Component": {
-                "Text": "Li bra",
-                "Font Type": "BrawlerRegular"
+                "Text": "",
+                "Font Type": ""
             }
         }
     ]
