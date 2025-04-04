@@ -116,9 +116,10 @@ namespace png
                 for (int x = 0; x < leftLevelData[0].Count(); x++)
                 {
                     int entityIndex = ((leftLevelData.Count() - 1 - y) * col) + x;
-                    boardGrid grid;
+                    boardGrid grid = null;
                     boardSide side = boardSide.left;
                     coordinate coord = new coordinate(x, leftLevelData.Count() - 1 - y, side);
+                    
                     if (leftLevelData[y][x] == -1)
                     {
                         //Create a placeholder grid with the gridtype of -1(non-exist)
@@ -137,7 +138,6 @@ namespace png
                         else
                         {
                             tileEntity = new Tile((ulong)leftLevelData[y][x]);
-                            Console.WriteLine($"{y}, {x}, {leftLevelData[y][x]}, {tileEntity.getComponent<textureComponentType>().texture.textureName}");
                             if (tileEntity.getComponent<textureComponentType>().texture.textureName == "Tile_White_Star")
                             {
                                 gridType = 1;
@@ -158,13 +158,10 @@ namespace png
                         entityType gridEntity = new entityType((ulong)leftRefData[y][x]);
                         grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
                     }
-                    if (y == 2 && x == 2)
-                    {
-                        Console.WriteLine($"this left grid: {grid.entityID}");
-                    }
                     leftGrids[entityIndex] = grid;
                 }
             }
+            Console.WriteLine(leftGrids.Count());
 
             for (int y = rightLevelData.Count() - 1; y >= 0; y--)
             {
@@ -209,10 +206,6 @@ namespace png
                         //Set the gridtype to exist but empty (0), or exist with tile(1)
                         entityType gridEntity = new entityType((ulong)rightRefData[y][x]);
                         grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
-                    }
-                    if (y == 2 && x == 2)
-                    {
-                        Console.WriteLine($"this grid: {grid.entityID}");
                     }
                     rightGrids[entityIndex] = grid;
                 }
@@ -406,9 +399,7 @@ namespace png
         // Ignores non-existent grids
         public boardGrid[] getAllGrids()
         {
-            return leftGrids.Where(grid => grid.getGridType() != -1).Concat
-                (rightGrids.Where(grid => grid.getGridType() != -1))
-                .ToArray();
+            return leftGrids.Concat(rightGrids).ToArray();
         }
 
         public int getGridRow()

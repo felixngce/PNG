@@ -44,7 +44,6 @@ namespace png
         {
             // On Existing
             if (grids == null || activeGrid.getActiveTile() == null) return false;
-
             for (int i = 0; i < grids.Count(); i++)
             {
                 coordinate activeGridCoord = activeGrid.getGridCoordinate();
@@ -61,9 +60,9 @@ namespace png
                 {
                     return false;
                 }
-
+               
                 // If grid above it has an active tile, it is not placeable
-                if (itrGridCoord == targetGridCoord && (grids[i].getGridType() == -1 || grids[i].getActiveTile() != null)) { return false; }
+                if (itrGridCoord == targetGridCoord && (grids[i].getGridType() != 0 || grids[i].getActiveTile() != null)) { return false; }
             }
             return true;
         }
