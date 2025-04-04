@@ -124,6 +124,7 @@ namespace png
                 // Unhighlight all grids before checking hover state
                 foreach (var grid in allGrids)
                 {
+                    if (grid.getGridType() == -1) continue;
                     grid.toggleHighlight(false);
                 }
 

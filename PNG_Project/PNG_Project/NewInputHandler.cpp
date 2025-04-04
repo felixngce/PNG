@@ -82,7 +82,7 @@ void InputHandler::init(GLFWwindow* window) {
     glfwSetMouseButtonCallback(window, mouseButtonCallback);  // Set mouse button callback
     glfwSetScrollCallback(window, scrollCallback);     // Set scroll callback
     glfwSetCursorPosCallback(window, cursorPositionCallback); // Set cursor position callback
-
+    
     
 }
 
