@@ -125,14 +125,43 @@ namespace png
                         grid = new boardGrid(null, coord, new vector2DType(), -1, 0);
                     }
                     else
-                    {
-                        //Set the gridtype to exist but empty (0), or exist with tile(1)
-                        int gridType = leftLevelData[y][x] == 0 || leftLevelData[y][x] == 1 ? leftLevelData[y][x] : 1;
+                    {           
+                        int gridType = -1;
+                        entityType tileEntity = null;
+                        //Set the gridtype to exist but empty (0), or exist with tile(1) or cracked(2)
+                        if (leftLevelData[y][x] == 0)
+                        {
+                            gridType = 0;
+                        }
+                        //with tile
+                        else
+                        {
+                            tileEntity = new Tile((ulong)leftLevelData[y][x]);
+                            Console.WriteLine($"{y}, {x}, {leftLevelData[y][x]}, {tileEntity.getComponent<textureComponentType>().texture.textureName}");
+                            if (tileEntity.getComponent<textureComponentType>().texture.textureName == "Tile_White_Star")
+                            {
+                                gridType = 1;
+                                //Create tile start with tile star constructor
+                                tileEntity = new TileStar((ulong)leftLevelData[y][x]);
+                            }
+                            else if (tileEntity.getComponent<textureComponentType>().texture.textureName == "Tile_Cracked_Star")
+                            {
+                                gridType = 2;
+                                //Create tile start with tile cracked constructor
+                                tileEntity = new TileCracked((ulong)leftLevelData[y][x]);
+
+                                //// Disable dragging
+                                //Tile tile = tileEntity as Tile;
+                                //tile.setDraggable(false);
+                            }
+                        }
                         entityType gridEntity = new entityType((ulong)leftRefData[y][x]);
-                        entityType tileEntity = gridType == 1 ? new entityType((ulong)leftLevelData[y][x]) : null;
                         grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
                     }
-
+                    if (y == 2 && x == 2)
+                    {
+                        Console.WriteLine($"this left grid: {grid.entityID}");
+                    }
                     leftGrids[entityIndex] = grid;
                 }
             }
@@ -152,13 +181,39 @@ namespace png
                     }
                     else
                     {
+                        int gridType = -1;
+                        entityType tileEntity = null;
+                        //Set the gridtype to exist but empty (0), or exist with tile(1) or cracked(2)
+                        if (rightLevelData[y][x] == 0)
+                        {
+                            gridType = 0;
+                        }
+                        //with tile
+                        else
+                        {
+                            tileEntity = new Tile((ulong)rightLevelData[y][x]);
+                            Console.WriteLine($"{y}, {x}, {rightLevelData[y][x]}, {tileEntity.getComponent<textureComponentType>().texture.textureName}");
+                            if (tileEntity.getComponent<textureComponentType>().texture.textureName == "Tile_White_Star")
+                            {
+                                gridType = 1;
+                                //Create tile start with tile star constructor
+                                tileEntity = new TileStar((ulong)rightLevelData[y][x]);
+                            }
+                            else if (tileEntity.getComponent<textureComponentType>().texture.textureName == "Tile_Cracked_Star")
+                            {
+                                gridType = 2;
+                                //Create tile start with tile cracked constructor
+                                tileEntity = new TileCracked((ulong)rightLevelData[y][x]);
+                            }
+                        }
                         //Set the gridtype to exist but empty (0), or exist with tile(1)
-                        int gridType = rightLevelData[y][x] == 0 || rightLevelData[y][x] == 1 ? rightLevelData[y][x] : 1;
                         entityType gridEntity = new entityType((ulong)rightRefData[y][x]);
-                        entityType tileEntity = gridType == 1 ? new entityType((ulong)rightLevelData[y][x]) : null;
                         grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
                     }
-
+                    if (y == 2 && x == 2)
+                    {
+                        Console.WriteLine($"this grid: {grid.entityID}");
+                    }
                     rightGrids[entityIndex] = grid;
                 }
             }
@@ -193,11 +248,11 @@ namespace png
             {
                 audioType.playSFX("TileShortPush");
 
-                toGrid.handleTileMove(fromActiveTile);
-                fromGrid.setActiveTile(null);
-
                 toGrid.setGridType(fromGrid.getGridType());
                 fromGrid.setGridType(0);
+
+                toGrid.handleTileMove(fromActiveTile);
+                fromGrid.setActiveTile(null);
             }
         }
 

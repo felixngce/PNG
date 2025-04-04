@@ -28,6 +28,8 @@ namespace png
     {
         boardGrid endGrid = null;
 
+        public tileRight() : base(){ }
+
         protected override void onCreate()
         {
             base.onCreate();

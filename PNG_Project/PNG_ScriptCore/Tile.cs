@@ -45,6 +45,9 @@ namespace png
         private float targetScale;
         protected bool enable = true;
 
+        public Tile() : base() { }
+        public Tile(ulong entityID) : base(entityID) { }
+
         protected virtual void onCreate()
         {
             tilePos = getComponent<positionComponentType>();
@@ -175,6 +178,16 @@ namespace png
                 enable = false;
             }
         }
+
+        public virtual void triggerAnimator()
+        {
+            /// Supposed to retrieve anim component
+        }
+
+        //public void setDraggable(bool isDraggable)
+        //{
+        //    this.isDraggable = isDraggable;
+        //}
 
         private void getGrids()
         {

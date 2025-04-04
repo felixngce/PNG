@@ -27,6 +27,7 @@ namespace png
     public class tileLeft : Tile
     {
         boardGrid endGrid = null;
+
         protected override void onCreate()
         {
             base.onCreate();
