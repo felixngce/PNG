@@ -61,15 +61,16 @@ namespace png {
 				}
 				else { InputHandler::shiftIsPressed = false; }
 
-				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_CONTROL)) {
+				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_CONTROL) || keyEvent->isKeyPressed(GLFW_KEY_RIGHT_CONTROL)) {
 					InputHandler::ctrlIsPressed = true;
 				}
 				else { InputHandler::ctrlIsPressed = false; }
 
-				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_ALT)) {
+				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_ALT) || keyEvent->isKeyPressed(GLFW_KEY_RIGHT_ALT)) {
 					InputHandler::altIsPressed = true;
 				}
 				else { InputHandler::altIsPressed = false; }
+
 
 				if (keyEvent->isKeyPressed(GLFW_KEY_DELETE)) {
 					InputHandler::deleteIsPressed = true;
@@ -264,21 +265,6 @@ namespace png {
 			InputHandler::spaceIsPressed = false; 
 		}
 
-		
-		// if alt tab pressed or ctrl alt delete pressed
-		if (InputHandler::altIsPressed && InputHandler::tabIsPressed ||
-			InputHandler::ctrlIsPressed && InputHandler::altIsPressed && InputHandler::deleteIsPressed)
-		{
-			altTabOrCtrlAltDeletePressed = true;
-		
-
-		}
-		//altTabOrCtrlAltDeletePressed = false;
-		InputHandler::altIsPressed = false;
-		InputHandler::tabIsPressed = false;
-		InputHandler::ctrlIsPressed = false;
-		InputHandler::deleteIsPressed = false;
-		//altTabOrCtrlAltDeletePressed = false;
 
 		
 
