@@ -97,7 +97,7 @@ namespace png
             #region onEnter
             if (entering)
             {
-                entering = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, 1.0);
+                entering = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, 1.5);
             }
             #endregion
             #region Start Game
@@ -270,10 +270,14 @@ namespace png
         void enterTransitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
             #region Visual Transition
-            colorComponentType colorClass = getComponent<colorComponentType>();
-            colorType color = colorClass.color;
-            color.a = 1.0f - (float)(accumulatedTime / transitionTime);
-            colorClass.color = color;
+            if (accumulatedTime > 0.2)
+            {
+                colorComponentType colorClass = getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+                color.a = 1.0f - (float)(accumulatedTime / transitionTime);
+                colorClass.color = color;
+            }
+            
             #endregion
 
             #region Audio Transition
