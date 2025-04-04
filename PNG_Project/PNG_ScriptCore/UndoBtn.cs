@@ -92,6 +92,5 @@ namespace png
         }
         btnStateType btnState;
         private bool hoverSound = false;
-
     }
 }
