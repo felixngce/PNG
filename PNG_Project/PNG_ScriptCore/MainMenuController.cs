@@ -28,8 +28,6 @@ using System.Text;
 using System.Threading.Tasks;
 using static System.TimeZoneInfo;
 
-//using static png.PauseMenuController;
-
 namespace png
 {
     internal class MainMenuController : entityType

@@ -260,6 +260,8 @@ namespace png
             #endregion
 
             #region UI
+            //Cant use UI if cam transitioning 
+            if (camTransit) return;
 
             inputType.getCurMousePos(out vector2DType mousePos);
             //mousePos.y -= 1030f;
