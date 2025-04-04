@@ -274,8 +274,7 @@ namespace png
             }
             #endregion
             #endregion
-            if (!geminiCompletionImageShown && ProgressionController.AreAllLevelsCompleted("Libra", 8) 
-                                            && (ProgressionController.GetCompletedLevelCount("Gemini", 8) == 0))
+            if (!geminiCompletionImageShown && ProgressionController.AreAllLevelsCompleted("Libra", 8))
             {
                 
                 showGeminiImage = true;
