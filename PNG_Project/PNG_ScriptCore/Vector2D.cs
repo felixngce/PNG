@@ -31,5 +31,7 @@ namespace png
         public float y;
 
         public vector2DType(float X, float Y) { this.x = X; this.y = Y; }
+
+
     }
 }

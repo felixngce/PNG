@@ -32,6 +32,7 @@ namespace png
     {
         public vector2DType position;
         public ulong layer;
+
     }
 
     public class positionComponentType : baseComponentType

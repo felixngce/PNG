@@ -41,10 +41,12 @@ namespace png
         bool transitToGeminiLevelSelect = false;
         bool transitToMainMenu = false;
         bool transitToAquariusLevelSelect = false;
+        bool transitToBonusLevelSelect = false;
         bool onUILibra = false;
         bool onUIGemini = false;
         bool onUIBackBtn = false;
         bool onUIAquarius = false;
+        bool onUIBonus = false;
 
         private positionComponentType backBtn;
         private positionComponentType blackScreen;
@@ -126,6 +128,7 @@ namespace png
             transitToGeminiLevelSelect = false;
             transitToAquariusLevelSelect = false;
             transitToMainMenu = false;
+            transitToBonusLevelSelect = false;
 
 
 
@@ -234,6 +237,7 @@ namespace png
             centrePieceVisible(true);
 
             toggleHighlightGeminiButton(false);
+            toggleHighlightAquariusButton(false);
 
 
 
@@ -275,12 +279,18 @@ namespace png
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
+            if (transitToBonusLevelSelect)
+            {
+                sceneType.endSceneTransition("Stage_Select_Libra", transitionFunction, transEntity, dt, 0);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
             #endregion
             #region UI
             inputType.getCurMousePos(out vector2DType mousePos);
 
             #region Libra Button
-            if (Utility.isAonB(mousePos, libraBtn.pos, libraTexSize.x, libraTexSize.y) && !hasScrolledUp)
+            if (Utility.isAonB(mousePos, libraBtn.pos.position, libraTexSize.x, libraTexSize.y) && !hasScrolledUp)
             {
                 Console.WriteLine("hello");
                 if (!onUILibra)
@@ -309,7 +319,7 @@ namespace png
             #endregion
 
             #region Gemini Button
-            if (Utility.isAonB(mousePos, geminiBtn.pos, geminiTexSize.x, geminiTexSize.y) && !hasScrolledUp)
+            if (Utility.isAonB(mousePos, geminiBtn.pos.position, geminiTexSize.x, geminiTexSize.y) && !hasScrolledUp)
             {
                 if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
                 {
@@ -338,7 +348,7 @@ namespace png
             {
                 if (onUIGemini)
                 {
-                    hideNumberOfLevelsCompleted("Gemini", 12);
+                    hideNumberOfLevelsCompleted("Gemini", 8);
                 }
                 toggleHighlightGeminiButton(false);
                 onUIGemini = false;
@@ -346,13 +356,13 @@ namespace png
             #endregion
 
             #region Aquarius Button
-            if (Utility.isAonB(mousePos, aquariusBtn.pos, aquariusTexSize.x, aquariusTexSize.y) && !hasScrolledUp)
+            if (Utility.isAonB(mousePos, aquariusBtn.pos.position, aquariusTexSize.x, aquariusTexSize.y) && !hasScrolledUp)
             {
                 if (!ProgressionController.AreAllLevelsCompleted("Gemini", 8))
                 {
                     // Show locked state
                     toggleHighlightAquariusButton(false); // optional: use a locked visual
-                    Console.WriteLine("Aquarius is locked until Libra is completed.");
+                    Console.WriteLine("Aquarius is locked until Gemini is completed.");
                     return;
                 }
 
@@ -360,6 +370,7 @@ namespace png
                 {
                     audioType.playSFX("UIHover");
                     hoverForNumberOfLevelsCompleted("Aquarius", 8);
+                    Console.WriteLine("i am aquarius");
                     onUIAquarius = true;
                 }
                 toggleHighlightAquariusButton(true);
@@ -379,6 +390,42 @@ namespace png
                 }
                 toggleHighlightAquariusButton(false);
                 onUIAquarius = false;
+            }
+            #endregion
+
+            #region Bonus Stage Button
+            if (Utility.isAonB(mousePos, bonusStageBtn.pos.position, bonusStageTexSize.x, bonusStageTexSize.y) && hasScrolledUp)
+            {
+                if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+                {
+                    // Show locked state
+                    toggleHighlightBonusStageButton(false); // optional: use a locked visual
+                    Console.WriteLine("Aquarius is locked until Libra is completed.");
+                    return;
+                }
+
+                if (!onUIBonus)
+                {
+                    audioType.playSFX("UIHover");
+                    //hoverForNumberOfLevelsCompleted("Aquarius", 8);
+                    Console.WriteLine("i am hovering");
+                    onUIBonus = true;
+                }
+                toggleHighlightBonusStageButton(true);
+
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                {
+                    audioType.playSFX("StartGame");
+                    transitToBonusLevelSelect = true;
+
+                }
+            }
+            else
+            {
+
+                toggleHighlightBonusStageButton(false);
+                onUIBonus = false;
             }
             #endregion
 
@@ -409,19 +456,80 @@ namespace png
                 }
 
                 // Apply new positions manually
-                libraBtn.pos = new vector2DType(0.00f, -181.00f);
-                geminiBtn.pos = new vector2DType(90.36f, -156.67f);
-                aquariusBtn.pos = new vector2DType(155.82f, -90.22f);
-                scorpioBtn.pos = new vector2DType(180.00f, 0.00f);
-                cancerBtn.pos = new vector2DType(155.82f, 90.22f);
-                piscesBtn.pos = new vector2DType(90.36f, 156.67f);
-                taurusBtn.pos = new vector2DType(0.00f, 181.00f);
-                virgoBtn.pos = new vector2DType(-90.36f, 156.67f);
-                capricornBtn.pos = new vector2DType(-155.82f, 90.22f);
-                ariesBtn.pos = new vector2DType(-180.00f, 0.00f);
-                leoBtn.pos = new vector2DType(-155.82f, -90.22f);
-                saggiBtn.pos = new vector2DType(-90.36f, -156.67f);
+                // Libra
+                posType newPos = libraBtn.pos;
+                newPos.position.x = 0.00f;
+                newPos.position.y = -181.00f;
+                libraBtn.pos = newPos;
+
+                // Gemini
+                newPos = geminiBtn.pos;
+                newPos.position.x = 90.36f;
+                newPos.position.y = -156.67f;
+                geminiBtn.pos = newPos;
+
+                // Aquarius
+                newPos = aquariusBtn.pos;
+                newPos.position.x = 155.82f;
+                newPos.position.y = -90.22f;
+                aquariusBtn.pos = newPos;
+
+                // Scorpio
+                newPos = scorpioBtn.pos;
+                newPos.position.x = 180.00f;
+                newPos.position.y = 0.00f;
+                scorpioBtn.pos = newPos;
+
+                // Cancer
+                newPos = cancerBtn.pos;
+                newPos.position.x = 155.82f;
+                newPos.position.y = 90.22f;
+                cancerBtn.pos = newPos;
+
+                // Pisces
+                newPos = piscesBtn.pos;
+                newPos.position.x = 90.36f;
+                newPos.position.y = 156.67f;
+                piscesBtn.pos = newPos;
+
+                // Taurus
+                newPos = taurusBtn.pos;
+                newPos.position.x = 0.00f;
+                newPos.position.y = 181.00f;
+                taurusBtn.pos = newPos;
+
+                // Virgo
+                newPos = virgoBtn.pos;
+                newPos.position.x = -90.36f;
+                newPos.position.y = 156.67f;
+                virgoBtn.pos = newPos;
+
+                // Capricorn
+                newPos = capricornBtn.pos;
+                newPos.position.x = -155.82f;
+                newPos.position.y = 90.22f;
+                capricornBtn.pos = newPos;
+
+                // Aries
+                newPos = ariesBtn.pos;
+                newPos.position.x = -180.00f;
+                newPos.position.y = 0.00f;
+                ariesBtn.pos = newPos;
+
+                // Leo
+                newPos = leoBtn.pos;
+                newPos.position.x = -155.82f;
+                newPos.position.y = -90.22f;
+                leoBtn.pos = newPos;
+
+                // Sagittarius
+                newPos = saggiBtn.pos;
+                newPos.position.x = -90.36f;
+                newPos.position.y = -156.67f;
+                saggiBtn.pos = newPos;
                 bonusStageSelectVisible(true);
+
+                
             }
             else if (xoffSet < 0 && !hasScrolledDown)
             {
@@ -448,18 +556,77 @@ namespace png
                 }
 
                 // Apply new positions manually
-                libraBtn.pos = new vector2DType(0.00f, -296.00f);
-                geminiBtn.pos = new vector2DType(148.00f, -258.00f);
-                aquariusBtn.pos = new vector2DType(256.00f, -148.00f);
-                scorpioBtn.pos = new vector2DType(295.50f, 0.00f);
-                cancerBtn.pos = new vector2DType(256.00f, 148.00f);
-                piscesBtn.pos = new vector2DType(148.00f, 258.00f);
-                taurusBtn.pos = new vector2DType(0.00f, 296.00f);
-                virgoBtn.pos = new vector2DType(-148.00f, 258.00f);
-                capricornBtn.pos = new vector2DType(-256.00f, 148.00f);
-                ariesBtn.pos = new vector2DType(-295.00f, 0.00f);
-                leoBtn.pos = new vector2DType(-256.00f, -148.00f);
-                saggiBtn.pos = new vector2DType(-148.00f, -258.00f);
+                // Libra
+                posType newPos = libraBtn.pos;
+                newPos.position.x = 0.00f;
+                newPos.position.y = -296.00f;
+                libraBtn.pos = newPos;
+
+                // Gemini
+                newPos = geminiBtn.pos;
+                newPos.position.x = 148.00f;
+                newPos.position.y = -258.00f;
+                geminiBtn.pos = newPos;
+
+                // Aquarius
+                newPos = aquariusBtn.pos;
+                newPos.position.x = 256.00f;
+                newPos.position.y = -148.00f;
+                aquariusBtn.pos = newPos;
+
+                // Scorpio
+                newPos = scorpioBtn.pos;
+                newPos.position.x = 295.50f;
+                newPos.position.y = 0.00f;
+                scorpioBtn.pos = newPos;
+
+                // Cancer
+                newPos = cancerBtn.pos;
+                newPos.position.x = 256.00f;
+                newPos.position.y = 148.00f;
+                cancerBtn.pos = newPos;
+
+                // Pisces
+                newPos = piscesBtn.pos;
+                newPos.position.x = 148.00f;
+                newPos.position.y = 258.00f;
+                piscesBtn.pos = newPos;
+
+                // Taurus
+                newPos = taurusBtn.pos;
+                newPos.position.x = 0.00f;
+                newPos.position.y = 296.00f;
+                taurusBtn.pos = newPos;
+
+                // Virgo
+                newPos = virgoBtn.pos;
+                newPos.position.x = -148.00f;
+                newPos.position.y = 258.00f;
+                virgoBtn.pos = newPos;
+
+                // Capricorn
+                newPos = capricornBtn.pos;
+                newPos.position.x = -256.00f;
+                newPos.position.y = 148.00f;
+                capricornBtn.pos = newPos;
+
+                // Aries
+                newPos = ariesBtn.pos;
+                newPos.position.x = -295.00f;
+                newPos.position.y = 0.00f;
+                ariesBtn.pos = newPos;
+
+                // Leo
+                newPos = leoBtn.pos;
+                newPos.position.x = -256.00f;
+                newPos.position.y = -148.00f;
+                leoBtn.pos = newPos;
+
+                // Sagittarius
+                newPos = saggiBtn.pos;
+                newPos.position.x = -148.00f;
+                newPos.position.y = -258.00f;
+                saggiBtn.pos = newPos;
                 bonusStageSelectVisible(false);
             }
             else
@@ -491,7 +658,7 @@ namespace png
             }
             #endregion
             #endregion
-            if (!geminiCompletionImageShown && ProgressionController.AreAllLevelsCompleted("Libra", 8))
+            if (!geminiCompletionImageShown && ProgressionController.AreAllLevelsCompleted("Libra", 8) && (ProgressionController.GetCompletedLevelCount("Gemini", 8) == 0))
             {
                 
                 showGeminiImage = true;
@@ -606,16 +773,32 @@ namespace png
 
         void toggleHighlightAquariusButton(bool isHighlight)
         {
-            textureComponentType tileTex = geminiBtn.entity.getComponent<textureComponentType>();
+            textureComponentType tileTex = aquariusBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
 
-            if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+            if (!ProgressionController.AreAllLevelsCompleted("Gemini", 8))
             {
                 newTex.textureName = "Stage_Button_Locked";
             }
             else
             {
-                newTex.textureName = isHighlight ? "Stage_Button_Gemini_Glow" : "Stage_Button_Gemini";
+                newTex.textureName = isHighlight ? "Stage_Button_Aquarius_Glow" : "Stage_Button_Aquarius";
+            }
+            tileTex.texture = newTex;
+        }
+
+        void toggleHighlightBonusStageButton(bool isHighlight)
+        {
+            textureComponentType tileTex = bonusStageBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+
+            if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+            {
+                newTex.textureName = "Stage_Selection_Bonus_Locked";
+            }
+            else
+            {
+                newTex.textureName = isHighlight ? "Stage_Selection_Bonus_Hover" : "Stage_Selection_Bonus_Unlock";
             }
             tileTex.texture = newTex;
         }
@@ -714,6 +897,8 @@ namespace png
             audioType.setBGMVolAtTransition(audioType.getBGMVol() * (accumulatedTime / transitionTime));
             #endregion
         }
+
+       
 
     }
 }
