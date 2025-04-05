@@ -57,7 +57,7 @@
             },
             "Position Component": {
                 "x": -288.0,
-                "y": 24.0,
+                "y": 0.0,
                 "z": 6
             },
             "Transform Matrix": {
@@ -68,7 +68,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board_Small"
+                "texture Name": "Board_Small_New"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -78,7 +78,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 381.0,
-                "Height": 370.0
+                "Height": 415.0
             },
             "Name Component": {
                 "Entity Name": "Left Board"
@@ -97,18 +97,18 @@
             },
             "Position Component": {
                 "x": 288.0,
-                "y": 24.0,
+                "y": 0.0,
                 "z": 8
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
+                    "x": -1.0,
                     "y": 1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board_Small"
+                "texture Name": "Board_Small_New"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -117,8 +117,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 381.0,
-                "Height": 370.0
+                "Width": -381.0,
+                "Height": 415.0
             },
             "Name Component": {
                 "Entity Name": "Right Board"

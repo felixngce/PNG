@@ -57,7 +57,7 @@
             },
             "Position Component": {
                 "x": -348.0,
-                "y": 24.0,
+                "y": -8.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -68,7 +68,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board_Large"
+                "texture Name": "Board_Large_New"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -78,7 +78,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 589.0,
-                "Height": 582.0
+                "Height": 651.0
             },
             "Name Component": {
                 "Entity Name": "Left_Board"
@@ -97,18 +97,18 @@
             },
             "Position Component": {
                 "x": 348.0,
-                "y": 24.0,
+                "y": -8.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
+                    "x": -1.0,
                     "y": 1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board_Large"
+                "texture Name": "Board_Large_New"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -117,11 +117,11 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 589.0,
-                "Height": 582.0
+                "Width": -589.0,
+                "Height": 651.0
             },
             "Name Component": {
-                "Entity Name": "No_Grid21"
+                "Entity Name": "Right_Board"
             }
         },
         {
@@ -792,7 +792,7 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": -402.22222900390625,
+                "y": -400.0,
                 "z": 2
             },
             "Transform Matrix": {
