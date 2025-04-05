@@ -176,4 +176,50 @@ namespace png
             }
         }
     }
-}
+
+    public struct animatorType
+    {
+        public string controllerName;
+    }
+
+    public class animatorComponentType : baseComponentType
+    {
+        public animatorType animator
+        {
+            get
+            {
+                internalCall.animatorComponentGetData(entity.entityID, out animatorType animator);
+                return animator;
+            }
+            set
+            {
+                internalCall.animatorComponentSetData(entity.entityID, ref value);            
+            }
+        }
+    }
+
+
+    public struct spriteSheetType
+    {
+        public string spriteSheetName;
+        public bool hasEnded;
+    }
+
+    public class spriteSheetComponentType : baseComponentType
+    {
+        public spriteSheetType spriteSheet
+        {
+            get
+            {
+                internalCall.spriteSheetComponentGetData(entity.entityID, out spriteSheetType ss);
+                return ss;
+            }
+            set
+            {
+                internalCall.spriteSheetComponenSetData(entity.entityID, ref value);
+            }
+        }
+    }
+
+
+    }

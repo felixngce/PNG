@@ -101,6 +101,7 @@ namespace png {
 		std::string spriteSheetName;
 		//spritesheet id
 		int spriteSheetID;
+		bool hasEnded;
 		//size_t rows = 1;
 		//size_t columns = 1;
 		//float animationSpeed;

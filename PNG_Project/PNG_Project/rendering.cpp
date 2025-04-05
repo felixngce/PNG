@@ -325,10 +325,10 @@ namespace png {
 		float u2 = u1 + spriteWidth;                // Right
 		float v2 = v1 + spriteHeight;               // Top (not Bottom!)
 
-		if (totalRows > 1) {
-			std::cout << "currentCol: " << currentCol << " currentRow: " << currentRow << std::endl;
-			std::cout << "UV Coordinates (u1, v1, u2, v2): " << u1 << ", " << v1 << ", " << u2 << ", " << v2 << std::endl;
-		}
+		//if (totalRows == 1) {
+		//	std::cout << "currentCol: " << currentCol << " currentRow: " << currentRow << std::endl;
+		//	std::cout << "UV Coordinates (u1, v1, u2, v2): " << u1 << ", " << v1 << ", " << u2 << ", " << v2 << std::endl;
+		//}
 
 		// OpenGL flips textures vertically, so invert Y by swapping v1 and v2
 		return glm::vec4(u1, v2, u2, v1); // Note: swapped v1 and v2 to correctly flip along the Y-axis.

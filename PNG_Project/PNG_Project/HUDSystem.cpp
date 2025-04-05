@@ -2698,9 +2698,11 @@ namespace png
 		/*Animation Controller Editor starts here*/
 		if (componentFactory.hasComponent<animatorComponentType>(HUDSystem::selectedEntity)) {
 			std::string controllerName = componentFactory.getComponentData<animatorComponentType>(HUDSystem::selectedEntity).controller;
+
 			controllerAssetType& currController = assetsManager.getAsset<controllerAssetType>(curAnimationController.empty() ? controllerName : curAnimationController);
 			static controllerAssetType selectedController = currController;
-			if (selectedController.controllerName.empty() || selectedController.controllerName != currController.controllerName) {
+			static std::string prevName = selectedController.controllerName;
+			if ((selectedController.controllerName.empty() || selectedController.controllerName != currController.controllerName) ) {
 				selectedController = currController;
 			}
 			ImVec2 ctrllerWindowSize = { 1000.f, 1000.f };
@@ -2720,6 +2722,7 @@ namespace png
 			char controllerNameBuffer[256] = "";
 			strncpy_s(controllerNameBuffer, selectedController.controllerName.c_str(), sizeof(controllerNameBuffer));
 			if (ImGui::InputText("Name", controllerNameBuffer, IM_ARRAYSIZE(controllerNameBuffer))) {
+				prevName = selectedController.controllerName;
 				selectedController.controllerName = controllerNameBuffer;
 			}
 
@@ -3064,7 +3067,7 @@ namespace png
 					assetsManager.editAsset<animationClipAssetType>(clip.second, clip.first);
 
 				}
-				assetsManager.editAsset<controllerAssetType>(selectedController, controllerName);
+				assetsManager.editAsset<controllerAssetType>(selectedController, controllerName, prevName);
 
 
 			}
@@ -3153,7 +3156,7 @@ namespace png
 				controllerAssetType newController{};
 				newController.controllerName = controllerNameString;
 				newController.entryState = "Idle"; // You can initialize with default values
-				assetsManager.editAsset<controllerAssetType>(newController, controllerNameString);
+				assetsManager.editAsset<controllerAssetType>(newController, controllerNameString, controllerNameString);
 				controllerClassMap[controllerNameString] = newController;
 
 				// Set newly added controller as the current one

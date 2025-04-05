@@ -54,6 +54,10 @@ namespace png {
         */
         bool writeFile(const std::string&, const std::string&);
 
+		bool deleteFile(const std::string& filePath) {
+			return std::filesystem::remove(filePath);  // Returns true if the file was successfully deleted, false otherwise
+		}
+
 		/*
 		\brief
 		    To check if the file exists

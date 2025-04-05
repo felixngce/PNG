@@ -27,6 +27,28 @@ namespace png
     internal static class internalCall
     {
         #region Component
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void spriteSheetComponentGetData(ulong entityID, out spriteSheetType ss);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void spriteSheetComponenSetData(ulong entityID, ref spriteSheetType ss);
+
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void animatorComponentGetData(ulong entityID, out animatorType animator);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void animatorComponentSetData(ulong entityID, ref animatorType animator);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void deleteAnimatorComponent(ulong entityID);
+
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void deleteSpriteSheetComponent(ulong entityID);
+
+
+
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void positionComponentGetData(ulong entityID, out vector2DType position);
 

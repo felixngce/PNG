@@ -120,7 +120,14 @@ namespace png {
 		ADD_INTERNAL_CALL(textComponentGetData);
 		ADD_INTERNAL_CALL(textComponentSetData);
 
+		ADD_INTERNAL_CALL(deleteAnimatorComponent);
+		ADD_INTERNAL_CALL(deleteSpriteSheetComponent);
 
+		ADD_INTERNAL_CALL(animatorComponentGetData);
+		ADD_INTERNAL_CALL(animatorComponentSetData);
+
+		ADD_INTERNAL_CALL(spriteSheetComponentGetData);
+		ADD_INTERNAL_CALL(spriteSheetComponentSetData);
 
 		ADD_INTERNAL_CALL(entityHasComponent);
 		ADD_INTERNAL_CALL(getReferencedEntity);
@@ -169,6 +176,8 @@ namespace png {
 		ADD_COMPONENT(colorComponentType);
 		ADD_COMPONENT(textureComponentType);
 		ADD_COMPONENT(textComponentType);
+		ADD_COMPONENT(spriteSheetComponentType);
+		ADD_COMPONENT(animatorComponentType);
 		managedType;
 	}
 
@@ -257,6 +266,37 @@ namespace png {
 
 
 			//Component
+
+
+			void deleteAnimatorComponent(entityType entityID) {
+				scriptConnectorType::getInstance().removeComponent<animatorComponentType>(entityID);
+			}
+
+			void deleteSpriteSheetComponent(entityType entityID)
+			{
+				scriptConnectorType::getInstance().removeComponent<spriteSheetComponentType>(entityID);
+			}
+
+			void animatorComponentGetData(entityType entityID, animatorComponentType* animator) {
+				const animatorComponentType& data = scriptConnectorType::getInstance().getData<animatorComponentType>(entityID);
+				animator->controller = data.controller;
+			}
+			void animatorComponentSetData(entityType entityID, animatorComponentType* animator) {
+				animatorComponentType newAnimator = *animator;
+				scriptConnectorType::getInstance().setData<animatorComponentType>(entityID, std::move(newAnimator));
+			}
+
+			void spriteSheetComponentGetData(entityType entityID, spriteSheetComponentType* spriteSheet) {
+				const spriteSheetComponentType& data = scriptConnectorType::getInstance().getData<spriteSheetComponentType>(entityID);
+				spriteSheet->spriteSheetName = data.spriteSheetName;
+				spriteSheet->spriteSheetID = data.spriteSheetID;
+				spriteSheet->hasEnded = data.hasEnded;
+			}
+			void spriteSheetComponentSetData(entityType entityID, spriteSheetComponentType* spriteSheet){
+				spriteSheetComponentType newSpriteSheet = *spriteSheet;
+				scriptConnectorType::getInstance().setData<spriteSheetComponentType>(entityID, std::move(newSpriteSheet));
+			}
+
 			void positionComponentGetData(entityType entityID, positionComponentType* position) {
 				position->pos.x = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.x;
 				position->pos.y = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.y;

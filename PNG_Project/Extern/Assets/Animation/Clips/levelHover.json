@@ -1,7 +1,7 @@
 {
     "stateName": "Hover",
     "spriteSheetName": "stageSelectHover",
-    "duration": 1.5,
+    "duration": 5.5,
     "events": [
         {
             "time": 0.0,
@@ -24,6 +24,11 @@
             "spriteID": 2,
             "startTime": 1.0,
             "endTime": 1.5
+        },
+        {
+            "spriteID": 3,
+            "startTime": 1.5,
+            "endTime": 5.5
         }
     ]
 }

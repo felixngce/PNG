@@ -782,9 +782,8 @@
                 "texture Name": "Stages_Unlock_Gemini"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -876,7 +875,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000110111101110",
-                "id": 18
+                "id": 22
             },
             "Color Component": {
                 "r": 0.0,
@@ -917,8 +916,8 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
-                "id": 19
+                "signature": "00000000000000000000110111101110",
+                "id": 23
             },
             "Color Component": {
                 "r": 0.0,
@@ -929,25 +928,32 @@
             "Position Component": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 0
+                "z": 9
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 18.0,
+                    "y": -10.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Tile_Cracked_Star_Fill"
             },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 128.0,
-                "Height": 128.0
+                "Width": 2304.0,
+                "Height": -1280.0
             },
             "Name Component": {
                 "Entity Name": "animationBg"
+            },
+            "Controller Component": {
+                "Controller Name": "toMessUp"
             }
         }
     ]

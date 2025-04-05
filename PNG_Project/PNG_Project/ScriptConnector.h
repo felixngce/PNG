@@ -99,6 +99,14 @@ namespace png {
 			componentFactory->setComponent<T>(entityID, data);
 		}
 
+
+
+		template<typename T>
+		void removeComponent(entityType entityID) {
+			componentFactory->removeComponent<T>(entityID);
+		}
+
+
 		/*
 		\brief
 			check whether the entity has the corresponding component in Mono
@@ -265,6 +273,16 @@ namespace png {
 			void getTextureSize(entityType entityID, Vector2DType* sizePtr);
 
 			//Component
+
+			void deleteAnimatorComponent(entityType entityID);
+			void deleteSpriteSheetComponent(entityType entityID);
+
+			void animatorComponentGetData(entityType entityID, animatorComponentType* animator);
+			void animatorComponentSetData(entityType entityID, animatorComponentType* animator);
+
+			void spriteSheetComponentGetData(entityType entityID, spriteSheetComponentType* spriteSheet);
+			void spriteSheetComponentSetData(entityType entityID, spriteSheetComponentType* spriteSheet);
+
 			void positionComponenSetData(entityType entityID, positionComponentType* position);
 			void positionComponentGetData(entityType entityID, positionComponentType* position);
 

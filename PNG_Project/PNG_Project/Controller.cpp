@@ -25,10 +25,14 @@ namespace png {
 	}
 
 	void controllerType::update(float dt, assetsManagerType& assetsManager, factoryType& componentFactory, entityType entityID) {
-
+		bool clipEnded = false;                          
 		//std::cout << currentState.animationClip << std::endl;
 		animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(currentState.animationClip);
 		spriteSheetType currSSData = assetsManager.getAsset<spriteSheetType>(currClipData.spriteSheetName);
+
+		if (currClipData.spriteSheetName == "stageSelectHover") {
+			std::cout << "EplasedTime: " << elapsedTime << std::endl;
+		}
 
 		if (isReverseLooped)
 			elapsedTime -= dt;
@@ -92,8 +96,9 @@ namespace png {
 		}
 
 		else {
-			if (elapsedTime > currClipData.duration) {
+			if (elapsedTime >= currClipData.duration) {
 				elapsedTime = currClipData.duration;
+				clipEnded = true;
 			}
 		}
 
@@ -106,7 +111,11 @@ namespace png {
 				spriteSheetComponentType ssComp{};
 				ssComp.spriteSheetName = currSSData.spriteSheetName;
 				ssComp.spriteSheetID = ssID;
+				ssComp.hasEnded = clipEnded;
 				componentFactory.setComponent<spriteSheetComponentType>(entityID, ssComp);
+				if (currClipData.spriteSheetName == "stageSelectHover") {
+					//std::cout << "HasEnded: " << ssComp.hasEnded << std::endl;
+				}
 			}
 		}
 

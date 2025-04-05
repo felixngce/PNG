@@ -17,7 +17,7 @@
         {
             "name": "Idle",
             "animationClip": "levelHover",
-            "loop": 1,
+            "loop": 0,
             "position": {
                 "x": 146.0,
                 "y": 183.0
@@ -25,7 +25,7 @@
             "transitions": [
                 {
                     "toState": "Move",
-                    "exitTime": 5.0,
+                    "exitTime": 6.0,
                     "transitionDuration": 0.20000000298023224,
                     "conditions": [
                         {

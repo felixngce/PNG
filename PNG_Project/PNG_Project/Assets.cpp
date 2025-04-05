@@ -593,7 +593,13 @@ namespace png {
 	}
 
 	template<>
-	void assetsManagerType::editAsset<controllerAssetType>(controllerAssetType& controller, std::string fileName) {
+	void assetsManagerType::editAsset<controllerAssetType>(controllerAssetType& controller, std::string fileName, std::string prevFileName) {
+
+		if (prevFileName != fileName) {
+			std::string prevFilePath = "../Extern/Assets/Animation/Controllers/" + prevFileName + ".json";
+			fileManagerType::getInstance().deleteFile(prevFilePath);
+		}
+
 		std::string filePath = "../Extern/Assets/Animation/Controllers/" + fileName + ".json";
 		rapidjson::Document document;
 		document.SetObject();
@@ -637,7 +643,7 @@ namespace png {
 		fileManagerType::getInstance().writeJSON(filePath, document);
 
 
-
+		getAllEditableAssets<controllerAssetType>().erase(prevFileName);
 		getAllEditableAssets<controllerAssetType>()[fileName] = controller;
 	}
 
