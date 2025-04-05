@@ -105,6 +105,7 @@ namespace png
         private positionComponentType progressBar_6;
         private positionComponentType progressBar_7;
         private textureComponentType geminiBtn;
+        private textureComponentType aquariusBtn;
 
         private vector2DType TexSize_1;
         private vector2DType TexSize_2;
@@ -211,7 +212,9 @@ namespace png
             refEntity[27].getTextureSize(out progressBarTexSize_7);
 
             geminiBtn = refEntity[28].getComponent<textureComponentType>();
-            
+
+            aquariusBtn = refEntity[29].getComponent<textureComponentType>();
+
 
 
             MakePopUpInvisible();
@@ -223,6 +226,7 @@ namespace png
             audioType.setBGMVol(audioType.getBGMVol());
             ProgressBarUpdate();
             HighlightGeminiButton();
+            HighlightAquariusiButton();
 
 
         }
@@ -1132,11 +1136,27 @@ namespace png
 
             if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
             {
-                newTex.textureName = "Stage_Button_Gemini_Locked";
+                newTex.textureName = "Stage_Button_Locked";
             }
             else
             {
                 newTex.textureName = "Stage_Button_Gemini";
+            }
+            tileTex.texture = newTex;
+        }
+
+        void HighlightAquariusiButton()
+        {
+            textureComponentType tileTex = aquariusBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+
+            if (!ProgressionController.AreAllLevelsCompleted("Gemini", 8))
+            {
+                newTex.textureName = "Stage_Button_Locked";
+            }
+            else
+            {
+                newTex.textureName = "Stage_Button_Aquarius";
             }
             tileTex.texture = newTex;
         }

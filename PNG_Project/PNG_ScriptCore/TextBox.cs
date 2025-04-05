@@ -36,14 +36,14 @@ namespace png
 
         void onUpdate(double dt)
         {
-            if (gameController.Instance.textAppear == true)
-            {
-                MakePopUpVisible();
-            }
-            else
-            {
-                MakePopUpInvisible();
-            }
+            //if (gameController.Instance.textAppear == true)
+            //{
+            //    MakePopUpVisible();
+            //}
+            //else
+            //{
+            //    MakePopUpInvisible();
+            //}
         }
 
         private void MakePopUpVisible()

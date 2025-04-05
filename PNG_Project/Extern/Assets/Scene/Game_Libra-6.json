@@ -644,7 +644,12 @@
             },
             "Script Component": {
                 "Script Name": "png.tileUp",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    68,
+                    69,
+                    71,
+                    72
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_Up_1"
@@ -688,7 +693,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileStar",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    68,
+                    69,
+                    66,
+                    67
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_White_Star_1"
@@ -2670,7 +2680,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 272.5,
+                "Width": 254.5,
                 "Height": 21.5
             },
             "Script Component": {
@@ -2752,7 +2762,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 370.0,
+                "Width": 345.0,
                 "Height": 21.5
             },
             "Script Component": {
@@ -2795,7 +2805,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 233.0,
+                "Width": 216.5,
                 "Height": 21.5
             },
             "Script Component": {
