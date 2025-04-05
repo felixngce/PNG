@@ -62,6 +62,9 @@ namespace png
         private positionComponentType leoBtn;
         private positionComponentType saggiBtn;
 
+        private positionComponentType bonusStageBtn;
+        private colorComponentType bonusStageBtnColor;
+
         private xformComponentType libraBtnScale;
         private xformComponentType geminiBtnScale;
         private xformComponentType aquariusBtnScale;
@@ -95,6 +98,7 @@ namespace png
         private vector2DType ariesTexSize;
         private vector2DType leoTexSize;
         private vector2DType saggiTexSize;
+        private vector2DType bonusStageTexSize;
 
         private textComponentType stageCounterText;
         private textComponentType levelCompleteText;
@@ -105,6 +109,7 @@ namespace png
         private positionComponentType geminiUnlockedImg;
         private vector2DType geminiUnlockedImgTexSize;
         private colorComponentType girlCenterPiece;
+        private colorComponentType bonusStageSelect;
 
         private bool showGeminiImage = false;
         private double geminiImageTimer = 0.0f;
@@ -212,6 +217,12 @@ namespace png
             wheelOuterBtnScale = refEntity[19].getComponent<xformComponentType>();
 
             wheelInnerBtnScale = refEntity[20].getComponent<xformComponentType>();
+
+            bonusStageSelect = refEntity[21].getComponent<colorComponentType>();
+
+            bonusStageBtn = refEntity[22].getComponent<positionComponentType>();
+            refEntity[22].getTextureSize(out bonusStageTexSize);
+            bonusStageBtnColor = refEntity[22].getComponent<colorComponentType>();
 
 
 
@@ -408,6 +419,7 @@ namespace png
                 ariesBtn.pos = new vector2DType(-180.00f, 0.00f);
                 leoBtn.pos = new vector2DType(-155.82f, -90.22f);
                 saggiBtn.pos = new vector2DType(-90.36f, -156.67f);
+                bonusStageSelectVisible(true);
             }
             else if (xoffSet < 0 && !hasScrolledDown)
             {
@@ -446,6 +458,7 @@ namespace png
                 ariesBtn.pos = new vector2DType(-295.00f, 0.00f);
                 leoBtn.pos = new vector2DType(-256.00f, -148.00f);
                 saggiBtn.pos = new vector2DType(-148.00f, -258.00f);
+                bonusStageSelectVisible(false);
             }
             else
             {
@@ -644,6 +657,21 @@ namespace png
             colorClass.color = color;
             Console.WriteLine("i am pop up");
         }
+
+        private void bonusStageSelectVisible(bool value)
+        {
+            colorComponentType colorClass = bonusStageSelect;
+            colorType color = colorClass.color;
+            color.a = value ? 1 : 0;
+            colorClass.color = color;
+
+            colorComponentType colorClass2 = bonusStageBtnColor;
+            colorType color2 = colorClass2.color;
+            color2.a = value ? 1 : 0;
+            colorClass2.color = color2;
+            
+        }
+
 
         void hideNumberOfLevelsCompleted(string stage, int levelsCount)
         {

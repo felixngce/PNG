@@ -89,7 +89,8 @@
                     14,
                     15,
                     2,
-                    3
+                    3,
+                    22
                 ]
             },
             "Name Component": {
@@ -899,6 +900,46 @@
             "Text Component": {
                 "Text": "",
                 "Font Type": ""
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 22
+            },
+            "Color Component": {
+                "r": 0.7098039388656616,
+                "g": 0.8784313797950745,
+                "b": 0.5215686559677124,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 9
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Stage_Selection_Bonus"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 703.0,
+                "Height": 701.0
+            },
+            "Name Component": {
+                "Entity Name": "stage_select_bonus"
             }
         }
     ]
