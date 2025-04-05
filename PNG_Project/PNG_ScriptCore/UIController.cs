@@ -401,6 +401,22 @@ namespace png
 
             #endregion
 
+            #region Bonus Level Scene Loads
+            else if (sceneType.getCurrentScene() == "Game_Bonus-1")
+            {
+                return "Game_Bonus-2";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Bonus-2")
+            {
+                return "Game_Bonus-3";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Bonus-3")
+            {
+                return "Stage_Select_Bonus";
+            }
+
+            #endregion
+
             return "Main_Menu"; // default
         }      
     }

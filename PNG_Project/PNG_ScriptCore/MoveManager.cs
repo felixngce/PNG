@@ -8,7 +8,7 @@ namespace png
 {
     internal class moveType
     {
-        public moveType(Tile tile, ref boardGrid grid) { 
+        public moveType(Tile tile, ref boardGrid grid) {
             this.tile = tile;
             this.grid = grid;
         }
@@ -25,9 +25,31 @@ namespace png
             gameController.Instance.setRestartBtnGlow(false);
         }
 
-        private Tile tile = null;
-        private boardGrid grid = null;
+        protected Tile tile = null;
+        protected boardGrid grid = null;
     }
+
+    //internal class crackedMoveType : moveType
+    //{
+        //public crackedMoveType(Tile tile, ref boardGrid grid) : base(tile, ref grid)
+        //{
+            //this.tile = tile;
+            //this.grid = grid;
+        //}
+
+        //public override void execute()
+        //{
+            //TileCracked tileCracked = tile as TileCracked;
+            //tileCracked.breakTile();
+        //}
+
+        //public override void undo()
+        //{
+            //TileCracked tileCracked = tile as TileCracked;
+            //tileCracked.reverseBreakTile();
+        //}
+    //}
+
     internal class moveManagerType
     {
         public void addMove(moveType move)

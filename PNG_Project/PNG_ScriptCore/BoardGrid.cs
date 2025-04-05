@@ -81,7 +81,7 @@ namespace png
                 TileCracked t = activeTileEntity as TileCracked;
                 if (t != null)
                 {
-                    t.handleTileBreak();
+                    t.breakTile();
 
                     // Remove tile
                     setActiveTile(null);
