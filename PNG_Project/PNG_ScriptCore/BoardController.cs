@@ -149,10 +149,6 @@ namespace png
                                 gridType = 2;
                                 //Create tile start with tile cracked constructor
                                 tileEntity = new TileCracked((ulong)leftLevelData[y][x]);
-
-                                //// Disable dragging
-                                //Tile tile = tileEntity as Tile;
-                                //tile.setDraggable(false);
                             }
                         }
                         entityType gridEntity = new entityType((ulong)leftRefData[y][x]);

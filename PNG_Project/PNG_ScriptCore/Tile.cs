@@ -184,11 +184,6 @@ namespace png
             /// Supposed to retrieve anim component
         }
 
-        //public void setDraggable(bool isDraggable)
-        //{
-        //    this.isDraggable = isDraggable;
-        //}
-
         private void getGrids()
         {
             if (grids == null && BoardController.Instance != null)
