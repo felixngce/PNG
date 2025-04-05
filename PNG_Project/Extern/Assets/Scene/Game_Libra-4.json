@@ -867,7 +867,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileStar",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    73,
+                    74,
+                    71,
+                    72
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_White_Star_1"
@@ -911,7 +916,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileStar",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    73,
+                    74,
+                    71,
+                    72
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_White_Star_2"
@@ -955,7 +965,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileStar",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    73,
+                    74,
+                    71,
+                    72
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_White_Star_3"
@@ -1625,8 +1640,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 287.8500061035156,
-                "Height": 36.099998474121094
+                "Width": 282.1499938964844,
+                "Height": 30.399999618530273
             },
             "Name Component": {
                 "Entity Name": "Quit To Level Select Text"
@@ -2834,7 +2849,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000001011101101110",
+                "signature": "00000000000000000001010101101110",
                 "id": 71
             },
             "Color Component": {
@@ -2860,24 +2875,20 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 345.0,
+                "Width": 333.5,
                 "Height": 21.5
             },
-            "Script Component": {
-                "Script Name": "png.TextBox",
-                "Referenced Entities": []
-            },
             "Name Component": {
-                "Entity Name": "Text 1"
+                "Entity Name": "Drag tiles"
             },
             "Text Component": {
-                "Text": "Drag tiles to make both boards",
+                "Text": "Drag tiles to make both board",
                 "Font Type": "BrawlerRegular"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000001011101101110",
+                "signature": "00000000000000000001010101101110",
                 "id": 72
             },
             "Color Component": {
@@ -2906,12 +2917,8 @@
                 "Width": 216.5,
                 "Height": 21.5
             },
-            "Script Component": {
-                "Script Name": "png.TextBox",
-                "Referenced Entities": []
-            },
             "Name Component": {
-                "Entity Name": "Text 2"
+                "Entity Name": "Mirror one"
             },
             "Text Component": {
                 "Text": "mirror one another",
@@ -2920,7 +2927,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000001011101101110",
+                "signature": "00000000000000000001010101101110",
                 "id": 73
             },
             "Color Component": {
@@ -2949,12 +2956,8 @@
                 "Width": 254.5,
                 "Height": 21.5
             },
-            "Script Component": {
-                "Script Name": "png.TextStar",
-                "Referenced Entities": []
-            },
             "Name Component": {
-                "Entity Name": "Text 3"
+                "Entity Name": "Place on empty"
             },
             "Text Component": {
                 "Text": "Place on an empty grid",
@@ -2963,7 +2966,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011101101110",
+                "signature": "00000000000000000000010101101110",
                 "id": 74
             },
             "Color Component": {
@@ -2992,12 +2995,8 @@
                 "Width": 270.0,
                 "Height": 55.5
             },
-            "Script Component": {
-                "Script Name": "png.TextStar",
-                "Referenced Entities": []
-            },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "whiteStartHeader"
             }
         }
     ]

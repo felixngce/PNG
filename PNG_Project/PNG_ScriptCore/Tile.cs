@@ -34,11 +34,13 @@ namespace png
         protected boardGrid[] grids;
         protected bool isPressing = false; // Handle checking is mouse is held
         protected bool isDraggable = true;
+        protected bool enable = true;
 
         protected virtual void onCreate()
         {
             tilePos = getComponent<positionComponentType>();
             inventoryPos = tilePos.pos;
+            enable = true;
         }
 
         protected virtual void onUpdate(double dt)
@@ -113,7 +115,15 @@ namespace png
 
         protected virtual void triggerEffect(boardGrid targetGrid, bool isRemovedAfterEffect) 
         {
-            if (isRemovedAfterEffect) factoryType.removeEntity(entityID);
+            //if (isRemovedAfterEffect) factoryType.removeEntity(entityID);
+
+            if (isRemovedAfterEffect) {
+                colorComponentType colorClass = getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+                color.a = 0;
+                colorClass.color = color;
+                enable = false;
+            }
         }
 
         private void getGrids()

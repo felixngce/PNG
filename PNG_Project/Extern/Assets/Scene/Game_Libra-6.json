@@ -644,7 +644,12 @@
             },
             "Script Component": {
                 "Script Name": "png.tileUp",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    70,
+                    71,
+                    68,
+                    69
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_Up_1"
@@ -688,7 +693,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileStar",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    67,
+                    66,
+                    68,
+                    69
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_White_Star_1"
@@ -1435,8 +1445,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 287.8500061035156,
-                "Height": 36.099998474121094
+                "Width": 282.1499938964844,
+                "Height": 30.399999618530273
             },
             "Name Component": {
                 "Entity Name": "Quit To Level Select Text"
@@ -2644,14 +2654,14 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000001011101101110",
+                "signature": "00000000000000000001010101101110",
                 "id": 66
             },
             "Color Component": {
                 "r": 1.0,
                 "g": 1.0,
                 "b": 1.0,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 260.0,
@@ -2673,12 +2683,8 @@
                 "Width": 254.5,
                 "Height": 21.5
             },
-            "Script Component": {
-                "Script Name": "png.TextStar",
-                "Referenced Entities": []
-            },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "WhiteStarText"
             },
             "Text Component": {
                 "Text": "Place on an empty grid",
@@ -2687,18 +2693,18 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011101101110",
+                "signature": "00000000000000000000010101101110",
                 "id": 67
             },
             "Color Component": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 0.0
             },
             "Position Component": {
                 "x": 370.0,
-                "y": 430.0,
+                "y": 425.0,
                 "z": 4
             },
             "Transform Matrix": {
@@ -2716,17 +2722,13 @@
                 "Width": 270.0,
                 "Height": 55.5
             },
-            "Script Component": {
-                "Script Name": "png.TextStar",
-                "Referenced Entities": []
-            },
             "Name Component": {
                 "Entity Name": "WhiteStarHeader"
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000001011101101110",
+                "signature": "00000000000000000001010101101110",
                 "id": 68
             },
             "Color Component": {
@@ -2755,12 +2757,8 @@
                 "Width": 345.0,
                 "Height": 21.5
             },
-            "Script Component": {
-                "Script Name": "png.TextBox",
-                "Referenced Entities": []
-            },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Drag tiles"
             },
             "Text Component": {
                 "Text": "Drag tiles to make both boards",
@@ -2769,7 +2767,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000001011101101110",
+                "signature": "00000000000000000001010101101110",
                 "id": 69
             },
             "Color Component": {
@@ -2798,15 +2796,85 @@
                 "Width": 216.5,
                 "Height": 21.5
             },
-            "Script Component": {
-                "Script Name": "png.TextBox",
-                "Referenced Entities": []
-            },
             "Name Component": {
                 "Entity Name": "mirror one another"
             },
             "Text Component": {
                 "Text": "mirror one another",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 70
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 430.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "upArrowHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 247.5,
+                "Height": 58.5
+            },
+            "Name Component": {
+                "Entity Name": "UpArrowHeader"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 71
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 220.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.44999998807907104,
+                    "y": 0.44999998807907104
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 327.1499938964844,
+                "Height": 19.350000381469727
+            },
+            "Name Component": {
+                "Entity Name": "UpArrowText"
+            },
+            "Text Component": {
+                "Text": "Move an existing tile up by 1 grid",
                 "Font Type": "BrawlerRegular"
             }
         }
