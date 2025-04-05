@@ -50,7 +50,7 @@ namespace png
             tilePos = getComponent<positionComponentType>();
             oriScale = getComponent<xformComponentType>().transform.scale;
             getTextureSize(out texSize);
-            inventoryPos = tilePos.pos;
+            inventoryPos = tilePos.pos.position;
         }
 
         protected virtual void onUpdate(double dt)
@@ -71,7 +71,7 @@ namespace png
             getGrids();
 
             // Check if mouse on tile
-            if (isPressing || isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
+            if (isPressing || isAonB(mousePos, tilePos.pos.position, texSize.x, texSize.y))
             {
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
@@ -98,7 +98,7 @@ namespace png
                     // Show placeable grid hints
                     BoardController.Instance.highlightPlaceableGrids(this);
 
-                    tilePos.pos = mousePos;
+                    tilePos.pos.position = mousePos;
                     gameController.Instance.setDragTile(entityID);
                 }
                 // Check if tile on any grid
@@ -154,7 +154,7 @@ namespace png
             tileTransform.scale = oriScale;
             transform.transform = tileTransform;
 
-            tilePos.pos = inventoryPos;
+            tilePos.pos.position = inventoryPos;
             isPressing = false;
             isDraggable = true;
             enable = true;
@@ -190,12 +190,12 @@ namespace png
         {
             for (int i = 0; i < grids.Count(); i++)
             {
-                if (getIsPlaceable(grids[i]) && isAonB(tilePos.pos, grids[i].getGridPos(), texSize.x, texSize.y))
+                if (getIsPlaceable(grids[i]) && isAonB(tilePos.pos.position, grids[i].getGridPos(), texSize.x, texSize.y))
                 {
                     // Play SFX
                     audioType.playSFX("TileDrop");
                     gameController.Instance.tileUsed();
-                    tilePos.pos = grids[i].getGridPos();
+                    tilePos.pos.position = grids[i].getGridPos();
                     // Trigger any effect the tile has
                     moveManagerType.Instance.addMove(new moveType(this, ref grids[i]));
                     break;
@@ -209,7 +209,7 @@ namespace png
                     scaleOnDrop();
 
                     // Return tile to inventory box
-                    tilePos.pos = inventoryPos;
+                    tilePos.pos.position = inventoryPos;
                 }
             }
         }

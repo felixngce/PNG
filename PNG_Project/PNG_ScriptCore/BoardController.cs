@@ -130,7 +130,7 @@ namespace png
                         int gridType = leftLevelData[y][x] == 0 || leftLevelData[y][x] == 1 ? leftLevelData[y][x] : 1;
                         entityType gridEntity = new entityType((ulong)leftRefData[y][x]);
                         entityType tileEntity = gridType == 1 ? new entityType((ulong)leftLevelData[y][x]) : null;
-                        grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
+                        grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos.position, gridType, gridEntity.entityID);
                     }
 
                     leftGrids[entityIndex] = grid;
@@ -156,7 +156,7 @@ namespace png
                         int gridType = rightLevelData[y][x] == 0 || rightLevelData[y][x] == 1 ? rightLevelData[y][x] : 1;
                         entityType gridEntity = new entityType((ulong)rightRefData[y][x]);
                         entityType tileEntity = gridType == 1 ? new entityType((ulong)rightLevelData[y][x]) : null;
-                        grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
+                        grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos.position, gridType, gridEntity.entityID);
                     }
 
                     rightGrids[entityIndex] = grid;

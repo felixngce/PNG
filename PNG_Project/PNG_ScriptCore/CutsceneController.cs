@@ -68,7 +68,7 @@ namespace png
             colorClass.color = color;
 
             cutscenePos = getComponent<positionComponentType>();
-            currentPos = cutscenePos.pos;
+            currentPos = cutscenePos.pos.position;
 
             //Play BGM
             audioType.playBGM("AirStageBGM"); // cutscene bgm?
@@ -99,7 +99,7 @@ namespace png
             if (nextBtnPos == null) return;
 
             // Check if mouse is on the "next button" and not anywhere else
-            if (isInteractable && Utility.isAonB(mousePos, nextBtnPos.pos, texSize.x, texSize.y))
+            if (isInteractable && Utility.isAonB(mousePos, nextBtnPos.pos.position, texSize.x, texSize.y))
             {
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
@@ -170,11 +170,11 @@ namespace png
                     color.a = 1;
 
                     // Update to new cutscene
-                    vector2DType cutscenePosVector = cutscenePos.pos;
+                    vector2DType cutscenePosVector = cutscenePos.pos.position;
                     cutscenePosVector.x = targetX;
                     activeIndex++;
                     currentPos = cutscenePosVector;
-                    cutscenePos.pos = currentPos;
+                    cutscenePos.pos.position = currentPos;
 
                     fading = false;
 

@@ -125,7 +125,7 @@ namespace png
             inputType.getCurMousePos(out vector2DType mousePos);
 
             #region Libra Button
-            if (Utility.isAonB(mousePos, libraBtn.pos, libraTexSize.x, libraTexSize.y))
+            if (Utility.isAonB(mousePos, libraBtn.pos.position, libraTexSize.x, libraTexSize.y))
             {
                 Console.WriteLine("hello");
                 if (!onUILibra)
@@ -149,7 +149,7 @@ namespace png
             #endregion
 
             #region Gemini Button
-            if (Utility.isAonB(mousePos, geminiBtn.pos, geminiTexSize.x, geminiTexSize.y))
+            if (Utility.isAonB(mousePos, geminiBtn.pos.position, geminiTexSize.x, geminiTexSize.y))
             {
                 if (!onUIGemini)
                 {
@@ -187,7 +187,7 @@ namespace png
             }
 
             #region Back Button
-            if (Utility.isAonB(mousePos, backBtn.pos, backBtnTexSize.x, backBtnTexSize.y))
+            if (Utility.isAonB(mousePos, backBtn.pos.position, backBtnTexSize.x, backBtnTexSize.y))
             {
                 if (!onUIBackBtn)
                 {
