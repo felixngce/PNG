@@ -358,7 +358,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -200.0,
+                "x": -185.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -2316,83 +2316,83 @@
                 "Font Type": "BrawlerRegular"
             }
         },
-      {
-        "entity": {
-          "signature": "00000000000000000000011101101110",
-          "id": 57
+        {
+            "entity": {
+                "signature": "00000000000000000000011101101110",
+                "id": 57
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 430.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "upArrowHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 247.5,
+                "Height": 58.5
+            },
+            "Script Component": {
+                "Script Name": "png.TextStar",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": ""
+            }
         },
-        "Color Component": {
-          "r": 0.0,
-          "g": 0.0,
-          "b": 0.0,
-          "a": 0.0
-        },
-        "Position Component": {
-          "x": 370.0,
-          "y": 430.0,
-          "z": 4
-        },
-        "Transform Matrix": {
-          "Scale": {
-            "x": 1.5,
-            "y": 1.5
-          },
-          "Rotation": 0.0
-        },
-        "Texture Component": {
-          "texture Name": "upArrowHeader"
-        },
-        "Box Collider Component": {
-          "isGrid": false,
-          "Width": 247.5,
-          "Height": 58.5
-        },
-        "Script Component": {
-          "Script Name": "png.TextStar",
-          "Referenced Entities": []
-        },
-        "Name Component": {
-          "Entity Name": ""
+        {
+            "entity": {
+                "signature": "00000000000000000000011101101110",
+                "id": 58
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 850.0,
+                "y": 430.0,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Undo_Btn"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 144.0,
+                "Height": 144.0
+            },
+            "Script Component": {
+                "Script Name": "png.UndoBtn",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Undo_Btn"
+            }
         }
-      },
-      {
-        "entity": {
-          "signature": "00000000000000000000011101101110",
-          "id": 72
-        },
-        "Color Component": {
-          "r": 0.0,
-          "g": 0.0,
-          "b": 0.0,
-          "a": 1.0
-        },
-        "Position Component": {
-          "x": 850.0,
-          "y": 430.0,
-          "z": 0
-        },
-        "Transform Matrix": {
-          "Scale": {
-            "x": 1.0,
-            "y": 1.0
-          },
-          "Rotation": 0.0
-        },
-        "Texture Component": {
-          "texture Name": "Undo_Btn"
-        },
-        "Box Collider Component": {
-          "isGrid": false,
-          "Width": 144.0,
-          "Height": 144.0
-        },
-        "Script Component": {
-          "Script Name": "png.UndoBtn",
-          "Referenced Entities": []
-        },
-        "Name Component": {
-          "Entity Name": "Undo_Btn"
-        }
-      }
     ]
 }

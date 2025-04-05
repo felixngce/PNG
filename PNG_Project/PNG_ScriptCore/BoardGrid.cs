@@ -33,7 +33,7 @@ namespace png
         private coordinate coord;
         private vector2DType gridVec;
         private float moveDuration = 0.5f;
-        private int gridType; // -1 = invalid, 0 = empty, 1 = Star, 2 = Arrow
+        private int gridType; // -1 = invalid, 0 = empty, 1 = Star, 2 = Cracked
 
         public boardGrid(entityType activeTileEntity, coordinate coord, vector2DType gridPos, int gridType, ulong entityID) : base(entityID)
         {
@@ -74,6 +74,21 @@ namespace png
             tilePos.pos = tempPos;
             activeTileEntity = tileEntity;
             BoardController.Instance.setIsTileMoving(false);
+
+            // Handle cracked tile
+            if (gridType == 2)
+            {
+                TileCracked t = activeTileEntity as TileCracked;
+                if (t != null)
+                {
+                    t.handleTileBreak();
+
+                    // Remove tile
+                    setActiveTile(null);
+                    setGridType(0);
+                }
+            }
+
             BoardController.Instance.checkBoardSymmetry();
         }
 

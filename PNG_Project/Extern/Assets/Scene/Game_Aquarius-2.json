@@ -1707,8 +1707,7 @@
                     69,
                     70,
                     71,
-                    72,
-                    73
+                    72
                 ]
             },
             "Name Component": {
@@ -3009,7 +3008,7 @@
             "Position Component": {
                 "x": 850.0,
                 "y": 430.0,
-                "z": 0
+                "z": 2
             },
             "Transform Matrix": {
                 "Scale": {

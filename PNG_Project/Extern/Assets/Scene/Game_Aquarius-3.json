@@ -872,14 +872,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 770.0,
-                "y": 430.0,
+                "x": 730.0,
+                "y": 470.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.2000000476837158,
-                    "y": 1.2000000476837158
+                    "x": 0.800000011920929,
+                    "y": 0.800000011920929
                 },
                 "Rotation": 0.0
             },
@@ -893,8 +893,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 115.20000457763672,
-                "Height": 115.20000457763672
+                "Width": 76.80000305175781,
+                "Height": 76.80000305175781
             },
             "Script Component": {
                 "Script Name": "png.RestartButton",
@@ -1244,14 +1244,14 @@
                 "a": 0.0
             },
             "Position Component": {
-                "x": 770.0,
-                "y": 430.0,
+                "x": 730.0,
+                "y": 470.0,
                 "z": 1
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 0.6499999761581421,
+                    "y": 0.6499999761581421
                 },
                 "Rotation": 0.0
             },
@@ -1265,8 +1265,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 199.0,
-                "Height": 196.0
+                "Width": 129.34999084472656,
+                "Height": 127.39999389648438
             },
             "Name Component": {
                 "Entity Name": "Button_Glow"
@@ -2685,7 +2685,7 @@
             },
             "Position Component": {
                 "x": -185.0,
-                "y": 442.1776428222656,
+                "y": 440.0,
                 "z": 5
             },
             "Transform Matrix": {
@@ -2809,7 +2809,7 @@
             },
             "Position Component": {
                 "x": -85.0,
-                "y": 442.177734375,
+                "y": 440.0,
                 "z": 5
             },
             "Transform Matrix": {
@@ -3272,8 +3272,7 @@
                     112,
                     113,
                     114,
-                    115,
-                    116
+                    115
                 ]
             },
             "Name Component": {
@@ -3494,7 +3493,7 @@
             "Position Component": {
                 "x": -234.17138671875,
                 "y": 29.1195068359375,
-                "z": 17
+                "z": 19
             },
             "Transform Matrix": {
                 "Scale": {
@@ -3774,7 +3773,7 @@
             "Position Component": {
                 "x": -402.12445068359375,
                 "y": -66.72395324707031,
-                "z": 18
+                "z": 20
             },
             "Transform Matrix": {
                 "Scale": {
@@ -3814,7 +3813,7 @@
             "Position Component": {
                 "x": -315.8524169921875,
                 "y": -66.82306671142578,
-                "z": 19
+                "z": 20
             },
             "Transform Matrix": {
                 "Scale": {
@@ -4574,7 +4573,7 @@
             "Position Component": {
                 "x": 850.0,
                 "y": 430.0,
-                "z": 0
+                "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
