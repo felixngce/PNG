@@ -2,29 +2,29 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 0
             },
             "Color Component": {
-                "r": 0.5677438378334045,
-                "g": 0.571943998336792,
-                "b": 0.7072563171386719,
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 1920.0,
-                "y": 0.0,
-                "z": 0
+                "x": 54.45000076293945,
+                "y": -32.66999816894531,
+                "z": 50
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 1.100000023841858,
+                    "y": 1.100000023841858
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Cutscenes"
+                "texture Name": "Bonus_Level_BG"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -33,15 +33,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 5760.0,
-                "Height": 1080.0
-            },
-            "Script Component": {
-                "Script Name": "png.CutsceneController",
-                "Referenced Entities": [
-                    1,
-                    2
-                ]
+                "Width": 2112.0,
+                "Height": 1188.0
             },
             "Name Component": {
                 "Entity Name": "Background"
@@ -53,15 +46,15 @@
                 "id": 1
             },
             "Color Component": {
-                "r": 0.322870135307312,
-                "g": 0.7169434428215027,
-                "b": 0.7959640026092529,
+                "r": 0.44752296805381775,
+                "g": 0.5217882990837097,
+                "b": 0.7657257318496704,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 840.0,
-                "y": 450.0,
-                "z": 1
+                "x": -714.3599853515625,
+                "y": 430.489990234375,
+                "z": 50
             },
             "Transform Matrix": {
                 "Scale": {
@@ -71,7 +64,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Next_Button"
+                "texture Name": "BackSelected"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -80,38 +73,87 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 64.0,
-                "Height": 64.0
+                "Width": 136.0,
+                "Height": 48.0
             },
             "Name Component": {
-                "Entity Name": "Next_Button"
+                "Entity Name": "Back_Button"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000011111101110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 0.204352006316185,
+                "g": 0.49559158086776733,
+                "b": 0.17056375741958618,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -543.7957763671875,
+                "y": 240.11083984375,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Bonus_Level_Button"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 169.0,
+                "Height": 220.0
+            },
+            "Script Component": {
+                "Script Name": "png.StageSelectBonus",
+                "Referenced Entities": [
+                    2,
+                    3,
+                    4,
+                    1
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Bonus_Level_Button1"
             }
         },
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 2
+                "id": 3
             },
             "Color Component": {
-                "r": 0.7504172921180725,
-                "g": 0.7647058963775635,
-                "b": 0.3598615825176239,
-                "a": 0.6431372761726379
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
             },
             "Position Component": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 10
+                "x": 40.90056228637695,
+                "y": -38.062660217285156,
+                "z": 50
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 5.0,
-                    "y": 5.0
+                    "x": 1.0,
+                    "y": 1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Black_Texture"
+                "texture Name": "Bonus_Level_Button"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -120,11 +162,168 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 2505.0,
-                "Height": 1260.0
+                "Width": 169.0,
+                "Height": 220.0
             },
             "Name Component": {
-                "Entity Name": "Black_Tint"
+                "Entity Name": "Bonus_Level_Button2"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 4
+            },
+            "Color Component": {
+                "r": 0.6844180226325989,
+                "g": 0.3348551094532013,
+                "b": 0.9750862717628479,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 664.3423461914063,
+                "y": 235.11285400390625,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Bonus_Level_Button"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 169.0,
+                "Height": 220.0
+            },
+            "Name Component": {
+                "Entity Name": "Bonus_Level_Button3"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 5
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -551.7999877929688,
+                "y": 281.0,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 27.0,
+                "Height": 43.0
+            },
+            "Name Component": {
+                "Entity Name": "1"
+            },
+            "Text Component": {
+                "Text": "1",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 6
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 40.0,
+                "y": 5.0,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 27.0,
+                "Height": 43.0
+            },
+            "Name Component": {
+                "Entity Name": "2"
+            },
+            "Text Component": {
+                "Text": "2",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 7
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 660.0,
+                "y": 280.0,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 27.0,
+                "Height": 43.0
+            },
+            "Name Component": {
+                "Entity Name": ""
+            },
+            "Text Component": {
+                "Text": "3",
+                "Font Type": "BrawlerRegular"
             }
         }
     ]

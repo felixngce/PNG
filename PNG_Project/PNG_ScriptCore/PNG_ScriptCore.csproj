@@ -63,9 +63,12 @@
     <Compile Include="Aquarius3.cs" />
     <Compile Include="Aquarius2.cs" />
     <Compile Include="Audio.cs" />
+    <Compile Include="Bonus3.cs" />
+    <Compile Include="Bonus2.cs" />
     <Compile Include="Camera.cs" />
     <Compile Include="CutsceneController.cs" />
     <Compile Include="File.cs" />
+    <Compile Include="Bonus1.cs" />
     <Compile Include="Gemini1.cs" />
     <Compile Include="Gemini12.cs" />
     <Compile Include="Gemini11.cs" />
@@ -86,7 +89,7 @@
     <Compile Include="OptionsController.cs" />
     <Compile Include="RestartButton.cs" />
     <Compile Include="StageSelectGemini.cs" />
-    <Compile Include="StageSelectAquarius.cs" />
+    <Compile Include="StageSelectBonus.cs" />
     <Compile Include="StageSelectLibra.cs" />
     <Compile Include="StageSelect.cs" />
     <Compile Include="LevelSelect.cs" />

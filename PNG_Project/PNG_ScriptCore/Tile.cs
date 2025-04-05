@@ -42,9 +42,13 @@ namespace png
 
         private float scaleTime = 1f;
         private float elapsedTime = 0f;
-        private float startScale = 0.64f; // Store initial scale
+        //private float startScale = 0.64f; // Store initial scale
         private float targetScale;
         protected bool enable = true;
+
+        //0-1 default textbox
+        //2-3 tile prompt
+        protected entityType[] textRefEntity;
 
         public Tile() : base() { }
         public Tile(ulong entityID) : base(entityID) { }
@@ -56,6 +60,9 @@ namespace png
             getTextureSize(out texSize);
             inventoryPos = tilePos.pos.position;
             layer = tilePos.pos.layer;
+
+            getReferencedEntities(ref textRefEntity);
+            releaseTextBox();
         }
 
         protected virtual void onUpdate(double dt)
@@ -82,15 +89,6 @@ namespace png
                 {
                     // Play SFX
                     audioType.playSFX("TilePickUp"); // Play one shot
-                    gameController.Instance.textAppear = false;
-                    gameController.Instance.textDisappear = true;
-                }
-
-                if (inputType.isMouseReleased(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    gameController.Instance.textAppear = true;
-                    gameController.Instance.textDisappear = false;
-                    gameController.Instance.textDisappearUp = false;
                 }
 
                 if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && gameController.Instance.canDragTile(entityID))
@@ -108,6 +106,8 @@ namespace png
                     tempPos.layer = layer + 1;
                     tilePos.pos = tempPos;
                     gameController.Instance.setDragTile(entityID);
+                    //start to use the text prompt
+                    useTextBox();
                 }
                 // Check if tile on any grid
                 else if (inputType.isMouseReleased(mouse.kMOUSE_BUTTON_LEFT) && isPressing)
@@ -123,6 +123,9 @@ namespace png
                     handleTilePlacement(texSize);
 
                     gameController.Instance.setDragTile(0);
+
+                    //Disable to tile prompt
+                    releaseTextBox();
                 }
             }
 
@@ -139,6 +142,28 @@ namespace png
                 {
                     isScaling = false;
                     elapsedTime = 0; // Reset for next scaling
+                }
+            }
+
+            //Textbox
+            if (gameController.Instance.defaultTextbox.isOwner(this))
+            {
+                for (int i = 2; i < textRefEntity.Count(); ++i)
+                {
+                    colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
+                }
+            }
+            else if (!gameController.Instance.defaultTextbox.haveOwner())
+            {
+                for (int i = 0; i < 2; ++i)
+                {
+                    colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
                 }
             }
         }
@@ -249,7 +274,7 @@ namespace png
         {
             if (isTargetScale(1.04f)) { return; }
 
-            startScale = getCurrentScale(); // Store current scale before scaling
+            //startScale = getCurrentScale(); // Store current scale before scaling
             targetScale = 1.04f;
             isScaling = true;
         }
@@ -259,7 +284,7 @@ namespace png
         {
             if (isTargetScale(0.64f)) { return; }
 
-            startScale = getCurrentScale(); // Store current scale before scaling
+            //startScale = getCurrentScale(); // Store current scale before scaling
             targetScale = 0.64f;
             isScaling = true;
         }
@@ -298,6 +323,30 @@ namespace png
             else
             {
                 return false;
+            }
+        }
+
+        private void useTextBox()
+        {
+            gameController.Instance.defaultTextbox.useTextBox(this);
+            for (int i = 0; i < 2; ++i)
+            {
+                colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+                color.a = 0;
+                colorClass.color = color;
+            }
+        }
+
+        private void releaseTextBox()
+        {
+            gameController.Instance.defaultTextbox.releaseTextBox();
+            for (int i = 2; i < textRefEntity.Count(); ++i)
+            {
+                colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+                color.a = 0;
+                colorClass.color = color;
             }
         }
     }

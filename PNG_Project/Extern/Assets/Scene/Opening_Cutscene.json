@@ -59,7 +59,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 750.0,
+                "x": 800.0,
                 "y": -440.0,
                 "z": 1
             },
@@ -84,7 +84,7 @@
                 "Height": 50.69999694824219
             },
             "Name Component": {
-                "Entity Name": "Next_Button"
+                "Entity Name": "Skip_Button"
             }
         },
         {

@@ -87,6 +87,7 @@ namespace png
         public override void undo(boardGrid targetGrid)
         {
             base.undo(targetGrid);
+
             Console.WriteLine($"{targetGrid.getGridCoordinate().x}, {targetGrid.getGridCoordinate().y}, {targetGrid.getGridCoordinate().side}");
             Console.WriteLine($"Grid before Type: {targetGrid.getGridType()}");
             targetGrid.setGridType(0);
@@ -133,12 +134,23 @@ namespace png
         /// <summary>
         ///  TO BE CHANGED TO ANIMATION
         /// </summary>
-        public void handleTileBreak()
+        public void breakTile()
         {
             //Console.WriteLine("Cracked");
             colorComponentType colorClass = getComponent<colorComponentType>();
             colorType color = colorClass.color;
             color.a = 0.0f;
+            colorClass.color = color;
+
+            //moveManagerType.Instance.addMove(new crackedMoveType(this, ref grids[i]));
+        }
+
+        public void reverseBreakTile()
+        {
+            //Console.WriteLine("Reverse crack");
+            colorComponentType colorClass = getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 1.0f;
             colorClass.color = color;
         }
     }

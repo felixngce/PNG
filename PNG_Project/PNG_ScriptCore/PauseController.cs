@@ -440,12 +440,12 @@ namespace png
                 {
                     textureComponentType tileTex = bgmEntity[i].getComponent<textureComponentType>();
                     textureType newTex = tileTex.texture;
-                    newTex.textureName = i < (currentVolume * 10) ? "volHighlighted" : "volDefault";
+                    newTex.textureName = i < (int)(currentVolume * 10) ? "volHighlighted" : "volDefault";
                     tileTex.texture = newTex;
 
                     tileTex = sfxEntity[i].getComponent<textureComponentType>();
                     newTex = tileTex.texture;
-                    newTex.textureName = i < (currentSFXVolume * 10) ? "volHighlighted" : "volDefault";
+                    newTex.textureName = i < (int)(currentSFXVolume * 10) ? "volHighlighted" : "volDefault";
                     tileTex.texture = newTex;
                 }
 
