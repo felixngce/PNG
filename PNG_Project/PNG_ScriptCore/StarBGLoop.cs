@@ -43,18 +43,19 @@ namespace png
 
         protected virtual void onUpdate(double dt)
         {
-            vector2DType bgPosVector = bgPos.pos.position;
+            posType tempPos = bgPos.pos;
 
             // Slide slowly to the left
-            if (bgPosVector.x > endX)
+            if (tempPos.position.x > endX)
             {
-                bgPosVector.x -= slideSpeed * (float)dt;
-                bgPos.pos.position = bgPosVector;
+                tempPos.position.x -= slideSpeed * (float)dt;
+                bgPos.pos = tempPos;
             }
             else
             {
                 // Reloop pos
-                bgPos.pos.position = startPos;
+                tempPos.position = startPos;
+                bgPos.pos = tempPos;
             }
         }
     }

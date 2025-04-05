@@ -98,6 +98,7 @@ namespace png
             if (entering)
             {
                 entering = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, 1.5);
+                return;
             }
             #endregion
             #region Start Game

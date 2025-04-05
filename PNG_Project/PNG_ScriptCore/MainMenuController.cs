@@ -378,9 +378,9 @@ namespace png
 
                 // y pos from 0 to 1100
                 positionComponentType posClass = refEntity[14].getComponent<positionComponentType>();
-                vector2DType pos = posClass.pos.position;
-                pos.y = yPos;
-                posClass.pos.position = pos;
+                posType tempPos = posClass.pos;
+                tempPos.position.y = yPos;
+                posClass.pos = tempPos;
 
                 // show credits entity
                 for (int i = 13; i <= 15; i++)

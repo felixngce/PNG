@@ -170,11 +170,11 @@ namespace png
                     color.a = 1;
 
                     // Update to new cutscene
-                    vector2DType cutscenePosVector = cutscenePos.pos.position;
-                    cutscenePosVector.x = targetX;
+                    posType tempPos = cutscenePos.pos;
+                    tempPos.position.x = targetX;
                     activeIndex++;
-                    currentPos = cutscenePosVector;
-                    cutscenePos.pos.position = currentPos;
+                    currentPos = tempPos.position;
+                    cutscenePos.pos = tempPos;
 
                     fading = false;
 
