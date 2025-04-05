@@ -33,6 +33,9 @@ namespace png
         private float impactDuration = 1f;
         private float elapsedTime = 0f;
 
+        public TileStar() : base() { }
+        public TileStar(ulong entityID) : base(entityID) { }
+
         protected override void onCreate()
         {
             base.onCreate();

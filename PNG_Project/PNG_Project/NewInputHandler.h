@@ -81,7 +81,6 @@ namespace InputEvents {
         double xoffset;
         double yoffset;
         MouseScrollEvent(double x, double y) : xoffset(x), yoffset(y) {}
- 
     };
 
     class MouseMoveEvent : public Event {
@@ -145,6 +144,7 @@ public:
     static ImVec2 mouseDragOffset;
     static ImVec2 mousePrevPos;
     static ImVec2 mouseScreenPos;
+    static ImVec2 mouseScrollOffset;
 #ifdef ENABLE_EDITOR
     static void getMousePosition(double& x, double& y, GLFWwindow* window = nullptr);
     static bool isMouseInScreen(ImVec2 screenPos, ImVec2 screenSize);

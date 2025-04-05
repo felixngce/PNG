@@ -87,6 +87,8 @@ namespace png
         */
         public static bool enterSceneTransition(tranFuncType transitionFunc, entityType[] transitionEntities, double dt, double transitionTime = 0)
         {
+            inputType.resetMouseScroll();
+
             if (entering)
             {
                 transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);

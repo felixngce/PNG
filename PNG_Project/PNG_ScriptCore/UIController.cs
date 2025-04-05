@@ -124,6 +124,7 @@ namespace png
                 // Unhighlight all grids before checking hover state
                 foreach (var grid in allGrids)
                 {
+                    if (grid.getGridType() == -1) continue;
                     grid.toggleHighlight(false);
                 }
 
@@ -237,11 +238,32 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-4")
             {
-                return "Game_Libra-5";
+                
+
+                if (ProgressionController.Instance.getLevelStatus("Libra", 5) == levelstatus.kCompleted)
+                {
+                    ProgressionController.Instance.updateProgression();
+                    return "Game_Libra-6"; 
+                }
+                else {
+                    //ProgressionController.Instance.updateProgression();
+                    return "Game_Libra-5";
+                        }
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-5")
             {
-                return "Game_Libra-6";
+                
+
+                if (ProgressionController.Instance.getLevelStatus("Libra", 4) == levelstatus.kCompleted)
+                {
+                   //ProgressionController.Instance.updateProgression();
+                     return "Game_Libra-6";
+                }
+                else
+                {
+                    // ProgressionController.Instance.updateProgression();
+                    return "Game_Libra-4";
+                }
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-6")
             {
@@ -288,9 +310,42 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Gemini-8")
             {
-                return "Stage_Select_Gemini";
+                
+                return "Stage_Select_Gemini_2";
             }
-            /// MOVE TO BONUS LEVELS (Gemini-9 to Gemini-12)
+         /*else if (sceneType.getCurrentScene() == "Game_Gemini-9")
+            {
+                StageSelectGemini.camTransit = false;
+                return "Game_Gemini-10";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-10")
+            {
+                StageSelectGemini.camTransit = false;
+                return "Game_Gemini-11";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-11")
+            {
+                StageSelectGemini.camTransit = false;
+                return "Game_Gemini-12";
+            }
+            else if (sceneType.getCurrentScene() == "Game_Gemini-12")
+            {
+                StageSelectGemini.camTransit = false;
+                return "Stage_Select_Gemini";
+            }*/
+
+            // else if (sceneType.getCurrentScene() == "Game_Gemini-12")
+            // {
+            //     StageSelectGemini.camTransit = false;
+            //                     return "Stage_Select";
+
+            // }
+
+
+            //else if (sceneType.getCurrentScene() == "Game_Gemini-8")
+            //{
+            //    return "Game_Gemini-9";
+            //}
             //else if (sceneType.getCurrentScene() == "Game_Gemini-9")
             //{
             //    return "Game_Gemini-10";

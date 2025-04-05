@@ -27,6 +27,9 @@ namespace png
         public entityType entity { get; set; }
     }
 
+
+    //public class 
+
     public class positionComponentType : baseComponentType
     {
         public vector2DType pos

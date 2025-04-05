@@ -70,16 +70,23 @@ namespace png
             if (!allStages.ContainsKey(stage) || level >= allStages[stage].Count()){
                 return;
             }
-            else
-            {
-                allStages[stage][level] = levelstatus.kCompleted;
 
+            allStages[stage][level] = levelstatus.kCompleted;
+
+        
+                //CheckConditionalUnlocks();
+  
                 // Unlock next level
                 if (level + 1 < allStages[stage].Length && allStages[stage][level + 1] == levelstatus.kUnavailable)
                 {
                     allStages[stage][level + 1] = levelstatus.kIncomplete;
+
                 }
-            }
+                UnlockLevels(stage, level);
+                CheckConditionalUnlocks();
+          
+
+
             //write to the text
             string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
             File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));
@@ -114,7 +121,8 @@ namespace png
         private ProgressionController()
         {
             addNewStage("Libra", 8);
-            addNewStage("Gemini", 12);
+            addNewStage("Gemini", 8);
+            Console.WriteLine("Contructed");
         }
 
         private void addNewStage(string stageName, int numberOfLevel)
@@ -149,6 +157,132 @@ namespace png
             }
         }
 
+
+        public static bool AreAllLevelsCompleted(string stage, int totalLevels)
+        {
+            for (int i = 1; i <= totalLevels; i++)
+            {
+                levelstatus status = ProgressionController.Instance.getLevelStatus(stage, i);
+                if (status != levelstatus.kCompleted)
+                    return false; // As soon as one is not completed, return false
+            }
+            return true; // All are completed
+        }
+
+        public static readonly Dictionary<string, int> stageLevelCount = new Dictionary<string, int>()
+        {
+            { "Libra", 8 },
+            { "Gemini", 8 },
+           // { "Aquarius", 5 }
+        };
+
+        public static int GetUnlockedStageCount()
+        {
+            int count = 1;
+
+            foreach (var kvp in stageLevelCount)
+            {
+                if (AreAllLevelsCompleted(kvp.Key, kvp.Value))
+                    count++;
+            }
+
+            return count;
+
+        }
+
+        public static int GetCompletedLevelCount(string stage, int totalLevels)
+        {
+            int completedLevelsCount = 0;
+            for (int i = 1; i <= totalLevels+1; i++)
+            {
+                levelstatus status = ProgressionController.Instance.getLevelStatus(stage, i);
+                if (status == levelstatus.kCompleted)
+                    completedLevelsCount++;
+                else
+                {
+                    continue;
+                }
+            }
+            return completedLevelsCount; // All are completed
+ 
+        }
+
+        void UnlockLevels(string completedStage, int completedLevel)
+        {
+            
+
+            string key = $"{completedStage}:{completedLevel+1}";
+            if (levelUnlockMap.ContainsKey(key))
+            {
+                Console.Write("For loop unlockLevels: " + completedLevel+1); 
+
+                foreach (var (targetStage, targetLevel) in levelUnlockMap[key])
+                {
+                    Console.Write("I AM A FORLOOP " + targetLevel);
+                    if (allStages.ContainsKey(targetStage) &&
+                        targetLevel < allStages[targetStage].Length &&
+                        allStages[targetStage][targetLevel-1] == levelstatus.kUnavailable)
+                    {
+                        allStages[targetStage][targetLevel-1] = levelstatus.kIncomplete;
+                    }
+                }
+            }
+        }
+
+        // Dictionary format: ("StageName:Level") -> List of levels to unlock
+        Dictionary<string, List<(string stage, int level)>> levelUnlockMap = new Dictionary<string, List<(string, int)>>()
+        {
+            { "Libra:3", new List<(string, int)>{ ("Libra", 4), ("Libra", 5)} },  // Completing Stage1 Level 2 unlocks Stage2 Level 0 and Stage1 Level 4
+            //{ "Libra:3", new List<(string, int)>{ ("Libra", 5)} },
+        };
+
+
+        void CheckConditionalUnlocks()
+        {
+            foreach (var (stageToUnlock, levelToUnlock, requiredStage, requiredLevels) in conditionalUnlocks)
+            {
+                // Check if the unlock target exists and is still locked
+                if (!allStages.ContainsKey(stageToUnlock) ||
+                    levelToUnlock >= allStages[stageToUnlock].Length)
+                {
+                    Console.WriteLine($"[Skip] {stageToUnlock} or level index {levelToUnlock} is invalid.");
+                    continue;
+                }
+                Console.WriteLine($"Current status of stage to unlock: {stageToUnlock} level: {levelToUnlock}: {allStages[stageToUnlock][levelToUnlock]}");
+
+                if (allStages[stageToUnlock][levelToUnlock ] != levelstatus.kUnavailable)
+                {
+                    Console.WriteLine($"[Skip] {stageToUnlock} level {levelToUnlock} is not locked (status: {allStages[stageToUnlock][levelToUnlock]}).");
+                    continue;
+                }
+
+                // Check if all required levels are completed
+                bool allCompleted = true;
+                foreach (int lvl in requiredLevels)
+                {
+                    if (lvl >= allStages[requiredStage].Length || allStages[requiredStage][lvl] != levelstatus.kCompleted)
+                    {
+                        allCompleted = false;
+                        Console.WriteLine($"[Fail] Required level {lvl} in {requiredStage} is not completed.");
+                        break;
+                    }
+                }
+
+                // Unlock if all required levels are done
+                if (allCompleted)
+                {
+                    allStages[stageToUnlock][levelToUnlock] = levelstatus.kIncomplete;
+                    Console.WriteLine($"[ConditionalUnlocks] Unlocked {stageToUnlock} level {levelToUnlock}!");
+                }
+            }
+        }
+        List<(string stageToUnlock, int levelToUnlock, string requiredStage, int[] requiredLevels)> conditionalUnlocks =
+        new List<(string, int, string, int[])>
+        {
+            // Only unlock Stage1 level 6 if Stage1 levels 4 and 5 are completed
+            ("Libra", 6, "Libra", new int[] { 4, 5 })
+        };
+        
         private static ProgressionController instance;
         private Dictionary<string, levelstatus[]> allStages = new Dictionary<string, levelstatus[]>();
         private gameLevelType gameLevel = new gameLevelType();

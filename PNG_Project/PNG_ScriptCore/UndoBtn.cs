@@ -51,7 +51,7 @@ namespace png
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     moveManagerType.Instance.undo();
-                    audioType.playSFX("Restart");
+                    //audioType.playSFX("Restart");
                 }
             }
             else
@@ -92,6 +92,5 @@ namespace png
         }
         btnStateType btnState;
         private bool hoverSound = false;
-
     }
 }
