@@ -28,35 +28,57 @@ namespace png
 {
     public class StartBGLoop : entityType
     {
-        protected positionComponentType bgPos;
-        protected vector2DType startPos;
+        private positionComponentType bgPos;
+        private vector2DType startPos;
 
-        //private float startX = 1390f;
-        private float endX = -2330f;
-        private float slideSpeed = 120f; // Speed of sliding to the left
+        private double fadeInDuration = 2.0;
+        private double fadeOutDuration = 4.0;
+        private bool isFadingIn = false;
 
-        protected virtual void onCreate()
+        private void onCreate()
         {
             bgPos = getComponent<positionComponentType>();
             startPos = bgPos.pos.position;
         }
 
-        protected virtual void onUpdate(double dt)
+        private void onUpdate(double dt)
         {
-            posType tempPos = bgPos.pos;
-
-            // Slide slowly to the left
-            if (tempPos.position.x > endX)
+            if (isFadingIn)
             {
-                tempPos.position.x -= slideSpeed * (float)dt;
-                bgPos.pos = tempPos;
+                FadeOut(dt);
             }
             else
             {
-                // Reloop pos
-                tempPos.position = startPos;
-                bgPos.pos = tempPos;
+                FadeIn(dt);
             }
+        }
+
+        private void FadeOut(double dt)
+        {
+            colorComponentType colorClass = getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+
+            color.a -= (float)(dt / fadeOutDuration);
+            if (color.a <= 0)
+            {
+                color.a = 0;
+                isFadingIn = false;
+            }
+            colorClass.color = color;
+        }
+
+        private void FadeIn(double dt)
+        {
+            colorComponentType colorClass = getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            
+            color.a += (float)(dt / fadeInDuration);
+            if (color.a >= 1)
+            {
+                color.a = 1;
+                isFadingIn = true;
+            }
+            colorClass.color = color;
         }
     }
 }
