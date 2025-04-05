@@ -35,6 +35,19 @@ namespace png {
 		return transitionState;
 	}
 
+	void sceneContextType::offFocusSetState(){
+		stateBeforeOffFocus = currState();
+		if (currState() == testSceneStateType::kPlay) {
+			setState(testSceneStateType::kPause);
+		}
+
+	}
+
+	void sceneContextType::focusSetState()
+	{
+		setState(stateBeforeOffFocus);
+	}
+
 	void sceneContextType::setTransitionTime(double length){
 		transitionTime = length;
 	}

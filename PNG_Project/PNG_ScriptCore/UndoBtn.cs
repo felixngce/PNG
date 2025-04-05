@@ -26,7 +26,7 @@ namespace png
             if (moveManagerType.Instance.isUndoable())
             {
                 inputType.getCurMousePos(out vector2DType mousePos);
-                if (Utility.isAonB(mousePos, getComponent<positionComponentType>().pos, textureSize.x, textureSize.y))
+                if (Utility.isAonB(mousePos, getComponent<positionComponentType>().pos.position, textureSize.x, textureSize.y))
                 {
                     btnState = btnStateType.kHover;
                 }
@@ -40,6 +40,7 @@ namespace png
                 btnState = btnStateType.kUnavailable;
             }
             #endregion
+
             updateBtnTexture(btnState);
             if (btnState == btnStateType.kHover)
             {
@@ -51,14 +52,13 @@ namespace png
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     moveManagerType.Instance.undo();
-                    audioType.playSFX("Restart");
+                    //audioType.playSFX("Restart");
                 }
             }
             else
             {
                 hoverSound = false;
             }
-
         }
 
         private void updateBtnTexture(btnStateType curState)
@@ -92,6 +92,5 @@ namespace png
         }
         btnStateType btnState;
         private bool hoverSound = false;
-
     }
 }

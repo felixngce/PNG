@@ -9,8 +9,6 @@
 // How sensitive the stick movement is
 const float SENSITIVITY = 3.0f;
 
-bool prevA = false;
-
 void SimulateMouseClick(DWORD flags) {
     INPUT input = {};
     input.type = INPUT_MOUSE;
@@ -80,7 +78,7 @@ void PollControllerAndMoveMouse() {
         prevA = isA;
         //////////////// A //////////////////
 
-
+        //////////////// X //////////////////
         static bool prevX = false;
         bool isX = (buttons & XINPUT_GAMEPAD_X) != 0;
 
@@ -101,7 +99,31 @@ void PollControllerAndMoveMouse() {
         }
 
         prevX = isX;
+        //////////////// X //////////////////
 
+
+        //////////////// Y //////////////////
+        static bool prevY = false;
+        bool isY = (buttons & XINPUT_GAMEPAD_Y) != 0;
+
+        if (isY && !prevY) {
+            // Y just pressed  W key down
+            INPUT input = {};
+            input.type = INPUT_KEYBOARD;
+            input.ki.wVk = 'W';  // Virtual key for W
+            SendInput(1, &input, sizeof(INPUT));
+        }
+        else if (!isY && prevY) {
+            // Y just released  W key up
+            INPUT input = {};
+            input.type = INPUT_KEYBOARD;
+            input.ki.wVk = 'W';
+            input.ki.dwFlags = KEYEVENTF_KEYUP;
+            SendInput(1, &input, sizeof(INPUT));
+        }
+
+        prevY = isY;
+        //////////////// Y //////////////////
 
     }
 }

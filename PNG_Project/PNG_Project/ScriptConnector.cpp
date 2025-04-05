@@ -131,6 +131,8 @@ namespace png {
 		ADD_INTERNAL_CALL(getSceneMousePosition);
 		ADD_INTERNAL_CALL(isMousePressed);
 		ADD_INTERNAL_CALL(isMouseReleased);
+		ADD_INTERNAL_CALL(mouseScroll);
+		ADD_INTERNAL_CALL(resetMouseScroll);
 		ADD_INTERNAL_CALL(isKeyDown);
 		ADD_INTERNAL_CALL(isKeyReleased);
 		ADD_INTERNAL_CALL(isKeyPressed);
@@ -226,6 +228,15 @@ namespace png {
 			bool isMouseReleased(int button) {
 				return InputEvents::MouseButtonEvent::isMouseButtonReleased(button);
 			}
+			void mouseScroll(double* xOffset, double* yOffset) {
+				*xOffset = static_cast<double>(InputHandler::mouseScrollOffset.x);
+				*yOffset = static_cast<double>(InputHandler::mouseScrollOffset.y);
+			}
+			void resetMouseScroll() {
+				InputHandler::mouseScrollOffset.x = 0;
+				InputHandler::mouseScrollOffset.y = 0;
+			}
+
 			bool isKeyDown(int button) {
 				return InputEvents::KeyEvent::isKeyRepeated(button);
 			}
@@ -247,13 +258,15 @@ namespace png {
 
 			//Component
 			void positionComponentGetData(entityType entityID, positionComponentType* position) {
-				position->pos.x = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.x;
-				position->pos.y = scriptConnectorType::getInstance().getData<positionComponentType>(entityID).pos.y;
+				const positionComponentType& data = scriptConnectorType::getInstance().getData<positionComponentType>(entityID);
+
+				position->pos.x = data.pos.x;
+				position->pos.y = data.pos.y;
+				position->layer = data.layer;
 			}
 			void positionComponenSetData(entityType entityID, positionComponentType* position) {
 				positionComponentType posData = scriptConnectorType::getInstance().getData<positionComponentType>(entityID);
 				positionComponentType newPosition = *position;
-				newPosition.layer = posData.layer;
 				scriptConnectorType::getInstance().setData<positionComponentType>(entityID, std::move(newPosition));
 			}
 

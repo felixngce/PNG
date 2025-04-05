@@ -423,6 +423,8 @@ namespace png
 			{png::componentIDType::kText, "Text"}
 		};
 
+		glfwSetWindowFocusCallback(window, HUDSystem::focusCallBack);
+
 	}
 	int HUDSystem::countFilesInPath(const std::filesystem::path& directoryPath) {
 		int fileCount = 0;
@@ -441,6 +443,17 @@ namespace png
 
 		return fileCount;
 	}
+	void HUDSystem::focusCallBack(GLFWwindow* window, int focused) {
+		if ((InputHandler::altIsPressed || (InputHandler::ctrlIsPressed && InputHandler::altIsPressed)) && !focused)  {
+			glfwIconifyWindow(window);
+			currentContextType::getInstance().getSceneContext().offFocusSetState();
+		}
+		else if (focused) {
+			//if prev play
+			currentContextType::getInstance().getSceneContext().focusSetState();
+		}
+	}
+
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
 		(void)camera;
 		////Update the entitiesArr every loop here
@@ -568,28 +581,28 @@ namespace png
 		
 		//ALT TAB
 
-		//extern bool altTabOrCtrlAltDeletePressed;
-		if (!inputLogicSystemType::isFocused(window) && !altTabOrCtrlAltDeletePressed) {
-			glfwIconifyWindow(window);
-			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
-				currentContext.getSceneContext().setState(testSceneStateType::kPause);
-				systemManager.pauseAllChannels();
-				hasBeenPaused = true;
-			}
-		}
-		else {
-			altTabOrCtrlAltDeletePressed = false;
-			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+		////extern bool altTabOrCtrlAltDeletePressed;
+		//if (!inputLogicSystemType::isFocused(window) && !altTabOrCtrlAltDeletePressed) {
+		//	//glfwIconifyWindow(window);
+		//	if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+		//		currentContext.getSceneContext().setState(testSceneStateType::kPause);
+		//		systemManager.pauseAllChannels();
+		//		hasBeenPaused = true;
+		//	}
+		//}
+		//else {
+		//	altTabOrCtrlAltDeletePressed = false;
+		//	if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 
-				systemManager.unpauseAllChannels();
+		//		systemManager.unpauseAllChannels();
 
-			}
-			else if (hasBeenPaused) {
-				currentContext.getSceneContext().setState(testSceneStateType::kPlay);
-				systemManager.unpauseAllChannels();
-				hasBeenPaused = false;
-			}
-		}
+		//	}
+		//	else if (hasBeenPaused) {
+		//		currentContext.getSceneContext().setState(testSceneStateType::kPlay);
+		//		systemManager.unpauseAllChannels();
+		//		hasBeenPaused = false;
+		//	}
+		//}
 		
 
 		

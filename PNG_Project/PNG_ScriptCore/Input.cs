@@ -206,6 +206,14 @@ namespace png
             #endregion
 
         }
+        public static void mouseScroll(out double xOffset, out double yOffset)
+        {
+            internalCall.mouseScroll(out xOffset, out yOffset);
+        }
+        public static void resetMouseScroll()
+        {
+            internalCall.resetMouseScroll();
+        }
         public static bool isKeyDown(keycodeType button)
         {
             return internalCall.isKeyDown((int)button);

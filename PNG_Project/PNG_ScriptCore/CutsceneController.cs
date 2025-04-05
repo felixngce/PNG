@@ -29,18 +29,18 @@ namespace png
     internal class CutsceneController : entityType
     {
         entityType[] entities;
-        entityType nextBtn;
+        entityType skipBtn;
         entityType tintEntity = null;
 
-        positionComponentType nextBtnPos;
+        positionComponentType skipBtnPos;
         positionComponentType cutscenePos;
-        vector2DType currentPos;
+        //vector2DType currentPos;
 
         bool isNextCutscene = false;
         int cutscenes = 3;
-        int activeIndex = 0;
-        private float targetX;
-        private float xInterval = 1920f;
+        int activeIndex = 1;
+        //private float targetX;
+        //private float xInterval = 1920f;
         //private float slideSpeed = 640f; // Speed of sliding to the left
 
         //private float delayTime = 1f;
@@ -54,8 +54,8 @@ namespace png
         void onCreate()
         {
             getReferencedEntities(ref entities);
-            nextBtn = entities[0];
-            nextBtnPos = nextBtn.getComponent<positionComponentType>();
+            skipBtn = entities[0];
+            skipBtnPos = skipBtn.getComponent<positionComponentType>();
 
             // Hide next button first
             SetButtonInteraction(false);
@@ -68,7 +68,9 @@ namespace png
             colorClass.color = color;
 
             cutscenePos = getComponent<positionComponentType>();
-            currentPos = cutscenePos.pos;
+            //currentPos = cutscenePos.pos;
+
+            SetCutsceneTexture(activeIndex);
 
             //Play BGM
             audioType.playBGM("AirStageBGM"); // cutscene bgm?
@@ -94,13 +96,15 @@ namespace png
 
             // Handle button clicks
             internalCall.getSceneMousePosition(out vector2DType mousePos);
-            internalCall.getTextureSize(nextBtn.entityID, out vector2DType texSize);
+            internalCall.getTextureSize(skipBtn.entityID, out vector2DType texSize);
 
-            if (nextBtnPos == null) return;
+            if (skipBtnPos == null) return;
 
-            // Check if mouse is on the "next button" and not anywhere else
-            if (isInteractable && Utility.isAonB(mousePos, nextBtnPos.pos, texSize.x, texSize.y))
+            // Check if mouse is on the "skip button" and not anywhere else
+            if (isInteractable && Utility.isAonB(mousePos, skipBtnPos.pos.position, texSize.x, texSize.y) || (inputType.isKeyClicked(keycodeType.kS)))
             {
+                ToggleSkipTexture(true);
+
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     // Play SFX
@@ -109,34 +113,45 @@ namespace png
 
                 if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && !isNextCutscene)
                 {
-                    Console.WriteLine("clicked");
-                    targetX = currentPos.x - xInterval;  // Set new target position
-                    Console.WriteLine(targetX);
+                    //Console.WriteLine("Skipping cutscene and going to Stage_Select...");
 
-                    // Fade out
+                    // cutscene logic put false
+                    entering = false;
                     fading = true;
-                    SetButtonInteraction(false);
+                    isInteractable = false;
+
+                    // Stop background music immediately
+                    //audioType.stopBGM();
+
+                    // Load stageselect 
+                    sceneType.endSceneTransition("Stage_Select", transitionFunction, entities, dt, 2);
+                    activeIndex = 3;
+
+                    return;
                 }
             }
-
-            // "S" is pressed to skip all cutscenes and go directly to level select
-            if (inputType.isKeyClicked(keycodeType.kS))
+            else
             {
-                //Console.WriteLine("Skipping cutscene and going to Stage_Select...");
+                ToggleSkipTexture(false);
+            }
 
-                // cutscene logic put false
-                entering = false;
+
+            // Otherwise click anywhere to continue cutscene
+            if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+            {
+                // Play SFX
+                audioType.playSFX("UIHover");
+            }
+
+            if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && !isNextCutscene)
+            {
+                //Console.WriteLine("clicked");
+                //targetX = currentPos.x - xInterval;  // Set new target position
+                //Console.WriteLine(targetX);
+
+                // Fade out
                 fading = true;
-                isInteractable = false;
-
-                // Stop background music immediately
-                //audioType.stopBGM();
-
-                // Load stageselect 
-                sceneType.endSceneTransition("Stage_Select", transitionFunction, entities, dt, 2);
-                activeIndex = 3;
-
-                return;
+                SetButtonInteraction(false);
             }
         }
 
@@ -162,19 +177,16 @@ namespace png
             colorComponentType colorClass = tintEntity.getComponent<colorComponentType>();
             colorType color = colorClass.color;
 
-            if (activeIndex < cutscenes - 1)
+            if (activeIndex < cutscenes)
             {
                 color.a += (float)(dt / 0.5); // Fade out
                 if (color.a >= 1)
                 {
                     color.a = 1;
 
-                    // Update to new cutscene
-                    vector2DType cutscenePosVector = cutscenePos.pos;
-                    cutscenePosVector.x = targetX;
+                    // Change cutscene img
                     activeIndex++;
-                    currentPos = cutscenePosVector;
-                    cutscenePos.pos = currentPos;
+                    SetCutsceneTexture(activeIndex);
 
                     fading = false;
 
@@ -189,9 +201,25 @@ namespace png
             }
         }
 
+        private void SetCutsceneTexture(int index)
+        {
+            textureComponentType cutsceneTex = getComponent<textureComponentType>();
+            textureType newTex = cutsceneTex.texture;
+            newTex.textureName = $"Cutscene{index}";
+            cutsceneTex.texture = newTex;
+        }
+
+        private void ToggleSkipTexture(bool onHover)
+        {
+            textureComponentType tileTex = skipBtn.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = onHover ? "Skip_Btn_Glow" : "Skip_Btn";
+            tileTex.texture = newTex;
+        }
+
         private void SetButtonInteraction(bool isInteractable)
         {
-            colorComponentType btnColorClass = nextBtn.getComponent<colorComponentType>();
+            colorComponentType btnColorClass = skipBtn.getComponent<colorComponentType>();
             colorType nextBtnColor = btnColorClass.color;
             nextBtnColor.a = isInteractable ? 1 : 0.5f;
             this.isInteractable = isInteractable;

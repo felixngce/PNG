@@ -27,13 +27,20 @@ namespace png
         public entityType entity { get; set; }
     }
 
+
+    public struct posType
+    {
+        public vector2DType position;
+        public ulong layer;
+    }
+
     public class positionComponentType : baseComponentType
     {
-        public vector2DType pos
+        public posType pos
         {
             get
             {
-                internalCall.positionComponentGetData(entity.entityID, out vector2DType position);
+                internalCall.positionComponentGetData(entity.entityID, out posType position);
                 return position;
             }
             set

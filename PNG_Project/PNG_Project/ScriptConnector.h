@@ -255,6 +255,8 @@ namespace png {
 			void getSceneMousePosition(Vector2DType* posPtr);
 			bool isMousePressed(int button);
 			bool isMouseReleased(int button);
+			void mouseScroll(double* xOffset, double* yOffset);
+			void resetMouseScroll();
 			bool isKeyDown(int button);
 			bool isKeyReleased(int button);
 			bool isKeyPressed(int button);

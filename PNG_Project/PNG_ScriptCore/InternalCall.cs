@@ -28,10 +28,10 @@ namespace png
     {
         #region Component
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void positionComponentGetData(ulong entityID, out vector2DType position);
+        internal extern static void positionComponentGetData(ulong entityID, out posType position);
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void positionComponenSetData(ulong entityID, ref vector2DType position);
+        internal extern static void positionComponenSetData(ulong entityID, ref posType position);
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void xformComponentGetData(ulong entityID, out xFormType position);
@@ -87,6 +87,10 @@ namespace png
         internal extern static bool isMousePressed(int button);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isMouseReleased(int button);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void mouseScroll(out double xOffset, out double yOffset);
+        [MethodImplAttribute(MethodImplOptions.InternalCall)]
+        internal extern static void resetMouseScroll();
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static bool isKeyDown(int button);
         [MethodImplAttribute(MethodImplOptions.InternalCall)]

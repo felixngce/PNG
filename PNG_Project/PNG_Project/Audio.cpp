@@ -186,8 +186,12 @@ namespace png {
             return;
         }
         else if (currentContext.getSceneContext().currState() == testSceneStateType::kPause) {
-            pauseBGM();
+            //pauseBGM();
+            pauseAllChannels();
             return;
+        }
+        else {
+            unpauseAllChannels();
         }
         if (sgpImplementation) {
             //update the audio stop flag

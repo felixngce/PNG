@@ -588,7 +588,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -290.0,
+                "x": -285.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -632,7 +632,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -200.0,
+                "x": -185.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -1412,7 +1412,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -380.0,
+                "x": -385.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -1456,7 +1456,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -470.0,
+                "x": -485.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -1500,7 +1500,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -110.0,
+                "x": -85.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -1544,7 +1544,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -20.0,
+                "x": 15.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -1588,7 +1588,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 70.0,
+                "x": 115.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -4279,79 +4279,79 @@
                 "Entity Name": "No_Grid27"
             }
         },
-      {
-        "entity": {
-          "signature": "00000000000000000000010101101110",
-          "id": 109
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 109
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 124.0,
+                "y": 24.0,
+                "z": 3
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Dotted_Grid"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 96.0,
+                "Height": 96.0
+            },
+            "Name Component": {
+                "Entity Name": "No_Grid28"
+            }
         },
-        "Color Component": {
-          "r": 0.0,
-          "g": 0.0,
-          "b": 0.0,
-          "a": 1.0
-        },
-        "Position Component": {
-          "x": 124.0,
-          "y": 24.0,
-          "z": 3
-        },
-        "Transform Matrix": {
-          "Scale": {
-            "x": 1.0,
-            "y": 1.0
-          },
-          "Rotation": 0.0
-        },
-        "Texture Component": {
-          "texture Name": "Dotted_Grid"
-        },
-        "Box Collider Component": {
-          "isGrid": false,
-          "Width": 96.0,
-          "Height": 96.0
-        },
-        "Name Component": {
-          "Entity Name": "No_Grid28"
+        {
+            "entity": {
+                "signature": "00000000000000000000011101101110",
+                "id": 110
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 850.0,
+                "y": 430.0,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Undo_Btn"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 144.0,
+                "Height": 144.0
+            },
+            "Script Component": {
+                "Script Name": "png.UndoBtn",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Undo_Btn"
+            }
         }
-      },
-      {
-        "entity": {
-          "signature": "00000000000000000000011101101110",
-          "id": 72
-        },
-        "Color Component": {
-          "r": 0.0,
-          "g": 0.0,
-          "b": 0.0,
-          "a": 1.0
-        },
-        "Position Component": {
-          "x": 850.0,
-          "y": 430.0,
-          "z": 0
-        },
-        "Transform Matrix": {
-          "Scale": {
-            "x": 1.0,
-            "y": 1.0
-          },
-          "Rotation": 0.0
-        },
-        "Texture Component": {
-          "texture Name": "Undo_Btn"
-        },
-        "Box Collider Component": {
-          "isGrid": false,
-          "Width": 144.0,
-          "Height": 144.0
-        },
-        "Script Component": {
-          "Script Name": "png.UndoBtn",
-          "Referenced Entities": []
-        },
-        "Name Component": {
-          "Entity Name": "Undo_Btn"
-        }
-      }
     ]
 }

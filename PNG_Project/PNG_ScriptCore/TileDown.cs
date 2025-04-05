@@ -29,7 +29,6 @@ namespace png
     public class tileDown : Tile
     {
         boardGrid endGrid = null;
-
         protected override void onCreate()
         {
             base.onCreate();
