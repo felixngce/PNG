@@ -423,6 +423,8 @@ namespace png
 			{png::componentIDType::kText, "Text"}
 		};
 
+		glfwSetWindowFocusCallback(window, HUDSystem::focusCallBack);
+
 	}
 	int HUDSystem::countFilesInPath(const std::filesystem::path& directoryPath) {
 		int fileCount = 0;
@@ -441,6 +443,18 @@ namespace png
 
 		return fileCount;
 	}
+	void HUDSystem::focusCallBack(GLFWwindow* window, int focused) {
+		if ((InputHandler::altIsPressed || (InputHandler::ctrlIsPressed && InputHandler::altIsPressed)) && !focused)  {
+			glfwIconifyWindow(window);
+			if (currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kPlay) {
+				currentContextType::getInstance().getSceneContext().setState(testSceneStateType::kPause);
+			}
+		}
+		else if (focused) {
+			currentContextType::getInstance().getSceneContext().setState(testSceneStateType::kPlay);
+		}
+	}
+
 	bool HUDSystem::Update(GLFWwindow* window, Camera& camera) {
 		(void)camera;
 		////Update the entitiesArr every loop here
@@ -563,44 +577,36 @@ namespace png
 		}
 
 		glfwMakeContextCurrent(window);
-		/*glClearColor(bg[0], bg[1], bg[2], 1.f);
-		glClear(GL_COLOR_BUFFER_BIT);*/
+		
 		static bool hasBeenPaused = false;
-		/*
+		
 		//ALT TAB
-		if (!inputLogicSystemType::isFocused(window)) {
-			glfwIconifyWindow(window);
-			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
-				currentContext.getSceneContext().setState(testSceneStateType::kPause);
-				systemManager.pauseAllChannels();
-				hasBeenPaused = true;
 
-			}
+		////extern bool altTabOrCtrlAltDeletePressed;
+		//if (!inputLogicSystemType::isFocused(window) && !altTabOrCtrlAltDeletePressed) {
+		//	//glfwIconifyWindow(window);
+		//	if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+		//		currentContext.getSceneContext().setState(testSceneStateType::kPause);
+		//		systemManager.pauseAllChannels();
+		//		hasBeenPaused = true;
+		//	}
+		//}
+		//else {
+		//	altTabOrCtrlAltDeletePressed = false;
+		//	if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
 
-		}
-		else {
-			if (currentContext.getSceneContext().currState() == testSceneStateType::kPlay) {
+		//		systemManager.unpauseAllChannels();
 
-				systemManager.unpauseAllChannels();
+		//	}
+		//	else if (hasBeenPaused) {
+		//		currentContext.getSceneContext().setState(testSceneStateType::kPlay);
+		//		systemManager.unpauseAllChannels();
+		//		hasBeenPaused = false;
+		//	}
+		//}
+		
 
-			}
-			else if (hasBeenPaused) {
-				currentContext.getSceneContext().setState(testSceneStateType::kPlay);
-				systemManager.unpauseAllChannels();
-				hasBeenPaused = false;
-			}
-		}
-		*/
-
-		/* -------------------------------------------start of audio FMOD code -------------------------------------------*/
-
-
-		//std::string audioFilePath = "../Extern/Assets/Mini-Level-Starting-Breath_1.wav";
-
-
-
-		/*------------------------------------------- end of audio FMOD code ------------------------------------*/
-
+		
 
 		/* -------------------------------------------start of scene manager code -------------------------------------------*/
 

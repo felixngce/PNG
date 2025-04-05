@@ -55,6 +55,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Aquarius8.cs" />
+    <Compile Include="Aquarius7.cs" />
+    <Compile Include="Aquarius6.cs" />
+    <Compile Include="Aquarius5.cs" />
+    <Compile Include="Aquarius4.cs" />
+    <Compile Include="Aquarius3.cs" />
     <Compile Include="Aquarius2.cs" />
     <Compile Include="Audio.cs" />
     <Compile Include="Camera.cs" />
@@ -76,6 +82,7 @@
     <Compile Include="InputHandler.cs" />
     <Compile Include="Inventory.cs" />
     <Compile Include="Aquarius1.cs" />
+    <Compile Include="MoveManager.cs" />
     <Compile Include="OptionsController.cs" />
     <Compile Include="RestartButton.cs" />
     <Compile Include="StageSelectGemini.cs" />
@@ -98,6 +105,7 @@
     <Compile Include="TextStar.cs" />
     <Compile Include="TileAquarius.cs" />
     <Compile Include="TileGemini.cs" />
+    <Compile Include="TileCracked.cs" />
     <Compile Include="Tutorial.cs" />
     <Compile Include="UIController.cs" />
     <Compile Include="BoardController.cs" />
@@ -119,6 +127,7 @@
     <Compile Include="TileRight.cs" />
     <Compile Include="TileStar.cs" />
     <Compile Include="TileUp.cs" />
+    <Compile Include="UndoBtn.cs" />
     <Compile Include="Utility.cs" />
     <Compile Include="Vector2D.cs" />
   </ItemGroup>

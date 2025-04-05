@@ -18,8 +18,8 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 1.2000000476837158,
+                    "y": 1.2000000476837158
                 },
                 "Rotation": 0.0
             },
@@ -28,8 +28,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1920.0,
-                "Height": 1080.0
+                "Width": 2304.0,
+                "Height": 1296.0
             },
             "Name Component": {
                 "Entity Name": "Background"
@@ -121,7 +121,10 @@
                     9,
                     10,
                     11,
-                    12
+                    12,
+                    13,
+                    14,
+                    15
                 ]
             },
             "Name Component": {
@@ -424,8 +427,8 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 1.2000000476837158,
+                    "y": 1.2000000476837158
                 },
                 "Rotation": 0.0
             },
@@ -439,8 +442,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1920.0,
-                "Height": 1080.0
+                "Width": 2304.0,
+                "Height": 1296.0
             },
             "Name Component": {
                 "Entity Name": "quit backgrond"
@@ -524,6 +527,126 @@
             },
             "Name Component": {
                 "Entity Name": "no"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 13
+            },
+            "Color Component": {
+                "r": 0.4313725531101227,
+                "g": 0.8980392217636108,
+                "b": 0.501960813999176,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": -87.49267578125,
+                "y": -57.08538818359375,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.2000000476837158,
+                    "y": 1.2000000476837158
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "creditsBackground"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 2304.0,
+                "Height": 1296.0
+            },
+            "Name Component": {
+                "Entity Name": "creditsBg"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 14
+            },
+            "Color Component": {
+                "r": 0.3450980484485626,
+                "g": 0.800000011920929,
+                "b": 0.8352941274642944,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": -14.910308837890625,
+                "y": 1014.568603515625,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "creditsList"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1490.0,
+                "Height": 2766.0
+            },
+            "Name Component": {
+                "Entity Name": "creditsList"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 15
+            },
+            "Color Component": {
+                "r": 0.6745098233222961,
+                "g": 0.6509804129600525,
+                "b": 0.8156862854957581,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": -676.8844604492188,
+                "y": 378.2179260253906,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "BackButton"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 136.0,
+                "Height": 48.0
+            },
+            "Name Component": {
+                "Entity Name": "backButoon"
             }
         }
     ]

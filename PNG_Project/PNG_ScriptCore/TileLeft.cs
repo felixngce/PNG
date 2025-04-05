@@ -26,6 +26,8 @@ namespace png
 {
     public class tileLeft : Tile
     {
+        boardGrid endGrid = null;
+
         protected override void onCreate()
         {
             base.onCreate();
@@ -65,7 +67,12 @@ namespace png
             return true;
         }
 
-        protected override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
+        public override void undo(boardGrid targetGrid)
+        {
+            base.undo(targetGrid);
+            BoardController.Instance.handleTileShift(endGrid, targetGrid);
+        }
+        public override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
             if (grids == null) return;
 
@@ -80,9 +87,8 @@ namespace png
                 // If iterated grid is above active grid, it means the target grid is found
                 if (itrGridCoord == targetGridCoord)
                 {
-                    //Console.WriteLine("from grid coord: " + activeGrid.getGridCoordinate().x + "/" + activeGrid.getGridCoordinate().y);
-                    //Console.WriteLine("to grid coord: " + grids[i].getGridCoordinate().x + "/" + grids[i].getGridCoordinate().y);
-                    BoardController.Instance.handleTileShift(activeGrid, grids[i]);
+                    endGrid = grids[i];
+                    BoardController.Instance.handleTileShift(activeGrid, endGrid);
                     break;
                 }
             }

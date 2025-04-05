@@ -56,24 +56,20 @@ namespace png
         */
         public static void endSceneTransition(string scene, tranFuncType transitionFunc, entityType[] transitionEntities, double dt, double transitionTime = 0)
         {
-            if (exiting)
-            {
-                if (accumulatedTransTime >= transTime)
-                {
-                    lastScene = getCurrentScene();
-                    internalCall.loadScene(scene);
-                    exiting = false;
-                }
-                transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);
-                accumulatedTransTime += dt;
-            }
-            else
+            if (!exiting)
             {
                 accumulatedTransTime = 0;
                 transTime = transitionTime;
                 exiting = true;
-
             }
+            if (accumulatedTransTime >= transTime)
+            {
+                lastScene = getCurrentScene();
+                internalCall.loadScene(scene);
+                exiting = false;
+            }
+            transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);
+            accumulatedTransTime += dt;
         }
         /*
          \brief
@@ -91,6 +87,8 @@ namespace png
         */
         public static bool enterSceneTransition(tranFuncType transitionFunc, entityType[] transitionEntities, double dt, double transitionTime = 0)
         {
+            inputType.resetMouseScroll();
+
             if (entering)
             {
                 transitionFunc(transitionEntities, accumulatedTransTime, transitionTime);

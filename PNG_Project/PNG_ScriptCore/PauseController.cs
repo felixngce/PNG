@@ -22,7 +22,6 @@ using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
-//using static png.OptionsCOntroller;
 using static System.TimeZoneInfo;
 
 namespace png
@@ -30,7 +29,6 @@ namespace png
     internal class PauseMenuController : entityType
     {
         entityType[] transEntity = null;
-        //public static bool optionsPressed = false;
 
         //0: background
         //1: Pause Text
@@ -86,14 +84,6 @@ namespace png
         private vector2DType sfxMinusTexSize;
         private bool sfxOnUIPlus = false;
         private bool sfxOnUIMinus = false;
-
-        // music and sfx box
-        //private positionComponentType musicBox = null;
-        //private positionComponentType sfxBox;
-        //private vector2DType musicBoxTexSize;
-        //private vector2DType sfxBoxTexSize;
-       // private bool onUImusicBox = false;
-       // private bool onUIsfxBox = false;
 
         void onCreate()
         {
@@ -231,8 +221,6 @@ namespace png
                     {
                         gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kOption);
                         Console.WriteLine("Options Pressed");
-                        //optionsPressed = true;
-
                     }
                 }
                 
@@ -346,13 +334,6 @@ namespace png
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         audioType.playSFX("UIHover");
-
-
-                        // increase music
-                        /*double newVolume = Math.Min(1.0, currentVolume + 0.1);
-                        audioType.setBGMVol(newVolume);*/
-                        //Console.WriteLine($"New BGM Volume: {newVolume}");
-
                         audioType.setBGMVol(Math.Min(1.0, currentVolume + 0.1));
                         //Console.WriteLine($"New BGM Volume: {audioType.getBGMVol()}");
 
@@ -382,13 +363,6 @@ namespace png
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         audioType.playSFX("UIHover");
-                        //internalCall.getBGMVol();
-
-                        // decrease music
-                        /*double newVolume = Math.Max(0.0, currentVolume - 0.1);
-                        audioType.setBGMVol(newVolume);
-                        Console.WriteLine($"New BGM Volume: {newVolume}");*/
-
                         audioType.setBGMVol(Math.Max(0.0, currentVolume - 0.1));
 //                        Console.WriteLine($"New BGM Volume: {audioType.getBGMVol()}");
 
@@ -421,11 +395,6 @@ namespace png
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         audioType.playSFX("UIHover");
-                        //internalCall.getSFXVol();
-                        /*double newSFXVolume = Math.Min(1.0, currentSFXVolume + 0.1);
-                        audioType.setSFXVol(newSFXVolume);
-                        Console.WriteLine($"New SFX Volume: {newSFXVolume}");*/
-
                         audioType.setSFXVol(Math.Min(1.0, currentSFXVolume + 0.1));
                         //Console.WriteLine($"New SFX Volume: {audioType.getSFXVol()}");
 
@@ -453,10 +422,6 @@ namespace png
                     {
                         audioType.playSFX("UIHover");
                         //internalCall.getSFXVol();
-
-                        /*double newSFXVolume = Math.Max(0.0, currentSFXVolume - 0.1);
-                        audioType.setSFXVol(newSFXVolume);
-                        Console.WriteLine($"New SFX Volume: {newSFXVolume}");*/
 
                         audioType.setSFXVol(Math.Max(0.0, currentSFXVolume - 0.1));
                         //Console.WriteLine($"New SFX Volume: {audioType.getSFXVol()}");
@@ -487,28 +452,10 @@ namespace png
             }
             #endregion
 
-           
-
         } // end update
 
-        void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
-        {
-            /*#region Visual Transition
-            colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
-            colorType color = colorClass.color;
-            color.a = (float)(accumulatedTime / transitionTime);
-            colorClass.color = color;
-            #endregion
-
-            #region Audio Transition
-            if (accumulatedTime > transitionTime - 0.5)
-            {
-                audioType.stopBGM();
-                accumulatedTime = transitionTime - 0.5;
-            }
-            audioType.setBGMVol(1.0 - accumulatedTime / (transitionTime - 0.5));
-            #endregion*/
-        }
+        void transitionFunction(entityType[] entities, double accumulatedTime, 
+            double transitionTime) {}
 
         void toggleHighlightResumeButton(bool isHighlight)
         {
@@ -573,24 +520,5 @@ namespace png
             tileTex.texture = newTex;
 
         }
-        //void toggleHighlightMusicBox(bool isHighlight)
-        //{
-        //    //textureComponentType tileTex = musicBox.entity.getComponent<textureComponentType>();
-        //    //textureType newTex = tileTex.texture;
-        //    //newTex.textureName = isHighlight ? "volHighlighted" : "volDefault";
-        //    //tileTex.texture = newTex;
-
-        //}
-
-        //void toggleHighlightSFXBox(bool isHighlight)
-        //{
-        //    //textureComponentType tileTex = sfxBox.entity.getComponent<textureComponentType>();
-        //    //textureType newTex = tileTex.texture;
-        //    //newTex.textureName = isHighlight ? "volHighlighted" : `"volDefault";
-        //    //tileTex.texture = newTex;
-
-        //}
-
     }
-   
 }

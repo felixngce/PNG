@@ -548,7 +548,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -290.0,
+                "x": -285.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -592,7 +592,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -110.0,
+                "x": -85.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -844,14 +844,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 770.0,
-                "y": 430.0,
+                "x": 730.0,
+                "y": 470.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.2000000476837158,
-                    "y": 1.2000000476837158
+                    "x": 0.800000011920929,
+                    "y": 0.800000011920929
                 },
                 "Rotation": 0.0
             },
@@ -865,8 +865,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 115.20000457763672,
-                "Height": 115.20000457763672
+                "Width": 76.80000305175781,
+                "Height": 76.80000305175781
             },
             "Script Component": {
                 "Script Name": "png.RestartButton",
@@ -1216,14 +1216,14 @@
                 "a": 0.0
             },
             "Position Component": {
-                "x": 770.0,
-                "y": 430.0,
+                "x": 730.0,
+                "y": 470.0,
                 "z": 1
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 0.6499999761581421,
+                    "y": 0.6499999761581421
                 },
                 "Rotation": 0.0
             },
@@ -1237,8 +1237,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 199.0,
-                "Height": 196.0
+                "Width": 129.34999084472656,
+                "Height": 127.39999389648438
             },
             "Name Component": {
                 "Entity Name": "Button_Glow"
@@ -1376,7 +1376,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -380.0,
+                "x": -385.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -1420,7 +1420,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -470.0,
+                "x": -485.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -1464,7 +1464,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -20.0,
+                "x": 15.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -1508,7 +1508,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 70.0,
+                "x": 115.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -2676,7 +2676,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -200.0,
+                "x": -185.0,
                 "y": 440.0,
                 "z": 5
             },
@@ -2787,40 +2787,40 @@
             "Script Component": {
                 "Script Name": "png.PauseMenuController",
                 "Referenced Entities": [
-                  66,
-                  67,
-                  70,
-                  68,
-                  69,
-                  71,
-                  72,
-                  73,
-                  75,
-                  76,
-                  77,
-                  78,
-                  79,
-                  74,
-                  80,
-                  81,
-                  82,
-                  83,
-                  84,
-                  85,
-                  86,
-                  87,
-                  88,
-                  89,
-                  90,
-                  91,
-                  92,
-                  93,
-                  94,
-                  95,
-                  96,
-                  97,
-                  98,
-                  99
+                    66,
+                    67,
+                    70,
+                    68,
+                    69,
+                    71,
+                    72,
+                    73,
+                    75,
+                    76,
+                    77,
+                    78,
+                    79,
+                    74,
+                    80,
+                    81,
+                    82,
+                    83,
+                    84,
+                    85,
+                    86,
+                    87,
+                    88,
+                    89,
+                    90,
+                    91,
+                    92,
+                    93,
+                    94,
+                    95,
+                    96,
+                    97,
+                    98,
+                    99
                 ]
             },
             "Name Component": {
@@ -4665,6 +4665,45 @@
             },
             "Name Component": {
                 "Entity Name": "No_Grid15"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000011101101110",
+                "id": 116
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 850.0,
+                "y": 430.0,
+                "z": 2
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Undo_Btn"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 144.0,
+                "Height": 144.0
+            },
+            "Script Component": {
+                "Script Name": "png.UndoBtn",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Undo_Btn"
             }
         }
     ]

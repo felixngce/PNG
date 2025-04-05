@@ -18,8 +18,8 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 1.2000000476837158,
+                    "y": 1.2000000476837158
                 },
                 "Rotation": 0.0
             },
@@ -28,8 +28,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1920.0,
-                "Height": 1080.0
+                "Width": 2304.0,
+                "Height": 1296.0
             },
             "Name Component": {
                 "Entity Name": "Background"
@@ -41,19 +41,19 @@
                 "id": 1
             },
             "Color Component": {
-                "r": 0.08970966935157776,
-                "g": 0.987553596496582,
-                "b": 0.5327094197273254,
-                "a": 0.0
+                "r": 0.09019608050584793,
+                "g": 0.9882352948188782,
+                "b": 0.5333333611488342,
+                "a": 0.8392156958580017
             },
             "Position Component": {
-                "x": 279.5,
-                "y": 143.75537109375,
+                "x": 256.7444763183594,
+                "y": 109.6220703125,
                 "z": 10
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 4.0,
+                    "x": 5.0,
                     "y": 5.0
                 },
                 "Rotation": 0.0
@@ -63,7 +63,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 2004.0,
+                "Width": 2505.0,
                 "Height": 1260.0
             },
             "Script Component": {
@@ -72,7 +72,12 @@
                     4,
                     5,
                     16,
-                    1
+                    1,
+                    20,
+                    19,
+                    18,
+                    17,
+                    21
                 ]
             },
             "Name Component": {
@@ -100,7 +105,7 @@
                     "x": 1.0,
                     "y": 1.0
                 },
-                "Rotation": 0.0
+                "Rotation": 0.7824040651321411
             },
             "Texture Component": {
                 "texture Name": "Stage_Wheel_Outer"
@@ -649,15 +654,15 @@
                 "id": 16
             },
             "Color Component": {
-                "r": 0.027975503355264664,
-                "g": 0.07201939821243286,
-                "b": 0.544666588306427,
+                "r": 0.027450980618596077,
+                "g": 0.07058823853731155,
+                "b": 0.545098066329956,
                 "a": 1.0
             },
             "Position Component": {
                 "x": -714.35546875,
                 "y": 430.489990234375,
-                "z": 50
+                "z": 9
             },
             "Transform Matrix": {
                 "Scale": {
@@ -689,14 +694,14 @@
                 "id": 17
             },
             "Color Component": {
-                "r": 0.13875700533390045,
-                "g": 0.26671507954597473,
-                "b": 0.6284451484680176,
+                "r": 1.0,
+                "g": 0.9529411792755127,
+                "b": 0.7921568751335144,
                 "a": 1.0
             },
             "Position Component": {
-                "x": 2.254638671875,
-                "y": -6.560150146484375,
+                "x": 7.321902275085449,
+                "y": -4.027034759521484,
                 "z": 50
             },
             "Transform Matrix": {
@@ -720,7 +725,168 @@
                 "Height": 445.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "girl_with_sheep"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001011101101110",
+                "id": 18
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 0.9529411792755127,
+                "b": 0.7921568751335144,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -170.0,
+                "y": 78.35527038574219,
+                "z": 60
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.6000000238418579,
+                    "y": 0.6000000238418579
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 25.80000114440918
+            },
+            "Script Component": {
+                "Script Name": "png.none",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Levels_Completed_Text"
+            },
+            "Text Component": {
+                "Text": "",
+                "Font Type": ""
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 19
+            },
+            "Color Component": {
+                "r": 0.1411764770746231,
+                "g": 0.24313725531101227,
+                "b": 0.3333333432674408,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 1180.52685546875,
+                "y": -255.89971923828125,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Stages_Unlock_Gemini"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 521.0,
+                "Height": 128.0
+            },
+            "Name Component": {
+                "Entity Name": "stages_unlock_gemini"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 20
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 0.9529411792755127,
+                "b": 0.7921568751335144,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 103.0,
+                "y": 79.0,
+                "z": 60
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.6000000238418579,
+                    "y": 0.6000000238418579
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 25.80000114440918
+            },
+            "Name Component": {
+                "Entity Name": "07/08_Text"
+            },
+            "Text Component": {
+                "Text": "",
+                "Font Type": ""
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 21
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 0.9529411792755127,
+                "b": 0.7921568751335144,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -117.0,
+                "y": 20.0,
+                "z": 60
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 2.25,
+                    "y": 2.25
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 0.0,
+                "Height": 96.75
+            },
+            "Name Component": {
+                "Entity Name": "Libra_Text"
+            },
+            "Text Component": {
+                "Text": "",
+                "Font Type": ""
             }
         }
     ]
