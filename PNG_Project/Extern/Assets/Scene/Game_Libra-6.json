@@ -2848,6 +2848,80 @@
             "Name Component": {
                 "Entity Name": "Undo_Btn"
             }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 71
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 430.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "upArrowHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 247.5,
+                "Height": 58.5
+            },
+            "Name Component": {
+                "Entity Name": "UpArrowHeader"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 72
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 220.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.44999998807907104,
+                    "y": 0.44999998807907104
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 327.1499938964844,
+                "Height": 19.350000381469727
+            },
+            "Name Component": {
+                "Entity Name": "UpArrowText"
+            },
+            "Text Component": {
+                "Text": "Move an existing tile up by 1 grid",
+                "Font Type": "BrawlerRegular"
+            }
         }
     ]
 }
