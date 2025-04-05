@@ -1544,8 +1544,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 9.24443531036377,
-                "y": 13.866653442382813,
+                "x": 0.0,
+                "y": 0.0,
                 "z": 17
             },
             "Transform Matrix": {
@@ -2680,7 +2680,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 272.5,
+                "Width": 254.5,
                 "Height": 21.5
             },
             "Script Component": {
@@ -2762,7 +2762,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 370.0,
+                "Width": 345.0,
                 "Height": 21.5
             },
             "Script Component": {
@@ -2805,7 +2805,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 233.0,
+                "Width": 216.5,
                 "Height": 21.5
             },
             "Script Component": {
