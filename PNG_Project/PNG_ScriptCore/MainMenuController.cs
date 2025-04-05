@@ -64,7 +64,7 @@ namespace png
 
         // rolling credit init
         const float startYPos = 1950;
-        const float endYPos = -1400;
+        const float endYPos = -1240;
         const float duration = 18.0f;
         float startTime, yPos, t, elapsedTime;
 
@@ -133,7 +133,7 @@ namespace png
                 }
                 #endregion
 
-                #region UI
+            #region UI
 
                 // unshow quit entity
                 for (int i = 10; i <= 12; i++)

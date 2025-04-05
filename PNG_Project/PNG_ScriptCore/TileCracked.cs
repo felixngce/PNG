@@ -38,7 +38,11 @@ namespace png
         private float accumulatedTime = 0f;
         private float breakDuration = 2f;
 
-        public TileCracked() : base() { }
+        public TileCracked() : base() 
+        { 
+            isDraggable = false;
+        }
+
         public TileCracked(ulong entityID) : base(entityID) { }
 
         protected override void onCreate()
@@ -49,6 +53,8 @@ namespace png
         protected override void onUpdate(double dt)
         {
             base.onUpdate(dt);
+
+            if (!isDraggable) return;
 
             // Scaling
             if (isImpacted)
@@ -69,27 +75,6 @@ namespace png
                     elapsedTime = 0; // Reset for next scaling
                 }
             }
-
-            //// Breaking
-            //if (isBreaking)
-            //{
-            //    colorComponentType colorClass = getComponent<colorComponentType>();
-            //    colorType color = colorClass.color;
-
-            //    accumulatedTime += (float)dt;
-            //    float t = accumulatedTime / breakDuration; // Normalize time between 0 and 1
-            //    t = t > 1 ? 1 : t; // Clamp t to 1 to avoid overshooting
-
-            //    color.a = 1.0f - t;
-            //    colorClass.color = color;
-
-            //    if (t >= 1f)
-            //    {
-            //        color.a = 0f;
-            //        colorClass.color = color;
-            //        isBreaking = false;
-            //    }
-            //}
         }
 
         public override bool getIsPlaceable(boardGrid activeGrid)
@@ -122,7 +107,7 @@ namespace png
 
             activeGrid.setGridType(2);
             BoardController.Instance.placeTile(activeGrid, this);
-            //audioType.playSFX("TileStar");
+            //audioType.playSFX("TileFragile");
             gridImpact();
 
             base.triggerEffect(activeGrid, false);
@@ -145,9 +130,12 @@ namespace png
             });
         }
 
+        /// <summary>
+        ///  TO BE CHANGED TO ANIMATION
+        /// </summary>
         public void handleTileBreak()
         {
-            Console.WriteLine("Cracked");
+            //Console.WriteLine("Cracked");
             colorComponentType colorClass = getComponent<colorComponentType>();
             colorType color = colorClass.color;
             color.a = 0.0f;

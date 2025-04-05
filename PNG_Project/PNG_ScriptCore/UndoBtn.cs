@@ -40,6 +40,7 @@ namespace png
                 btnState = btnStateType.kUnavailable;
             }
             #endregion
+
             updateBtnTexture(btnState);
             if (btnState == btnStateType.kHover)
             {
@@ -58,7 +59,6 @@ namespace png
             {
                 hoverSound = false;
             }
-
         }
 
         private void updateBtnTexture(btnStateType curState)
