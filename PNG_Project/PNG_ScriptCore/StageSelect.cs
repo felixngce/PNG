@@ -40,17 +40,21 @@ namespace png
         bool transitToLibraLevelSelect = false;
         bool transitToGeminiLevelSelect = false;
         bool transitToMainMenu = false;
+        bool transitToAquariusLevelSelect = false;
         bool onUILibra = false;
         bool onUIGemini = false;
         bool onUIBackBtn = false;
+        bool onUIAquarius = false;
 
         private positionComponentType libraBtn;
         private positionComponentType geminiBtn;
+        private positionComponentType aquariusBtn;
         private positionComponentType backBtn;
         private positionComponentType blackScreen;
 
         private vector2DType libraTexSize;
         private vector2DType geminiTexSize;
+        private vector2DType aquariusTexSize;
         private vector2DType backBtnTexSize;
         private vector2DType blackScreenTexSize;
 
@@ -77,7 +81,7 @@ namespace png
         {
             transitToLibraLevelSelect = false;
             transitToGeminiLevelSelect = false;
-
+            transitToAquariusLevelSelect = false;
             transitToMainMenu = false;
 
 
@@ -124,6 +128,9 @@ namespace png
 
             libraText = refEntity[8].getComponent<textComponentType>();
 
+            aquariusBtn = refEntity[9].getComponent<positionComponentType>();
+            refEntity[9].getTextureSize(out aquariusTexSize);
+
 
             cameraType.setPosition(cameraType.defaultCameraPos);
             //Play BGM
@@ -161,6 +168,12 @@ namespace png
                 return;
             }
             if (transitToMainMenu)
+            {
+                sceneType.endSceneTransition("Main_Menu", transitionFunction, transEntity, dt, 0);
+                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
+                return;
+            }
+            if (transitToAquariusLevelSelect)
             {
                 sceneType.endSceneTransition("Main_Menu", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
@@ -233,6 +246,43 @@ namespace png
                 }
                 toggleHighlightGeminiButton(false);
                 onUIGemini = false;
+            }
+            #endregion
+
+            #region Aquarius Button
+            if (Utility.isAonB(mousePos, aquariusBtn.pos, aquariusTexSize.x, aquariusTexSize.y))
+            {
+                if (!ProgressionController.AreAllLevelsCompleted("Gemini", 8))
+                {
+                    // Show locked state
+                    toggleHighlightAquariusButton(false); // optional: use a locked visual
+                    Console.WriteLine("Aquarius is locked until Libra is completed.");
+                    return;
+                }
+
+                if (!onUIAquarius)
+                {
+                    audioType.playSFX("UIHover");
+                    hoverForNumberOfLevelsCompleted("Aquarius", 8);
+                    onUIAquarius = true;
+                }
+                toggleHighlightAquariusButton(true);
+
+                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                {
+                    audioType.playSFX("StartGame");
+                    transitToAquariusLevelSelect = true;
+
+                }
+            }
+            else
+            {
+                if (onUIAquarius)
+                {
+                    hideNumberOfLevelsCompleted("Aquarius", 12);
+                }
+                toggleHighlightAquariusButton(false);
+                onUIAquarius = false;
             }
             #endregion
 
@@ -376,9 +426,25 @@ namespace png
 
             if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
             {
-                newTex.textureName = "Stage_Button_Gemini_Locked";
+                newTex.textureName = "Stage_Button_Locked";
             }
             else { 
+                newTex.textureName = isHighlight ? "Stage_Button_Gemini_Glow" : "Stage_Button_Gemini";
+            }
+            tileTex.texture = newTex;
+        }
+
+        void toggleHighlightAquariusButton(bool isHighlight)
+        {
+            textureComponentType tileTex = geminiBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+
+            if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+            {
+                newTex.textureName = "Stage_Button_Locked";
+            }
+            else
+            {
                 newTex.textureName = isHighlight ? "Stage_Button_Gemini_Glow" : "Stage_Button_Gemini";
             }
             tileTex.texture = newTex;

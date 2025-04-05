@@ -1132,7 +1132,7 @@ namespace png
 
             if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
             {
-                newTex.textureName = "Stage_Button_Gemini_Locked";
+                newTex.textureName = "Stage_Button_Locked";
             }
             else
             {

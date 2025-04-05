@@ -252,7 +252,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Gemini"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -292,7 +292,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Aquarius_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -332,7 +332,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Scorpio_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -372,7 +372,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Cancer_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -412,7 +412,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Pisces_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -452,7 +452,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Taurus_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -492,7 +492,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Virgo_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -532,7 +532,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Capricorn_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -572,7 +572,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Aries_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -612,7 +612,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Leo_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -652,7 +652,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Sagittarius_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
