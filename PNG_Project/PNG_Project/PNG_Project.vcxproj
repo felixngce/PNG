@@ -84,7 +84,7 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\freetype;$(SolutionDir)Extern\GLFW\lib-vc2022;$(SolutionDir)Extern\FMOD_API\core\lib\x64;$(SolutionDir)Extern\FMOD_API\studio\lib\x64</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;freetype.lib;mono-2.0-sgen.lib;fmodL_vc.lib;fmodstudioL_vc.lib</AdditionalDependencies>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;freetype.lib;mono-2.0-sgen.lib;fmodL_vc.lib;fmodstudioL_vc.lib;Xinput.lib</AdditionalDependencies>
       <PerUserRedirection>true</PerUserRedirection>
     </Link>
     <PostBuildEvent>
@@ -206,6 +206,7 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     <ClCompile Include="Vector2D.cpp" />
     <ClCompile Include="Vector3D.cpp" />
     <ClCompile Include="Window.cpp" />
+    <ClCompile Include="Xbox.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Animation.h" />
@@ -262,6 +263,7 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     <ClInclude Include="Vector2D.h" />
     <ClInclude Include="Vector3D.h" />
     <ClInclude Include="Window.h" />
+    <ClInclude Include="Xbox.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Extern\Assets\Shaders\Background.frag" />

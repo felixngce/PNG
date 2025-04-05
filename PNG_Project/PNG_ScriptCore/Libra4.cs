@@ -34,6 +34,7 @@ namespace png
             int level = 4;
             BoardController.Instance.initializeGrids(stage + level.ToString());
             ProgressionController.Instance.setCurrentLevel(stage, level);
+            //ProgressionController.Instance.updateProgression();
             cameraType.setPosition(cameraType.defaultCameraPos);
         }
 

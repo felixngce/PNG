@@ -35,7 +35,6 @@ namespace png
 
         private boardGrid[] leftGrids = Array.Empty<boardGrid>();
         private boardGrid[] rightGrids = Array.Empty<boardGrid>();
-        private boardGrid[] combinedGrid = Array.Empty<boardGrid>();
 
         private int row, col;
         private bool isTileMoving = false; // Checks if a tile is being moved
@@ -117,26 +116,52 @@ namespace png
                 for (int x = 0; x < leftLevelData[0].Count(); x++)
                 {
                     int entityIndex = ((leftLevelData.Count() - 1 - y) * col) + x;
-                    boardGrid grid;
+                    boardGrid grid = null;
                     boardSide side = boardSide.left;
                     coordinate coord = new coordinate(x, leftLevelData.Count() - 1 - y, side);
+                    
                     if (leftLevelData[y][x] == -1)
                     {
                         //Create a placeholder grid with the gridtype of -1(non-exist)
                         grid = new boardGrid(null, coord, new vector2DType(), -1, 0);
                     }
                     else
-                    {
-                        //Set the gridtype to exist but empty (0), or exist with tile(1)
-                        int gridType = leftLevelData[y][x] == 0 || leftLevelData[y][x] == 1 ? leftLevelData[y][x] : 1;
+                    {           
+                        int gridType = -1;
+                        entityType tileEntity = null;
+                        //Set the gridtype to exist but empty (0), or exist with tile(1) or cracked(2)
+                        if (leftLevelData[y][x] == 0)
+                        {
+                            gridType = 0;
+                        }
+                        //with tile
+                        else
+                        {
+                            tileEntity = new Tile((ulong)leftLevelData[y][x]);
+                            if (tileEntity.getComponent<textureComponentType>().texture.textureName == "Tile_White_Star")
+                            {
+                                gridType = 1;
+                                //Create tile start with tile star constructor
+                                tileEntity = new TileStar((ulong)leftLevelData[y][x]);
+                            }
+                            else if (tileEntity.getComponent<textureComponentType>().texture.textureName == "Tile_Cracked_Star")
+                            {
+                                gridType = 2;
+                                //Create tile start with tile cracked constructor
+                                tileEntity = new TileCracked((ulong)leftLevelData[y][x]);
+
+                                //// Disable dragging
+                                //Tile tile = tileEntity as Tile;
+                                //tile.setDraggable(false);
+                            }
+                        }
                         entityType gridEntity = new entityType((ulong)leftRefData[y][x]);
-                        entityType tileEntity = gridType == 1 ? new entityType((ulong)leftLevelData[y][x]) : null;
                         grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
                     }
-
                     leftGrids[entityIndex] = grid;
                 }
             }
+            Console.WriteLine(leftGrids.Count());
 
             for (int y = rightLevelData.Count() - 1; y >= 0; y--)
             {
@@ -153,17 +178,38 @@ namespace png
                     }
                     else
                     {
+                        int gridType = -1;
+                        entityType tileEntity = null;
+                        //Set the gridtype to exist but empty (0), or exist with tile(1) or cracked(2)
+                        if (rightLevelData[y][x] == 0)
+                        {
+                            gridType = 0;
+                        }
+                        //with tile
+                        else
+                        {
+                            tileEntity = new Tile((ulong)rightLevelData[y][x]);
+                            Console.WriteLine($"{y}, {x}, {rightLevelData[y][x]}, {tileEntity.getComponent<textureComponentType>().texture.textureName}");
+                            if (tileEntity.getComponent<textureComponentType>().texture.textureName == "Tile_White_Star")
+                            {
+                                gridType = 1;
+                                //Create tile start with tile star constructor
+                                tileEntity = new TileStar((ulong)rightLevelData[y][x]);
+                            }
+                            else if (tileEntity.getComponent<textureComponentType>().texture.textureName == "Tile_Cracked_Star")
+                            {
+                                gridType = 2;
+                                //Create tile start with tile cracked constructor
+                                tileEntity = new TileCracked((ulong)rightLevelData[y][x]);
+                            }
+                        }
                         //Set the gridtype to exist but empty (0), or exist with tile(1)
-                        int gridType = rightLevelData[y][x] == 0 || rightLevelData[y][x] == 1 ? rightLevelData[y][x] : 1;
                         entityType gridEntity = new entityType((ulong)rightRefData[y][x]);
-                        entityType tileEntity = gridType == 1 ? new entityType((ulong)rightLevelData[y][x]) : null;
                         grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
                     }
-
                     rightGrids[entityIndex] = grid;
                 }
             }
-
         }
 
         private static BoardController instance;
@@ -195,11 +241,11 @@ namespace png
             {
                 audioType.playSFX("TileShortPush");
 
-                toGrid.handleTileMove(fromActiveTile);
-                fromGrid.setActiveTile(null);
-
                 toGrid.setGridType(fromGrid.getGridType());
                 fromGrid.setGridType(0);
+
+                toGrid.handleTileMove(fromActiveTile);
+                fromGrid.setActiveTile(null);
             }
         }
 
@@ -300,7 +346,7 @@ namespace png
                     noteIndex++;
 
                     // In case it becomes out of range
-                    if (noteIndex > 22)
+                    if (noteIndex > 15)
                     {
                         noteIndex = 1;
                     }
@@ -314,8 +360,6 @@ namespace png
 
         public void checkBoardSymmetry()
         {
-            // Every time a tile is used, it checks            
-
             // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
             for (int i = 0; i < leftGrids.Count(); i++)
             {
@@ -325,15 +369,11 @@ namespace png
 
                 if (leftGridType != rightGridType)
                 {
-
                     // Blank grids check against no active tile (correct solve)
                     if (leftGridType == -1 && rightGridType == 0 ||
                         leftGridType == 0 && rightGridType == -1)
                     {
-
-                     
                         continue;
-
                     }
 
                     // Blink reset button if unsolved with empty inventory slot
@@ -356,7 +396,8 @@ namespace png
             audioType.playSFX($"Note{i}");
         }
 
-        public boardGrid[] getAllGrids() 
+        // Ignores non-existent grids
+        public boardGrid[] getAllGrids()
         {
             return leftGrids.Concat(rightGrids).ToArray();
         }

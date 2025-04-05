@@ -26,6 +26,16 @@ namespace png
 {
     internal class TileStar : Tile
     {
+        private boardGrid activeGrid;
+        private bool isImpacted = false;
+        private float targetScale;
+        private float impactScale = 1.4f;
+        private float impactDuration = 1f;
+        private float elapsedTime = 0f;
+
+        public TileStar() : base() { }
+        public TileStar(ulong entityID) : base(entityID) { }
+
         protected override void onCreate()
         {
             base.onCreate();
@@ -34,6 +44,26 @@ namespace png
         protected override void onUpdate(double dt)
         {
             base.onUpdate(dt);
+
+            // Scaling
+            if (isImpacted)
+            {
+                elapsedTime += (float)dt;
+                float t = elapsedTime / impactDuration; // Normalize time between 0 and 1
+                t = t > 1 ? 1 : t; // Clamp t to 1 to avoid overshooting
+
+                activeGrid?.scaleGrid(targetScale, t);
+
+                if (t >= 1) // Stop scaling when fully reached
+                {
+                    if (targetScale == 1f)
+                    {
+                        isImpacted = false;
+                    }
+                    targetScale = 1f;
+                    elapsedTime = 0; // Reset for next scaling
+                }
+            }
         }
 
         public override bool getIsPlaceable(boardGrid activeGrid)
@@ -56,6 +86,7 @@ namespace png
         public override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
             isDraggable = false;
+            this.activeGrid = activeGrid;
 
             // Scale
             xformComponentType transform = getComponent<xformComponentType>();
@@ -66,7 +97,24 @@ namespace png
             activeGrid.setGridType(1);
             BoardController.Instance.placeTile(activeGrid, this);
             audioType.playSFX("TileStar");
+            gridImpact();
+
             base.triggerEffect(activeGrid, false);
+        }
+
+        private void gridImpact()
+        {
+            // Start scaling up
+            targetScale = impactScale;
+            isImpacted = true;
+            elapsedTime = 0;
+
+            // Immediately trigger scaling back to normal
+            Task.Run(async () => {
+                await Task.Delay((int)(impactDuration * 500)); // Halfway through the scale-up
+                targetScale = 1f;  // Start scaling back down
+                elapsedTime = 0;    // Reset elapsed time
+            });
         }
     }
 }

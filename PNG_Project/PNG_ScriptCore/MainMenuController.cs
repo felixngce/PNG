@@ -28,8 +28,6 @@ using System.Text;
 using System.Threading.Tasks;
 using static System.TimeZoneInfo;
 
-//using static png.PauseMenuController;
-
 namespace png
 {
     internal class MainMenuController : entityType
@@ -65,8 +63,8 @@ namespace png
         private vector2DType creditsRollTexSize;
 
         // rolling credit init
-        const float startYPos = 1800;
-        const float endYPos = -1100;
+        const float startYPos = 1950;
+        const float endYPos = -1400;
         const float duration = 18.0f;
         float startTime, yPos, t, elapsedTime;
 

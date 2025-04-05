@@ -27,6 +27,7 @@ namespace png
     public class tileLeft : Tile
     {
         boardGrid endGrid = null;
+
         protected override void onCreate()
         {
             base.onCreate();
@@ -87,7 +88,7 @@ namespace png
                 if (itrGridCoord == targetGridCoord)
                 {
                     endGrid = grids[i];
-                    BoardController.Instance.handleTileShift(activeGrid, grids[i]);
+                    BoardController.Instance.handleTileShift(activeGrid, endGrid);
                     break;
                 }
             }

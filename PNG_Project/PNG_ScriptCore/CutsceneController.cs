@@ -118,6 +118,26 @@ namespace png
                     SetButtonInteraction(false);
                 }
             }
+
+            // "S" is pressed to skip all cutscenes and go directly to level select
+            if (inputType.isKeyClicked(keycodeType.kS))
+            {
+                //Console.WriteLine("Skipping cutscene and going to Stage_Select...");
+
+                // cutscene logic put false
+                entering = false;
+                fading = true;
+                isInteractable = false;
+
+                // Stop background music immediately
+                //audioType.stopBGM();
+
+                // Load stageselect 
+                sceneType.endSceneTransition("Stage_Select", transitionFunction, entities, dt, 2);
+                activeIndex = 3;
+
+                return;
+            }
         }
 
         private void FadeIn(double dt)

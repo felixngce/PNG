@@ -50,8 +50,10 @@ namespace png
 	public:
 		HUDSystem(factoryType& cF, assetsManagerType& ass, sceneManagerType& scene, systemManagerType& sys, eventManagerType& event) : componentFactory{ cF }, sceneManager{ scene }, assetsManager{ ass }, systemManager{ sys }, eventManager{ event }, commandManager{ cF } {
 		
+
 		}
 		int countFilesInPath(const std::filesystem::path& directoryPath);
+		static void focusCallBack(GLFWwindow* window, int focused);
 		
 		void initialize(GLFWwindow* window);
 		bool Update(GLFWwindow* , Camera&);

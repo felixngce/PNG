@@ -302,7 +302,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -200.0,
+                "x": -185.0,
                 "y": 440.0,
                 "z": 8
             },
@@ -426,14 +426,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 770.0,
-                "y": 430.0,
+                "x": 730.0,
+                "y": 470.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.2000000476837158,
-                    "y": 1.2000000476837158
+                    "x": 0.800000011920929,
+                    "y": 0.800000011920929
                 },
                 "Rotation": 0.0
             },
@@ -447,8 +447,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 115.20000457763672,
-                "Height": 115.20000457763672
+                "Width": 76.80000305175781,
+                "Height": 76.80000305175781
             },
             "Script Component": {
                 "Script Name": "png.RestartButton",
@@ -647,7 +647,7 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 10.2283935546875,
+                "x": 20.2283935546875,
                 "y": 193.73870849609375,
                 "z": 8
             },
@@ -833,6 +833,41 @@
             },
             "Name Component": {
                 "Entity Name": "Black_Tint_After_complete"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 20
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 850.0,
+                "y": 430.0,
+                "z": 2
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Undo_Button_Disabled"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 144.0,
+                "Height": 144.0
+            },
+            "Name Component": {
+                "Entity Name": "Undo_Btn"
             }
         }
     ]

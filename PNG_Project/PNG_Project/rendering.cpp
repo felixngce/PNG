@@ -592,7 +592,7 @@ namespace png {
 
 	void renderingSystemType::clearFrameBufferColor() {
 		glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
-		glClearColor(0.180f, 0.180f, 0.180f, 1.0f);  // Set background color (RGBA)
+		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);  // Set background color (RGBA)
 		//glClearColor(1.f, 0.f, 0.f, 1.f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
