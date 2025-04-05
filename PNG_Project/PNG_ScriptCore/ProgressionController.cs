@@ -136,6 +136,8 @@ namespace png
             //string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
             string thisPath = Directory.GetCurrentDirectory();
             thisPath = thisPath.Replace("PNG_Project\\PNG_Project", "PNG_Project");
+            thisPath = thisPath.Replace("Runtime-x64", "");
+
             updateRoaming(stage, thisPath);
         }
         
@@ -175,10 +177,11 @@ namespace png
         {
             allStages[stageName] = new levelstatus[numberOfLevel];
             //init the array by reading the text file
-            string path = "../Extern/Scripts/Progression/" + stageName + ".txt";
+            string path = "/Extern/Scripts/Progression/" + stageName + ".txt";
             string thisPath = Directory.GetCurrentDirectory();
 
             thisPath = thisPath.Replace("PNG_Project\\PNG_Project", "PNG_Project");
+            thisPath = thisPath.Replace("Runtime-x64", "");
             string oldPath = thisPath + path;
             //string stagesFilePath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Libra", path);
             string newFilePath = //Environment.ExpandEnvironmentVariables("%appdata%");
@@ -211,13 +214,12 @@ namespace png
             {
                 copyToRoam(stageName, thisPath);
                 Console.WriteLine("${stageName} created");
-                for (int i = 0; i < numberOfLevel; ++i)
+              /*  for (int i = 0; i < numberOfLevel; ++i)
                 {
                     allStages[stageName][i] = levelstatus.kUnavailable;
                 }
                 
-                File.WriteAllLines(stagesFilePath, allStages[stageName].Select(status => status.ToString()));
-
+*/
                 string[] lines = File.ReadAllLines(oldPath);
                 for (int i = 0; i < numberOfLevel; ++i)
                 {
@@ -230,6 +232,8 @@ namespace png
                         allStages[stageName][i] = levelstatus.kUnavailable;
                     }
                 }
+                File.WriteAllLines(stagesFilePath, allStages[stageName].Select(status => status.ToString()));
+
                 Console.WriteLine("${stageName} initialised");
 
             }
