@@ -45,7 +45,13 @@ namespace png {
 
 	void sceneContextType::focusSetState()
 	{
+#ifdef ENABLE_EDITOR
 		setState(stateBeforeOffFocus);
+#else
+		setState(testSceneStateType::kPlay);
+#endif // #ifdef ENABLE_EDITOR
+
+		
 	}
 
 	void sceneContextType::setTransitionTime(double length){

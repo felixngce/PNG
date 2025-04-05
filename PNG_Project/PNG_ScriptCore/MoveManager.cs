@@ -16,7 +16,7 @@ namespace png
         public void execute()
         {
             tile.triggerEffect(grid, true);
-        }
+        } 
         
         public void undo()
         {
