@@ -34,6 +34,7 @@ namespace png
         protected vector2DType oriScale;
         protected vector2DType texSize;
         protected vector2DType inventoryPos;
+        protected ulong layer;
         protected boardGrid[] grids;
         protected bool isPressing = false; // Handle checking is mouse is held
         protected bool isDraggable = true;
@@ -41,9 +42,13 @@ namespace png
 
         private float scaleTime = 1f;
         private float elapsedTime = 0f;
-        private float startScale = 0.64f; // Store initial scale
+        //private float startScale = 0.64f; // Store initial scale
         private float targetScale;
         protected bool enable = true;
+
+        //0-1 default textbox
+        //2-3 tile prompt
+        protected entityType[] textRefEntity;
 
         public Tile() : base() { }
         public Tile(ulong entityID) : base(entityID) { }
@@ -53,7 +58,11 @@ namespace png
             tilePos = getComponent<positionComponentType>();
             oriScale = getComponent<xformComponentType>().transform.scale;
             getTextureSize(out texSize);
-            inventoryPos = tilePos.pos;
+            inventoryPos = tilePos.pos.position;
+            layer = tilePos.pos.layer;
+
+            getReferencedEntities(ref textRefEntity);
+            releaseTextBox();
         }
 
         protected virtual void onUpdate(double dt)
@@ -74,21 +83,12 @@ namespace png
             getGrids();
 
             // Check if mouse on tile
-            if (isPressing || isAonB(mousePos, tilePos.pos, texSize.x, texSize.y))
+            if (isPressing || isAonB(mousePos, tilePos.pos.position, texSize.x, texSize.y))
             {
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     // Play SFX
                     audioType.playSFX("TilePickUp"); // Play one shot
-                    gameController.Instance.textAppear = false;
-                    gameController.Instance.textDisappear = true;
-                }
-
-                if (inputType.isMouseReleased(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    gameController.Instance.textAppear = true;
-                    gameController.Instance.textDisappear = false;
-                    gameController.Instance.textDisappearUp = false;
                 }
 
                 if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && gameController.Instance.canDragTile(entityID))
@@ -101,8 +101,13 @@ namespace png
                     // Show placeable grid hints
                     BoardController.Instance.highlightPlaceableGrids(this);
 
-                    tilePos.pos = mousePos;
+                    posType tempPos = tilePos.pos;
+                    tempPos.position = mousePos;
+                    tempPos.layer = layer + 1;
+                    tilePos.pos = tempPos;
                     gameController.Instance.setDragTile(entityID);
+                    //start to use the text prompt
+                    useTextBox();
                 }
                 // Check if tile on any grid
                 else if (inputType.isMouseReleased(mouse.kMOUSE_BUTTON_LEFT) && isPressing)
@@ -118,6 +123,9 @@ namespace png
                     handleTilePlacement(texSize);
 
                     gameController.Instance.setDragTile(0);
+
+                    //Disable to tile prompt
+                    releaseTextBox();
                 }
             }
 
@@ -134,6 +142,28 @@ namespace png
                 {
                     isScaling = false;
                     elapsedTime = 0; // Reset for next scaling
+                }
+            }
+
+            //Textbox
+            if (gameController.Instance.defaultTextbox.isOwner(this))
+            {
+                for (int i = 2; i < textRefEntity.Count(); ++i)
+                {
+                    colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
+                }
+            }
+            else if (!gameController.Instance.defaultTextbox.haveOwner())
+            {
+                for (int i = 0; i < 2; ++i)
+                {
+                    colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
                 }
             }
         }
@@ -157,7 +187,9 @@ namespace png
             tileTransform.scale = oriScale;
             transform.transform = tileTransform;
 
-            tilePos.pos = inventoryPos;
+            posType tempPos = tilePos.pos;
+            tempPos.position = inventoryPos;
+            tilePos.pos = tempPos;
             isPressing = false;
             isDraggable = true;
             enable = true;
@@ -198,12 +230,15 @@ namespace png
         {
             for (int i = 0; i < grids.Count(); i++)
             {
-                if (getIsPlaceable(grids[i]) && isAonB(tilePos.pos, grids[i].getGridPos(), texSize.x, texSize.y))
+                if (getIsPlaceable(grids[i]) && isAonB(tilePos.pos.position, grids[i].getGridPos(), texSize.x, texSize.y))
                 {
                     // Play SFX
                     audioType.playSFX("TileDrop");
                     gameController.Instance.tileUsed();
-                    tilePos.pos = grids[i].getGridPos();
+                    posType tempPos = tilePos.pos;
+                    tempPos.position = grids[i].getGridPos();
+                    tempPos.layer = layer - 1;
+                    tilePos.pos = tempPos;
                     // Trigger any effect the tile has
                     moveManagerType.Instance.addMove(new moveType(this, ref grids[i]));
                     break;
@@ -217,7 +252,10 @@ namespace png
                     scaleOnDrop();
 
                     // Return tile to inventory box
-                    tilePos.pos = inventoryPos;
+                    posType tempPos = tilePos.pos;
+                    tempPos.position = inventoryPos;
+                    tempPos.layer = layer - 1;
+                    tilePos.pos= tempPos;
                 }
             }
         }
@@ -236,7 +274,7 @@ namespace png
         {
             if (isTargetScale(1.04f)) { return; }
 
-            startScale = getCurrentScale(); // Store current scale before scaling
+            //startScale = getCurrentScale(); // Store current scale before scaling
             targetScale = 1.04f;
             isScaling = true;
         }
@@ -246,7 +284,7 @@ namespace png
         {
             if (isTargetScale(0.64f)) { return; }
 
-            startScale = getCurrentScale(); // Store current scale before scaling
+            //startScale = getCurrentScale(); // Store current scale before scaling
             targetScale = 0.64f;
             isScaling = true;
         }
@@ -285,6 +323,30 @@ namespace png
             else
             {
                 return false;
+            }
+        }
+
+        private void useTextBox()
+        {
+            gameController.Instance.defaultTextbox.useTextBox(this);
+            for (int i = 0; i < 2; ++i)
+            {
+                colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+                color.a = 0;
+                colorClass.color = color;
+            }
+        }
+
+        private void releaseTextBox()
+        {
+            gameController.Instance.defaultTextbox.releaseTextBox();
+            for (int i = 2; i < textRefEntity.Count(); ++i)
+            {
+                colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
+                colorType color = colorClass.color;
+                color.a = 0;
+                colorClass.color = color;
             }
         }
     }

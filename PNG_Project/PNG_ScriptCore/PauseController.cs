@@ -177,7 +177,7 @@ namespace png
                 getTextureSize(out vector2DType textureSize);
 
                 #region Resume
-                if (Utility.isAonB(mousePos, resumeBtn.pos, resumeTexSize.x, resumeTexSize.y))
+                if (Utility.isAonB(mousePos, resumeBtn.pos.position, resumeTexSize.x, resumeTexSize.y))
                 {
                     if (!onUIResume)
                     {
@@ -207,7 +207,7 @@ namespace png
                 #endregion
 
                 #region Options
-                if (Utility.isAonB(mousePos, optionsBtn.pos, optionTexSize.x, optionTexSize.y))
+                if (Utility.isAonB(mousePos, optionsBtn.pos.position, optionTexSize.x, optionTexSize.y))
                 {
                     if (!onUIOptions)
                     {
@@ -233,7 +233,7 @@ namespace png
                 #endregion
 
                 #region Quit
-                if (Utility.isAonB(mousePos, quitBtn.pos, quitTexSize.x, quitTexSize.y))
+                if (Utility.isAonB(mousePos, quitBtn.pos.position, quitTexSize.x, quitTexSize.y))
                 {
                     if (!onUIQuit)
                     {
@@ -292,7 +292,7 @@ namespace png
                 getTextureSize(out vector2DType textureSize);
 
                 // check if mouse is on back button
-                if (Utility.isAonB(mousePos, backBtn.pos, backTexSize.x, backTexSize.y))
+                if (Utility.isAonB(mousePos, backBtn.pos.position, backTexSize.x, backTexSize.y))
                 {
                     if (!onUIBack)
                     {
@@ -322,7 +322,7 @@ namespace png
                 Console.WriteLine($"Current BGM Volume: {currentVolume}");
 
                 // music +
-                if (Utility.isAonB(mousePos, musicPlusButton.pos, musicPlusTexSize.x, musicPlusTexSize.y))
+                if (Utility.isAonB(mousePos, musicPlusButton.pos.position, musicPlusTexSize.x, musicPlusTexSize.y))
                 {
                     if (!musicOnUIPlus)
                     {
@@ -351,7 +351,7 @@ namespace png
                 }
 
                 // music -
-                if (Utility.isAonB(mousePos, musicMinusButton.pos, musicMinusTexSize.x, musicMinusTexSize.y))
+                if (Utility.isAonB(mousePos, musicMinusButton.pos.position, musicMinusTexSize.x, musicMinusTexSize.y))
                 {
                     if (!musicOnUIMinus)
                     {
@@ -383,7 +383,7 @@ namespace png
                 Console.WriteLine($"Current SFX Volume: {currentSFXVolume}");
 
                 // sfx +
-                if (Utility.isAonB(mousePos, sfxPlusButton.pos, sfxPlusTexSize.x, sfxPlusTexSize.y))
+                if (Utility.isAonB(mousePos, sfxPlusButton.pos.position, sfxPlusTexSize.x, sfxPlusTexSize.y))
                 {
                     if (!sfxOnUIPlus)
                     {
@@ -409,7 +409,7 @@ namespace png
                 }
 
                 // sfx -
-                if (Utility.isAonB(mousePos, sfxMinusButton.pos, sfxMinusTexSize.x, sfxMinusTexSize.y))
+                if (Utility.isAonB(mousePos, sfxMinusButton.pos.position, sfxMinusTexSize.x, sfxMinusTexSize.y))
                 {
                     if (!sfxOnUIMinus)
                     {
@@ -440,12 +440,12 @@ namespace png
                 {
                     textureComponentType tileTex = bgmEntity[i].getComponent<textureComponentType>();
                     textureType newTex = tileTex.texture;
-                    newTex.textureName = i < (currentVolume * 10) ? "volHighlighted" : "volDefault";
+                    newTex.textureName = i < (int)(currentVolume * 10) ? "volHighlighted" : "volDefault";
                     tileTex.texture = newTex;
 
                     tileTex = sfxEntity[i].getComponent<textureComponentType>();
                     newTex = tileTex.texture;
-                    newTex.textureName = i < (currentSFXVolume * 10) ? "volHighlighted" : "volDefault";
+                    newTex.textureName = i < (int)(currentSFXVolume * 10) ? "volHighlighted" : "volDefault";
                     tileTex.texture = newTex;
                 }
 
