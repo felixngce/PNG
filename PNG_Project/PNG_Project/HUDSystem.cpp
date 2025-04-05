@@ -482,12 +482,11 @@ namespace png
 	void HUDSystem::focusCallBack(GLFWwindow* window, int focused) {
 		if ((InputHandler::altIsPressed || (InputHandler::ctrlIsPressed && InputHandler::altIsPressed)) && !focused)  {
 			glfwIconifyWindow(window);
-			if (currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kPlay) {
-				currentContextType::getInstance().getSceneContext().setState(testSceneStateType::kPause);
-			}
+			currentContextType::getInstance().getSceneContext().offFocusSetState();
 		}
 		else if (focused) {
-			currentContextType::getInstance().getSceneContext().setState(testSceneStateType::kPlay);
+			//if prev play
+			currentContextType::getInstance().getSceneContext().focusSetState();
 		}
 	}
 
@@ -685,7 +684,7 @@ namespace png
 
 		gui::load();
 
-		ImGui::Begin("Dockspace", nullptr, (ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize));
+		ImGui::Begin("Dockspace", nullptr);
 		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
 		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
 

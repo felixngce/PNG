@@ -171,15 +171,15 @@
                 "id": 4
             },
             "Color Component": {
-                "r": 0.1413162350654602,
-                "g": 0.8974632620811462,
-                "b": 0.011303246021270752,
+                "r": 0.13585563004016876,
+                "g": 0.8980392217636108,
+                "b": 0.010565166361629963,
                 "a": 1.0
             },
             "Position Component": {
-                "x": -1780.3690185546875,
+                "x": 0.0,
                 "y": 0.0,
-                "z": 2
+                "z": 1
             },
             "Transform Matrix": {
                 "Scale": {
@@ -193,7 +193,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 4704.0,
+                "Width": 1920.0,
                 "Height": 1080.0
             },
             "Script Component": {
@@ -593,8 +593,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1490.0,
-                "Height": 2766.0
+                "Width": 1417.0,
+                "Height": 2903.0
             },
             "Name Component": {
                 "Entity Name": "creditsList"

@@ -50,10 +50,10 @@ namespace png
 
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void positionComponentGetData(ulong entityID, out vector2DType position);
+        internal extern static void positionComponentGetData(ulong entityID, out posType position);
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
-        internal extern static void positionComponenSetData(ulong entityID, ref vector2DType position);
+        internal extern static void positionComponenSetData(ulong entityID, ref posType position);
 
         [MethodImplAttribute(MethodImplOptions.InternalCall)]
         internal extern static void xformComponentGetData(ulong entityID, out xFormType position);

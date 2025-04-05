@@ -69,7 +69,7 @@ namespace png {
 	
 	struct positionComponentType {
 		Vector2DType pos;
-		size_t layer{};
+		size_t layer;
 
 		bool operator==(const positionComponentType& other) const;
 	};
