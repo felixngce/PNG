@@ -38,23 +38,24 @@ namespace png
         protected virtual void onCreate()
         {
             bgPos = getComponent<positionComponentType>();
-            startPos = bgPos.pos;
+            startPos = bgPos.pos.position;
         }
 
         protected virtual void onUpdate(double dt)
         {
-            vector2DType bgPosVector = bgPos.pos;
+            posType tempPos = bgPos.pos;
 
             // Slide slowly to the left
-            if (bgPosVector.x > endX)
+            if (tempPos.position.x > endX)
             {
-                bgPosVector.x -= slideSpeed * (float)dt;
-                bgPos.pos = bgPosVector;
+                tempPos.position.x -= slideSpeed * (float)dt;
+                bgPos.pos = tempPos;
             }
             else
             {
                 // Reloop pos
-                bgPos.pos = startPos;
+                tempPos.position = startPos;
+                bgPos.pos = tempPos;
             }
         }
     }

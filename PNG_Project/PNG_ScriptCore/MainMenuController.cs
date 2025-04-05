@@ -169,7 +169,7 @@ namespace png
 
 
                 // for credits button
-                if (Utility.isAonB(mousePos, creditsBtn.pos, textureSize.x, textureSize.y))
+                if (Utility.isAonB(mousePos, creditsBtn.pos.position, textureSize.x, textureSize.y))
                 {
                     if (!onUICredits)
                     {
@@ -191,7 +191,7 @@ namespace png
                 }
 
                 // for start button
-                if (Utility.isAonB(mousePos, startBtn.pos, textureSize.x, textureSize.y))
+                if (Utility.isAonB(mousePos, startBtn.pos.position, textureSize.x, textureSize.y))
                 {
                     if (!onUIStart)
                     {
@@ -213,7 +213,7 @@ namespace png
                 }
 
                 // for quit button
-                if (Utility.isAonB(mousePos, quitBtn.pos, textureSize.x, textureSize.y))
+                if (Utility.isAonB(mousePos, quitBtn.pos.position, textureSize.x, textureSize.y))
                 {
                     if (!onUIQuit)
                     {
@@ -279,7 +279,7 @@ namespace png
 
 
                 // on yes
-                if (Utility.isAonB(mousePos, yesBtn.pos, yesTexSize.x, yesTexSize.y))
+                if (Utility.isAonB(mousePos, yesBtn.pos.position, yesTexSize.x, yesTexSize.y))
                 {
                     if (!onUIYes)
                     {
@@ -302,7 +302,7 @@ namespace png
 
 
                 // on no
-                if (Utility.isAonB(mousePos, noBtn.pos, noTexSize.x, noTexSize.y))
+                if (Utility.isAonB(mousePos, noBtn.pos.position, noTexSize.x, noTexSize.y))
                 {
                     if (!onUINo)
                     {
@@ -378,9 +378,9 @@ namespace png
 
                 // y pos from 0 to 1100
                 positionComponentType posClass = refEntity[14].getComponent<positionComponentType>();
-                vector2DType pos = posClass.pos;
-                pos.y = yPos;
-                posClass.pos = pos;
+                posType tempPos = posClass.pos;
+                tempPos.position.y = yPos;
+                posClass.pos = tempPos;
 
                 // show credits entity
                 for (int i = 13; i <= 15; i++)
@@ -398,7 +398,7 @@ namespace png
 
 
                 // on back
-                if (Utility.isAonB(mousePos, backBtn.pos, backTexSize.x, backTexSize.y))
+                if (Utility.isAonB(mousePos, backBtn.pos.position, backTexSize.x, backTexSize.y))
                 {
                     if (!onUIBack)
                     {

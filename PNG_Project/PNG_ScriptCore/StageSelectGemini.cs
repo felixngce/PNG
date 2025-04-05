@@ -367,7 +367,7 @@ namespace png
             inputType.getCurMousePos(out vector2DType mousePos);
             //mousePos.y -= 1060f;
             #region Level 1 Button
-            if (Utility.isAonB(mousePos, Level_1_Btn.pos, TexSize_1.x, TexSize_1.y))
+            if (Utility.isAonB(mousePos, Level_1_Btn.pos.position, TexSize_1.x, TexSize_1.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -411,7 +411,7 @@ namespace png
             #endregion
 
             #region Level 2 Button
-            if (Utility.isAonB(mousePos, Level_2_Btn.pos, TexSize_2.x, TexSize_2.y))
+            if (Utility.isAonB(mousePos, Level_2_Btn.pos.position, TexSize_2.x, TexSize_2.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -454,7 +454,7 @@ namespace png
             #endregion
 
             #region Level 3 Button
-            if (Utility.isAonB(mousePos, Level_3_Btn.pos, TexSize_3.x, TexSize_3.y))
+            if (Utility.isAonB(mousePos, Level_3_Btn.pos.position, TexSize_3.x, TexSize_3.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -502,7 +502,7 @@ namespace png
             #endregion
 
             #region Level 4 Button
-            if (Utility.isAonB(mousePos, Level_4_Btn.pos, TexSize_4.x, TexSize_4.y))
+            if (Utility.isAonB(mousePos, Level_4_Btn.pos.position, TexSize_4.x, TexSize_4.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -552,7 +552,7 @@ namespace png
             #endregion
 
             #region Level 5 Button
-            if (Utility.isAonB(mousePos, Level_5_Btn.pos, TexSize_5.x, TexSize_5.y))
+            if (Utility.isAonB(mousePos, Level_5_Btn.pos.position, TexSize_5.x, TexSize_5.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -599,7 +599,7 @@ namespace png
             #endregion
 
             #region Level 6 Button
-            if (Utility.isAonB(mousePos, Level_6_Btn.pos, TexSize_6.x, TexSize_6.y))
+            if (Utility.isAonB(mousePos, Level_6_Btn.pos.position, TexSize_6.x, TexSize_6.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -646,7 +646,7 @@ namespace png
             #endregion
 
             #region Level 7 Button
-            if (Utility.isAonB(mousePos, Level_7_Btn.pos, TexSize_7.x, TexSize_7.y))
+            if (Utility.isAonB(mousePos, Level_7_Btn.pos.position, TexSize_7.x, TexSize_7.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -693,7 +693,7 @@ namespace png
             #endregion
 
             #region Level 8 Button
-            if (Utility.isAonB(mousePos, Level_8_Btn.pos, TexSize_8.x, TexSize_8.y))
+            if (Utility.isAonB(mousePos, Level_8_Btn.pos.position, TexSize_8.x, TexSize_8.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -742,7 +742,7 @@ namespace png
             #region deleted level buttons
             /*
             #region Level 9 Button
-            if (Utility.isAonB(mousePos, Level_9_Btn.pos, TexSize_9.x, TexSize_9.y))
+            if (Utility.isAonB(mousePos, Level_9_Btn.pos.position, TexSize_9.x, TexSize_9.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -790,7 +790,7 @@ namespace png
 
 
             #region Level 10 Button
-            if (Utility.isAonB(mousePos, Level_10_Btn.pos, TexSize_10.x, TexSize_10.y))
+            if (Utility.isAonB(mousePos, Level_10_Btn.pos.position, TexSize_10.x, TexSize_10.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -837,7 +837,7 @@ namespace png
             #endregion
 
             #region Level 11 Button
-            if (Utility.isAonB(mousePos, Level_11_Btn.pos, TexSize_11.x, TexSize_11.y))
+            if (Utility.isAonB(mousePos, Level_11_Btn.pos.position, TexSize_11.x, TexSize_11.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -884,7 +884,7 @@ namespace png
             #endregion
 
             #region Level 12 Button
-            if (Utility.isAonB(mousePos, Level_12_Btn.pos, TexSize_12.x, TexSize_12.y))
+            if (Utility.isAonB(mousePos, Level_12_Btn.pos.position, TexSize_12.x, TexSize_12.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;
@@ -932,7 +932,7 @@ namespace png
             */
             #endregion
             #region Back Button
-            if (Utility.isAonB(mousePos, back_Btn.pos, TexSize_backBtn.x, TexSize_backBtn.y))
+            if (Utility.isAonB(mousePos, back_Btn.pos.position, TexSize_backBtn.x, TexSize_backBtn.y))
             {
                 textureComponentType tileTex = getComponent<textureComponentType>();
                 textureType newTex = tileTex.texture;

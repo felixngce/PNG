@@ -152,7 +152,7 @@ namespace png
                             }
                         }
                         entityType gridEntity = new entityType((ulong)leftRefData[y][x]);
-                        grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
+                        grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos.position, gridType, gridEntity.entityID);
                     }
                     leftGrids[entityIndex] = grid;
                 }
@@ -201,7 +201,7 @@ namespace png
                         }
                         //Set the gridtype to exist but empty (0), or exist with tile(1)
                         entityType gridEntity = new entityType((ulong)rightRefData[y][x]);
-                        grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos, gridType, gridEntity.entityID);
+                        grid = new boardGrid(tileEntity, coord, gridEntity.getComponent<positionComponentType>().pos.position, gridType, gridEntity.entityID);
                     }
                     rightGrids[entityIndex] = grid;
                 }

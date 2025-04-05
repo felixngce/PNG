@@ -46,7 +46,7 @@ namespace png
         public void handleTileMove(entityType tileEntity)
         {
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
-            startSmoothMovement(tileEntity, tilePos.pos, gridVec, moveDuration);
+            startSmoothMovement(tileEntity, tilePos.pos.position, gridVec, moveDuration);
         }
 
         private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration)
@@ -58,18 +58,20 @@ namespace png
 
             BoardController.Instance.setIsTileMoving(true);
 
+            posType tempPos = tilePos.pos;
             while (elapsedTime < duration)
             {
                 double t = elapsedTime / duration;
                 t = easeOutExpo((float)t); // Custom easing
-
-                tilePos.pos = lerp(startVec, targetVec, (float)t);
+                tempPos.position = lerp(startVec, targetVec, (float)t);
+                tilePos.pos = tempPos;
 
                 await Task.Delay((int)(frameTime * 1000));
                 elapsedTime += frameTime;
             }
 
-            tilePos.pos = targetVec;
+            tempPos.position = targetVec;
+            tilePos.pos = tempPos;
             activeTileEntity = tileEntity;
             BoardController.Instance.setIsTileMoving(false);
 

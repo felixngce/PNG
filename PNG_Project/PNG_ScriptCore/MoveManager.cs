@@ -13,12 +13,12 @@ namespace png
             this.grid = grid;
         }
 
-        public virtual void execute()
+        public void execute()
         {
             tile.triggerEffect(grid, true);
-        }
-
-        public virtual void undo()
+        } 
+        
+        public void undo()
         {
             tile.undo(grid);
             gameController.Instance.undoTileUsed();
@@ -29,26 +29,26 @@ namespace png
         protected boardGrid grid = null;
     }
 
-    internal class crackedMoveType : moveType
-    {
-        public crackedMoveType(Tile tile, ref boardGrid grid) : base(tile, ref grid)
-        {
-            this.tile = tile;
-            this.grid = grid;
-        }
+    //internal class crackedMoveType : moveType
+    //{
+        //public crackedMoveType(Tile tile, ref boardGrid grid) : base(tile, ref grid)
+        //{
+            //this.tile = tile;
+            //this.grid = grid;
+        //}
 
-        public override void execute()
-        {
-            TileCracked tileCracked = tile as TileCracked;
-            tileCracked.breakTile();
-        }
+        //public override void execute()
+        //{
+            //TileCracked tileCracked = tile as TileCracked;
+            //tileCracked.breakTile();
+        //}
 
-        public override void undo()
-        {
-            TileCracked tileCracked = tile as TileCracked;
-            tileCracked.reverseBreakTile();
-        }
-    }
+        //public override void undo()
+        //{
+            //TileCracked tileCracked = tile as TileCracked;
+            //tileCracked.reverseBreakTile();
+        //}
+    //}
 
     internal class moveManagerType
     {

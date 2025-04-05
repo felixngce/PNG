@@ -140,7 +140,7 @@ namespace png
                     inputType.getCurMousePos(out vector2DType mousePos);
                     hoveredGrid.getTextureSize(out vector2DType texSize);
 
-                    bool isHover = Utility.isAonB(mousePos, hoveredGrid.getComponent<positionComponentType>().pos, texSize.x, texSize.y);
+                    bool isHover = Utility.isAonB(mousePos, hoveredGrid.getComponent<positionComponentType>().pos.position, texSize.x, texSize.y);
 
                     if (isHover)
                     {

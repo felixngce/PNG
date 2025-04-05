@@ -44,6 +44,9 @@ namespace png {
 		void setTransitionState(transitionStateType state);
 		transitionStateType getTransitionState();
 
+		void offFocusSetState();
+		void focusSetState();
+
 		void setTransitionTime(double length);
 		double getTransitionTime();
 	public:
@@ -54,6 +57,7 @@ namespace png {
 		transitionStateType transitionState{ transitionStateType::kNone };
 		double transitionTime{};
 		
+		testSceneStateType stateBeforeOffFocus;
 	};
 	
 	class windowContextType {
