@@ -41,7 +41,7 @@ namespace png
 
         private float scaleTime = 1f;
         private float elapsedTime = 0f;
-        private float startScale = 0.64f; // Store initial scale
+        //private float startScale = 0.64f; // Store initial scale
         private float targetScale;
         protected bool enable = true;
 
@@ -236,7 +236,7 @@ namespace png
         {
             if (isTargetScale(1.04f)) { return; }
 
-            startScale = getCurrentScale(); // Store current scale before scaling
+            //startScale = getCurrentScale(); // Store current scale before scaling
             targetScale = 1.04f;
             isScaling = true;
         }
@@ -246,7 +246,7 @@ namespace png
         {
             if (isTargetScale(0.64f)) { return; }
 
-            startScale = getCurrentScale(); // Store current scale before scaling
+            //startScale = getCurrentScale(); // Store current scale before scaling
             targetScale = 0.64f;
             isScaling = true;
         }

@@ -68,6 +68,7 @@ namespace png
             base.undo(targetGrid);
             BoardController.Instance.handleTileSwap(oppositeGrid, targetGrid);
         }
+
         public override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
             oppositeGrid = BoardController.Instance.getOppositeGrid(activeGrid);
