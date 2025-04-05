@@ -607,7 +607,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileStar",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    65,
+                    66,
+                    67,
+                    68
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_White_Star_1"
@@ -651,7 +656,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileStar",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    65,
+                    66,
+                    67,
+                    68
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_White_Star_2"
@@ -1500,8 +1510,8 @@
                 "id": 37
             },
             "Color Component": {
-                "r": 0.6606526970863342,
-                "g": 0.6423990726470947,
+                "r": 0.658823549747467,
+                "g": 0.6431372761726379,
                 "b": 0.6941176652908325,
                 "a": 1.0
             },
@@ -2650,7 +2660,7 @@
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": "Text 1"
+                "Entity Name": "Drag ile...Text"
             },
             "Text Component": {
                 "Text": "Drag tiles to make both boards",
@@ -2693,7 +2703,7 @@
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": "Text 2"
+                "Entity Name": "mirror one another...text"
             },
             "Text Component": {
                 "Text": "mirror one another",
@@ -2736,7 +2746,7 @@
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": "Text 3"
+                "Entity Name": "place on...text"
             },
             "Text Component": {
                 "Text": "Place on an empty grid",
@@ -2779,7 +2789,7 @@
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "whiteStarHeader"
             }
         },
         {

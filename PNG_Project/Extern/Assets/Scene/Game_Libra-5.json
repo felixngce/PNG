@@ -384,7 +384,12 @@
             },
             "Script Component": {
                 "Script Name": "png.tileUp",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    54,
+                    55,
+                    56,
+                    57
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_Up_1"
@@ -1073,8 +1078,8 @@
                 "id": 26
             },
             "Color Component": {
-                "r": 0.6606526970863342,
-                "g": 0.6423990726470947,
+                "r": 0.658823549747467,
+                "g": 0.6431372761726379,
                 "b": 0.6941176652908325,
                 "a": 1.0
             },
@@ -2223,7 +2228,7 @@
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": "Text 1"
+                "Entity Name": "Drag tile....text"
             },
             "Text Component": {
                 "Text": "Drag tiles to make both boards",
@@ -2266,7 +2271,7 @@
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": "Text 2"
+                "Entity Name": "mirror one...text"
             },
             "Text Component": {
                 "Text": "mirror one another",
@@ -2309,7 +2314,7 @@
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": "Text 3"
+                "Entity Name": "move on...text"
             },
             "Text Component": {
                 "Text": "Move an existing tile up by 1 grid",
@@ -2352,7 +2357,7 @@
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "UpHeader"
             }
         },
         {
