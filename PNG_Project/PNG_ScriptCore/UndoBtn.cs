@@ -26,7 +26,7 @@ namespace png
             if (moveManagerType.Instance.isUndoable())
             {
                 inputType.getCurMousePos(out vector2DType mousePos);
-                if (Utility.isAonB(mousePos, getComponent<positionComponentType>().pos, textureSize.x, textureSize.y))
+                if (Utility.isAonB(mousePos, getComponent<positionComponentType>().pos.position, textureSize.x, textureSize.y))
                 {
                     btnState = btnStateType.kHover;
                 }

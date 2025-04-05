@@ -101,7 +101,7 @@ namespace png
             if (skipBtnPos == null) return;
 
             // Check if mouse is on the "skip button" and not anywhere else
-            if (isInteractable && Utility.isAonB(mousePos, skipBtnPos.pos, texSize.x, texSize.y) || (inputType.isKeyClicked(keycodeType.kS)))
+            if (isInteractable && Utility.isAonB(mousePos, skipBtnPos.pos.position, texSize.x, texSize.y) || (inputType.isKeyClicked(keycodeType.kS)))
             {
                 ToggleSkipTexture(true);
 

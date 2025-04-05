@@ -132,9 +132,10 @@ namespace png
             hideNumberOfLevelsCompleted("Libra", 8);
             centrePieceVisible(true);
 
-            
-            
-            
+            toggleHighlightGeminiButton(false);
+
+
+
         }
 
         void onUpdate(double dt)
@@ -144,6 +145,7 @@ namespace png
             if (entering)
             {
                 entering = !sceneType.enterSceneTransition(enterTransitionFunction, transEntity, dt, 1.5);
+                return;
             }
             #endregion
             #region Start Game
@@ -171,7 +173,7 @@ namespace png
             inputType.getCurMousePos(out vector2DType mousePos);
 
             #region Libra Button
-            if (Utility.isAonB(mousePos, libraBtn.pos, libraTexSize.x, libraTexSize.y))
+            if (Utility.isAonB(mousePos, libraBtn.pos.position, libraTexSize.x, libraTexSize.y))
             {
                 Console.WriteLine("hello");
                 if (!onUILibra)
@@ -200,7 +202,7 @@ namespace png
             #endregion
 
             #region Gemini Button
-            if (Utility.isAonB(mousePos, geminiBtn.pos, geminiTexSize.x, geminiTexSize.y))
+            if (Utility.isAonB(mousePos, geminiBtn.pos.position, geminiTexSize.x, geminiTexSize.y))
             {
                 if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
                 {
@@ -251,7 +253,7 @@ namespace png
             }
 
             #region Back Button
-            if (Utility.isAonB(mousePos, backBtn.pos, backBtnTexSize.x, backBtnTexSize.y))
+            if (Utility.isAonB(mousePos, backBtn.pos.position, backBtnTexSize.x, backBtnTexSize.y))
             {
                 if (!onUIBackBtn)
                 {
@@ -297,7 +299,8 @@ namespace png
                 */
                 // If image hasn't reached target position
 
-                vector2DType currentPos = geminiUnlockedImg.pos;
+                posType tempPos = geminiUnlockedImg.pos;
+                vector2DType currentPos = tempPos.position;
 
                 if (currentPos.x > targetX)
                 {
@@ -307,7 +310,8 @@ namespace png
                     if (currentPos.x < targetX)
                         currentPos.x = targetX;
 
-                    geminiUnlockedImg.pos = currentPos;
+                    tempPos.position = currentPos;
+                    geminiUnlockedImg.pos = tempPos;
                 }
 
 
@@ -324,7 +328,8 @@ namespace png
                         */
                         // Hide the image by moving it back off screen
                         currentPos.x = 1180.53f;
-                        geminiUnlockedImg.pos = currentPos;
+                        tempPos.position = currentPos;
+                        geminiUnlockedImg.pos = tempPos;
 
                         showGeminiImage = false;
 

@@ -446,12 +446,11 @@ namespace png
 	void HUDSystem::focusCallBack(GLFWwindow* window, int focused) {
 		if ((InputHandler::altIsPressed || (InputHandler::ctrlIsPressed && InputHandler::altIsPressed)) && !focused)  {
 			glfwIconifyWindow(window);
-			if (currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kPlay) {
-				currentContextType::getInstance().getSceneContext().setState(testSceneStateType::kPause);
-			}
+			currentContextType::getInstance().getSceneContext().offFocusSetState();
 		}
 		else if (focused) {
-			currentContextType::getInstance().getSceneContext().setState(testSceneStateType::kPlay);
+			//if prev play
+			currentContextType::getInstance().getSceneContext().focusSetState();
 		}
 	}
 
