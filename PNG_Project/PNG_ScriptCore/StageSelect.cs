@@ -46,17 +46,55 @@ namespace png
         bool onUIBackBtn = false;
         bool onUIAquarius = false;
 
+        private positionComponentType backBtn;
+        private positionComponentType blackScreen;
+
         private positionComponentType libraBtn;
         private positionComponentType geminiBtn;
         private positionComponentType aquariusBtn;
-        private positionComponentType backBtn;
-        private positionComponentType blackScreen;
+        private positionComponentType scorpioBtn;
+        private positionComponentType cancerBtn;
+        private positionComponentType piscesBtn;
+        private positionComponentType taurusBtn;
+        private positionComponentType virgoBtn;
+        private positionComponentType capricornBtn;
+        private positionComponentType ariesBtn;
+        private positionComponentType leoBtn;
+        private positionComponentType saggiBtn;
+
+        private xformComponentType libraBtnScale;
+        private xformComponentType geminiBtnScale;
+        private xformComponentType aquariusBtnScale;
+        private xformComponentType scorpioBtnScale;
+        private xformComponentType cancerBtnScale;
+        private xformComponentType piscesBtnScale;
+        private xformComponentType taurusBtnScale;
+        private xformComponentType virgoBtnScale;
+        private xformComponentType capricornBtnScale;
+        private xformComponentType ariesBtnScale;
+        private xformComponentType leoBtnScale;
+        private xformComponentType saggiBtnScale;
+        private xformComponentType wheelOuterBtnScale;
+        private xformComponentType wheelInnerBtnScale;
+        private xformComponentType girlCenterPieceScale;
+        bool hasScrolledUp = false; bool hasScrolledDown = true;
+
+        
+        private vector2DType backBtnTexSize;
+        private vector2DType blackScreenTexSize;
 
         private vector2DType libraTexSize;
         private vector2DType geminiTexSize;
         private vector2DType aquariusTexSize;
-        private vector2DType backBtnTexSize;
-        private vector2DType blackScreenTexSize;
+        private vector2DType scorpioTexSize;
+        private vector2DType cancerTexSize;
+        private vector2DType piscesTexSize;
+        private vector2DType taurusTexSize;
+        private vector2DType virgoTexSize;
+        private vector2DType capricornTexSize;
+        private vector2DType ariesTexSize;
+        private vector2DType leoTexSize;
+        private vector2DType saggiTexSize;
 
         private textComponentType stageCounterText;
         private textComponentType levelCompleteText;
@@ -104,9 +142,11 @@ namespace png
 
             libraBtn = refEntity[0].getComponent<positionComponentType>();
             refEntity[0].getTextureSize(out libraTexSize);
+            libraBtnScale = refEntity[0].getComponent<xformComponentType>();
 
             geminiBtn = refEntity[1].getComponent<positionComponentType>();
             refEntity[1].getTextureSize(out geminiTexSize);
+            geminiBtnScale = refEntity[1].getComponent<xformComponentType>();
 
             backBtn = refEntity[2].getComponent<positionComponentType>();
             refEntity[2].getTextureSize(out backBtnTexSize);
@@ -125,11 +165,54 @@ namespace png
             levelCompleteText = refEntity[6].getComponent<textComponentType>();
 
             girlCenterPiece = refEntity[7].getComponent<colorComponentType>();
+            girlCenterPieceScale = refEntity[7].getComponent<xformComponentType>();
 
             libraText = refEntity[8].getComponent<textComponentType>();
 
             aquariusBtn = refEntity[9].getComponent<positionComponentType>();
             refEntity[9].getTextureSize(out aquariusTexSize);
+            aquariusBtnScale = refEntity[9].getComponent<xformComponentType>();
+
+            scorpioBtn = refEntity[10].getComponent<positionComponentType>();
+            refEntity[10].getTextureSize(out scorpioTexSize);
+            scorpioBtnScale = refEntity[10].getComponent<xformComponentType>();
+
+            cancerBtn = refEntity[11].getComponent<positionComponentType>();
+            refEntity[11].getTextureSize(out cancerTexSize);
+            cancerBtnScale = refEntity[11].getComponent<xformComponentType>();
+
+            piscesBtn = refEntity[12].getComponent<positionComponentType>();
+            refEntity[12].getTextureSize(out piscesTexSize);
+            piscesBtnScale = refEntity[12].getComponent<xformComponentType>();
+
+            taurusBtn = refEntity[13].getComponent<positionComponentType>();
+            refEntity[13].getTextureSize(out taurusTexSize);
+            taurusBtnScale = refEntity[13].getComponent<xformComponentType>();
+
+            virgoBtn = refEntity[14].getComponent<positionComponentType>();
+            refEntity[14].getTextureSize(out virgoTexSize);
+            virgoBtnScale = refEntity[14].getComponent<xformComponentType>();
+
+            capricornBtn = refEntity[15].getComponent<positionComponentType>();
+            refEntity[15].getTextureSize(out capricornTexSize);
+            capricornBtnScale = refEntity[15].getComponent<xformComponentType>();
+
+            ariesBtn = refEntity[16].getComponent<positionComponentType>();
+            refEntity[16].getTextureSize(out ariesTexSize);
+            ariesBtnScale = refEntity[16].getComponent<xformComponentType>();
+
+            leoBtn = refEntity[17].getComponent<positionComponentType>();
+            refEntity[17].getTextureSize(out leoTexSize);
+            leoBtnScale = refEntity[17].getComponent<xformComponentType>();
+
+            saggiBtn = refEntity[18].getComponent<positionComponentType>();
+            refEntity[18].getTextureSize(out saggiTexSize);
+            saggiBtnScale = refEntity[18].getComponent<xformComponentType>();
+
+            wheelOuterBtnScale = refEntity[19].getComponent<xformComponentType>();
+
+            wheelInnerBtnScale = refEntity[20].getComponent<xformComponentType>();
+
 
 
             cameraType.setPosition(cameraType.defaultCameraPos);
@@ -184,7 +267,7 @@ namespace png
             inputType.getCurMousePos(out vector2DType mousePos);
 
             #region Libra Button
-            if (Utility.isAonB(mousePos, libraBtn.pos, libraTexSize.x, libraTexSize.y))
+            if (Utility.isAonB(mousePos, libraBtn.pos, libraTexSize.x, libraTexSize.y) && !hasScrolledUp)
             {
                 Console.WriteLine("hello");
                 if (!onUILibra)
@@ -213,7 +296,7 @@ namespace png
             #endregion
 
             #region Gemini Button
-            if (Utility.isAonB(mousePos, geminiBtn.pos, geminiTexSize.x, geminiTexSize.y))
+            if (Utility.isAonB(mousePos, geminiBtn.pos, geminiTexSize.x, geminiTexSize.y) && !hasScrolledUp)
             {
                 if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
                 {
@@ -250,7 +333,7 @@ namespace png
             #endregion
 
             #region Aquarius Button
-            if (Utility.isAonB(mousePos, aquariusBtn.pos, aquariusTexSize.x, aquariusTexSize.y))
+            if (Utility.isAonB(mousePos, aquariusBtn.pos, aquariusTexSize.x, aquariusTexSize.y) && !hasScrolledUp)
             {
                 if (!ProgressionController.AreAllLevelsCompleted("Gemini", 8))
                 {
@@ -279,7 +362,7 @@ namespace png
             {
                 if (onUIAquarius)
                 {
-                    hideNumberOfLevelsCompleted("Aquarius", 12);
+                    hideNumberOfLevelsCompleted("Aquarius", 8);
                 }
                 toggleHighlightAquariusButton(false);
                 onUIAquarius = false;
@@ -287,13 +370,82 @@ namespace png
             #endregion
 
             inputType.mouseScroll(out double xoffSet, out double yOffset);
-            if (xoffSet > 0)
+            if (xoffSet > 0 && !hasScrolledUp)
             {
+                hasScrolledUp = true;
+                hasScrolledDown = false;
+
                 Console.WriteLine("scroll up");
+                float scaleMultiplier = 1.6393f; // You can change this to any factor you like
+
+                // Create a list of all the xform components
+                xformComponentType[] buttonScales = new xformComponentType[]
+                {
+                    libraBtnScale, geminiBtnScale, girlCenterPieceScale, aquariusBtnScale,
+                    scorpioBtnScale, cancerBtnScale, piscesBtnScale, taurusBtnScale,
+                    virgoBtnScale, capricornBtnScale, ariesBtnScale, leoBtnScale,
+                    saggiBtnScale, wheelOuterBtnScale, wheelInnerBtnScale
+                };
+
+                foreach (var xform in buttonScales)
+                {
+                    xFormType tf = xform.transform;
+                    tf.scale.x /= scaleMultiplier;
+                    tf.scale.y /= scaleMultiplier;
+                    xform.transform = tf;
+                }
+
+                // Apply new positions manually
+                libraBtn.pos = new vector2DType(0.00f, -181.00f);
+                geminiBtn.pos = new vector2DType(90.36f, -156.67f);
+                aquariusBtn.pos = new vector2DType(155.82f, -90.22f);
+                scorpioBtn.pos = new vector2DType(180.00f, 0.00f);
+                cancerBtn.pos = new vector2DType(155.82f, 90.22f);
+                piscesBtn.pos = new vector2DType(90.36f, 156.67f);
+                taurusBtn.pos = new vector2DType(0.00f, 181.00f);
+                virgoBtn.pos = new vector2DType(-90.36f, 156.67f);
+                capricornBtn.pos = new vector2DType(-155.82f, 90.22f);
+                ariesBtn.pos = new vector2DType(-180.00f, 0.00f);
+                leoBtn.pos = new vector2DType(-155.82f, -90.22f);
+                saggiBtn.pos = new vector2DType(-90.36f, -156.67f);
             }
-            else if (xoffSet < 0)
+            else if (xoffSet < 0 && !hasScrolledDown)
             {
+                hasScrolledDown = true;
+                hasScrolledUp = false;
                 Console.WriteLine("scroll down");
+                float scaleMultiplier = 1.6393f; // You can change this to any factor you like
+
+                // Create a list of all the xform components
+                xformComponentType[] buttonScales = new xformComponentType[]
+                {
+                    libraBtnScale, geminiBtnScale, girlCenterPieceScale, aquariusBtnScale,
+                    scorpioBtnScale, cancerBtnScale, piscesBtnScale, taurusBtnScale,
+                    virgoBtnScale, capricornBtnScale, ariesBtnScale, leoBtnScale,
+                    saggiBtnScale, wheelOuterBtnScale, wheelInnerBtnScale
+                };
+
+                foreach (var xform in buttonScales)
+                {
+                    xFormType tf = xform.transform;
+                    tf.scale.x *= scaleMultiplier;
+                    tf.scale.y *= scaleMultiplier;
+                    xform.transform = tf;
+                }
+
+                // Apply new positions manually
+                libraBtn.pos = new vector2DType(0.00f, -296.00f);
+                geminiBtn.pos = new vector2DType(148.00f, -258.00f);
+                aquariusBtn.pos = new vector2DType(256.00f, -148.00f);
+                scorpioBtn.pos = new vector2DType(295.50f, 0.00f);
+                cancerBtn.pos = new vector2DType(256.00f, 148.00f);
+                piscesBtn.pos = new vector2DType(148.00f, 258.00f);
+                taurusBtn.pos = new vector2DType(0.00f, 296.00f);
+                virgoBtn.pos = new vector2DType(-148.00f, 258.00f);
+                capricornBtn.pos = new vector2DType(-256.00f, 148.00f);
+                ariesBtn.pos = new vector2DType(-295.00f, 0.00f);
+                leoBtn.pos = new vector2DType(-256.00f, -148.00f);
+                saggiBtn.pos = new vector2DType(-148.00f, -258.00f);
             }
             else
             {
