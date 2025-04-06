@@ -256,10 +256,9 @@ namespace png
             int oppositeGridType = oppositeGrid.getGridType();
 
             audioType.playSFX("TileShortPush"); // Change to swap SFX?
-
+            Console.WriteLine($"prev: Id: {activeGrid.getActiveTile()}, Type: {activeGrid.getGridType()}. Oppo ID: {oppositeGrid.getActiveTile()}, Type: {oppositeGrid.getGridType()}");
             if (oppositeTile != null)
             {
-                oppositeGrid.setActiveTile(activeTile);
                 if (activeTile is TileCracked)
                 {
                     activeGrid.handleTileMove(oppositeTile, true);
@@ -268,6 +267,7 @@ namespace png
                 {
                     activeGrid.handleTileMove(oppositeTile, false);
                 }
+                oppositeGrid.setActiveTile(activeTile);
             }
             else
             {
@@ -284,8 +284,10 @@ namespace png
             {
                 oppositeGrid.handleTileMove(activeTile, false);
             }
-            oppositeGrid.handleTileMove(activeTile, false);
             oppositeGrid.setGridType(activeGridType);
+
+            Console.WriteLine($"after: Id: {activeGrid.getActiveTile()}, Type: {activeGrid.getGridType()}. Oppo ID: {oppositeGrid.getActiveTile()}, Type: {oppositeGrid.getGridType()}");
+
         }
 
         public void handleTileCrack(boardGrid fromGrid, boardGrid toGrid)
