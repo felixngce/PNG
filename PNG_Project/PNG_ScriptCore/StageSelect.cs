@@ -284,7 +284,7 @@ namespace png
             }
             if (transitToAquariusLevelSelect)
             {
-                sceneType.endSceneTransition("Main_Menu", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition("Stage_Select_Aquarius", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -647,10 +647,7 @@ namespace png
 
                 
             }
-            else
-            {
-                Console.WriteLine("no scroll");
-            }
+           
 
             #region Back Button
             if (Utility.isAonB(mousePos, backBtn.pos.position, backBtnTexSize.x, backBtnTexSize.y))

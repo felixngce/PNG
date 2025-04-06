@@ -52,6 +52,7 @@ namespace png
         //Update the txt file
         public void updateProgression() {
 
+            Console.WriteLine("updateProgression() called!\n" + Environment.StackTrace);
             if (gameLevel == null)
             {
                 Console.WriteLine("Error: gameLevel is null!");
@@ -233,6 +234,7 @@ namespace png
         Dictionary<string, List<(string stage, int level)>> levelUnlockMap = new Dictionary<string, List<(string, int)>>()
         {
             { "Libra:3", new List<(string, int)>{ ("Libra", 4), ("Libra", 5)} },  // Completing Stage1 Level 2 unlocks Stage2 Level 0 and Stage1 Level 4
+            { "Aquarius:3", new List<(string, int)>{ ("Aquarius", 4), ("Aquarius", 5)} },  // Completing Stage1 Level 2 unlocks Stage2 Level 0 and Stage1 Level 4
             //{ "Libra:3", new List<(string, int)>{ ("Libra", 5)} },
         };
 
@@ -284,7 +286,8 @@ namespace png
         new List<(string, int, string, int[])>
         {
             // Only unlock Stage1 level 6 if Stage1 levels 4 and 5 are completed
-            ("Libra", 6, "Libra", new int[] { 4, 5 })
+            ("Libra", 6, "Libra", new int[] { 4, 5 }),
+            ("Aquarius", 7, "Aquarius", new int[] { 4, 6 })
         };
         
         private static ProgressionController instance;

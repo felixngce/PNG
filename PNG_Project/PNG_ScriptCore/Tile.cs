@@ -62,7 +62,7 @@ namespace png
             layer = tilePos.pos.layer;
 
             getReferencedEntities(ref textRefEntity);
-            releaseTextBox();
+            //releaseTextBox();
         }
 
         protected virtual void onUpdate(double dt)
@@ -91,7 +91,7 @@ namespace png
                     audioType.playSFX("TilePickUp"); // Play one shot
                 }
 
-                if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && gameController.Instance.canDragTile(entityID))
+               if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && gameController.Instance.canDragTile(entityID))
                 {
                     isPressing = true;
 
@@ -107,7 +107,7 @@ namespace png
                     tilePos.pos = tempPos;
                     gameController.Instance.setDragTile(entityID);
                     //start to use the text prompt
-                    useTextBox();
+                    //useTextBox();
                 }
                 // Check if tile on any grid
                 else if (inputType.isMouseReleased(mouse.kMOUSE_BUTTON_LEFT) && isPressing)
@@ -125,7 +125,7 @@ namespace png
                     gameController.Instance.setDragTile(0);
 
                     //Disable to tile prompt
-                    releaseTextBox();
+                    //releaseTextBox();
                 }
             }
 
@@ -146,26 +146,26 @@ namespace png
             }
 
             //Textbox
-            if (gameController.Instance.defaultTextbox.isOwner(this))
-            {
-                for (int i = 2; i < textRefEntity.Count(); ++i)
-                {
-                    colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
-                    colorType color = colorClass.color;
-                    color.a = 1;
-                    colorClass.color = color;
-                }
-            }
-            else if (!gameController.Instance.defaultTextbox.haveOwner())
-            {
-                for (int i = 0; i < 2; ++i)
-                {
-                    colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
-                    colorType color = colorClass.color;
-                    color.a = 1;
-                    colorClass.color = color;
-                }
-            }
+            //if (gameController.Instance.defaultTextbox.isOwner(this))
+            //{
+            //    for (int i = 2; i < textRefEntity.Count(); ++i)
+            //    {
+            //        colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
+            //        colorType color = colorClass.color;
+            //        color.a = 1;
+            //        colorClass.color = color;
+            //    }
+            //}
+            //else if (!gameController.Instance.defaultTextbox.haveOwner())
+            //{
+            //    for (int i = 0; i < 2; ++i)
+            //    {
+            //        colorComponentType colorClass = textRefEntity[i].getComponent<colorComponentType>();
+            //        colorType color = colorClass.color;
+            //        color.a = 1;
+            //        colorClass.color = color;
+            //    }
+            //}
         }
 
         // To override on individual tiles for varying effects
@@ -240,6 +240,7 @@ namespace png
                     tempPos.layer = layer - 1;
                     tilePos.pos = tempPos;
                     // Trigger any effect the tile has
+                    Console.WriteLine("add noral tile move");
                     moveManagerType.Instance.addMove(new moveType(this, ref grids[i]));
                     break;
                 }
