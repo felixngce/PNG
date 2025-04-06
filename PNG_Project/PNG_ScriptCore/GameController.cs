@@ -54,9 +54,9 @@ namespace png
                 {
                     currentOwner = tile;
                 }
-                else
+                else if (currentOwner != tile)
                 {
-                    Console.WriteLine("Collide");
+                    Console.WriteLine("Collide with other");
                 }
             }
             public void releaseTextBox()

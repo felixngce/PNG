@@ -72,6 +72,7 @@ namespace png
 
             tempPos.position = targetVec;
             tilePos.pos = tempPos;
+            setActiveTile(tileEntity);
             BoardController.Instance.setIsTileMoving(false);
 
             // Handle cracked tile
