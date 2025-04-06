@@ -429,6 +429,7 @@ namespace png {
 	template<>
 	void assetsManagerType::loadAsset<controllerAssetType>(controllerAssetType& controller, std::string fileName) {
 		// Load the animation controller from file
+
 		std::ifstream fileStream(fileName);
 		if (!fileStream) {
 			throw std::runtime_error("Failed to open file: " + fileName);

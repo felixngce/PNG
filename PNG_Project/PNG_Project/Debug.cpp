@@ -29,6 +29,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include <chrono>
 #include <exception>
 #include <iostream>
+#include <cstdlib>   // for std::getenv
+#include <direct.h>   // for _mkdir (Windows-specific)
 /* Assertion Code */
 // uncomment to disable assert()
 // #define NDEBUG
@@ -205,12 +207,31 @@ std::string getCurrentTime() {
 }
 
 void pngDebug::catching(){
+    // Get the "APPDATA" environment variable, which corresponds to AppData\Roaming
+    char* appDataPath = nullptr;
+    size_t requiredSize = 0;
+
+    // Safely get the APPDATA environment variable
+    errno_t err = _dupenv_s(&appDataPath, &requiredSize, "APPDATA");
+    if (err != 0 || appDataPath == nullptr)
+    {
+        std::cerr << "Error: Could not retrieve APPDATA environment variable.\n";
+        return;
+    }
+
+    // Build a path like: C:\Users\<User>\AppData\Roaming\MyApp\mydata.txt
+    std::string directory = std::string(appDataPath) + "\\Libra";
+    std::string filePath = directory + "\\Logs.txt";
+
+    // Create the directory (ignore the error if it already exists)
+    _mkdir(directory.c_str());
+   
     try {
         throw;
     }
     catch (const std::runtime_error& e) {
         // Create and open a text file
-        std::ofstream MyLogger("Logs.txt", std::ios_base::app);
+        std::ofstream MyLogger(filePath, std::ios_base::app);
         std::string s = e.what();
         // Write to the file
         MyLogger << s;
@@ -222,7 +243,7 @@ void pngDebug::catching(){
 
     catch (const std::out_of_range& e) {
         // Create and open a text file
-        std::ofstream MyLogger("Logs.txt", std::ios_base::app);
+        std::ofstream MyLogger(filePath, std::ios_base::app);
         std::string s = e.what();
         // Write to the file
         MyLogger << s;
@@ -233,7 +254,7 @@ void pngDebug::catching(){
     }
     catch (const std::exception& e) {
         // Create and open a text file
-        std::ofstream MyLogger("Logs.txt", std::ios_base::app);
+        std::ofstream MyLogger(filePath, std::ios_base::app);
         std::string s = e.what();
 
         // Write to the file
@@ -245,7 +266,7 @@ void pngDebug::catching(){
     }
     catch (const int& e) {
         // Create and open a text file
-        std::ofstream MyLogger("Logs.txt", std::ios_base::app);
+        std::ofstream MyLogger(filePath, std::ios_base::app);
 
         // Write to the file
         MyLogger << e;
@@ -256,7 +277,7 @@ void pngDebug::catching(){
     }
     catch (const char e) {
         // Create and open a text file
-        std::ofstream MyLogger("Logs.txt", std::ios_base::app);
+        std::ofstream MyLogger(filePath, std::ios_base::app);
         // Write to the file
         MyLogger << e;
         MyLogger << std::endl;
@@ -266,7 +287,7 @@ void pngDebug::catching(){
     }
     catch (const char* e) {
         // Create and open a text file
-        std::ofstream MyLogger("Logs.txt", std::ios_base::app);
+        std::ofstream MyLogger(filePath, std::ios_base::app);
         // Write to the file
         MyLogger << getCurrentTime();
         MyLogger << e;
@@ -276,7 +297,7 @@ void pngDebug::catching(){
     }
     catch (const std::string& e) {
         // Create and open a text file
-        std::ofstream MyLogger("Logs.txt", std::ios_base::app);
+        std::ofstream MyLogger(filePath, std::ios_base::app);
         // Write to the file
         MyLogger << e;
         MyLogger << std::endl;
@@ -287,7 +308,7 @@ void pngDebug::catching(){
 
     catch (...) {
         // Create and open a text file
-        std::ofstream MyLogger("Logs.txt", std::ios_base::app);
+        std::ofstream MyLogger(filePath, std::ios_base::app);
 
         // Write to the file
         MyLogger << "Unknown System Error";
