@@ -125,6 +125,7 @@ namespace png
                 foreach (var grid in allGrids)
                 {
                     if (grid.getGridType() == -1) continue;
+
                     grid.toggleHighlight(false);
                 }
 
@@ -146,7 +147,19 @@ namespace png
                     {
                         hoveredGrid.toggleHighlight(true);
                         oppGrid.toggleHighlight(true);
+                        animatorComponentType animatorData = hoveredGrid.getComponent<animatorComponentType>();
+                        animatorType animator = animatorData.animator;
+                        animator.toPlay = true;
+                        animatorData.animator = animator;
                         break;  // Stop checking after first hover match (performance optimization)
+                    }
+                    else
+                    {
+                        // If not hovering, stop the animation
+                        animatorComponentType animatorData = hoveredGrid.getComponent<animatorComponentType>();
+                        animatorType animator = animatorData.animator;
+                        animator.toPlay = false;
+                        animatorData.animator = animator;
                     }
                 }
             }

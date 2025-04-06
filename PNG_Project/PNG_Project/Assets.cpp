@@ -317,7 +317,7 @@ namespace png {
 			}
 			else {
 				fs::create_directory("../Extern/Assets/SlicedSprites/" + fileName);
-				cutEqualSpriteSheet(spriteSheetPath, "../Extern/Assets/SlicedSprites/" + fileName, fileName, tempSheet.rows, tempSheet.columns);
+				//cutEqualSpriteSheet(spriteSheetPath, "../Extern/Assets/SlicedSprites/" + fileName, fileName, tempSheet.rows, tempSheet.columns);
 			}
 		}
 

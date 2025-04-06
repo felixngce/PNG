@@ -36,7 +36,7 @@ namespace png {
 
 		audioSystem{ factoryRf, assetsManagerRf },
 		logicSystem{factoryRf, assetsManagerRf, sceneManagerRf, audioSystem },
-		animationSystem{factoryRf, assetsManagerRf } {
+		animationSystem{factoryRf, assetsManagerRf, sceneManagerRf } {
 		#ifdef ENABLE_EDITOR
 			renderingSystem = std::make_unique<editorRenderingSystemType>(factoryRf, assetsManagerRf);
 			inputLogicSystem = std::make_unique<editorInputLogicSystemType>(factoryRf);

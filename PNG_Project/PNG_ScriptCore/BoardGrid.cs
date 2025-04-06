@@ -117,7 +117,6 @@ namespace png
                         // Wait for the animation to finish
                         while (tileSpriteSheet.spriteSheet.hasEnded == false)
                         {
-                            Console.WriteLine("WHILE");
 
                             // Re-fetch the component to ensure it's still valid
                             if (tileSpriteSheet == null)
@@ -126,7 +125,6 @@ namespace png
                                 return;
                             }
                             //tileSpriteSheet = tileEntity.getComponent<spriteSheetComponentType>();
-                            Console.WriteLine("Has Ended " + tileSpriteSheet.spriteSheet.hasEnded);
 
                             // If the component is no longer valid (e.g., removed or invalid), exit the loop
                             if (tileSpriteSheet == null) break;
