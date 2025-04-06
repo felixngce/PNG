@@ -245,7 +245,8 @@
                 "Entity Name": "Inventory"
             },
             "Controller Component": {
-                "Controller Name": "ShelfAC"
+                "Controller Name": "ShelfAC",
+                "To Play": true
             }
         },
         {

@@ -141,7 +141,7 @@ namespace png
             colorType color = colorClass.color;
             color.a = 0.0f;
             colorClass.color = color;
-
+            
             //moveManagerType.Instance.addMove(new crackedMoveType(this, ref grids[i]));
         }
 

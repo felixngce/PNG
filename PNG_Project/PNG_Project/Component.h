@@ -133,7 +133,7 @@ namespace png {
 
 	struct animatorComponentType {
 		std::string controller = "testController";
-
+		bool toPlay;
 		bool operator==(const animatorComponentType& other) const;
 	};
 	////////////

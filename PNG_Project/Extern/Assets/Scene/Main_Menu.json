@@ -67,7 +67,7 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 2292.0,
+                "Width": 1920.0,
                 "Height": 1110.0
             },
             "Name Component": {
@@ -547,9 +547,8 @@
                 "texture Name": "creditsBackground"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -587,9 +586,8 @@
                 "texture Name": "creditsList"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -627,9 +625,8 @@
                 "texture Name": "BackButton"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,

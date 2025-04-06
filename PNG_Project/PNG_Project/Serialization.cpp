@@ -313,7 +313,6 @@ namespace png {
 			}
 			dataRef.spriteSheetID = component["spriteSheetID"].GetUint64();
 
-
 		}
 
 		void serializeComponentData(const scriptComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
@@ -406,11 +405,19 @@ namespace png {
 
 		void serializeComponentData(const animatorComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
+
 			rapidjson::Value value;
 			value.SetString(rapidjson::StringRef(data.controller.c_str(), data.controller.size()));
 			component.AddMember("Controller Name", value, allocator);
 
+
+			rapidjson::Value value2;
+			value2.SetBool(data.toPlay);
+			component.AddMember("To Play", value2, allocator);
+
 			entityObject.AddMember("Controller Component", component, allocator);
+
+
 		}
 
 		void deserializeComponentData(animatorComponentType& dataRef, rapidjson::Value& entityObject) {
@@ -424,6 +431,13 @@ namespace png {
 				std::cerr << "No Contoller Name " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
+
+			if (!component.HasMember("To Play") || !component["To Play"].IsBool()) {
+				std::cerr << "No member To Play " << "Function: " << __FUNCSIG__ << std::endl;
+				return;
+			}
+			dataRef.toPlay = component["To Play"].GetBool();
+
 			dataRef.controller = component["Controller Name"].GetString();
 		}
 		void serializeComponentData(const textComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {

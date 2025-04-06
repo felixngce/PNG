@@ -348,7 +348,10 @@ namespace png
 
 			ImGui::EndCombo();
 		}
-
+		animatorComponentType animatorData = componentFactory.getComponentData<animatorComponentType>(selectedEntity);
+		if (ImGui::Checkbox("To Play", &animatorData.toPlay)) {
+			componentFactory.setComponent<animatorComponentType>(selectedEntity, animatorData);
+		}
 
 		ImGui::InputFloat("##Duration", &currClipData.duration, 0.1f, 0.1f, "%.1f");
 		ImGui::SameLine();
@@ -684,7 +687,7 @@ namespace png
 
 		gui::load();
 
-		ImGui::Begin("Dockspace", nullptr);
+		ImGui::Begin("Dockspace", nullptr, (ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize));
 		ImVec2 availableSize = currentContext.getEditorContext().getAvailableSize();
 		ImVec2 screenPos = currentContext.getEditorContext().getWindowPosition();
 
