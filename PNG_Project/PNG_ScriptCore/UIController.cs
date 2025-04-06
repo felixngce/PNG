@@ -434,7 +434,7 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Bonus-3")
             {
-                return "Stage_Select_Bonus";
+                return "Bonus_Level_Select";
             }
 
             #endregion

@@ -240,7 +240,6 @@ namespace png
                     tempPos.layer = layer - 1;
                     tilePos.pos = tempPos;
                     // Trigger any effect the tile has
-                    Console.WriteLine("add noral tile move");
                     moveManagerType.Instance.addMove(new moveType(this, ref grids[i]));
                     break;
                 }

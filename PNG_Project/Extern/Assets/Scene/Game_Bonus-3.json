@@ -654,7 +654,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileAquarius",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    115,
+                    116,
+                    119,
+                    120
+                ]
             },
             "Name Component": {
                 "Entity Name": "Aquarius_Tile_3"
@@ -876,14 +881,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 730.0,
-                "y": 470.0,
+                "x": 760.0,
+                "y": 450.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 1.2999999523162842,
+                    "y": 1.2999999523162842
                 },
                 "Rotation": 0.0
             },
@@ -897,8 +902,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 124.79999542236328,
+                "Height": 124.79999542236328
             },
             "Script Component": {
                 "Script Name": "png.RestartButton",
@@ -1085,7 +1090,7 @@
                 "r": 0.8941176533699036,
                 "g": 0.3803921639919281,
                 "b": 0.003921568859368563,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 378.0,
@@ -2714,7 +2719,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileGemini",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    115,
+                    116,
+                    117,
+                    118
+                ]
             },
             "Name Component": {
                 "Entity Name": "Gemini_Tile_1"
@@ -2758,7 +2768,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileGemini",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    115,
+                    116,
+                    117,
+                    118
+                ]
             },
             "Name Component": {
                 "Entity Name": "Gemini_Tile_2"
@@ -2802,7 +2817,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileGemini",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    115,
+                    116,
+                    117,
+                    118
+                ]
             },
             "Name Component": {
                 "Entity Name": "Gemini_Tile_3"
@@ -2820,14 +2840,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 850.0,
-                "y": 430.0,
+                "x": 860.0,
+                "y": 330.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 0.75,
+                    "y": 0.75
                 },
                 "Rotation": 0.0
             },
@@ -2836,8 +2856,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 144.0,
-                "Height": 144.0
+                "Width": 108.0,
+                "Height": 108.0
             },
             "Script Component": {
                 "Script Name": "png.UndoBtn",
@@ -2965,7 +2985,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileGemini",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    115,
+                    116,
+                    117,
+                    118
+                ]
             },
             "Name Component": {
                 "Entity Name": "Gemini_Tile_4"
@@ -3009,7 +3034,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileAquarius",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    115,
+                    116,
+                    119,
+                    120
+                ]
             },
             "Name Component": {
                 "Entity Name": "Aquarius_Tile_1"
@@ -3054,8 +3084,10 @@
             "Script Component": {
                 "Script Name": "png.TileAquarius",
                 "Referenced Entities": [
-                    77,
-                    78
+                    115,
+                    116,
+                    119,
+                    120
                 ]
             },
             "Name Component": {
@@ -4463,19 +4495,19 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011101101110",
+                "signature": "00000000000000000000010111101110",
                 "id": 113
             },
             "Color Component": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
+                "r": 0.5483356714248657,
+                "g": 0.9058823585510254,
+                "b": 0.3907727599143982,
+                "a": 0.0
             },
             "Position Component": {
-                "x": 850.0,
-                "y": 430.0,
-                "z": 2
+                "x": 4.531768798828125,
+                "y": 18.007286071777344,
+                "z": 50
             },
             "Transform Matrix": {
                 "Scale": {
@@ -4485,19 +4517,282 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Undo_Button_Disabled"
+                "texture Name": "refNewPage"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 144.0,
-                "Height": 144.0
-            },
-            "Script Component": {
-                "Script Name": "png.UndoBtn",
-                "Referenced Entities": []
+                "Width": 1920.0,
+                "Height": 1080.0
             },
             "Name Component": {
-                "Entity Name": "Undo_Btn"
+                "Entity Name": "ref"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 114
+            },
+            "Color Component": {
+                "r": 0.39392927289009094,
+                "g": 0.8273217678070068,
+                "b": 0.5170876979827881,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 825.682373046875,
+                "y": 425.0713195800781,
+                "z": 1
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "corner"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 283.0,
+                "Height": 283.0
+            },
+            "Name Component": {
+                "Entity Name": "corner"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 115
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 215.0,
+                "y": 435.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 333.5,
+                "Height": 21.5
+            },
+            "Name Component": {
+                "Entity Name": "drag"
+            },
+            "Text Component": {
+                "Text": "Drag tile to make both boards",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 116
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 280.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 216.5,
+                "Height": 21.5
+            },
+            "Name Component": {
+                "Entity Name": "mirror"
+            },
+            "Text Component": {
+                "Text": "mirror one another",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 117
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 425.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "geminiHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 217.5,
+                "Height": 55.5
+            },
+            "Name Component": {
+                "Entity Name": "gemini header"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 118
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 380.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Swap tiles from opposite grids"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 336.0,
+                "Height": 25.0
+            },
+            "Name Component": {
+                "Entity Name": "gemini text"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 119
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 425.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "AquariusHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 270.0,
+                "Height": 57.0
+            },
+            "Name Component": {
+                "Entity Name": "aqya header"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 120
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 220.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.4300000071525574,
+                    "y": 0.4300000071525574
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 320.7799987792969,
+                "Height": 18.489999771118164
+            },
+            "Name Component": {
+                "Entity Name": "aqua text"
+            },
+            "Text Component": {
+                "Text": "Push adjacent tiles away by 1 grid",
+                "Font Type": "BrawlerRegular"
             }
         }
     ]
