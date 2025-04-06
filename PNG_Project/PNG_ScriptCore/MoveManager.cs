@@ -29,6 +29,7 @@ namespace png
             tile.undo(grid);
             gameController.Instance.undoTileUsed();
             gameController.Instance.setRestartBtnGlow(false);
+            gameController.Instance.setShowEncouragement(false);
         }
 
         public void addCrackedTile(boardGrid crackedEndBoardGrid)
