@@ -1,0 +1,59 @@
+{
+    "stateName": "onDrag",
+    "spriteSheetName": "Right_Arrow_VFX",
+    "duration": 1.399999976158142,
+    "events": [
+        {
+            "time": 0.0,
+            "type": "function",
+            "functionName": "startIdleFX"
+        },
+        {
+            "time": 1.5,
+            "type": "function",
+            "functionName": "playFootstepSound"
+        },
+        {
+            "time": 2.5,
+            "type": "function",
+            "functionName": "spawnParticles"
+        }
+    ],
+    "sprites": [
+        {
+            "spriteID": 0,
+            "startTime": 0.0,
+            "endTime": 0.20000000298023224
+        },
+        {
+            "spriteID": 1,
+            "startTime": 0.20000000298023224,
+            "endTime": 0.4000000059604645
+        },
+        {
+            "spriteID": 2,
+            "startTime": 0.4000000059604645,
+            "endTime": 0.6000000238418579
+        },
+        {
+            "spriteID": 3,
+            "startTime": 0.6000000238418579,
+            "endTime": 0.800000011920929
+        },
+        {
+            "spriteID": 4,
+            "startTime": 0.800000011920929,
+            "endTime": 1.0
+        },
+        {
+            "spriteID": 5,
+            "startTime": 1.0,
+            "endTime": 1.2000000476837158
+        },
+        {
+            "spriteID": 6,
+            "startTime": 1.2000000476837158,
+            "endTime": 1.399999976158142
+        }
+    ]
+}

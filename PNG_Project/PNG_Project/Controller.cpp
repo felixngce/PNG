@@ -136,6 +136,12 @@ namespace png {
 				}
 			}
 		}
+		
+		if (!animatorComp.toPlay && clipEnded && currentState.loop == 0) {
+			animatorComponentType animatorComp{};
+			//animatorComp.toPlay = false;
+			//componentFactory.setComponent<animatorComponentType>(entityID, animatorComp);
+		}
 
 		//for (auto& state : states) {
 		//	std::cout << "State: " << state.name << std::endl;

@@ -94,6 +94,7 @@ namespace png
                 {
                     isPressing = true;
 
+                    //playTileAnim();
                     // Subtly enlarge tile on pick
                     scaleOnPick();
 
@@ -115,6 +116,7 @@ namespace png
 
                     isPressing = false;
 
+                    //stopTileAnim();
                     // Hide placeable grid hints
                     BoardController.Instance.unhighlightAllGrids();
 
@@ -347,6 +349,23 @@ namespace png
                 color.a = 0;
                 colorClass.color = color;
             }
+        }
+
+        private void playTileAnim()
+        {
+            animatorComponentType animClass = getComponent<animatorComponentType>();
+            animatorType anim = animClass.animator;
+            anim.toPlay = true;
+            anim.controllerName = animClass.animator.controllerName;
+
+        }
+
+        private void stopTileAnim()
+        {
+            animatorComponentType animClass = getComponent<animatorComponentType>();
+            animatorType anim = animClass.animator;
+            anim.toPlay = false;
+            anim.controllerName = animClass.animator.controllerName;
         }
     }
 }

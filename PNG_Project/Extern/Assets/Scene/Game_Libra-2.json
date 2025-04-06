@@ -209,7 +209,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 5
             },
             "Color Component": {
@@ -221,12 +221,12 @@
             "Position Component": {
                 "x": 0.0,
                 "y": 430.0,
-                "z": 2
+                "z": 4
             },
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -240,7 +240,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1208.0,
-                "Height": 130.0
+                "Height": -130.0
             },
             "Script Component": {
                 "Script Name": "png.Inventory",
@@ -251,6 +251,10 @@
             },
             "Name Component": {
                 "Entity Name": "Inventory"
+            },
+            "Controller Component": {
+                "Controller Name": "ShelfAC",
+                "To Play": true
             }
         },
         {
@@ -294,7 +298,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 7
             },
             "Color Component": {
@@ -311,7 +315,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 0.6399999856948853,
-                    "y": 0.6399999856948853
+                    "y": -0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -325,7 +329,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 61.439998626708984,
-                "Height": 61.439998626708984
+                "Height": -61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.TileStar",
@@ -338,6 +342,10 @@
             },
             "Name Component": {
                 "Entity Name": "White_Star_1"
+            },
+            "Controller Component": {
+                "Controller Name": "whiteStarTileAC",
+                "To Play": true
             }
         },
         {
@@ -460,7 +468,8 @@
             "Script Component": {
                 "Script Name": "png.RestartButton",
                 "Referenced Entities": [
-                    24
+                    24,
+                    66
                 ]
             },
             "Name Component": {
@@ -967,7 +976,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 23
             },
             "Color Component": {
@@ -984,7 +993,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 0.6399999856948853,
-                    "y": 0.6399999856948853
+                    "y": -0.6399999856948853
                 },
                 "Rotation": 0.0
             },
@@ -998,7 +1007,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 61.439998626708984,
-                "Height": 61.439998626708984
+                "Height": -61.439998626708984
             },
             "Script Component": {
                 "Script Name": "png.TileStar",
@@ -1011,6 +1020,10 @@
             },
             "Name Component": {
                 "Entity Name": "White_Star_2"
+            },
+            "Controller Component": {
+                "Controller Name": "whiteStarTileAC",
+                "To Play": true
             }
         },
         {
@@ -2700,6 +2713,41 @@
             },
             "Name Component": {
                 "Entity Name": "corner"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 66
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": -280.0,
+                "z": 2
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Encouragement1"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1080.0,
+                "Height": 81.0
+            },
+            "Name Component": {
+                "Entity Name": "Encouragement_Txt"
             }
         }
     ]

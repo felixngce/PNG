@@ -170,6 +170,12 @@ namespace png
             setGridType(2);
             setActiveTile(tile);
             tile.reverseBreakTile();
+            animatorComponentType tileAnimator = tile.getComponent<animatorComponentType>();
+            animatorType tempAnimator = tileAnimator.animator;
+
+            tempAnimator.controllerName = tileAnimator.animator.controllerName;
+            tempAnimator.toPlay = false;
+
         }
 
         public void scaleGrid(float targetScale, float t)

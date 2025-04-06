@@ -17,7 +17,7 @@
         {
             "name": "Idle",
             "animationClip": "levelHover",
-            "loop": 1,
+            "loop": 0,
             "position": {
                 "x": 146.0,
                 "y": 183.0

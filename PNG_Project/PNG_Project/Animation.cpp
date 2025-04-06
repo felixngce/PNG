@@ -58,6 +58,8 @@ namespace png {
 		for (auto& controller : controllerMap) {
 			controller.second->update(0.016f,assetsManager,componentFactory, controller.first);
 		}
+
+	
 	}
 
 	void animationSystemType::terminate() {
