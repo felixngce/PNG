@@ -93,7 +93,9 @@
                     22,
                     23,
                     24,
-                    25
+                    25,
+                    26,
+                    27
                 ]
             },
             "Name Component": {
@@ -127,9 +129,8 @@
                 "texture Name": "Stage_Wheel_Outer"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -171,9 +172,8 @@
                 "texture Name": "Stage_Wheel_Inner"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -211,9 +211,8 @@
                 "texture Name": "Stage_Button_Libra"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -251,9 +250,8 @@
                 "texture Name": "Stage_Button_Gemini"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -291,9 +289,8 @@
                 "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -331,9 +328,8 @@
                 "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -371,9 +367,8 @@
                 "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -411,9 +406,8 @@
                 "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -451,9 +445,8 @@
                 "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -491,9 +484,8 @@
                 "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -531,9 +523,8 @@
                 "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -571,9 +562,8 @@
                 "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -611,9 +601,8 @@
                 "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -651,9 +640,8 @@
                 "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -691,9 +679,8 @@
                 "texture Name": "BackSelected"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -731,14 +718,13 @@
                 "texture Name": "Level_Select_Centre Piece"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 440.0,
-                "Height": 445.0
+                "Width": 323.0,
+                "Height": 297.0
             },
             "Name Component": {
                 "Entity Name": "girl_with_sheep"
@@ -814,9 +800,8 @@
                 "texture Name": "Stages_Unlock_Gemini"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -932,9 +917,8 @@
                 "texture Name": "Stage_Selection_Bonus"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -972,9 +956,8 @@
                 "texture Name": "Stage_Selection_Bonus_Locked"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -1012,9 +995,8 @@
                 "texture Name": "Aquarius"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -1052,9 +1034,8 @@
                 "texture Name": "Scroll_Up"
             },
             "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
+                "spriteSheetName": "",
+                "spriteSheetID": 0
             },
             "Box Collider Component": {
                 "isGrid": false,
@@ -1063,6 +1044,92 @@
             },
             "Name Component": {
                 "Entity Name": "Scroll_up_image"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000110111101110",
+                "id": 26
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": -290.0,
+                "z": 14
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 120.0,
+                    "y": -120.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Blank_Texture"
+            },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 120.0,
+                "Height": -120.0
+            },
+            "Name Component": {
+                "Entity Name": "26. Libra_Hover"
+            },
+            "Controller Component": {
+                "Controller Name": "testController",
+                "To Play": false
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000110111101110",
+                "id": 27
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 140.0,
+                "y": -260.0,
+                "z": 15
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 120.0,
+                    "y": -120.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Blank_Texture"
+            },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 120.0,
+                "Height": -120.0
+            },
+            "Name Component": {
+                "Entity Name": "27. Gemini_Hover"
+            },
+            "Controller Component": {
+                "Controller Name": "testController",
+                "To Play": false
             }
         }
     ]

@@ -342,6 +342,12 @@ namespace png
                 useCenter(libraBtn);
                 toggleHighlightLibraButton(true);
 
+                animatorComponentType animator = refEntity[25].getComponent<animatorComponentType>();
+                animatorType tempAnimator = animator.animator;
+                tempAnimator.controllerName = animator.animator.controllerName;
+                tempAnimator.toPlay = true;
+                animator.animator = tempAnimator;
+
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("StartGame");
@@ -358,6 +364,12 @@ namespace png
                
                 toggleHighlightLibraButton(false);
                 onUILibra = false;
+
+                animatorComponentType animator = refEntity[25].getComponent<animatorComponentType>();
+                animatorType tempAnimator = animator.animator;
+                tempAnimator.controllerName = animator.animator.controllerName;
+                tempAnimator.toPlay = false;
+                animator.animator = tempAnimator;
             }
             #endregion
 
@@ -383,6 +395,12 @@ namespace png
                 useCenter(geminiBtn);
                 toggleHighlightGeminiButton(true);
 
+                animatorComponentType animator = refEntity[26].getComponent<animatorComponentType>();
+                animatorType tempAnimator = animator.animator;
+                tempAnimator.controllerName = animator.animator.controllerName;
+                tempAnimator.toPlay = true;
+                animator.animator = tempAnimator;
+
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                 {
                     audioType.playSFX("StartGame");
@@ -400,6 +418,11 @@ namespace png
                 
                 toggleHighlightGeminiButton(false);
                 onUIGemini = false;
+                animatorComponentType animator = refEntity[26].getComponent<animatorComponentType>();
+                animatorType tempAnimator = animator.animator;
+                tempAnimator.controllerName = animator.animator.controllerName;
+                tempAnimator.toPlay = false;
+                animator.animator = tempAnimator;
             }
             #endregion
 
