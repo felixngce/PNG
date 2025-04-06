@@ -1,0 +1,74 @@
+{
+    "stateName": "BGLoop",
+    "spriteSheetName": "Half_BG_SS",
+    "duration": 1.2000000476837158,
+    "events": [
+        {
+            "time": 0.0,
+            "type": "function",
+            "functionName": "startIdleFX"
+        }
+    ],
+    "sprites": [
+        {
+            "spriteID": 0,
+            "startTime": 0.0,
+            "endTime": 0.10000000149011612
+        },
+        {
+            "spriteID": 1,
+            "startTime": 0.10000000149011612,
+            "endTime": 0.20000000298023224
+        },
+        {
+            "spriteID": 2,
+            "startTime": 0.20000000298023224,
+            "endTime": 0.30000001192092896
+        },
+        {
+            "spriteID": 3,
+            "startTime": 0.30000001192092896,
+            "endTime": 0.4000000059604645
+        },
+        {
+            "spriteID": 4,
+            "startTime": 0.4000000059604645,
+            "endTime": 0.5
+        },
+        {
+            "spriteID": 5,
+            "startTime": 0.5,
+            "endTime": 0.6000000238418579
+        },
+        {
+            "spriteID": 6,
+            "startTime": 0.6000000238418579,
+            "endTime": 0.699999988079071
+        },
+        {
+            "spriteID": 7,
+            "startTime": 0.699999988079071,
+            "endTime": 0.800000011920929
+        },
+        {
+            "spriteID": 8,
+            "startTime": 0.800000011920929,
+            "endTime": 0.8999999761581421
+        },
+        {
+            "spriteID": 9,
+            "startTime": 0.8999999761581421,
+            "endTime": 1.0
+        },
+        {
+            "spriteID": 10,
+            "startTime": 1.0,
+            "endTime": 1.100000023841858
+        },
+        {
+            "spriteID": 11,
+            "startTime": 1.100000023841858,
+            "endTime": 1.2000000476837158
+        }
+    ]
+}

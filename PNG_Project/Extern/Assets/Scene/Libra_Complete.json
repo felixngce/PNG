@@ -1,0 +1,125 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Stage_Complete_BG"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1920.0,
+                "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "BG"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000110111101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 8.0,
+                    "y": -4.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "spriteSheetName": "Libra_Stage_Complete_SS",
+                "spriteSheetID": 17
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1024.0,
+                "Height": -512.0
+            },
+            "Name Component": {
+                "Entity Name": "Logo"
+            },
+            "Controller Component": {
+                "Controller Name": "libraLogoAC",
+                "To Play": true
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000110111101110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 280.0,
+                "z": 5
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 4.0,
+                    "y": -1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {
+                "spriteSheetName": "Libra_Stage_Complete_Text_SS",
+                "spriteSheetID": 10
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 512.0,
+                "Height": -128.0
+            },
+            "Name Component": {
+                "Entity Name": "Text"
+            },
+            "Controller Component": {
+                "Controller Name": "libraTextAC",
+                "To Play": true
+            }
+        }
+    ]
+}

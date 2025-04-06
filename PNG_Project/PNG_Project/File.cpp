@@ -57,6 +57,43 @@ namespace png {
         return true;
     }
 
+	bool fileManagerType::createEmptyFile(const std::string& filePath) {
+		std::ofstream os;
+		os.open(filePath);
+		if (!os.is_open()) {
+			std::cerr << "Cant open file" << filePath << __FUNCSIG__ << std::endl;
+			return false;
+		}
+
+		os.close();
+		return true;
+	}
+
+    void fileManagerType::deleteDirectoryRecursively(const std::string& dirPath) {
+        // Check if the directory exists
+        if (std::filesystem::exists(dirPath) && std::filesystem::is_directory(dirPath)) {
+            // Iterate through all files and subdirectories in the directory
+            for (const auto& entry : std::filesystem::directory_iterator(dirPath)) {
+                const auto& path = entry.path();
+
+                // If the entry is a directory, recursively delete it
+                if (std::filesystem::is_directory(path)) {
+                    deleteDirectoryRecursively(path.string());
+                }
+                else {
+                    // If it's a file, remove it
+                    std::filesystem::remove(path);
+                }
+            }
+
+            // After deleting all contents, remove the directory itself
+            std::filesystem::remove(dirPath);
+        }
+        else {
+            std::cerr << "Directory does not exist: " << dirPath << std::endl;
+        }
+    }
+
     void fileManagerType::forEachFileInDirectory(const std::string& directory, const std::function<void(const std::filesystem::directory_entry&)>func) {
         for (const std::filesystem::directory_entry& file : std::filesystem::directory_iterator(directory)) {
             func(file);
@@ -88,6 +125,10 @@ namespace png {
         }
 
         return targetPath; // Returns an empty path if not found
+    }
+
+    bool fileManagerType::doesDirectoryExist(const std::string& path) {
+		return std::filesystem::exists(path) && std::filesystem::is_directory(path);
     }
 
     bool fileManagerType::writeJSON(const std::string& filePath, const rapidjson::Document& document) {

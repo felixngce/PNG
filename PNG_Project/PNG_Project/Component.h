@@ -96,9 +96,15 @@ namespace png {
 	};
 
 	struct spriteSheetComponentType {
-		size_t rows = 1;
-		size_t columns = 1;
-		float animationSpeed;
+
+		//Spritesheet name
+		std::string spriteSheetName;
+		//spritesheet id
+		int spriteSheetID;
+		bool hasEnded;
+		//size_t rows = 1;
+		//size_t columns = 1;
+		//float animationSpeed;
 
 		bool operator==(const spriteSheetComponentType& other) const;
 		bool operator!=(const spriteSheetComponentType& other) const;
@@ -127,7 +133,7 @@ namespace png {
 
 	struct animatorComponentType {
 		std::string controller = "testController";
-
+		bool toPlay;
 		bool operator==(const animatorComponentType& other) const;
 	};
 	////////////
