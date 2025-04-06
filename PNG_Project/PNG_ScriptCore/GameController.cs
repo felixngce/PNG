@@ -110,12 +110,10 @@ namespace png
         public void tileUsed()
         {
             tileCount--;
-            Console.WriteLine($"tile count{tileCount}");
         }
         public void undoTileUsed()
         {
             tileCount++;
-            Console.WriteLine($"tile count{tileCount}");
         }
 
         public bool IsInventoryEmpty()

@@ -37,6 +37,8 @@ namespace png
         entityType[] refEntity = null;
         entityType[] transEntity = null;
 
+        string name = "";
+
         bool transitToLibraLevelSelect = false;
         bool transitToGeminiLevelSelect = false;
         bool transitToMainMenu = false;
@@ -66,6 +68,8 @@ namespace png
 
         private positionComponentType bonusStageBtn;
         private colorComponentType bonusStageBtnColor;
+        private colorComponentType stageName;
+        private colorComponentType scrollUpImg;
 
         private xformComponentType libraBtnScale;
         private xformComponentType geminiBtnScale;
@@ -105,6 +109,7 @@ namespace png
         private textComponentType stageCounterText;
         private textComponentType levelCompleteText;
         private textComponentType libraText;
+       // private textComponentType stageNameTex;
 
 
         //private colorComponentType geminiUnlockedImgColor;
@@ -227,6 +232,10 @@ namespace png
             refEntity[22].getTextureSize(out bonusStageTexSize);
             bonusStageBtnColor = refEntity[22].getComponent<colorComponentType>();
 
+            stageName = refEntity[23].getComponent<colorComponentType>();
+
+            scrollUpImg = refEntity[24].getComponent<colorComponentType>();
+
 
 
             cameraType.setPosition(cameraType.defaultCameraPos);
@@ -275,13 +284,13 @@ namespace png
             }
             if (transitToAquariusLevelSelect)
             {
-                sceneType.endSceneTransition("Main_Menu", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition("Stage_Select_Aquarius", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
             if (transitToBonusLevelSelect)
             {
-                sceneType.endSceneTransition("Stage_Select_Libra", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition("Bonus_Level_Select", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -292,11 +301,13 @@ namespace png
             #region Libra Button
             if (Utility.isAonB(mousePos, libraBtn.pos.position, libraTexSize.x, libraTexSize.y) && !hasScrolledUp)
             {
-                Console.WriteLine("hello");
+                //Console.WriteLine("hello");
                 if (!onUILibra)
                 {
                     audioType.playSFX("UIHover");
+                    name = "Libra";
                     hoverForNumberOfLevelsCompleted("Libra", 8);
+                    
                     onUILibra = true;
                 }
                 toggleHighlightLibraButton(true);
@@ -332,7 +343,9 @@ namespace png
                 if (!onUIGemini)
                 {
                     audioType.playSFX("UIHover");
+                    name = "Gemini";
                     hoverForNumberOfLevelsCompleted("Gemini", 8);
+                   
                     onUIGemini = true;
                 }
                 toggleHighlightGeminiButton(true);
@@ -369,7 +382,9 @@ namespace png
                 if (!onUIAquarius)
                 {
                     audioType.playSFX("UIHover");
+                    name = "Aquarius";
                     hoverForNumberOfLevelsCompleted("Aquarius", 8);
+                    
                     Console.WriteLine("i am aquarius");
                     onUIAquarius = true;
                 }
@@ -396,7 +411,7 @@ namespace png
             #region Bonus Stage Button
             if (Utility.isAonB(mousePos, bonusStageBtn.pos.position, bonusStageTexSize.x, bonusStageTexSize.y) && hasScrolledUp)
             {
-                if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+                if (!ProgressionController.AreAllLevelsCompleted("Aquarius", 8))
                 {
                     // Show locked state
                     toggleHighlightBonusStageButton(false); // optional: use a locked visual
@@ -437,7 +452,7 @@ namespace png
 
                 Console.WriteLine("scroll up");
                 float scaleMultiplier = 1.6393f; // You can change this to any factor you like
-
+                scrollUpImgVisible(false);
                 // Create a list of all the xform components
                 xformComponentType[] buttonScales = new xformComponentType[]
                 {
@@ -528,8 +543,8 @@ namespace png
                 newPos.position.y = -156.67f;
                 saggiBtn.pos = newPos;
                 bonusStageSelectVisible(true);
+               
 
-                
             }
             else if (xoffSet < 0 && !hasScrolledDown)
             {
@@ -538,6 +553,7 @@ namespace png
                 Console.WriteLine("scroll down");
                 float scaleMultiplier = 1.6393f; // You can change this to any factor you like
 
+                scrollUpImgVisible(true);
                 // Create a list of all the xform components
                 xformComponentType[] buttonScales = new xformComponentType[]
                 {
@@ -628,11 +644,10 @@ namespace png
                 newPos.position.y = -258.00f;
                 saggiBtn.pos = newPos;
                 bonusStageSelectVisible(false);
+
+                
             }
-            else
-            {
-                Console.WriteLine("no scroll");
-            }
+           
 
             #region Back Button
             if (Utility.isAonB(mousePos, backBtn.pos.position, backBtnTexSize.x, backBtnTexSize.y))
@@ -792,7 +807,7 @@ namespace png
             textureComponentType tileTex = bonusStageBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
 
-            if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+            if (!ProgressionController.AreAllLevelsCompleted("Aquarius", 8))
             {
                 newTex.textureName = "Stage_Selection_Bonus_Locked";
             }
@@ -831,15 +846,27 @@ namespace png
             newText2.textName = "Levels Completed:";
             levelCompleteText.text = newText2;
 
-            textType newText3 = libraText.text;
-            newText3.textName = stage;
-            libraText.text = newText3;
+            stageNameTexture();
+            colorComponentType colorClass = stageName;
+            colorType color = colorClass.color;
+            color.a = 1 ;
+            colorClass.color = color;
+            Console.WriteLine("i am pop up");
 
         }
 
         private void centrePieceVisible(bool value)
         {
             colorComponentType colorClass = girlCenterPiece;
+            colorType color = colorClass.color;
+            color.a = value ? 1 : 0;
+            colorClass.color = color;
+            Console.WriteLine("i am pop up");
+        }
+
+        private void scrollUpImgVisible(bool value)
+        {
+            colorComponentType colorClass = scrollUpImg;
             colorType color = colorClass.color;
             color.a = value ? 1 : 0;
             colorClass.color = color;
@@ -859,9 +886,31 @@ namespace png
             colorClass2.color = color2;
             
         }
+        void stageNameTexture()
+        {
+            textureComponentType tileTex = stageName.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
 
+            if (name == "Libra")
+            {
+                newTex.textureName = "Libra";
+            }
+            else if (name == "Gemini")
+            {
+                newTex.textureName = "Gemini";
+            }
+            else if (name == "Aquarius")
+            {
+                newTex.textureName = "Aquarius";
+            }
+            else
+            {
+                return;
+            }
+            tileTex.texture = newTex;
+        }
 
-        void hideNumberOfLevelsCompleted(string stage, int levelsCount)
+            void hideNumberOfLevelsCompleted(string stage, int levelsCount)
         {
             centrePieceVisible(true);
             textType newText = stageCounterText.text;
@@ -870,9 +919,12 @@ namespace png
             textType newText2 = levelCompleteText.text;
             newText2.textName = "";
             levelCompleteText.text = newText2;
-           textType newText3 = libraText.text;
-            newText3.textName = "";
-            libraText.text = newText3;
+
+            colorComponentType colorClass = stageName;
+            colorType color = colorClass.color;
+            color.a = 0;
+            colorClass.color = color;
+            Console.WriteLine("i am pop up");
         }
 
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)

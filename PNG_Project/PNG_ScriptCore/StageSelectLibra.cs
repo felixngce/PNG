@@ -32,7 +32,7 @@ namespace png
 {
     public class StageSelectLibra : entityType
     {
-        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1080);
+        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1300);
 
         //0: Level 1
         //1: Level 2
@@ -226,7 +226,7 @@ namespace png
             audioType.setBGMVol(audioType.getBGMVol());
             ProgressBarUpdate();
             HighlightGeminiButton();
-            HighlightAquariusiButton();
+            HighlightAquariusButton();
 
 
         }
@@ -1144,8 +1144,8 @@ namespace png
             }
             tileTex.texture = newTex;
         }
-
-        void HighlightAquariusiButton()
+   
+        void HighlightAquariusButton()
         {
             textureComponentType tileTex = aquariusBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;

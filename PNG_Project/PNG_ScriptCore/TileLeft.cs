@@ -88,7 +88,14 @@ namespace png
                 if (itrGridCoord == targetGridCoord)
                 {
                     endGrid = grids[i];
-                    BoardController.Instance.handleTileShift(activeGrid, endGrid);
+                    if (activeGrid.getActiveTile() is TileCracked)
+                    {
+                        BoardController.Instance.handleTileCrack(activeGrid, endGrid);
+                    }
+                    else
+                    {
+                        BoardController.Instance.handleTileShift(activeGrid, endGrid);
+                    }
                     break;
                 }
             }

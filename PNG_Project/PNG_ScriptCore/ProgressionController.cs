@@ -50,8 +50,61 @@ namespace png
         //Call when completed level
         //Update the internal array
         //Update the txt file
+
+        public void copyToRoam(string stage, string originalPath)
+        {
+            string FilePath = "/Extern/Scripts/Progression/" + stage + ".txt";
+
+            //string stagesFilePath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Libra", FilePath);
+            string newFilePath = //Environment.ExpandEnvironmentVariables("%appdata%");
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            string stagesFilePath = newFilePath + "/Libra" + FilePath;
+            string stagesDirPath = newFilePath + "/Libra" + "/Extern/Scripts/Progression/";
+
+            Console.WriteLine("RAN");
+            if (!Directory.Exists(stagesFilePath))
+            {
+                /*
+                Console.WriteLine("EXISTS");
+                File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));*/
+                string originalPathName = originalPath + FilePath;
+                FileInfo fi = new FileInfo(stagesFilePath);
+                DirectoryInfo dir = new DirectoryInfo(stagesDirPath);
+                if (!dir.Exists)
+                {
+                    dir.Create();
+                }
+
+                if (!fi.Exists)
+                {
+                    File.Copy(originalPathName, stagesFilePath);
+
+                }
+            }//else file already exists, nothing to do
+        }
+        public void updateRoaming(string stage, string originalPath)
+        {
+            string FilePath = "/Extern/Scripts/Progression/" + stage + ".txt";
+
+            string newFilePath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            string stagesFilePath = newFilePath + "/Libra" + FilePath;
+            string stagesDirPath = newFilePath + "/Libra" + "/Extern/Scripts/Progression/";
+
+            if (Directory.Exists(stagesFilePath))
+            {
+                File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));
+            }
+            else
+            {
+                copyToRoam(stage, originalPath);
+                File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));
+
+            }
+
+        }
         public void updateProgression() {
 
+            Console.WriteLine("updateProgression() called!\n" + Environment.StackTrace);
             if (gameLevel == null)
             {
                 Console.WriteLine("Error: gameLevel is null!");
@@ -72,24 +125,26 @@ namespace png
             }
 
             allStages[stage][level] = levelstatus.kCompleted;
-
-        
-                //CheckConditionalUnlocks();
   
-                // Unlock next level
-                if (level + 1 < allStages[stage].Length && allStages[stage][level + 1] == levelstatus.kUnavailable)
-                {
-                    allStages[stage][level + 1] = levelstatus.kIncomplete;
+            UnlockLevels(stage, level);
+            // unlock next level
+            if (level + 1 < allStages[stage].Count() && allStages[stage][level + 1] == levelstatus.kUnavailable)
+            {
+                allStages[stage][level + 1] = levelstatus.kIncomplete;
 
-                }
-                UnlockLevels(stage, level);
-                CheckConditionalUnlocks();
-          
+            }
+            CheckConditionalUnlocks();
+
+            
 
 
             //write to the text
-            string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
-            File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));
+            //string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
+            string thisPath = Directory.GetCurrentDirectory();
+            thisPath = thisPath.Replace("PNG_Project\\PNG_Project", "PNG_Project");
+            thisPath = thisPath.Replace("Game\\Runtime-x64", "");
+
+            updateRoaming(stage, thisPath);
         }
         
         //Call in level Select
@@ -122,6 +177,8 @@ namespace png
         {
             addNewStage("Libra", 8);
             addNewStage("Gemini", 8);
+            addNewStage("Aquarius", 8);
+            addNewStage("Bonus", 3);
             Console.WriteLine("Contructed");
         }
 
@@ -129,8 +186,20 @@ namespace png
         {
             allStages[stageName] = new levelstatus[numberOfLevel];
             //init the array by reading the text file
-            string stagesFilePath = "../Extern/Scripts/Progression/" + stageName + ".txt";
+            string path = "/Extern/Scripts/Progression/" + stageName + ".txt";
+            string thisPath = Directory.GetCurrentDirectory();
+
+            thisPath = thisPath.Replace("PNG_Project\\PNG_Project", "PNG_Project");
+            thisPath = thisPath.Replace("Game\\Runtime-x64", "");
+            string oldPath = thisPath + path;
+            //string stagesFilePath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Libra", path);
+            string newFilePath = //Environment.ExpandEnvironmentVariables("%appdata%");
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            string stagesFilePath = newFilePath + "/Libra" + path;
+            string stagesDirPath = newFilePath + "/Libra" + "/Extern/Scripts/Progression/";
+
             //If exist, read the file data into the array
+
             if (File.Exists(stagesFilePath))
             {
                 string[] lines = File.ReadAllLines(stagesFilePath);
@@ -145,15 +214,35 @@ namespace png
                         allStages[stageName][i] = levelstatus.kUnavailable;
                     }
                 }
+
             }
             //If not create the file the initiize zero
             else
             {
-                for (int i = 0; i < numberOfLevel; ++i)
+                copyToRoam(stageName, thisPath);
+                Console.WriteLine("${stageName} created");
+              /*  for (int i = 0; i < numberOfLevel; ++i)
                 {
                     allStages[stageName][i] = levelstatus.kUnavailable;
                 }
+                
+*/
+                string[] lines = File.ReadAllLines(oldPath);
+                for (int i = 0; i < numberOfLevel; ++i)
+                {
+                    if (Enum.TryParse(lines[i], out levelstatus status))
+                    {
+                        allStages[stageName][i] = status;
+                    }
+                    else
+                    {
+                        allStages[stageName][i] = levelstatus.kUnavailable;
+                    }
+                }
                 File.WriteAllLines(stagesFilePath, allStages[stageName].Select(status => status.ToString()));
+
+                Console.WriteLine("${stageName} initialised");
+
             }
         }
 
@@ -173,7 +262,8 @@ namespace png
         {
             { "Libra", 8 },
             { "Gemini", 8 },
-           // { "Aquarius", 5 }
+            { "Aquarius", 8 },
+            { "Bonus", 3 }
         };
 
         public static int GetUnlockedStageCount()
@@ -209,7 +299,6 @@ namespace png
 
         void UnlockLevels(string completedStage, int completedLevel)
         {
-            
 
             string key = $"{completedStage}:{completedLevel+1}";
             if (levelUnlockMap.ContainsKey(key))
@@ -233,6 +322,7 @@ namespace png
         Dictionary<string, List<(string stage, int level)>> levelUnlockMap = new Dictionary<string, List<(string, int)>>()
         {
             { "Libra:3", new List<(string, int)>{ ("Libra", 4), ("Libra", 5)} },  // Completing Stage1 Level 2 unlocks Stage2 Level 0 and Stage1 Level 4
+            { "Aquarius:3", new List<(string, int)>{ ("Aquarius", 4), ("Aquarius", 5)} },  // Completing Stage1 Level 2 unlocks Stage2 Level 0 and Stage1 Level 4
             //{ "Libra:3", new List<(string, int)>{ ("Libra", 5)} },
         };
 
@@ -242,7 +332,7 @@ namespace png
             foreach (var (stageToUnlock, levelToUnlock, requiredStage, requiredLevels) in conditionalUnlocks)
             {
                 // Check if the unlock target exists and is still locked
-                if (!allStages.ContainsKey(stageToUnlock) ||
+                if (!allStages.ContainsKey(stageToUnlock) ||    
                     levelToUnlock >= allStages[stageToUnlock].Length)
                 {
                     Console.WriteLine($"[Skip] {stageToUnlock} or level index {levelToUnlock} is invalid.");
@@ -260,30 +350,36 @@ namespace png
                 bool allCompleted = true;
                 foreach (int lvl in requiredLevels)
                 {
-                    if (lvl >= allStages[requiredStage].Length || allStages[requiredStage][lvl] != levelstatus.kCompleted)
+                    if (lvl >= allStages[requiredStage].Length || allStages[requiredStage][lvl - 1] != levelstatus.kCompleted)
                     {
                         allCompleted = false;
                         Console.WriteLine($"[Fail] Required level {lvl} in {requiredStage} is not completed.");
-                        break;
                     }
                 }
 
                 // Unlock if all required levels are done
                 if (allCompleted)
                 {
-                    allStages[stageToUnlock][levelToUnlock] = levelstatus.kIncomplete;
+                    allStages[stageToUnlock][levelToUnlock - 1] = levelstatus.kIncomplete;
                     Console.WriteLine($"[ConditionalUnlocks] Unlocked {stageToUnlock} level {levelToUnlock}!");
                 }
+                else
+                {
+                    allStages[stageToUnlock][levelToUnlock - 1] = levelstatus.kUnavailable;
+                }
             }
+
         }
         List<(string stageToUnlock, int levelToUnlock, string requiredStage, int[] requiredLevels)> conditionalUnlocks =
         new List<(string, int, string, int[])>
         {
             // Only unlock Stage1 level 6 if Stage1 levels 4 and 5 are completed
-            ("Libra", 6, "Libra", new int[] { 4, 5 })
+            ("Libra", 6, "Libra", new int[] { 4, 5 }),
+            ("Aquarius", 7, "Aquarius", new int[] { 4, 6 })
         };
         
         private static ProgressionController instance;
+        //!!Note: levelstatus array start from 0, so index 0 is level 1, index 1 is level 2 etc..
         private Dictionary<string, levelstatus[]> allStages = new Dictionary<string, levelstatus[]>();
         private gameLevelType gameLevel = new gameLevelType();
     }

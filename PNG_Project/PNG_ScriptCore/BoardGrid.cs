@@ -43,13 +43,13 @@ namespace png
             this.gridType = gridType;
         }
 
-        public void handleTileMove(entityType tileEntity)
+        public void handleTileMove(entityType tileEntity, bool disapeearingAfterMove)
         {
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
-            startSmoothMovement(tileEntity, tilePos.pos.position, gridVec, moveDuration);
+            startSmoothMovement(tileEntity, tilePos.pos.position, gridVec, moveDuration, disapeearingAfterMove);
         }
 
-        private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration)
+        private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration, bool disapeearingAfterMove)
         {
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
             double elapsedTime = 0;
@@ -72,24 +72,36 @@ namespace png
 
             tempPos.position = targetVec;
             tilePos.pos = tempPos;
-            activeTileEntity = tileEntity;
             BoardController.Instance.setIsTileMoving(false);
 
             // Handle cracked tile
-            if (gridType == 2)
+            if (disapeearingAfterMove)
             {
-                TileCracked t = activeTileEntity as TileCracked;
-                if (t != null)
-                {
-                    t.breakTile();
-
-                    // Remove tile
-                    setActiveTile(null);
-                    setGridType(0);
-                }
+                handleTileCracked();
             }
 
             BoardController.Instance.checkBoardSymmetry();
+        }
+
+        public void handleTileCracked()
+        {
+            TileCracked t = activeTileEntity as TileCracked;
+            if (t != null)
+            {
+                //Merge Move
+                moveManagerType.Instance.mergeCracked(this);
+                t.breakTile();
+
+                // Remove tile
+                setActiveTile(null);
+                setGridType(0);
+            }
+        }
+        public void undoTileCracked(TileCracked tile)
+        {
+            setGridType(2);
+            setActiveTile(tile);
+            tile.reverseBreakTile();
         }
 
         public void scaleGrid(float targetScale, float t)
@@ -133,6 +145,7 @@ namespace png
 
         public void setActiveTile(entityType activeTileEntity)
         {
+            this.activeTileEntity = null;
             this.activeTileEntity = activeTileEntity;
         }
 
