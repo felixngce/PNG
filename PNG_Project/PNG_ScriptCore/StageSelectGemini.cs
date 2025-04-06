@@ -1201,7 +1201,7 @@ namespace png
             textureType newTex1 = tileTex1.texture;
             if (ProgressionController.Instance.getLevelStatus("Gemini", 1) == levelstatus.kIncomplete)
             {
-                newTex1.textureName = "GeminiLevelSelectt_NoProgress_1";
+                newTex1.textureName = "GeminiLevelSelect_NoProgress_1";
             }
             else if (ProgressionController.Instance.getLevelStatus("Gemini", 1) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 2) == levelstatus.kIncomplete)
             {

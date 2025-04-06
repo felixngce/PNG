@@ -141,7 +141,8 @@ namespace png {
 
 		T& getData(const std::string& key) {
 			if (nameToAssetDataMap.find(key) == nameToAssetDataMap.end()) {
-				throw("Attempt to getData to asset");
+				
+				throw("Attempt to getData to asset Key:" + key);
 			}
 			else {
 				return nameToAssetDataMap[key];
