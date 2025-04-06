@@ -135,7 +135,7 @@ namespace png
             if (transitToLevel_back)
             {
 
-                sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 2);
+                sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 0);
 
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
