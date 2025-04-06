@@ -995,15 +995,15 @@ namespace png
             #region progress bar 4
             textureComponentType tileTex4 = progressBar_4.entity.getComponent<textureComponentType>();
             textureType newTex4 = tileTex4.texture;
-            if (ProgressionController.Instance.getLevelStatus("Aquarius", 4) == levelstatus.kIncomplete)
+            if (ProgressionController.Instance.getLevelStatus("Aquarius", 2) == levelstatus.kIncomplete)
             {
                 newTex4.textureName = "AquariusLevelSelect_NoProgress_4";
             }
-            else if (ProgressionController.Instance.getLevelStatus("Aquarius", 4) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Aquarius", 5) == levelstatus.kIncomplete)
+            else if (ProgressionController.Instance.getLevelStatus("Aquarius", 2) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Aquarius", 5) == levelstatus.kIncomplete)
             {
                 newTex4.textureName = "AquariusLevelSelect_HalfProgress_4";
             }
-            else if (ProgressionController.Instance.getLevelStatus("Aquarius", 4) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Aquarius", 5) == levelstatus.kCompleted)
+            else if (ProgressionController.Instance.getLevelStatus("Aquarius", 2) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Aquarius", 5) == levelstatus.kCompleted)
             {
                 newTex4.textureName = "AquariusLevelSelect_FullProgress_4";
 
@@ -1033,15 +1033,15 @@ namespace png
             #region progress bar 6
             textureComponentType tileTex6 = progressBar_6.entity.getComponent<textureComponentType>();
             textureType newTex6 = tileTex6.texture;
-            if (ProgressionController.Instance.getLevelStatus("Aquarius", 6) == levelstatus.kIncomplete)
+            if (ProgressionController.Instance.getLevelStatus("Aquarius", 5) == levelstatus.kIncomplete)
             {
                 newTex6.textureName = "AquariusLevelSelect_NoProgress_6";
             }
-            else if (ProgressionController.Instance.getLevelStatus("Aquarius", 6) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Aquarius", 7) == levelstatus.kIncomplete)
+            else if (ProgressionController.Instance.getLevelStatus("Aquarius", 5) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Aquarius", 7) == levelstatus.kIncomplete)
             {
                 newTex6.textureName = "AquariusLevelSelect_HalfProgress_6";
             }
-            else if (ProgressionController.Instance.getLevelStatus("Aquarius", 6) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Aquarius",7) == levelstatus.kCompleted)
+            else if (ProgressionController.Instance.getLevelStatus("Aquarius", 5) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Aquarius",7) == levelstatus.kCompleted)
             {
                 newTex6.textureName = "AquariusLevelSelect_FullProgress_6";
 
