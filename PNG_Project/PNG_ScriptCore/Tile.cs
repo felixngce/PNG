@@ -69,7 +69,6 @@ namespace png
         {
             //At pause state, cant move tile
             if (gameController.Instance.getPauseMenuState() != gameController.pauseMenuStateType.kPlaying) return;
-
             // at option, cant move tile
             //if (OptionsController.instance.getOptionsState() != OptionsController.optionsStateType.kPause) return;
 

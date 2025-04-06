@@ -506,11 +506,17 @@ namespace png {
 				//pngDebug::output(positionData, true);
 				bool hasSpriteSheet = componentFactory.hasComponent<spriteSheetComponentType>(index);
 				bool hasController = componentFactory.hasComponent<animatorComponentType>(index);
+				bool toPlaySS = true;
+				if (hasController) {
+					animatorComponentType animationData = componentFactory.getComponentData<animatorComponentType>(index);
+					toPlaySS = animationData.toPlay;
+				}
 				glm::vec4 texCoords = glm::vec4(0.0f, 0.0f, 1.0f, 1.0f);  // Default texture coordinates
 
-				if (hasSpriteSheet && hasController) {
+				if (hasSpriteSheet && hasController && toPlaySS) {
 					animatorComponentType animationData = componentFactory.getComponentData<animatorComponentType>(index);
 					controllerAssetType controllerData = assetsManager.getAsset<controllerAssetType>(animationData.controller);
+
 					if (controllerData.states.empty()) {
 						continue;
 					}
@@ -525,7 +531,11 @@ namespace png {
 						ssID = 0;
 					}
 					else {
+					
 						spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(index);
+						if (spriteSheetData.spriteSheetName == "") {
+							continue;
+						}
 						ssName = spriteSheetData.spriteSheetName;
 						ssID = spriteSheetData.spriteSheetID;
 					}
@@ -682,7 +692,7 @@ namespace png {
 	void editorRenderingSystemType::init() {
 		renderingSystemType::init();
 		setupColorPickingFrameBuffer();
-		createLineAxisBuffer();
+		//createLineAxisBuffer();
 		renderingSystemType:: createDebuggingLinesMesh();
 		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 

@@ -1,0 +1,144 @@
+{
+    "stateName": "gridLoop",
+    "spriteSheetName": "Grid_Hover_Aid_SS",
+    "duration": 1.2000000476837158,
+    "events": [
+        {
+            "time": 0.0,
+            "type": "function",
+            "functionName": "startIdleFX"
+        },
+        {
+            "time": 1.5,
+            "type": "function",
+            "functionName": "playFootstepSound"
+        },
+        {
+            "time": 2.5,
+            "type": "function",
+            "functionName": "spawnParticles"
+        }
+    ],
+    "sprites": [
+        {
+            "spriteID": 0,
+            "startTime": 0.0,
+            "endTime": 0.05000000074505806
+        },
+        {
+            "spriteID": 1,
+            "startTime": 0.05000000074505806,
+            "endTime": 0.10000000149011612
+        },
+        {
+            "spriteID": 2,
+            "startTime": 0.10000000149011612,
+            "endTime": 0.15000000596046448
+        },
+        {
+            "spriteID": 3,
+            "startTime": 0.15000000596046448,
+            "endTime": 0.20000000298023224
+        },
+        {
+            "spriteID": 4,
+            "startTime": 0.20000000298023224,
+            "endTime": 0.25
+        },
+        {
+            "spriteID": 5,
+            "startTime": 0.25,
+            "endTime": 0.30000001192092896
+        },
+        {
+            "spriteID": 6,
+            "startTime": 0.30000001192092896,
+            "endTime": 0.3499999940395355
+        },
+        {
+            "spriteID": 7,
+            "startTime": 0.3499999940395355,
+            "endTime": 0.4000000059604645
+        },
+        {
+            "spriteID": 8,
+            "startTime": 0.4000000059604645,
+            "endTime": 0.44999998807907104
+        },
+        {
+            "spriteID": 9,
+            "startTime": 0.44999998807907104,
+            "endTime": 0.5
+        },
+        {
+            "spriteID": 10,
+            "startTime": 0.5,
+            "endTime": 0.550000011920929
+        },
+        {
+            "spriteID": 11,
+            "startTime": 0.550000011920929,
+            "endTime": 0.6000000238418579
+        },
+        {
+            "spriteID": 12,
+            "startTime": 0.6000000238418579,
+            "endTime": 0.6499999761581421
+        },
+        {
+            "spriteID": 13,
+            "startTime": 0.6499999761581421,
+            "endTime": 0.699999988079071
+        },
+        {
+            "spriteID": 14,
+            "startTime": 0.699999988079071,
+            "endTime": 0.75
+        },
+        {
+            "spriteID": 15,
+            "startTime": 0.75,
+            "endTime": 0.800000011920929
+        },
+        {
+            "spriteID": 16,
+            "startTime": 0.800000011920929,
+            "endTime": 0.8500000238418579
+        },
+        {
+            "spriteID": 17,
+            "startTime": 0.8500000238418579,
+            "endTime": 0.8999999761581421
+        },
+        {
+            "spriteID": 18,
+            "startTime": 0.8500000238418579,
+            "endTime": 0.8999999761581421
+        },
+        {
+            "spriteID": 19,
+            "startTime": 0.8999999761581421,
+            "endTime": 0.949999988079071
+        },
+        {
+            "spriteID": 20,
+            "startTime": 0.949999988079071,
+            "endTime": 1.0
+        },
+        {
+            "spriteID": 21,
+            "startTime": 1.0,
+            "endTime": 1.0499999523162842
+        },
+        {
+            "spriteID": 22,
+            "startTime": 1.0499999523162842,
+            "endTime": 1.100000023841858
+        },
+        {
+            "spriteID": 23,
+            "startTime": 1.100000023841858,
+            "endTime": 1.149999976158142
+        }
+    ]
+}

@@ -25,12 +25,27 @@ namespace png {
 	}
 
 	void controllerType::update(float dt, assetsManagerType& assetsManager, factoryType& componentFactory, entityType entityID) {
-		bool clipEnded = false;                          
+		bool clipEnded = false;
+		if (!componentFactory.hasComponent<animatorComponentType>(entityID)) {
+			return;
+		}
+		animatorComponentType animatorComp = componentFactory.getComponentData<animatorComponentType>(entityID);
+
+		if (!animatorComp.toPlay) {
+			return;
+		}
+
 		//std::cout << currentState.animationClip << std::endl;
 		animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(currentState.animationClip);
 		spriteSheetType currSSData = assetsManager.getAsset<spriteSheetType>(currClipData.spriteSheetName);
-
-		if (currClipData.spriteSheetName == "stageSelectHover") {
+		if (elapsedTime == 0.0f) {
+			spriteSheetComponentType ssComp{};
+			ssComp.spriteSheetName = currSSData.spriteSheetName;
+			ssComp.spriteSheetID = 0; // First frame, or choose proper default
+			ssComp.hasEnded = false;
+			componentFactory.setComponent<spriteSheetComponentType>(entityID, ssComp);
+		}
+		if (currClipData.spriteSheetName == "Cracked_Tile_SS") {
 			std::cout << "EplasedTime: " << elapsedTime << std::endl;
 		}
 
@@ -105,7 +120,9 @@ namespace png {
 		for (auto& sprite : currClipData.spriteMap) {
 			int ssID = sprite.first;
 			std::pair<float, float> startEnd = sprite.second;
-			if (elapsedTime >= startEnd.first && elapsedTime <= startEnd.second) {
+			constexpr float EPSILON = 0.0001f;
+
+			if (elapsedTime >= startEnd.first - EPSILON && elapsedTime <= startEnd.second + EPSILON) {
 				
 				//Set spritesheet index
 				spriteSheetComponentType ssComp{};
@@ -113,8 +130,9 @@ namespace png {
 				ssComp.spriteSheetID = ssID;
 				ssComp.hasEnded = clipEnded;
 				componentFactory.setComponent<spriteSheetComponentType>(entityID, ssComp);
-				if (currClipData.spriteSheetName == "stageSelectHover") {
-					//std::cout << "HasEnded: " << ssComp.hasEnded << std::endl;
+				if (currClipData.spriteSheetName == "Cracked_Tile_SS") {
+					if(clipEnded)
+					std::cout << "Clip Ended: " << clipEnded << std::endl;
 				}
 			}
 		}

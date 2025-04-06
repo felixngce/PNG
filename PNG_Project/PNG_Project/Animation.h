@@ -13,11 +13,13 @@ This file defines the functions needed for animation.
 #include "Factory.h"
 #include "NewInputHandler.h"
 #include "Assets.h"
+#include "CurrentContext.h"
+#include "SceneManager.h"
 namespace png {
 
 	class animationSystemType : public baseSystemType {
 	public:
-		animationSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf } {}
+		animationSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf) : componentFactory{ factoryRf }, assetsManager{ assetsManagerRf }, sceneManager{sceneManagerRf} {}
 
 		virtual void init() override;
 		virtual void update() override; 
@@ -28,13 +30,14 @@ namespace png {
 	protected:
 		factoryType& componentFactory;
 		assetsManagerType& assetsManager;
+		sceneManagerType& sceneManager;
 		std::unordered_map<entityType, std::unique_ptr<controllerType>> controllerMap;
 
 	};
 
 	class editorAnimationSystemType : public animationSystemType {
 	public:
-		editorAnimationSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf) : animationSystemType{ factoryRf, assetsManagerRf }{}
+		editorAnimationSystemType(factoryType& factoryRf, assetsManagerType& assetsManagerRf, sceneManagerType& sceneManagerRf) : animationSystemType{ factoryRf, assetsManagerRf, sceneManagerRf }{}
 		void init() override;
 		void update() override;
 		void terminate() override;

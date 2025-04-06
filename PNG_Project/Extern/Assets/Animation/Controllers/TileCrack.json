@@ -1,6 +1,6 @@
 {
-    "controller name": "ShelfAC",
-    "entryState": "ShelfLoop",
+    "controller name": "TileCrack",
+    "entryState": "TileDestroy",
     "parameters": [
         {
             "name": "isMoving",
@@ -15,9 +15,9 @@
     ],
     "states": [
         {
-            "name": "ShelfLoop",
-            "animationClip": "ShelfACClip",
-            "loop": 1,
+            "name": "TileDestroy",
+            "animationClip": "TileCrackClip",
+            "loop": 0,
             "position": {
                 "x": 146.0,
                 "y": 183.0

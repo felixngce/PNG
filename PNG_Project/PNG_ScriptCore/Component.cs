@@ -185,6 +185,7 @@ namespace png
     public struct animatorType
     {
         public string controllerName;
+        public bool toPlay;
     }
 
     public class animatorComponentType : baseComponentType
@@ -208,6 +209,7 @@ namespace png
     {
         public string spriteSheetName;
         public bool hasEnded;
+        public int ssID;
     }
 
     public class spriteSheetComponentType : baseComponentType
