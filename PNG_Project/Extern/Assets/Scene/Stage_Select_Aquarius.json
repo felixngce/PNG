@@ -18,8 +18,8 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 1.2000000476837158,
+                    "y": 1.2000000476837158
                 },
                 "Rotation": 0.0
             },
@@ -28,8 +28,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1920.0,
-                "Height": 1080.0
+                "Width": 2304.0,
+                "Height": 1296.0
             },
             "Name Component": {
                 "Entity Name": "Background"
@@ -87,7 +87,18 @@
                     43,
                     44,
                     45,
-                    46
+                    46,
+                    18,
+                    21,
+                    25,
+                    27,
+                    17,
+                    36,
+                    19,
+                    35,
+                    34,
+                    5,
+                    6
                 ]
             },
             "Name Component": {
@@ -322,7 +333,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Scorpio_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -362,7 +373,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Cancer_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -402,7 +413,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Pisces_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -442,7 +453,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Taurus_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -482,7 +493,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Virgo_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -522,7 +533,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Capricorn_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -562,7 +573,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Aries_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -602,7 +613,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Leo_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -642,7 +653,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Sagittarius_Locked"
+                "texture Name": "Stage_Button_Locked"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -671,18 +682,18 @@
             },
             "Position Component": {
                 "x": -0.5457644462585449,
-                "y": -1070.0,
+                "y": -1300.0,
                 "z": 50
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0499999523162842,
-                    "y": 1.0499999523162842
+                    "x": 1.2000000476837158,
+                    "y": 1.2000000476837158
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Level_Select_BG_Libra"
+                "texture Name": "Level_Select_BG_Aquarius"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -691,8 +702,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 2015.9998779296875,
-                "Height": 1134.0
+                "Width": 2304.0,
+                "Height": 1296.0
             },
             "Name Component": {
                 "Entity Name": "Stage_Select_Background"
@@ -710,8 +721,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 6.5865936279296875,
-                "y": -1062.0765380859375,
+                "x": 306.58660888671875,
+                "y": -1432.0799560546875,
                 "z": 50
             },
             "Transform Matrix": {
@@ -722,7 +733,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_4"
+                "texture Name": "AquariusLevelSelect_NoProgress_6"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -731,11 +742,11 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 13.0,
-                "Height": 230.0
+                "Width": 277.0,
+                "Height": 504.0
             },
             "Name Component": {
-                "Entity Name": "Progress_Bar_4"
+                "Entity Name": "Progress_Bar_6"
             }
         },
         {
@@ -750,8 +761,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -560.7155151367188,
-                "y": -780.93896484375,
+                "x": -380.71551513671875,
+                "y": -1390.93994140625,
                 "z": 51
             },
             "Transform Matrix": {
@@ -762,7 +773,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_HalfProgress_1"
+                "texture Name": "AquariusLevelSelect_HalfProgress_1"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -771,8 +782,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 229.0,
-                "Height": 44.0
+                "Width": 291.0,
+                "Height": 471.0
             },
             "Name Component": {
                 "Entity Name": "Progress_Bar_1"
@@ -790,8 +801,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 206.99940490722656,
-                "y": -1003.1214599609375,
+                "x": 136.99940490722656,
+                "y": -1463.1199951171875,
                 "z": 50
             },
             "Transform Matrix": {
@@ -802,7 +813,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_5.2"
+                "texture Name": "AquariusLevelSelect_NoProgress_5"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -811,11 +822,11 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 391.0,
-                "Height": 99.0
+                "Width": 112.0,
+                "Height": 382.0
             },
             "Name Component": {
-                "Entity Name": "Progress_Bar_5.2"
+                "Entity Name": "Progress_Bar_5"
             }
         },
         {
@@ -830,8 +841,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 6.586594581604004,
-                "y": -1283.942626953125,
+                "x": -903.4133911132813,
+                "y": -1293.0,
                 "z": 50
             },
             "Transform Matrix": {
@@ -842,7 +853,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_TopLine"
+                "texture Name": "AquariusLevelSelect_Top"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -851,11 +862,11 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 12.0,
-                "Height": 229.0
+                "Width": 266.0,
+                "Height": 266.0
             },
             "Name Component": {
-                "Entity Name": "Progress_Bar_TopLine"
+                "Entity Name": "Progress_Bar_Top"
             }
         },
         {
@@ -870,8 +881,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -412.056640625,
-                "y": -939.938720703125,
+                "x": -22.056640625,
+                "y": -1629.93994140625,
                 "z": 50
             },
             "Transform Matrix": {
@@ -882,7 +893,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_4"
+                "texture Name": "AquariusLevelSelect_NoProgress_4"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -891,8 +902,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 13.0,
-                "Height": 230.0
+                "Width": 426.0,
+                "Height": 59.0
             },
             "Name Component": {
                 "Entity Name": "Progress_Bar_2"
@@ -910,8 +921,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 426.2200012207031,
-                "y": -1068.7845458984375,
+                "x": 86.22000122070313,
+                "y": -1238.780029296875,
                 "z": 54
             },
             "Transform Matrix": {
@@ -950,8 +961,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 426.2200012207031,
-                "y": -810.6677856445313,
+                "x": 446.2200012207031,
+                "y": -1170.6700439453125,
                 "z": 54
             },
             "Transform Matrix": {
@@ -990,8 +1001,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 677.8400268554688,
-                "y": -768.6834716796875,
+                "x": 667.8400268554688,
+                "y": -978.6800537109375,
                 "z": 54
             },
             "Transform Matrix": {
@@ -1030,8 +1041,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -198.73097229003906,
-                "y": -1127.3377685546875,
+                "x": -188.73095703125,
+                "y": -1497.3399658203125,
                 "z": 50
             },
             "Transform Matrix": {
@@ -1042,7 +1053,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_3.1"
+                "texture Name": "AquariusLevelSelect_NoProgress_2"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -1051,8 +1062,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 394.0,
-                "Height": 117.0
+                "Width": 152.0,
+                "Height": 198.0
             },
             "Name Component": {
                 "Entity Name": "Progress_Bar_3.1"
@@ -1070,8 +1081,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 5.751193523406982,
-                "y": -1184.9957275390625,
+                "x": -184.24880981445313,
+                "y": -995.0,
                 "z": 58
             },
             "Transform Matrix": {
@@ -1110,8 +1121,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -222.3852081298828,
-                "y": -1004.9473876953125,
+                "x": -152.38519287109375,
+                "y": -1204.949951171875,
                 "z": 50
             },
             "Transform Matrix": {
@@ -1122,7 +1133,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_3.2"
+                "texture Name": "AquariusLevelSelect_NoProgress_3"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -1131,11 +1142,11 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 389.0,
-                "Height": 110.0
+                "Width": 88.0,
+                "Height": 395.0
             },
             "Name Component": {
-                "Entity Name": "Progress_Bar_3.2"
+                "Entity Name": "Progress_Bar_3"
             }
         },
         {
@@ -1150,9 +1161,9 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 3.5838584899902344,
-                "y": -971.2027587890625,
-                "z": 51
+                "x": 183.5838623046875,
+                "y": -1651.199951171875,
+                "z": 60
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1190,8 +1201,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -412.2607727050781,
-                "y": -1066.61669921875,
+                "x": -122.26077270507813,
+                "y": -1386.6199951171875,
                 "z": 50
             },
             "Transform Matrix": {
@@ -1230,8 +1241,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -662.0651245117188,
-                "y": -766.697265625,
+                "x": -511.8424072265625,
+                "y": -1139.949951171875,
                 "z": 55
             },
             "Transform Matrix": {
@@ -1270,8 +1281,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -412.2608947753906,
-                "y": -814.2901611328125,
+                "x": -262.2608947753906,
+                "y": -1594.2900390625,
                 "z": 54
             },
             "Transform Matrix": {
@@ -1304,46 +1315,6 @@
                 "id": 32
             },
             "Color Component": {
-                "r": 0.022378506138920784,
-                "g": 0.1831081658601761,
-                "b": 0.4916093051433563,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 7.483219623565674,
-                "y": -1393.120849609375,
-                "z": 52
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 0.75,
-                    "y": 0.75
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "LibraLevelSelectTop"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 196.5,
-                "Height": 196.5
-            },
-            "Name Component": {
-                "Entity Name": "Libra_TopLogo"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000010111101110",
-                "id": 33
-            },
-            "Color Component": {
                 "r": 0.16211147606372833,
                 "g": 0.45426326990127563,
                 "b": 0.39744704961776733,
@@ -1351,7 +1322,7 @@
             },
             "Position Component": {
                 "x": -714.3599853515625,
-                "y": -649.510009765625,
+                "y": -889.510009765625,
                 "z": 54
             },
             "Transform Matrix": {
@@ -1381,7 +1352,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 34
+                "id": 33
             },
             "Color Component": {
                 "r": 0.35600003600120544,
@@ -1390,8 +1361,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 557.48828125,
-                "y": -782.4246215820313,
+                "x": 577.48828125,
+                "y": -1062.4200439453125,
                 "z": 50
             },
             "Transform Matrix": {
@@ -1402,7 +1373,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_7"
+                "texture Name": "AquariusLevelSelect_NoProgress_7"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -1411,8 +1382,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 237.0,
-                "Height": 79.0
+                "Width": 227.0,
+                "Height": 184.0
             },
             "Name Component": {
                 "Entity Name": "Progress_Bar_7"
@@ -1421,87 +1392,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 35
-            },
-            "Color Component": {
-                "r": 0.5773798823356628,
-                "g": 0.23496457934379578,
-                "b": 0.578903079032898,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 425.7393798828125,
-                "y": -926.4696044921875,
-                "z": 50
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_6"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 23.0,
-                "Height": 231.0
-            },
-            "Name Component": {
-                "Entity Name": "Progress_Bar_6"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000010111101110",
-                "id": 36
-            },
-            "Color Component": {
-                "r": 0.06756476312875748,
-                "g": 0.27809861302375793,
-                "b": 0.08880705386400223,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 196.66073608398438,
-                "y": -1126.9881591796875,
-                "z": 50
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "LibraLevelSelect_NoProgress_5.1"
-            },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 383.0,
-                "Height": 155.0
-            },
-            "Name Component": {
-                "Entity Name": "Progress_Bar_5.1"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000010111101110",
-                "id": 37
+                "id": 34
             },
             "Color Component": {
                 "r": 0.047680970281362534,
@@ -1511,8 +1402,8 @@
             },
             "Position Component": {
                 "x": 13.956487655639648,
-                "y": -1313.68896484375,
-                "z": 55
+                "y": -1763.68994140625,
+                "z": 65
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1541,7 +1432,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010111101110",
-                "id": 38
+                "id": 35
             },
             "Color Component": {
                 "r": 0.027125373482704163,
@@ -1581,7 +1472,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010101101110",
-                "id": 39
+                "id": 36
             },
             "Color Component": {
                 "r": 0.0,
@@ -1590,8 +1481,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -662.0700073242188,
-                "y": -766.7000122070313,
+                "x": -512.0700073242188,
+                "y": -1136.699951171875,
                 "z": 56
             },
             "Transform Matrix": {
@@ -1616,7 +1507,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010101101110",
-                "id": 40
+                "id": 37
             },
             "Color Component": {
                 "r": 0.0,
@@ -1625,8 +1516,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -412.260009765625,
-                "y": -814.2899780273438,
+                "x": -262.260009765625,
+                "y": -1594.2900390625,
                 "z": 56
             },
             "Transform Matrix": {
@@ -1651,7 +1542,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010101101110",
-                "id": 41
+                "id": 38
             },
             "Color Component": {
                 "r": 0.0,
@@ -1660,8 +1551,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -412.260009765625,
-                "y": -1066.6199951171875,
+                "x": -122.260009765625,
+                "y": -1386.6199951171875,
                 "z": 56
             },
             "Transform Matrix": {
@@ -1686,7 +1577,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010101101110",
-                "id": 42
+                "id": 39
             },
             "Color Component": {
                 "r": 0.0,
@@ -1695,8 +1586,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 5.75,
-                "y": -1185.0,
+                "x": -184.25,
+                "y": -995.0,
                 "z": 59
             },
             "Transform Matrix": {
@@ -1721,7 +1612,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010101101110",
-                "id": 43
+                "id": 40
             },
             "Color Component": {
                 "r": 0.0,
@@ -1730,9 +1621,9 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 3.5799999237060547,
-                "y": -971.2000122070313,
-                "z": 59
+                "x": 183.5800018310547,
+                "y": -1651.199951171875,
+                "z": 60
             },
             "Transform Matrix": {
                 "Scale": {
@@ -1756,7 +1647,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010101101110",
-                "id": 44
+                "id": 41
             },
             "Color Component": {
                 "r": 0.0,
@@ -1765,8 +1656,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 426.2200012207031,
-                "y": -1068.780029296875,
+                "x": 86.22000122070313,
+                "y": -1238.780029296875,
                 "z": 59
             },
             "Transform Matrix": {
@@ -1791,7 +1682,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010101101110",
-                "id": 45
+                "id": 42
             },
             "Color Component": {
                 "r": 0.0,
@@ -1800,8 +1691,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 426.2200012207031,
-                "y": -810.6699829101563,
+                "x": 446.2200012207031,
+                "y": -1170.6700439453125,
                 "z": 59
             },
             "Transform Matrix": {
@@ -1826,7 +1717,7 @@
         {
             "entity": {
                 "signature": "00000000000000000000010101101110",
-                "id": 46
+                "id": 43
             },
             "Color Component": {
                 "r": 0.0,
@@ -1835,8 +1726,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 677.8400268554688,
-                "y": -768.6799926757813,
+                "x": 667.8400268554688,
+                "y": -978.6800537109375,
                 "z": 59
             },
             "Transform Matrix": {

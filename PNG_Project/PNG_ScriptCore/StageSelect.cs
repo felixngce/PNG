@@ -647,10 +647,7 @@ namespace png
 
                 
             }
-            else
-            {
-                Console.WriteLine("no scroll");
-            }
+           
 
             #region Back Button
             if (Utility.isAonB(mousePos, backBtn.pos.position, backBtnTexSize.x, backBtnTexSize.y))
