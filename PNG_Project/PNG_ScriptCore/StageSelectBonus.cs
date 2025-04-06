@@ -93,9 +93,9 @@ namespace png
             back_Btn = refEntity[3].getComponent<positionComponentType>();
             refEntity[3].getTextureSize(out TexSize_backBtn);
 
-            
 
-            
+            cameraType.setPosition(cameraType.defaultCameraPos);
+
             //Play BGM
             audioType.playBGM("MainBGM");
             audioType.setBGMVol(audioType.getBGMVol());
@@ -135,7 +135,7 @@ namespace png
             if (transitToLevel_back)
             {
 
-                sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 2);
+                sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 0);
 
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;

@@ -62,6 +62,26 @@ void PollControllerAndMoveMouse() {
         }
         //////////////// Wheel //////////////////
 
+		///////////////// Scroll Right ////////////////// 
+        SHORT rightStickY = state.Gamepad.sThumbRY;
+
+        // Apply deadzone so small movements don't trigger scroll
+        const SHORT DEADZONE = XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE;
+
+        if (abs(rightStickY) > DEADZONE) {
+            // Scroll amount: scale based on stick strength
+            int scrollAmount = (rightStickY / 8192); // tweak for smoothness
+
+            INPUT input = {};
+            input.type = INPUT_MOUSE;
+            input.mi.dwFlags = MOUSEEVENTF_WHEEL;
+            input.mi.mouseData = scrollAmount * WHEEL_DELTA;
+
+            SendInput(1, &input, sizeof(INPUT));
+
+        }
+		///////////////// Scroll Right //////////////////
+
         //////////////// A //////////////////
         static bool prevA = false;
         bool isA = (buttons & XINPUT_GAMEPAD_A) != 0;
