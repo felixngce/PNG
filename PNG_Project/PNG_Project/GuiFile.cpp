@@ -71,7 +71,8 @@ void gui::run() {
 }
 void gui::font() {
     ImGuiIO& io = ImGui::GetIO();
-    float fontSize = 10.0f;// *2.0f;
+    float fontSize = 10.0f;
+    io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
     io.Fonts->AddFontFromFileTTF("../Extern/Assets/OpenSans-Bold.ttf", fontSize);
     io.FontDefault = io.Fonts->AddFontFromFileTTF("../Extern/Assets/OpenSans-Regular.ttf", fontSize);
 }
