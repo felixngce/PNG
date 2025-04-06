@@ -1229,7 +1229,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1243,7 +1243,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Script Component": {
                 "Script Name": "png.TileCracked",
@@ -1444,7 +1444,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1458,7 +1458,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Script Component": {
                 "Script Name": "png.TileCracked",
@@ -1577,7 +1577,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1591,7 +1591,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Script Component": {
                 "Script Name": "png.TileCracked",
