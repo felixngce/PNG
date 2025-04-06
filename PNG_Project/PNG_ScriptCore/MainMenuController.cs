@@ -350,21 +350,10 @@ namespace png
                     colorClass.color = color;
                 }
 
-                
+
 
                 // roll credit
-
-                // Record start time when entering credit state
-                if (startTime == 0)
-                {
-                    // starttime in milliseconds
-                    startTime = System.Environment.TickCount; 
-                }
-
-                // Calculate elapsed time in seconds
-                elapsedTime = (System.Environment.TickCount - startTime) / 1000.0f;
-
-               
+                elapsedTime += (float)dt;
 
                 if (elapsedTime < duration)
                 {
