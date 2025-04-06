@@ -53,8 +53,6 @@ namespace png
 
         private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration, bool disappearingAfterMove)
         {
-
-
             //Add animator component here
 
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
