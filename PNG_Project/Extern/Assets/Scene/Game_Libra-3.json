@@ -1197,14 +1197,14 @@
         "a": 0.0
       },
       "Position Component": {
-        "x": 730.0,
-        "y": 470.0,
+        "x": 760.0,
+        "y": 450.0,
         "z": 1
       },
       "Transform Matrix": {
         "Scale": {
-          "x": 0.6499999761581421,
-          "y": 0.6499999761581421
+          "x": 1.2999999523162842,
+          "y": 1.2999999523162842
         },
         "Rotation": 0.0
       },
@@ -1218,8 +1218,8 @@
       },
       "Box Collider Component": {
         "isGrid": false,
-        "Width": 129.34999084472656,
-        "Height": 127.39999389648438
+        "Width": 124.79999542236328,
+        "Height": 124.79999542236328
       },
       "Name Component": {
         "Entity Name": "Button_Glow"
