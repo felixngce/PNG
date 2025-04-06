@@ -57,7 +57,7 @@
             },
             "Position Component": {
                 "x": -348.0,
-                "y": 24.0,
+                "y": -8.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -68,7 +68,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board_Large"
+                "texture Name": "Board_Large_New"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -78,7 +78,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 589.0,
-                "Height": 582.0
+                "Height": 651.0
             },
             "Name Component": {
                 "Entity Name": "Left_Board"
@@ -97,18 +97,18 @@
             },
             "Position Component": {
                 "x": 348.0,
-                "y": 24.0,
+                "y": -8.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
+                    "x": -1.0,
                     "y": 1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board_Large"
+                "texture Name": "Board_Large_New"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -117,8 +117,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 589.0,
-                "Height": 582.0
+                "Width": -589.0,
+                "Height": 651.0
             },
             "Name Component": {
                 "Entity Name": "Right_Board"
@@ -2814,7 +2814,7 @@
                 "r": 0.7956513166427612,
                 "g": 0.13324105739593506,
                 "b": 0.8941176533699036,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 0.0,
@@ -2854,7 +2854,7 @@
                 "r": 0.27325719594955444,
                 "g": 0.7214901447296143,
                 "b": 0.4287978410720825,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 0.0,
@@ -2933,7 +2933,7 @@
                 "r": 0.06090235337615013,
                 "g": 0.22331586480140686,
                 "b": 0.6012414693832397,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 0.0,
@@ -2973,7 +2973,7 @@
                 "r": 0.22108887135982513,
                 "g": 0.3940279185771942,
                 "b": 0.7199004292488098,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 0.0,
@@ -3013,7 +3013,7 @@
                 "r": 0.14947570860385895,
                 "g": 0.7818939685821533,
                 "b": 0.029363581910729408,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 1.9938774108886719,
@@ -3028,7 +3028,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "ResumeGameDefault"
+                "texture Name": "Text_ResumeGame"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3037,8 +3037,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1824.0,
-                "Height": 1026.0
+                "Width": 224.1999969482422,
+                "Height": 41.79999923706055
             },
             "Name Component": {
                 "Entity Name": "Resume Game"
@@ -3093,7 +3093,7 @@
                 "r": 0.6606526970863342,
                 "g": 0.6423990726470947,
                 "b": 0.6941176652908325,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 0.0,
@@ -3133,7 +3133,7 @@
                 "r": 0.8933619260787964,
                 "g": 0.8031935095787048,
                 "b": 0.1652468740940094,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -234.17138671875,
@@ -3173,7 +3173,7 @@
                 "r": 0.07719283550977707,
                 "g": 0.4746086597442627,
                 "b": 0.5727948546409607,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -611.903564453125,
@@ -3188,7 +3188,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "BackButtonDefault"
+                "texture Name": "BackButton"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3213,7 +3213,7 @@
                 "r": 0.31703829765319824,
                 "g": 0.16194169223308563,
                 "b": 0.63871830701828,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -8.9989013671875,
@@ -3253,7 +3253,7 @@
                 "r": 0.8489755392074585,
                 "g": 0.761658251285553,
                 "b": 0.6593841910362244,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 486.62371826171875,
@@ -3268,7 +3268,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "sfxPlusDefault"
+                "texture Name": "PlusDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3293,7 +3293,7 @@
                 "r": 0.42945507168769836,
                 "g": 0.8958548307418823,
                 "b": 0.8764194250106812,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 478.3017578125,
@@ -3333,7 +3333,7 @@
                 "r": 0.5330154895782471,
                 "g": 0.6766956448554993,
                 "b": 0.12939679622650146,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -503.9364929199219,
@@ -3348,7 +3348,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "sfxMinusDefault"
+                "texture Name": "MinusDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3373,7 +3373,7 @@
                 "r": 0.31641408801078796,
                 "g": 0.952546238899231,
                 "b": 0.7332553863525391,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -495.7255859375,
@@ -3413,7 +3413,7 @@
                 "r": 0.7231164574623108,
                 "g": 0.14608041942119598,
                 "b": 0.37944671511650085,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -402.12445068359375,
@@ -3428,7 +3428,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3453,7 +3453,7 @@
                 "r": 0.7269652485847473,
                 "g": 0.929728627204895,
                 "b": 0.7110649943351746,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -315.8524169921875,
@@ -3468,7 +3468,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3493,7 +3493,7 @@
                 "r": 0.7909141182899475,
                 "g": 0.9011675119400024,
                 "b": 0.775429368019104,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -227.43182373046875,
@@ -3508,7 +3508,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3533,7 +3533,7 @@
                 "r": 0.6617787480354309,
                 "g": 0.44800466299057007,
                 "b": 0.24716146290302277,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -140.194580078125,
@@ -3548,7 +3548,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3573,7 +3573,7 @@
                 "r": 0.28853291273117065,
                 "g": 0.42466068267822266,
                 "b": 0.3079695403575897,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -56.3116455078125,
@@ -3588,7 +3588,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3613,7 +3613,7 @@
                 "r": 0.27000176906585693,
                 "g": 0.04471868276596069,
                 "b": 0.6020144820213318,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 33.62493896484375,
@@ -3628,7 +3628,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3653,7 +3653,7 @@
                 "r": 0.4273085296154022,
                 "g": 0.3400253653526306,
                 "b": 0.07311537116765976,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 118.9169921875,
@@ -3668,7 +3668,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3693,7 +3693,7 @@
                 "r": 0.2522567808628082,
                 "g": 0.6715431213378906,
                 "b": 0.9750523567199707,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 206.4796142578125,
@@ -3708,7 +3708,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3733,7 +3733,7 @@
                 "r": 0.5540313124656677,
                 "g": 0.5567190647125244,
                 "b": 0.8944624066352844,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 293.9027404785156,
@@ -3748,7 +3748,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3773,7 +3773,7 @@
                 "r": 0.6553812026977539,
                 "g": 0.24350765347480774,
                 "b": 0.7033472657203674,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 382.82666015625,
@@ -3788,7 +3788,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3813,7 +3813,7 @@
                 "r": 0.5312639474868774,
                 "g": 0.3552128076553345,
                 "b": 0.46363741159439087,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -400.535888671875,
@@ -3828,7 +3828,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3853,7 +3853,7 @@
                 "r": 0.09991414844989777,
                 "g": 0.9672165513038635,
                 "b": 0.06894832849502563,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -312.3665771484375,
@@ -3868,7 +3868,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3893,7 +3893,7 @@
                 "r": 0.9493526220321655,
                 "g": 0.6875361800193787,
                 "b": 0.2925366163253784,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -225.39572143554688,
@@ -3908,7 +3908,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3933,7 +3933,7 @@
                 "r": 0.7325285077095032,
                 "g": 0.689949631690979,
                 "b": 0.8369444608688354,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -137.494873046875,
@@ -3948,7 +3948,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -3973,7 +3973,7 @@
                 "r": 0.8341744542121887,
                 "g": 0.6956504583358765,
                 "b": 0.10811934620141983,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": -53.357696533203125,
@@ -3988,7 +3988,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -4013,7 +4013,7 @@
                 "r": 0.2725473940372467,
                 "g": 0.38455426692962646,
                 "b": 0.207523375749588,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 33.53656005859375,
@@ -4028,7 +4028,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -4053,7 +4053,7 @@
                 "r": 0.16515542566776276,
                 "g": 0.24054968357086182,
                 "b": 0.716701090335846,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 123.24884033203125,
@@ -4068,7 +4068,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -4093,7 +4093,7 @@
                 "r": 0.9655553102493286,
                 "g": 0.13352766633033752,
                 "b": 0.005736872553825378,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 208.72735595703125,
@@ -4108,7 +4108,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -4133,7 +4133,7 @@
                 "r": 0.032531071454286575,
                 "g": 0.8447161316871643,
                 "b": 0.6763958930969238,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 294.1709899902344,
@@ -4148,7 +4148,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -4173,7 +4173,7 @@
                 "r": 0.5601550340652466,
                 "g": 0.726419985294342,
                 "b": 0.5790423154830933,
-                "a": 0.0
+                "a": 1.0
             },
             "Position Component": {
                 "x": 382.06927490234375,
@@ -4188,7 +4188,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "volHighlighted"
+                "texture Name": "volDefault"
             },
             "SpriteSheet Component": {
                 "Rows": 1,

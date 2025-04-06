@@ -120,6 +120,8 @@ namespace png
         {
             addNewStage("Libra", 8);
             addNewStage("Gemini", 8);
+            addNewStage("Aquarius", 8);
+            addNewStage("Bonus", 3);
             Console.WriteLine("Contructed");
         }
 
@@ -171,7 +173,8 @@ namespace png
         {
             { "Libra", 8 },
             { "Gemini", 8 },
-           // { "Aquarius", 5 }
+            { "Aquarius", 8 },
+            { "Bonus", 3 }
         };
 
         public static int GetUnlockedStageCount()

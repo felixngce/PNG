@@ -54,7 +54,7 @@
             },
             "Position Component": {
                 "x": -288.0,
-                "y": 24.0,
+                "y": 0.0,
                 "z": 2
             },
             "Transform Matrix": {
@@ -65,7 +65,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board_Small"
+                "texture Name": "Board_Small_New"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -75,7 +75,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 381.0,
-                "Height": 370.0
+                "Height": 415.0
             }
         },
         {
@@ -91,18 +91,18 @@
             },
             "Position Component": {
                 "x": 288.0,
-                "y": 24.0,
+                "y": 0.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
+                    "x": -1.0,
                     "y": 1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Board_Small"
+                "texture Name": "Board_Small_New"
             },
             "SpriteSheet Component": {
                 "Rows": 1,
@@ -111,8 +111,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 381.0,
-                "Height": 370.0
+                "Width": -381.0,
+                "Height": 415.0
             }
         },
         {
@@ -644,7 +644,12 @@
             },
             "Script Component": {
                 "Script Name": "png.tileUp",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    68,
+                    69,
+                    71,
+                    72
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_Up_1"
@@ -688,7 +693,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileStar",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    68,
+                    69,
+                    66,
+                    67
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_White_Star_1"
@@ -1528,8 +1538,8 @@
                 "id": 38
             },
             "Color Component": {
-                "r": 0.6606526970863342,
-                "g": 0.6423990726470947,
+                "r": 0.658823549747467,
+                "g": 0.6431372761726379,
                 "b": 0.6941176652908325,
                 "a": 1.0
             },
@@ -1568,9 +1578,9 @@
                 "id": 39
             },
             "Color Component": {
-                "r": 0.8933619260787964,
-                "g": 0.8031935095787048,
-                "b": 0.1652468740940094,
+                "r": 0.8941176533699036,
+                "g": 0.8039215803146362,
+                "b": 0.16470588743686676,
                 "a": 1.0
             },
             "Position Component": {
@@ -2678,7 +2688,7 @@
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "place om empty grid text"
             },
             "Text Component": {
                 "Text": "Place on an empty grid",
@@ -2760,7 +2770,7 @@
                 "Referenced Entities": []
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "Drag to make...Text"
             },
             "Text Component": {
                 "Text": "Drag tiles to make both boards",
@@ -2847,6 +2857,80 @@
             },
             "Name Component": {
                 "Entity Name": "Undo_Btn"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 71
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 430.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "upArrowHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 247.5,
+                "Height": 58.5
+            },
+            "Name Component": {
+                "Entity Name": "UpArrowHeader"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 72
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 220.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.44999998807907104,
+                    "y": 0.44999998807907104
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 327.1499938964844,
+                "Height": 19.350000381469727
+            },
+            "Name Component": {
+                "Entity Name": "UpArrowText"
+            },
+            "Text Component": {
+                "Text": "Move an existing tile up by 1 grid",
+                "Font Type": "BrawlerRegular"
             }
         }
     ]

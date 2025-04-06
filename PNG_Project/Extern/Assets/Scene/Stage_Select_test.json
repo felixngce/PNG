@@ -900,6 +900,86 @@
                 "Text": "",
                 "Font Type": ""
             }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 22
+            },
+            "Color Component": {
+                "r": 0.9041829705238342,
+                "g": 0.4310493469238281,
+                "b": 0.7924473285675049,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 27.0,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Stage_Selection_Bonus"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 818.0,
+                "Height": 757.0
+            },
+            "Name Component": {
+                "Entity Name": ""
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 23
+            },
+            "Color Component": {
+                "r": 0.7196736931800842,
+                "g": 0.739242434501648,
+                "b": 0.10147885978221893,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": -339.0,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Stage_Selection_Bonus_Locked"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 144.0,
+                "Height": 144.0
+            },
+            "Name Component": {
+                "Entity Name": ""
+            }
         }
     ]
 }

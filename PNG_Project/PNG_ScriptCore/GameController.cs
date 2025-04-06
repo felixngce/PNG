@@ -26,10 +26,6 @@ namespace png
 {
     public class gameController
     {
-        public bool textAppear = true;
-        public bool textDisappear = false;
-        public bool textDisappearUp = false;
-
         //private positionComponentType winOverlayPos;
         private ulong tileDragID = 0;
         private bool isChecking, isWin, isSliding = false; // isChecking disables the restart button if true
@@ -47,6 +43,39 @@ namespace png
         private bool restartBtnGlow = false;
 
         private bool LevelRestarting = false;
+
+        public class textBox
+        {
+            private Tile currentOwner = null;
+
+            public void useTextBox(Tile tile)
+            {
+                if (currentOwner == null)
+                {
+                    currentOwner = tile;
+                }
+                else
+                {
+                    Console.WriteLine("Collide");
+                }
+            }
+            public void releaseTextBox()
+            {
+                currentOwner = null;
+            }
+            public bool haveOwner()
+            {
+                return currentOwner != null;
+            }
+            public bool isOwner(Tile tile)
+            {
+                return haveOwner() && currentOwner == tile;
+            }
+
+            
+        }
+
+        public textBox defaultTextbox = new textBox();
 
         private static gameController instance;
 
