@@ -62,7 +62,7 @@ namespace png
             layer = tilePos.pos.layer;
 
             getReferencedEntities(ref textRefEntity);
-            releaseTextBox();
+            //releaseTextBox();
         }
 
         protected virtual void onUpdate(double dt)
@@ -107,7 +107,7 @@ namespace png
                     tilePos.pos = tempPos;
                     gameController.Instance.setDragTile(entityID);
                     //start to use the text prompt
-                    useTextBox();
+                    //useTextBox();
                 }
                 // Check if tile on any grid
                 else if (inputType.isMouseReleased(mouse.kMOUSE_BUTTON_LEFT) && isPressing)
@@ -125,7 +125,7 @@ namespace png
                     gameController.Instance.setDragTile(0);
 
                     //Disable to tile prompt
-                    releaseTextBox();
+                    //releaseTextBox();
                 }
             }
 
@@ -146,7 +146,7 @@ namespace png
             }
 
             //Textbox
-            if (gameController.Instance.defaultTextbox.isOwner(this))
+            /*if (gameController.Instance.defaultTextbox.isOwner(this))
             {
                 for (int i = 2; i < textRefEntity.Count(); ++i)
                 {
@@ -165,7 +165,7 @@ namespace png
                     color.a = 1;
                     colorClass.color = color;
                 }
-            }
+            }*/
         }
 
         // To override on individual tiles for varying effects
