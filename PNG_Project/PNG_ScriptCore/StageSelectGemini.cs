@@ -31,7 +31,7 @@ namespace png
 {
     public class StageSelectGemini : entityType
     {
-        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1080);
+        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1300);
 
         entityType[] refEntity = null;
         entityType[] transEntity = null;
