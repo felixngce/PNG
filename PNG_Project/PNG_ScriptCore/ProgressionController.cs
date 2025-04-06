@@ -52,6 +52,7 @@ namespace png
         //Update the txt file
         public void updateProgression() {
 
+            Console.WriteLine("updateProgression() called!\n" + Environment.StackTrace);
             if (gameLevel == null)
             {
                 Console.WriteLine("Error: gameLevel is null!");

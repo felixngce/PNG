@@ -353,7 +353,7 @@ namespace png
             gameController.Instance.handleWin();
         }
         #endregion
-
+        static bool hasWonLock = false;
         public void checkBoardSymmetry()
         {
             // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
@@ -382,12 +382,16 @@ namespace png
                     return;
                 }
             }
-            gameController.Instance.setIsChecking();
-            Console.WriteLine("WON");
-            ProgressionController.Instance.updateProgression();
-            Console.WriteLine("UPDATING FILE");
-            TriggerCheckSequenceHighlight();
-            Console.WriteLine("HIGHLIGHTER");
+
+            if (!hasWonLock)
+            {
+                hasWonLock = true;
+                gameController.Instance.setIsChecking();
+                ProgressionController.Instance.updateProgression();
+                TriggerCheckSequenceHighlight();
+                hasWonLock = false;
+            }
+            
 
         }
 
