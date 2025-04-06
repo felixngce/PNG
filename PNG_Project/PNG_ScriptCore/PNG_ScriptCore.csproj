@@ -89,6 +89,7 @@
     <Compile Include="OptionsController.cs" />
     <Compile Include="RestartButton.cs" />
     <Compile Include="StageSelectAquarius.cs" />
+    <Compile Include="SplashScreen.cs" />
     <Compile Include="StageSelectGemini.cs" />
     <Compile Include="StageSelectBonus.cs" />
     <Compile Include="StageSelectLibra.cs" />
