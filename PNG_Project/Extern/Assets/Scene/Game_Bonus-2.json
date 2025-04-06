@@ -905,7 +905,8 @@
             "Script Component": {
                 "Script Name": "png.RestartButton",
                 "Referenced Entities": [
-                    30
+                    30,
+                    119
                 ]
             },
             "Name Component": {
@@ -1250,14 +1251,14 @@
                 "a": 0.0
             },
             "Position Component": {
-                "x": 730.0,
-                "y": 470.0,
+                "x": 760.0,
+                "y": 450.0,
                 "z": 1
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.6499999761581421,
-                    "y": 0.6499999761581421
+                    "x": 1.2999999523162842,
+                    "y": 1.2999999523162842
                 },
                 "Rotation": 0.0
             },
@@ -1271,8 +1272,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 129.34999084472656,
-                "Height": 127.39999389648438
+                "Width": 258.6999816894531,
+                "Height": 254.79998779296875
             },
             "Name Component": {
                 "Entity Name": "Button_Glow"
@@ -3237,7 +3238,7 @@
             "Position Component": {
                 "x": -234.17138671875,
                 "y": 29.1195068359375,
-                "z": 17
+                "z": 18
             },
             "Transform Matrix": {
                 "Scale": {
@@ -3517,7 +3518,7 @@
             "Position Component": {
                 "x": -402.12445068359375,
                 "y": -66.72395324707031,
-                "z": 18
+                "z": 19
             },
             "Transform Matrix": {
                 "Scale": {
@@ -4677,6 +4678,41 @@
             "Text Component": {
                 "Text": "Push adjacent tiles away by 1 grid",
                 "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 119
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": -280.0,
+                "z": 2
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Encouragement1"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1080.0,
+                "Height": 81.0
+            },
+            "Name Component": {
+                "Entity Name": "Encouragement_Txt"
             }
         }
     ]

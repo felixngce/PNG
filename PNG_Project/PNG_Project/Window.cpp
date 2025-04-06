@@ -140,7 +140,11 @@ namespace png {
 }
 
 	void GLHelper::windowConfigInit() {
+#ifdef ENABLE_EDITOR
 		std::string content = fileManagerType::getInstance().readFile("../Extern/Assets/Window/config.txt");
+#else
+		std::string content = fileManagerType::getInstance().readFile("../Extern/Assets/Window/Runtime_config.txt");
+#endif
 		std::stringstream ss(content);
 		std::string line{};
 		if (std::getline(ss, line)) {
