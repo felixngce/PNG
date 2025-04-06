@@ -1,0 +1,50 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000011111101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.23464998602867126,
+                "g": 0.7649628520011902,
+                "b": 0.4570719599723816,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "DigiPen_Singapore_WEB_WHITE"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 976.0,
+                "Height": 284.79998779296875
+            },
+            "Script Component": {
+                "Script Name": "png.SplashScreen",
+                "Referenced Entities": [
+                    0
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Splash_Screen"
+            }
+        }
+    ]
+}

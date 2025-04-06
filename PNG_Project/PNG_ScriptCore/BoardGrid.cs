@@ -45,16 +45,14 @@ namespace png
             oriLayer = getComponent<positionComponentType>().pos.layer;
         }
 
-        public void handleTileMove(entityType tileEntity, bool disapeearingAfterMove)
+        public void handleTileMove(entityType tileEntity, bool disappearingAfterMove)
         {
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
-            startSmoothMovement(tileEntity, tilePos.pos.position, gridVec, moveDuration, disapeearingAfterMove);
+            startSmoothMovement(tileEntity, tilePos.pos.position, gridVec, moveDuration, disappearingAfterMove);
         }
 
-        private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration, bool disapeearingAfterMove)
+        private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration, bool disappearingAfterMove)
         {
-
-
             //Add animator component here
 
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
@@ -82,7 +80,7 @@ namespace png
             BoardController.Instance.setIsTileMoving(false);
 
             // Handle cracked tile
-            if (disapeearingAfterMove)
+            if (disappearingAfterMove)
             {
                 TileCracked t = activeTileEntity as TileCracked;
                 animatorComponentType tileAnimator = tileEntity.getComponent<animatorComponentType>();

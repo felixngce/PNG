@@ -37,7 +37,7 @@ namespace png
         //vector2DType currentPos;
 
         bool isNextCutscene = false;
-        int cutscenes = 3;
+        int finalIndex = 3;
         int activeIndex = 1;
         //private float targetX;
         //private float xInterval = 1920f;
@@ -188,7 +188,7 @@ namespace png
             colorComponentType colorClass = tintEntity.getComponent<colorComponentType>();
             colorType color = colorClass.color;
 
-            if (activeIndex < cutscenes)
+            if (activeIndex < finalIndex)
             {
                 color.a += (float)(dt / 0.5); // Fade out
                 if (color.a >= 1)

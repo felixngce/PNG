@@ -98,18 +98,18 @@ void PollControllerAndMoveMouse() {
         prevA = isA;
         //////////////// A //////////////////
 
-        //////////////// X //////////////////
-        static bool prevX = false;
-        bool isX = (buttons & XINPUT_GAMEPAD_X) != 0;
+        //////////////// Start //////////////////
+        static bool prevStart = false;
+        bool isStart = (buttons & XINPUT_GAMEPAD_START) != 0;
 
-        if (isX && !prevX) {
+        if (isStart && !prevStart) {
             // X just pressed  ESC key down
             INPUT input = {};
             input.type = INPUT_KEYBOARD;
             input.ki.wVk = VK_ESCAPE;
             SendInput(1, &input, sizeof(INPUT));
         }
-        else if (!isX && prevX) {
+        else if (!isStart && prevStart) {
             // X just released  ESC key up
             INPUT input = {};
             input.type = INPUT_KEYBOARD;
@@ -118,8 +118,8 @@ void PollControllerAndMoveMouse() {
             SendInput(1, &input, sizeof(INPUT));
         }
 
-        prevX = isX;
-        //////////////// X //////////////////
+        prevStart = isStart;
+        //////////////// Start //////////////////
 
 
         //////////////// Y //////////////////

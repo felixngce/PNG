@@ -147,22 +147,34 @@ namespace png
                     {
                         hoveredGrid.toggleHighlight(true);
                         oppGrid.toggleHighlight(true);
-                        animatorComponentType animatorData = hoveredGrid.getComponent<animatorComponentType>();
-                        animatorType animator = animatorData.animator;
-                        animator.toPlay = true;
-                        animatorData.animator = animator;
+                        PlayGridHoverAnim(hoveredGrid);
+                        PlayGridHoverAnim(oppGrid);
                         break;  // Stop checking after first hover match (performance optimization)
                     }
                     else
                     {
                         // If not hovering, stop the animation
-                        animatorComponentType animatorData = hoveredGrid.getComponent<animatorComponentType>();
-                        animatorType animator = animatorData.animator;
-                        animator.toPlay = false;
-                        animatorData.animator = animator;
+                        StopGridHoverAnim(hoveredGrid);
+                        StopGridHoverAnim(oppGrid);
                     }
                 }
             }
+        }
+
+        private void PlayGridHoverAnim(boardGrid grid)
+        {
+            animatorComponentType animatorData = grid.getComponent<animatorComponentType>();
+            animatorType animator = animatorData.animator;
+            animator.toPlay = true;
+            animatorData.animator = animator;
+        }
+
+        private void StopGridHoverAnim(boardGrid grid)
+        {
+            animatorComponentType animatorData = grid.getComponent<animatorComponentType>();
+            animatorType animator = animatorData.animator;
+            animator.toPlay = false;
+            animatorData.animator = animator;
         }
 
         public void Restart()
