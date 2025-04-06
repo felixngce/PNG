@@ -608,7 +608,12 @@
             },
             "Script Component": {
                 "Script Name": "png.tileUp",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    69,
+                    70,
+                    71,
+                    72
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_Up_1"
@@ -652,7 +657,12 @@
             },
             "Script Component": {
                 "Script Name": "png.tileLeft",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    69,
+                    70,
+                    73,
+                    74
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_Left_1"
@@ -896,14 +906,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 730.0,
-                "y": 470.0,
+                "x": 760.0,
+                "y": 450.0,
                 "z": 2
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.800000011920929,
-                    "y": 0.800000011920929
+                    "x": 1.2999999523162842,
+                    "y": 1.2999999523162842
                 },
                 "Rotation": 0.0
             },
@@ -917,13 +927,14 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 76.80000305175781,
-                "Height": 76.80000305175781
+                "Width": 124.79999542236328,
+                "Height": 124.79999542236328
             },
             "Script Component": {
                 "Script Name": "png.RestartButton",
                 "Referenced Entities": [
-                    33
+                    33,
+                    79
                 ]
             },
             "Name Component": {
@@ -1279,7 +1290,12 @@
             },
             "Script Component": {
                 "Script Name": "png.tileRight",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    69,
+                    70,
+                    75,
+                    76
+                ]
             },
             "Name Component": {
                 "Entity Name": "Tile_Right_1"
@@ -1297,14 +1313,14 @@
                 "a": 0.0
             },
             "Position Component": {
-                "x": 730.0,
-                "y": 470.0,
+                "x": 760.0,
+                "y": 450.0,
                 "z": 1
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.6499999761581421,
-                    "y": 0.6499999761581421
+                    "x": 1.2999999523162842,
+                    "y": 1.2999999523162842
                 },
                 "Rotation": 0.0
             },
@@ -1318,8 +1334,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 129.34999084472656,
-                "Height": 127.39999389648438
+                "Width": 258.6999816894531,
+                "Height": 254.79998779296875
             },
             "Name Component": {
                 "Entity Name": "Button_Glow"
@@ -2736,9 +2752,348 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 850.0,
-                "y": 430.0,
-                "z": 0
+                "x": 860.0,
+                "y": 330.0,
+                "z": 2
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.75,
+                    "y": 0.75
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Undo_Btn"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 108.0,
+                "Height": 108.0
+            },
+            "Script Component": {
+                "Script Name": "png.UndoBtn",
+                "Referenced Entities": []
+            },
+            "Name Component": {
+                "Entity Name": "Undo_Btn"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 69
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 215.0,
+                "y": 435.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 345.0,
+                "Height": 21.5
+            },
+            "Name Component": {
+                "Entity Name": "Drag tiles..."
+            },
+            "Text Component": {
+                "Text": "Drag tiles to make both boards",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 70
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 280.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 216.5,
+                "Height": 21.5
+            },
+            "Name Component": {
+                "Entity Name": "Mirror"
+            },
+            "Text Component": {
+                "Text": "mirror one another",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 71
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 220.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.44999998807907104,
+                    "y": 0.44999998807907104
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 356.8499755859375,
+                "Height": 19.350000381469727
+            },
+            "Name Component": {
+                "Entity Name": "UpText"
+            },
+            "Text Component": {
+                "Text": "Move an existing tile down by 1 grid",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 72
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 425.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "upArrowHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 247.5,
+                "Height": 58.5
+            },
+            "Name Component": {
+                "Entity Name": "Up header"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 73
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 220.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.44999998807907104,
+                    "y": 0.44999998807907104
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 339.29998779296875,
+                "Height": 19.350000381469727
+            },
+            "Name Component": {
+                "Entity Name": "LeftText"
+            },
+            "Text Component": {
+                "Text": "Move an existing tile Left by 1 grid",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 74
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 425.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "leftArrowHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 294.0,
+                "Height": 55.5
+            },
+            "Name Component": {
+                "Entity Name": "LeftHeader"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 75
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 220.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.4399999976158142,
+                    "y": 0.4399999976158142
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 344.5199890136719,
+                "Height": 18.920000076293945
+            },
+            "Name Component": {
+                "Entity Name": "RightText"
+            },
+            "Text Component": {
+                "Text": "Move an existing tile Right by 1 grid",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 76
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 425.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "rightArrowHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 316.5,
+                "Height": 55.5
+            },
+            "Name Component": {
+                "Entity Name": "RightHeader"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 77
+            },
+            "Color Component": {
+                "r": 0.5483356714248657,
+                "g": 0.9058823585510254,
+                "b": 0.3907727599143982,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 4.531768798828125,
+                "y": 18.007286071777344,
+                "z": 50
             },
             "Transform Matrix": {
                 "Scale": {
@@ -2748,19 +3103,95 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Undo_Btn"
+                "texture Name": "refNewPage"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 144.0,
-                "Height": 144.0
-            },
-            "Script Component": {
-                "Script Name": "png.UndoBtn",
-                "Referenced Entities": []
+                "Width": 1920.0,
+                "Height": 1080.0
             },
             "Name Component": {
-                "Entity Name": "Undo_Btn"
+                "Entity Name": "ref"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 78
+            },
+            "Color Component": {
+                "r": 0.39392927289009094,
+                "g": 0.8273217678070068,
+                "b": 0.5170876979827881,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 825.682373046875,
+                "y": 425.0713195800781,
+                "z": 1
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "corner"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 283.0,
+                "Height": 283.0
+            },
+            "Name Component": {
+                "Entity Name": "corner"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 79
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": -280.0,
+                "z": 2
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Encouragement1"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1080.0,
+                "Height": 81.0
+            },
+            "Name Component": {
+                "Entity Name": "Encouragement_Txt"
             }
         }
     ]

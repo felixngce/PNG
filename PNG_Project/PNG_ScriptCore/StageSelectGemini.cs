@@ -31,7 +31,7 @@ namespace png
 {
     public class StageSelectGemini : entityType
     {
-        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1080);
+        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1300);
 
         entityType[] refEntity = null;
         entityType[] transEntity = null;
@@ -1042,21 +1042,21 @@ namespace png
             textureComponentType tileTex = button.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
 
-            if (newTex.textureName == "Button Level_NewLevel_Normal Small" && isHighlight)
+            if (newTex.textureName == "Button Level_NewLevel_Normal" && isHighlight)
             {
-                newTex.textureName = "Button Level_NewLevel_Click Small";
+                newTex.textureName = "Button Level_NewLevel_Click";
             }
-            else if (newTex.textureName == "Button Level_NewLevel_Click Small" && !isHighlight)
+            else if (newTex.textureName == "Button Level_NewLevel_Click" && !isHighlight)
             {
-                newTex.textureName = "Button Level_NewLevel_Normal Small";
+                newTex.textureName = "Button Level_NewLevel_Normal";
             }
-            else if (newTex.textureName == "Button Level_CompletedLevel_Normal Small" && isHighlight)
+            else if (newTex.textureName == "Button Level_CompletedLevel_Normal" && isHighlight)
             {
-                newTex.textureName = "Button Level_CompletedLevel_Clicked Small";
+                newTex.textureName = "Button Level_CompletedLevel_Clicked";
             }
-            else if (newTex.textureName == "Button Level_CompletedLevel_Clicked Small" && !isHighlight)
+            else if (newTex.textureName == "Button Level_CompletedLevel_Clicked" && !isHighlight)
             {
-                newTex.textureName = "Button Level_CompletedLevel_Normal Small";
+                newTex.textureName = "Button Level_CompletedLevel_Normal";
             }
             else if (newTex.textureName == "BackSelected" && isHighlight)
             {
@@ -1082,13 +1082,13 @@ namespace png
 
         private Dictionary<levelstatus, string> levelTextures = new Dictionary<levelstatus, string>()
         {
-            { levelstatus.kIncomplete, "Button Level_NewLevel_Normal Small" },
-            { levelstatus.kCompleted, "Button Level_CompletedLevel_Normal Small" },
-            { levelstatus.kUnavailable, "Button Level_Locked Small" }
+            { levelstatus.kIncomplete, "Button Level_NewLevel_Normal" },
+            { levelstatus.kCompleted, "Button Level_CompletedLevel_Normal" },
+            { levelstatus.kUnavailable, "Button Level_Locked" }
         };
 
         private Dictionary<int, positionComponentType> levelButtons = new Dictionary<int, positionComponentType>();
-        private entityType[] levelNumbers = new entityType[12];
+        private entityType[] levelNumbers = new entityType[8];
 
         private void InitializeButtons()
         {
@@ -1201,7 +1201,7 @@ namespace png
             textureType newTex1 = tileTex1.texture;
             if (ProgressionController.Instance.getLevelStatus("Gemini", 1) == levelstatus.kIncomplete)
             {
-                newTex1.textureName = "GeminiLevelSelectt_NoProgress_1";
+                newTex1.textureName = "GeminiLevelSelect_NoProgress_1";
             }
             else if (ProgressionController.Instance.getLevelStatus("Gemini", 1) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Gemini", 2) == levelstatus.kIncomplete)
             {

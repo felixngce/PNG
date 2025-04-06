@@ -386,6 +386,7 @@ namespace png
             else if (sceneType.getCurrentScene() == "Game_Aquarius-2")
             {
                 return "Game_Aquarius-3";
+
             }
             else if (sceneType.getCurrentScene() == "Game_Aquarius-3")
             {
@@ -393,7 +394,21 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Aquarius-4")
             {
-                return "Game_Aquarius-5";
+                if (ProgressionController.Instance.getLevelStatus("Aquarius", 6) == levelstatus.kCompleted)
+                {
+                    return "Game_Aquarius-7";
+                }
+                else
+                {
+                    if (ProgressionController.Instance.getLevelStatus("Aquarius", 5) == levelstatus.kCompleted)
+                    {
+                        return "Game_Aquarius-6";
+                    }
+                    else
+                    {
+                        return "Game_Aquarius-5";
+                    }
+                }
             }
             else if (sceneType.getCurrentScene() == "Game_Aquarius-5")
             {
@@ -401,7 +416,14 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Aquarius-6")
             {
-                return "Game_Aquarius-7";
+                if (ProgressionController.Instance.getLevelStatus("Aquarius", 4) == levelstatus.kCompleted)
+                {
+                    return "Game_Aquarius-7";
+                }
+                else
+                {
+                    return "Game_Aquarius-4";
+                }
             }
             else if (sceneType.getCurrentScene() == "Game_Aquarius-7")
             {
@@ -425,7 +447,7 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Bonus-3")
             {
-                return "Stage_Select_Bonus";
+                return "Bonus_Level_Select";
             }
 
             #endregion

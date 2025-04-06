@@ -40,8 +40,8 @@ namespace png
         }
         private pauseMenuStateType pauseMenuState = pauseMenuStateType.kPlaying;
 
-        private bool restartBtnGlow = false;
-
+        private bool isRestartBtnGlow = false;
+        private bool isShowEncouragement = false;
         private bool LevelRestarting = false;
 
         public class textBox
@@ -54,9 +54,9 @@ namespace png
                 {
                     currentOwner = tile;
                 }
-                else
+                else if (currentOwner != tile)
                 {
-                    Console.WriteLine("Collide");
+                    Console.WriteLine("Collide with other");
                 }
             }
             public void releaseTextBox()
@@ -99,6 +99,7 @@ namespace png
             resetIsWin();
             setLevelRestarting(false);
             setRestartBtnGlow(false);
+            setShowEncouragement(false);
             setPauseMenuState(pauseMenuStateType.kPlaying);
         }
 
@@ -110,12 +111,10 @@ namespace png
         public void tileUsed()
         {
             tileCount--;
-            Console.WriteLine($"tile count{tileCount}");
         }
         public void undoTileUsed()
         {
             tileCount++;
-            Console.WriteLine($"tile count{tileCount}");
         }
 
         public bool IsInventoryEmpty()
@@ -135,18 +134,29 @@ namespace png
 
         public void setRestartBtnGlow(bool glow)
         {
-            restartBtnGlow = glow;
+            isRestartBtnGlow = glow;
+        }
+
+        public void setShowEncouragement(bool encourage)
+        {
+            isShowEncouragement = encourage;
         }
 
         public bool getRestartBtnGlow()
         {
-            return restartBtnGlow;
+            return isRestartBtnGlow;
+        }
+
+        public bool getShowEncouragement()
+        {
+            return isShowEncouragement;
         }
 
         public bool isLevelRestarting()
         {
             return LevelRestarting;
         }
+
         public void setLevelRestarting(bool restarting)
         {
             LevelRestarting = restarting;

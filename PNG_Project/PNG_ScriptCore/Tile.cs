@@ -90,7 +90,7 @@ namespace png
                     audioType.playSFX("TilePickUp"); // Play one shot
                 }
 
-                if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && gameController.Instance.canDragTile(entityID))
+               if (inputType.isMousePressed(mouse.kMOUSE_BUTTON_LEFT) && gameController.Instance.canDragTile(entityID))
                 {
                     isPressing = true;
 

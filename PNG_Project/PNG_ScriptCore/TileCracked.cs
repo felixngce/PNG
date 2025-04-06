@@ -25,7 +25,7 @@ using static System.TimeZoneInfo;
 
 namespace png
 {
-    internal class TileCracked : Tile
+    public class TileCracked : Tile
     {
         private boardGrid activeGrid;
         private bool isImpacted = false;
@@ -86,34 +86,28 @@ namespace png
 
         public override void undo(boardGrid targetGrid)
         {
-            base.undo(targetGrid);
-
-            Console.WriteLine($"{targetGrid.getGridCoordinate().x}, {targetGrid.getGridCoordinate().y}, {targetGrid.getGridCoordinate().side}");
-            Console.WriteLine($"Grid before Type: {targetGrid.getGridType()}");
-            targetGrid.setGridType(0);
-            targetGrid.setActiveTile(null);
-            Console.WriteLine($"Grid Type: {targetGrid.getGridType()}");
+            
         }
 
         public override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
-            isDraggable = false;
-            this.activeGrid = activeGrid;
+            //isDraggable = false;
+            //this.activeGrid = activeGrid;
 
-            // Scale
-            xformComponentType transform = getComponent<xformComponentType>();
-            xFormType tileTransform = transform.transform;
-            tileTransform.scale = new vector2DType(1, 1);
-            transform.transform = tileTransform;
+            //// Scale
+            //xformComponentType transform = getComponent<xformComponentType>();
+            //xFormType tileTransform = transform.transform;
+            //tileTransform.scale = new vector2DType(1, 1);
+            //transform.transform = tileTransform;
 
-            activeGrid.setGridType(2);
-            BoardController.Instance.placeTile(activeGrid, this);
-            //audioType.playSFX("TileFragile");
-            gridImpact();
+            //activeGrid.setGridType(2);
+            //BoardController.Instance.placeTile(activeGrid, this);
+            ////audioType.playSFX("TileFragile");
+            //gridImpact();
 
-            base.triggerEffect(activeGrid, false);
+            //base.triggerEffect(activeGrid, false);
 
-            if (grids == null) return;
+            //if (grids == null) return;
         }
 
         private void gridImpact()

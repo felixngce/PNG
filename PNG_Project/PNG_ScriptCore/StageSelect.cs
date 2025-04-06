@@ -30,12 +30,43 @@ using System.Threading.Tasks;
 
 namespace png
 {
+    public class centerType
+    {
+        public bool useTextBox(positionComponentType btn)
+        {
+            if (owner == null)
+            {
+                owner = btn;
+                return true;
+            }
+            else
+            {
+                Console.WriteLine("Collide");
+                return false;
+            }
+        }
+        public void releaseCenter()
+        {
+            owner = null;
+        }
+        public bool haveOwner()
+        {
+            return owner != null;
+        }
+        public bool isOwner(positionComponentType btn)
+        {
+            return haveOwner() && owner == btn;
+        }
+        private positionComponentType owner = null;
+    }
     public class StageSelect : entityType
     {
         //0: Libra
         //1: Gemini
         entityType[] refEntity = null;
         entityType[] transEntity = null;
+
+        string name = "";
 
         bool transitToLibraLevelSelect = false;
         bool transitToGeminiLevelSelect = false;
@@ -66,6 +97,8 @@ namespace png
 
         private positionComponentType bonusStageBtn;
         private colorComponentType bonusStageBtnColor;
+        private colorComponentType stageName;
+        private colorComponentType scrollUpImg;
 
         private xformComponentType libraBtnScale;
         private xformComponentType geminiBtnScale;
@@ -105,6 +138,7 @@ namespace png
         private textComponentType stageCounterText;
         private textComponentType levelCompleteText;
         private textComponentType libraText;
+       // private textComponentType stageNameTex;
 
 
         //private colorComponentType geminiUnlockedImgColor;
@@ -120,6 +154,7 @@ namespace png
         float geminiSlideSpeed = 300.0f; // pixels per second
         float geminiSlideDuration = 1.0f; // Slide in over 1 second
 
+        public centerType center = new centerType();
 
         private bool entering = false;
         void onCreate()
@@ -227,6 +262,10 @@ namespace png
             refEntity[22].getTextureSize(out bonusStageTexSize);
             bonusStageBtnColor = refEntity[22].getComponent<colorComponentType>();
 
+            stageName = refEntity[23].getComponent<colorComponentType>();
+
+            scrollUpImg = refEntity[24].getComponent<colorComponentType>();
+
 
 
             cameraType.setPosition(cameraType.defaultCameraPos);
@@ -275,13 +314,13 @@ namespace png
             }
             if (transitToAquariusLevelSelect)
             {
-                sceneType.endSceneTransition("Main_Menu", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition("Stage_Select_Aquarius", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
             if (transitToBonusLevelSelect)
             {
-                sceneType.endSceneTransition("Stage_Select_Libra", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition("Bonus_Level_Select", transitionFunction, transEntity, dt, 0);
                 //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
                 return;
             }
@@ -292,13 +331,15 @@ namespace png
             #region Libra Button
             if (Utility.isAonB(mousePos, libraBtn.pos.position, libraTexSize.x, libraTexSize.y) && !hasScrolledUp)
             {
-                Console.WriteLine("hello");
                 if (!onUILibra)
                 {
                     audioType.playSFX("UIHover");
-                    hoverForNumberOfLevelsCompleted("Libra", 8);
+                    name = "Libra";
+                    //hoverForNumberOfLevelsCompleted("Libra", 8);
+                    
                     onUILibra = true;
                 }
+                useCenter(libraBtn);
                 toggleHighlightLibraButton(true);
 
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
@@ -311,8 +352,10 @@ namespace png
             {
                 if (onUILibra)
                 {
-                  hideNumberOfLevelsCompleted("Libra", 8);
+                    //hideNumberOfLevelsCompleted("Libra", 8);
+                    releaseCenter(libraBtn);
                 }
+               
                 toggleHighlightLibraButton(false);
                 onUILibra = false;
             }
@@ -332,9 +375,12 @@ namespace png
                 if (!onUIGemini)
                 {
                     audioType.playSFX("UIHover");
-                    hoverForNumberOfLevelsCompleted("Gemini", 8);
+                    name = "Gemini";
+                    
                     onUIGemini = true;
                 }
+                //hoverForNumberOfLevelsCompleted("Gemini", 8);
+                useCenter(geminiBtn);
                 toggleHighlightGeminiButton(true);
 
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
@@ -348,8 +394,10 @@ namespace png
             {
                 if (onUIGemini)
                 {
-                    hideNumberOfLevelsCompleted("Gemini", 8);
+                    //hideNumberOfLevelsCompleted("Gemini", 8);
+                    releaseCenter(geminiBtn);
                 }
+                
                 toggleHighlightGeminiButton(false);
                 onUIGemini = false;
             }
@@ -369,10 +417,12 @@ namespace png
                 if (!onUIAquarius)
                 {
                     audioType.playSFX("UIHover");
-                    hoverForNumberOfLevelsCompleted("Aquarius", 8);
-                    Console.WriteLine("i am aquarius");
+                    name = "Aquarius";
+                    
                     onUIAquarius = true;
                 }
+                //hoverForNumberOfLevelsCompleted("Aquarius", 8);
+                useCenter(aquariusBtn);
                 toggleHighlightAquariusButton(true);
 
                 if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
@@ -386,17 +436,35 @@ namespace png
             {
                 if (onUIAquarius)
                 {
-                    hideNumberOfLevelsCompleted("Aquarius", 8);
+                    //hideNumberOfLevelsCompleted("Aquarius", 8);
+                    releaseCenter(aquariusBtn);
                 }
+                
                 toggleHighlightAquariusButton(false);
                 onUIAquarius = false;
             }
             #endregion
 
+            if (center.isOwner(libraBtn))
+            {
+                hoverForNumberOfLevelsCompleted("Libra", 8);
+            }
+            else if (center.isOwner(geminiBtn)) { 
+                hoverForNumberOfLevelsCompleted("Gemini", 8);
+            }
+            else if (center.isOwner(aquariusBtn))
+            {
+                hoverForNumberOfLevelsCompleted("Aquarius", 8);
+            }
+            else
+            {
+                centrePieceVisible(true);
+            }
+
             #region Bonus Stage Button
             if (Utility.isAonB(mousePos, bonusStageBtn.pos.position, bonusStageTexSize.x, bonusStageTexSize.y) && hasScrolledUp)
             {
-                if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+                if (!ProgressionController.AreAllLevelsCompleted("Aquarius", 8))
                 {
                     // Show locked state
                     toggleHighlightBonusStageButton(false); // optional: use a locked visual
@@ -435,9 +503,8 @@ namespace png
                 hasScrolledUp = true;
                 hasScrolledDown = false;
 
-                Console.WriteLine("scroll up");
                 float scaleMultiplier = 1.6393f; // You can change this to any factor you like
-
+                scrollUpImgVisible(false);
                 // Create a list of all the xform components
                 xformComponentType[] buttonScales = new xformComponentType[]
                 {
@@ -528,16 +595,16 @@ namespace png
                 newPos.position.y = -156.67f;
                 saggiBtn.pos = newPos;
                 bonusStageSelectVisible(true);
+               
 
-                
             }
             else if (xoffSet < 0 && !hasScrolledDown)
             {
                 hasScrolledDown = true;
                 hasScrolledUp = false;
-                Console.WriteLine("scroll down");
                 float scaleMultiplier = 1.6393f; // You can change this to any factor you like
 
+                scrollUpImgVisible(true);
                 // Create a list of all the xform components
                 xformComponentType[] buttonScales = new xformComponentType[]
                 {
@@ -628,11 +695,10 @@ namespace png
                 newPos.position.y = -258.00f;
                 saggiBtn.pos = newPos;
                 bonusStageSelectVisible(false);
+
+                
             }
-            else
-            {
-                Console.WriteLine("no scroll");
-            }
+           
 
             #region Back Button
             if (Utility.isAonB(mousePos, backBtn.pos.position, backBtnTexSize.x, backBtnTexSize.y))
@@ -792,7 +858,7 @@ namespace png
             textureComponentType tileTex = bonusStageBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
 
-            if (!ProgressionController.AreAllLevelsCompleted("Libra", 8))
+            if (!ProgressionController.AreAllLevelsCompleted("Aquarius", 8))
             {
                 newTex.textureName = "Stage_Selection_Bonus_Locked";
             }
@@ -813,8 +879,8 @@ namespace png
 
         void hoverForNumberOfLevelsCompleted(string stage, int levelsCount)
         {
-            centrePieceVisible(false);
-            Console.WriteLine($"{ProgressionController.GetCompletedLevelCount(stage, levelsCount)}/8 Level Unlocked");
+            //centrePieceVisible(false);
+            //Console.WriteLine($"{ProgressionController.GetCompletedLevelCount(stage, levelsCount)}/8 Level Unlocked");
 
             int unlockedLevels = ProgressionController.GetCompletedLevelCount(stage, levelsCount);
             // int totalStages = 8;
@@ -831,9 +897,11 @@ namespace png
             newText2.textName = "Levels Completed:";
             levelCompleteText.text = newText2;
 
-            textType newText3 = libraText.text;
-            newText3.textName = stage;
-            libraText.text = newText3;
+            stageNameTexture();
+            colorComponentType colorClass = stageName;
+            colorType color = colorClass.color;
+            color.a = 1 ;
+            colorClass.color = color;
 
         }
 
@@ -843,7 +911,14 @@ namespace png
             colorType color = colorClass.color;
             color.a = value ? 1 : 0;
             colorClass.color = color;
-            Console.WriteLine("i am pop up");
+        }
+
+        private void scrollUpImgVisible(bool value)
+        {
+            colorComponentType colorClass = scrollUpImg;
+            colorType color = colorClass.color;
+            color.a = value ? 1 : 0;
+            colorClass.color = color;
         }
 
         private void bonusStageSelectVisible(bool value)
@@ -859,20 +934,44 @@ namespace png
             colorClass2.color = color2;
             
         }
-
-
-        void hideNumberOfLevelsCompleted(string stage, int levelsCount)
+        void stageNameTexture()
         {
-            centrePieceVisible(true);
+            textureComponentType tileTex = stageName.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+
+            if (name == "Libra")
+            {
+                newTex.textureName = "Libra";
+            }
+            else if (name == "Gemini")
+            {
+                newTex.textureName = "Gemini";
+            }
+            else if (name == "Aquarius")
+            {
+                newTex.textureName = "Aquarius";
+            }
+            else
+            {
+                return;
+            }
+            tileTex.texture = newTex;
+        }
+
+            void hideNumberOfLevelsCompleted(string stage, int levelsCount)
+        {
+            //centrePieceVisible(true);
             textType newText = stageCounterText.text;
             newText.textName = "";
             stageCounterText.text = newText;
             textType newText2 = levelCompleteText.text;
             newText2.textName = "";
             levelCompleteText.text = newText2;
-           textType newText3 = libraText.text;
-            newText3.textName = "";
-            libraText.text = newText3;
+
+            colorComponentType colorClass = stageName;
+            colorType color = colorClass.color;
+            color.a = 0;
+            colorClass.color = color;
         }
 
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
@@ -898,7 +997,32 @@ namespace png
             #endregion
         }
 
-       
+        private void useCenter(positionComponentType btn)
+        {
+            center.useTextBox(btn);
+            centrePieceVisible(false);
+        }
+
+        private void releaseCenter(positionComponentType btn)
+        {
+            center.releaseCenter();
+            if (btn == libraBtn)
+            {
+                hideNumberOfLevelsCompleted("Libra", 8);
+            }
+            else if (btn == geminiBtn)
+            {
+                hideNumberOfLevelsCompleted("Gemini", 8);
+            }
+            else if (btn == aquariusBtn)
+            {
+                hideNumberOfLevelsCompleted("Aquarius", 8);
+            }
+            else
+            {
+
+            }
+        }
 
     }
 }

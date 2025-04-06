@@ -47,8 +47,8 @@
                 "a": 0.8392156958580017
             },
             "Position Component": {
-                "x": 256.7444763183594,
-                "y": 109.6220703125,
+                "x": 192.74449157714844,
+                "y": 85.6220932006836,
                 "z": 10
             },
             "Transform Matrix": {
@@ -91,7 +91,9 @@
                     2,
                     3,
                     22,
-                    23
+                    23,
+                    24,
+                    25
                 ]
             },
             "Name Component": {
@@ -716,7 +718,7 @@
             "Position Component": {
                 "x": 7.321902275085449,
                 "y": -4.027034759521484,
-                "z": 50
+                "z": 9
             },
             "Transform Matrix": {
                 "Scale": {
@@ -818,8 +820,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 521.0,
-                "Height": 128.0
+                "Width": 484.0,
+                "Height": 154.0
             },
             "Name Component": {
                 "Entity Name": "stages_unlock_gemini"
@@ -873,7 +875,7 @@
                 "r": 1.0,
                 "g": 0.9529411792755127,
                 "b": 0.7921568751335144,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": -117.0,
@@ -981,6 +983,86 @@
             },
             "Name Component": {
                 "Entity Name": "bonus_stage_button"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 24
+            },
+            "Color Component": {
+                "r": 0.9215686321258545,
+                "g": 0.7411764860153198,
+                "b": 0.9764705896377563,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": -1.0,
+                "y": -28.000171661376953,
+                "z": 60
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Aquarius"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 388.0,
+                "Height": 93.0
+            },
+            "Name Component": {
+                "Entity Name": "Stage_Name"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 25
+            },
+            "Color Component": {
+                "r": 0.5023193359375,
+                "g": 0.6425366401672363,
+                "b": 0.16473108530044556,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 609.478759765625,
+                "y": 416.5106506347656,
+                "z": 9
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Scroll_Up"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 368.0,
+                "Height": 99.0
+            },
+            "Name Component": {
+                "Entity Name": "Scroll_up_image"
             }
         }
     ]
