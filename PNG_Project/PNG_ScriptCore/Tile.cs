@@ -62,7 +62,7 @@ namespace png
             layer = tilePos.pos.layer;
 
             getReferencedEntities(ref textRefEntity);
-            //releaseTextBox();
+            releaseTextBox();
         }
 
         protected virtual void onUpdate(double dt)
