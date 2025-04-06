@@ -35,6 +35,17 @@ namespace png {
 		MonoString* text;
 	};
 
+	struct monoAnimatorComponentType {
+		MonoString* controller;
+		bool toPlay;
+	};
+
+	struct monoSpriteSheetComponentType {
+		MonoString* spriteSheetName;
+		int spriteSheetID;
+		bool hasEnded;
+	};
+
 	/*
 		Script Connector connects c# function back to c++. It allows C# mono environment to use and reference function in the game engine
 	*/
@@ -98,6 +109,14 @@ namespace png {
 		void setData(entityType entityID, T&& data) {
 			componentFactory->setComponent<T>(entityID, data);
 		}
+
+
+
+		template<typename T>
+		void removeComponent(entityType entityID) {
+			componentFactory->removeComponent<T>(entityID);
+		}
+
 
 		/*
 		\brief
@@ -265,6 +284,16 @@ namespace png {
 			void getTextureSize(entityType entityID, Vector2DType* sizePtr);
 
 			//Component
+
+			void deleteAnimatorComponent(entityType entityID);
+			void deleteSpriteSheetComponent(entityType entityID);
+
+			void animatorComponentGetData(entityType entityID, monoAnimatorComponentType* animator);
+			void animatorComponentSetData(entityType entityID, monoAnimatorComponentType* animator);
+
+			void spriteSheetComponentGetData(entityType entityID, monoSpriteSheetComponentType* spriteSheet);
+			void spriteSheetComponentSetData(entityType entityID, monoSpriteSheetComponentType* spriteSheet);
+
 			void positionComponenSetData(entityType entityID, positionComponentType* position);
 			void positionComponentGetData(entityType entityID, positionComponentType* position);
 

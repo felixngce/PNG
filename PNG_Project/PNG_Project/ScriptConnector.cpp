@@ -120,7 +120,14 @@ namespace png {
 		ADD_INTERNAL_CALL(textComponentGetData);
 		ADD_INTERNAL_CALL(textComponentSetData);
 
+		ADD_INTERNAL_CALL(deleteAnimatorComponent);
+		ADD_INTERNAL_CALL(deleteSpriteSheetComponent);
 
+		ADD_INTERNAL_CALL(animatorComponentGetData);
+		ADD_INTERNAL_CALL(animatorComponentSetData);
+
+		ADD_INTERNAL_CALL(spriteSheetComponentGetData);
+		ADD_INTERNAL_CALL(spriteSheetComponentSetData);
 
 		ADD_INTERNAL_CALL(entityHasComponent);
 		ADD_INTERNAL_CALL(getReferencedEntity);
@@ -169,6 +176,8 @@ namespace png {
 		ADD_COMPONENT(colorComponentType);
 		ADD_COMPONENT(textureComponentType);
 		ADD_COMPONENT(textComponentType);
+		ADD_COMPONENT(spriteSheetComponentType);
+		ADD_COMPONENT(animatorComponentType);
 		managedType;
 	}
 
@@ -257,6 +266,50 @@ namespace png {
 
 
 			//Component
+
+
+			void deleteAnimatorComponent(entityType entityID) {
+				scriptConnectorType::getInstance().removeComponent<animatorComponentType>(entityID);
+			}
+
+			void deleteSpriteSheetComponent(entityType entityID)
+			{
+				scriptConnectorType::getInstance().removeComponent<spriteSheetComponentType>(entityID);
+			}
+
+			void animatorComponentGetData(entityType entityID, monoAnimatorComponentType* animator) {
+				const animatorComponentType& data = scriptConnectorType::getInstance().getData<animatorComponentType>(entityID);
+				MonoString* controllerMonoString = mono_string_new(mono_domain_get(), data.controller.c_str());
+				animator->controller = controllerMonoString;
+				animator->toPlay = data.toPlay;
+			}
+			void animatorComponentSetData(entityType entityID, monoAnimatorComponentType* animator) {
+				std::string controllerStr = mono_string_to_utf8(animator->controller);
+				animatorComponentType newAnimator{};
+				newAnimator.controller = controllerStr;
+				newAnimator.toPlay = animator->toPlay;
+				scriptConnectorType::getInstance().setData<animatorComponentType>(entityID, std::move(newAnimator));
+			}
+
+			void spriteSheetComponentGetData(entityType entityID, monoSpriteSheetComponentType* spriteSheet) {
+				const spriteSheetComponentType& data = scriptConnectorType::getInstance().getData<spriteSheetComponentType>(entityID);
+ 				MonoString* ssMonoString = mono_string_new(mono_domain_get(), data.spriteSheetName.c_str());
+				spriteSheet->spriteSheetName = ssMonoString;
+				std::cout << "SpriteSheetName: " << data.spriteSheetName << std::endl;
+				spriteSheet->spriteSheetID = data.spriteSheetID;
+				std::cout << "SpriteSheetID: " << data.spriteSheetID << std::endl;
+				spriteSheet->hasEnded = data.hasEnded;
+				std::cout << "Has ended: " << data.hasEnded << std::endl;
+			}
+			void spriteSheetComponentSetData(entityType entityID, monoSpriteSheetComponentType* spriteSheet){
+				std::string controllerStr = mono_string_to_utf8(spriteSheet->spriteSheetName);
+				spriteSheetComponentType newSpriteSheet{};
+				newSpriteSheet.spriteSheetName = controllerStr;
+				newSpriteSheet.spriteSheetID = spriteSheet->spriteSheetID;
+				newSpriteSheet.hasEnded = spriteSheet->hasEnded;
+				scriptConnectorType::getInstance().setData<spriteSheetComponentType>(entityID, std::move(newSpriteSheet));
+			}
+
 			void positionComponentGetData(entityType entityID, positionComponentType* position) {
 				const positionComponentType& data = scriptConnectorType::getInstance().getData<positionComponentType>(entityID);
 

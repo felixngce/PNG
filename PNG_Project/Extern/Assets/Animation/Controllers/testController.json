@@ -1,56 +1,68 @@
 {
     "controller name": "testController",
+    "entryState": "Idle",
     "parameters": [
-      {
-        "name": "isMoving",
-        "type": "bool",
-        "defaultValue": false
-      },
-      {
-        "name": "speed",
-        "type": "float",
-        "defaultValue": 0.0
-      }
+        {
+            "name": "isMoving",
+            "type": "bool",
+            "defaultValue": "0"
+        },
+        {
+            "name": "speed",
+            "type": "float",
+            "defaultValue": "0.0"
+        }
     ],
     "states": [
-      {
-        "name": "Idle",
-        "animationClip": "Idle",
-        "loop": true,
-        "transitions": [
-          {
-            "toState": "Move",
-            "conditions": [
-              {
-                "parameter": "isMoving",
-                "comparison": "equals",
-                "value": true
-              }
-            ],
-            "exitTime": 0.0,
-            "transitionDuration": 0.2
-          }
-        ]
-      },
-      {
-        "name": "Move",
-        "animationClip": "tileMoving",
-        "loop": true,
-        "transitions": [
-          {
-            "toState": "Idle",
-            "conditions": [
-              {
-                "parameter": "speed",
-                "comparison": "lessThan",
-                "value": 0.1
-              }
-            ],
-            "exitTime": 0.0,
-            "transitionDuration": 0.2
-          }
-        ]
-      }
-    ],
-    "entryState": "Idle"
-  }
+        {
+            "name": "Idle",
+            "animationClip": "levelHover",
+            "loop": 0,
+            "position": {
+                "x": 146.0,
+                "y": 183.0
+            },
+            "transitions": [
+                {
+                    "toState": "Move",
+                    "exitTime": 6.0,
+                    "transitionDuration": 0.20000000298023224,
+                    "conditions": [
+                        {
+                            "Condition": {
+                                "parameter": "",
+                                "comparison": "",
+                                "value": ""
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Move",
+            "animationClip": "testClip",
+            "loop": 0,
+            "position": {
+                "x": 419.0,
+                "y": 252.0
+            },
+            "transitions": [
+                {
+                    "toState": "Idle",
+                    "exitTime": 5.0,
+                    "transitionDuration": 0.20000000298023224,
+                    "conditions": [
+                        {
+                            "Condition": {
+                                "parameter": "",
+                                "comparison": "",
+                                "value": ""
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

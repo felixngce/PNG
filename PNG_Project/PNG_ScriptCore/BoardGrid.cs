@@ -45,14 +45,16 @@ namespace png
             oriLayer = getComponent<positionComponentType>().pos.layer;
         }
 
-        public void handleTileMove(entityType tileEntity, bool disapeearingAfterMove)
+        public void handleTileMove(entityType tileEntity, bool disappearingAfterMove)
         {
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
-            startSmoothMovement(tileEntity, tilePos.pos.position, gridVec, moveDuration, disapeearingAfterMove);
+            startSmoothMovement(tileEntity, tilePos.pos.position, gridVec, moveDuration, disappearingAfterMove);
         }
 
-        private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration, bool disapeearingAfterMove)
+        private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration, bool disappearingAfterMove)
         {
+            //Add animator component here
+
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
             double elapsedTime = 0;
             int frameRate = 60;
@@ -78,9 +80,64 @@ namespace png
             BoardController.Instance.setIsTileMoving(false);
 
             // Handle cracked tile
-            if (disapeearingAfterMove)
+            if (disappearingAfterMove)
             {
-                handleTileCracked();
+                TileCracked t = activeTileEntity as TileCracked;
+                if (t != null)
+                {
+                    animatorComponentType tileAnimator = tileEntity.getComponent<animatorComponentType>();
+                    animatorType tempAnimator = tileAnimator.animator;
+
+                    tempAnimator.controllerName = tileAnimator.animator.controllerName;
+                    Console.WriteLine(tempAnimator.controllerName);
+                    tempAnimator.toPlay = true;
+                    Console.WriteLine(tempAnimator.toPlay);
+
+                    tileAnimator.animator = tempAnimator;
+
+                    //spritesheet.hasEnded
+                    //while (true){
+                    //  if (hasEnded)
+                    //  destroy;
+                    // break;
+                    //}
+                    await Task.Yield(); // Yield control to allow C++ update()
+
+                    // Now safely access component
+                    var tileSpriteSheet = tileEntity.getComponent<spriteSheetComponentType>();
+                    Console.WriteLine("Tile sprite sheet component is valid.");
+                    //spriteSheetComponentType tileSpriteSheet = tileEntity.getComponent<spriteSheetComponentType>();
+                    if (tileSpriteSheet != null && tileAnimator != null)
+                    {
+                        // Wait for the animation to finish
+                        while (tileSpriteSheet.spriteSheet.hasEnded == false)
+                        {
+
+                            // Re-fetch the component to ensure it's still valid
+                            if (tileSpriteSheet == null)
+                            {
+                                Console.WriteLine("Component invalid, skip");
+                                return;
+                            }
+                            //tileSpriteSheet = tileEntity.getComponent<spriteSheetComponentType>();
+
+                            // If the component is no longer valid (e.g., removed or invalid), exit the loop
+                            if (tileSpriteSheet == null) break;
+                            if (tileSpriteSheet.spriteSheet.hasEnded) break;
+                            await Task.Delay(160);
+
+                            // Wait for 100 ms before checking again
+                        }
+                        handleTileCracked();
+                    }
+                    else
+                    {  
+                        // Handle the case where the compone nt is null (invalid)
+                        Console.WriteLine("Tile sprite sheet component is invalid.");
+                    }
+                    //Add animator component here
+                    // Add spritesheet type
+                }
             }
 
             BoardController.Instance.checkBoardSymmetry();

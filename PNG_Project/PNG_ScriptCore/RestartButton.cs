@@ -27,21 +27,29 @@ namespace png
 {
     public class RestartButton : entityType
     {
-        private entityType[] glowEntity = null;
+        private entityType[] refEntities = null;
+        private entityType glowEntity = null; // 0
+        private entityType encouragementTxtEntity = null; // 1
         private positionComponentType restartBtnPos;
 
         private bool onUI = false;
-        private bool increasing = true; // Track direction of fade
+        private bool isIncreasing = true; // Track direction of fade
+        private bool isRevealing = false;
         private double glowTimer = 0f; // Time tracker
         private double glowDuration = 0.5; // How fast the glow flickers between states
+        private double revealTimer = 0f; // Time tracker for encouragement text show
+        private double revealDuration = 0.5; // How fast the encouragement text appears
 
         void onCreate()
         {
-            getReferencedEntities(ref glowEntity);
+            getReferencedEntities(ref refEntities);
+            glowEntity = refEntities[0];
+            encouragementTxtEntity = refEntities[1];
+
             restartBtnPos = getComponent<positionComponentType>();
 
             // Start the glow transparent
-            colorComponentType colorClass = glowEntity[0].getComponent<colorComponentType>();
+            colorComponentType colorClass = glowEntity.getComponent<colorComponentType>();
             colorType color = colorClass.color;
             color.a = 0;
             colorClass.color = color;
@@ -60,17 +68,17 @@ namespace png
 
             if (gameController.Instance.getRestartBtnGlow())
             {
-                colorComponentType colorClass = glowEntity[0].getComponent<colorComponentType>();
+                colorComponentType colorClass = glowEntity.getComponent<colorComponentType>();
                 colorType color = colorClass.color;
 
                 // Increase or decrease the glowTimer
-                if (increasing)
+                if (isIncreasing)
                 {
                     glowTimer += dt / glowDuration; // Increase over time
                     if (glowTimer >= 1f)
                     {
                         glowTimer = 1f;
-                        increasing = false; // Start decreasing
+                        isIncreasing = false; // Start decreasing
                     }
                 }
                 else
@@ -79,7 +87,7 @@ namespace png
                     if (glowTimer <= 0f)
                     {
                         glowTimer = 0f;
-                        increasing = true; // Start increasing again
+                        isIncreasing = true; // Start increasing again
                     }
                 }
 
@@ -88,10 +96,33 @@ namespace png
             }
             else
             {
-                colorComponentType colorClass = glowEntity[0].getComponent<colorComponentType>();
+                colorComponentType colorClass = glowEntity.getComponent<colorComponentType>();
                 colorType color = colorClass.color;
                 color.a = 0;
                 colorClass.color = color;
+            }
+
+            // Encouragement text
+            isRevealing = gameController.Instance.getShowEncouragement();
+
+            if (!isRevealing)
+            {
+                HideEncouragementText();
+                revealTimer = 0.0;
+                isRevealing = true;
+            }
+
+            if (gameController.Instance.getShowEncouragement())
+            {
+                RevealEncouragementText(dt);
+            }
+            else
+            {
+                HideEncouragementText();
+
+                textureComponentType encouragementTex = encouragementTxtEntity.getComponent<textureComponentType>();
+                textureType tex = GetRandomEncouragementTex();
+                encouragementTex.texture = tex;
             }
 
             //Check for clicking of restart button
@@ -126,6 +157,39 @@ namespace png
             textureType newTex = tileTex.texture;
             newTex.textureName = isHighlight ? "Restart_Button_Glow" : "Reset_Button";
             tileTex.texture = newTex;
+        }
+
+        private System.Random rng = new System.Random();
+
+        private textureType GetRandomEncouragementTex()
+        {
+            int rand = rng.Next(1, 11); // 1 to 10 inclusive
+            textureType tex = new textureType
+            {
+                textureName = $"Encouragement{rand}"
+            };
+            return tex;
+        }
+
+        private void RevealEncouragementText(double dt)
+        {
+            colorComponentType colorClass = encouragementTxtEntity.getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            revealTimer += dt / revealDuration; // Increase over time
+            if (revealTimer >= 1f)
+            {
+                revealTimer = 1f;
+            }
+            color.a = (float)revealTimer; // Set alpha between 0 and 1
+            colorClass.color = color;
+        }
+
+        private void HideEncouragementText()
+        {
+            colorComponentType colorClass = encouragementTxtEntity.getComponent<colorComponentType>();
+            colorType color = colorClass.color;
+            color.a = 0;
+            colorClass.color = color;
         }
     }
 }

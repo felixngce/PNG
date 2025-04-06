@@ -29,6 +29,8 @@ prior written consent of DigiPen Institute of Technology is prohibited
 #include "DragAndDrop.h"
 #include "iostream"
 #include <cstdio>  // For snprintf
+#include <random> // For adding States
+#include <algorithm>
 
 namespace png
 {
@@ -39,6 +41,7 @@ namespace png
 	size_t HUDSystem::initialAudioCount = 0;
 	size_t HUDSystem::initialTextureCount = 0;
 	size_t HUDSystem::initialFontCount = 0;
+	size_t HUDSystem::initialSpriteCount = 0;
 
 	float HUDSystem::sfxVol;
 	float HUDSystem::masterSFXVol;
@@ -51,6 +54,7 @@ namespace png
 	int HUDSystem::entityCount;
 	entityType HUDSystem::currItemIndex;
 	int HUDSystem::texItemIndex;
+	int HUDSystem::spriteIndex;
 	std::string HUDSystem::curScript;
 	int HUDSystem::audioBGMItemIndex;
 	int HUDSystem::audioSFXItemIndex;
@@ -58,13 +62,16 @@ namespace png
 	std::map<componentIDType, std::string> HUDSystem::components;
 	std::vector<std::string> HUDSystem::selectedComponents;
 	std::vector<std::string> HUDSystem::texKeys;
+	std::vector<std::string> HUDSystem::spriteKeys;
 	std::vector<std::string> HUDSystem::fontPaths;
 	std::vector<std::string> HUDSystem::audioKeys;
 	std::vector<std::string> HUDSystem::audioBGMKeys;
 	int HUDSystem::texCount;
+	int HUDSystem::spriteCount;
 	int HUDSystem::audioSFXCount;
 	int HUDSystem::audioBGMCount;
 	int HUDSystem::selectedTex;
+	int HUDSystem::selectedSprite;
 	int HUDSystem::selectedSFXAudio;
 	int HUDSystem::selectedBGMAudio;
 	//static int selectedPrefab = NO_ENTITY;
@@ -95,8 +102,10 @@ namespace png
 	size_t HUDSystem::ssColumnsVar;
 	float HUDSystem::animationSpeedVar;
 	std::unordered_map<std::string, audioType> HUDSystem::audioBGMMap;
+	std::unordered_map<std::string, spriteSheetType> HUDSystem::spriteMap;
 
 	std::unordered_map < std::string, png::textureType, std::hash<std::string>, std::equal_to < std::string>, std::allocator<std::pair<std::string const, textureType>>> HUDSystem::texMap;
+	static std::unordered_map<std::string, animationClipAssetType> clipAssets;
 
 
 	//const size_t NO_ENTITY = std::numeric_limits<size_t>::max(); // or any other value that represents "none"
@@ -138,6 +147,8 @@ namespace png
 	static bool popupOpened = false; // Track whether the popup was already opened
 	static bool popupOpenedTextureInUse = false; // Track whether the popup was already opened
 	static std::vector<entityType> entitiesToUpdate;
+	static std::unordered_map<std::string, controllerAssetType> controllerClassMap;
+
 	// Global variable to track popup state
 	bool showUnhandledAssetPopup = false;
 	std::string unhandledAssetName;
@@ -289,51 +300,71 @@ namespace png
 		}
 	}
 
-	void HUDSystem::openAnimationClipEditor() {
+	void HUDSystem::openAnimationClipEditor(const stateControllerType& selectedState) {
+
+		const std::unordered_map<std::string, spriteSheetType> spriteSheetsMap = assetsManager.getAllAssets<spriteSheetType>();
+
+		for (auto& i : spriteSheetsMap) {
+			std::cout << "SpriteSheet: " << i.first << std::endl;
+			std::cout << "Name is: " << i.second.spriteSheetName << std::endl << std::endl;
+		}
+
+
 		// This is a simple setup, you can extend it to include an actual animation clip editor UI
 		ImGui::SetNextWindowSize(ImVec2(800, 400)); // Set the size of the animation clip editor window
 		ImGui::Begin("Animation Clip Editor");
 
-		// Display the name of the selected state
-		//ImGui::Text("Editing animation for state: %s", selectedState.name.c_str());
 
-		// Add a timeline for keyframes (dummy example)
-		
-		ImGui::SliderFloat("Timeline", &timelineStart, 0.0f, 10.0f);
 
-		// Display keyframes in the timeline (for now it's just a static list, replace with actual keyframes)
-		ImGui::Text("Keyframes:");
-		static std::vector<float> timelineStartVec{};
-		static std::vector<float> timelineEndVec{};
-		ImGui::Indent();
-		/*for (int i = 0; i < 5; ++i) {
-			ImGui::Text("Keyframe %d: %.2f", i, timelineStart + i);
-		}*/
-		for (int i = 0; i < timelineStartVec.size(); i++) {
-			ImGui::Text("Keyframe %.2f: %.2f", timelineStartVec[i], timelineStartVec[i] + 1);
+		static int ssIndex = -1;
+		//animationClipAssetType currClipData = assetsManager.getAsset<animationClipAssetType>(selectedState.animationClip);
+		animationClipAssetType& currClipData = clipAssets[selectedState.animationClip];
+		spriteSheetType currSpriteSheet;
+		auto it = spriteSheetsMap.find(currClipData.spriteSheetName);
+		if (it != spriteSheetsMap.end()) {
+			currSpriteSheet = it->second;
+			ssIndex = std::distance(spriteSheetsMap.begin(), it);
 		}
-		ImGui::Unindent();
-
-		// Add buttons for adding/removing keyframes
-		if (ImGui::Button("Add Keyframe")) {
-			// Add a keyframe at the current timeline position
-			std::cout << "Adding keyframe at time: " << timelineStart << std::endl;
-			timelineStartVec.push_back(timelineStart);
+		else {
+			currSpriteSheet = spriteSheetsMap.at("Test_SS1");
+			ssIndex = 0;
 		}
 
-		if (ImGui::Button("Remove Keyframe")) {
-			// Remove the keyframe (if any)
-			std::cout << "Removing keyframe at time: " << timelineStart << std::endl;
-			auto key = std::find(timelineStartVec.begin(), timelineStartVec.end(), timelineStart);
-			if(key!= timelineStartVec.end())
-			timelineStartVec.erase(key);
-			else {
-				std::cout << "Keyframe unfound" << std::endl;
+		// Example dropdowns in the sidebar
+		if (ImGui::BeginCombo("SpriteSheet Select", ssIndex >= 0 ? currSpriteSheet.spriteSheetName.c_str() : "Select SpriteSheet")) {
+			int i = 0;
+			for (const auto& pair : spriteSheetsMap) {
+				bool isSelected = (i == ssIndex);
+				if (ImGui::Selectable(pair.first.c_str(), isSelected)) {
+					ssIndex = i;
+					currSpriteSheet = pair.second;
+					currClipData.spriteSheetName = pair.first;
+				}
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();
+				}
+				i++;
 			}
+
+			ImGui::EndCombo();
+		}
+		animatorComponentType animatorData = componentFactory.getComponentData<animatorComponentType>(selectedEntity);
+		if (ImGui::Checkbox("To Play", &animatorData.toPlay)) {
+			componentFactory.setComponent<animatorComponentType>(selectedEntity, animatorData);
 		}
 
-		// You can extend this window with more controls to manipulate the animation, such as easing, duration, etc.
-
+		ImGui::InputFloat("##Duration", &currClipData.duration, 0.1f, 0.1f, "%.1f");
+		ImGui::SameLine();
+		ImGui::Text("Total Duration");
+		int i = 0;
+		for (auto &spriteMapData : currClipData.spriteMap) {
+			ImGui::Text("Sprite ID: %d", spriteMapData.first);
+			std::string label = "#StartEnd" + std::to_string(i);
+			ImGui::InputFloat2(label.c_str(), &spriteMapData.second.first);
+			ImGui::SameLine();
+			ImGui::Text("Start-End");
+			i++;
+		}
 		ImGui::End();
 	}
 
@@ -382,9 +413,12 @@ namespace png
 		/*End Assets Explorer Here*/
 
 		texCount = 0;
+		spriteCount = 0;
+		spriteIndex = 0;
 		audioSFXCount = 0;
 		audioBGMCount = 0;
 		selectedTex = 0;
+		selectedSprite = 0;
 		selectedSFXAudio = 0;
 		selectedBGMAudio = 0;
 		//static int selectedPrefab = NO_ENTITY;
@@ -407,6 +441,11 @@ namespace png
 		ssRowsVar = 0;
 		ssColumnsVar = 0;
 		animationSpeedVar = {};
+
+		controllerClassMap = assetsManager.getAllAssets<controllerAssetType>();
+
+		clipAssets = assetsManager.getAllAssets<animationClipAssetType>();
+
 		///To be replaced
 		components =  {			
 			{png::componentIDType::kColor, "Color"},
@@ -458,11 +497,13 @@ namespace png
 		(void)camera;
 		////Update the entitiesArr every loop here
 		entitiesArr.clear();
+
 		for (entityType i{}; i < componentFactory.getMaxEntity(); ++i) {
 			if (componentFactory.entityIsActive(i)) {
 				entitiesArr.emplace_back(i);
 			}
 			if (entityCount == componentFactory.getEntityCount()) {
+				std::cout << "Hit" << '\n';
 				break;
 			}
 		}
@@ -556,6 +597,26 @@ namespace png
 
 			}
 			selectedTex = NO_ENTITY;
+		}
+		
+		if (initialSpriteCount != assetsManager.getAssetCount<spriteSheetType>()) {
+			//assetsManager.deleteAllSpriteAssets();
+			//assetsManager.loadAllAssets<spriteSheetType>();
+			// Recalculate the texture count after reloading
+			initialSpriteCount = assetsManager.getAssetCount<spriteSheetType>();
+
+			//std::cout << "font map: " << fontfileMap.size() << '\n';
+			// Load all texture assets for material
+			spriteMap = assetsManager.getAllAssets<spriteSheetType>();
+			if (spriteKeys.size() == 0) {
+				for (std::unordered_map<std::string, spriteSheetType>::iterator i = spriteMap.begin(); i != spriteMap.end(); ++i) {
+					spriteKeys.emplace_back(i->first);
+					//spriteCount++;
+				}
+			}
+
+
+			selectedSprite = NO_ENTITY;
 		}
 		
 		static bool isFontLoaded = false;
@@ -1288,7 +1349,7 @@ namespace png
 
 
 		//Animation Controller
-		animationControllerFn();
+		animationControllerFn(false);
 
 		//std::string objectName = "GameObject";
 		// Load all texture assets for material
@@ -1387,6 +1448,7 @@ namespace png
 			}
 
 			ImGui::EndCombo();
+			
 
 		}/////////////////////////////
 #endif
@@ -1460,13 +1522,89 @@ namespace png
 			auto audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedSFXAudio]);
 			sfxVol = audioAsset.volume;
 		}
+		
 		/*if (selectedBGMAudio != NO_ENTITY) {
 			auto& audioAsset = assetsManager.getAsset<audioType>(audioKeys[selectedBGMAudio]);
 			bgmVol = audioAsset.volume;
 		}*/
 #ifdef ENABLE_EDITOR
 		gui::end();
+		gui::begin("Assets");
+		ImGui::SeparatorText("Spritesheet");
+		static spriteSheetType selectedSpriteSheet{};
+
+		//Select fixed
+		if (ImGui::BeginCombo("Spritesheet", ( (spriteIndex>=0 && assetsManager.getAssetCount<spriteSheetType>() > 0) && selectedSprite < (spriteKeys.size()) )? (spriteKeys[selectedSprite]).c_str() : "Select Sprite")) {
+			int ite = 0;
+			for (std::unordered_map<std::string, spriteSheetType>::iterator i = spriteMap.begin(); i != spriteMap.end(); ++i, ite++) {
+				//if ((i->second.type == ) {
+				bool isSelected = (ite == spriteIndex);
+				if (ImGui::Selectable((i->first).c_str(), isSelected)) {
+					// Save the selected item
+					selectedSprite = ite;
+					selectedSpriteSheet = assetsManager.getAsset<spriteSheetType>(spriteKeys[selectedSprite]);
+
+				}
+				if (isSelected) {
+					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
+				}
+			}
+			ImGui::EndCombo();
+		}
+		if (spriteKeys.size() == 0) {
+			for (std::unordered_map<std::string, spriteSheetType>::iterator i = spriteMap.begin(); i != spriteMap.end(); ++i) {
+				spriteKeys.emplace_back(i->first);
+			}
+		}
+
+		/*
+		List of possible max numbers
+		static char   s8_v = 127;
+		static ImU8   u8_v = 255;
+		static short  s16_v = 32767;
+		static ImU16  u16_v = 65535;
+		static ImS32  s32_v = -1;
+		static ImU32  u32_v = (ImU32)-1;
+		static ImS64  s64_v = -1;
+		static ImU64  u64_v = (ImU64)-1;
+		static float  f32_v = 0.123f;
+		static double f64_v = 90000.01234567890123456789;
+		How to change? Change this part
+		ImGuiDataType_S8
+		ImGuiDataType_U16
+		*/
+
+		static char stateRow{};
+		stateRow = selectedSpriteSheet.rows;
+		static char stateCol{}; 
+		stateCol = selectedSpriteSheet.columns;
+		static char stepBy = 1;
+		ImGui::InputScalar("Rows", ImGuiDataType_S8, &selectedSpriteSheet.rows, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
+		ImGui::InputScalar("Columns", ImGuiDataType_S8, &selectedSpriteSheet.columns, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
+		if (ImGui::Button("Save")) {
+			if ((selectedSprite < (spriteKeys.size()))){
+				std::cout << "spritesheet name: " << spriteKeys[selectedSprite] << std::endl;
+				std::cout << "Rows: " << selectedSpriteSheet.rows << std::endl;
+				std::cout << "Columns: " << selectedSpriteSheet.columns << std::endl;
+				std::cout << "Last modified time: " << selectedSpriteSheet.lastModifiedTime << std::endl;
+				assetsManager.editAsset<spriteSheetType>(selectedSpriteSheet, spriteKeys[selectedSprite]);
+				selectedSpriteSheet = assetsManager.getAsset<spriteSheetType>(spriteKeys[selectedSprite]);
+			}
+			
+
+
+		}
+		if (selectedSprite != NO_ENTITY) {
+			if (selectedSprite != spriteIndex) {	
+				spriteIndex = selectedSprite;  // Update the selected item	
+
+			}
+		}
+		gui::end();
+
+		
 #endif
+		
 		//gui::begin("Prefabs");
 
 		//static char prefabName[256] = "Prefab";
@@ -1641,14 +1779,15 @@ namespace png
 				checkBox = colliData.isGrid;
 				gridFn();
 			}
-			if (componentFactory.hasComponent<spriteSheetComponentType>(HUDSystem::selectedEntity)) {
-				spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
+			//if (componentFactory.hasComponent<spriteSheetComponentType>(HUDSystem::selectedEntity)) {
+			//	spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
+			//	//spriteIndex++;
 
-				ssRowsVar = spriteSheetData.rows;
-				ssColumnsVar = spriteSheetData.columns;
-				animationSpeedVar = spriteSheetData.animationSpeed;
-				spritesheetFn();
-			}
+			//	ssRowsVar = spriteSheetData.rows;
+			//	ssColumnsVar = spriteSheetData.columns;
+			//	animationSpeedVar = spriteSheetData.animationSpeed;
+			//	spritesheetFn();
+			//}
 			
 			if (componentFactory.hasComponent<nameComponentType>(HUDSystem::selectedEntity)) {
 				nameComponentType nameData = componentFactory.getComponentData<nameComponentType>(HUDSystem::selectedEntity);
@@ -1756,6 +1895,9 @@ namespace png
 			// Use default selection.Adapter: Pass index to SetNextItemSelectionUserData(), store index in Selection
 			std::vector <std::string> ExampleNames;
 			for (std::map<componentIDType, std::string>::iterator i = components.begin(); i != components.end(); ++i) {
+				if (i->second == "SpriteSheet") {
+					continue;
+				}
 				ExampleNames.emplace_back(i->second);
 			}
 			static ImVector<int> items;
@@ -2015,6 +2157,8 @@ namespace png
 		ImGui::Checkbox("Render Debug Drawing", &currentContext.getEditorContext().hasDebug);
 		
 		if (texCount >= assetsManager.getAssetCount<textureType>() - 1) texCount = 0;
+		
+		//if (spriteCount >= assetsManager.getAssetCount<spriteSheetType>() - 1) spriteCount = 0;
 
 		//// Create the ImGui Combo dropdown list
 		//if (HUDSystem::selectedEntity) {
@@ -2341,6 +2485,7 @@ namespace png
 				//texCount = 0;
 			}
 		}
+		
 
 		// Recalculate texItemIndex and selectedTex based on the current HUDSystem::selectedEntity
 		auto& texComponent = componentFactory.getComponentData<textureComponentType>(HUDSystem::selectedEntity);
@@ -2549,79 +2694,434 @@ namespace png
 			}
 		}
 	}
-	void HUDSystem::animationControllerFn(){
+	void HUDSystem::animationControllerFn(bool controllerSwitch){
+		static int selectedStateIndex = -1;
+		static int selectedTransitionIndex = -1;
 		/*Animation Controller Editor starts here*/
 		if (componentFactory.hasComponent<animatorComponentType>(HUDSystem::selectedEntity)) {
 			std::string controllerName = componentFactory.getComponentData<animatorComponentType>(HUDSystem::selectedEntity).controller;
-			controllerAssetType selectedController = assetsManager.getAsset<controllerAssetType>(controllerName);
+
+			controllerAssetType& currController = assetsManager.getAsset<controllerAssetType>(curAnimationController.empty() ? controllerName : curAnimationController);
+			static controllerAssetType selectedController = currController;
+			static std::string prevName = selectedController.controllerName;
+			if ((selectedController.controllerName.empty() || selectedController.controllerName != currController.controllerName) ) {
+				selectedController = currController;
+			}
 			ImVec2 ctrllerWindowSize = { 1000.f, 1000.f };
 			ImGui::SetWindowSize(ctrllerWindowSize);
-			ImGui::Begin("Animation Controller", nullptr);
+			// Create a window with two sections: a sidebar and the animation controller content
+			ImGui::Begin("State Editor", nullptr, ImGuiWindowFlags_NoCollapse);
+
+			// Split the window into two parts: sidebar and main content
+			float sidebarWidth = 250.0f; // Width of the sidebar
+			ImVec2 mainContentSize = ImVec2(ImGui::GetContentRegionAvail().x - sidebarWidth, ImGui::GetContentRegionAvail().y);
+
+			// Sidebar
+			ImGui::BeginChild("Sidebar", ImVec2(sidebarWidth, 0), true); // Create a sidebar child window
+
+			ImGui::SeparatorText("Controller Settings");
+			// Example text fields in the sidebar
+			char controllerNameBuffer[256] = "";
+			strncpy_s(controllerNameBuffer, selectedController.controllerName.c_str(), sizeof(controllerNameBuffer));
+			if (ImGui::InputText("Name", controllerNameBuffer, IM_ARRAYSIZE(controllerNameBuffer))) {
+				prevName = selectedController.controllerName;
+				selectedController.controllerName = controllerNameBuffer;
+			}
+
+			char entryStateNameBuffer[256] = "";
+			strncpy_s(entryStateNameBuffer, selectedController.entryState.c_str(), sizeof(entryStateNameBuffer));
+			if (ImGui::InputText("Entry State", entryStateNameBuffer, IM_ARRAYSIZE(entryStateNameBuffer))) {
+				selectedController.entryState = entryStateNameBuffer;
+			}
+
+			ImGui::Text("Settings");
+			ImGui::Separator();
+			static stateControllerType selectedState{};
+			static std::string editedStateName{};
+			if (controllerSwitch) {
+				selectedState.name = ' ';
+			}
+			
+			// Example dropdowns in the sidebar
+			if (ImGui::BeginCombo("State Select", selectedStateIndex >= 0 ? selectedController.states[selectedStateIndex].name.c_str() : "Select State")) {
+
+				for (size_t i = 0; i < selectedController.states.size(); i++) {
+					bool isSelected = (i == selectedStateIndex);
+					if (ImGui::Selectable(selectedController.states[i].name.c_str(), isSelected)) {
+						selectedStateIndex = static_cast<int>(i); // Store the index
+					}
+					if (isSelected) {
+						ImGui::SetItemDefaultFocus();
+					}
+				}		
+
+				ImGui::EndCombo();
+			}
+
+			if (selectedStateIndex >= 0) {
+				auto& selectedState = selectedController.states[selectedStateIndex];
+				ImGui::SeparatorText("State Settings");
+					char stateNameBuffer[256] = "";
+					strncpy_s(stateNameBuffer, selectedState.name.c_str(), sizeof(stateNameBuffer));
+					if (ImGui::InputText("State Name", stateNameBuffer, IM_ARRAYSIZE(stateNameBuffer))) {
+						selectedState.name = stateNameBuffer;
+					}
+					if (ImGui::BeginCombo("Clip Select", !selectedState.animationClip.empty() ? selectedState.animationClip.c_str() : "Select State")) {
+						static int selectedClipIndex = -1;
+						int i = 0;
+						// Display all existing clips
+						for (const auto& pair : clipAssets) {
+							bool isSelected = (pair.first == selectedState.animationClip);
+							if (ImGui::Selectable(pair.first.c_str(), isSelected)) {
+								selectedClipIndex = static_cast<int>(i); // Store the index
+								selectedState.animationClip = pair.first; // Set the selected clip
+							}
+							if (isSelected) {
+								ImGui::SetItemDefaultFocus();
+							}
+							i++;
+						}
+
+						// Add the "Add New State" option as the last item
+						if (ImGui::Selectable("Add New Clip")) {
+							animationClipAssetType newClip{};
+							newClip.stateName = selectedState.name;
+							std::string clipFileName = "newClip" + std::to_string(clipAssets.size()); // Placeholder; replace with input logic
+							clipAssets[clipFileName] = newClip;
+							selectedClipIndex = static_cast<int>(clipAssets.size()) - 1;
+							selectedState.animationClip = clipFileName; // Set the newly added clip as selected
+
+						}
+
+						ImGui::EndCombo();
+					}
+
+
+					const char* loopOptions[] = { "None", "Loop", "Reverse Loop" };
+					if (ImGui::BeginCombo("Loop Type", loopOptions[selectedState.loop])) {
+						for (int i = 0; i < IM_ARRAYSIZE(loopOptions); ++i) {
+							bool isSelected = (selectedState.loop == i);
+							if (ImGui::Selectable(loopOptions[i], isSelected)) {
+								selectedState.loop = i;  // Update selected state when an option is chosen
+							}
+							if (isSelected) {
+								ImGui::SetItemDefaultFocus(); // Set default focus on the currently selected item
+							}
+						}
+						ImGui::EndCombo();
+					}
+					//ImGui::Checkbox("Loop", &selectedState.loop);
+
+				ImGui::SeparatorText("Transitions");
+					if (ImGui::Button("+"))
+					{
+						transitionControllerType newTransition;
+						newTransition.toState = "";
+						newTransition.exitTime = 0.0f;
+						newTransition.transitionDuration = 0.0f;
+						selectedState.transitions.push_back(newTransition);
+					}
+					ImGui::SameLine(); // Make sure the buttons appear side by side
+					if (ImGui::Button("-"))
+					{
+					}
+					// Example dropdowns in the sidebar
+					//if (ImGui::BeginCombo("Transition Select", selectedTransitionIndex >= 0 ? selectedController.states[selectedStateIndex].transitions[selectedTransitionIndex].toState.c_str() : "Select Transition")) {
+
+					//	for (size_t i = 0; i < selectedController.states[selectedStateIndex].transitions.size(); i++) {
+					//		bool isSelected = (i == selectedTransitionIndex);
+					//		if (ImGui::Selectable(selectedController.states[selectedStateIndex].transitions[i].toState.c_str(), isSelected)) {
+					//			selectedTransitionIndex = static_cast<int>(i); // Store the index
+					//		}
+					//		if (isSelected) {
+					//			ImGui::SetItemDefaultFocus();
+					//		}
+					//	}
+
+					//	ImGui::EndCombo();
+					//}
+					//if (selectedTransitionIndex >= 0) {
+					//	auto& selectedTransition = selectedController.states[selectedStateIndex].transitions[selectedTransitionIndex];
+					//	ImGui::InputFloat("##Exit Time", &selectedTransition.exitTime, 0.1f, 0.1f, "%.1f");
+					//	ImGui::SameLine();
+					//	ImGui::Text("Exit Time");
+
+					//	ImGui::InputFloat("##Transition Time", &selectedTransition.transitionDuration, 0.1f, 0.1f, "%.1f");
+					//	ImGui::SameLine();
+					//	ImGui::Text("Transition Time");
+					//	ImGui::Spacing();
+
+					//	ImGui::Text("Conditions");
+					//	ImGui::Separator();
+					//	for (auto& condition : selectedTransition.conditions) {
+					//		char parameterConditionBuffer[256] = "";
+					//		strncpy_s(parameterConditionBuffer, condition.parameter.c_str(), sizeof(parameterConditionBuffer));
+					//		if (ImGui::InputText("Condition Name", parameterConditionBuffer, IM_ARRAYSIZE(parameterConditionBuffer))) {
+					//			condition.parameter = parameterConditionBuffer;
+					//		}
+
+
+					//	}
+					//}
+					for (auto& transition : selectedState.transitions) {
+						if (ImGui::BeginCombo("To Move To", !transition.toState.empty() ? transition.toState.c_str() : "Select Transition")) {
+							static int selectedTransitionIndex2 = -1;
+
+							// Loop through all states to allow transition selection
+							for (size_t i = 0; i < selectedController.states.size(); i++) {
+								bool isSelected = (transition.toState == selectedController.states[i].name); // Check if the transition is pointing to this state
+
+								if (ImGui::Selectable(selectedController.states[i].name.c_str(), isSelected)) {
+									// When selected, update the transition's toState to the selected state
+									transition.toState = selectedController.states[i].name;
+									selectedTransitionIndex2 = static_cast<int>(i); // Update the index to reflect the selected state
+								}
+
+								// Set focus on the selected item
+								if (isSelected) {
+									ImGui::SetItemDefaultFocus();
+								}
+							}
+
+							ImGui::EndCombo();
+						}
+						ImGui::InputFloat("##Exit Time",&transition.exitTime, 0.1f, 0.1f, "%.1f");
+						ImGui::SameLine();
+						ImGui::Text("Exit Time");
+
+						ImGui::InputFloat("##Transition Time", &transition.transitionDuration, 0.1f, 0.1f, "%.1f");
+						ImGui::SameLine();
+						ImGui::Text("Transition Time");
+						ImGui::Spacing();
+
+						ImGui::Text("Conditions");
+						ImGui::Separator();
+						for (auto& condition : transition.conditions) {
+							char parameterConditionBuffer[256] = "";
+							strncpy_s(parameterConditionBuffer, condition.parameter.c_str(), sizeof(parameterConditionBuffer));
+							if (ImGui::InputText("Condition Name", parameterConditionBuffer, IM_ARRAYSIZE(parameterConditionBuffer))) {
+								condition.parameter = parameterConditionBuffer;
+							}
+						
+
+						}
+					}
+				ImGui::SeparatorText("Conditions");
+
+				//if (ImGui::Button("Save")) {
+				//	if (selectedStateIndex >= 0 && !selectedState.name.empty()) {
+				//		assetsManager.editAsset<controllerAssetType>(selectedController, controllerName);
+				//	}
+				//}
+			}
+
+			// You can add more dropdowns, checkboxes, or text fields as needed
+			ImGui::EndChild();  // End the sidebar
+
+			// Main content area (Animation Controller area)
+			ImGui::SameLine();  // Align the main content beside the sidebar
+			ImGui::BeginChild("Animation Controller Area", mainContentSize, true);
+
+			ImVec2 ctrllerWindowTestSize = { 800.f, 500.f };
+			ImGui::SetWindowSize(ctrllerWindowTestSize);
+			ImGui::Begin("Animation Controller", nullptr, ImGuiWindowFlags_NoMove);
 			DrawGraphBackground();
 			ImVec2 windowPos = ImGui::GetWindowPos();
 			ImVec2 mousePos = ImGui::GetMousePos();
-			std::cout << selectedController.states.size() << std::endl;
-			for (size_t i = 0; i < selectedController.states.size(); i++) {
+			ImVec2 basePos = { ImGui::GetWindowSize()};
+			ImVec2 UnclashStatePos = {};
+			
+			/*std::cout << "X WinPos:" << windowPos.x << std::endl;
+			std::cout << "Y WinPos:" << windowPos.y << std::endl;
+			std::cout << std::endl;
+			std::cout << "X size:" << basePos.x << std::endl;
+			std::cout << "Y size:" << basePos.y << std::endl;
+			std::cout  << std::endl;*/
 
+			ImVec2 boxSize = { basePos.x / 5.f, basePos.y / 10.f };
+			// Draw arrows between the states
+			for (size_t i = 0; i < selectedController.states.size(); i++) {
+				//ImVec2 startPos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };
+				//ImVec2 endPos = { 50 + static_cast<float>(i + 1) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i + 1) * 100 + 50 };
 				auto& state = selectedController.states[i];
-				ImVec2 statePos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };
+				//auto& state = selectedController.states[i];
+				UnclashStatePos = { selectedController.states[i].position.x, selectedController.states[i].position.x };
+				for (size_t j = 0; j < selectedController.states.size() ; j++) {
+					auto& state2 = selectedController.states[j];
+					if (state.transitions.size() == 0) {
+						continue;
+					}
+ 					if (state2.name == state.transitions[0].toState) {
+						//auto& state2 = selectedController.states[i+1];
+						ImVec2 startPos = { windowPos.x + state.position.x,windowPos.y + state.position.y };
+						ImVec2 endPos = { windowPos.x + state2.position.x,windowPos.y + state2.position.y };
+
+						//// Calculate the midpoint between the two states
+						/*ImVec2 midStart = { windowPos.x + basePos.x / 2.0f + state.position.x + 60 ,windowPos.y + basePos.y / 2.0f + state.position.y + 20 };
+						ImVec2 midEnd = { windowPos.x + basePos.x / 2.0f + state.position.x +60 ,windowPos.y + basePos.y / 2.0f + state.position.y +20};*/
+
+						ImVec2 midStart = ImVec2(startPos.x + boxSize.x / 2.f, startPos.y + boxSize.y / 2.f);  // Center of the starting state
+						ImVec2 midEnd = ImVec2(endPos.x + boxSize.x / 2.f, endPos.y + boxSize.y / 2.f);      // Center of the ending state
+						ImVec2 midHalf = ImVec2((midStart.x + midEnd.x) / 2.f, (midStart.y + midEnd.y) / 2.f);      // Center of the ending state
+
+						// Draw a white line between the two states
+						ImGui::GetWindowDrawList()->AddLine(midStart, midEnd, IM_COL32(255, 255, 255, 255), 2.0f);
+
+						// Calculate the direction vector from midStart to midEnd
+						ImVec2 direction = ImVec2(midEnd.x - midStart.x, midEnd.y - midStart.y);
+
+						// Normalize the direction vector
+						float length = sqrt(direction.x * direction.x + direction.y * direction.y);
+						direction = ImVec2(direction.x / length, direction.y / length);
+
+						// Perpendicular vector for the arrowhead
+						ImVec2 perpendicular = ImVec2(-direction.y, direction.x);
+
+						// Arrowhead size
+						float arrowSize = 10.0f;
+
+						// Calculate the positions of the arrowhead (perpendicular direction from the end of the line)
+						ImVec2 arrowLeft = ImVec2(midHalf.x - direction.x * arrowSize + perpendicular.x * 5, midHalf.y - direction.y * arrowSize + perpendicular.y * 5);
+						ImVec2 arrowRight = ImVec2(midHalf.x - direction.x * arrowSize - perpendicular.x * 5, midHalf.y - direction.y * arrowSize - perpendicular.y * 5);
+
+						// Draw the arrowhead (filled triangle)
+						ImGui::GetWindowDrawList()->AddTriangleFilled(midHalf, arrowLeft, arrowRight, IM_COL32(255, 255, 255, 255));
+					}
+				}
+				
+			}
+
+			bool stateDrag = false;
+			// Loop through the states to display them
+			for (size_t i = 0; i < selectedController.states.size(); i++) {
+				auto& state = selectedController.states[i];
+				if (state.position.x == UnclashStatePos.x && state.position.y == UnclashStatePos.y) {
+					state.position.x += boxSize.x;
+					state.position.x += boxSize.y;
+					
+					if (state.position.x >= basePos.x && state.position.y >= basePos.y) {
+						state.position.x -= boxSize.x * 2;
+						state.position.y -= boxSize.y * 2;
+					}
+				}
+
+				//ImVec2 statePos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };
+				ImVec2 statePos = { windowPos.x + state.position.x, windowPos.y + state.position.y };
 				// Draw the rectangle for the state
-				ImVec2 statePos2{ statePos.x + 120, statePos.y + 40 };
+				ImVec2 statePos2{ statePos.x + boxSize.x, statePos.y + boxSize.y };
 				if (selectedController.states[i].name == selectedController.entryState)
 					ImGui::GetWindowDrawList()->AddRectFilled(statePos, statePos2, IM_COL32(0, 255, 0, 255));
 				else
 					ImGui::GetWindowDrawList()->AddRectFilled(statePos, statePos2, IM_COL32(128, 128, 128, 255));
 
 				// Draw the name of the state inside the rectangle
-				ImGui::GetWindowDrawList()->AddText({ statePos.x + 30, statePos.y + 10 }, IM_COL32(0, 0, 0, 255), state.name.c_str());
-
-				statePos = { 0,0 };
+				ImVec2 textPos = { (statePos2.x - statePos.x) / 3.f + statePos.x, (statePos2.y - statePos.y) / 3.f + statePos.y };
+				ImGui::GetWindowDrawList()->AddText({ textPos.x, textPos.y }, IM_COL32(0, 0, 0, 255), state.name.c_str());
 
 				if (ImGui::IsMouseClicked(0) && ImGui::IsMouseHoveringRect(statePos, statePos2)) {
+					selectedState = state;
+					selectedStateIndex = i;
 					// This state was clicked, open the animation clip editor window for this state
 					clipEditorOpen = true;
+				}
+				if (ImGui::IsMouseDown(0) && ImGui::IsMouseDragging(0) && ImGui::IsMouseHoveringRect(statePos, statePos2) && !stateDrag){
+					stateDrag = true;
+					std::cout << "STATE POS X" << state.position.x <<std::endl;
+					std::cout << "STATE POS Y" << state.position.y << std::endl;
+					
+					std::cout << "DATA POS X" << statePos.x << std::endl;
+					std::cout << "DATA POS Y" << statePos.y << std::endl;
+					/*ImVec2 mousePos2 = ImGui::GetMousePos();
+					mousePos2.x -= windowPos.x;
+					mousePos2.y -= windowPos.y;*/
+					ImVec2 mousePos2 = ImGui::GetMouseDragDelta(0);
+					std::cout << "MOUSE POS X" << mousePos2.x << std::endl;
+					std::cout << "MOUSE POS Y" << mousePos2.y << std::endl;
+					
+					//if ((mousePos2.x - windowPos.x >= 0 && mousePos2.x - windowPos.x <= basePos.x) || ((mousePos2.y - windowPos.y) >= 0 && (mousePos2.y - windowPos.y) <= basePos.y)) {
+					/*state.position.x = (mousePos2.x - windowPos.x);
+					state.position.y = (mousePos2.y - windowPos.y);*/
+
+					//}
+					if (mousePos2.x != 6 || mousePos2.y != -1) {
+
+						state.position.x = mousePos2.x;
+						state.position.y = mousePos2.y;
+					}
+					//transitionControllerType trans = state.transitions[0];
+					
+					//assetsManager.editAsset<controllerAssetType>(selectedController, controllerName);
+					
+					std::cout << "STATE POS X" << state.position.x;
+					std::cout << "STATE POS Y" << state.position.y;
+					
+				}
+
+			}
+			if (ImGui::Button("Save")) {
+				const std::string animationPath = "../Extern/Assets/Animation"; // Placeholder; replace with input logic
+				std::string controllerPath = animationPath + "/" + selectedController.controllerName + ".json";
+				std::string clipPath = animationPath + "/Clips";
+				for (auto& clip : clipAssets) {
+					if (!fileManagerType::getInstance().fileExists(clipPath + "/" + clip.first + ".json")){
+						fileManagerType::getInstance().createEmptyFile(clipPath + "/" + clip.first + ".json");
+					}
+					assetsManager.editAsset<animationClipAssetType>(clip.second, clip.first);
 
 				}
+				assetsManager.editAsset<controllerAssetType>(selectedController, controllerName, prevName);
+
+
 			}
-			// Draw arrows between the states
-			for (size_t i = 0; i < selectedController.states.size() - 1; i++) {
-				ImVec2 startPos = { 50 + static_cast<float>(i) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i) * 100 + 50 };               // Starting state position
-				ImVec2 endPos = { 50 + static_cast<float>(i + 1) * 100 + windowPos.x, 50 + windowPos.y + static_cast<float>(i + 1) * 100 + 50 };             // Ending state position
+			if (ImGui::Button("Add State")) {
+				/*struct conditionsControllerType {
+					std::string parameter;
+					std::string comparison;
+					std::string value;
+				};
+				struct transitionControllerType {
+					std::string toState;
+					std::vector<conditionsControllerType> conditions;
+					float exitTime;
+					float transitionDuration;
+				};
+				struct stateControllerType {
+					std::string name;
+					std::string animationClip;
+					bool loop;
+					std::vector<transitionControllerType> transitions;
+					Vector2DType position;
+				};*/
 
-				// Calculate the midpoint between the two states
-				ImVec2 midStart = ImVec2(startPos.x + 60, startPos.y + 20);  // Center of the starting state
-				ImVec2 midEnd = ImVec2(endPos.x + 60, endPos.y + 20);      // Center of the ending state
+				stateControllerType stateCon{};
+				std::random_device rd;  // Obtain a random seed from the system
+				std::mt19937 gen(rd()); // Mersenne Twister random number generator
+				std::uniform_int_distribution<> disX(0, 500);
+				float randX = static_cast<float>(disX(gen));
+				std::uniform_int_distribution<> disY(0, 250);
+				float randY = static_cast<float>(disY(gen));
+				stateCon.name = "State" + std::to_string(selectedController.states.size());
+				stateCon.animationClip = "Clip" + std::to_string(selectedController.states.size());
+				stateCon.loop = false;
+				stateCon.position = { randX, randY};
+				std::cout << "RAND X" << randX << "RAND Y" << randY << std::endl;
+				selectedController.states.push_back(stateCon);
 
-				// Draw a white line between the two states
-				ImGui::GetWindowDrawList()->AddLine(midStart, midEnd, IM_COL32(255, 255, 255, 255), 2.0f);
-
-				// Calculate the direction vector from midStart to midEnd
-				ImVec2 direction = ImVec2(midEnd.x - midStart.x, midEnd.y - midStart.y);
-
-				// Normalize the direction vector
-				float length = sqrt(direction.x * direction.x + direction.y * direction.y);
-				direction = ImVec2(direction.x / length, direction.y / length);
-
-				// Perpendicular vector for the arrowhead
-				ImVec2 perpendicular = ImVec2(-direction.y, direction.x);
-
-				// Arrowhead size
-				float arrowSize = 10.0f;
-
-				// Calculate the positions of the arrowhead (perpendicular direction from the end of the line)
-				ImVec2 arrowLeft = ImVec2(midEnd.x - direction.x * arrowSize + perpendicular.x * 5, midEnd.y - direction.y * arrowSize + perpendicular.y * 5);
-				ImVec2 arrowRight = ImVec2(midEnd.x - direction.x * arrowSize - perpendicular.x * 5, midEnd.y - direction.y * arrowSize - perpendicular.y * 5);
-
-				// Draw the arrowhead (filled triangle)
-				ImGui::GetWindowDrawList()->AddTriangleFilled(midEnd, arrowLeft, arrowRight, IM_COL32(255, 255, 255, 255));
 			}
-			ImGui::End();
 
+			ImGui::End(); // End the animation controller area
+
+			ImGui::EndChild(); // End the main content area
+
+			ImGui::End(); // End the main window
+
+			if (clipEditorOpen) {
+				openAnimationClipEditor(selectedState);
+			}
+			
 		}
 
-		if (clipEditorOpen) {
-			openAnimationClipEditor();
-		}
+
 
 	}
 	void HUDSystem::animationFn() {
@@ -2630,35 +3130,12 @@ namespace png
 
 		ImGui::SeparatorText("Animator");
 		//@felix i moved this line here from the top of the prev function, hope it dont break anything
-		const std::unordered_map<std::string, controllerAssetType> controllerClassMap = assetsManager.getAllAssets<controllerAssetType>();
 		//Selction for animation controller
 		if (ImGui::BeginCombo("Controller", curAnimationController.empty() ? "Select Controller" : curAnimationController.c_str())) {
 			std::for_each(std::begin(controllerClassMap), std::end(controllerClassMap), [&](const std::pair<const std::string, controllerAssetType>& controllerClass) {
 				bool isSelected = !curAnimationController.empty();
 				if (ImGui::Selectable(controllerClass.first.c_str(), isSelected)) {
-					//std::cout << controllerClass.second.controllerName << std::endl;
-					//std::cout << controllerClass.second.entryState << std::endl;
-					//std::for_each(controllerClass.second.parameters.begin(), controllerClass.second.parameters.end(), [this](const parameterControllerType& parameter) {
-					//	std::cout << parameter.name << std::endl;
-					//	std::cout << parameter.type << std::endl;
-					//	std::cout << parameter.defaultValue << std::endl;
-					//	});
-					//std::cout << "Loop:" << std::endl;
-					//std::for_each(controllerClass.second.states.begin(), controllerClass.second.states.end(), [this](const stateControllerType& state) {
-					//	std::cout << state.name << std::endl;
-					//	std::cout << state.animationClip << std::endl;
-					//	std::cout << state.loop << std::endl;
-					//	std::for_each(state.transitions.begin(), state.transitions.end(), [this](const transitionControllerType& transition) {
-					//		std::cout << transition.toState << std::endl;
-					//		std::cout << transition.exitTime << std::endl;
-					//		std::cout << transition.transitionDuration << std::endl;
-					//		std::for_each(transition.conditions.begin(), transition.conditions.end(), [this](const conditionsControllerType& condition) {
-					//			std::cout << condition.parameter << std::endl;
-					//			std::cout << condition.comparison << std::endl;
-					//			std::cout << condition.value << std::endl;
-					//			});
-					//		});
-					//	});
+
 					curAnimationController = controllerClass.first;
 					if (HUDSystem::selectedEntity != NO_ENTITY) {
 						animatorComponentType animatorComponent{};
@@ -2666,70 +3143,109 @@ namespace png
 						//componentFactory.setComponent<animatorComponentType>(HUDSystem::selectedEntity, animatorComponent);
 						commandManager.addCommand(std::make_unique<changeComponentDataCommandType<animatorComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, animatorComponent));
 					}
+					animationControllerFn(true);
 				}
 				if (isSelected) {
 					ImGui::SetItemDefaultFocus();  // Ensure the selected item is focused
 				}
+
+				
 				});
+			// -------- Add New Controller Option --------
+			if (ImGui::Selectable("Add New Controller")) {
+				std::string controllerNameString = "NewController" + std::to_string(controllerClassMap.size()); // e.g., "NewController3"
+
+				controllerAssetType newController{};
+				newController.controllerName = controllerNameString;
+				newController.entryState = "Idle"; // You can initialize with default values
+				assetsManager.editAsset<controllerAssetType>(newController, controllerNameString, controllerNameString);
+				controllerClassMap[controllerNameString] = newController;
+
+				// Set newly added controller as the current one
+				curAnimationController = controllerNameString;
+
+				if (HUDSystem::selectedEntity != NO_ENTITY) {
+					animatorComponentType animatorComponent{};
+					animatorComponent.controller = controllerNameString;
+
+					commandManager.addCommand(std::make_unique<changeComponentDataCommandType<animatorComponentType>>(
+						componentFactory,
+						HUDSystem::selectedEntity,
+						oldData,
+						animatorComponent));
+				}
+
+				animationControllerFn(true);
+			}
 			ImGui::EndCombo();
 		}
+		//const std::string animationPath = "../Extern/Assets/Animation"; // Placeholder; replace with input logic
+		//std::string controllerPath = animationPath + "/" + selectedController.controllerName + ".json";
+		//std::string clipPath = animationPath + "/Clips";
+		//for (auto& clip : clipAssets) {
+		//	if (!fileManagerType::getInstance().fileExists(clipPath + "/" + clip.first + ".json")) {
+		//		fileManagerType::getInstance().createEmptyFile(clipPath + "/" + clip.first + ".json");
+		//	}
+		//	assetsManager.editAsset<animationClipAssetType>(clip.second, clip.first);
 
-		//componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
+		//}
+		//assetsManager.editAsset<controllerAssetType>(selectedController, controllerName);
+		////componentFactory.setComponent<boxCollider2DComponentType>(HUDSystem::selectedEntity, xBoxData);
 		
 	}
 
 	void HUDSystem::spritesheetFn() {
 		//Store old value for Cmd Manager
-		spriteSheetComponentType oldData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
-		oldData.animationSpeed = animationSpeedVar;
-		oldData.columns = ssColumnsVar;
-		oldData.rows = ssRowsVar;
-		
-		ImGui::SeparatorText("SpriteSheet");
-		// InputFloat fields for position
-		//bool ssRowsChanged = false;
-		//bool ssColumnsChanged = false;
-		//bool ssAnimationSpeed = false;
-		if (ImGui::InputScalar("##SSrows", ImGuiDataType_U64, &ssRowsVar)) {
-			//ssRowsChanged = true;
-		}
-		if (ImGui::InputScalar("##SScolumns", ImGuiDataType_U64, &ssColumnsVar)) {
-			//ssColumnsChanged = true;
-		}
-		if (ImGui::InputFloat("##SSanimationSpeed", &animationSpeedVar, 0.5f, 0.5f, "%.1f")) {
-			//ssAnimationSpeed = true;
-		}
-
-		spriteSheetComponentType spriteSheetData;
-		spriteSheetData.rows = ssRowsVar;
-		spriteSheetData.columns = ssColumnsVar;
-		spriteSheetData.animationSpeed = animationSpeedVar;
-		if (oldData != spriteSheetData && HUDSystem::selectedEntity != NO_ENTITY) {
-			commandManager.addCommand(std::make_unique<changeComponentDataCommandType<spriteSheetComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, spriteSheetData));
-		}
-
-		//if (ssRowsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-		//	spriteSheetComponentType spriteSheetData;
-		//	spriteSheetData.rows = ssRowsVar;
-		//	spriteSheetData.columns = ssColumnsVar;
-		//	spriteSheetData.animationSpeed = animationSpeedVar;
-		//	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		//spriteSheetComponentType oldData = componentFactory.getComponentData<spriteSheetComponentType>(HUDSystem::selectedEntity);
+		//oldData.animationSpeed = animationSpeedVar;
+		//oldData.columns = ssColumnsVar;
+		//oldData.rows = ssRowsVar;
+		//
+		//ImGui::SeparatorText("SpriteSheet");
+		//// InputFloat fields for position
+		////bool ssRowsChanged = false;
+		////bool ssColumnsChanged = false;
+		////bool ssAnimationSpeed = false;
+		//if (ImGui::InputScalar("##SSrows", ImGuiDataType_U64, &ssRowsVar)) {
+		//	//ssRowsChanged = true;
+		//}
+		//if (ImGui::InputScalar("##SScolumns", ImGuiDataType_U64, &ssColumnsVar)) {
+		//	//ssColumnsChanged = true;
+		//}
+		//if (ImGui::InputFloat("##SSanimationSpeed", &animationSpeedVar, 0.5f, 0.5f, "%.1f")) {
+		//	//ssAnimationSpeed = true;
 		//}
 
-		//if (ssColumnsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
-		//	spriteSheetComponentType spriteSheetData;
-		//	spriteSheetData.rows = ssRowsVar;
-		//	spriteSheetData.columns = ssColumnsVar;
-		//	spriteSheetData.animationSpeed = animationSpeedVar;
-		//	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		//spriteSheetComponentType spriteSheetData;
+		//spriteSheetData.rows = ssRowsVar;
+		//spriteSheetData.columns = ssColumnsVar;
+		//spriteSheetData.animationSpeed = animationSpeedVar;
+		//if (oldData != spriteSheetData && HUDSystem::selectedEntity != NO_ENTITY) {
+		//	commandManager.addCommand(std::make_unique<changeComponentDataCommandType<spriteSheetComponentType>>(componentFactory, HUDSystem::selectedEntity, oldData, spriteSheetData));
 		//}
-		//if (ssAnimationSpeed && HUDSystem::selectedEntity != NO_ENTITY) {
-		//	spriteSheetComponentType spriteSheetData;
-		//	spriteSheetData.rows = ssRowsVar;
-		//	spriteSheetData.columns = ssColumnsVar;
-		//	spriteSheetData.animationSpeed = animationSpeedVar;
-		//	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
-		//}
+
+		////if (ssRowsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
+		////	spriteSheetComponentType spriteSheetData;
+		////	spriteSheetData.rows = ssRowsVar;
+		////	spriteSheetData.columns = ssColumnsVar;
+		////	spriteSheetData.animationSpeed = animationSpeedVar;
+		////	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		////}
+
+		////if (ssColumnsChanged && HUDSystem::selectedEntity != NO_ENTITY) {
+		////	spriteSheetComponentType spriteSheetData;
+		////	spriteSheetData.rows = ssRowsVar;
+		////	spriteSheetData.columns = ssColumnsVar;
+		////	spriteSheetData.animationSpeed = animationSpeedVar;
+		////	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		////}
+		////if (ssAnimationSpeed && HUDSystem::selectedEntity != NO_ENTITY) {
+		////	spriteSheetComponentType spriteSheetData;
+		////	spriteSheetData.rows = ssRowsVar;
+		////	spriteSheetData.columns = ssColumnsVar;
+		////	spriteSheetData.animationSpeed = animationSpeedVar;
+		////	componentFactory.setComponent<spriteSheetComponentType>(HUDSystem::selectedEntity, spriteSheetData);
+		////}
 
 	}
 
@@ -2910,17 +3426,17 @@ namespace png
 			componentFactory.setComponent<textureComponentType>(selectedEntity, comp);
 			break;
 		}
-		case png::componentIDType::kSpriteSheet: {
-			if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
-				return;
-			}
-			spriteSheetComponentType comp;
-			comp.animationSpeed = 0;
-			comp.columns = 1;
-			comp.rows = 1;
-			componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, comp);
-			break;
-		}
+		//case png::componentIDType::kSpriteSheet: {
+		//	if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
+		//		return;
+		//	}
+		//	spriteSheetComponentType comp;
+		//	comp.animationSpeed = 0;
+		//	comp.columns = 1;
+		//	comp.rows = 1;
+		//	componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, comp);
+		//	break;
+		//}
 		case png::componentIDType::kBoxCollider2D: {
 			if (componentFactory.hasComponent<boxCollider2DComponentType>(selectedEntity)) {
 				return;
@@ -2953,13 +3469,24 @@ namespace png
 			break;
 		}
 		case png::componentIDType::kAnimator: { 
-			///TO CHECK W FELIX WHAT COMPONENTS ARE REQUIRED FOR A ANIMATOR
 			if (componentFactory.hasComponent<animatorComponentType>(selectedEntity)) {
-				return;
+				if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
+					return;
+				}
+				
 			}
-			animatorComponentType comp;;
-			comp.controller = "testController";
-			componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);
+			else {
+				animatorComponentType comp;
+				comp.controller = "testController";
+				componentFactory.setComponent<animatorComponentType>(selectedEntity, comp);
+			}
+			if (componentFactory.hasComponent<spriteSheetComponentType>(selectedEntity)) {
+				break;
+			}
+			spriteSheetComponentType ssComp;
+			ssComp.spriteSheetName = "Test_SS1";
+			ssComp.spriteSheetID = 0;
+			componentFactory.setComponent<spriteSheetComponentType>(selectedEntity, ssComp);
 			break;
 		}
 		case png::componentIDType::kText: {

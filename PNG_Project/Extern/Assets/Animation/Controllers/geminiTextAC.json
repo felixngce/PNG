@@ -1,0 +1,43 @@
+{
+    "controller name": "geminiTextAC",
+    "entryState": "textLoop",
+    "parameters": [
+        {
+            "name": "isMoving",
+            "type": "bool",
+            "defaultValue": "0"
+        },
+        {
+            "name": "speed",
+            "type": "float",
+            "defaultValue": "0.0"
+        }
+    ],
+    "states": [
+        {
+            "name": "textLoop",
+            "animationClip": "geminiTextClip",
+            "loop": 0,
+            "position": {
+                "x": 313.6000061035156,
+                "y": 30.0
+            },
+            "transitions": [
+                {
+                    "toState": "Move",
+                    "exitTime": 10.5,
+                    "transitionDuration": 0.20000000298023224,
+                    "conditions": [
+                        {
+                            "Condition": {
+                                "parameter": "",
+                                "comparison": "",
+                                "value": ""
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

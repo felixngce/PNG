@@ -1,4 +1,4 @@
-﻿/* Start Header
+/* Start Header
 *****************************************************************/
 /*!
 \file   TileCracked.cs
@@ -136,6 +136,7 @@ namespace png
             color.a = 0.0f;
             colorClass.color = color;
 
+            audioType.playSFX("CrackStarTile");
             //moveManagerType.Instance.addMove(new crackedMoveType(this, ref grids[i]));
         }
 

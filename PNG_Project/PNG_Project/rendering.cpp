@@ -240,7 +240,7 @@ namespace png {
 
 		glBindFramebuffer(GL_FRAMEBUFFER, colorPickingFrameBuffer);
 
-
+ 
 		glClearColor(1.f, 1.f, 1.f, 0.5f);  // Set background color (RGBA)
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the screen with the background color
 		glBindVertexArray(squareMesh.vao);
@@ -305,31 +305,35 @@ namespace png {
 	}
 	//=================================================== COLOR PICKING LOGIC ===========================================================//
 
-	glm::vec4 getSpriteSheetCoords(int totalCols, int totalRows, float frameDuration) {
-		// Total frames in the spritesheet
+	glm::vec4 getSpriteSheetCoords(int currentIndex, int totalCols, int totalRows) {
+		// Ensure currentIndex is within the valid range
 		int totalFrames = totalCols * totalRows;
-		static float dt{};
-		dt += frameDuration;
-		// Calculate current frame based on time and frame duration
+		currentIndex = currentIndex % totalFrames;  // Wrap around if currentIndex exceeds totalFrames
 
-		int currentFrame = static_cast<int>(dt / frameDuration) % totalFrames;
-
-		// Determine the row and column from the frame number
-		int currentCol = currentFrame % totalCols;
-		int currentRow = currentFrame / totalCols;
+		// In column-major order: first increment the row, then column
+		int currentCol = currentIndex % totalCols;  // Column (horizontal position)
+		int currentRow = currentIndex / totalCols;  // Row (vertical position)
 
 		// Compute UV coordinates
 		float spriteWidth = 1.0f / totalCols;   // Width of a single sprite
 		float spriteHeight = 1.0f / totalRows;  // Height of a single sprite
 
+		// UV coordinates (bottom-left origin for OpenGL)
 		float u1 = currentCol * spriteWidth;        // Left
-		float v1 = currentRow * spriteHeight;       // Top
-		float u2 = u1 + spriteWidth;                // Right
-		float v2 = v1 + spriteHeight;               // Bottom
+		float v1 = currentRow * spriteHeight;       // Bottom (not Top!)
 
-		// OpenGL flips textures vertically, so invert Y
-		return glm::vec4(u1, 1.0f - v2, u2, 1.0f - v1);
+		float u2 = u1 + spriteWidth;                // Right
+		float v2 = v1 + spriteHeight;               // Top (not Bottom!)
+
+		//if (totalRows == 1) {
+		//	std::cout << "currentCol: " << currentCol << " currentRow: " << currentRow << std::endl;
+		//	std::cout << "UV Coordinates (u1, v1, u2, v2): " << u1 << ", " << v1 << ", " << u2 << ", " << v2 << std::endl;
+		//}
+
+		// OpenGL flips textures vertically, so invert Y by swapping v1 and v2
+		return glm::vec4(u1, v2, u2, v1); // Note: swapped v1 and v2 to correctly flip along the Y-axis.
 	}
+
 
 	//=================================================== OBJECT PICKING BUFFER SETTINGS ===========================================================//
 
@@ -357,7 +361,7 @@ namespace png {
 			
 			CHECK_GL_ERROR(glBindTexture(GL_TEXTURE_2D, texture.id));
 
-			glUniform1i(glGetUniformLocation(bgShader.id, "backgroundTexture"), 0);
+			glUniform1i(glGetUniformLocation(bgShader.id, "Black_Texture"), 0);
 			glUniform1i(glGetUniformLocation(bgShader.id, "flipVertical"), false);
 			CHECK_GL_ERROR(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
 		}
@@ -501,14 +505,52 @@ namespace png {
 				//positionData += " Rotation: " + std::to_string(xformData.rotation);
 				//pngDebug::output(positionData, true);
 				bool hasSpriteSheet = componentFactory.hasComponent<spriteSheetComponentType>(index);
+				bool hasController = componentFactory.hasComponent<animatorComponentType>(index);
+				bool toPlaySS = true;
+				if (hasController) {
+					animatorComponentType animationData = componentFactory.getComponentData<animatorComponentType>(index);
+					toPlaySS = animationData.toPlay;
+				}
 				glm::vec4 texCoords = glm::vec4(0.0f, 0.0f, 1.0f, 1.0f);  // Default texture coordinates
-				if (hasSpriteSheet) {
+
+				if (hasSpriteSheet && hasController && toPlaySS) {
+					animatorComponentType animationData = componentFactory.getComponentData<animatorComponentType>(index);
+					controllerAssetType controllerData = assetsManager.getAsset<controllerAssetType>(animationData.controller);
+
+					if (controllerData.states.empty()) {
+						continue;
+					}
+					std::string ssName{};
+					int ssID{};
 					// Update the texture coordinates for sprite sheet rendering (e.g., select specific part of the texture)
-					spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(index);
-					// Example: assume spriteSheetData contains the portion of the texture to use
-					texCoords = glm::vec4(0.0f, 0.0f, 0.5f, 0.5f);; // Example texCoords coming from spriteSheetComponentType
+					if (currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kStop
+						//|| currentContextType::getInstance().getSceneContext().currState() == testSceneStateType::kPause
+						) {
+						animationClipAssetType clipData = assetsManager.getAsset<animationClipAssetType>(controllerData.states[0].animationClip);
+						ssName = clipData.spriteSheetName;
+						ssID = 0;
+					}
+					else {
 					
-					texCoords = getSpriteSheetCoords(static_cast<int>(spriteSheetData.columns), static_cast<int>(spriteSheetData.rows), spriteSheetData.animationSpeed);
+						spriteSheetComponentType spriteSheetData = componentFactory.getComponentData<spriteSheetComponentType>(index);
+						if (spriteSheetData.spriteSheetName == "") {
+							continue;
+						}
+						ssName = spriteSheetData.spriteSheetName;
+						ssID = spriteSheetData.spriteSheetID;
+					}
+
+					spriteSheetType ssData = assetsManager.getAsset<spriteSheetType>(ssName);
+
+					spriteTex = ssData.spriteSheetTexture;
+					/*std::cout << "ssTexture ID: " << ssData.spriteSheetTexture.id;
+					std::cout << "ssTexture Width and Height: " << ssData.spriteSheetTexture.width << ", " << ssData.spriteSheetTexture.height << "\n";*/
+					// Example: assume spriteSheetData contains the portion of the texture to use
+					//texCoords = glm::vec4(0.0f, 0.0f, 0.5f, 0.5f);; // Example texCoords coming from spriteSheetComponentType
+					//std::cout << "SS Name: " << spriteSheetData.spriteSheetName << "\n";
+					//std::cout << "SSID: " << spriteSheetData.spriteSheetID << "\n";
+					texCoords = getSpriteSheetCoords(ssID, ssData.columns, ssData.rows);
+					//std::cout << "TexCoords: " << texCoords.x << ", " << texCoords.y << ", " << texCoords.z << ", " << texCoords.w << "\n";
 				}
 				//Add alpha to tex
 				glUniform1f(alphaLocation, colorData.a);
@@ -650,7 +692,7 @@ namespace png {
 	void editorRenderingSystemType::init() {
 		renderingSystemType::init();
 		setupColorPickingFrameBuffer();
-		createLineAxisBuffer();
+		//createLineAxisBuffer();
 		renderingSystemType:: createDebuggingLinesMesh();
 		currentContextType::getInstance().getEditorContext().gameTextureID = frameBufferTexture;
 

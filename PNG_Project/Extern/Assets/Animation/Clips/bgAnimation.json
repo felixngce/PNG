@@ -1,0 +1,44 @@
+{
+    "stateName": "Hover",
+    "spriteSheetName": "BGSprite6Frames",
+    "duration": 3.0,
+    "events": [
+        {
+            "time": 0.0,
+            "type": "function",
+            "functionName": "startIdleFX"
+        }
+    ],
+    "sprites": [
+        {
+            "spriteID": 0,
+            "startTime": 0.0,
+            "endTime": 0.5
+        },
+        {
+            "spriteID": 1,
+            "startTime": 0.5,
+            "endTime": 1.0
+        },
+        {
+            "spriteID": 2,
+            "startTime": 1.0,
+            "endTime": 1.5
+        },
+        {
+            "spriteID": 3,
+            "startTime": 1.5,
+            "endTime": 2.0
+        },
+        {
+            "spriteID": 4,
+            "startTime": 2.0,
+            "endTime": 2.5
+        },
+        {
+            "spriteID": 5,
+            "startTime": 2.5,
+            "endTime": 3.0
+        }
+    ]
+}

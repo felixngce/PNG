@@ -127,7 +127,7 @@ namespace png {
 		//================ FONT RENDERING ================//
 
 
-		sceneManager.activateChangeScene("Main_Menu");
+		sceneManager.activateChangeScene("Splash_Screen");
 		//sceneManager.loadScene("Game_Libra_01");
 		currentContext.getEditorContext().reloadScript = true;
 

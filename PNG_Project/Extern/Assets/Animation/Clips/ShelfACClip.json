@@ -1,0 +1,64 @@
+{
+    "stateName": "ShelfLoop",
+    "spriteSheetName": "Tile_Shelf_SS",
+    "duration": 10.699999809265137,
+    "events": [
+        {
+            "time": 0.0,
+            "type": "function",
+            "functionName": "startIdleFX"
+        },
+        {
+            "time": 1.5,
+            "type": "function",
+            "functionName": "playFootstepSound"
+        },
+        {
+            "time": 2.5,
+            "type": "function",
+            "functionName": "spawnParticles"
+        }
+    ],
+    "sprites": [
+        {
+            "spriteID": 0,
+            "startTime": 0.0,
+            "endTime": 0.10000000149011612
+        },
+        {
+            "spriteID": 1,
+            "startTime": 0.10000000149011612,
+            "endTime": 0.20000000298023224
+        },
+        {
+            "spriteID": 2,
+            "startTime": 0.20000000298023224,
+            "endTime": 0.30000001192092896
+        },
+        {
+            "spriteID": 3,
+            "startTime": 0.30000001192092896,
+            "endTime": 0.4000000059604645
+        },
+        {
+            "spriteID": 4,
+            "startTime": 0.4000000059604645,
+            "endTime": 0.5
+        },
+        {
+            "spriteID": 5,
+            "startTime": 0.5,
+            "endTime": 0.6000000238418579
+        },
+        {
+            "spriteID": 6,
+            "startTime": 0.6000000238418579,
+            "endTime": 0.699999988079071
+        },
+        {
+            "spriteID": 7,
+            "startTime": 0.699999988079071,
+            "endTime": 10.699999809265137
+        }
+    ]
+}

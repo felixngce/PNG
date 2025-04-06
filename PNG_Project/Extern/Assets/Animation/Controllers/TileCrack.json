@@ -1,0 +1,43 @@
+{
+    "controller name": "TileCrack",
+    "entryState": "TileDestroy",
+    "parameters": [
+        {
+            "name": "isMoving",
+            "type": "bool",
+            "defaultValue": "0"
+        },
+        {
+            "name": "speed",
+            "type": "float",
+            "defaultValue": "0.0"
+        }
+    ],
+    "states": [
+        {
+            "name": "TileDestroy",
+            "animationClip": "TileCrackClip",
+            "loop": 0,
+            "position": {
+                "x": 146.0,
+                "y": 183.0
+            },
+            "transitions": [
+                {
+                    "toState": "Move",
+                    "exitTime": 10.699999809265137,
+                    "transitionDuration": 0.20000000298023224,
+                    "conditions": [
+                        {
+                            "Condition": {
+                                "parameter": "",
+                                "comparison": "",
+                                "value": ""
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

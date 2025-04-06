@@ -37,21 +37,25 @@ namespace png
 
         entityType[] transEntity = null;
         bool exiting = false;
+        bool toHowToPlay = false;
         //bool onUICredits = false;
         bool onUIStart = false;
         bool onUIQuit = false;
         bool onUIYes = false;
         bool onUINo = false;
+        bool onUIHowToPlay = false;
         bool onUICredits = false;
         bool onUIBack = false;
 
         private positionComponentType creditsBtn;
         private positionComponentType startBtn;
+        private positionComponentType howToPlayBtn;
         private positionComponentType quitBtn;
         private positionComponentType yesBtn;
         private positionComponentType noBtn;
         private positionComponentType bg;
         private positionComponentType backBtn;
+        private positionComponentType howToPlayBg;
         private positionComponentType creditsBg;
         private positionComponentType creditsRoll;
 
@@ -59,6 +63,7 @@ namespace png
         private vector2DType noTexSize;
         private vector2DType bgTexSize;
         private vector2DType backTexSize;
+        private vector2DType howToPlayBgTexSize;
         private vector2DType creditsBgTexSize;
         private vector2DType creditsRollTexSize;
 
@@ -72,6 +77,7 @@ namespace png
         {
             kCredits,
             kMainMenu,
+            kHowToPlay,
             kQuit
         }
         private mainMenuStateType mainMenuState = mainMenuStateType.kMainMenu;
@@ -84,6 +90,7 @@ namespace png
 
             creditsBtn = refEntity[0].getComponent<positionComponentType>();
             startBtn = refEntity[1].getComponent<positionComponentType>();
+            howToPlayBtn = refEntity[16].getComponent<positionComponentType>();
             quitBtn = refEntity[2].getComponent<positionComponentType>();
 
             /*
@@ -112,6 +119,12 @@ namespace png
             creditsRoll = refEntity[14].getComponent<positionComponentType>();
             refEntity[14].getTextureSize(out creditsRollTexSize);
 
+            /*
+             * 17: how to play background
+            */
+
+            howToPlayBg = refEntity[17].getComponent<positionComponentType>();
+            refEntity[17].getTextureSize(out howToPlayBgTexSize);
 
             Array.Resize(ref transEntity, refEntity.Count() - 3);
             transEntity[0] = refEntity[3];
@@ -130,6 +143,10 @@ namespace png
                 if (exiting)
                 {
                     sceneType.endSceneTransition("Opening_Cutscene", transitionFunction, transEntity, dt, 2.5);
+                }
+                else if (toHowToPlay)
+                {
+                    sceneType.endSceneTransition("How_To_Play", transitionFunction, transEntity, dt, 0.1);
                 }
                 #endregion
 
@@ -154,8 +171,9 @@ namespace png
                 }
 
                 // unshow credits entity
-                for (int i = 13; i <= 15; i++)
+                for (int i = 13; i <= 17; i++)
                 {
+                    if (i == 16) continue;
                     colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
                     colorType color = colorClass.color;
                     color.a = 0;
@@ -210,6 +228,29 @@ namespace png
                 {
                     toggleHighlightStartButton(false);
                     onUIStart = false;
+                }
+
+
+                // for how to play button
+                if (Utility.isAonB(mousePos, howToPlayBtn.pos.position, textureSize.x, textureSize.y))
+                {
+                    if (!onUIHowToPlay)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIHowToPlay = true;
+                    }
+                    toggleHighlightHowToPlayButton(true);
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        audioType.playSFX("UIHover");
+                        mainMenuState = mainMenuStateType.kHowToPlay;
+                    }
+                }
+                else
+                {
+                    toggleHighlightHowToPlayButton(false);
+                    onUIHowToPlay = false;
                 }
 
                 // for quit button
@@ -328,6 +369,67 @@ namespace png
             }
             #endregion
 
+            #region how to play state
+            else if (mainMenuState == mainMenuStateType.kHowToPlay)
+            {
+
+                // unshow quit Entity
+                for (int i = 10; i <= 12; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                //unshow the main menu Entity
+                for (int i = 0; i < 3; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                // show how to play entity
+                for (int i = 15; i <= 17; i++)
+                {
+                    if (i == 16) continue;
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
+                }
+
+                // mouse UI
+                inputType.getCurMousePos(out vector2DType mousePos);
+                getTextureSize(out vector2DType textureSize);
+
+                // on back
+                if (Utility.isAonB(mousePos, backBtn.pos.position, backTexSize.x, backTexSize.y))
+                {
+                    if (!onUIBack)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIBack = true;
+                    }
+                    toggleHighlightBackButton(true);
+
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        // go back main menu
+                        mainMenuState = mainMenuStateType.kMainMenu;
+                    }
+                }
+                else
+                {
+                    toggleHighlightBackButton(false);
+                    onUIBack = false;
+                }
+            }
+            #endregion
+
             #region credits state
             else if (mainMenuState == mainMenuStateType.kCredits)
             {
@@ -350,21 +452,10 @@ namespace png
                     colorClass.color = color;
                 }
 
-                
+
 
                 // roll credit
-
-                // Record start time when entering credit state
-                if (startTime == 0)
-                {
-                    // starttime in milliseconds
-                    startTime = System.Environment.TickCount; 
-                }
-
-                // Calculate elapsed time in seconds
-                elapsedTime = (System.Environment.TickCount - startTime) / 1000.0f;
-
-               
+                elapsedTime += (float)dt;
 
                 if (elapsedTime < duration)
                 {
@@ -449,6 +540,14 @@ namespace png
             textureType newTex = tileTex.texture;
             //newTex.textureName = isHighlight ? "Play_Button_Glow_Small" : "Play_Button_Default_Small";
             newTex.textureName = isHighlight ? "Start_New_Glow" : "Start_New";
+            tileTex.texture = newTex;
+        }
+
+        void toggleHighlightHowToPlayButton(bool isHighlight)
+        {
+            textureComponentType tileTex = howToPlayBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "How_To_Play_Btn_Glow" : "How_To_Play_Btn";
             tileTex.texture = newTex;
         }
 
