@@ -30,6 +30,19 @@ namespace png {
 		//	std::cout << controller.second->getName() << std::endl;
 		//	std::cout << controller.second->getCurrentState() << std::endl;
 		//});
+		static std::string currScene = sceneManager.getCurrentScene();
+		if (currScene != sceneManager.getCurrentScene()) {
+			controllerMap.clear();
+			for (int i = 0; i < componentFactory.getMaxEntity(); ++i) {
+				if (componentFactory.entityIsActive(i) && componentFactory.hasComponent<animatorComponentType>(i)) {
+					animatorComponentType controllerComp = componentFactory.getComponentData<animatorComponentType>(i);
+					controllerType controller(assetsManager.getAsset<controllerAssetType>(controllerComp.controller));
+					controllerMap.insert(std::make_pair(i, std::make_unique<controllerType>(controller)));
+				}
+			}
+			currScene = sceneManager.getCurrentScene();
+		}
+
 
 		for (std::size_t i{}; i < componentFactory.getMaxEntity(); ++i) {
 			//If controller was just added to the entity post init()
