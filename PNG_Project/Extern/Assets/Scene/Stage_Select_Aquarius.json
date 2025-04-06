@@ -77,8 +77,8 @@
                     22,
                     23,
                     24,
-                    33,
-                    37,
+                    32,
+                    34,
                     1,
                     39,
                     40,
@@ -93,11 +93,7 @@
                     25,
                     27,
                     17,
-                    36,
-                    19,
-                    35,
-                    34,
-                    5,
+                    33,
                     6
                 ]
             },
@@ -906,7 +902,7 @@
                 "Height": 59.0
             },
             "Name Component": {
-                "Entity Name": "Progress_Bar_2"
+                "Entity Name": "Progress_Bar_4"
             }
         },
         {
@@ -946,7 +942,7 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": "Level_5"
+                "Entity Name": "Level_6"
             }
         },
         {
@@ -986,7 +982,7 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": "Level_6"
+                "Entity Name": "Level_7"
             }
         },
         {
@@ -1026,7 +1022,7 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": "Level_7"
+                "Entity Name": "Level_8"
             }
         },
         {
@@ -1066,7 +1062,7 @@
                 "Height": 198.0
             },
             "Name Component": {
-                "Entity Name": "Progress_Bar_3.1"
+                "Entity Name": "Progress_Bar_2"
             }
         },
         {
@@ -1106,7 +1102,7 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": "Level_4.1"
+                "Entity Name": "Level_4"
             }
         },
         {
@@ -1186,7 +1182,7 @@
                 "Height": 85.0
             },
             "Name Component": {
-                "Entity Name": "Level_4.2"
+                "Entity Name": "Level_5"
             }
         },
         {
