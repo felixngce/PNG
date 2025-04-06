@@ -85,6 +85,7 @@
     <Compile Include="InputHandler.cs" />
     <Compile Include="Inventory.cs" />
     <Compile Include="Aquarius1.cs" />
+    <Compile Include="Libra_Complete.cs" />
     <Compile Include="MoveManager.cs" />
     <Compile Include="OptionsController.cs" />
     <Compile Include="RestartButton.cs" />

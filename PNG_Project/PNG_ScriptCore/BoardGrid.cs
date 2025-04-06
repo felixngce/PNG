@@ -84,7 +84,58 @@ namespace png
             // Handle cracked tile
             if (disapeearingAfterMove)
             {
-                handleTileCracked();
+                TileCracked t = activeTileEntity as TileCracked;
+                animatorComponentType tileAnimator = tileEntity.getComponent<animatorComponentType>();
+                animatorType tempAnimator = tileAnimator.animator;
+
+                tempAnimator.controllerName = tileAnimator.animator.controllerName;
+                Console.WriteLine(tempAnimator.controllerName);
+                tempAnimator.toPlay = true;
+                Console.WriteLine(tempAnimator.toPlay);
+
+                tileAnimator.animator = tempAnimator;
+
+                //spritesheet.hasEnded
+                //while (true){
+                //  if (hasEnded)
+                //  destroy;
+                // break;
+                //}
+                // Now safely access component
+                var tileSpriteSheet = tileEntity.getComponent<spriteSheetComponentType>();
+                Console.WriteLine("Tile sprite sheet component is valid.");
+                //spriteSheetComponentType tileSpriteSheet = tileEntity.getComponent<spriteSheetComponentType>();
+                if (tileSpriteSheet != null && tileAnimator != null)
+                {
+                    // Wait for the animation to finish
+                    while (tileSpriteSheet.spriteSheet.hasEnded == false)
+                    {
+
+                        // Re-fetch the component to ensure it's still valid
+                        if (tileSpriteSheet == null)
+                        {
+                            Console.WriteLine("Component invalid, skip");
+                            return;
+                        }
+                        //tileSpriteSheet = tileEntity.getComponent<spriteSheetComponentType>();
+
+                        // If the component is no longer valid (e.g., removed or invalid), exit the loop
+                        if (tileSpriteSheet == null) break;
+                        if (tileSpriteSheet.spriteSheet.hasEnded) break;
+                        // Wait for 100 ms before checking again
+                    }
+
+                    // Remove tile and reset grid
+                    setActiveTile(null);
+                    setGridType(0);
+                }
+                else
+                {
+                    // Handle the case where the compone nt is null (invalid)
+                    Console.WriteLine("Tile sprite sheet component is invalid.");
+                }
+                //Add animator component here
+                // Add spritesheet type
             }
 
             BoardController.Instance.checkBoardSymmetry();
@@ -95,9 +146,8 @@ namespace png
             TileCracked t = activeTileEntity as TileCracked;
             if (t != null)
             {
-                //Merge Move
-                moveManagerType.Instance.mergeCracked(this);
-                t.breakTile();
+                setActiveTile(null);
+                setGridType(0);
 
             }
         }
@@ -113,67 +163,7 @@ namespace png
 //                {
 
 
-//                    animatorComponentType tileAnimator = tileEntity.getComponent<animatorComponentType>();
-//        animatorType tempAnimator = tileAnimator.animator;
-
-//        tempAnimator.controllerName = tileAnimator.animator.controllerName;
-//                    Console.WriteLine(tempAnimator.controllerName);
-//                    tempAnimator.toPlay = true;
-//                    Console.WriteLine(tempAnimator.toPlay);
-
-//                    tileAnimator.animator = tempAnimator;
-
-//                    //spritesheet.hasEnded
-//                    //while (true){
-//                    //  if (hasEnded)
-//                    //  destroy;
-//                    // break;
-//                    //}
-//                    await Task.Yield(); // Yield control to allow C++ update()
-
-//        // Now safely access component
-//        var tileSpriteSheet = tileEntity.getComponent<spriteSheetComponentType>();
-//        Console.WriteLine("Tile sprite sheet component is valid.");
-//                    //spriteSheetComponentType tileSpriteSheet = tileEntity.getComponent<spriteSheetComponentType>();
-//                    if (tileSpriteSheet != null && tileAnimator != null)
-//                    {
-//                        // Wait for the animation to finish
-//                        while (tileSpriteSheet.spriteSheet.hasEnded == false)
-//                        {
-
-//                            // Re-fetch the component to ensure it's still valid
-//                            if (tileSpriteSheet == null)
-//                            {
-//                                Console.WriteLine("Component invalid, skip");
-//                                return;
-//                            }
-//                            //tileSpriteSheet = tileEntity.getComponent<spriteSheetComponentType>();
-
-//                            // If the component is no longer valid (e.g., removed or invalid), exit the loop
-//                            if (tileSpriteSheet == null) break;
-//                            if (tileSpriteSheet.spriteSheet.hasEnded) break;
-//                            await Task.Delay(160);
-
-//    // Wait for 100 ms before checking again
-//}
-
-//                        // If the animation finished, proceed with breaking the tile and removing it
-
-//                    }
-//                    else
-//{
-//    // Handle the case where the compone nt is null (invalid)
-//    Console.WriteLine("Tile sprite sheet component is invalid.");
-//}
-////Add animator component here
-//// Add spritesheet type
-//t.breakTile();
-
-//// Remove tile and reset grid
-//setActiveTile(null);
-//setGridType(0);
-//                    }
-//            }
+//                    
 
 
 

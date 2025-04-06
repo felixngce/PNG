@@ -288,6 +288,10 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Libra-8")
             {
+                return "Libra_Complete";
+            }
+            else if(sceneType.getCurrentScene() == "Libra_Complete")
+            {
                 return "Stage_Select_Libra";
             }
             #endregion
