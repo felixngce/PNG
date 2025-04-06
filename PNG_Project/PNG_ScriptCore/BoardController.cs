@@ -240,7 +240,8 @@ namespace png
                 toGrid.setGridType(fromGrid.getGridType());
                 fromGrid.setGridType(0);
 
-                toGrid.handleTileMove(fromActiveTile);
+                toGrid.handleTileMove(fromActiveTile, false);
+                toGrid.setActiveTile(fromActiveTile);
                 fromGrid.setActiveTile(null);
             }
         }
@@ -258,17 +259,50 @@ namespace png
 
             if (oppositeTile != null)
             {
-                activeGrid.handleTileMove(oppositeTile);
+                oppositeGrid.setActiveTile(activeTile);
+                if (activeTile is TileCracked)
+                {
+                    activeGrid.handleTileMove(oppositeTile, true);
+                }
+                else
+                {
+                    activeGrid.handleTileMove(oppositeTile, false);
+                }
             }
             else
             {
                 activeGrid.setActiveTile(null);
             }
-
             activeGrid.setGridType(oppositeGridType);
 
-            oppositeGrid.handleTileMove(activeTile);
+            activeGrid.setActiveTile(oppositeTile);
+            if (activeTile is TileCracked)
+            {
+                oppositeGrid.handleTileMove(activeTile, true);
+            }
+            else
+            {
+                oppositeGrid.handleTileMove(activeTile, false);
+            }
+            oppositeGrid.handleTileMove(activeTile, false);
             oppositeGrid.setGridType(activeGridType);
+        }
+
+        public void handleTileCrack(boardGrid fromGrid, boardGrid toGrid)
+        {
+            if (fromGrid == null) return;
+            entityType fromActiveTile = fromGrid.getActiveTile();
+
+            if (fromActiveTile != null && toGrid != null)
+            {                
+                audioType.playSFX("TileShortPush");
+
+                fromGrid.setGridType(0);
+                fromGrid.setActiveTile(null);
+                toGrid.setActiveTile(fromActiveTile);
+
+                toGrid.handleTileMove(fromActiveTile, true);
+            }
         }
 
         #region Visual Aids
@@ -353,7 +387,7 @@ namespace png
             gameController.Instance.handleWin();
         }
         #endregion
-
+        static bool hasWonLock = false;
         public void checkBoardSymmetry()
         {
             // ENSURE BOTH SIDES ARE EQUAL IN PROPORTION (e.g. 5x5 on left and right even if there are blank grids)
@@ -382,12 +416,16 @@ namespace png
                     return;
                 }
             }
-            gameController.Instance.setIsChecking();
-            Console.WriteLine("WON");
-            ProgressionController.Instance.updateProgression();
-            Console.WriteLine("UPDATING FILE");
-            TriggerCheckSequenceHighlight();
-            Console.WriteLine("HIGHLIGHTER");
+
+            if (!hasWonLock)
+            {
+                hasWonLock = true;
+                gameController.Instance.setIsChecking();
+                ProgressionController.Instance.updateProgression();
+                TriggerCheckSequenceHighlight();
+                hasWonLock = false;
+            }
+            
 
         }
 

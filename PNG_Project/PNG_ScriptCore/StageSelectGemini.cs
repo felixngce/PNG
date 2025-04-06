@@ -1088,7 +1088,7 @@ namespace png
         };
 
         private Dictionary<int, positionComponentType> levelButtons = new Dictionary<int, positionComponentType>();
-        private entityType[] levelNumbers = new entityType[12];
+        private entityType[] levelNumbers = new entityType[8];
 
         private void InitializeButtons()
         {

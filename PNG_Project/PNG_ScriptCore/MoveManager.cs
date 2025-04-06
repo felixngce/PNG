@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 
 namespace png
 {
+    
+
     internal class moveType
     {
         public moveType(Tile tile, ref boardGrid grid) {
@@ -20,13 +22,32 @@ namespace png
         
         public void undo()
         {
+            for (int i = 0; i < crackTileGridArray.Count(); ++i)
+            {
+                crackTileGridArray[i].undoTileCracked(crackTileArray[i]);
+            }
             tile.undo(grid);
             gameController.Instance.undoTileUsed();
             gameController.Instance.setRestartBtnGlow(false);
         }
 
+        public void addCrackedTile(boardGrid crackedEndBoardGrid)
+        {
+            crackTileGridArray.Add(crackedEndBoardGrid);
+            TileCracked t = crackedEndBoardGrid.getActiveTile() as TileCracked;
+            if (t != null)
+            {
+                Console.WriteLine("success save tile");
+                crackTileArray.Add(crackedEndBoardGrid.getActiveTile() as TileCracked);
+            }
+            
+        }
+
         protected Tile tile = null;
         protected boardGrid grid = null;
+
+        protected List<boardGrid> crackTileGridArray = new List<boardGrid>();
+        protected List<TileCracked> crackTileArray = new List<TileCracked>();
     }
 
     //internal class crackedMoveType : moveType
@@ -64,6 +85,14 @@ namespace png
             }
             moveHistory.Add(move);
             currentIndex++;
+        }
+
+        public void mergeCracked(boardGrid crackedEndBoardGrid)
+        {
+            if (currentIndex >= 0)
+            {
+                moveHistory[currentIndex].addCrackedTile(crackedEndBoardGrid);
+            }
         }
 
         public void resetMoveHistory()
