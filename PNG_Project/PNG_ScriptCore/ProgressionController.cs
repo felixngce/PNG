@@ -142,7 +142,7 @@ namespace png
             //string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
             string thisPath = Directory.GetCurrentDirectory();
             thisPath = thisPath.Replace("PNG_Project\\PNG_Project", "PNG_Project");
-            thisPath = thisPath.Replace("Runtime-x64", "");
+            thisPath = thisPath.Replace("Game\\Runtime-x64", "");
 
             updateRoaming(stage, thisPath);
         }
@@ -190,7 +190,7 @@ namespace png
             string thisPath = Directory.GetCurrentDirectory();
 
             thisPath = thisPath.Replace("PNG_Project\\PNG_Project", "PNG_Project");
-            thisPath = thisPath.Replace("Runtime-x64", "");
+            thisPath = thisPath.Replace("Game\\Runtime-x64", "");
             string oldPath = thisPath + path;
             //string stagesFilePath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Libra", path);
             string newFilePath = //Environment.ExpandEnvironmentVariables("%appdata%");
