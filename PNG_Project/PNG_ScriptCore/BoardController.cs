@@ -383,8 +383,12 @@ namespace png
                 }
             }
             gameController.Instance.setIsChecking();
+            Console.WriteLine("WON");
             ProgressionController.Instance.updateProgression();
+            Console.WriteLine("UPDATING FILE");
             TriggerCheckSequenceHighlight();
+            Console.WriteLine("HIGHLIGHTER");
+
         }
 
         private void PlayCheckAudio(int i)

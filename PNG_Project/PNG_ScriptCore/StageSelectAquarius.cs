@@ -33,7 +33,7 @@ namespace png
 {
     public class StageSelectAquarius : entityType
     {
-        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1080);
+        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1300);
 
         entityType[] refEntity = null;
         entityType[] transEntity = null;
@@ -63,18 +63,6 @@ namespace png
         bool transitToLevel_8 = false;
         bool onUILevel_8 = false;
 
-        bool transitToLevel_9 = false;
-        bool onUILevel_9 = false;
-
-        bool transitToLevel_10 = false;
-        bool onUILevel_10 = false;
-
-        bool transitToLevel_11 = false;
-        bool onUILevel_11 = false;
-
-        bool transitToLevel_12 = false;
-        bool onUILevel_12 = false;
-
         bool transitToLevel_back = false;
         bool onUILevel_back = false;
 
@@ -87,10 +75,6 @@ namespace png
         private positionComponentType Level_6_Btn;
         private positionComponentType Level_7_Btn;
         private positionComponentType Level_8_Btn;
-       /* private positionComponentType Level_9_Btn;
-        private positionComponentType Level_10_Btn;
-        private positionComponentType Level_11_Btn;
-        private positionComponentType Level_12_Btn;*/
         private positionComponentType back_Btn;
         private positionComponentType LevelLockPopUp;
         private positionComponentType blackScreen;
@@ -112,10 +96,6 @@ namespace png
         private vector2DType TexSize_6;
         private vector2DType TexSize_7;
         private vector2DType TexSize_8;
-       /* private vector2DType TexSize_9;
-        private vector2DType TexSize_10;
-        private vector2DType TexSize_11;
-        private vector2DType TexSize_12;*/
         private vector2DType TexSize_backBtn;
         private vector2DType LevelLockPopUpTexSize;
         private vector2DType blackScreenTexSize;
@@ -144,10 +124,6 @@ namespace png
             transitToLevel_6 = false;
             transitToLevel_7 = false;
             transitToLevel_8 = false;
-           /* transitToLevel_9 = false;
-            transitToLevel_10 = false;
-            transitToLevel_11 = false;
-            transitToLevel_12 = false;*/
             transitToLevel_back = false;
 
             getReferencedEntities(ref refEntity);
@@ -176,17 +152,6 @@ namespace png
             Level_8_Btn = refEntity[7].getComponent<positionComponentType>();
             refEntity[7].getTextureSize(out TexSize_8);
 
-           /* Level_9_Btn = refEntity[8].getComponent<positionComponentType>();
-            refEntity[8].getTextureSize(out TexSize_9);
-
-            Level_10_Btn = refEntity[9].getComponent<positionComponentType>();
-            refEntity[9].getTextureSize(out TexSize_10);
-
-            Level_11_Btn = refEntity[10].getComponent<positionComponentType>();
-            refEntity[10].getTextureSize(out TexSize_11);
-
-            Level_12_Btn = refEntity[11].getComponent<positionComponentType>();
-            refEntity[11].getTextureSize(out TexSize_12); */
 
             back_Btn = refEntity[8].getComponent<positionComponentType>();
             refEntity[8].getTextureSize(out TexSize_backBtn);
@@ -206,14 +171,14 @@ namespace png
             progressBar_1 = refEntity[19].getComponent<positionComponentType>();
             refEntity[19].getTextureSize(out progressBarTexSize_1);
 
-            progressBar_2 = refEntity[21].getComponent<positionComponentType>();
-            refEntity[21].getTextureSize(out progressBarTexSize_2);
+            progressBar_2 = refEntity[20].getComponent<positionComponentType>();
+            refEntity[20].getTextureSize(out progressBarTexSize_2);
 
-            progressBar_3 = refEntity[22].getComponent<positionComponentType>();
-            refEntity[22].getTextureSize(out progressBarTexSize_3);
+            progressBar_3 = refEntity[21].getComponent<positionComponentType>();
+            refEntity[21].getTextureSize(out progressBarTexSize_3);
 
-            progressBar_4 = refEntity[20].getComponent<positionComponentType>();
-            refEntity[20].getTextureSize(out progressBarTexSize_4);
+            progressBar_4 = refEntity[22].getComponent<positionComponentType>();
+            refEntity[22].getTextureSize(out progressBarTexSize_4);
 
             progressBar_5 = refEntity[23].getComponent<positionComponentType>();
             refEntity[23].getTextureSize(out progressBarTexSize_5);
@@ -226,6 +191,10 @@ namespace png
 
             aquariusBtn = refEntity[26].getComponent<textureComponentType>();
 
+
+            MakePopUpInvisible();
+
+            InitializeButtons();
             UpdateLevelTextures("Aquarius"); // Example stage
            
 
@@ -312,39 +281,6 @@ namespace png
                 return;
             }
 
-          /*  if (transitToLevel_9)
-            {
-
-                sceneType.endSceneTransition("Game_Aquarius-9", transitionFunction, transEntity, dt, 0);
-
-                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
-                return;
-            }
-            if (transitToLevel_10)
-            {
-
-                sceneType.endSceneTransition("Game_Aquarius-10", transitionFunction, transEntity, dt, 0);
-
-                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
-                return;
-            }
-
-            if (transitToLevel_11)
-            {
-
-                sceneType.endSceneTransition("Game_Aquarius-11", transitionFunction, transEntity, dt, 0);
-
-                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
-                return;
-            }
-            if (transitToLevel_12)
-            {
-
-                sceneType.endSceneTransition("Game_Aquarius-12", transitionFunction, transEntity, dt, 0);
-
-                //sceneType.endSceneTransition("Game_Libra-1", transitionFunction, transEntity, dt, 2.5);
-                return;
-            }*/
             if (transitToLevel_back)
             {
 
@@ -742,198 +678,6 @@ namespace png
             }
             #endregion
 
-            #region deleted level buttons
-            /*
-            #region Level 9 Button
-            if (Utility.isAonB(mousePos, Level_9_Btn.pos.position, TexSize_9.x, TexSize_9.y))
-            {
-                textureComponentType tileTex = getComponent<textureComponentType>();
-                textureType newTex = tileTex.texture;
-                Console.WriteLine("Mouse over Level 9 Button");
-
-
-                levelstatus status = ProgressionController.Instance.getLevelStatus("Aquarius", 9);
-
-
-                if (status == levelstatus.kUnavailable)
-                {
-                    toggleHighlightLevelButton(false, Level_9_Btn);
-                    MakePopUpVisible();
-                    //audioType.playSFX("UIHover");
-                    onUILevel_9 = false;
-                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                    {
-                        Console.WriteLine("no access");
-
-                        transitToLevel_9 = false;
-                    }
-
-                    return;
-                }
-                if (!onUILevel_9)
-                {
-                    audioType.playSFX("UIHover");
-                    onUILevel_9 = true;
-                }
-                toggleHighlightLevelButton(true, Level_9_Btn);
-
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    audioType.playSFX("StartGame");
-                    transitToLevel_9 = true;
-                }
-            }
-            else
-            {
-                toggleHighlightLevelButton(false, Level_9_Btn);
-                MakePopUpInvisible();
-                onUILevel_9 = false;
-            }
-            #endregion
-
-
-            #region Level 10 Button
-            if (Utility.isAonB(mousePos, Level_10_Btn.pos.position, TexSize_10.x, TexSize_10.y))
-            {
-                textureComponentType tileTex = getComponent<textureComponentType>();
-                textureType newTex = tileTex.texture;
-                Console.WriteLine("Mouse over Level 10 Button");
-
-
-                levelstatus status = ProgressionController.Instance.getLevelStatus("Aquarius", 10);
-
-
-                if (status == levelstatus.kUnavailable)
-                {
-                    toggleHighlightLevelButton(false, Level_10_Btn);
-                    MakePopUpVisible();
-                    //audioType.playSFX("UIHover");
-                    onUILevel_10 = false;
-                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                    {
-                        Console.WriteLine("no access");
-
-                        transitToLevel_10 = false;
-                    }
-
-                    return;
-                }
-                if (!onUILevel_10)
-                {
-                    audioType.playSFX("UIHover");
-                    onUILevel_10 = true;
-                }
-                toggleHighlightLevelButton(true, Level_10_Btn);
-
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    audioType.playSFX("StartGame");
-                    transitToLevel_10 = true;
-                }
-            }
-            else
-            {
-                toggleHighlightLevelButton(false, Level_10_Btn);
-                MakePopUpInvisible();
-                onUILevel_10 = false;
-            }
-            #endregion
-
-            #region Level 11 Button
-            if (Utility.isAonB(mousePos, Level_11_Btn.pos.position, TexSize_11.x, TexSize_11.y))
-            {
-                textureComponentType tileTex = getComponent<textureComponentType>();
-                textureType newTex = tileTex.texture;
-                Console.WriteLine("Mouse over Level 11 Button");
-
-
-                levelstatus status = ProgressionController.Instance.getLevelStatus("Aquarius", 11);
-
-
-                if (status == levelstatus.kUnavailable)
-                {
-                    toggleHighlightLevelButton(false, Level_11_Btn);
-                    MakePopUpVisible();
-                    //audioType.playSFX("UIHover");
-                    onUILevel_11 = false;
-                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                    {
-                        Console.WriteLine("no access");
-
-                        transitToLevel_11 = false;
-                    }
-
-                    return;
-                }
-                if (!onUILevel_11)
-                {
-                    audioType.playSFX("UIHover");
-                    onUILevel_11 = true;
-                }
-                toggleHighlightLevelButton(true, Level_11_Btn);
-
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    audioType.playSFX("StartGame");
-                    transitToLevel_11 = true;
-                }
-            }
-            else
-            {
-                toggleHighlightLevelButton(false, Level_11_Btn);
-                MakePopUpInvisible();
-                onUILevel_11 = false;
-            }
-            #endregion
-
-            #region Level 12 Button
-            if (Utility.isAonB(mousePos, Level_12_Btn.pos.position, TexSize_12.x, TexSize_12.y))
-            {
-                textureComponentType tileTex = getComponent<textureComponentType>();
-                textureType newTex = tileTex.texture;
-                Console.WriteLine("Mouse over Level 12 Button");
-
-
-                levelstatus status = ProgressionController.Instance.getLevelStatus("Aquarius", 12);
-
-
-                if (status == levelstatus.kUnavailable)
-                {
-                    toggleHighlightLevelButton(false, Level_12_Btn);
-                    MakePopUpVisible();
-                    //audioType.playSFX("UIHover");
-                    onUILevel_12 = false;
-                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                    {
-                        Console.WriteLine("no access");
-
-                        transitToLevel_12 = false;
-                    }
-
-                    return;
-                }
-                if (!onUILevel_12)
-                {
-                    audioType.playSFX("UIHover");
-                    onUILevel_12 = true;
-                }
-                toggleHighlightLevelButton(true, Level_12_Btn);
-
-                if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
-                {
-                    audioType.playSFX("StartGame");
-                    transitToLevel_12 = true;
-                }
-            }
-            else
-            {
-                toggleHighlightLevelButton(false, Level_12_Btn);
-                MakePopUpInvisible();
-                onUILevel_12 = false;
-            }
-            #endregion
-            */
-            #endregion
             #region Back Button
             if (Utility.isAonB(mousePos, back_Btn.pos.position, TexSize_backBtn.x, TexSize_backBtn.y))
             {
@@ -1040,21 +784,21 @@ namespace png
             textureComponentType tileTex = button.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
 
-            if (newTex.textureName == "Button Level_NewLevel_Normal Small" && isHighlight)
+            if (newTex.textureName == "Button Level_NewLevel_Normal" && isHighlight)
             {
-                newTex.textureName = "Button Level_NewLevel_Click Small";
+                newTex.textureName = "Button Level_NewLevel_Click";
             }
-            else if (newTex.textureName == "Button Level_NewLevel_Click Small" && !isHighlight)
+            else if (newTex.textureName == "Button Level_NewLevel_Click" && !isHighlight)
             {
-                newTex.textureName = "Button Level_NewLevel_Normal Small";
+                newTex.textureName = "Button Level_NewLevel_Normal";
             }
-            else if (newTex.textureName == "Button Level_CompletedLevel_Normal Small" && isHighlight)
+            else if (newTex.textureName == "Button Level_CompletedLevel_Normal" && isHighlight)
             {
-                newTex.textureName = "Button Level_CompletedLevel_Clicked Small";
+                newTex.textureName = "Button Level_CompletedLevel_Clicked";
             }
-            else if (newTex.textureName == "Button Level_CompletedLevel_Clicked Small" && !isHighlight)
+            else if (newTex.textureName == "Button Level_CompletedLevel_Clicked" && !isHighlight)
             {
-                newTex.textureName = "Button Level_CompletedLevel_Normal Small";
+                newTex.textureName = "Button Level_CompletedLevel_Normal";
             }
             else if (newTex.textureName == "BackSelected" && isHighlight)
             {
@@ -1080,9 +824,9 @@ namespace png
 
         private Dictionary<levelstatus, string> levelTextures = new Dictionary<levelstatus, string>()
         {
-            { levelstatus.kIncomplete, "Button Level_NewLevel_Normal Small" },
-            { levelstatus.kCompleted, "Button Level_CompletedLevel_Normal Small" },
-            { levelstatus.kUnavailable, "Button Level_Locked Small" }
+            { levelstatus.kIncomplete, "Button Level_NewLevel_Normal" },
+            { levelstatus.kCompleted, "Button Level_CompletedLevel_Normal" },
+            { levelstatus.kUnavailable, "Button Level_Locked" }
         };
 
         private Dictionary<int, positionComponentType> levelButtons = new Dictionary<int, positionComponentType>();
@@ -1114,10 +858,6 @@ namespace png
             levelNumbers[5] = refEntity[16];
             levelNumbers[6] = refEntity[17];
             levelNumbers[7] = refEntity[18];
-           /* levelNumbers[8] = refEntity[23];
-            levelNumbers[9] = refEntity[24];
-            levelNumbers[10] = refEntity[25];
-            levelNumbers[11] = refEntity[26];*/
         }
 
         private void UpdateLevelTextures(string stage)
@@ -1199,7 +939,7 @@ namespace png
             textureType newTex1 = tileTex1.texture;
             if (ProgressionController.Instance.getLevelStatus("Aquarius", 1) == levelstatus.kIncomplete)
             {
-                newTex1.textureName = "AquariusLevelSelectt_NoProgress_1";
+                newTex1.textureName = "AquariusLevelSelect_NoProgress_1";
             }
             else if (ProgressionController.Instance.getLevelStatus("Aquarius", 1) == levelstatus.kCompleted && ProgressionController.Instance.getLevelStatus("Aquarius", 2) == levelstatus.kIncomplete)
             {
