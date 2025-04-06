@@ -119,6 +119,7 @@ namespace png
             //BoardController.Instance.handleTileShift(currGridLeft, nextGridLeft);
             //BoardController.Instance.handleTileShift(currGridRight, nextGridRight);
 
+            audioType.playSFX("TilePushAquarius");
             base.triggerEffect(activeGrid, true);
         }
 
