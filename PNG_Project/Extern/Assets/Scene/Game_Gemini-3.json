@@ -930,7 +930,12 @@
             },
             "Script Component": {
                 "Script Name": "png.tileDown",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    80,
+                    79,
+                    78,
+                    77
+                ]
             },
             "Name Component": {
                 "Entity Name": "Down_Tile_1"
@@ -974,7 +979,12 @@
             },
             "Script Component": {
                 "Script Name": "png.tileDown",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    80,
+                    79,
+                    78,
+                    77
+                ]
             },
             "Name Component": {
                 "Entity Name": "Down_Tile_2"
@@ -1018,7 +1028,12 @@
             },
             "Script Component": {
                 "Script Name": "png.TileGemini",
-                "Referenced Entities": []
+                "Referenced Entities": [
+                    80,
+                    79,
+                    75,
+                    76
+                ]
             },
             "Name Component": {
                 "Entity Name": "Gemini_Tile_1"
@@ -1449,7 +1464,7 @@
                 "r": 0.8941176533699036,
                 "g": 0.3803921639919281,
                 "b": 0.003921568859368563,
-                "a": 1.0
+                "a": 0.0
             },
             "Position Component": {
                 "x": 378.0,
@@ -3076,6 +3091,228 @@
             },
             "Name Component": {
                 "Entity Name": "Undo_Btn"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 75
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 425.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "geminiHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 217.5,
+                "Height": 55.5
+            },
+            "Name Component": {
+                "Entity Name": "gemini header"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 76
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 380.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Swap tiles from opposite grids"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 336.0,
+                "Height": 25.0
+            },
+            "Name Component": {
+                "Entity Name": "gemini text"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 77
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 220.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.4300000071525574,
+                    "y": 0.4300000071525574
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 346.1499938964844,
+                "Height": 18.489999771118164
+            },
+            "Name Component": {
+                "Entity Name": "down text"
+            },
+            "Text Component": {
+                "Text": "Move an exisiting tile down by 1 grid",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 78
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 370.0,
+                "y": 425.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "downArrowHeader"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 300.0,
+                "Height": 58.5
+            },
+            "Name Component": {
+                "Entity Name": "down header"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 79
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 215.0,
+                "y": 435.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 345.0,
+                "Height": 21.5
+            },
+            "Name Component": {
+                "Entity Name": "drag"
+            },
+            "Text Component": {
+                "Text": "Drag tiles to make both boards",
+                "Font Type": "BrawlerRegular"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000001010101101110",
+                "id": 80
+            },
+            "Color Component": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 280.0,
+                "y": 465.0,
+                "z": 4
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": ""
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 216.5,
+                "Height": 21.5
+            },
+            "Name Component": {
+                "Entity Name": "mirror"
+            },
+            "Text Component": {
+                "Text": "mirror one another",
+                "Font Type": "BrawlerRegular"
             }
         }
     ]
