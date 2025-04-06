@@ -93,9 +93,9 @@ namespace png
             back_Btn = refEntity[3].getComponent<positionComponentType>();
             refEntity[3].getTextureSize(out TexSize_backBtn);
 
-            
 
-            
+            cameraType.setPosition(cameraType.defaultCameraPos);
+
             //Play BGM
             audioType.playBGM("MainBGM");
             audioType.setBGMVol(audioType.getBGMVol());
