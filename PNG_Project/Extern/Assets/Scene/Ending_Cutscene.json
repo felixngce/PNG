@@ -1,0 +1,166 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000011111101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.5677438378334045,
+                "g": 0.571943998336792,
+                "b": 0.7072563171386719,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Cutscene4"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1920.0,
+                "Height": 1080.0
+            },
+            "Script Component": {
+                "Script Name": "png.EndCutsceneController",
+                "Referenced Entities": [
+                    1,
+                    2
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Background"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.322870135307312,
+                "g": 0.7169434428215027,
+                "b": 0.7959640026092529,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 760.0,
+                "y": -400.0,
+                "z": 1
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.2000000476837158,
+                    "y": 1.2000000476837158
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Skip_Btn"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 129.60000610351563,
+                "Height": 52.80000305175781
+            },
+            "Name Component": {
+                "Entity Name": "Skip_Button"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 0.7504172921180725,
+                "g": 0.7647058963775635,
+                "b": 0.3598615825176239,
+                "a": 0.6431372761726379
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 10
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 5.0,
+                    "y": 5.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Black_Texture"
+            },
+            "SpriteSheet Component": {
+                "Rows": 1,
+                "Columns": 1,
+                "animationSpeed": 5.0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 2505.0,
+                "Height": 1260.0
+            },
+            "Name Component": {
+                "Entity Name": "Black_Tint"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 3
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 380.0,
+                "z": 1
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Click_To_Continue"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 493.0,
+                "Height": 33.0
+            },
+            "Name Component": {
+                "Entity Name": "Click_To_Continue"
+            }
+        }
+    ]
+}

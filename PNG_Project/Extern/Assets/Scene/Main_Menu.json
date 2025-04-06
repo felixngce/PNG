@@ -47,8 +47,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 228.0,
-                "y": 4.0,
+                "x": 588.0,
+                "y": -50.0,
                 "z": 3
             },
             "Transform Matrix": {
@@ -67,8 +67,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1920.0,
-                "Height": 1110.0
+                "Width": 646.0,
+                "Height": 1078.0
             },
             "Name Component": {
                 "Entity Name": "Selector"
@@ -123,7 +123,9 @@
                     12,
                     13,
                     14,
-                    15
+                    15,
+                    16,
+                    17
                 ]
             },
             "Name Component": {
@@ -174,7 +176,7 @@
                 "r": 0.13585563004016876,
                 "g": 0.8980392217636108,
                 "b": 0.010565166361629963,
-                "a": 1.0
+                "a": 0.5175004601478577
             },
             "Position Component": {
                 "x": 0.0,
@@ -216,8 +218,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 488.0,
-                "y": 30.0,
+                "x": 438.0,
+                "y": -60.0,
                 "z": 5
             },
             "Transform Matrix": {
@@ -255,8 +257,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 562.0,
-                "y": 220.0,
+                "x": 572.0,
+                "y": 290.0,
                 "z": 5
             },
             "Transform Matrix": {
@@ -294,8 +296,8 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 540.0,
-                "y": -162.0,
+                "x": 510.0,
+                "y": -232.0,
                 "z": 5
             },
             "Transform Matrix": {
@@ -327,10 +329,10 @@
                 "id": 8
             },
             "Color Component": {
-                "r": 0.7890290021896362,
-                "g": 0.3808317482471466,
-                "b": 0.6554539799690247,
-                "a": 1.0
+                "r": 0.7882353067398071,
+                "g": 0.3802075982093811,
+                "b": 0.6586264967918396,
+                "a": 0.0
             },
             "Position Component": {
                 "x": 257.271240234375,
@@ -357,7 +359,7 @@
                 "Height": 43.0
             },
             "Name Component": {
-                "Entity Name": ""
+                "Entity Name": "ignore this"
             },
             "Text Component": {
                 "Text": "asdfads",
@@ -572,7 +574,7 @@
             },
             "Position Component": {
                 "x": -14.910308837890625,
-                "y": 1014.568603515625,
+                "y": 1833.7421875,
                 "z": 50
             },
             "Transform Matrix": {
@@ -604,14 +606,14 @@
                 "id": 15
             },
             "Color Component": {
-                "r": 0.6745098233222961,
-                "g": 0.6509804129600525,
+                "r": 0.6755801439285278,
+                "g": 0.6525490283966064,
                 "b": 0.8156862854957581,
                 "a": 0.0
             },
             "Position Component": {
-                "x": -676.8844604492188,
-                "y": 378.2179260253906,
+                "x": -740.0,
+                "y": 420.0,
                 "z": 50
             },
             "Transform Matrix": {
@@ -622,7 +624,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "BackButton"
+                "texture Name": "BackButtonHighlighted"
             },
             "SpriteSheet Component": {
                 "spriteSheetName": "",
@@ -630,11 +632,81 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 136.0,
+                "Width": 141.0,
                 "Height": 48.0
             },
             "Name Component": {
                 "Entity Name": "backButoon"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 16
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 520.0,
+                "y": 130.0,
+                "z": 5
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "How_To_Play_Btn"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 201.0,
+                "Height": 36.0
+            },
+            "Name Component": {
+                "Entity Name": "How_To_Play_Btn"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 17
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 20
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "How_To_Play_Screen"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1920.0,
+                "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "How_To_Play"
             }
         }
     ]

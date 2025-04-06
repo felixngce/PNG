@@ -45,16 +45,14 @@ namespace png
             oriLayer = getComponent<positionComponentType>().pos.layer;
         }
 
-        public void handleTileMove(entityType tileEntity, bool disapeearingAfterMove)
+        public void handleTileMove(entityType tileEntity, bool disappearingAfterMove)
         {
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
-            startSmoothMovement(tileEntity, tilePos.pos.position, gridVec, moveDuration, disapeearingAfterMove);
+            startSmoothMovement(tileEntity, tilePos.pos.position, gridVec, moveDuration, disappearingAfterMove);
         }
 
-        private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration, bool disapeearingAfterMove)
+        private async void startSmoothMovement(entityType tileEntity, vector2DType startVec, vector2DType targetVec, double duration, bool disappearingAfterMove)
         {
-
-
             //Add animator component here
 
             positionComponentType tilePos = tileEntity.getComponent<positionComponentType>();
@@ -82,17 +80,11 @@ namespace png
             BoardController.Instance.setIsTileMoving(false);
 
             // Handle cracked tile
-            if (disapeearingAfterMove)
+            if (disappearingAfterMove)
             {
-                //handleTileCracked();//?
-
-
-
                 TileCracked t = activeTileEntity as TileCracked;
                 if (t != null)
                 {
-
-
                     animatorComponentType tileAnimator = tileEntity.getComponent<animatorComponentType>();
                     animatorType tempAnimator = tileAnimator.animator;
 
@@ -136,13 +128,7 @@ namespace png
 
                             // Wait for 100 ms before checking again
                         }
-
-                        // If the animation finished, proceed with breaking the tile and removing it
-                        t.breakTile();
-
-                        // Remove tile and reset grid
-                        setActiveTile(null);
-                        setGridType(0);
+                        handleTileCracked();
                     }
                     else
                     {  
