@@ -154,10 +154,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(1,0)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -193,10 +197,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(1,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -271,10 +279,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(2,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -349,10 +361,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(1,2)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -388,10 +404,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(1,0)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -427,10 +447,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(1,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -505,10 +529,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(2,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -677,10 +705,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(0,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -1256,10 +1288,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(1,2)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -1373,10 +1409,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(0,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
