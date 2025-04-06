@@ -32,7 +32,7 @@ namespace png
 {
     public class StageSelectLibra : entityType
     {
-        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1080);
+        private readonly vector2DType defaultCamPosition = new vector2DType(0, -1300);
 
         //0: Level 1
         //1: Level 2
