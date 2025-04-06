@@ -82,11 +82,42 @@ namespace png
         {
             // Push all tiles in grid directions
             // Assumed to be checked beforehand for placeable and referenced the respective grids accordingly
-
-            BoardController.Instance.handleTileShift(currGridUp, nextGridUp);
-            BoardController.Instance.handleTileShift(currGridDown, nextGridDown);
-            BoardController.Instance.handleTileShift(currGridLeft, nextGridLeft);
-            BoardController.Instance.handleTileShift(currGridRight, nextGridRight);
+            if (currGridUp != null && currGridUp.getActiveTile() != null && currGridUp.getActiveTile() is TileCracked)
+            {
+                BoardController.Instance.handleTileCrack(currGridUp, nextGridUp);
+            }
+            else
+            {
+                BoardController.Instance.handleTileShift(currGridUp, nextGridUp);
+            }
+            if (currGridDown != null && currGridDown.getActiveTile() != null && currGridDown.getActiveTile() is TileCracked)
+            {
+                BoardController.Instance.handleTileCrack(currGridDown, nextGridDown);
+            }
+            else
+            {
+                BoardController.Instance.handleTileShift(currGridDown, nextGridDown);
+            }
+            if (currGridLeft != null && currGridLeft.getActiveTile() != null && currGridLeft.getActiveTile() is TileCracked)
+            {
+                BoardController.Instance.handleTileCrack(currGridLeft, nextGridLeft);
+            }
+            else
+            {
+                BoardController.Instance.handleTileShift(currGridLeft, nextGridLeft);
+            }
+            if (currGridRight != null && currGridRight.getActiveTile() != null && currGridRight.getActiveTile() is TileCracked)
+            {
+                BoardController.Instance.handleTileCrack(currGridRight, nextGridRight);
+            }
+            else
+            {
+                BoardController.Instance.handleTileShift(currGridRight, nextGridRight);
+            }
+            //BoardController.Instance.handleTileShift(currGridUp, nextGridUp);
+            //BoardController.Instance.handleTileShift(currGridDown, nextGridDown);
+            //BoardController.Instance.handleTileShift(currGridLeft, nextGridLeft);
+            //BoardController.Instance.handleTileShift(currGridRight, nextGridRight);
 
             base.triggerEffect(activeGrid, true);
         }
