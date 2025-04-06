@@ -289,10 +289,9 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
     <ResourceCompile Include="PNG_Project.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\..\..\..\..\..\Downloads\GAME\Libra_Logo.ico" />
+    <Image Include="..\Extern\Assets\Sprites\Libra_Logo.ico" />
     <Image Include="..\Extern\Assets\Sprites\Libra_Logo.png" />
     <Image Include="icon1.ico" />
-    <Image Include="icon2.ico" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\Extern\Assets\Window\config.txt" />

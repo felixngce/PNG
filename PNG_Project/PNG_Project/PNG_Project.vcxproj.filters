@@ -400,9 +400,8 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="icon1.ico" />
-    <Image Include="icon2.ico" />
     <Image Include="..\Extern\Assets\Sprites\Libra_Logo.png" />
-    <Image Include="..\..\..\..\..\..\Downloads\GAME\Libra_Logo.ico" />
+    <Image Include="..\Extern\Assets\Sprites\Libra_Logo.ico" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\Extern\Assets\Window\config.txt" />
