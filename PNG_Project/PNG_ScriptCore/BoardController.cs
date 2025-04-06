@@ -412,6 +412,7 @@ namespace png
                     if (gameController.Instance.IsInventoryEmpty())
                     {
                         gameController.Instance.setRestartBtnGlow(true);
+                        gameController.Instance.setShowEncouragement(true);
                     }
 
                     // No win

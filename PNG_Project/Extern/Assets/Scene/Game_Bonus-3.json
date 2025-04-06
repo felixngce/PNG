@@ -908,7 +908,8 @@
             "Script Component": {
                 "Script Name": "png.RestartButton",
                 "Referenced Entities": [
-                    30
+                    30,
+                    121
                 ]
             },
             "Name Component": {
@@ -4753,7 +4754,7 @@
                 "Height": 57.0
             },
             "Name Component": {
-                "Entity Name": "aqya header"
+                "Entity Name": "aqua header"
             }
         },
         {
@@ -4794,6 +4795,41 @@
                 "Text": "Push adjacent tiles away by 1 grid",
                 "Font Type": "BrawlerRegular"
             }
+        },
+        {
+          "entity": {
+              "signature": "00000000000000000000010101101110",
+              "id": 121
+          },
+          "Color Component": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.0
+          },
+          "Position Component": {
+              "x": 0.0,
+              "y": -280.0,
+              "z": 2
+          },
+          "Transform Matrix": {
+              "Scale": {
+                  "x": 1.0,
+                  "y": 1.0
+              },
+              "Rotation": 0.0
+          },
+          "Texture Component": {
+              "texture Name": "Encouragement1"
+          },
+          "Box Collider Component": {
+              "isGrid": false,
+              "Width": 1080.0,
+              "Height": 81.0
+          },
+          "Name Component": {
+              "Entity Name": "Encouragement_Txt"
+          }
         }
     ]
 }
