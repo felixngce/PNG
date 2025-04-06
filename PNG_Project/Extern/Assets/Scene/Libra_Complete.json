@@ -37,7 +37,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000110111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 1
             },
             "Color Component": {
@@ -62,13 +62,19 @@
                 "texture Name": "Tile_Cracked_Star_Fill"
             },
             "SpriteSheet Component": {
-                "spriteSheetName": "Libra_Stage_Complete_SS",
+                "spriteSheetName": "",
                 "spriteSheetID": 17
             },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1024.0,
                 "Height": -512.0
+            },
+            "Script Component": {
+                "Script Name": "png.LibraComplete",
+                "Referenced Entities": [
+                    3
+                ]
             },
             "Name Component": {
                 "Entity Name": "Logo"
@@ -105,7 +111,7 @@
                 "texture Name": "Tile_Cracked_Star_Fill"
             },
             "SpriteSheet Component": {
-                "spriteSheetName": "Libra_Stage_Complete_Text_SS",
+                "spriteSheetName": "",
                 "spriteSheetID": 10
             },
             "Box Collider Component": {
@@ -119,6 +125,41 @@
             "Controller Component": {
                 "Controller Name": "libraTextAC",
                 "To Play": true
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 3
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Black_Screen_Splash_Screen"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1920.0,
+                "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "Black_Tint"
             }
         }
     ]
