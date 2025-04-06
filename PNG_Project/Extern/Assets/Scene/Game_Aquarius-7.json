@@ -873,14 +873,14 @@
         "a": 1.0
       },
       "Position Component": {
-        "x": 730.0,
-        "y": 470.0,
+        "x": 760.0,
+        "y": 450.0,
         "z": 2
       },
       "Transform Matrix": {
         "Scale": {
-          "x": 0.800000011920929,
-          "y": 0.800000011920929
+          "x": 1.2999999523162842,
+          "y": 1.2999999523162842
         },
         "Rotation": 0.0
       },
@@ -894,8 +894,8 @@
       },
       "Box Collider Component": {
         "isGrid": false,
-        "Width": 76.80000305175781,
-        "Height": 76.80000305175781
+        "Width": 124.79999542236328,
+        "Height": 124.79999542236328
       },
       "Script Component": {
         "Script Name": "png.RestartButton",
@@ -4228,9 +4228,48 @@
         "a": 1.0
       },
       "Position Component": {
-        "x": 850.0,
-        "y": 430.0,
+        "x": 860.0,
+        "y": 330.0,
         "z": 2
+      },
+      "Transform Matrix": {
+        "Scale": {
+          "x": 0.75,
+          "y": 0.75
+        },
+        "Rotation": 0.0
+      },
+      "Texture Component": {
+        "texture Name": "Undo_Btn"
+      },
+      "Box Collider Component": {
+        "isGrid": false,
+        "Width": 108.0,
+        "Height": 108.0
+      },
+      "Script Component": {
+        "Script Name": "png.UndoBtn",
+        "Referenced Entities": []
+      },
+      "Name Component": {
+        "Entity Name": "Undo_Btn"
+      }
+    },
+    {
+      "entity": {
+        "signature": "00000000000000000000010111101110",
+        "id": 99
+      },
+      "Color Component": {
+        "r": 0.5483356714248657,
+        "g": 0.9058823585510254,
+        "b": 0.3907727599143982,
+        "a": 0.0
+      },
+      "Position Component": {
+        "x": 4.531768798828125,
+        "y": 18.007286071777344,
+        "z": 50
       },
       "Transform Matrix": {
         "Scale": {
@@ -4240,19 +4279,60 @@
         "Rotation": 0.0
       },
       "Texture Component": {
-        "texture Name": "Undo_Button_Disabled"
+        "texture Name": "refNewPage"
+      },
+      "SpriteSheet Component": {
+        "Rows": 1,
+        "Columns": 1,
+        "animationSpeed": 5.0
       },
       "Box Collider Component": {
         "isGrid": false,
-        "Width": 144.0,
-        "Height": 144.0
-      },
-      "Script Component": {
-        "Script Name": "png.UndoBtn",
-        "Referenced Entities": []
+        "Width": 1920.0,
+        "Height": 1080.0
       },
       "Name Component": {
-        "Entity Name": "Undo_Btn"
+        "Entity Name": "ref"
+      }
+    },
+    {
+      "entity": {
+        "signature": "00000000000000000000010111101110",
+        "id": 100
+      },
+      "Color Component": {
+        "r": 0.39392927289009094,
+        "g": 0.8273217678070068,
+        "b": 0.5170876979827881,
+        "a": 1.0
+      },
+      "Position Component": {
+        "x": 825.682373046875,
+        "y": 425.0713195800781,
+        "z": 1
+      },
+      "Transform Matrix": {
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0
+        },
+        "Rotation": 0.0
+      },
+      "Texture Component": {
+        "texture Name": "corner"
+      },
+      "SpriteSheet Component": {
+        "Rows": 1,
+        "Columns": 1,
+        "animationSpeed": 5.0
+      },
+      "Box Collider Component": {
+        "isGrid": false,
+        "Width": 283.0,
+        "Height": 283.0
+      },
+      "Name Component": {
+        "Entity Name": "corner"
       }
     }
   ]
