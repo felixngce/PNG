@@ -174,17 +174,6 @@ namespace png
             Level_8_Btn = refEntity[7].getComponent<positionComponentType>();
             refEntity[7].getTextureSize(out TexSize_8);
 
-           /* Level_9_Btn = refEntity[8].getComponent<positionComponentType>();
-            refEntity[8].getTextureSize(out TexSize_9);
-
-            Level_10_Btn = refEntity[9].getComponent<positionComponentType>();
-            refEntity[9].getTextureSize(out TexSize_10);
-
-            Level_11_Btn = refEntity[10].getComponent<positionComponentType>();
-            refEntity[10].getTextureSize(out TexSize_11);
-
-            Level_12_Btn = refEntity[11].getComponent<positionComponentType>();
-            refEntity[11].getTextureSize(out TexSize_12); */
 
             back_Btn = refEntity[8].getComponent<positionComponentType>();
             refEntity[8].getTextureSize(out TexSize_backBtn);

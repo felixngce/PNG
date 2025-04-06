@@ -84,7 +84,7 @@ namespace png {
 			typeid(InputEvents::KeyEvent),
 			&png::GLHelper::toggleFullScreenKey
 		);
-
+		
 
 	// Part 1
 	if (!glfwInit()) {
@@ -134,6 +134,7 @@ namespace png {
 #else
 	glfwSetFramebufferSizeCallback(ptr_window, framebuffer_size_callback);
 	toggleFullscreen(GLHelper::ptr_window);
+
 #endif
 	return true;
 }
@@ -197,6 +198,8 @@ namespace png {
 
 		}
 		else if (!glfwGetWindowMonitor(window)) {
+
+			glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
 			// Save current window position and size
 			glfwGetWindowPos(window, &windowPosX, &windowPosY);
 			glfwGetWindowSize(window, &GLHelper::original_width, &GLHelper::original_height);

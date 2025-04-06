@@ -234,6 +234,10 @@ namespace png
             {
                 return "Stage_Select_Libra";
             }
+            else if (sceneType.getCurrentScene() == "Stage_Select_Aquarius")
+            {
+                return "Stage_Select_Aquarius";
+            }
             #endregion
 
             #region Libra Level Scene Loads
