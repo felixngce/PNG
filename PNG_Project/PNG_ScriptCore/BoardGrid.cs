@@ -34,6 +34,7 @@ namespace png
         private vector2DType gridVec;
         private float moveDuration = 0.5f;
         private int gridType; // -1 = invalid, 0 = empty, 1 = Star, 2 = Cracked
+        private ulong oriLayer;
 
         public boardGrid(entityType activeTileEntity, coordinate coord, vector2DType gridPos, int gridType, ulong entityID) : base(entityID)
         {
@@ -41,6 +42,7 @@ namespace png
             this.coord = coord;
             this.gridVec = gridPos;
             this.gridType = gridType;
+            oriLayer = getComponent<positionComponentType>().pos.layer;
         }
 
         public void handleTileMove(entityType tileEntity, bool disapeearingAfterMove)
@@ -137,6 +139,11 @@ namespace png
             textureType newTex = tileTex.texture;
             newTex.textureName = isHighlight ? "Grid_Glow" : "Grid_Empty";
             tileTex.texture = newTex;
+
+            positionComponentType tilePos = getComponent<positionComponentType>();
+            posType tempPos = tilePos.pos;
+            tempPos.layer = isHighlight ? oriLayer + 2 : oriLayer;
+            tilePos.pos = tempPos;
         }
 
         public entityType getActiveTile()
