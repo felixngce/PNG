@@ -66,13 +66,13 @@ namespace png
         public override void undo(boardGrid targetGrid)
         {
             base.undo(targetGrid);
-            BoardController.Instance.handleTileSwap(oppositeGrid, targetGrid);
+            BoardController.Instance.handleTileSwap(oppositeGrid, targetGrid, true);
         }
 
         public override void triggerEffect(boardGrid activeGrid, bool isRemovedAfterEffect)
         {
             oppositeGrid = BoardController.Instance.getOppositeGrid(activeGrid);
-            BoardController.Instance.handleTileSwap(activeGrid, oppositeGrid);
+            BoardController.Instance.handleTileSwap(activeGrid, oppositeGrid, false);
             audioType.playSFX("TileSwap");
             base.triggerEffect(activeGrid, true);
         }

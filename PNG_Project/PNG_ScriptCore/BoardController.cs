@@ -246,7 +246,7 @@ namespace png
             }
         }
 
-        public void handleTileSwap(boardGrid activeGrid, boardGrid oppositeGrid)
+        public void handleTileSwap(boardGrid activeGrid, boardGrid oppositeGrid, bool swapForUndo)
         {
             if (activeGrid == null || oppositeGrid == null) return;
             entityType activeTile = activeGrid.getActiveTile();
@@ -256,10 +256,9 @@ namespace png
             int oppositeGridType = oppositeGrid.getGridType();
 
             audioType.playSFX("TileShortPush"); // Change to swap SFX?
-            Console.WriteLine($"prev: Id: {activeGrid.getActiveTile()}, Type: {activeGrid.getGridType()}. Oppo ID: {oppositeGrid.getActiveTile()}, Type: {oppositeGrid.getGridType()}");
             if (oppositeTile != null)
             {
-                if (activeTile is TileCracked)
+                if (oppositeTile is TileCracked && !swapForUndo)
                 {
                     activeGrid.handleTileMove(oppositeTile, true);
                 }
@@ -267,16 +266,15 @@ namespace png
                 {
                     activeGrid.handleTileMove(oppositeTile, false);
                 }
-                oppositeGrid.setActiveTile(activeTile);
             }
             else
             {
                 activeGrid.setActiveTile(null);
             }
             activeGrid.setGridType(oppositeGridType);
-
             activeGrid.setActiveTile(oppositeTile);
-            if (activeTile is TileCracked)
+
+            if (activeTile is TileCracked && !swapForUndo)
             {
                 oppositeGrid.handleTileMove(activeTile, true);
             }
@@ -285,8 +283,7 @@ namespace png
                 oppositeGrid.handleTileMove(activeTile, false);
             }
             oppositeGrid.setGridType(activeGridType);
-
-            Console.WriteLine($"after: Id: {activeGrid.getActiveTile()}, Type: {activeGrid.getGridType()}. Oppo ID: {oppositeGrid.getActiveTile()}, Type: {oppositeGrid.getGridType()}");
+            oppositeGrid.setActiveTile(activeTile);
 
         }
 
