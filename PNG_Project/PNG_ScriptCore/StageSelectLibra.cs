@@ -226,7 +226,7 @@ namespace png
             audioType.setBGMVol(audioType.getBGMVol());
             ProgressBarUpdate();
             HighlightGeminiButton();
-            HighlightAquariusiButton();
+            HighlightAquariusButton();
 
 
         }
@@ -1144,8 +1144,8 @@ namespace png
             }
             tileTex.texture = newTex;
         }
-
-        void HighlightAquariusiButton()
+   
+        void HighlightAquariusButton()
         {
             textureComponentType tileTex = aquariusBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
