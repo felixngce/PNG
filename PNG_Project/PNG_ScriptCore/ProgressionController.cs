@@ -135,9 +135,6 @@ namespace png
             }
             CheckConditionalUnlocks();
 
-            
-
-
             //write to the text
             //string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
             string thisPath = Directory.GetCurrentDirectory();

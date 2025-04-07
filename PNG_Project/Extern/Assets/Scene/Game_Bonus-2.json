@@ -565,7 +565,7 @@
             "Position Component": {
                 "x": 0.0,
                 "y": 430.0,
-                "z": 2
+                "z": 1
             },
             "Transform Matrix": {
                 "Scale": {
@@ -3074,8 +3074,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1824.0,
-                "Height": 1026.0
+                "Width": 779.9500122070313,
+                "Height": 626.0499877929688
             },
             "Script Component": {
                 "Script Name": "png.PauseMenuController",
@@ -3113,7 +3113,10 @@
                     105,
                     106,
                     107,
-                    108
+                    108,
+                    120,
+                    121,
+                    122
                 ]
             },
             "Name Component": {
@@ -3133,7 +3136,7 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 121.0,
+                "y": 1.0,
                 "z": 13
             },
             "Transform Matrix": {
@@ -3211,7 +3214,7 @@
             },
             "Position Component": {
                 "x": 1.9938774108886719,
-                "y": -5.981631278991699,
+                "y": -115.98162841796875,
                 "z": 15
             },
             "Transform Matrix": {
@@ -3269,8 +3272,8 @@
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 487.3500061035156,
-                "Height": 60.79999923706055
+                "Width": 0.949999988079071,
+                "Height": 0.949999988079071
             },
             "Name Component": {
                 "Entity Name": "that arrow"
@@ -4775,6 +4778,123 @@
             },
             "Name Component": {
                 "Entity Name": "Encouragement_Txt"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 120
+            },
+            "Color Component": {
+                "r": 0.01568627543747425,
+                "g": 0.886274516582489,
+                "b": 0.8980392217636108,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -4.0107421875,
+                "y": 117.6448974609375,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 0.949999988079071,
+                    "y": 0.949999988079071
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "HowToPlayBtn"
+            },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 190.9499969482422,
+                "Height": 41.79999923706055
+            },
+            "Name Component": {
+                "Entity Name": ""
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 121
+            },
+            "Color Component": {
+                "r": 0.6211673021316528,
+                "g": 0.6392157077789307,
+                "b": 0.12784312665462494,
+                "a": 0.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "howToPlayBg"
+            },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1920.0,
+                "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": ""
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010111101110",
+                "id": 122
+            },
+            "Color Component": {
+                "r": 0.8325839042663574,
+                "g": 0.2831452488899231,
+                "b": 0.5631804466247559,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": -611.4559936523438,
+                "y": 355.413818359375,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "BackButtonDefault"
+            },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 136.0,
+                "Height": 48.0
+            },
+            "Name Component": {
+                "Entity Name": ""
             }
         }
     ]

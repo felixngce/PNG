@@ -37,6 +37,7 @@ namespace png
             kPlaying,
             kPaused,
             kOption,
+            kHowToPlay,
         }
         private pauseMenuStateType pauseMenuState = pauseMenuStateType.kPlaying;
 
