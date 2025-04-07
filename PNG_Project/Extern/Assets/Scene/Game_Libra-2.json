@@ -130,7 +130,7 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
+                    "x": -1.0,
                     "y": -1.0
                 },
                 "Rotation": 0.0
@@ -141,7 +141,7 @@
             "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 96.0,
+                "Width": -96.0,
                 "Height": -96.0
             },
             "Name Component": {
@@ -170,7 +170,7 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
+                    "x": -1.0,
                     "y": -1.0
                 },
                 "Rotation": 0.0
@@ -181,7 +181,7 @@
             "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 96.0,
+                "Width": -96.0,
                 "Height": -96.0
             },
             "Name Component": {
@@ -643,7 +643,7 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
+                    "x": -1.0,
                     "y": -1.0
                 },
                 "Rotation": 0.0
@@ -654,7 +654,7 @@
             "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 96.0,
+                "Width": -96.0,
                 "Height": -96.0
             },
             "Name Component": {
@@ -683,7 +683,7 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
+                    "x": -1.0,
                     "y": -1.0
                 },
                 "Rotation": 0.0
@@ -694,7 +694,7 @@
             "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 96.0,
+                "Width": -96.0,
                 "Height": -96.0
             },
             "Name Component": {
@@ -2591,8 +2591,8 @@
             "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 190.9499969482422,
-                "Height": 41.79999923706055
+                "Width": 170.0500030517578,
+                "Height": 30.399999618530273
             },
             "Name Component": {
                 "Entity Name": ""
