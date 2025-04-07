@@ -46,6 +46,9 @@ namespace png
         //13: back button
         //14-23: music 1-10
         //24-33: sfx 1-10
+        // 34: howtoplaybutton
+        // 35: how to play bg
+        // 36: how to play back btn
 
         entityType[] refEntity = null;
         entityType[] bgmEntity = null;
@@ -54,6 +57,7 @@ namespace png
         private bool onUIResume = false;
         private bool onUIOptions = false;
         private bool onUIQuit = false;
+        private bool onUIHowToPlay = false;
 
         private positionComponentType resumeBtn;
         private vector2DType resumeTexSize;
@@ -64,10 +68,17 @@ namespace png
         private positionComponentType quitBtn;
         private vector2DType quitTexSize;
 
+        private positionComponentType howToPlayBtn;
+        private vector2DType howToPlayTexSize;
+
         // for back button
         private bool onUIBack = false;
         private positionComponentType backBtn;
         private vector2DType backTexSize;
+
+        private bool onUIBack2 = false;
+        private positionComponentType back2Btn;
+        private vector2DType back2TexSize;
 
         // + and - Buttons music
         private positionComponentType musicPlusButton;
@@ -102,16 +113,23 @@ namespace png
             resumeBtn = refEntity[2].getComponent<positionComponentType>();
             optionsBtn = refEntity[3].getComponent<positionComponentType>();
             quitBtn = refEntity[4].getComponent<positionComponentType>();
+            howToPlayBtn = refEntity[34].getComponent<positionComponentType>();
 
             refEntity[2].getTextureSize(out resumeTexSize);
             refEntity[3].getTextureSize(out optionTexSize);
             refEntity[4].getTextureSize(out quitTexSize);
+            refEntity[34].getTextureSize(out howToPlayTexSize);
 
             // back button
-            
+
             backBtn = refEntity[13].getComponent<positionComponentType>();
 
             refEntity[13].getTextureSize(out backTexSize);
+
+            back2Btn = refEntity[36].getComponent<positionComponentType>();
+
+            refEntity[36].getTextureSize(out back2TexSize);
+
 
             // Assign the + and - buttons for music
             musicPlusButton = refEntity[9].getComponent<positionComponentType>();
@@ -163,8 +181,29 @@ namespace png
                     color.a = 1;
                     colorClass.color = color;
                 }
+                
+
+                for (int i = 34; i < 35; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
+                }
+
                 //unshow the options Entity
-                for (int i = 5; i < refEntity.Count(); i++)
+                for (int i = 5; i < 34; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                //unshow the howtoplay entity
+                // 36 and 35
+                
+                for (int i = 35; i < 37; i++)
                 {
                     colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
                     colorType color = colorClass.color;
@@ -209,6 +248,7 @@ namespace png
                 #region Options
                 if (Utility.isAonB(mousePos, optionsBtn.pos.position, optionTexSize.x, optionTexSize.y))
                 {
+                    Console.WriteLine("helloooooooooooooooooo");
                     if (!onUIOptions)
                     {
                         audioType.playSFX("UIHover");
@@ -220,16 +260,47 @@ namespace png
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
                         gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kOption);
-                        Console.WriteLine("Options Pressed");
+                        //Console.WriteLine("Options Pressed");
                     }
                 }
-                
+
                 else
                 {
                     toggleHighlightOptionsButton(false);
                     onUIOptions = false;
-                    
+
                 }
+
+                
+                #endregion
+
+                #region How To Play
+                if (Utility.isAonB(mousePos, howToPlayBtn.pos.position, howToPlayTexSize.x, howToPlayTexSize.y))
+                {
+                    //Console.WriteLine("helloooooooooooooooooo");
+                    if (!onUIHowToPlay)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIHowToPlay = true;
+                    }
+                    toggleHighlightHowToPlayButton(true);
+                    Console.WriteLine("mouse on HowToPlay");
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kHowToPlay);
+                        //Console.WriteLine("Options Pressed");
+                    }
+                }
+
+                else
+                {
+                    toggleHighlightHowToPlayButton(false);
+                    onUIHowToPlay = false;
+
+                }
+
+
                 #endregion
 
                 #region Quit
@@ -241,16 +312,18 @@ namespace png
                         onUIQuit = true;
                     }
                     toggleHighlightQuitButton(true);
-                    Console.WriteLine("mouse on Quit");
+                    //Console.WriteLine("mouse on Quit");
 
                     if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
                     {
+
                         //pauseMenuState = pauseMenuStateType.kOption;
                         Console.WriteLine("Quit Pressed");
                         sceneType.endSceneTransition("Stage_Select", transitionFunction, transEntity, dt, 0);
+                        //sceneType.endSceneTransition("Opening_Cutscene", transitionFunction, transEntity, dt, 2.5);
 
                     }
-                
+
                 }
                 else
                 {
@@ -263,7 +336,7 @@ namespace png
             #region Option State
             else if (gameController.Instance.getPauseMenuState() == gameController.pauseMenuStateType.kOption)
             {
-                //Show Whatever button at options
+                //unhow Pause Entity
                 for (int i = 0; i < 5; i++)
                 {
                     colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
@@ -271,11 +344,31 @@ namespace png
                     color.a = 0;
                     colorClass.color = color;
                 }
-                for (int i = 6; i < refEntity.Count(); i++)
+                for (int i = 34; i < 35; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                //show the options Entity
+                for (int i = 5; i < 34; i++)
                 {
                     colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
                     colorType color = colorClass.color;
                     color.a = 1;
+                    colorClass.color = color;
+                }
+
+                //unshow the howtoplay entity
+                // 36 and 35
+                
+                for (int i = 35; i < 37; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
                     colorClass.color = color;
                 }
 
@@ -285,7 +378,6 @@ namespace png
                     gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPaused);
                     Console.WriteLine("Back to pause menu thru esc");
                 }
-               
 
                 // mouse UI
                 inputType.getCurMousePos(out vector2DType mousePos);
@@ -340,7 +432,8 @@ namespace png
                         //toggleHighlightMusicBox(true);
 
                     }
-                    else {
+                    else
+                    {
                         //toggleHighlightMusicBox(false);
                     }
                 }
@@ -452,6 +545,83 @@ namespace png
             }
             #endregion
 
+            #region How To Play State
+            else if (gameController.Instance.getPauseMenuState() == gameController.pauseMenuStateType.kHowToPlay)
+            {
+                //unshow Pause Entity
+                for (int i = 0; i < 5; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+                for (int i = 34; i < 35; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                //unshow the options Entity
+                for (int i = 5; i < 34; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 0;
+                    colorClass.color = color;
+                }
+
+                //show the howtoplay entity
+                // 36 and 35
+                
+                for (int i = 35; i < 37; i++)
+                {
+                    colorComponentType colorClass = refEntity[i].getComponent<colorComponentType>();
+                    colorType color = colorClass.color;
+                    color.a = 1;
+                    colorClass.color = color;
+                }
+
+                //Do how to pplay state input logic
+                if (inputType.isKeyClicked(keycodeType.kESCAPE))
+                {
+                    gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPaused);
+                    //Console.WriteLine("Back to pause menu thru esc");
+                }
+
+                // mouse UI
+                inputType.getCurMousePos(out vector2DType mousePos);
+                getTextureSize(out vector2DType textureSize);
+
+                // check if mouse is on back button
+                if (Utility.isAonB(mousePos, back2Btn.pos.position, back2TexSize.x, back2TexSize.y))
+                {
+                    if (!onUIBack2)
+                    {
+                        audioType.playSFX("UIHover");
+                        onUIBack2 = true;
+                    }
+                    toggleHighlightBack2Button(true);
+                    
+
+                    if (inputType.isMouseClicked(mouse.kMOUSE_BUTTON_LEFT))
+                    {
+                        gameController.Instance.setPauseMenuState(gameController.pauseMenuStateType.kPaused);
+                        
+                    }
+                }
+                else
+                {
+                    toggleHighlightBack2Button(false);
+                    onUIBack2 = false;
+                }
+
+
+            }
+            #endregion
+
         } // end update
 
         void transitionFunction(entityType[] entities, double accumulatedTime, 
@@ -488,6 +658,14 @@ namespace png
             newTex.textureName = isHighlight ? "BackButtonHighlighted" : "BackButtonDefault";
             tileTex.texture = newTex;
         }
+
+        void toggleHighlightBack2Button(bool isHighlight)
+        {
+            textureComponentType tileTex = back2Btn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "BackButtonHighlighted" : "BackButtonDefault";
+            tileTex.texture = newTex;
+        }
         void musicToggleHighlightPlusButton(bool isHighlight)
         {
             textureComponentType tileTex = musicPlusButton.entity.getComponent<textureComponentType>();
@@ -519,6 +697,15 @@ namespace png
             newTex.textureName = isHighlight ? "sfxMinusDefault" : "sfxMinusDefault";
             tileTex.texture = newTex;
 
+        }
+
+        void toggleHighlightHowToPlayButton(bool isHighlight)
+        {
+            //Console.WriteLine("12345676543234565432345");
+            textureComponentType tileTex = howToPlayBtn.entity.getComponent<textureComponentType>();
+            textureType newTex = tileTex.texture;
+            newTex.textureName = isHighlight ? "HowtoPlayHover" : "HowToPlayBtn";
+            tileTex.texture = newTex;
         }
     }
 }
