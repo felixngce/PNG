@@ -37,7 +37,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000110111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 1
             },
             "Color Component": {
@@ -61,14 +61,17 @@
             "Texture Component": {
                 "texture Name": "Tile_Cracked_Star_Fill"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 17
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1024.0,
                 "Height": -512.0
+            },
+            "Script Component": {
+                "Script Name": "png.GeminiComplete",
+                "Referenced Entities": [
+                    3
+                ]
             },
             "Name Component": {
                 "Entity Name": "Logo"
@@ -104,10 +107,7 @@
             "Texture Component": {
                 "texture Name": "Tile_Cracked_Star_Fill"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 10
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 512.0,
