@@ -150,6 +150,10 @@ namespace png
                 }
                 #endregion
 
+                if (inputType.isKeyPressed(keycodeType.kR))
+                {
+                    ProgressionController.Instance.ResetProgression();
+                }
             #region UI
 
                 // unshow quit entity

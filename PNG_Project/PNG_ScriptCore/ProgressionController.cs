@@ -143,7 +143,30 @@ namespace png
 
             updateRoaming(stage, thisPath);
         }
-        
+        public void ResetProgression()
+        {
+
+            string stagesFilePath = null;
+            foreach (var stage in stageLevelCount.Keys)
+            {
+                string FilePath = "/Extern/Scripts/Progression/" + stage + ".txt";
+
+                string newFilePath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+                stagesFilePath = newFilePath + "/Libra" + FilePath;
+                string stagesDirPath = newFilePath + "/Libra" + "/Extern/Scripts/Progression/";
+                ProgressionController.Instance.allStages[stage][0] = levelstatus.kIncomplete;
+                for (int i = 1; i < stageLevelCount[stage]; i++)
+                {
+                    ProgressionController.Instance.allStages[stage][i] = levelstatus.kUnavailable;
+                }
+            }
+            // Reset the text files
+            foreach (var stage in stageLevelCount.Keys)
+            {
+                //string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
+                File.WriteAllLines(stagesFilePath, ProgressionController.Instance.allStages[stage].Select(status => status.ToString()));
+            }
+        }
         //Call in level Select
         //get the levels completed at the array
         //Level is starting from 1

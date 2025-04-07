@@ -2,158 +2,44 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000011111101110",
                 "id": 0
             },
             "Color Component": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
+                "r": 0.23464998602867126,
+                "g": 0.7649628520011902,
+                "b": 0.4570719599723816,
                 "a": 1.0
             },
             "Position Component": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 0
+                "z": 50
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 0.6399999856948853,
+                    "y": 0.6399999856948853
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Complete_BG"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 1920.0,
-                "Height": 1080.0
-            },
-            "Name Component": {
-                "Entity Name": "BG"
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000111111101110",
-                "id": 1
-            },
-            "Color Component": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 7.0,
-                    "y": -4.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
+                "texture Name": "DigiPen_Singapore_WEB_WHITE"
             },
             "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 896.0,
-                "Height": -512.0
+                "Width": 976.0,
+                "Height": 284.79998779296875
             },
             "Script Component": {
-                "Script Name": "png.AquariusComplete",
+                "Script Name": "png.SplashScreen",
                 "Referenced Entities": [
-                    3
+                    0
                 ]
             },
             "Name Component": {
-                "Entity Name": "Logo"
-            },
-            "Controller Component": {
-                "Controller Name": "aquariusLogoAC",
-                "To Play": true
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000110111101110",
-                "id": 2
-            },
-            "Color Component": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-            },
-            "Position Component": {
-                "x": 0.0,
-                "y": 280.0,
-                "z": 5
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 4.0,
-                    "y": -1.0
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Tile_Cracked_Star_Fill"
-            },
-            "SpriteSheet Component": {},
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 512.0,
-                "Height": -128.0
-            },
-            "Name Component": {
-                "Entity Name": "Text"
-            },
-            "Controller Component": {
-                "Controller Name": "aquariusTextAC",
-                "To Play": true
-            }
-        },
-        {
-            "entity": {
-                "signature": "00000000000000000000010101101110",
-                "id": 3
-            },
-            "Color Component": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.6431372761726379
-            },
-            "Position Component": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0
-            },
-            "Transform Matrix": {
-                "Scale": {
-                    "x": 6.0,
-                    "y": 6.5
-                },
-                "Rotation": 0.0
-            },
-            "Texture Component": {
-                "texture Name": "Black_Texture"
-            },
-            "Box Collider Component": {
-                "isGrid": false,
-                "Width": 3006.0,
-                "Height": 1638.0
-            },
-            "Name Component": {
-                "Entity Name": "Tint"
+                "Entity Name": "Splash_Screen"
             }
         }
     ]
