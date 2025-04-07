@@ -117,7 +117,7 @@ namespace png
 
 
             // If not dragging any tiles, enable hover over board grid highlights
-            if (!gameController.Instance.getIsDragTile() && !gameController.Instance.getIsChecking())
+            if (!gameController.Instance.getIsChecking() && !gameController.Instance.getIsDragTile() && !gameController.Instance.getIsChecking())
             {
                 boardGrid[] allGrids = BoardController.Instance.getAllGrids();
 
@@ -157,6 +157,24 @@ namespace png
                         StopGridHoverAnim(hoveredGrid);
                         StopGridHoverAnim(oppGrid);
                     }
+                }
+            }
+            else
+            {
+                boardGrid[] allGrids = BoardController.Instance.getAllGrids();
+
+                // Find the hovered grid and highlight it + its opposite
+                for (int i = 0; i < allGrids.Length; i++)
+                {
+                    boardGrid hoveredGrid = allGrids[i];
+                    boardGrid oppGrid = BoardController.Instance.getOppositeGrid(hoveredGrid);
+
+                    // Ignore invalid grids
+                    if (hoveredGrid.getGridType() == -1 || oppGrid.getGridType() == -1) continue;
+
+                    // If not hovering, stop the animation
+                    StopGridHoverAnim(hoveredGrid);
+                    StopGridHoverAnim(oppGrid);
                 }
             }
         }
