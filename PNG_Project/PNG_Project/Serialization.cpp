@@ -282,14 +282,9 @@ namespace png {
 		void serializeComponentData(const spriteSheetComponentType& data, rapidjson::Value& entityObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value component{ rapidjson::kObjectType };
 
-			rapidjson::Value jsonName;
-			jsonName.SetString(rapidjson::StringRef(data.spriteSheetName.c_str(), data.spriteSheetName.size()));
-			component.AddMember("spriteSheetName", jsonName, allocator);
-
-
-			rapidjson::Value rowsValue;
-			rowsValue.SetInt(data.spriteSheetID);
-			component.AddMember("spriteSheetID", rowsValue, allocator);
+			//rapidjson::Value rowsValue;
+			//rowsValue.SetUint64(data.spriteSheetID);
+			//component.AddMember("spriteSheetID", rowsValue, allocator);
 
 		
 			entityObject.AddMember("SpriteSheet Component", component, allocator);
@@ -302,16 +297,11 @@ namespace png {
 			}
 			const rapidjson::Value& component = entityObject["SpriteSheet Component"];
 
-			if (!component.HasMember("spriteSheetName") || !component["spriteSheetName"].IsString()) {
-				std::cerr << "No SpriteSheet Name " << "Function: " << __FUNCSIG__ << std::endl;
-				return;
-			}
-
-			if (!component.HasMember("spriteSheetID") || !component["spriteSheetID"].IsInt()) {
-				std::cerr << "No SpriteSheet ID " << "Function: " << __FUNCSIG__ << std::endl;
-				return;
-			}
-			dataRef.spriteSheetID = component["spriteSheetID"].GetInt();
+			//if (!component.HasMember("spriteSheetID") || !component["spriteSheetID"].IsUint64()) {
+			//	std::cerr << "No SpriteSheet ID " << "Function: " << __FUNCSIG__ << std::endl;
+			//	return;
+			//}
+			//dataRef.spriteSheetID = component["spriteSheetID"].GetUint64();
 
 		}
 
@@ -543,10 +533,6 @@ namespace png {
 		void serializeAssetData(const parameterControllerType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
 			rapidjson::Value parameter{ rapidjson::kObjectType };
 
-			rapidjson::Value name;
-			name.SetString(rapidjson::StringRef(data.name.c_str(), data.name.size()));
-			assetObject.AddMember("name", name, allocator);
-
 			rapidjson::Value type;
 			type.SetString(rapidjson::StringRef(data.type.c_str(), data.type.size()));
 			assetObject.AddMember("type", type, allocator);
@@ -558,14 +544,6 @@ namespace png {
 		}
 
 		void deserializeAssetData(parameterControllerType& dataRef,rapidjson::Value& paramObj) {
-			
-
-			if (!paramObj.HasMember("name") || !paramObj["name"].IsString()) {
-				std::cerr << "No Parameter Name" << "Function: " << __FUNCSIG__ << std::endl;
-				return;
-			}
-
-			dataRef.name = paramObj["name"].GetString();
 
 			if (!paramObj.HasMember("type") || !paramObj["name"].IsString()) {
 				std::cerr << "No Parameter Type" << "Function: " << __FUNCSIG__ << std::endl;
@@ -587,46 +565,11 @@ namespace png {
 		}
 
 		void serializeAssetData(const conditionsControllerType& data, rapidjson::Value& assetObject, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator) {
-			rapidjson::Value condition{ rapidjson::kObjectType };
-
-			rapidjson::Value parameter;
-			parameter.SetString(rapidjson::StringRef(data.parameter.c_str(), data.parameter.size()));
-			condition.AddMember("parameter", parameter, allocator);
-
-			rapidjson::Value comparison;
-			comparison.SetString(rapidjson::StringRef(data.comparison.c_str(), data.comparison.size()));
-			condition.AddMember("comparison", comparison, allocator);
-
-			rapidjson::Value value;
-			value.SetString(rapidjson::StringRef(data.value.c_str(), data.value.size()));
-			condition.AddMember("value", value, allocator);
-
-			assetObject.AddMember("Condition", condition, allocator);
 
 		}
 
 
 		void deserializeAssetData(conditionsControllerType& dataRef, rapidjson::Value& conditionObj) {
-			if (!conditionObj.HasMember("parameter") || !conditionObj["parameter"].IsString()) {
-				std::cerr << "No Parameter" << "Function: " << __FUNCSIG__ << std::endl;
-				return;
-			}
-
-			dataRef.parameter = conditionObj["parameter"].GetString();
-
-			if (!conditionObj.HasMember("comparison") || !conditionObj["comparison"].IsString()) {
-				std::cerr << "No Comparison Object" << "Function: " << __FUNCSIG__ << std::endl;
-				return;
-			}
-
-			dataRef.comparison = conditionObj["comparison"].GetString();
-
-			if (!conditionObj.HasMember("value")) {
-				std::cerr << "No Condition Value" << "Function: " << __FUNCSIG__ << std::endl;
-				return;
-			}
-			dataRef.value = deserializeValue<std::string>(conditionObj["value"]);
-
 
 		}
 
