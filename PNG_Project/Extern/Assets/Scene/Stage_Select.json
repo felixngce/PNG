@@ -44,7 +44,7 @@
                 "r": 0.09019608050584793,
                 "g": 0.9882352948188782,
                 "b": 0.5333333611488342,
-                "a": 0.8392156958580017
+                "a": 0.0
             },
             "Position Component": {
                 "x": 192.74449157714844,
@@ -121,16 +121,12 @@
                     "x": 1.0,
                     "y": 1.0
                 },
-                "Rotation": 0.7824040651321411
+                "Rotation": 2.944040536880493
             },
             "Texture Component": {
                 "texture Name": "Stage_Wheel_Outer"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 900.0,
@@ -170,11 +166,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Wheel_Inner"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 742.0,
@@ -210,11 +202,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Libra"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -250,11 +238,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Gemini"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -288,13 +272,9 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Button_Locked"
+                "texture Name": "Stage_Button_Aquarius"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -330,11 +310,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Locked"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -370,11 +346,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Locked"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -410,11 +382,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Locked"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -450,11 +418,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Locked"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -490,11 +454,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Locked"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -530,11 +490,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Locked"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -570,11 +526,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Locked"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -610,11 +562,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Locked"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -650,11 +598,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Button_Locked"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -690,11 +634,7 @@
             "Texture Component": {
                 "texture Name": "BackSelected"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 136.0,
@@ -730,15 +670,11 @@
             "Texture Component": {
                 "texture Name": "Level_Select_Centre Piece"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 440.0,
-                "Height": 445.0
+                "Width": 323.0,
+                "Height": 297.0
             },
             "Name Component": {
                 "Entity Name": "girl_with_sheep"
@@ -756,14 +692,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": -170.0,
+                "x": -130.0,
                 "y": 78.35527038574219,
                 "z": 60
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.6000000238418579,
-                    "y": 0.6000000238418579
+                    "x": 0.47999998927116394,
+                    "y": 0.47999998927116394
                 },
                 "Rotation": 0.0
             },
@@ -773,7 +709,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 0.0,
-                "Height": 25.80000114440918
+                "Height": 20.639999389648438
             },
             "Script Component": {
                 "Script Name": "png.none",
@@ -813,11 +749,7 @@
             "Texture Component": {
                 "texture Name": "Stages_Unlock_Gemini"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 484.0,
@@ -839,14 +771,14 @@
                 "a": 1.0
             },
             "Position Component": {
-                "x": 103.0,
+                "x": 83.0,
                 "y": 79.0,
                 "z": 60
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.6000000238418579,
-                    "y": 0.6000000238418579
+                    "x": 0.47999998927116394,
+                    "y": 0.47999998927116394
                 },
                 "Rotation": 0.0
             },
@@ -856,7 +788,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 0.0,
-                "Height": 25.80000114440918
+                "Height": 20.639999389648438
             },
             "Name Component": {
                 "Entity Name": "07/08_Text"
@@ -873,7 +805,7 @@
             },
             "Color Component": {
                 "r": 1.0,
-                "g": 0.9529411792755127,
+                "g": 0.9535409212112427,
                 "b": 0.7921568751335144,
                 "a": 0.0
             },
@@ -931,11 +863,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Selection_Bonus"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 818.0,
@@ -954,7 +882,7 @@
                 "r": 0.4901960790157318,
                 "g": 0.9411764740943909,
                 "b": 0.5058823823928833,
-                "a": 0.003921568859368563
+                "a": 0.0
             },
             "Position Component": {
                 "x": 0.0,
@@ -969,13 +897,9 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Selection_Bonus_Locked"
+                "texture Name": "Stage_Selection_Bonus_Unlock"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 144.0,
@@ -1003,23 +927,19 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 0.8399999737739563,
+                    "y": 0.8399999737739563
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Aquarius"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 388.0,
-                "Height": 93.0
+                "Width": 325.91998291015625,
+                "Height": 78.1199951171875
             },
             "Name Component": {
                 "Entity Name": "Stage_Name"
@@ -1051,11 +971,7 @@
             "Texture Component": {
                 "texture Name": "Scroll_Up"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 368.0,

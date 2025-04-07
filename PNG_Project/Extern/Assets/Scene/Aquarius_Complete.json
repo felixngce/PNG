@@ -37,7 +37,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000110111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 1
             },
             "Color Component": {
@@ -61,14 +61,17 @@
             "Texture Component": {
                 "texture Name": "Tile_Cracked_Star_Fill"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "Aquarius_Stage_Complete_SS",
-                "spriteSheetID": 17
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 896.0,
                 "Height": -512.0
+            },
+            "Script Component": {
+                "Script Name": "png.AquariusComplete",
+                "Referenced Entities": [
+                    3
+                ]
             },
             "Name Component": {
                 "Entity Name": "Logo"
@@ -104,10 +107,7 @@
             "Texture Component": {
                 "texture Name": "Tile_Cracked_Star_Fill"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "Aquarius_Stage_Complete_Text_SS",
-                "spriteSheetID": 10
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 512.0,
@@ -119,6 +119,41 @@
             "Controller Component": {
                 "Controller Name": "aquariusTextAC",
                 "To Play": true
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 3
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.6431372761726379
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 6.0,
+                    "y": 6.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Black_Texture"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 3006.0,
+                "Height": 1638.0
+            },
+            "Name Component": {
+                "Entity Name": "Tint"
             }
         }
     ]
