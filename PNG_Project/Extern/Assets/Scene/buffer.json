@@ -123,7 +123,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 3
             },
             "Color Component": {
@@ -140,7 +140,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -154,15 +154,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(1,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 4
             },
             "Color Component": {
@@ -179,7 +183,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -193,15 +197,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(1,2)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 5
             },
             "Color Component": {
@@ -218,7 +226,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -232,15 +240,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(1,4)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 6
             },
             "Color Component": {
@@ -257,7 +269,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -271,10 +283,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(2,2)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -318,7 +334,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 8
             },
             "Color Component": {
@@ -335,7 +351,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -349,15 +365,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(1,3)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 9
             },
             "Color Component": {
@@ -374,7 +394,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -388,15 +408,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(1,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 10
             },
             "Color Component": {
@@ -413,7 +437,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -427,10 +451,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(1,2)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -474,7 +502,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 12
             },
             "Color Component": {
@@ -491,7 +519,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -505,15 +533,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(2,2)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 13
             },
             "Color Component": {
@@ -530,7 +562,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -544,7 +576,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1208.0,
-                "Height": 130.0
+                "Height": -130.0
             },
             "Script Component": {
                 "Script Name": "png.Inventory",
@@ -557,6 +589,10 @@
             },
             "Name Component": {
                 "Entity Name": "Inventory"
+            },
+            "Controller Component": {
+                "Controller Name": "ShelfAC",
+                "To Play": true
             }
         },
         {
@@ -648,7 +684,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 16
             },
             "Color Component": {
@@ -665,7 +701,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -679,10 +715,14 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(0,2)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -1172,7 +1212,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 29
             },
             "Color Component": {
@@ -1189,7 +1229,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1203,7 +1243,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Script Component": {
                 "Script Name": "png.TileCracked",
@@ -1211,6 +1251,10 @@
             },
             "Name Component": {
                 "Entity Name": "Cracked_Star_L(2,2)"
+            },
+            "Controller Component": {
+                "Controller Name": "TileCrack",
+                "To Play": false
             }
         },
         {
@@ -1254,7 +1298,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 31
             },
             "Color Component": {
@@ -1271,7 +1315,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1285,15 +1329,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(1,0)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 32
             },
             "Color Component": {
@@ -1310,7 +1358,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1324,15 +1372,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(1,3)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 33
             },
             "Color Component": {
@@ -1349,7 +1401,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1363,15 +1415,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(1,0)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 34
             },
             "Color Component": {
@@ -1388,7 +1444,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1402,7 +1458,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Script Component": {
                 "Script Name": "png.TileCracked",
@@ -1410,11 +1466,15 @@
             },
             "Name Component": {
                 "Entity Name": "Cracked_Star_R(1,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "TileCrack",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 35
             },
             "Color Component": {
@@ -1431,7 +1491,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1445,15 +1505,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(1,4)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010111101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 36
             },
             "Color Component": {
@@ -1470,7 +1534,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1484,15 +1548,19 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(0,2)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 37
             },
             "Color Component": {
@@ -1509,7 +1577,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -1523,7 +1591,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Script Component": {
                 "Script Name": "png.TileCracked",
@@ -1531,6 +1599,10 @@
             },
             "Name Component": {
                 "Entity Name": "Cracked_Star_R(2,2)"
+            },
+            "Controller Component": {
+                "Controller Name": "TileCrack",
+                "To Play": false
             }
         },
         {
@@ -1710,7 +1782,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 43
             },
             "Color Component": {
@@ -1727,25 +1799,33 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Grid_Empty"
             },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(2,3)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 44
             },
             "Color Component": {
@@ -1762,20 +1842,28 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Grid_Empty"
             },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(2,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -1850,7 +1938,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 47
             },
             "Color Component": {
@@ -1867,25 +1955,33 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Grid_Empty"
             },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(0,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 48
             },
             "Color Component": {
@@ -1902,20 +1998,28 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Grid_Empty"
             },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "L(0,3)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -2270,7 +2374,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 59
             },
             "Color Component": {
@@ -2287,25 +2391,33 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Grid_Empty"
             },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(2,3)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 60
             },
             "Color Component": {
@@ -2322,20 +2434,28 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Grid_Empty"
             },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(2,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
@@ -2410,7 +2530,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 63
             },
             "Color Component": {
@@ -2427,25 +2547,33 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Grid_Empty"
             },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(0,1)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
             "entity": {
-                "signature": "00000000000000000000010101101110",
+                "signature": "00000000000000000000110111101110",
                 "id": 64
             },
             "Color Component": {
@@ -2462,20 +2590,28 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "Grid_Empty"
             },
+            "SpriteSheet Component": {
+                "spriteSheetName": "",
+                "spriteSheetID": 0
+            },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Name Component": {
                 "Entity Name": "R(0,3)"
+            },
+            "Controller Component": {
+                "Controller Name": "gridHoverAC",
+                "To Play": false
             }
         },
         {
