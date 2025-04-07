@@ -71,7 +71,7 @@ namespace png
         const float startYPos = 1950;
         const float endYPos = -1240;
         const float duration = 18.0f;
-        float startTime, yPos, t, elapsedTime;
+        float yPos, t, elapsedTime;
 
         public enum mainMenuStateType
         {
@@ -503,7 +503,8 @@ namespace png
                     {
                         // go back main menu
                         mainMenuState = mainMenuStateType.kMainMenu;
-                        startTime = 0; // reset start time
+                        //
+                        //startTime = 0; // reset start time
 
                     }
                 }
