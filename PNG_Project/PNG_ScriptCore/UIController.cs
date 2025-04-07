@@ -336,7 +336,7 @@ namespace png
             else if (sceneType.getCurrentScene() == "Game_Gemini-8")
             {
                 
-                return "Stage_Select_Gemini_2";
+                return "Gemini_Complete";
             }
          /*else if (sceneType.getCurrentScene() == "Game_Gemini-9")
             {
@@ -443,7 +443,7 @@ namespace png
             }
             else if (sceneType.getCurrentScene() == "Game_Aquarius-8")
             {
-                return "Stage_Select_Aquarius";
+                return "Aquarius_Complete";
             }
 
             #endregion
