@@ -125,9 +125,6 @@ namespace png
             });
         }
 
-        /// <summary>
-        ///  TO BE CHANGED TO ANIMATION
-        /// </summary>
         public void breakTile()
         {
             //Console.WriteLine("Cracked");

@@ -502,7 +502,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 12
             },
             "Color Component": {
@@ -519,7 +519,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -533,7 +533,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1208.0,
-                "Height": 130.0
+                "Height": -130.0
             },
             "Script Component": {
                 "Script Name": "png.Inventory",
@@ -548,6 +548,10 @@
             },
             "Name Component": {
                 "Entity Name": "Inventory"
+            },
+            "Controller Component": {
+                "Controller Name": "ShelfAC",
+                "To Play": true
             }
         },
         {
@@ -2473,7 +2477,7 @@
         },
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000111111101110",
                 "id": 61
             },
             "Color Component": {
@@ -2490,7 +2494,7 @@
             "Transform Matrix": {
                 "Scale": {
                     "x": 1.0,
-                    "y": 1.0
+                    "y": -1.0
                 },
                 "Rotation": 0.0
             },
@@ -2504,7 +2508,7 @@
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
-                "Height": 96.0
+                "Height": -96.0
             },
             "Script Component": {
                 "Script Name": "png.TileCracked",
@@ -2512,6 +2516,10 @@
             },
             "Name Component": {
                 "Entity Name": "Cracked_Star_L(2,0)"
+            },
+            "Controller Component": {
+                "Controller Name": "TileCrack",
+                "To Play": false
             }
         },
         {

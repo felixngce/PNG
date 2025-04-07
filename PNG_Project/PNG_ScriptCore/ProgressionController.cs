@@ -83,9 +83,6 @@ namespace png
             }
             CheckConditionalUnlocks();
 
-            
-
-
             //write to the text
             string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
             File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));
