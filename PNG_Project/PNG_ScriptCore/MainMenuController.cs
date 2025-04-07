@@ -148,7 +148,12 @@ namespace png
                 {
                     sceneType.endSceneTransition("How_To_Play", transitionFunction, transEntity, dt, 0.1);
                 }
-                #endregion
+
+                if (inputType.isKeyPressed(keycodeType.kR))
+                {
+                    ProgressionController.Instance.ResetProgression();
+                }
+            #endregion
 
                 if (inputType.isKeyPressed(keycodeType.kR))
                 {

@@ -26,10 +26,7 @@
             "Texture Component": {
                 "texture Name": "Stage_Select_BG_1"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1920.0,
@@ -69,10 +66,7 @@
             "Texture Component": {
                 "texture Name": "Board_Small_New"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 381.0,
@@ -108,10 +102,7 @@
             "Texture Component": {
                 "texture Name": "Board_Small_New"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": -381.0,
@@ -139,7 +130,7 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
+                    "x": -1.0,
                     "y": -1.0
                 },
                 "Rotation": 0.0
@@ -147,13 +138,10 @@
             "Texture Component": {
                 "texture Name": "Grid_Empty"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 96.0,
+                "Width": -96.0,
                 "Height": -96.0
             },
             "Name Component": {
@@ -190,10 +178,7 @@
             "Texture Component": {
                 "texture Name": "Grid_Empty"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
@@ -233,10 +218,7 @@
             "Texture Component": {
                 "texture Name": "Tile_Inventory"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1208.0,
@@ -282,10 +264,7 @@
             "Texture Component": {
                 "texture Name": "Tile_White_Star"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 96.0,
@@ -321,10 +300,7 @@
             "Texture Component": {
                 "texture Name": "Tile_White_Star"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 61.439998626708984,
@@ -369,10 +345,7 @@
             "Texture Component": {
                 "texture Name": "Level_Header_Libra-1"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 980.7999877929688,
@@ -408,10 +381,7 @@
             "Texture Component": {
                 "texture Name": "Solved_Overlay"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1661.0,
@@ -447,10 +417,7 @@
             "Texture Component": {
                 "texture Name": "Reset_Button"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 76.80000305175781,
@@ -493,10 +460,7 @@
             "Texture Component": {
                 "texture Name": "Gradient_Lighting"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1920.0,
@@ -532,10 +496,7 @@
             "Texture Component": {
                 "texture Name": "Line_Of_Symmetry"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 3.8399999141693115,
@@ -577,10 +538,7 @@
             "Texture Component": {
                 "texture Name": "Black_Texture"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 3507.0,
@@ -616,10 +574,7 @@
             "Texture Component": {
                 "texture Name": "Game_Tutorial_Text"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 499.0,
@@ -664,10 +619,7 @@
             "Texture Component": {
                 "texture Name": "ArrowFlipped"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 348.8000183105469,
@@ -703,10 +655,7 @@
             "Texture Component": {
                 "texture Name": "Button_Glow"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 199.0,
@@ -742,10 +691,7 @@
             "Texture Component": {
                 "texture Name": "Game_Tutorial_Text_2"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 889.0,
@@ -781,10 +727,7 @@
             "Texture Component": {
                 "texture Name": "Black_Texture"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 3507.0,
@@ -820,10 +763,7 @@
             "Texture Component": {
                 "texture Name": "Black_Texture"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 3507.0,

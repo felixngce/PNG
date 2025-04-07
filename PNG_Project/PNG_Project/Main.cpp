@@ -41,7 +41,7 @@
 
 using namespace png;
 #if defined(DEBUG) | defined(_DEBUG)
-int main(){
+int WinMain() {
 #else
 //int main() {
 
