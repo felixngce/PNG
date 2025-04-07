@@ -276,9 +276,6 @@ namespace png
 
             toggleHighlightGeminiButton(false);
             toggleHighlightAquariusButton(false);
-
-
-
         }
 
         void onUpdate(double dt)
