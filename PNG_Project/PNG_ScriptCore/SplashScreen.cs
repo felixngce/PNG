@@ -34,7 +34,7 @@ namespace png
         entityType[] transEntity = null;
 
         bool transitToMainMenu = false;
-        bool onUIMainMenu = false;
+        //bool onUIMainMenu = false;
 
     
 
