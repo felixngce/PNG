@@ -44,7 +44,7 @@ namespace png
         {
             if (fading)
             {
-                sceneType.endSceneTransition("Stage_Select", transitionFunction, entities, dt, 1);
+                sceneType.endSceneTransition("Ending_Cutscene", transitionFunction, entities, dt, 1);
             }
 
             if (tileSpriteSheet != null && tileAnimator != null && !animationEnded)

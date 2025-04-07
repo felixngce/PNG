@@ -105,7 +105,7 @@ namespace png
                 entering = false;
                 fading = true;
                 isInteractable = false;
-                sceneType.endSceneTransition("Stage_Select_Aquarius", transitionFunction, entities, dt, 2);
+                sceneType.endSceneTransition("Stage_Select", transitionFunction, entities, dt, 2);
                 activeIndex = 5;
 
                 return;
@@ -135,7 +135,7 @@ namespace png
                     //audioType.stopBGM();
 
                     // Load stageselect 
-                    sceneType.endSceneTransition("Stage_Select_Aquarius", transitionFunction, entities, dt, 2);
+                    sceneType.endSceneTransition("Stage_Select", transitionFunction, entities, dt, 2);
                     activeIndex = 5;
 
                     return;
