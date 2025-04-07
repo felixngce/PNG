@@ -120,7 +120,6 @@ namespace png
             addNewStage("Gemini", 8);
             addNewStage("Aquarius", 8);
             addNewStage("Bonus", 3);
-            Console.WriteLine("Contructed");
         }
 
         private void addNewStage(string stageName, int numberOfLevel)
@@ -204,6 +203,24 @@ namespace png
             }
             return completedLevelsCount; // All are completed
  
+        }
+
+        public void ResetProgression()
+        {
+            foreach (var stage in stageLevelCount.Keys)
+            {
+                ProgressionController.Instance.allStages[stage][0] = levelstatus.kIncomplete;
+                for (int i = 1; i < stageLevelCount[stage]; i++)
+                {
+                    ProgressionController.Instance.allStages[stage][i] = levelstatus.kUnavailable;
+                }
+            }
+            // Reset the text files
+            foreach (var stage in stageLevelCount.Keys)
+            {
+                string stagesFilePath = "../Extern/Scripts/Progression/" + stage + ".txt";
+                File.WriteAllLines(stagesFilePath, ProgressionController.Instance.allStages[stage].Select(status => status.ToString()));
+            }
         }
 
         void UnlockLevels(string completedStage, int completedLevel)
