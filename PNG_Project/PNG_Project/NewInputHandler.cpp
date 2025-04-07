@@ -507,8 +507,8 @@ void onScroll(const InputEvents::Event& event) {
     // Use debug to output the scroll offsets (xoffset and yoffset)
     scrollOutput = "Scroll Event - X Offset: " + std::to_string(scrollEvent.xoffset)
                  + ", Scroll Event - Y Offset: " + std::to_string(scrollEvent.yoffset);
-    InputHandler::mouseScrollOffset.x = scrollEvent.xoffset;
-    InputHandler::mouseScrollOffset.x = scrollEvent.yoffset;
+    InputHandler::mouseScrollOffset.x = static_cast<float>(scrollEvent.xoffset);
+    InputHandler::mouseScrollOffset.x = static_cast<float>(scrollEvent.yoffset);
     debug.addOutput(scrollOutput);
  }
 

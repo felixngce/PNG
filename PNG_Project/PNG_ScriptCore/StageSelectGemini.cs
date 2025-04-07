@@ -61,18 +61,6 @@ namespace png
         bool transitToLevel_8 = false;
         bool onUILevel_8 = false;
 
-        bool transitToLevel_9 = false;
-        bool onUILevel_9 = false;
-
-        bool transitToLevel_10 = false;
-        bool onUILevel_10 = false;
-
-        bool transitToLevel_11 = false;
-        bool onUILevel_11 = false;
-
-        bool transitToLevel_12 = false;
-        bool onUILevel_12 = false;
-
         bool transitToLevel_back = false;
         bool onUILevel_back = false;
 

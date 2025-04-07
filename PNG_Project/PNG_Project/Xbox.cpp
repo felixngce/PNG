@@ -52,7 +52,7 @@ void PollControllerAndMoveMouse() {
         SHORT ly = state.Gamepad.sThumbLY;
 
         float deadzone = XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE;
-        float mag = sqrtf(lx * lx + ly * ly);
+        float mag = sqrtf((float)lx * lx + ly * ly);
 
         if (mag > deadzone) {
             float normX = lx / 32767.0f;

@@ -338,6 +338,7 @@ namespace png {
 		*/
 		template<typename T>
 		void loadAsset(T& asset, std::string fileName) {
+			(void)(asset);
 			throw("No loadAsset Function for assets type");
 		}
 

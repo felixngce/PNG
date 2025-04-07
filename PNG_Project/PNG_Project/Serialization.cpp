@@ -288,7 +288,7 @@ namespace png {
 
 
 			rapidjson::Value rowsValue;
-			rowsValue.SetUint64(data.spriteSheetID);
+			rowsValue.SetInt(data.spriteSheetID);
 			component.AddMember("spriteSheetID", rowsValue, allocator);
 
 		
@@ -307,11 +307,11 @@ namespace png {
 				return;
 			}
 
-			if (!component.HasMember("spriteSheetID") || !component["spriteSheetID"].IsUint64()) {
+			if (!component.HasMember("spriteSheetID") || !component["spriteSheetID"].IsInt()) {
 				std::cerr << "No SpriteSheet ID " << "Function: " << __FUNCSIG__ << std::endl;
 				return;
 			}
-			dataRef.spriteSheetID = component["spriteSheetID"].GetUint64();
+			dataRef.spriteSheetID = component["spriteSheetID"].GetInt();
 
 		}
 
@@ -714,7 +714,7 @@ namespace png {
 
 
 
-			dataRef.loop = stateObj["loop"].GetUint64();
+			dataRef.loop = stateObj["loop"].GetInt();
 
 		}
 
@@ -731,7 +731,7 @@ namespace png {
 			assetObject.AddMember("animationClip", animationClip, allocator);
 
 			rapidjson::Value loop;
-			loop.SetUint64(data.loop);
+			loop.SetInt(data.loop);
 			assetObject.AddMember("loop", loop, allocator);
 
 			rapidjson::Value positionValue(rapidjson::kObjectType);

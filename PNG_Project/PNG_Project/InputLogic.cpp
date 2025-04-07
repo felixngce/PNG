@@ -28,10 +28,6 @@ namespace png {
 	bool altTabOrCtrlAltDeletePressed = false;
 
 	void inputLogicSystemType::init() {
-		InputHandler::dispatcher.registerListener(
-			typeid(InputEvents::KeyEvent),
-			std::bind(&png::inputLogicSystemType::altTabKeyCheck, this, std::placeholders::_1)
-		);
 
 		// space key press
 		InputHandler::dispatcher.registerListener(
@@ -273,31 +269,6 @@ namespace png {
 	void editorInputLogicSystemType::terminate() {
 	}
 
-	
-	void inputLogicSystemType::altTabKeyCheck(const InputEvents::Event& event) {
-		//static bool altPressed = false;
-
-		//const auto& keyEvent = static_cast<const InputEvents::KeyEvent&>(event);
-		//
-		//if (true) {
-	
-		//	// Check if the Alt key is pressed or released
-		//	if (keyEvent.key == GLFW_KEY_LEFT_ALT) {
-		//		altPressed = (keyEvent.action == InputEvents::Action::PRESS);
-		//		
-		//	}
-		//	
-		//	// Check if the Tab key is pressed while Alt is held
-		//	if (keyEvent.key == GLFW_KEY_TAB && altPressed) {
-		//		if (keyEvent.action == InputEvents::Action::PRESS) {
-		//			//std::cout << "Tab key is pressed while Alt is held.\n";
-		//		}
-		//	}
-		//	// Reset Alt key state when the window loses focus
-		//	altPressed = false;
-		//}
-		
-	}
 
 	// CTRL ALT DELETE
 

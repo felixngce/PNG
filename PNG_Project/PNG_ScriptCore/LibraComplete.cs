@@ -10,7 +10,6 @@ namespace png
 
         private bool entering = true;
         private bool fading = false;
-        private bool hasPlayedAnimation = false;
 
         private bool animationEnded = false;
         private double postAnimTimer = 0.0;
