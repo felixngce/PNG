@@ -34,9 +34,6 @@ namespace png
         private float impactDuration = 1f;
         private float elapsedTime = 0f;
 
-        private bool isBreaking = false;
-        private float accumulatedTime = 0f;
-        private float breakDuration = 2f;
 
         public TileCracked() : base() 
         { 

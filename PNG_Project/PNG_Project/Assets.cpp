@@ -113,7 +113,7 @@ namespace png {
 				for (int y = 0; y < spriteHeight; ++y) {
 					for (int x = 0; x < spriteWidth; ++x) {
 						int sheetIndex = ((yOffset + y) * width + (xOffset + x)) * channels;
-						int spriteIndex = (y * spriteWidth + x) * channels;
+						spriteIndex = (y * spriteWidth + x) * channels;
 
 						for (int c = 0; c < channels; ++c) {
 							sprite[spriteIndex + c] = spriteSheet[sheetIndex + c];
@@ -531,7 +531,7 @@ namespace png {
 		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
 
 		rapidjson::Value spriteSheetName;
-		spriteSheetName.SetString(spriteSheet.spriteSheetName.c_str(), spriteSheet.spriteSheetName.size(), allocator);
+		spriteSheetName.SetString(spriteSheet.spriteSheetName.c_str(), static_cast<unsigned>(spriteSheet.spriteSheetName.size()), allocator);
 		document.AddMember("spriteSheetName", spriteSheetName, allocator);
 
 		rapidjson::Value rows;
@@ -557,7 +557,7 @@ namespace png {
 		std::string filePath = "../Extern/Assets/SpriteSheetMetadata/" + fileName + ".json";
 		rapidjson::Document document;
 		document.SetObject();
-		rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
+		//rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>& allocator = document.GetAllocator();
 
 		fileManagerType::getInstance().readJSON(filePath, document);
 

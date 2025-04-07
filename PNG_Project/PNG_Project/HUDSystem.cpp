@@ -323,7 +323,7 @@ namespace png
 		auto it = spriteSheetsMap.find(currClipData.spriteSheetName);
 		if (it != spriteSheetsMap.end()) {
 			currSpriteSheet = it->second;
-			ssIndex = std::distance(spriteSheetsMap.begin(), it);
+			ssIndex = static_cast<int>(std::distance(spriteSheetsMap.begin(), it));
 		}
 		else {
 			currSpriteSheet = spriteSheetsMap.at("Test_SS1");
@@ -1575,9 +1575,9 @@ namespace png
 		*/
 
 		static char stateRow{};
-		stateRow = selectedSpriteSheet.rows;
+		stateRow = static_cast<char>(selectedSpriteSheet.rows);
 		static char stateCol{}; 
-		stateCol = selectedSpriteSheet.columns;
+		stateCol = static_cast<char>(selectedSpriteSheet.columns);
 		static char stepBy = 1;
 		ImGui::InputScalar("Rows", ImGuiDataType_S8, &selectedSpriteSheet.rows, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
 		ImGui::InputScalar("Columns", ImGuiDataType_S8, &selectedSpriteSheet.columns, true? &stepBy : NULL, NULL, "%d", ImGuiInputTextFlags_None);
@@ -2759,7 +2759,7 @@ namespace png
 			}
 
 			if (selectedStateIndex >= 0) {
-				auto& selectedState = selectedController.states[selectedStateIndex];
+				selectedState = selectedController.states[selectedStateIndex];
 				ImGui::SeparatorText("State Settings");
 					char stateNameBuffer[256] = "";
 					strncpy_s(stateNameBuffer, selectedState.name.c_str(), sizeof(stateNameBuffer));
@@ -3020,7 +3020,7 @@ namespace png
 
 				if (ImGui::IsMouseClicked(0) && ImGui::IsMouseHoveringRect(statePos, statePos2)) {
 					selectedState = state;
-					selectedStateIndex = i;
+					selectedStateIndex = static_cast<int>(i);
 					// This state was clicked, open the animation clip editor window for this state
 					clipEditorOpen = true;
 				}

@@ -150,9 +150,8 @@ namespace png
         private bool showGeminiImage = false;
         private double geminiImageTimer = 0.0f;
         static private bool geminiCompletionImageShown = false;
-        private double  geminiSlideTimer = 0.0f;
+        //private double geminiSlideTimer;
         float geminiSlideSpeed = 300.0f; // pixels per second
-        float geminiSlideDuration = 1.0f; // Slide in over 1 second
 
         public centerType center = new centerType();
 
@@ -732,7 +731,7 @@ namespace png
                 geminiImageTimer = 3.0f; // Show for 5 seconds
                 geminiCompletionImageShown = true;
 
-                geminiSlideTimer = 0.0f;
+                //geminiSlideTimer = 0.0f;
                 Console.WriteLine("Libra completed! Slide in Gemini image.");
             }
 
