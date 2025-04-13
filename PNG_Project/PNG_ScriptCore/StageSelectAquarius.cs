@@ -743,7 +743,12 @@ namespace png
             #region cam movement
             vector2DType camPosition;
             cameraType.getPosition(out camPosition);
-            camPosition.y = transitionTime == 0.0 ? defaultCamPosition.y : defaultCamPosition.y * (float)(accumulatedTime / transitionTime);
+
+            float t = (transitionTime == 0.0f) ? 1.0f : (float)(accumulatedTime / transitionTime);
+            t = t > 1.0f ? 1.0f : t;
+            float easeOutT = t * (2.0f - t);
+
+            camPosition.y = defaultCamPosition.y * easeOutT;
             cameraType.setPosition(camPosition);
             #endregion
         }
@@ -772,7 +777,12 @@ namespace png
             #region cam movement
             vector2DType camPosition;
             cameraType.getPosition(out camPosition);
-            camPosition.y = defaultCamPosition.y * (1 - (float)(accumulatedTime / transitionTime));
+
+            float t = (transitionTime == 0.0f) ? 1.0f : (float)(accumulatedTime / transitionTime);
+            t = t > 1.0f ? 1.0f : t;
+            float easeOutT = t * (2.0f - t);
+
+            camPosition.y = defaultCamPosition.y * (1.0f - easeOutT);
             cameraType.setPosition(camPosition);
             #endregion
         }
