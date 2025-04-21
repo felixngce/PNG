@@ -549,7 +549,6 @@ namespace png
         {
             textureComponentType tileTex = startBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
-            //newTex.textureName = isHighlight ? "Play_Button_Glow_Small" : "Play_Button_Default_Small";
             newTex.textureName = isHighlight ? "Start_New_Glow" : "Start_New";
             tileTex.texture = newTex;
         }
@@ -566,7 +565,6 @@ namespace png
         {
             textureComponentType tileTex = quitBtn.entity.getComponent<textureComponentType>();
             textureType newTex = tileTex.texture;
-            //newTex.textureName = isHighlight ? "Quit_Button_Glow_Small" : "Quit_Button_Default_Small";
             newTex.textureName = isHighlight ? "Quit_New_Glow" : "Quit_New";
             tileTex.texture = newTex;
         }
