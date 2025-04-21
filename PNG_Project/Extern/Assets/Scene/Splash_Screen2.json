@@ -1,0 +1,46 @@
+{
+    "entities list": [
+        {
+            "entity": {
+                "signature": "00000000000000000000011111101110",
+                "id": 0
+            },
+            "Color Component": {
+                "r": 0.23464998602867126,
+                "g": 0.7649628520011902,
+                "b": 0.4570719599723816,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 1.5,
+                    "y": 1.5
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "FMOD Logo White - Black Background"
+            },
+            "SpriteSheet Component": {},
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1092.0,
+                "Height": 288.0
+            },
+            "Script Component": {
+                "Script Name": "png.SplashScreen",
+                "Referenced Entities": [
+                    0
+                ]
+            },
+            "Name Component": {
+                "Entity Name": "Splash_Screen"
+            }
+        }
+    ]
+}

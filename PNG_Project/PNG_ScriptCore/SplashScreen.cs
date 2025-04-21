@@ -76,7 +76,7 @@ namespace png
                 if (!transitToMainMenu)
                     transitToMainMenu = true;
 
-                sceneType.endSceneTransition("Main_Menu", transitionFunction, transEntity, dt, 0);
+                sceneType.endSceneTransition(getNextScene(sceneType.getCurrentScene()), transitionFunction, transEntity, dt, 0);
                 return;
             }
 
@@ -115,79 +115,22 @@ namespace png
             color.a = splashAlpha;
             colorClass.color = color;
 
-
-
-
-
-
         }
-
-        private async void PlayCustomBGAnimation()
-        {
-            for (int i = 1; i <= 6; i++)
-            {
-                SwitchBGTexture(i);
-                await Task.Delay(100); // 0.1 seconds
-            }
-
-            for (int i = 6; i >= 1; i--)
-            {
-                SwitchBGTexture(i);
-                await Task.Delay(100); // 0.1 seconds
-            }
-
-            // Recursive loop
-            PlayCustomBGAnimation();
-        }
-
-        private void SwitchBGTexture(int texIndex)
-        {
-            textureComponentType tileTex = getComponent<textureComponentType>();
-            textureType newTex = tileTex.texture;
-            newTex.textureName = $"Stage_Select_BG_{texIndex.ToString()}";
-            tileTex.texture = newTex;
-        }
-
 
 
         void transitionFunction(entityType[] entities, double accumulatedTime, double transitionTime)
         {
-            //#region Visual Transition
-            //colorComponentType colorClass = entities[0].getComponent<colorComponentType>();
-            //colorType color = colorClass.color;
-            //color.a = (float)(accumulatedTime / transitionTime);
-            //colorClass.color = color;
-            //#endregion
-
-            //#region Audio Transition
-            //if (accumulatedTime > transitionTime - 0.5)
-            //{
-            //    audioType.stopBGM();
-            //    accumulatedTime = transitionTime - 0.5;
-            //}
-            //audioType.setBGMVolAtTransition(audioType.getBGMVol() * (1.0f - accumulatedTime / (transitionTime - 0.5)));
-            //#endregion
+            
         }
 
-
-
-        private void MakePopUpVisible()
+        string getNextScene(string curScene)
         {
-            colorComponentType colorClass = refEntity[0].getComponent<colorComponentType>();
-            colorType color = colorClass.color;
-            color.a = 1;
-            colorClass.color = color;
+            if (curScene == "Splash_Screen")
+            {
+                return "Splash_Screen2";
+            }
+            else return "Main_Menu";
         }
-
-        private void MakePopUpInvisible()
-        {
-            colorComponentType colorClass = refEntity[0].getComponent<colorComponentType>();
-            colorType color = colorClass.color;
-            color.a = 0;
-            colorClass.color = color;
-        }
-
-
 
        
     }
