@@ -24,7 +24,7 @@
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Stage_Select_BG_4"
+                "texture Name": "Stage_Select_BG_1"
             },
             "Box Collider Component": {
                 "isGrid": false,
