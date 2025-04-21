@@ -697,9 +697,9 @@
                 },
                 "Rotation": 0.0
             },
-            "Texture Component": {
-                "texture Name": "How_To_Play_Screen"
-            },
+          "Texture Component": {
+            "texture Name": "howToPlayBg"
+          },
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1920.0,
