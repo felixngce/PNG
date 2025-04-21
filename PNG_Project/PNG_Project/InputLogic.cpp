@@ -50,22 +50,41 @@ namespace png {
 				if (keyEvent->isKeyPressed(GLFW_KEY_SPACE)) {
 					InputHandler::spaceIsPressed = true;
 				}
-				else { InputHandler::spaceIsPressed = false; }
+				else if (keyEvent->isKeyReleased(GLFW_KEY_SPACE))
+				{ InputHandler::spaceIsPressed = false; }
 
 				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_SHIFT)) {
 					InputHandler::shiftIsPressed = true;
 				}
-				else { InputHandler::shiftIsPressed = false; }
+				else if (keyEvent->isKeyReleased(GLFW_KEY_LEFT_SHIFT))
+				{ InputHandler::shiftIsPressed = false; }
 
-				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_CONTROL) || keyEvent->isKeyPressed(GLFW_KEY_RIGHT_CONTROL)) {
+				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_CONTROL)) {
 					InputHandler::ctrlIsPressed = true;
 				}
-				else { InputHandler::ctrlIsPressed = false; }
+				else if (keyEvent->isKeyReleased(GLFW_KEY_LEFT_CONTROL)) 
+				{ InputHandler::ctrlIsPressed = false; }
 
-				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_ALT) || keyEvent->isKeyPressed(GLFW_KEY_RIGHT_ALT)) {
+				if (keyEvent->isKeyPressed(GLFW_KEY_RIGHT_CONTROL)) {
+					InputHandler::rightctrlIsPressed = true;
+				}
+				else if (keyEvent->isKeyReleased(GLFW_KEY_RIGHT_CONTROL))
+				{
+					InputHandler::rightctrlIsPressed = false;
+				}
+
+				if (keyEvent->isKeyPressed(GLFW_KEY_LEFT_ALT)) {
 					InputHandler::altIsPressed = true;
 				}
-				else { InputHandler::altIsPressed = false; }
+				else if (keyEvent->isKeyReleased(GLFW_KEY_LEFT_ALT))
+				{ InputHandler::altIsPressed = false; }
+				if (keyEvent->isKeyPressed(GLFW_KEY_RIGHT_ALT)) {
+					InputHandler::rightaltIsPressed = true;
+				}
+				else if (keyEvent->isKeyReleased(GLFW_KEY_RIGHT_ALT))
+				{
+					InputHandler::rightaltIsPressed = false;
+				}
 
 
 				if (keyEvent->isKeyPressed(GLFW_KEY_DELETE)) {

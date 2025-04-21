@@ -483,7 +483,7 @@ namespace png
 		return fileCount;
 	}
 	void HUDSystem::focusCallBack(GLFWwindow* window, int focused) {
-		if ((InputHandler::altIsPressed || (InputHandler::ctrlIsPressed && InputHandler::altIsPressed)) && !focused)  {
+		if ((InputHandler::altIsPressed || InputHandler::rightaltIsPressed) && !focused) {
 			glfwIconifyWindow(window);
 			currentContextType::getInstance().getSceneContext().offFocusSetState();
 		}

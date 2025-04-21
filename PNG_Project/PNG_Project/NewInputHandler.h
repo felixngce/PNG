@@ -123,7 +123,9 @@ public:
     static bool spaceIsPressed;
     static bool shiftIsPressed;
     static bool ctrlIsPressed;
+    static bool rightctrlIsPressed;
     static bool altIsPressed;
+    static bool rightaltIsPressed;
     static bool deleteIsPressed;
     static bool tabIsPressed;
     static bool playTransitionAudio;
