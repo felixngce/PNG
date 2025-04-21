@@ -62,9 +62,8 @@ namespace png
 
             //At tutorial, no restart
             if (sceneType.getCurrentScene() == "Game_Tutorial-1") return ;
-
-            // at option, cant press restart
-            //if (OptionsCOntroller.instance.getOptionsState() != OptionsCOntroller.optionsStateType.kPause) return;
+            //During tile moving, no restart
+            if (BoardController.Instance.getIsTileMoving()) return;
 
             if (gameController.Instance.getRestartBtnGlow())
             {
