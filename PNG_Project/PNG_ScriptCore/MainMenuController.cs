@@ -512,6 +512,7 @@ namespace png
                     {
                         // go back main menu
                         mainMenuState = mainMenuStateType.kMainMenu;
+                        elapsedTime = 0;
                         //
                         //startTime = 0; // reset start time
 
