@@ -13,28 +13,24 @@
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 0.0,
+                "y": 90.0,
                 "z": 50
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 0.6399999856948853,
-                    "y": 0.6399999856948853
+                    "x": 1.5,
+                    "y": 1.5
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
                 "texture Name": "DigiPen_Singapore_WEB_WHITE"
             },
-            "SpriteSheet Component": {
-                "Rows": 1,
-                "Columns": 1,
-                "animationSpeed": 5.0
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 976.0,
-                "Height": 284.79998779296875
+                "Width": 1362.0,
+                "Height": 673.5
             },
             "Script Component": {
                 "Script Name": "png.SplashScreen",
