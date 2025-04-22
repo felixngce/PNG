@@ -61,10 +61,7 @@
             "Texture Component": {
                 "texture Name": "Tile_Cracked_Star_Fill"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 17
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 1024.0,
@@ -110,10 +107,7 @@
             "Texture Component": {
                 "texture Name": "Tile_Cracked_Star_Fill"
             },
-            "SpriteSheet Component": {
-                "spriteSheetName": "",
-                "spriteSheetID": 10
-            },
+            "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
                 "Width": 512.0,
@@ -145,18 +139,18 @@
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.0,
-                    "y": 1.0
+                    "x": 4.0,
+                    "y": 4.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "Black_Screen_Splash_Screen"
+                "texture Name": "Black_Texture"
             },
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1920.0,
-                "Height": 1080.0
+                "Width": 2004.0,
+                "Height": 1008.0
             },
             "Name Component": {
                 "Entity Name": "Black_Tint"
