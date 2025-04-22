@@ -2,44 +2,158 @@
     "entities list": [
         {
             "entity": {
-                "signature": "00000000000000000000011111101110",
+                "signature": "00000000000000000000010101101110",
                 "id": 0
             },
             "Color Component": {
-                "r": 0.23464998602867126,
-                "g": 0.7649628520011902,
-                "b": 0.4570719599723816,
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
                 "a": 1.0
             },
             "Position Component": {
                 "x": 0.0,
-                "y": 90.0,
-                "z": 50
+                "y": 0.0,
+                "z": 0
             },
             "Transform Matrix": {
                 "Scale": {
-                    "x": 1.5,
-                    "y": 1.5
+                    "x": 1.0,
+                    "y": 1.0
                 },
                 "Rotation": 0.0
             },
             "Texture Component": {
-                "texture Name": "DigiPen_Singapore_WEB_WHITE"
+                "texture Name": "Stage_Complete_BG"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1920.0,
+                "Height": 1080.0
+            },
+            "Name Component": {
+                "Entity Name": "BG"
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000111111101110",
+                "id": 1
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 8.0,
+                    "y": -4.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
             },
             "SpriteSheet Component": {},
             "Box Collider Component": {
                 "isGrid": false,
-                "Width": 1338.0,
-                "Height": 666.0
+                "Width": 1024.0,
+                "Height": -512.0
             },
             "Script Component": {
-                "Script Name": "png.SplashScreen",
+                "Script Name": "png.LibraComplete",
                 "Referenced Entities": [
-                    0
+                    3
                 ]
             },
             "Name Component": {
-                "Entity Name": "Splash_Screen"
+                "Entity Name": "Logo"
+            },
+            "Controller Component": {
+                "Controller Name": "libraLogoAC",
+                "To Play": true
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000110111101110",
+                "id": 2
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 280.0,
+                "z": 5
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 4.0,
+                    "y": -1.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Tile_Cracked_Star_Fill"
+            },
+            "SpriteSheet Component": {},
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 512.0,
+                "Height": -128.0
+            },
+            "Name Component": {
+                "Entity Name": "Text"
+            },
+            "Controller Component": {
+                "Controller Name": "libraTextAC",
+                "To Play": true
+            }
+        },
+        {
+            "entity": {
+                "signature": "00000000000000000000010101101110",
+                "id": 3
+            },
+            "Color Component": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.6431372761726379
+            },
+            "Position Component": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 50
+            },
+            "Transform Matrix": {
+                "Scale": {
+                    "x": 3.5,
+                    "y": 4.0
+                },
+                "Rotation": 0.0
+            },
+            "Texture Component": {
+                "texture Name": "Black_Texture"
+            },
+            "Box Collider Component": {
+                "isGrid": false,
+                "Width": 1753.5,
+                "Height": 1008.0
+            },
+            "Name Component": {
+                "Entity Name": "Black_Tint"
             }
         }
     ]
