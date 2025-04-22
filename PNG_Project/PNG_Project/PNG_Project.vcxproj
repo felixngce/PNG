@@ -65,6 +65,7 @@
     <OutDir>$(SolutionDir)\bin\$(Configuration)-$(Platform)\</OutDir>
     <IntDir>$(SolutionDir)\.tmp\$(Configuration)-$(Platform)\</IntDir>
     <LibraryPath>$(SolutionDir)Extern\mono\lib;$(LibraryPath)</LibraryPath>
+    <LinkIncremental>false</LinkIncremental>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)\bin\$(Configuration)-$(Platform)\</OutDir>
@@ -106,13 +107,16 @@ xcopy /y /d "$(SolutionDir)Extern/Scripts*.pdb" "$(OutDir)"</Command>
       <AdditionalIncludeDirectories>$(SolutionDir)Extern\mono\include;$(SolutionDir)Extern\rapidjson\include;$(SolutionDir)Extern\GLFW\include;$(SolutionDir)Extern\glad\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\freetype\include;$(SolutionDir)Extern\FMOD_API\core\inc;$(SolutionDir)Extern\FMOD_API\studio\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\freetype;$(SolutionDir)Extern\GLFW\lib-vc2022;$(SolutionDir)Extern\FMOD_API\core\lib\x64;$(SolutionDir)Extern\FMOD_API\studio\lib\x64</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;freetype.lib;mono-2.0-sgen.lib;fmodL_vc.lib;fmodstudioL_vc.lib</AdditionalDependencies>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;freetype.lib;mono-2.0-sgen.lib;fmod_vc.lib;fmodstudio_vc.lib</AdditionalDependencies>
       <PerUserRedirection>true</PerUserRedirection>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
     </Link>
     <PostBuildEvent>
       <Command>xcopy /y /d "$(SolutionDir)Extern/FMOD_API\core\lib\x64\*.dll" "$(OutDir)"
