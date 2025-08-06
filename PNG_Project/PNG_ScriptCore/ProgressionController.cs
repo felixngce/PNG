@@ -62,7 +62,7 @@ namespace png
             string stagesDirPath = newFilePath + "/Libra" + "/Extern/Scripts/Progression/";
 
             Console.WriteLine("RAN");
-            if (!Directory.Exists(stagesFilePath))
+            if (!File.Exists(stagesFilePath))
             {
                 /*
                 Console.WriteLine("EXISTS");
@@ -90,7 +90,7 @@ namespace png
             string stagesFilePath = newFilePath + "/Libra" + FilePath;
             string stagesDirPath = newFilePath + "/Libra" + "/Extern/Scripts/Progression/";
 
-            if (Directory.Exists(stagesFilePath))
+            if (File.Exists(stagesFilePath))
             {
                 File.WriteAllLines(stagesFilePath, allStages[stage].Select(status => status.ToString()));
             }
@@ -204,21 +204,11 @@ namespace png
         private void addNewStage(string stageName, int numberOfLevel)
         {
             allStages[stageName] = new levelstatus[numberOfLevel];
-            //init the array by reading the text file
-            string path = "/Extern/Scripts/Progression/" + stageName + ".txt";
-            string thisPath = Directory.GetCurrentDirectory();
-
-            thisPath = thisPath.Replace("PNG_Project\\PNG_Project", "PNG_Project");
-            thisPath = thisPath.Replace("Game\\Runtime-x64", "");
-            string oldPath = thisPath + path;
-            //string stagesFilePath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Libra", path);
-            string newFilePath = //Environment.ExpandEnvironmentVariables("%appdata%");
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            string stagesFilePath = newFilePath + "/Libra" + path;
-            string stagesDirPath = newFilePath + "/Libra" + "/Extern/Scripts/Progression/";
+            string stageFile = stageName + ".txt";
+            string appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) + "/Libra/Extern/Scripts/Progression/";
+            string stagesFilePath = appDataPath + stageFile;
 
             //If exist, read the file data into the array
-
             if (File.Exists(stagesFilePath))
             {
                 string[] lines = File.ReadAllLines(stagesFilePath);
@@ -235,33 +225,18 @@ namespace png
                 }
 
             }
-            //If not create the file the initiize zero
             else
             {
-                copyToRoam(stageName, thisPath);
-                Console.WriteLine("${stageName} created");
-              /*  for (int i = 0; i < numberOfLevel; ++i)
+                if (!Directory.Exists(appDataPath))
+                {
+                    Directory.CreateDirectory(appDataPath);
+                }
+                allStages[stageName][0] = levelstatus.kIncomplete;
+                for (int i = 1; i < numberOfLevel; ++i)
                 {
                     allStages[stageName][i] = levelstatus.kUnavailable;
                 }
-                
-*/
-                string[] lines = File.ReadAllLines(oldPath);
-                for (int i = 0; i < numberOfLevel; ++i)
-                {
-                    if (Enum.TryParse(lines[i], out levelstatus status))
-                    {
-                        allStages[stageName][i] = status;
-                    }
-                    else
-                    {
-                        allStages[stageName][i] = levelstatus.kUnavailable;
-                    }
-                }
                 File.WriteAllLines(stagesFilePath, allStages[stageName].Select(status => status.ToString()));
-
-                Console.WriteLine("${stageName} initialised");
-
             }
         }
 
@@ -284,20 +259,6 @@ namespace png
             { "Aquarius", 8 },
             { "Bonus", 3 }
         };
-
-        public static int GetUnlockedStageCount()
-        {
-            int count = 1;
-
-            foreach (var kvp in stageLevelCount)
-            {
-                if (AreAllLevelsCompleted(kvp.Key, kvp.Value))
-                    count++;
-            }
-
-            return count;
-
-        }
 
         public static int GetCompletedLevelCount(string stage, int totalLevels)
         {
