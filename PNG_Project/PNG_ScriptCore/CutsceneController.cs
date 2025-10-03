@@ -100,17 +100,6 @@ namespace png
 
             if (!isInteractable || skipBtnPos == null) return;
 
-            if (inputType.isKeyClicked(keycodeType.kS))
-            {
-                entering = false;
-                fading = true;
-                isInteractable = false;
-                sceneType.endSceneTransition("Stage_Select", transitionFunction, entities, dt, 2);
-                activeIndex = 3;
-
-                return;
-            }
-
             // Check if mouse is on the "skip button" and not anywhere else
             if (Utility.isAonB(mousePos, skipBtnPos.pos.position, texSize.x, texSize.y))
             {

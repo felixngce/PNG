@@ -43,7 +43,12 @@ namespace png {
         // error check for if fmod calls are successful
         audioSystemType::errorCheck(FMOD::Studio::System::create(&mpStudioSystem));
         // initialising fmod with 32 channels
-        audioSystemType::errorCheck(mpStudioSystem->initialize(MAX_CHANNELS, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, nullptr));
+#ifdef _DEBUG
+        unsigned int studioFlags = FMOD_STUDIO_INIT_LIVEUPDATE;
+#else
+        unsigned int studioFlags = FMOD_STUDIO_INIT_NORMAL;
+#endif
+        audioSystemType::errorCheck(mpStudioSystem->initialize(MAX_CHANNELS, studioFlags, FMOD_INIT_PROFILE_ENABLE, nullptr));
     }
 
     // destructor fmod to unload fmod system

@@ -108,11 +108,11 @@ namespace png
 
             // cheat code
             // if press W you win the level
-            if (inputType.isKeyClicked(keycodeType.kW))
-            {
-                gameController.Instance.handleWin();
-                ProgressionController.Instance.updateProgression();
-            }
+            //if (inputType.isKeyClicked(keycodeType.kW))
+            //{
+            //    gameController.Instance.handleWin();
+            //    ProgressionController.Instance.updateProgression();
+            //}
 
 
 
